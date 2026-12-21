@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-15-claude-auto-model-router",
+  "section": "inference",
+  "act": "read",
+  "type": "blog",
+  "title": "Introducing a model router for Claude Enterprise",
+  "url": "https://claude.com/resources/articles/auto-model-router",
+  "source": "Claude Blog · 2026",
+  "topic": "模型路由",
+  "summary": "Claude Enterprise 推出模型路由 Auto（beta）：读每个新对话里第一条有具体任务的消息，在 Haiku、Sonnet、Opus 5.5 中选模型和思考力度。之后整段对话一般不再换模型，因为每个模型的提示缓存是分开的。",
+  "insights": [
+    "路由的粒度是“会话”而不是“每条消息”：中途换模型要按高价重算整段对话",
+    "打招呼或泛泛的开头先用 Sonnet，等出现具体任务再选",
+    "目标不是比全员小模型更省，而是把前沿模型的钱花在最需要的工作上",
+    "这是副本路由之上的一层：同样受前缀缓存亲和的约束"
+  ],
+  "tags": [
+    "model-routing",
+    "prompt-caching",
+    "cost"
+  ],
+  "keywords": [
+    "inference-cost",
+    "claude-enterprise"
+  ],
+  "sharedAt": "2026-12-15",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-15-claude-auto-model-router/"
+}

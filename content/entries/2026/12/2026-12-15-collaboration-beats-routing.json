@@ -1,0 +1,27 @@
+{
+  "id": "2026-12-15-collaboration-beats-routing",
+  "section": "agents",
+  "act": "read",
+  "type": "blog",
+  "title": "Collaboration beats routing",
+  "url": "https://www.perplexity.ai/hub/blog/collaboration-beats-routing",
+  "source": "Perplexity Research Blog · 2026",
+  "topic": "多智能体协作",
+  "summary": "Perplexity 比较了整任务路由和 lead + partner 协作：强模型当 lead、边做边把简单子任务连同书面 brief 交给便宜模型，在他们的 agent 基准上分数比托管路由器高约 12 分，成本不到一半。数字都来自他们的内部运行。",
+  "insights": [
+    "单次 look-ahead oracle 奖励运气，会高估路由收益；用 cross-fit 在全新运行上评分后，增益大幅缩水",
+    "强模型必须当 lead：角色反过来，分数明显下降",
+    "交接格式看接收方价格：贵模型接收时只传 note，便宜模型接收时给完整上下文反而划算",
+    "委派等待期间续热 lead 的 prompt cache，总成本降约三分之一，但要看提供方是否支持"
+  ],
+  "tags": [
+    "multi-agent",
+    "model-routing",
+    "prompt-caching",
+    "cost"
+  ],
+  "keywords": [
+    "delegation"
+  ],
+  "sharedAt": "2026-12-15"
+}

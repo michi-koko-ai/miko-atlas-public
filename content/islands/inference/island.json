@@ -1,0 +1,39 @@
+{
+  "id": "inference",
+  "name": "AI 推理",
+  "world": "推理齿轮工坊",
+  "color": "#e08a1e",
+  "art": "tech",
+  "links": [
+    "ai"
+  ],
+  "blurb": "模型怎么跑得又快又省：服务、批处理、缓存、量化和硬件。",
+  "log": "Koko 拆开一台会思考的机器，想弄明白每回答一次要转多少颗齿轮。",
+  "order": 1,
+  "overview": {
+    "path": {
+      "intro": [
+        {
+          "id": "2026-12-15-directionless-to-inference",
+          "why": "没有 ML 背景也能入门推理工程的路线"
+        }
+      ],
+      "advanced": [
+        {
+          "id": "2026-12-15-claude-auto-model-router",
+          "why": "模型路由为什么只在对话开头选一次"
+        }
+      ],
+      "frontier": [
+        {
+          "id": "2026-12-12-openai-persistent-reasoning",
+          "why": "单个任务连续推理很久，服务要怎么设计"
+        }
+      ]
+    },
+    "questions": [
+      "长时推理任务的状态、成本和中断该怎么管？",
+      "路由放在请求开始，还是边做边换？"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "2026-12-10-horvitz-mixed-initiative",
+  "section": "hci",
+  "type": "paper",
+  "starter": true,
+  "title": "Principles of Mixed-Initiative User Interfaces",
+  "url": "https://www.erichorvitz.com/chi99horvitz.pdf",
+  "source": "Eric Horvitz · CHI 1999",
+  "topic": "人机交互",
+  "summary": "经典论文：在不确定用户目标时，用期望效用在\"不做、询问、直接做\"之间选择。",
+  "insights": [
+    "两个概率阈值：低于第一个保持安静，两者之间先询问，高于第二个直接行动",
+    "专注程度会抬高打扰的代价，从而抬高行动门槛",
+    "二十多年后仍是主动式智能体决策最清晰的框架"
+  ],
+  "tags": [
+    "human-in-the-loop"
+  ],
+  "keywords": [
+    "mixed-initiative",
+    "expected-utility",
+    "hci"
+  ],
+  "sharedAt": "2026-12-10",
+  "act": "read"
+}

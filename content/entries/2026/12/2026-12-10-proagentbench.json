@@ -1,0 +1,26 @@
+{
+  "id": "2026-12-10-proagentbench",
+  "section": "eval",
+  "type": "paper",
+  "starter": true,
+  "title": "ProAgentBench: Evaluating LLM Agents for Proactive Assistance with Real-World Data",
+  "url": "https://arxiv.org/html/2602.04482v1",
+  "source": "arXiv · 2026",
+  "topic": "评测",
+  "summary": "基于 500 多小时真实屏幕与应用日志（28,528 个事件）的主动协助评测。",
+  "insights": [
+    "判断何时出手比判断要做什么容易：最佳时机准确率 64.4%，意图准确率只有 37.1%",
+    "真实交互的突发性 0.787，LLM 合成数据只有 0.166；用真实数据训练全面胜出",
+    "知识图谱式记忆带来的提升最大"
+  ],
+  "tags": [
+    "evaluation",
+    "proactive-agents"
+  ],
+  "keywords": [
+    "benchmark",
+    "real-world-data"
+  ],
+  "sharedAt": "2026-12-10",
+  "act": "read"
+}

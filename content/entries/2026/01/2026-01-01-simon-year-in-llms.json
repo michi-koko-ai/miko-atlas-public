@@ -1,0 +1,24 @@
+{
+  "id": "2026-01-01-simon-year-in-llms",
+  "section": "ai",
+  "act": "note",
+  "type": "blog",
+  "title": "2025: The year in LLMs",
+  "url": "https://simonwillison.net/2025/Dec/31/the-year-in-llms/",
+  "source": "Simon Willison",
+  "topic": "年度回顾",
+  "summary": "Simon Willison 的 2025 年度回顾：大模型这一年从惊艳的演示变成真正好用的工具，尤其是编程智能体，同时也带来了新的安全风险和行业变化。",
+  "insights": [
+    "编程智能体是这一年最大的变化，改变了专业开发者的工作方式",
+    "安全（比如提示注入）的问题还没有被好好解决",
+    "适合用来对齐一整年的大事和术语"
+  ],
+  "tags": [
+    "llm",
+    "coding-agents"
+  ],
+  "keywords": [
+    "year-in-review"
+  ],
+  "sharedAt": "2026-01-01"
+}

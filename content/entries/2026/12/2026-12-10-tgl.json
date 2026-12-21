@@ -1,0 +1,26 @@
+{
+  "id": "2026-12-10-tgl",
+  "section": "agents",
+  "type": "paper",
+  "starter": true,
+  "title": "Do Proactive Agents Need an LLM to Decide When to Act? (TGL)",
+  "url": "https://arxiv.org/pdf/2605.30152",
+  "source": "arXiv · 2026",
+  "topic": "主动式智能体",
+  "summary": "把\"何时出手\"交给一个很小的图模型触发器，LLM 只负责写出帮助内容。",
+  "insights": [
+    "1.16M 参数的图触发器在必须触发 AUC 上胜过 LLM 触发器（0.738 对 0.668），延迟低 4 到 7 倍",
+    "靠生成任务文本来决定是否触发的 LLM，AUC 接近随机（0.49 到 0.51）",
+    "设计启示：让 LLM 远离热路径，前面放一个小门控模型"
+  ],
+  "tags": [
+    "proactive-agents"
+  ],
+  "keywords": [
+    "trigger",
+    "gating-model",
+    "latency"
+  ],
+  "sharedAt": "2026-12-10",
+  "act": "read"
+}

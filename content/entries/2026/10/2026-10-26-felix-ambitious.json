@@ -1,0 +1,23 @@
+{
+  "id": "2026-10-26-felix-ambitious",
+  "section": "hci",
+  "act": "note",
+  "type": "blog",
+  "title": "How to be more ambitious: a tutorial for humans with models",
+  "url": "https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/",
+  "source": "Felix Rieseberg",
+  "topic": "人与模型协作",
+  "summary": "讲有了强大的模型之后，人应该怎样把目标定得更大、做法改得更大胆。我据此整理了收获，并对照检查了自己的工作流。",
+  "insights": [
+    "瓶颈常常不在模型，而在人敢不敢把任务交出去",
+    "值得定期回看自己的工作流，找出还在手工做的部分"
+  ],
+  "tags": [
+    "human-ai-collaboration"
+  ],
+  "keywords": [
+    "ambition",
+    "workflow"
+  ],
+  "sharedAt": "2026-10-26"
+}

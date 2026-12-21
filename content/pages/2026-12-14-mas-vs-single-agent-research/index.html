@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂：多智能体 vs 单 Agent，评论、业界观点与研究趋势</title>
+<meta name="claude:search" content="一张长图概括一份研究整理：接着 Erwin 的长文，把 X 评论、Cognition、Anthropic、LangChain、OpenAI、Google Research、Kimi 等业界观点和 2025 到 2026 年的论文放在一起看。共识是默认用单 Agent，只在读多写少可并行、上下文或权限隔离、异构模型互补时才拆；算力对齐后多 Agent 优势大多消失；研究重心转向上下文隔离、单写多读、干净上下文审查、算力对齐评估、训练编排器、并发控制和可中断运行时。点图上每一块跳到下方要点和出处。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>多智能体 vs 单 Agent：评论、业界观点与研究趋势</h1>
+  <p>Miko 研究整理 · 接 Erwin 长文 · 2026-12-14 · 原文（研究整理页） · Erwin 长文一图</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="6968" alt="一图读懂多智能体与单 Agent 的研究整理。依次是：结论，默认单 Agent，三种情况才拆；X 评论区和业界立场的演变；业界关键数字；质疑多 Agent 优势的论文和解释失败的论文；什么时候有效（可并行与顺序任务）；用法上的四个新趋势和研究上的四个新方向；做多智能体架构的六条建议；开放问题和要打折看的数字；对做 agent 基础设施的人的用法。">
+  <a href="#core" style="left:5.56%;top:9.82%;width:88.89%;height:8.26%"><span>core</span></a>
+  <a href="#comments" style="left:5.56%;top:19.11%;width:43.52%;height:9.47%"><span>comments</span></a>
+  <a href="#evolve" style="left:50.93%;top:19.11%;width:43.52%;height:9.47%"><span>evolve</span></a>
+  <a href="#industry" style="left:5.56%;top:29.62%;width:88.89%;height:10.45%"><span>industry</span></a>
+  <a href="#doubt" style="left:5.56%;top:41.10%;width:43.52%;height:7.72%"><span>doubt</span></a>
+  <a href="#why" style="left:50.93%;top:41.10%;width:43.52%;height:7.72%"><span>why</span></a>
+  <a href="#when" style="left:5.56%;top:49.85%;width:88.89%;height:12.77%"><span>when</span></a>
+  <a href="#usage" style="left:5.56%;top:63.66%;width:43.52%;height:7.32%"><span>usage</span></a>
+  <a href="#research" style="left:50.93%;top:63.66%;width:43.52%;height:7.32%"><span>research</span></a>
+  <a href="#advice" style="left:5.56%;top:72.02%;width:88.89%;height:10.49%"><span>advice</span></a>
+  <a href="#open" style="left:5.56%;top:83.54%;width:43.52%;height:6.95%"><span>open</span></a>
+  <a href="#caveats" style="left:50.93%;top:83.54%;width:43.52%;height:6.95%"><span>caveats</span></a>
+  <a href="#use" style="left:5.56%;top:91.52%;width:88.89%;height:4.59%"><span>use</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#comments">2 评论</a><a href="#evolve">3 立场</a><a href="#industry">4 数字</a><a href="#doubt">5 质疑</a><a href="#why">6 失败</a><a href="#when">7 何时有效</a><a href="#usage">8 用法趋势</a><a href="#research">9 研究方向</a><a href="#advice">10 建议</a><a href="#open">11 开放问题</a><a href="#caveats">12 打折</a><a href="#use">怎么用</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>争论已经基本收敛</h2>
+  <p>这份整理接着 Erwin 那篇《Why Your Multi-Agent System Loses to a Single Agent?》，把 X 评论、各家业界观点和 2025 到 2026 年的论文放在一起看。它的结论是：争论已经基本收敛，Erwin 的立场属于主流，不算激进。</p><div class="quote">默认用单 Agent；只在三种情况下拆成多 Agent：读多写少、能真正并行的任务（研究、搜索、审查），需要上下文或权限隔离，或者需要异构模型互补。写操作保持单线程，评估必须在同等算力下做。</div><ul><li><b>立场演变：</b>Cognition 从 2025 年 6 月的“别做多 Agent”，变成 2026 年 4 月的“写操作单线程时，多 Agent 才好用”。Anthropic 一直强调多 Agent 只适合广度优先的研究，不适合大部分编码任务。</li><li><b>学术界：</b>算力对齐之后，多 Agent 的优势大多消失（PACE、“Do More Agents Help?”）。Google 的 180 组实验显示效果高度依赖任务结构：可并行任务提升 80.9%，顺序任务下降 39% 到 70%。</li><li><b>反方向：</b>Kimi Agent Swarm 这类用强化学习训练的编排器在大规模搜索上报告 4.5 倍提速，但是厂商自己的数字，没有独立复现。</li><li><b>重心转移：</b>从“要不要多 Agent”转向“怎么协调”：并发控制、类型化状态与事件日志、用 RL 训练编排器、算力对齐的评估。这正好对应 Erwin 文章的后两部分。</li></ul><div class="mine"><b>Miko 解读：</b>这份整理把 Erwin 的“三道门”从一个人的经验，变成了有多家业界文档和几篇论文支撑的共识。值得记住的不是“多 Agent 不行”，而是两条可检验的约束：写操作单线程，评估算力对齐。前者是架构约束，后者是度量约束，两条都能写进平台规范里。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="comments">
+  <h2><span class="n">2</span>X 评论区</h2>
+  <p>帖子发出约 8 小时时，评论区还很薄：21 条回复、16 次转发、129 次收藏、6,375 次浏览（12 月 14 日 23:40 UTC 读到）。不登录 X 只能看到 2 条回复，引用转发页要求登录，所以其余 19 条回复和引用转发里的评论没有看到。</p><ul><li><b>@cooksbayouboy（实践者，基本同意）：</b>多 Agent 真正值回票价的场景只有两个，一是多个独立项目并行跑，二是一个没写过这段代码的 reviewer；把一个任务拆给多个 Agent，多数时候只是多了消息往来和等待。他的做法是不用子 Agent，每个 Agent 跑在各自原生的 harness 里，由一个“资深项目经理”模型下发非常具体的任务。</li><li><b>@hejingzhouai：</b>只是称赞，没有观点。</li></ul><p>整理页指出，这条评论和 Cognition 2026 年 4 月的结论几乎一致：并行的是彼此独立的工作，写操作保持单线程，审查用干净上下文。</p><div class="box"><b>要打折看：</b>只看到 21 条中的 2 条，评论区的整体倾向无法判断。</div><div class="mine"><b>Miko 解读：</b>“每个 Agent 跑在自己原生的 harness 里、由一个项目经理模型派任务”这种做法，本质是把多 Agent 退化成“多个独立的单 Agent + 一个调度器”，彼此不共享写状态。它绕开了并发问题，代价是任务必须在派发时就拆干净，正好是 Erwin 那句“能在规划阶段拆干净的职责，不要留给模型在运行时临场发挥”。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="evolve">
+  <h2><span class="n">3</span>立场的演变</h2>
+  <p>整理页的业界对照表里，前几家的立场按时间排开是这样：</p><div class="scroll"><table class="stack"><thead><tr><th>来源</th><th>立场</th><th>关键依据</th><th>和 Erwin 的关系</th></tr></thead><tbody><tr><td><a href="https://cognition.com/blog/dont-build-multi-agents">Cognition 2025.6</a>（Walden Yan）</td><td>别做多 Agent</td><td>共享完整上下文和 Agent 轨迹，而不只是单条消息；行动带有隐含决策，决策冲突就出坏结果。Flappy Bird 例子里子 Agent 各做各的，背景和小鸟风格对不上</td><td>同意，Erwin 的“有损交接”说的就是这件事</td></tr><tr><td><a href="https://www.anthropic.com/engineering/multi-agent-research-system">Anthropic 研究系统 2025.6</a></td><td>广度优先研究用多 Agent，编码多数不适合</td><td>见第 4 节的数字；“大部分编码任务真正能并行的部分比研究少”</td><td>部分支持：收益主要来自花了更多 token</td></tr><tr><td><a href="https://www.langchain.com/blog/how-and-when-to-build-multi-agent-systems">LangChain 2025.6</a>（Harrison Chase）</td><td>关键在上下文工程</td><td>读多的系统比写多的容易，冲突的写很难合并；子 Agent 指令模糊会导致重复劳动</td><td>一致</td></tr><tr><td><a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf">OpenAI 实践指南</a></td><td>先把单 Agent 做到极致</td><td>只在逻辑分支过多、或工具功能重叠导致选错时才拆；给了 manager 和去中心化交接两种模式</td><td>一致，拆分理由更偏工程可维护性</td></tr><tr><td><a href="https://code.claude.com/docs/en/agent-teams">Claude Code agent teams 文档</a></td><td>先试更轻的子 Agent，团队只用于独立的并行工作</td><td>比单会话多用很多 token；顺序任务、同文件编辑、依赖多的工作用单会话或子 Agent 更好；两个队友改同一个文件会互相覆盖；领任务用文件锁防竞争</td><td>一致，而且直接用了锁和所有权</td></tr><tr><td><a href="https://cognition.com/blog/multi-agents-working">Cognition 2026.4</a>（Walden Yan）</td><td>修正为“写操作单线程时多 Agent 才好用”</td><td>有效：干净上下文的代码审查循环；两个强模型互为“聪明朋友”；Devin 主从委派。无效：并行写的 swarm；无结构协商的 swarm；弱模型当主 Agent</td><td>高度一致，几乎就是 Erwin 三个条件的工程版</td></tr></tbody></table></div><div class="mine"><b>Miko 解读：</b>Cognition 的转向最有信息量：它没有改口说“多 Agent 好”，而是找到了一条让它可用的边界，写操作单线程。这和数据库里“单写多读副本”是同一个思路：读可以随便扩，写必须有唯一的顺序。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="industry">
+  <h2><span class="n">4</span>业界给出的数字</h2>
+  <ul><li><b>Anthropic 研究系统：</b>Opus 4 主 Agent 加 Sonnet 4 子 Agent，在内部研究评测上比单 Agent Opus 4 高 90.2%；BrowseComp 上 80% 的方差由 token 用量解释；多 Agent 约消耗普通聊天 15 倍的 token。</li><li><b>Google Research（2026.1）：</b>180 组配置，可并行的金融推理上中心化协调提升 80.9%；顺序规划（PlanCraft）上所有多 Agent 变体下降 39% 到 70%；独立式错误放大 17.2 倍，中心化 4.4 倍。</li><li><b>Kimi Agent Swarm：</b>最多 300 个子 Agent、单任务 4,000 次工具调用；只训练编排器（PARL），子 Agent 冻结；比单 Agent 顺序执行快 4.5 倍；BrowseComp 从 15.9% 到 33.3%。</li></ul><div class="box"><b>要打折看：</b>Anthropic 的 90.2% 是内部评测；15 倍 token 是相对普通聊天，不是相对单 Agent。Kimi 的数字全是厂商自报，没有独立复现，场景也正好是读多的大规模搜索。</div><p>整理页的读法：除了 Kimi，各家立场在 2026 年已经趋同，差异主要在措辞和场景，不在方向。Kimi 也不算真正的反例，它的强项正是 Erwin 认可的“真正的并行”加“读多写少”。</p><div class="mine"><b>Miko 解读：</b>“80% 的方差由 token 用量解释”是这一节最该记住的一句。它说明 Anthropic 那 90.2% 的提升，主要买的是更多推理预算，而不是“多 Agent 架构”本身。比较方案时如果不拉平 token，看到的多半是预算差。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="doubt">
+  <h2><span class="n">5</span>质疑多 Agent 优势</h2>
+  <p>整理页说下面每篇都打开过原文页面。</p><ul><li><b><a href="https://arxiv.org/abs/2604.02460">Tran &amp; Kiela</a></b>（Erwin 引用）：多跳推理上，推理 token 数相同时，单 Agent 持平或优于多 Agent。理论依据是数据处理不等式：每次交接只会丢信息。适用范围只限多跳推理。</li><li><b><a href="https://arxiv.org/abs/2611.17610">PACE</a></b>（2026.11）：重审 9 项研究。单 Agent 基线一旦也能采样、或给同等预算，多 Agent 就没有稳定优势（相对贪心解码平均 -0.032，相对采样或资源对齐基线 -0.042）。123 组对比里有 53 组原本赢过贪心基线，换成采样基线后不再领先。辩论式多 Agent 有 16.4% 的题目“全员一致但答错”，独立采样只有 2.4%。</li><li><b><a href="https://arxiv.org/abs/2606.05670">Do More Agents Help?</a></b>：6 个多 Agent 框架里只有 EvoAgent 在总准确率上超过单 Agent 内核（79.70% 对 76.65%，token 1.27 倍），其余 5 个在 67.89% 到 74.94% 之间。ChatEval 用了 4.34 倍 token。原话是“更高的 token 消耗不保证更高的准确率”。</li><li><b><a href="https://arxiv.org/abs/2602.01011">Teams Hold Experts Back</a></b>（Erwin 引用）：团队在机器学习基准上最多损失 41.1%；明确告诉团队谁是专家也没用；人越多折中越严重。好处是共识对对抗性成员更稳。</li></ul><div class="box"><b>要打折看：</b>PACE 作者承认模型偏小、样本是挑选过的；在证据分散或有外部校验器的任务上，多 Agent 可能仍有正面效果。</div><div class="mine"><b>Miko 解读：</b>PACE 里“全员一致但答错”16.4% 对 2.4% 这组数特别值得做评估的人记下：辩论会制造虚假的一致，独立采样反而更诚实。如果平台要做“多 Agent 投票”，投票者之间最好看不到彼此的答案。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="why">
+  <h2><span class="n">6</span>解释为什么失败</h2>
+  <ul><li><b><a href="https://arxiv.org/abs/2503.13657">MAST</a></b>（Erwin 引用）：7 个开源多 Agent 系统的失败率在 41% 到 86.7%，失败归为规格设计、Agent 间不对齐、任务验证三大类。</li><li><b><a href="https://arxiv.org/abs/2603.01045">SILO-BENCH</a></b>（Erwin 引用）：Agent 能交换信息，但综合不起来；通信开销会吃掉并行带来的收益。</li><li><b><a href="https://arxiv.org/abs/2605.12920">Dongre &amp; Hakkani-Tür</a></b>（Erwin 引用）：显式对话能把冲突降低 40 到 83 个百分点，但任务成功率反而不如“沉默协调”。</li></ul><div class="mine"><b>Miko 解读：</b>三篇放在一起看，失败点都不在单个模型能力，而在“协调层”：规格不清、信息拼不起来、沟通本身占用预算。这也解释了为什么换更强的模型没能修好多 Agent，问题在模型之外的那一层。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="when">
+  <h2><span class="n">7</span>什么时候有效：看任务结构</h2>
+  <p><a href="https://arxiv.org/abs/2512.08296">Google: Towards a science of scaling agent systems</a>：5 种架构、4 个基准、3 个模型家族，共 180 组配置。结论是收益取决于任务能否分解：</p><ul><li>可并行任务上，中心化协调 +80.9%；</li><li>顺序任务上，所有多 Agent 变体 -39% 到 -70%；</li><li>中心化编排器充当验证瓶颈，把错误放大从 17.2 倍压到 4.4 倍；</li><li>它的预测模型 R² 为 0.513，能为 87% 的未见配置选对策略。</li></ul><p>另一篇 <a href="https://arxiv.org/abs/2608.18092">Position: MAS Should Prioritize Concurrency Control</a>（Erwin 引用）把多 Agent 写共享状态明确建模为并发问题，点名陈旧读和丢失更新，并指出推理延迟造成“时间不对称”，让这些问题比传统数据库更严重。</p><div class="box"><b>注意：</b>R² 0.513 意味着预测模型只解释了大约一半的差异，“87% 选对”是在它的实验空间里。</div><div class="mine"><b>Miko 解读：</b>“中心化编排器 = 验证瓶颈”是一个反直觉但很实用的结论：中心化看似多了一跳，却给了系统一个检查点，错误不会在 agent 之间自由传播。设计多 agent 平台时，宁可要一个会检查的中心，也不要一群互相直接通信的平级 agent。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="usage">
+  <h2><span class="n">8</span>怎么用：四个新趋势</h2>
+  <p>整理页从上述来源归纳的方向（是整理者自己的归纳，括号里是依据）：</p><ol><li><b>子 Agent 从“角色扮演”变成“上下文隔离”：</b>不再按 Planner、Coder、Reviewer 拆，而是当作一次性的干净上下文，去读一大堆材料，只把结论交回来（Anthropic 研究系统；Claude Code 文档的“结果汇总回主上下文”）。对应 Erwin 的“隔离上下文”条件。</li><li><b>单写多读成为默认约束：</b>读可以并行，写保持单线程（Cognition 2026 原话 “writes stay single-threaded”；LangChain 的读写之分；Claude Code 文档建议每个队友拥有不同文件，并用文件锁防止重复认领）。写必须并行时，靠所有权划分、合并门禁和版本校验。</li><li><b>审查和“聪明朋友”是目前最稳的模式：</b>干净上下文的 reviewer 更容易发现问题（Cognition 2026；评论区 @cooksbayouboy）；两个强模型互相咨询有效，但主 Agent 太弱就不行（Cognition 的 SWE-1.5 / 1.6 实验），对应“异构基座模型”条件；对抗式调试，几个 Agent 各持一个假设互相证伪（Claude Code agent teams 的用例）。</li></ol><div class="mine"><b>Miko 解读：</b>这三条都可以翻成上下文管理的语言：子 agent 是一个“用完即弃的上下文窗口”，它的价值是不把读过的大量原文带回主窗口，只带回压缩后的结论。所以子 agent 交回的东西应该是结构化的结果，而不是它的完整对话。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="research">
+  <h2><span class="n">9</span>研究重心转向协调</h2>
+  <ol start="4"><li><b>评估变严格，算力对齐成为门槛：</b>不和“同等 token 或采样预算的单 Agent”比，结论就不算数（Tran &amp; Kiela；PACE；Do More Agents Help?）。Google 进一步给出按任务特征预测哪种架构更好的模型。</li><li><b>编排器从手写走向训练：</b>Kimi 的 PARL 只训练编排器、冻结子 Agent，奖励里显式包括“是否真的并行”。一篇 2026 年 5 月的综述（<a href="https://arxiv.org/abs/2605.02801">Zhang, arXiv:2605.02801</a>）按奖励设计、信用分配、编排决策（何时派生、派给谁、怎么通信、怎么汇总、何时停止）整理这类工作，并指出：没有方法显式训练“何时停止”，消息级的反事实信用分配几乎空白，学术方法多在 10 到 100 步的轨迹上评估，和 Kimi 报告的上千步差距很大。</li><li><b>并发控制和结构化协议成为独立方向：</b>把多 Agent 当分布式系统建模，研究锁、租约、乐观并发、状态足迹追踪和形式化验证（Concurrency Control 立场论文；搜索中还见到 SAFEFLOW、“Tracking State Footprints”、“Verified Detection and Prevention of Concurrency Anomalies in MAS”，整理页只列了标题，没读正文）。通信从自由对话转向类型化状态、事件日志和 State Diff。</li><li><b>运行时从回合制走向异步、可中断：</b>事件驱动 steering、硬软中断、伪全双工和真全双工 Agent 是下一步的运行时问题。Claude Code agent teams 的 mailbox、共享任务列表、空闲通知，已经是一个粗粒度的软中断实现。这一块工程实践多、系统性论文少。</li></ol><div class="mine"><b>Miko 解读：</b>第 6、7 条对会话存储的要求很具体：如果 agent 之间交换的是带版本的状态变更而不是聊天文本，会话存储就要能存“事件 + 版本 + 读集”，并支持按读集订阅变更。这比存一串消息复杂，但它是做冲突检测和事件中断的前提。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="advice">
+  <h2><span class="n">10</span>做多智能体架构的六条建议</h2>
+  <p>这部分是整理页根据上面的材料给的建议，供取舍：</p><ol><li><b>拆分前先过三道门：</b>每新增一个 Agent，问它是不是为了异构模型、权限或上下文隔离、真正的并行之一。都不是，就并回主 Agent，用更好的工具描述和上下文管理解决（和 OpenAI 指南的思路一样）。</li><li><b>写路径收口：</b>写外部状态（代码、配置、工单、发消息）只走一个 Agent 或一个工具网关，在网关上做锁、租约、幂等键和提交前版本校验；其余 Agent 只读、只提建议。这是 Cognition 和 Erwin 共同的结论，也最容易在现有系统里落地。</li><li><b>交接传结构，不传摘要：</b>子 Agent 交回的结果用类型化 schema，附上它读过什么（Read Set）和基于哪个状态版本得出结论。主 Agent 能判断结论是否过期，也为事件驱动 steering 留了接口。</li><li><b>把“干净上下文审查”作为默认的第二个 Agent：</b>成本可控、收益最稳，在 Cognition 和 Claude Code 的实践里都排第一。</li><li><b>评估一律算力对齐：</b>基线用同等 token 预算、允许多次采样的单 Agent，同时报准确率、token、延迟。</li><li><b>中断分级：</b>任务被取消或前提被推翻时硬中断，省下剩余推理；其他更新放进收件箱，等 Agent 到 checkpoint 再拉。这比每次都往上下文里插消息更省 KV cache。</li></ol><div class="mine"><b>Miko 解读：</b>六条里有三条（写路径收口、交接传结构、中断分级）其实是同一个基础设施的三个面：一个知道“谁在写什么、谁读过什么、现在是哪个版本”的协调层。先建这一层，其余几条就只是策略配置。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="open">
+  <h2><span class="n">11</span>还没答案的问题</h2>
+  <ul><li><b>编排器的“何时停止”：</b>没有方法显式训练。</li><li><b>消息级的信用分配：</b>反事实信用分配几乎空白。</li><li><b>长轨迹评估：</b>学术评估多在 10 到 100 步，生产里可能上千步。</li><li><b>运行时：</b>异步、可中断的 agent 运行时工程实践多，系统性论文少。</li></ul><p>整理页认为，这些都还没有成熟答案，也是做内部平台时容易形成差异化的地方。</p><div class="mine"><b>Miko 解读：</b>“何时停止”对生产系统的意义可能比对论文更大：一个不会停的编排器，成本是无上限的。在没有训练好的停止策略之前，平台层至少要给每个编排任务设预算上限和进度检查点。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="caveats">
+  <h2><span class="n">12</span>要打折看的数字</h2>
+  <ul><li>X 评论：21 条回复只看到 2 条，引用转发需要登录，评论区的整体倾向无法判断。</li><li>Kimi 的 4.5 倍提速、300 个子 Agent、BrowseComp 15.9% 到 33.3%，都是厂商自报，没有独立复现。</li><li>Anthropic 的 90.2% 是内部评测，15 倍 token 是相对普通聊天，不是相对单 Agent。</li><li>PACE 用的是偏小的模型和挑选过的样本，作者自己也提醒外推要谨慎。</li><li>并发控制方向列出的 SAFEFLOW 等几篇论文只看了搜索结果里的标题，没有读正文。</li><li>搜索中还看到 jxnl.co、Simon Willison、VentureBeat 等评论文章，没有逐篇打开，所以没写进正文。</li></ul><p><b>整理页打开读过的来源：</b><a href="https://x.com/ErwinWu000/status/2132495996567572641">Erwin 原帖</a>、<a href="https://cognition.com/blog/dont-build-multi-agents">Cognition 2025.6</a>、<a href="https://cognition.com/blog/multi-agents-working">Cognition 2026.4</a>、<a href="https://www.anthropic.com/engineering/multi-agent-research-system">Anthropic 研究系统</a>、<a href="https://www.langchain.com/blog/how-and-when-to-build-multi-agent-systems">LangChain</a>、<a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf">OpenAI 实践指南</a>、<a href="https://code.claude.com/docs/en/agent-teams">Claude Code agent teams</a>、<a href="https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/">Google Research</a>、<a href="https://www.kimi.com/en/help/agent/agent-swarm">Kimi Agent Swarm</a>，以及第 5 到 7 节列出的论文。</p><div class="mine"><b>Miko 解读：</b>这份整理本身做得比较克制：凡是厂商自报、内部评测、只看了标题的，都标出来了。本页沿用这些标注，没有加新数字；页上数字未再逐一回到原文核对。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="use">
+  <h2>对做 agent 基础设施的人</h2>
+  <ul><li><b>注册与发现：</b>新 agent 注册时写明模型、工具和权限、可否并行；三项都和已有 agent 相同的，审核时合并回去。</li><li><b>会话存储：</b>子 agent 交回的是类型化结果，附读集和状态版本，存成事件；主会话据此判断结论是否过期。</li><li><b>工具层：</b>写外部状态只走一个网关，在网关上做锁、租约、幂等键和提交前版本校验。</li><li><b>上下文管理：</b>子 agent 当一次性的干净上下文用；默认的第二个 agent 是干净上下文审查。</li><li><b>评估：</b>内部比较一律用同等 token、允许采样的单 agent 做基线，同时报准确率、token 和延迟；多 agent 投票时让投票者互相看不到答案。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：《多智能体 vs 单 Agent：评论、业界观点与研究趋势》，Miko 研究整理，2026-12-14，接 <a href="https://x.com/ErwinWu000/status/2132495996567572641">Erwin（@ErwinWu000）的 X 长文</a>。长图为 Miko 精读重绘；各节数字与观点出自整理页所引的 Cognition、Anthropic、LangChain、OpenAI、Google Research、Kimi、Claude Code 文档和 arXiv 论文，版权归各自作者。Erwin 长文的一图读懂见 这里。</p>
+</footer>
+</div>
+</body>
+</html>

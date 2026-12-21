@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-16-letta-swarm-harness",
+  "section": "agents",
+  "act": "read",
+  "type": "blog",
+  "title": "Swarm Harnesses",
+  "url": "https://www.letta.com/blog/swarm-harness/",
+  "source": "Letta Blog",
+  "topic": "多智能体",
+  "summary": "Letta 认为多 agent 集群能横向扩展上下文：几个 worker 并行、各自有新的上下文，通过基于 git 的共享记忆和互发消息协作。压缩是纵向扩展，集群是横向扩展。",
+  "insights": [
+    "在 vLLM 解码优化测试里跑 6 小时，按 Letta 自己的数字：单个 Opus 提升 3.7%，4 个 worker 的 Opus 集群提升 7.7%，Opus 加 Gemini 的混合集群提升 11.5%。",
+    "每条曲线只跑了一次，没有报告方差，也没给成本；集群的前期成本和协调开销比单 agent 高。",
+    "还没定的设计问题：worker 用新上下文还是分叉、记忆怎么共享、怎么通信、学习循环怎么接进来。"
+  ],
+  "tags": [
+    "multi-agent",
+    "agent-harness",
+    "context-engineering",
+    "agent-memory"
+  ],
+  "keywords": [
+    "letta",
+    "swarm",
+    "vllm",
+    "parallel-agents"
+  ],
+  "sharedAt": "2026-12-16",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-16-letta-swarm-harness/"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "2026-12-12-openai-persistent-reasoning",
+  "section": "inference",
+  "act": "read",
+  "type": "link",
+  "title": "Persistent reasoning（OpenAI API 指南）",
+  "url": "https://developers.openai.com/api/docs/guides/persistent-reasoning",
+  "source": "OpenAI 开发者文档",
+  "topic": "长时推理",
+  "summary": "Responses API 的测试版功能：给模型一个长期目标，让它在多次工具调用之间持续推理，单个任务最长可以做 24 小时。",
+  "insights": [
+    "打开方式是设 24 小时截止时间并带上内置的 clock 工具，不能同时设固定的推理强度",
+    "截止时间只在新一轮用户输入或显式的配置更新时续期，上下文压缩不会延长",
+    "用量和成本可能明显变高，文档建议和固定推理强度对比后再用",
+    "暂不支持 Conversations API、truncation 参数和多智能体"
+  ],
+  "tags": [
+    "orchestration",
+    "inference"
+  ],
+  "keywords": [
+    "long-running-reasoning",
+    "responses-api",
+    "openai"
+  ],
+  "sharedAt": "2026-12-12"
+}

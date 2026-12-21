@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 Claude Science 搬进 Claude</title>
+<meta name="claude:search" content="一张长图解读 Claude 官网 2026-12-15 的产品更新《Making Claude Science easier to use and share》：Claude Science 从独立 app 并入 Claude 网页版和桌面版，保留检索科学数据库、在自己的计算集群上跑长时间分析和 GPU 任务、把原始数据变成附代码的可复现图表；Team 和 Enterprise 可分享给同事接力，长任务可在别的电脑或手机上查看；天体物理、化学、物理三个厂商案例；旧 app 停用时间；旧工作怎么迁移；如何开通；生命科学插件和验证计划；对 agent 基础设施的启发和存疑点。点图上每一块跳到下方中文要点。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>Claude Science 搬进 Claude：更好用，也能分享</h1>
+  <p>Anthropic · claude.com 产品更新 · 2026-12-15 · <a href="https://claude.com/resources/articles/claude-science-easier-to-use-and-share">原文</a> · 中文要点</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="7016" alt="一图读懂 Claude Science 并入 Claude。依次是：一句话结论和三块核心能力；能力如何接在一起；搬进来多了什么和三个厂商案例；旧 app 的停用时间线；旧工作怎么迁移；如何开通和生命科学；数据放在哪里；Miko 读到的设计信号和存疑点；对 agent 基础设施的启发。">
+  <a href="#core" style="left:5.56%;top:9.75%;width:88.89%;height:8.21%"><span>core</span></a>
+  <a href="#caps" style="left:5.56%;top:18.98%;width:88.89%;height:17.29%"><span>caps</span></a>
+  <a href="#gains" style="left:5.56%;top:37.30%;width:43.52%;height:8.04%"><span>gains</span></a>
+  <a href="#cases" style="left:50.93%;top:37.30%;width:43.52%;height:8.04%"><span>cases</span></a>
+  <a href="#timeline" style="left:5.56%;top:46.36%;width:88.89%;height:7.60%"><span>timeline</span></a>
+  <a href="#migrate" style="left:5.56%;top:54.99%;width:88.89%;height:7.60%"><span>migrate</span></a>
+  <a href="#enable" style="left:5.56%;top:63.62%;width:43.52%;height:8.04%"><span>enable</span></a>
+  <a href="#life" style="left:50.93%;top:63.62%;width:43.52%;height:8.04%"><span>life</span></a>
+  <a href="#state" style="left:5.56%;top:72.69%;width:88.89%;height:8.95%"><span>state</span></a>
+  <a href="#signals" style="left:5.56%;top:82.66%;width:43.52%;height:7.90%"><span>signals</span></a>
+  <a href="#caveat" style="left:50.93%;top:82.66%;width:43.52%;height:7.90%"><span>caveat</span></a>
+  <a href="#use" style="left:5.56%;top:91.59%;width:88.89%;height:4.56%"><span>use</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#caps">2 能力</a><a href="#gains">3 新变化</a><a href="#cases">4 案例</a><a href="#timeline">5 时间线</a><a href="#migrate">6 迁移</a><a href="#enable">7 开通</a><a href="#life">8 生命科学</a><a href="#state">9 数据归属</a><a href="#signals">10 设计信号</a><a href="#caveat">11 存疑</a><a href="#use">怎么用</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>不再是单独的 app</h2>
+  <p>这是 Claude 官网 2026 年 12 月 15 日的一篇产品更新（约 4 分钟阅读）。要点只有一句：Claude Science 从独立 app 搬进 Claude 网页版和桌面版，核心功能一起带过来。</p><div class="quote">Claude Science is moving from a standalone app into Claude on web and desktop, and its core features come with it.</div><p>核心能力有三块：</p><ul><li><b>检索科学数据库。</b></li><li><b>在你自己的计算集群上跑长时间分析和 GPU 任务</b>（原文是 hours-long analyses，几个小时的分析）。</li><li><b>把原始数据变成可复现的图表：</b>每张图都附带生成它的代码，所以“你是怎么得出这个结果的”可以被复查。这就是文章说的“可复现”。</li></ul><div class="box">原文没有配图，下面的图都是 Miko 根据文字重画的示意。</div><div class="mine"><b>Miko 解读：</b>这次更新的重点不在新能力，而在“放到哪里”：从一个独立安装的工具，变成通用助手里的一种工作方式。好处是科研工作可以和其他项目、工具放在一起；代价是旧 app 留在本机的数据要自己搬（见第 6 节）。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="caps">
+  <h2><span class="n">2</span>能力怎么接在一起</h2>
+  <p>按原文的描述，一次典型的使用是：研究者在 Claude 里提出需求，Claude 去检索科学数据库，把长时间的分析和 GPU 任务放到研究者自己的计算集群上跑，最后把原始数据变成图表，并附上生成图表的代码。</p><ul><li>“自己的集群”意味着算力和数据留在研究机构自己的机器上，Claude 负责编排和写代码。</li><li>图附代码，读者可以检查方法，也可以重新运行。</li></ul><div class="mine"><b>Miko 解读：</b>这是一个典型的“agent 在别人家的机器上干长活”的形态：编排在云端，执行在用户的基础设施上，产出带上可复查的轨迹。原文没有讲连接集群的具体机制（认证、调度、网络），只说迁移后需要重新配置。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="gains">
+  <h2><span class="n">3</span>搬进来多了什么</h2>
+  <ul><li><b>分享接力：</b>Team 和 Enterprise 计划下，可以把工作分享给同事，让对方从你停下的地方接着做。</li><li><b>不用另装软件：</b>网页版和桌面版里直接用。</li><li><b>换设备看进度：</b>设置好之后，跑了几个小时的分析可以在另一台电脑或 Claude 手机 app 上查看。</li><li><b>继续加功能：</b>官方说会持续加入专为科学研究做的新能力。</li></ul><div class="mine"><b>Miko 解读：</b>原文只说“同事可以接着做”，没有说分享时带走哪些东西（对话、文件、项目记忆、集群连接）、权限怎么分、能不能只读。这些恰恰是接力能不能真用起来的关键。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="cases">
+  <h2><span class="n">4</span>三个案例（厂商自述）</h2>
+  <p>文章列了 Claude Science 在三个学科里的使用：</p><div class="scroll"><table class="stack"><thead><tr><th>学科</th><th>做了什么</th><th>原文给的数字</th></tr></thead><tbody><tr><td>天体物理</td><td>把多份各只覆盖部分天区的巡天数据合并、校准，做出第一张全天紫外图，并预测了从未被观测过的那部分天区</td><td>未观测部分约占三分之一；用时几天，人工要几周</td></tr><tr><td>化学</td><td>处理并解读一份常规质检样品的原始数据文件，结果与实验室自己的处理一致</td><td>不到 25 分钟；纯度 96.4%，实验室 96.33%</td></tr><tr><td>物理</td><td>从一个简单提示出发，算出九圈（nine-loop）散射振幅</td><td>比此前纪录多一圈；由参与创下旧纪录的一位物理学家验证</td></tr></tbody></table></div><div class="mine"><b>Miko 解读：</b>三个案例都是厂商自述，原文只给结论、各自链到单独的文章（这里没有打开核对）。化学案例只是一个样品的对比，说明不了整体准确率；“几天对几周”“25 分钟”没给对照条件和用了多少算力。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="timeline">
+  <h2><span class="n">5</span>旧 app 什么时候停</h2>
+  <p>原文说，本月早些时候已经通知过 app 用户和管理员：</p><ul><li><b>Pro、Max、Ultra、Team：</b>独立 Claude Science app 可用到 2026 年 12 月 16 日。</li><li><b>Enterprise：</b>可用到 2027 年 1 月 8 日。</li></ul><p>Claude Science 仍是 beta，包含在付费计划里，价格不变。</p><div class="mine"><b>Miko 解读：</b>文章发布于 12 月 15 日，离非 Enterprise 计划的停用只差一天，所以真正的通知是在更早的邮件里。Enterprise 多给了三周多，大概是留给管理员放行迁移和重配集群的时间（这是 Miko 的猜测，原文没说原因）。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="migrate">
+  <h2><span class="n">6</span>旧工作怎么搬</h2>
+  <ul><li><b>不会被删：</b>app 停用后，你在 Claude Science app 里的工作不会被删除。</li><li><b>也不会自动搬：</b>这些工作保存在安装 app 的电脑或服务器上，不在 Claude 账号里，所以 Anthropic 没法替你自动迁移。</li><li><b>怎么搬：</b>在当初使用 app 的那台电脑上，打开 Claude 提供的迁移页面，把项目、对话、文件和项目记忆（project memory）搬进 Claude。</li><li><b>谁能搬：</b>Pro、Max、Ultra 随时可以搬；Team 和 Enterprise 可能要管理员先允许。</li><li><b>要重做的：</b>如果连接过实验室机器或集群，需要重新配置。</li></ul><div class="mine"><b>Miko 解读：</b>文章说不会删除，但没说本机数据之后能保留多久、迁移入口开放多久。如果手上有旧工作，越早在原机器上迁越稳。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="enable">
+  <h2><span class="n">7</span>怎么开通</h2>
+  <ul><li><b>Pro、Max、Ultra：</b>在 Claude 的 Science 设置页自己打开。</li><li><b>Team、Enterprise：</b>先由 owner 在组织设置里打开；管理员可能还要允许连接实验室的计算机；之后成员再自己打开。如果组织里还看不到，原文让人去看 FAQ。</li></ul><div class="mine"><b>Miko 解读：</b>“owner 开功能、管理员放行连接、成员自己启用”是一个三步的权限链。企业里的 agent 能力上线，往往都会走成这种形状：能力本身、对外部系统的连接、个人启用，分别由不同角色控制。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="life">
+  <h2><span class="n">8</span>生命科学</h2>
+  <ul><li>加上生命科学插件，可以把 Claude 连到 PubMed、UniProt、GEO 等数据库。</li><li>做生物研究的机构可以申请 Life Sciences Verification Program。按原文的说法，这个计划会调整 Claude 使用的安全限制，让这些团队能做更广的工作。</li></ul><div class="mine"><b>Miko 解读：</b>按领域分插件接数据库，再按机构身份调整限制，等于把“谁能发现和使用哪些能力”做成了两条独立的轴：一条是能力目录（插件），一条是身份与资质（验证计划）。原文没有说调整了哪些限制。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="state">
+  <h2><span class="n">9</span>状态放在哪里</h2>
+  <p>这一节是 Miko 的归纳，不是原文的结构。把文中提到的东西按“存在哪里”分三层：</p><ul><li><b>Claude 账号：</b>搬进 Claude 之后的项目、对话、文件、项目记忆，跟着人走，可以换设备、可以分享。</li><li><b>本机：</b>旧 app 的工作，存在安装它的电脑或服务器上，只能由用户在原机器上手动迁。</li><li><b>实验室机器 / 集群：</b>连接配置没有跟着工作一起打包，迁移后要重新配。</li></ul><div class="mine"><b>Miko 解读：</b>搬家的两处麻烦，都出在“不在账号里”的那两层。这很直观地说明了把会话、记忆和项目状态放在服务端存储里的价值：换端、分享、接力都靠它。工具连接的配置能不能随项目一起迁，也值得在设计时就考虑。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="signals">
+  <h2><span class="n">10</span>Miko 读到的设计信号</h2>
+  <ul><li><b>分享接力 = 上下文交接：</b>“同事从你停下的地方接着做”本质上是会话和上下文的移交，要把项目记忆、文件、工具连接和权限一起打包。</li><li><b>长任务要能从任意端查看：</b>在自己的集群上跑几个小时、再从手机看进度，要求任务状态持久化，并能被另一个客户端订阅。</li><li><b>结论绑定执行轨迹：</b>每张图附生成代码，相当于把 agent 的结论和它的执行过程绑在一起，便于复查和审计。</li><li><b>分层放行：</b>插件按领域接数据库，加上 owner 开启、管理员放行连接，是能力注册表里“谁能发现、谁能用”的一个现成参照。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="caveat">
+  <h2><span class="n">11</span>要打折看的地方</h2>
+  <ul><li>三个科研案例都是厂商自述，原文只给结论；这里没有核对对应的研究文章，方法、样本和人工参与程度都不清楚。</li><li>化学案例 96.4% 对 96.33% 只是一个样品的对比。</li><li>“几天对几周”“25 分钟”没有给出对照条件和计算资源。</li><li>九圈散射振幅由一位参与旧纪录的物理学家验证，没有说明是否经过正式同行评审。</li><li>分享功能的范围、权限和数据隔离没有说明。</li><li>旧 app 数据存在本机，文章说不会删除，但没说之后能保留多久。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="use">
+  <h2>对做 agent 基础设施的人</h2>
+  <ul><li><b>会话存储：</b>项目、对话和记忆放在账号或服务端，不放在某台机器上，换端和分享才不用“搬家”。</li><li><b>长任务：</b>把“任务状态可从任意端查看”当成默认要求，任务进度要持久化、可订阅。</li><li><b>上下文交接：</b>多人或多 agent 接力时，记忆、文件、工具连接和权限要一起打包移交。</li><li><b>能力注册与发现：</b>能力目录按领域组织，再叠加组织级开关、连接放行和资质验证，分层决定谁能发现、谁能用。</li><li><b>可审计产出：</b>agent 给出的分析结论附上查询和代码，方便复查。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://claude.com/resources/articles/claude-science-easier-to-use-and-share">《Making Claude Science easier to use and share》</a>，Claude 官网（claude.com）产品更新，2026-12-15。长图为 Miko 精读重绘，不是官方图；原文没有配图。</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+{
+  "id": "memory",
+  "name": "记忆与上下文",
+  "world": "记忆书林",
+  "color": "#3f9e57",
+  "art": "reading",
+  "links": [
+    "agents",
+    "ai"
+  ],
+  "blurb": "智能体怎么记住事情：对话存储、上下文的选择、压缩和传递。",
+  "log": "这里的树叶都是记忆。Michi 在树下读到天黑，Koko 帮忙把读过的页夹上书签。",
+  "order": 3,
+  "overview": {
+    "path": {
+      "intro": [
+        {
+          "id": "2026-12-14-agent-memory-dreaming",
+          "why": "中文精读，讲透记忆为什么要“做梦”"
+        },
+        {
+          "id": "2026-01-07-cursor-dynamic-context",
+          "why": "按需找上下文，而不是全塞进去"
+        }
+      ],
+      "advanced": [
+        {
+          "id": "2026-12-11-agent-context-engineering",
+          "why": "上下文管理的每一步都有实验数据"
+        },
+        {
+          "id": "2026-12-16-context-compaction",
+          "why": "怎么压缩上下文才不破坏 KV 缓存"
+        },
+        {
+          "id": "2025-10-12-ace",
+          "why": "把上下文当成会演化的手册"
+        }
+      ],
+      "frontier": [
+        {
+          "id": "2025-10-13-reasoningbank",
+          "why": "从成功和失败里提炼可复用的策略"
+        },
+        {
+          "id": "2026-12-10-sleep-time-compute",
+          "why": "利用空闲时间预先整理记忆"
+        },
+        {
+          "id": "2026-12-16-agent-memory-reading-list",
+          "why": "5 篇记忆好文，按怎么记、怎么查、怎么管串起来"
+        }
+      ]
+    },
+    "questions": [
+      "记忆什么时候该作废？谁来决定？",
+      "多个 agent 共享记忆时怎么避免互相污染？"
+    ]
+  }
+}

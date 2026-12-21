@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂｜MiniMax 的 Harness 效率</title>
+<meta name="claude:search" content="MiniMax 论文长图：三本账、同模型八 Harness、程序化调用、工具检索、人类注意力、复用与非劣效验证。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>MiniMax 的 Harness 效率</h1>
+  <p>MiniMax Code · arXiv v1 · 2026-12-08 · <a href="https://arxiv.org/html/2612.13801v1">原文</a> · <a href="https://arxiv.org/pdf/2612.13801">论文 PDF</a> · 回双篇比较</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="5404" alt="MiniMax 论文长图：三本账、同模型八 Harness、程序化调用、工具检索、人类注意力、复用与非劣效验证。">
+  <a href="#thesis" style="left:5.56%;top:12.66%;width:88.89%;height:10.65%"><span>一句话：省钱不能靠降质</span></a>
+  <a href="#evidence" style="left:5.56%;top:24.64%;width:88.89%;height:7.25%"><span>固定模型，换八套 Harness</span></a>
+  <a href="#example" style="left:5.56%;top:33.23%;width:88.89%;height:9.02%"><span>例子：每轮重读都要记账</span></a>
+  <a href="#token" style="left:5.56%;top:43.58%;width:88.89%;height:10.49%"><span>Token：三处减法</span></a>
+  <a href="#attention" style="left:5.56%;top:55.41%;width:88.89%;height:9.02%"><span>注意力：别把账转给人</span></a>
+  <a href="#leverage" style="left:5.56%;top:65.76%;width:88.89%;height:11.62%"><span>复用：先找到回本点</span></a>
+  <a href="#quality" style="left:5.56%;top:78.72%;width:88.89%;height:9.02%"><span>质量：先写门槛再看结果</span></a>
+  <a href="#takeaway" style="left:5.56%;top:89.07%;width:88.89%;height:5.92%"><span>Miko：按通过的交付付账</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#thesis">1 一句话：省钱不能靠降质</a><a href="#evidence">2 固定模型，换八套 Harness</a><a href="#example">3 例子：每轮重读都要记账</a><a href="#token">4 Token：三处减法</a><a href="#attention">5 注意力：别把账转给人</a><a href="#leverage">6 复用：先找到回本点</a><a href="#quality">7 质量：先写门槛再看结果</a><a href="#takeaway">8 Miko：按通过的交付付账</a></nav>
+
+<section id="thesis">
+  <h2><span class="n">1</span>一句话：省钱不能靠降质</h2>
+  <p>报告把 Token Efficiency（计算用量）、Attention Efficiency（人类注意力）、Leverage Efficiency（能力复用）分开，不把 token 与分钟硬加在一起。质量门槛约束的是最终交付，而非单纯多做了多少步。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="evidence">
+  <h2><span class="n">2</span>固定模型，换八套 Harness</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>Table 15：Claude Code 48.23M/题、58.18%；MiniMax 20.68M/题、57.59%；Codex 21.31M/题、56.90%。换算 Claude Code → MiniMax 原始 −57.1%、加权 −55.1%。同一 M4 和各自默认设置；单次快照，MiniMax 和 pi 各一未完题，质量按 229 题而 token 按 230 个指派任务分母。不要读成各产品原生模型竞赛。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="example">
+  <h2><span class="n">3</span>例子：每轮重读都要记账</h2>
+  <p>沿用学习站断链：逐条问模型和用程序一次读完都做同一组检查。后者不把正常条目的原始正文搬回模型，只回传失败条目与证据引用。可审计的原始结果仍留在环境，避免为了省成本丢证据。此例不是论文实测。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="token">
+  <h2><span class="n">4</span>Token：三处减法</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>Tool Search（工具检索）减少不用的 schema；PTC（程序化工具调用）把确定的循环放进执行层；Prefix Cache（前缀缓存）依赖前缀稳定。不要把三个收益相加，也不要以为所有模型都受益相同。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="attention">
+  <h2><span class="n">5</span>注意力：别把账转给人</h2>
+  <p>强协调者理解需求、安排分工和收尾，低成本工作者执行窄任务。论文第 4 节使用模拟用户和边界文字折算注意力；它能提供相对信号，不是人确实省了多少分钟。Miko 要记录真实插手、确认和返工时间。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="leverage">
+  <h2><span class="n">6</span>复用：先找到回本点</h2>
+  <p>若构建成本 B、累计维护 M，每次净省 Δ，固定维护口径下至少要达到 (B+M)/Δ 才持平。常驻工具描述对没用它的任务照收税，不能只看调用时省多少。使用成本必须同单位记账。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="quality">
+  <h2><span class="n">7</span>质量：先写门槛再看结果</h2>
+  <p>MiniMax 减 Claude Code 的质量点估计 −0.59 个百分点，配对 bootstrap 95% 区间 [−3.65,+2.46]。不能据此宣称等效；§6.5 未预注册 non-inferiority margin（非劣效门槛）。只有另外的 Tool Search 套件与 79 题发布门槛事先固定了门槛。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="takeaway">
+  <h2><span class="n">8</span>Miko：按通过的交付付账</h2>
+  <div class="mine">先对比逐条调用、批量调用、批量加短回执。锁定模型版本、预算、验证角色与失败样例。把新增假成功、越权、丢证据当硬失败；否则才比较每件被独立接受的交付的 token、耗时和真人干预。尚未运行。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>图为 Miko 原创解读。<a href="https://arxiv.org/html/2612.13801v1">原作及图表</a>。保留数据口径、限制和出处。</p>
+</footer>
+</div>
+</body>
+</html>

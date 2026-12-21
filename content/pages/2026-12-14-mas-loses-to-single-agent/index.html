@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂：为什么你的多智能体系统输给单个 Agent</title>
+<meta name="claude:search" content="一张长图解读 Erwin 的 X 长文《Why Your Multi-Agent System Loses to a Single Agent?》：MAS 四个层级，80% 停在 L1；同模型拆角色丢 KV cache、交接是有损压缩；拆分前的三个条件（异构模型、权限或上下文隔离、真正并行）；自然语言是差的通信协议（信息孤岛、零价值闲聊、被平均掉）；推理延迟放大过期读、更新丢失、写写竞争、死锁；工作流冲突靠治理，外部资源冲突靠工具网关的锁、租约、幂等键；回合制执行、KV cache 死亡螺旋；Read Set 事件中断、硬软中断、乐观并发与激进干预；并发机制速查表。点图上每一块跳到下方中文要点和原文配图。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>为什么你的多智能体系统输给单个 Agent？</h1>
+  <p>Erwin（@ErwinWu000） · X 长文 · 2026-12-14 · <a href="https://x.com/ErwinWu000/status/2132495996567572641">原文</a> · 中文要点</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="7326" alt="一图读懂 Erwin 长文。依次是：多数 MAS 只是更贵的单 Agent；MAS 四个层级，80% 停在 L1；L1 为什么烧钱和拆分前的三个条件；自由聊天的三种失败和数字；推理延迟放大并发问题；两类冲突与解法；回合制和 KV cache 死亡螺旋；事件驱动的分级中断；乐观并发与激进干预、并发机制速查；对做 agent 基础设施的人的用法。">
+  <a href="#core" style="left:5.56%;top:9.34%;width:88.89%;height:7.86%"><span>core</span></a>
+  <a href="#levels" style="left:5.56%;top:18.18%;width:88.89%;height:10.21%"><span>levels</span></a>
+  <a href="#burn" style="left:5.56%;top:29.37%;width:43.52%;height:7.56%"><span>burn</span></a>
+  <a href="#gate" style="left:50.93%;top:29.37%;width:43.52%;height:7.56%"><span>gate</span></a>
+  <a href="#chat" style="left:5.56%;top:37.91%;width:88.89%;height:6.01%"><span>chat</span></a>
+  <a href="#latency" style="left:5.56%;top:44.90%;width:88.89%;height:6.65%"><span>latency</span></a>
+  <a href="#conflict" style="left:5.56%;top:52.54%;width:88.89%;height:12.15%"><span>conflict</span></a>
+  <a href="#spiral" style="left:5.56%;top:65.67%;width:88.89%;height:7.03%"><span>spiral</span></a>
+  <a href="#runtime" style="left:5.56%;top:73.68%;width:88.89%;height:7.28%"><span>runtime</span></a>
+  <a href="#occ" style="left:5.56%;top:81.95%;width:43.52%;height:9.01%"><span>occ</span></a>
+  <a href="#prims" style="left:50.93%;top:81.95%;width:43.52%;height:9.01%"><span>prims</span></a>
+  <a href="#use" style="left:5.56%;top:91.94%;width:88.89%;height:4.37%"><span>use</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#levels">2 层级</a><a href="#burn">3 烧钱</a><a href="#gate">4 三道门</a><a href="#chat">5 通信</a><a href="#latency">6 延迟</a><a href="#conflict">7 冲突</a><a href="#spiral">8 回合制</a><a href="#runtime">9 中断</a><a href="#occ">10 纠正时机</a><a href="#prims">11 速查</a><a href="#use">怎么用</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>先做减法，再谈多 Agent</h2>
+  <p>作者开门见山：很多人花几周搭的多智能体系统（MAS），换成一个单 Agent 会跑得更快、更省，效果也不差；拆开以后得到的不是更好的结果，而是成倍的 token 成本和一堆新故障。作者说这是自己写完两篇“从零搭多 Agent 编排器”的教程、并在真实项目里跑过之后才吃到的教训。</p><p>他引用 UC Berkeley 的 MAST 研究：2025 年初 7 个主流 MAS 框架的失败率在 41% 到 86% 以上；到 2026 年基座模型强了很多，多 Agent 协作还是按同样的方式出错。读了 @chengyongru 的两篇笔记后他想通了一句话：</p><div class="quote">These "mysterious" AI failures are just classic software engineering, database, and OS problems in disguise.</div><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>这篇的价值不在“反对多 Agent”，而在换了一个看问题的坐标系：把多 Agent 的玄学故障翻译回数据库和操作系统教科书里的老问题。这样一来，解法也就不是更好的 prompt，而是锁、版本号、中断这些可以写进运行时、可以测试的机制。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="levels">
+  <h2><span class="n">2</span>MAS 的四个层级</h2>
+  <p>作者先把常被混为一谈的“多 Agent”分成四层：</p><div class="scroll"><table class="stack"><thead><tr><th>层级</th><th>类型</th><th>形态</th><th>本质</th></tr></thead><tbody><tr><td>L1</td><td>多 Prompt 工作流</td><td>同一个基座模型扮演 Planner / Coder / Reviewer</td><td>Prompt 编排</td></tr><tr><td>L2</td><td>中心化调度的专家</td><td>一个调度器动态调用不同模型、工具或子 Agent</td><td>异构能力路由</td></tr><tr><td>L3</td><td>分布式协作系统</td><td>每个 Agent 持有不同的私有信息、状态或权限</td><td>分布式协调</td></tr><tr><td>L4</td><td>开放 Agent 生态</td><td>成员、目标、激励都在动态变化</td><td>开放式博弈</td></tr></tbody></table></div><p>按作者的归类，各家 harness 自带的 agent teams 属于 L2，T3、Orca 这类编排器属于 L3。他说市面上 80% 的“多智能体框架”停在 L1：给同一个模型套几个角色人设，来回传消息。</p><div class="box"><b>要打折看：</b>“80%”是作者自己的判断，文中没有出处。</div><div class="mine"><b>Miko 解读：</b>这个分层对 agent 注册与发现很有用：L1 的“角色”其实不需要注册成独立 agent，它们只是同一个 agent 的不同 prompt；值得进注册表的是 L2 以上真正有不同模型、工具或权限边界的能力单元。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="burn">
+  <h2><span class="n">3</span>L1 为什么在烧钱</h2>
+  <ul><li><b>丢掉 KV cache 复用：</b>同一个基座模型上拆成多个角色，一个单 Agent 用多轮上下文就能达到相当的准确率，还能一直命中前缀缓存；拆开只会更慢更贵（作者引用 OneFlow，arXiv 2601.12307）。</li><li><b>传消息的额外 token：</b>把单 Agent 和 MAS 的思考 token 预算拉平后，单 Agent 全面持平或胜过 MAS（作者引用 Tran &amp; Kiela，arXiv 2604.02460）。作者的话是“信息论已有定论”，每一次“总结后交接”都是有损压缩。</li></ul><div class="box"><b>范围：</b>中文要点页核对过论文页面：Tran &amp; Kiela 的结论限于多跳推理任务，“信息论”对应论文里基于数据处理不等式的论证；OneFlow 针对同构工作流，摘要没给具体成本数字。</div><div class="mine"><b>Miko 解读：</b>对会话存储（conversation store）来说，这一条很具体：一个连续的会话历史本身就是最便宜的“共享内存”。每拆出一个角色，就要多一次摘要、多一份上下文、多一次缓存未命中。拆之前先问：这个边界是信息隔离需要，还是只是写 prompt 时图方便？</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="gate">
+  <h2><span class="n">4</span>拆分前过三道门</h2>
+  <p>作者给的判断：至少满足下面一条，才考虑多 Agent。</p><ol><li><b>需要异构基座模型：</b>不同阶段确实要用不同模型的长处（不同模型本来也共享不了 KV cache）。</li><li><b>需要隔离权限、工具或上下文：</b>不同角色对应不同信任边界或私有数据，比如只读的 Reviewer 和可写的 Builder，不能放在同一个窗口里。</li><li><b>需要并行：</b>真实环境要求同时推进多条互不阻塞的执行路径。</li></ol><p>三条都不满足，就去打磨单 Agent。即使真的需要 MAS，也守一条底线：</p><div class="quote">Any responsibility that the scheduler can split cleanly in planning should NOT be left for models to improvise at runtime.</div><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>这三道门可以直接变成 agent 注册表里的字段：注册一个新 agent 时写明它用哪个模型、拿哪些工具和权限、能否和谁并行。三项都和已有 agent 一样的，审核时就该被合并回去。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="chat">
+  <h2><span class="n">5</span>自由聊天为什么不行</h2>
+  <p>进入 L2、L3，单 Agent 确实做不了，但马上会遇到三个结构性问题，第一个就是通信。人靠说话协作，是因为大脑没法共享内存；把这个习惯照搬给 Agent、让它们在群里自由聊，作者说会稳定出三种毛病：</p><ul><li><b>信息孤岛：</b>Agent 会主动发消息、甚至把碎片都收齐了，还是拼不出正确的分布式计算结果；规模一大，复杂任务成功率掉到 0%（引用 SILO-BENCH）。</li><li><b>零价值闲聊：</b>共享环境的对照实验里，允许对话让动作冲突减少 40% 到 83%，但最终成功率反而比默默干活更低（引用 Dongre &amp; Hakkani-Tür）。步数和上下文都花在“我去挪桌子 / 收到 / 确定吗 / 确定”上。</li><li><b>被平均掉：</b>自由讨论的团队可能比单个专家差 41%，人越多掉得越多；即使明确告诉大家谁是专家，模型还是会把正确方案和差队友的意见“取平均”（引用 Multi-Agent Teams Hold Experts Back）。唯一的好处是恶意节点的影响也被稀释了。</li></ul><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>有人想跳过自然语言、直接传 embedding。作者认为也不行：同一模型之间传 hidden state，不如直接用单 Agent 复用 KV cache；异构模型之间对齐 hidden state，等于桥接两个向量空间，又绕回跨空间的语义翻译。所以他的结论是“让模型少说话”，用显式、结构化的协议，也就是带版本的状态更新、强类型 schema 和事件日志，替代群聊式的寒暄。</p><div class="box"><b>引用核对（来自中文要点页）：</b>MAST 的 41%–86.7% 对得上；SILO-BENCH 摘要说会交换信息却拼不出答案，但摘要里没有“0%”；40–83 原文是百分点，不是百分比；41% 是“最多 41.1%”，限 ML 基准，“人越多越差”原文是妥协倾向随规模增长。</div><div class="mine"><b>Miko 解读：</b>放到 conversation store 的设计上：Agent 之间的“对话”不应该是一串自由文本消息，而应该是事件日志里带类型、带版本号的状态变更。存下来的是“谁在哪个版本上把什么字段改成了什么”，这样才能回放、比对和判断过期。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="latency">
+  <h2><span class="n">6</span>推理延迟把并发问题放大</h2>
+  <p>多个 Agent 同时碰同一份状态，分布式系统的老问题就全来了。作者举例：连让多个 Agent 协作给数字排序，都会因状态不一致、重复提交而失败（引用 When 20 Agents Fail to Sort）；同一个模型各自独立推出完全对称的加锁动作，于是撞在同一把锁上（引用 DPBench）。</p><p>他认为根因是数据库和分布式系统里的经典并发问题（引用 Position: MAS Should Prioritize Concurrency Control），而 LLM 的推理延迟把它们放大了几个数量级：传统程序读写间隔是微秒级，一次推理要几十秒到几分钟。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="scroll"><table class="stack"><thead><tr><th>你看到的现象</th><th>底层的并发问题</th></tr></thead><tbody><tr><td>旧任务的迟到回复漏进新一轮</td><td>Stale Read / Stale Commit（读到或提交了过期状态）</td></tr><tr><td>两个 Agent 先后读写同一份配置</td><td>Lost Update（更新丢失）</td></tr><tr><td>两个 Agent 各自认领并处理同一个工单</td><td>Write-Write Race（写写竞争）</td></tr><tr><td>每个 Agent 都独立算出“最优策略”，互相卡住</td><td>Deadlock（对称的锁竞争）</td></tr></tbody></table></div><div class="quote">Rules have to be implemented as executable protocols that verify state versions and ownership.</div><div class="box"><b>要打折看：</b>中文要点页核对过立场论文：stale read、lost update 和推理延迟造成的时间不对称原文都讲了；死锁在原文里是悲观锁的副作用，不是主要分析对象。排序和 DPBench 两处没有核到，按作者说法记录。</div><div class="mine"><b>Miko 解读：</b>“推理时长 = 持锁时长”是这件事最反直觉的地方。传统系统里锁持有毫秒，Agent 一次推理可能持有几分钟，悲观锁很快就会把系统卡死。所以更现实的默认是乐观并发：读时记下版本号，写时校验，失败就重试或重规划。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="conflict">
+  <h2><span class="n">7</span>文件之外的两类冲突</h2>
+  <p>文件写冲突，作者在前作里用 git worktree、容器、契约优先和合并队列解决过。文件之外的冲突，他分成两类，解法完全不同。</p><p><b>1. 工作流与认知冲突</b>（日常最容易忽视）：</p><ul><li><b>契约漂移：</b>Agent A 改了 API 字段，Agent B 用旧字段写完了调用方。</li><li><b>动态重复劳动和活锁：</b>A 顺手重构了共享函数，依赖旧行为的 B 又改回去，两边来回拉锯。</li><li><b>过时的世界模型：</b>A 花 5 分钟推进方案 X，研究 Agent 在第 1 分钟就已经否定了方案 X。</li></ul><p>解法是复用人类软件工程的管理和治理：冻结接口契约、变更通知、清晰的归属边界、合并门禁。不要指望模型自己守纪律。</p><p><b>2. 共享外部资源冲突：</b>文件能复制十份，外部世界只有一个。抢本地端口、共享登录会话（A 刷新 token 把 B 踢下线）、触发不可逆副作用都属于这类。解法是单独抽一层基础设施或工具网关当硬性保障，在那里强制执行锁、租约、幂等键和提交门禁，而不是指望 prompt 去弥补缺失的基础设施。</p><div class="mine"><b>Miko 解读：</b>第二类直接指向一个基础设施组件：所有写外部世界的工具调用都过同一个网关。网关知道每个资源的当前持有者和租约到期时间，每次调用带幂等键，不可逆操作先 prepare、校验、再 commit。这和 MCP 工具层天然重合，是在现有平台上最容易落地的一步。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="spiral">
+  <h2><span class="n">8</span>回合制 + 实时插话 = 死亡螺旋</h2>
+  <p>作者认为当前通用 Agent 最根本的架构弱点是：<b>人是连续感知的，Agent 是回合制的。</b>人在群里打字时看到队友刚发了更准的结论，会删掉草稿（引用 Raft 的文章）；Agent 做不到，它醒来读一份静态快照，进黑盒几十秒，输出结果，再睡回去。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>最直观的补法是实时 steering：外部状态一变，运行时就往上下文里插一条消息纠正它。作者指出两个问题：</p><ul><li><b>注意力抖动：</b>steering 消息太多，模型每轮都重新评估计划，反而影响手头目标的执行。</li><li><b>KV cache 死亡螺旋：</b>中途插消息让前缀缓存失效 → 推理变慢 → 等待期间外部变化堆积 → 插更多 steering 消息。</li></ul><div class="mine"><b>Miko 解读：</b>这是上下文管理里的一个具体张力：想让 agent 知道最新状态，就要改上下文；改了上下文，缓存就丢。可行的折中是把“新消息”只追加在不变前缀之后、并且批量追加（例如只在 checkpoint 时追加一次），而不是随时插进去。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="runtime">
+  <h2><span class="n">9</span>事件驱动 + 分级中断</h2>
+  <p>作者借鉴操作系统和数据库，给出三个运行时方向，前两个是：</p><p><b>1. 事件驱动的中断。</b>不要因每个小事件都打断模型。运行时用事件驱动模型跟踪每个 Agent 当前的 <b>Read Set</b>（读过的文件、引用的接口、依赖的全局结论），只有外部变化命中它的 Read Set 才触发 steering。也不要把别人的完整聊天记录塞进上下文，而是压成简洁的 <b>State Diff</b>，例如：</p><div class="box"><code>[STATE UPDATE] id in /api/user changed from int to string, confirm whether this affects your current changes</code></div><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p><b>2. 分级中断</b>（像 CPU 一样，不是每个变化都值得立刻打断思考）：</p><ul><li><b>硬中断（Abort）：</b>任务被取消，或核心架构前提被推翻，运行时立刻杀掉当前推理流，省下剩余时间和 token。</li><li><b>软中断（Mailbox + Checkpoint）：</b>补充信息或不急的调整放进收件箱，Agent 完成当前小步的 checkpoint 后统一拉取。</li></ul><div class="mine"><b>Miko 解读：</b>Read Set 的前提是运行时知道 agent 读了什么。这要求工具调用记录是结构化的（读了哪个文件哪个版本、调了哪个接口），而不只是一段日志文本。会话存储如果顺手把每一轮的 Read Set 存下来，订阅变更、判断结论是否过期、做事件驱动中断都有了基础。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="occ">
+  <h2><span class="n">10</span>什么时候纠正</h2>
+  <p>第三个方向是纠正时机：在“激进干预”和数据库里的乐观并发控制（OCC）之间取舍。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><ul><li><b>时间短、冲突少、重算便宜</b>（日常大多数工作）：偏乐观，执行中屏蔽所有中断，提交前校验版本。</li><li><b>时间长、冲突多、副作用重</b>（比如大规模改代码）：偏激进，用事件驱动更新加硬中断，因为早停比做完无用功便宜。</li></ul><div class="mine"><b>Miko 解读：</b>这个二分可以做成任务级的配置，而不是全局开关：编排器派任务时按预计时长、冲突概率和副作用打一个标签，运行时据此决定是“静默 + 提交前校验”还是“订阅变更 + 可中止”。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="prims">
+  <h2><span class="n">11</span>并发机制速查</h2>
+  <p>作者说不同协作结构对应的并发原语早已成熟，给了一张速查表：</p><div class="scroll"><table class="stack"><thead><tr><th>协作结构</th><th>建议机制</th></tr></thead><tbody><tr><td>严格的先后顺序</td><td>Sequencer、Ticket（排号）</td></tr><tr><td>依赖关系清晰</td><td>DAG</td></tr><tr><td>冲突少、重算便宜</td><td>OCC（乐观并发控制）</td></tr><tr><td>冲突频繁、资源边界清晰</td><td>Lock、Lease、显式 Ownership</td></tr><tr><td>含不可逆副作用</td><td>Prepare → Validate → Commit Gate</td></tr></tbody></table></div><p>结语里作者说：多智能体开发到了这一步，像项目经理一样写 prompt 已经换不来可靠性；拉开差距的是先砍掉不必要的拆分，再把软件工程流程和并发机制做进 Agent 运行时。以前学的锁、中断、版本校验在 Agent 时代没有过时。下一篇他会从回合制执行出发，讨论伪全双工和真全双工 Agent 的架构。</p><div class="box"><b>出处：</b>作者推荐去试 @chengyongru 的并发冲突在线 Demo（Awesome Agent Concurrency），并说思路来自 @chengyongru 的两篇笔记。这两篇笔记和 Demo 本页没有打开核对。</div><div class="mine"><b>Miko 解读：</b>这张表最有用的读法是倒过来：先看自己的协作结构属于哪一行，再决定编排器要提供哪种原语。多数内部平台其实只需要两样：DAG（派任务）和 OCC（写共享状态），外加一个对不可逆动作的提交门禁。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="use">
+  <h2>对做 agent 基础设施的人</h2>
+  <ul><li><b>拆分（agent 注册与发现）：</b>每新增一个 agent，先过三道门：异构模型、权限或上下文隔离、真正并行。都不是，就合并回主 agent。注册表里记下这三项，便于审核。</li><li><b>通信（会话存储）：</b>Agent 之间不传自由文本，传带版本号、强类型的状态变更，存成事件日志，可回放、可判断过期。</li><li><b>写外部世界（工具层）：</b>所有写操作只走一个工具网关，在那里做锁、租约、幂等键和提交门禁，其余 agent 只读、只提建议。</li><li><b>运行时（上下文管理）：</b>记录每个 agent 的 Read Set，只在变更命中时推 State Diff；分硬中断和收件箱式软中断；短任务用乐观并发，长任务允许早停。</li><li><b>评估：</b>比较多 agent 方案时，基线用同等思考 token 的单 agent，否则容易把“多花了 token”当成“架构更好”。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://x.com/ErwinWu000/status/2132495996567572641">Erwin（@ErwinWu000）《Why Your Multi-Agent System Loses to a Single Agent?》</a>，X 长文，2026-12-14。长图为 Miko 精读重绘，不是官方图；文中配图截自原文，版权归原作者。中文逐节要点见 中文要点。</p>
+</footer>
+</div>
+</body>
+</html>

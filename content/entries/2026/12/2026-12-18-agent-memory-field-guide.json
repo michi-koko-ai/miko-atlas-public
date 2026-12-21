@@ -1,0 +1,29 @@
+{
+  "id": "2026-12-18-agent-memory-field-guide",
+  "section": "memory",
+  "act": "note",
+  "type": "note",
+  "title": "Agent Memory：从记住，到学会",
+  "url": "https://www.anthropic.com/research/components-of-agent-memory",
+  "source": "Miko Research · 跨来源原创研究，主入口不是单篇翻译",
+  "topic": "记忆、巩固与治理",
+  "summary": "从记忆网络到 Dreaming，比较 10 类架构路线。用两张长图区分语义、情景、程序性、工作记忆和底座，附实验与 2027 可证伪判断。",
+  "insights": [
+    "答对不等于库里记对，需要分别核验写入、检索和行动。",
+    "强模型可能简化找与写，不能替代权限、撤回、时效和真实回执。",
+    "从原始证据与可审计事件开始，只有验证确实受益才加 Dream 或图谱。"
+  ],
+  "tags": [
+    "agent-memory"
+  ],
+  "keywords": [
+    "dreaming",
+    "agent memory",
+    "记忆",
+    "MemGPT",
+    "Letta",
+    "Mastra"
+  ],
+  "sharedAt": "2026-12-18",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-18-agent-memory-field-guide/"
+}

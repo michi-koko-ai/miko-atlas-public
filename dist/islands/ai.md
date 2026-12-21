@@ -1,0 +1,42 @@
+# AI（AI 星空岛）
+
+模型、训练和 AI 的基本问题。别的岛大多从这里出发。
+
+相连的岛：AI Agents、评测与安全、AI 推理、记忆与上下文
+
+## 现在的见解
+由 Claude 根据岛上的阅读整理，会随新的阅读更新。
+
+- [有把握 · 2026-12-17] 2025 年大模型从惊艳的演示变成好用的工具，编程智能体是最先真正好用的地方。（依据：2025: The year in LLMs）
+- [试探 · 2026-12-17] AI 为什么还没接手知识工作有两种答案：瓶颈在落地和人，或者在训练环境和任务。（依据：The most interesting question in the world right now）
+- [试探 · 2026-12-17] AI 对经济的影响先出现在暗流里：入门岗位、学生选专业、事务性自动化；失业率和工资还看不出差别。（依据：Anthropic Economic Index report: Undercurrents）
+
+## 学习路径
+- 入门：[2025: The year in LLMs](https://simonwillison.net/2025/Dec/31/the-year-in-llms/) — 一年里大模型发生了什么，先有全景
+- 进阶：[The most interesting question in the world right now](https://x.com/michaelrbock/status/2132137691672105342) — AI 为什么还没接手知识工作：两派答案
+- 前沿：[Anthropic Economic Index report: Undercurrents](https://www.anthropic.com/research/economic-index-december-2026-report) — AI 对经济的影响最先出现在哪里
+
+## 还在想的问题
+- AI 带来的生产率变化，什么时候会出现在失业和工资这些大数字里？
+- 企业落地慢，瓶颈在组织和人，还是在训练环境和任务？
+
+## 标签
+AI 与经济（3）、大模型（2）、RL 环境（2）、推理服务（1）、多智能体（1）、安全与权限（1）、自我改进（1）、AI 产品与发布（1）、人与 AI 协作（1）、编程智能体（1）
+
+## 条目（6）
+- [LLM 后训练与 RL，从零讲到深处](https://x.com/iykshani/status/2132494929977065958) — 后训练归结为两个问题：分数从哪来（奖励模型或 verifier），以及怎样把分数变成不把模型搞坏的更新（PPO、GRPO）。作者用 0.5B 小模型、1–3 个 seed 的实验检验了几种流行说法，数字是作者的小实验，看方向。（X 帖子 · 2026-12-20）
+  - 收获：GRPO 用组内均值代替 PPO 的 critic：同一题采 8 个 rollout，对的往上推、错的往下压；作者实验里，先验弱时只罚错答案会让训练崩掉；全组结果一致时优势为 0，惩罚传不到梯度里：8 个都作弊或都失败，这一步等于白算；每组留一个诚实样本能解；作者认为“RL 只更新一个小子网络”大多是 bf16 舍入造成的错觉；RL 更新离 base 近，所以忘得少；系统侧：rollout 占大部分 GPU（作者估计 70–90%），采样器和训练器算出的概率不一致、MoE 路由翻转都会悄悄带偏更新；rollout 引擎本身就是推理引擎
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-iykshani-post-training-rl/
+- [AI 10X acceleration in 2027](https://x.com/eladgil/status/2133665154470683001) — 投资人 Elad Gil 对 2027 年的随笔式预测：AI 能力指数增长而落地线性，世界被拉开成 1% 的指数型人和公司与 99% 的线性大多数；agent swarm、弱形式递归自我改进、网络安全和各学科“突然能用了”是主线。以下判断都是作者的说法。（X 帖子 · 2026-12-17）
+  - 收获：两个鸿沟（作者估计）：头部实验室领先湾区约 6 个月，湾区领先其他科技圈约 6 个月；落地比认知更滞后；作者认为默认形态会从单个 agent 转向 agent swarm，公司要从“聊天实习生”重组为可随时启停的虚拟 agent 部门，或许由 evals 而非路线图驱动；作者认为大模型让人人拥有过去国家级的攻击能力，防守方也需要 swarm；企业内部 agent 治理会成为新安全领域；弱 RSI：每代模型承担更多下一代的研发；强 RSI 的四个条件是算力更少、构建更快、能力更强、能一直递归（作者引用 Ali Ghodsi 的框架）
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-17-eladgil-ai-10x-2027/
+- [Anthropic Economic Index report: Undercurrents](https://www.anthropic.com/research/economic-index-december-2026-report) — Anthropic 的 12 月经济指数报告：AI 已在生产率上留下早期痕迹，但失业率和工资上还看不出差别；变化先出现在“暗流”里，比如入门岗位、学生选专业和 API 上越来越多的事务性自动化。报告中的数字都是 Anthropic 自己的估计。（博客 · 2026-12-16）
+  - 收获：据 Anthropic 估计，AI 暴露度最高的四分之一行业生产率增速每年快约 6 个点；AI 每年给美国生产率增速贡献约 0.3 到 1 个点，作者自己也承认外推和员工自报差了十倍。；高、低暴露人群的失业率差和工资差自疫情后基本稳定，2025 年的生产率加速没有体现在相对工资上。；美国计算机类专业入学比 2024 年峰值低近 20%；第一方 API 里交给 agent 的前台和事务类任务在变多。；报告判断模块化、易外包的工作比需要大量上下文的岗位更容易被替代。
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-16-economic-index-undercurrents/
+- [Making Claude Science easier to use and share](https://claude.com/resources/articles/claude-science-easier-to-use-and-share) — Claude Science 不再是单独的 app，搬进了 Claude 网页版和桌面版：查科学数据库、在自己的算力集群上跑长时间分析和 GPU 任务、把原始数据变成带代码的可复现图表，这些功能都跟着搬过来。（博客 · 2026-12-16）
+  - 收获：Team 和 Enterprise 用户可以把工作分享给同事接着做；长时间分析可以在别的电脑或手机 app 上查看进度。；旧 app 的数据存在安装它的机器上，不在 Claude 账号里，要在那台机器上手动迁移；实验室机器和集群要重新配置。；按文章说法，独立 app 对 Pro、Max、Ultra、Team 开到 2026 年 12 月 16 日，Enterprise 开到 2027 年 1 月 8 日；仍是测试版，付费计划包含，价格不变。
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-16-claude-science-in-claude/
+- [The most interesting question in the world right now](https://x.com/michaelrbock/status/2132137691672105342) — 作者和约 40 家公司聊过，想回答 AI 为什么还没接手知识工作。答案分两派：Diffusion 派认为瓶颈在落地和人，卖给企业；Training 派认为瓶颈在训练环境和任务，卖给大模型实验室。（X 帖子 · 2026-12-14）
+  - 收获：落地派的三种做法：派工程师进企业做定制 agent、直接收购公司强推 AI、用企业数据后训练开源模型（作者不看好最后一种）；训练派从采购和收购数据，到把数据做成可验证任务、专家众包、手工难题、合成任务；作者称任务的价值约为原始数据的 5 到 10 倍；现在模型能力远超实际落地，中间这段空档是落地派的机会；人类数据终会用尽，训练最后只剩合成任务和自我对弈，作者的结论是所有路线都通向递归自我改进
+- [2025: The year in LLMs](https://simonwillison.net/2025/Dec/31/the-year-in-llms/) — Simon Willison 的 2025 年度回顾：大模型这一年从惊艳的演示变成真正好用的工具，尤其是编程智能体，同时也带来了新的安全风险和行业变化。（博客 · 2026-01-01）
+  - 收获：编程智能体是这一年最大的变化，改变了专业开发者的工作方式；安全（比如提示注入）的问题还没有被好好解决；适合用来对齐一整年的大事和术语

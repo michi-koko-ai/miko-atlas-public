@@ -1,0 +1,24 @@
+{
+  "id": "2025-10-17-orchestrator",
+  "section": "agents",
+  "act": "note",
+  "type": "paper",
+  "title": "Orchestrator: Active Inference for Multi-Agent Systems in Long-Horizon Tasks",
+  "url": "https://arxiv.org/pdf/2509.05651",
+  "source": "arXiv · 2025",
+  "topic": "长任务编排",
+  "summary": "用主动推理的思路给多智能体加一个编排者，在走迷宫这类长任务里持续观察和调整各个智能体。",
+  "insights": [
+    "中等迷宫成功率从基线 11% 提到 100%",
+    "25×25 的难迷宫达到约 76.7%，平均提升约 3 倍",
+    "长任务需要一个能看全局、及时纠偏的角色"
+  ],
+  "tags": [
+    "multi-agent",
+    "orchestration"
+  ],
+  "keywords": [
+    "long-horizon"
+  ],
+  "sharedAt": "2025-10-17"
+}

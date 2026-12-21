@@ -1,0 +1,37 @@
+{
+  "id": "2026-12-20-lain-engineering-judgment",
+  "section": "hci",
+  "act": "note",
+  "type": "x",
+  "title": "技术之外，工程之内（试读版）",
+  "url": "https://x.com/Lain_Ego0/status/2134536735375990963",
+  "source": "Lain on X",
+  "topic": "工程判断力与 AI 协作",
+  "summary": "作者通过电源工程师、风扇降噪和 AI 辅助测量案例，讨论工程专业化、个人可迁移能力、问题定义、独立验证及职业主体性。原文为个人访谈反思，不是统计研究。",
+  "insights": [
+    "判断力不仅来自工具熟练，还来自识别前提、选择实验和理解真实约束。",
+    "AI 实现速度提高时，应区分可验证的任务产出与学习过程；将失败和验证方法固化为可迁移的经验。",
+    "成熟工程师降低个人瓶颈，使系统更易交接；不要把不可替代性当作安全感的唯一来源。"
+  ],
+  "tags": [
+    "human-ai-collaboration",
+    "coding-agents",
+    "code-review",
+    "learning-path"
+  ],
+  "keywords": [
+    "engineering-judgment",
+    "skill-formation",
+    "problem-framing",
+    "verification",
+    "ownership"
+  ],
+  "sharedAt": "2026-12-20",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-lain-engineering-judgment/",
+  "links": [
+    [
+      "作者原文",
+      "https://x.com/i/article/2134532396355911681"
+    ]
+  ]
+}

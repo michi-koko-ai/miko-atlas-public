@@ -1,0 +1,37 @@
+{
+  "id": "ai",
+  "name": "AI",
+  "world": "AI 星空岛",
+  "color": "#5a6fe0",
+  "art": "learning",
+  "links": [],
+  "blurb": "模型、训练和 AI 的基本问题。别的岛大多从这里出发。",
+  "log": "Koko 第一次从望远镜里看见模型的星空，Michi 把看懂的星星一颗一颗连成线。",
+  "order": 0,
+  "overview": {
+    "path": {
+      "intro": [
+        {
+          "id": "2026-01-01-simon-year-in-llms",
+          "why": "一年里大模型发生了什么，先有全景"
+        }
+      ],
+      "advanced": [
+        {
+          "id": "2026-12-14-diffusion-vs-training",
+          "why": "AI 为什么还没接手知识工作：两派答案"
+        }
+      ],
+      "frontier": [
+        {
+          "id": "2026-12-16-economic-index-undercurrents",
+          "why": "AI 对经济的影响最先出现在哪里"
+        }
+      ]
+    },
+    "questions": [
+      "AI 带来的生产率变化，什么时候会出现在失业和工资这些大数字里？",
+      "企业落地慢，瓶颈在组织和人，还是在训练环境和任务？"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-12-harness-engineering",
+  "section": "agents",
+  "act": "read",
+  "type": "x",
+  "title": "Harness Engineering: How to Build AI Agents That Don't Fall Apart",
+  "url": "https://x.com/0xwhrrari/status/2093685107534000560",
+  "source": "rari (@0xwhrrari) · X 长文",
+  "topic": "Harness 工程",
+  "summary": "agent 反复出错时，问题往往不在模型，而在它周围的运行环境。作者把生产级 harness 拆成七件事，并给出一份上线前的检查清单。",
+  "insights": [
+    "七件事：把请求变成有完成标准的契约、给一张项目地图而不是整本手册、工具有清楚的失败状态和权限边界、状态写在对话之外、先加传感器再给自主权、权限在模型之外把关、留下 trace 并能就地恢复",
+    "重要规则写两遍：一遍是给 agent 看的说明，一遍是绕不过去的机械检查",
+    "重试由 harness 控制：有证据、有次数上限、有预算、有升级给人的出口",
+    "修的是一类失败而不是这一次输出，让每次失败都变成基础设施的改进"
+  ],
+  "tags": [
+    "agent-harness",
+    "security",
+    "observability"
+  ],
+  "keywords": [
+    "harness-engineering",
+    "agent-reliability",
+    "guardrails"
+  ],
+  "sharedAt": "2026-12-12"
+}

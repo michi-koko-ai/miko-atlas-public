@@ -1,0 +1,32 @@
+{
+  "id": "2026-12-18-heman10x-speculative-decoding",
+  "section": "inference",
+  "act": "read",
+  "type": "x",
+  "title": "Speculative Decoding: 0 to 1 LLM Inference",
+  "url": "https://x.com/heman10x/status/2133880647605244113",
+  "source": "@heman10x on X",
+  "topic": "投机解码",
+  "summary": "decode 时 GPU 大部分时间在搬权重，所以先让小草稿器猜几个词，大模型读一次权重并行检查；修正拒绝采样让输出分布和大模型单独跑完全一样。草稿器从独立小模型演进到 EAGLE、EAGLE-3、DSpark 和 Saguaro。",
+  "insights": [
+    "加速取决于接受率 α、草稿成本 c、一次猜几个 γ 和 batch：代码比开放文字接受率高，batch 打满后算力不再空闲，收益趋近 1 倍",
+    "接受规则 min(1, p/q)，被拒就从 max(0, p−q) 重新抽，所以是无损的：不改大模型的任何输出概率",
+    "EAGLE 读大模型的隐藏状态做 1 层草稿头，EAGLE-3 融合早中晚三层并用 Training-Time Test 训练；文中速度数字来自各论文自报",
+    "选型：先看 batch 和显存，有空闲 GPU 可考虑异步的 Saguaro；上线前把代码和开放文字分开测，并和 KV 压缩一起用"
+  ],
+  "tags": [
+    "inference",
+    "learning-path"
+  ],
+  "keywords": [
+    "speculative-decoding",
+    "rejection-sampling",
+    "eagle",
+    "eagle-3",
+    "dspark",
+    "saguaro",
+    "decode"
+  ],
+  "sharedAt": "2026-12-18",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-18-heman10x-speculative-decoding/"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-06-freehand",
+  "section": "agents",
+  "act": "read",
+  "type": "paper",
+  "title": "FreeHand：极简智能体框架",
+  "url": "https://arxiv.org/abs/2612.02442",
+  "source": "Microsoft · arXiv 2026",
+  "topic": "Harness",
+  "summary": "微软的极简智能体框架：一段约 200 字的提示词、一个 bash 工具、一份模型可以自己编辑的对话记录，再加一个成本计。",
+  "insights": [
+    "在 11 组前沿模型设置里，比厂商自家框架准确率高 5.1 分，成本低 49%",
+    "换成较弱的模型结果反过来，厂商框架领先 5.1 到 6.7 分",
+    "准确率提升来自去掉预设流程和工具；成本下降来自让模型自己管理上下文"
+  ],
+  "tags": [
+    "agent-harness",
+    "cost"
+  ],
+  "keywords": [
+    "minimalism"
+  ],
+  "sharedAt": "2026-12-06"
+}

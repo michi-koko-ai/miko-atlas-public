@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 Claude Code 团队怎么用 Artifacts</title>
+<meta name="claude:search" content="一张长图解读 Kevin Martin《How the Claude Code team uses Artifacts》（Claude 博客，2026-12-16）：做 artifact 前先问它会有用多久；短期型（ephemeral）与长期型（living）对比；验证假设、临时收集箱、Claude Meetings 白板、评审简报、midputs 设计决策页；项目追踪器、常驻看板、个人评审队列；保持最新的四个手段：一个固定链接、连接器实时数据（默认用查看者自己的连接器）、存储数据（默认 100MB）、云端定时任务；扔掉前把提示词或版式存成 skill。点图上每一块跳到下方中文要点和原文配图。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>Claude Code 团队怎么用 Artifacts</h1>
+  <p>Kevin Martin · Claude 博客（Best practices）· 2026-12-16 · <a href="https://claude.com/resources/articles/how-the-claude-code-team-uses-artifacts">原文</a> · 中文要点</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="6964" alt="一图读懂 Claude Code 团队怎么用 Artifacts。依次是：先问 artifact 会有用多久；文章里的几个关键数字；短期型和长期型的对比；短期型的四种用法；midput 从想法到正式改动的流程；长期型保持最新的机制图；长期型三个例子；连接器默认用谁的身份；扔掉前把提示词和版式沉淀成 skill 的循环；两条起步提示词和要打折看的地方；对做 agent 基础设施的人意味着什么。">
+  <a href="#core" style="left:5.56%;top:9.82%;width:88.89%;height:8.27%"><span>core</span></a>
+  <a href="#nums" style="left:5.56%;top:19.12%;width:88.89%;height:4.94%"><span>nums</span></a>
+  <a href="#compare" style="left:5.56%;top:25.10%;width:43.52%;height:9.48%"><span>compare</span></a>
+  <a href="#eph" style="left:50.93%;top:25.10%;width:43.52%;height:9.48%"><span>eph</span></a>
+  <a href="#midput" style="left:5.56%;top:35.61%;width:88.89%;height:7.66%"><span>midput</span></a>
+  <a href="#keep" style="left:5.56%;top:44.30%;width:88.89%;height:17.42%"><span>keep</span></a>
+  <a href="#living" style="left:5.56%;top:62.75%;width:43.52%;height:8.10%"><span>living</span></a>
+  <a href="#viewer" style="left:50.93%;top:62.75%;width:43.52%;height:8.10%"><span>viewer</span></a>
+  <a href="#save" style="left:5.56%;top:71.89%;width:88.89%;height:7.40%"><span>save</span></a>
+  <a href="#start" style="left:5.56%;top:80.32%;width:43.52%;height:10.17%"><span>start</span></a>
+  <a href="#caveat" style="left:50.93%;top:80.32%;width:43.52%;height:10.17%"><span>caveat</span></a>
+  <a href="#use" style="left:5.56%;top:91.52%;width:88.89%;height:4.60%"><span>use</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#nums">2 数字</a><a href="#compare">3 对比</a><a href="#eph">4 短期型</a><a href="#midput">5 Midput</a><a href="#keep">6 保持最新</a><a href="#living">7 长期型</a><a href="#viewer">8 身份</a><a href="#save">9 沉淀</a><a href="#start">10 起步</a><a href="#caveat">11 局限</a><a href="#use">怎么用</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>先问：它会有用多久</h2>
+  <p>开头的故事：10 月，Claude Code 团队做了一个「Project Tracker」artifact，放团队的总目标、里程碑、负责人和规则；同一天又让 Claude 做了一份会议简报，帮大家准备项目第一阶段。会后那份简报再没人打开过，追踪器却一直在更新和被引用，成了团队的「living source of truth」。</p><p>所以团队在让 Claude 动手之前先问一句：<b>这个 artifact 会有用多久？</b>团队依赖的长期型要有负责人和维护，维护常常交给 Claude 的定时任务（routine）；下周就没人打开的短期型，不值得花这份心思。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>这句话把「做什么」换成了「活多久」。活多久决定了要不要付维护成本：负责人、数据来源、刷新节奏。一份东西没想清楚寿命就上了定时任务，是在给没人看的页面烧钱；该长期维护的却当成一次性的做，就会慢慢变成过期的副本。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="nums">
+  <h2><span class="n">2</span>文中几个数</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>数字</th><th>含义</th><th>说明</th></tr></thead><tbody><tr><td>2 类</td><td>短期型（ephemeral）和长期型（living）</td><td>作者说有时会从一类漂到另一类</td></tr><tr><td>1 个问题</td><td>“How long will this artifact remain relevant?”</td><td>用来快速归类</td></tr><tr><td>4 个手段</td><td>固定链接、实时数据、存储数据、定时任务</td><td>见第 6 节</td></tr><tr><td>100MB</td><td>artifact 存储数据的默认上限</td><td>官方说法；超出建议另建后端</td></tr></tbody></table></div><div class="mine"><b>Miko 解读：</b>这是一篇讲做法的文章，没有效果数据。唯一的硬数字是 100MB 的默认存储上限，其余都是分类和例子，适合当检查清单，不适合当证据引用。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="compare">
+  <h2><span class="n">3</span>两类怎么分</h2>
+  <p>原文给了一张对比表，下面是中文版：</p><div class="scroll"><table class="stack"><thead><tr><th></th><th>短期型 Ephemeral</th><th>长期型 Living</th></tr></thead><tbody><tr><td>用途</td><td>支撑一个时刻，比如一次会议或评审</td><td>支撑持续的工作，比如一个项目或一次产品发布</td></tr><tr><td>谁打开</td><td>你和少数几个人，只在那个时间点</td><td>有人持续回来看，哪怕只有你自己</td></tr><tr><td>数据</td><td>一个快照</td><td>通过 Claude Data 实时拉取，或由 routine 刷新，并显示上次刷新时间</td></tr><tr><td>维护</td><td>不维护</td><td>有名有姓的负责人，或一个 routine</td></tr><tr><td>何时结束</td><td>有人据此采取了行动</td><td>它支撑的那个项目结束</td></tr><tr><td>例子</td><td>会议简报或页面、发布时间线、评审简报、mockup</td><td>项目或计划追踪器、常驻看板、参考页</td></tr></tbody></table></div><div class="box"><b>定义：</b>artifact 指 Claude 为你做出的任何东西：文档、看板、原型、小型交互工具。短期型用一阵就不再维护；长期型长期有价值，常被维护或接着实时数据，经常被查看和引用。</div><div class="mine"><b>Miko 解读：</b>「数据」那一行最实用：长期型要<b>显示上次刷新时间</b>。读的人能自己判断信息新不新，这是长期型和一份「看起来很新的旧快照」的真正区别。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="eph">
+  <h2><span class="n">4</span>短期型的四种用法</h2>
+  <ol><li><b>验证一个假设：</b>一位工程师想看产品发布时时间花在哪，Claude 做了时间线。有几条特别长，工程师有了猜测，让 Claude 核查后发现猜错了。这个 artifact 只在核查时刷新过一次，就结束了。</li><li><b>临时收集箱：</b>10 月请 Claude Code 社区成员来办公室，来宾的反馈都让 Claude 加进同一个 artifact，当晚就按类别整理好，看出共同主题。Claude Meetings（beta）里的白板也一样：通话时让 Claude 开一个白板把讨论画出来，之后作为下一次工作的原始输入，处理完就丢。</li><li><b>评审简报：</b>为一批待评审的改动从第一性原理讲清来龙去脉，给几乎没有上下文的评审者看；这批改动合并后就丢。</li><li><b>Midputs：</b>见第 5 节。</li></ol><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>这四种的共同点是「用完即止」，价值在帮人更快做出一个判断。对 agent 来说，这类产物最好默认带过期时间，不进长期存储，不占检索和上下文；真正该留下的是第 9 节说的提示词和版式。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="midput">
+  <h2><span class="n">5</span>Midput：从想法到正式改动</h2>
+  <p>用户研究（UXR）团队把 Claude 在输入和产出之间做出的半成品叫 <b>midputs</b>。放在软件开发里：输入常是一个想法或假设，midput 是一个原型 artifact，产出是正式的 CR（如果原型站得住）。</p><p>例子：在动手做一个有很多开放设计选择的东西之前，一位工程师让 Claude 把<b>每一个设计决策</b>放到一个 artifact 上，每项都有描述、图、示例和 Claude 带证据的推荐。第二天早上工程师交了选择，推翻了其中几条推荐，Claude 随即在仓库里开工。midput 完成了使命，工程师也喜欢这个格式，就让 Claude 把它存成了可以重跑的 skill。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>这是一个很干净的人机分工：agent 负责把选项摊开、给推荐和证据，人只做拍板。把决策和实现分成两步，人推翻推荐的地方一目了然，也正好是最值得记下来的偏好。放进多 agent 系统，就是在实现 agent 之前加一个「决策页」检查点。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="keep">
+  <h2><span class="n">6</span>长期型怎样保持最新</h2>
+  <ul><li><b>一个链接：</b>每次发布的更新都是同一 URL 下的新版本；新开的会话也能更新已有的 artifact。</li><li><b>实时数据：</b>artifact 可以在每次有人访问时调用连接器。<b>默认用的是每位查看者自己的连接器，不是发布者的。</b></li><li><b>存储数据：</b>artifact 能在多次访问之间保存信息，可以每人一份，也可以队友共享。默认上限 100MB；需要更多空间时，作者建议另建后端，再通过连接器暴露出来。</li><li><b>定时任务（原名 routine）：</b>可以把定时任务指向一个已发布的 artifact 来保持更新。放在云端跑，负责人的笔记本合上也照样运行。</li></ul><p>作者说这些大多在 Claude Code 和 Claude 网页版、桌面版的付费计划里都能用，没有列出具体计划和例外。</p><div class="mine"><b>Miko 解读：</b>四个手段各管一件事：链接管<b>身份</b>（人和 agent 都指向同一个地址），定时任务管<b>新鲜度</b>（没人看时也在更新），连接器管<b>实时性</b>（打开那一刻才去拉），存储管<b>状态</b>（跨访问记住）。设计任何长期运行的 agent 产物，都可以拿这四项逐一对照：缺哪一项，它就会在哪一处慢慢过期。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="living">
+  <h2><span class="n">7</span>长期型三个例子</h2>
+  <ol><li><b>一直保持最新的文档：</b>团队讨论项目进展时就指向追踪器，按编号引用行动项，每周回顾都链回来。Claude Tag 里的 routine 让它保持最新，每次改动都有记录，可以回看事情怎么变化。</li><li><b>常驻看板：</b>产品发布时，数据科学团队用 Claude Data 建一个看板 artifact，通过连接器拉实时数据跟踪 KPI 和趋势线，成了团队对这个产品认知的参照；想多看一个指标，就让 Claude 加上。</li><li><b>个人评审队列：</b>一位要评审很多关键改动的工程师维护一个 artifact，列出所有等他评审的改动，展示每个改动前后的状态和 UX 流程小视频。Claude 用定时任务（原名 routines，研究预览）保持更新。</li></ol><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>三个例子都有「引用」的习惯：按编号、按链接、按队列位置。长期型的价值很大一部分来自被反复引用，所以稳定的编号和链接比漂亮的版式更重要。追踪器的「每次改动都记录」也值得抄：变更历史本身就是一种可查询的记忆。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="viewer">
+  <h2><span class="n">8</span>数据用谁的身份拉</h2>
+  <p>原文只有一句，但很关键：artifact 打开时调用的连接器，<b>默认用每位查看者自己的连接器，而不是发布者的</b>。也就是说，同一个看板分享出去，每个人看到的是自己账号能拉到的数据。看板配图里的数据源面板也标着「Each viewer」。</p><div class="mine"><b>Miko 解读：</b>放到 agent 基础设施里，这就是委托授权（on-behalf-of）的默认值选择：工具调用是以「作者」还是「当前使用者」的身份执行。默认按使用者身份，分享就不会顺带泄露发布者的数据，代价是每个查看者都得自己连好连接器，否则看到的可能是空的。做 agent registry 或工具网关时，「这次调用代表谁」应该是一等字段，而不是藏在配置里。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="save">
+  <h2><span class="n">9</span>扔掉前先沉淀</h2>
+  <p>前面几个例子里的 artifact 寿命都不长，但团队都留下了一部分以后复用：</p><ul><li>那位做设计决策页的工程师，把格式存成了可以重跑的 skill。</li><li>一位用户研究员做了一个探索开放式问卷答案的 artifact。它本是快照，但主题列表和筛选器值得留，第二天就搬进了团队长期使用的研究工具。</li></ul><p>作者的建议：放手一个短期 artifact 之前，检查一下<b>提示词或版式</b>值不值得留下。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>短期 artifact 的内容会过期，做法不会。把「怎么做出来的」从「做出来的东西」里剥离成 skill，是让 agent 越用越顺手的最便宜路径。这一页本身就是这样来的：一个好用的版式被固定成 skill，再批量复用。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="start">
+  <h2><span class="n">10</span>两条起步提示词</h2>
+  <p>想要一个 artifact，就向 Claude 描述你想看到什么；有了第一版，用大白话提修改。没做过的话，从这句开始：</p><div class="quote">Make an artifact that shows [what you want to see].</div><p>长期型还需要维护，两种方式：<b>连接器</b>在每次打开时拉实时数据；<b>定时任务</b>让 Claude 按固定节奏更新。要一个长期型，可以这样说：</p><div class="quote">Make an artifact my team can use daily. Pull live data from [connector], and show when the data was last refreshed.</div><div class="mine"><b>Miko 解读：</b>第二句的关键不在「每天用」，而在最后半句「显示上次刷新时间」。把新鲜度写进需求，是长期型和一次性页面的分界线。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="caveat">
+  <h2><span class="n">11</span>要打折看的地方</h2>
+  <ul><li>这是 Anthropic 在自家网站上介绍自家产品的文章，属于官方说法，带推广性质。</li><li>团队内部的例子（瓶颈假设、社区活动、评审队列等）外部无法核实。</li><li>原文注明所有配图仅作示意，不含真实数据或信息。</li><li>「默认 100MB」「大多在付费计划可用」是官方说法，原文没说具体哪些计划、哪些功能例外。</li><li>Claude Meetings（beta）、Claude Tag、Claude Data、定时任务（原名 routines，研究预览）等产品名和状态都是文章自己的说法，这里没有另行核实各自的可用范围。</li></ul><div class="mine"><b>Miko 解读：</b>分类方法本身不依赖任何产品，换成别的工具也成立；具体能力和限额请以当时的官方文档为准。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="use">
+  <h2>对做 agent 基础设施的人</h2>
+  <ul><li><b>产物身份：</b>agent 产出的东西要有稳定地址和版本。一个链接、多次发布，比每次生成一份新副本好引用、好追溯。</li><li><b>委托授权：</b>工具调用默认按「当前使用者」身份执行，并把「代表谁」记在每次调用里。</li><li><b>状态存储：</b>小而局部的状态放在产物自带的存储里；超过上限或要跨产物共享，就外接后端，再通过连接器（MCP）暴露。</li><li><b>主动维护：</b>长期型产物配一个云端定时任务，并显示上次刷新时间；短期型默认过期，不进长期记忆。</li><li><b>沉淀做法：</b>每次扔掉一个短期产物前，问一句「提示词或版式值不值得存成 skill」。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://claude.com/resources/articles/how-the-claude-code-team-uses-artifacts">Kevin Martin《How the Claude Code team uses Artifacts》</a>，Claude 博客，2026-12-16。长图为 Miko 精读重绘，不是官方图；文中原图截自原文页面，版权归 Anthropic，原文注明配图仅作示意、不含真实数据。</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "id": "2026-12-20-yusen-super-input",
+  "section": "agents",
+  "act": "read",
+  "type": "x",
+  "title": "Super Input：下一代 AI 超级应用的机会",
+  "url": "https://x.com/yusen/status/2134858025735500233",
+  "source": "@yusen on X",
+  "topic": "主动式个人 agent",
+  "summary": "戴雨森认为模型的输出越来越强也越来越便宜，应用的壁垒会转到差异化的输入上。超级输入靠两块基石：持续、实时的智能注意力，和对用户的心智理论；最好的产品是 Super Input、Minimal Output，关键时刻只说一句。以上是作者的观点，他是投资人。",
+  "insights": [
+    "注意力 × 智能 的 2×2：过去两年 AI 沿智能横轴前进（ChatGPT 是高智能、低注意力，要你主动问），下一步是往持续、实时的注意力上走，像贴身助理",
+    "外部世界看得见，内部世界要推断：用户在等哪封邮件、在担心什么、在验证什么假设，这才是值得记住和关注的输入",
+    "“没发生的事”也是事件：该发生却没发生（CEO 两月没来）只能靠心智模型生成期望再比对，不是规则 IFTTT",
+    "不懂你的助理更累：每天推 10 封“重要邮件”你还得自己查，缺了心智理论，AI 注意力越多你越累"
+  ],
+  "tags": [
+    "proactive-agents",
+    "attention",
+    "agent-memory",
+    "ai-products"
+  ],
+  "keywords": [
+    "super-input",
+    "minimal-output",
+    "theory-of-mind",
+    "ambient-ai",
+    "personal-agent",
+    "moat"
+  ],
+  "sharedAt": "2026-12-20",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-yusen-super-input/",
+  "links": [
+    [
+      "作者原文及表格",
+      "https://x.com/i/article/2134857165903147008"
+    ]
+  ]
+}

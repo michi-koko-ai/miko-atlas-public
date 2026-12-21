@@ -1,0 +1,26 @@
+{
+  "id": "2026-12-10-ambient-agents",
+  "section": "agents",
+  "type": "blog",
+  "starter": true,
+  "title": "Introducing ambient agents",
+  "url": "https://www.langchain.com/blog/introducing-ambient-agents",
+  "source": "LangChain Blog",
+  "topic": "主动式智能体",
+  "summary": "环境智能体监听事件流并据此行动，通过收件箱式界面让人审批、编辑或回答问题。",
+  "insights": [
+    "触发来自事件流或定时任务，而不是用户发起的对话",
+    "输出分为通知、提问、待审三类，人始终在环",
+    "Agent Inbox 把审批变成一个统一入口"
+  ],
+  "tags": [
+    "proactive-agents",
+    "human-in-the-loop"
+  ],
+  "keywords": [
+    "ambient-agents",
+    "event-driven"
+  ],
+  "sharedAt": "2026-12-10",
+  "act": "read"
+}

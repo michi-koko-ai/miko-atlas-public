@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-16-economic-index-undercurrents",
+  "section": "ai",
+  "act": "read",
+  "type": "blog",
+  "title": "Anthropic Economic Index report: Undercurrents",
+  "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
+  "source": "Anthropic Economics · 2026 年 12 月报告",
+  "topic": "AI 与经济",
+  "summary": "Anthropic 的 12 月经济指数报告：AI 已在生产率上留下早期痕迹，但失业率和工资上还看不出差别；变化先出现在“暗流”里，比如入门岗位、学生选专业和 API 上越来越多的事务性自动化。报告中的数字都是 Anthropic 自己的估计。",
+  "insights": [
+    "据 Anthropic 估计，AI 暴露度最高的四分之一行业生产率增速每年快约 6 个点；AI 每年给美国生产率增速贡献约 0.3 到 1 个点，作者自己也承认外推和员工自报差了十倍。",
+    "高、低暴露人群的失业率差和工资差自疫情后基本稳定，2025 年的生产率加速没有体现在相对工资上。",
+    "美国计算机类专业入学比 2024 年峰值低近 20%；第一方 API 里交给 agent 的前台和事务类任务在变多。",
+    "报告判断模块化、易外包的工作比需要大量上下文的岗位更容易被替代。"
+  ],
+  "tags": [
+    "ai-economics"
+  ],
+  "keywords": [
+    "productivity",
+    "labor-market",
+    "economic-index",
+    "anthropic"
+  ],
+  "sharedAt": "2026-12-16",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-16-economic-index-undercurrents/"
+}

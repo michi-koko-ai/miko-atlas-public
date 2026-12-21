@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 用好 Opus 5.6</title>
+<meta name="claude:search" content="一张长图概括 Addy Osmani 的《Getting the most out of Opus 5.6》：四个变化、同一 prompt 下两代模型的成绩、给完整问题而不是步骤、直接给图、需求中途改、鼠标和动画、要第二轮 review、用 CLAUDE.md 给检查设上限、选模型和 API 设置，以及 Miko 的 prompt 审改七问。点图上每一块跳到下方细节、原文配图和 Miko 解读。类似信息图、一页纸总结、cheat sheet。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>一图读懂：用好 Opus 5.6</h1>
+  <p>Addy Osmani · claude.dev Blog（Playbooks）· 2026-12-21 · <a href="https://claude.dev/blog/getting-the-most-out-of-opus-5-6/">原文</a> · 中文详解 · Miko prompt 审改指南</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="8020" alt="一图读懂用好 Opus 5.6。依次是：一句话结论和四个变化；同一 prompt 下的六组成绩；好 prompt 的骨架（目标、评分、时间、没人答疑、步骤留白）；有图就给图；需求中途改；鼠标与动画；人会看的东西要第二轮 review；用 CLAUDE.md 给检查设上限和其他开关；选模型和 API 设置；Miko 的 prompt 审改七问；最后是 Miko 怎么用。">
+  <a href="#core" style="left:5.56%;top:8.53%;width:88.89%;height:7.83%"><span>core</span></a>
+  <a href="#nums" style="left:5.56%;top:17.25%;width:88.89%;height:8.48%"><span>nums</span></a>
+  <a href="#full" style="left:5.56%;top:26.63%;width:88.89%;height:6.65%"><span>full</span></a>
+  <a href="#vision" style="left:5.56%;top:34.18%;width:88.89%;height:6.65%"><span>vision</span></a>
+  <a href="#change" style="left:5.56%;top:41.73%;width:88.89%;height:6.08%"><span>change</span></a>
+  <a href="#mouse" style="left:5.56%;top:48.71%;width:43.52%;height:7.03%"><span>mouse</span></a>
+  <a href="#anim" style="left:50.93%;top:48.71%;width:43.52%;height:7.03%"><span>anim</span></a>
+  <a href="#review" style="left:5.56%;top:56.64%;width:88.89%;height:7.14%"><span>review</span></a>
+  <a href="#claudemd" style="left:5.56%;top:64.67%;width:43.52%;height:7.93%"><span>claudemd</span></a>
+  <a href="#knobs" style="left:50.93%;top:64.67%;width:43.52%;height:7.93%"><span>knobs</span></a>
+  <a href="#pick" style="left:5.56%;top:73.50%;width:43.52%;height:8.23%"><span>pick</span></a>
+  <a href="#api" style="left:50.93%;top:73.50%;width:43.52%;height:8.23%"><span>api</span></a>
+  <a href="#seven" style="left:5.56%;top:82.62%;width:88.89%;height:9.11%"><span>seven</span></a>
+  <a href="#use" style="left:5.56%;top:92.63%;width:88.89%;height:3.99%"><span>use</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#nums">2 数字</a><a href="#full">3 骨架</a><a href="#vision">4 给图</a><a href="#change">5 改需求</a><a href="#mouse">6 鼠标</a><a href="#anim">7 动画</a><a href="#review">8 第二轮</a><a href="#claudemd">9 CLAUDE.md</a><a href="#knobs">10 开关</a><a href="#pick">11 选模型</a><a href="#api">12 API</a><a href="#seven">13 七问</a><a href="#use">Miko 怎么用</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>一句话：给完整问题，别给步骤</h2>
+  <p>Opus 5.6 是 Opus 系列的新版本。作者（Addy Osmani）用了一段时间后的体感：读图纸和截图更可靠，做视觉类的东西（3D、动画、游戏）好很多，用鼠标更准。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>作者说你大概不会花 32 小时做恐龙，但拉开差距的那几样能力，日常任务里一样用得上：</p><ul><li><b>看图更稳：</b>12 张老建筑维修图纸，做成一页承包商能报价的表，抽查的 31 项数量、门窗 5 次全对。</li><li><b>会自己找新路：</b>做国际象棋引擎时，自己训了一个没人提过的小神经网络，对 Opus 5.5 的引擎 100 局赢 98。</li><li><b>需求改了能跟上：</b>电路板中心孔改大以后，max effort 下 70 项检查 5 次里 3 次全过（同样的 review 再一轮后 4 次），Opus 5.5 两次都是 0。</li><li><b>鼠标更准：</b>屏幕上的 144 片拼图 5 次全拼完，Opus 5.5 一次没完成。</li></ul><div class="box"><b>代价：</b>Opus 5.6 检查得更多，很多任务比 5.5 跑得久。文章后半段讲怎么控制。</div><p><b>原文的快速建议：</b>拿 5.5 做不到的事试试，给完整任务和让它自己验收的办法；直接给草图、照片、截图，别描述；计划好发追问；告诉它要测多少；Pro 用户先从简单任务（一张截图 + 一件事）开始。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="nums">
+  <h2><span class="n">2</span>同一 prompt，两代成绩</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>任务</th><th>Opus 5.6</th><th>对照</th><th>条件</th></tr></thead><tbody><tr><td>国际象棋引擎互下</td><td>98 胜 2 和 0 负</td><td>Opus 5.5</td><td>各造 5 个引擎，medium，1 小时，无网</td></tr><tr><td>国际象棋引擎互下</td><td>93 胜 6 和 1 负</td><td>Fable 5.2</td><td>同上</td></tr><tr><td>模拟港口卸船</td><td>360 / 360 箱</td><td>Opus 5.5：89</td><td>约 4 小时模拟时间</td></tr><tr><td>29 类物体，每类 1 张图</td><td>识别率 50%</td><td>Opus 5.5：28%</td><td>870 张测试图，10 次平均，high，2 小时</td></tr><tr><td>Python-Markdown 提速</td><td>0.03 秒，5/5 找到主因</td><td>3.96 秒，2/5</td><td>1000 个链接的段落，medium</td></tr><tr><td>144 片无图拼图</td><td>5/5，13–17 分钟</td><td>Opus 5.5：0/5</td><td>最多 900 步</td></tr><tr><td>浏览器里跑电脑、启动桌面系统</td><td>10 分钟内 3/5</td><td>5.5 五次都说时间不够</td><td>给 12 小时：启动 35 秒 vs 约 2 分钟</td></tr></tbody></table></div><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>这些都是 Anthropic 自己的 demo，作者也承认有的设置对 5.5 不太公平（电路板改的正是 5.5 最弱的中心区域），象棋也可能沾了训练数据的光（但将棋、围棋上也赢）。看方向，不看精确倍数。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="full">
+  <h2><span class="n">3</span>好 prompt 的骨架</h2>
+  <p>核心论点：<b>先给它一个能自己检查结果的办法，就可以把更大的任务交给它。</b>所以从交出完整问题开始。</p><p><b>象棋 prompt</b> 只有一句话：实现一个强的国际象棋引擎，规则在工作区的 RULES.md，你有一小时，到点按现状评分。三个模型都造出了引擎。</p><p>作者更在意的是 5.6 怎么赢的：几分钟写出一个基础引擎，然后让它自己跟自己下，用这些对局训了一个小神经网络，判断局面比它手写的规则还准。每次运行都这样，没人要求。<b>如果我们写了步骤，它大概不会这么做</b>，因为步骤里写的是我们心里那个引擎。</p><div class="quote">So when there's a score, a failing test, or a number to beat, give it that, but keep the rest open-ended.</div><p><b>电路板 prompt 的开头</b>只说了三件事：要评什么（文档是否完整、每条需求能否测量、是否避开了设计选择）、有多少时间（20 分钟，有个命令能看剩余时间）、没人会回答问题。图上有几个目标数字，其余交给模型。后面几轮请求长得多，把设计要通过的每条规则都列了出来。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>港口的胜负在卡车：5.6 的软件派车前先看其他卡车会在哪，选一条避开的路；5.5 的卡车老是载着箱子堵住，吊机干等。路由规则 prompt 里一个字没写，给的是目标结果和一个会给软件打分的练习港口，让它反复测、反复改。</p><p><b>小任务同理：</b>29 类常见物体每类只给一张照片，要一个能识别新照片的程序。一张图远远不够训练，模型得自己生成训练图（prompt 里允许它训练自己代码画出来的图）。</p><p><b>日常代码：</b>性能是好起点，因为每次改动都能测。给 Python-Markdown 的 prompt：长文档转换慢，查原因；先测量再修最大的原因；只保留明显更快且测试全过的改动；给前后时间。最大的慢点在链接很多的段落：每转一个链接都把整段重读一遍。5.6 五次都找到了，5.5 两次，另外三次修了脚注里一个小慢点。</p><div class="box">用到自己代码上：说清<b>哪里慢、怎么测、什么必须保持不变</b>。</div><div class="mine"><b>Miko 解读：</b>好 prompt 的长度取决于缺什么。写多了的（角色扮演、步骤、强调）要删，写少了的（没目标数字、没边界）要补，最后都收敛到同一个核心。<svg viewBox="0 0 640 230" width="100%" role="img" aria-label="写多了和写少了的 prompt 都收敛到同一个核心" style="font-family:inherit">
+<rect x="10" y="20" width="190" height="190" rx="14" fill="#f0eee6" stroke="#d9d5c8"/>
+<text x="105" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">写多了的 prompt</text>
+<g font-size="13" fill="#5e5d59"><text x="28" y="78">你是世界级专家…</text><text x="28" y="102">第 1 步 / 第 2 步 / …</text><text x="28" y="126">IMPORTANT!! 一定要仔细</text><text x="28" y="150">请一步一步思考</text><text x="28" y="174">（没说怎么验收）</text></g>
+<rect x="440" y="20" width="190" height="190" rx="14" fill="#f0eee6" stroke="#d9d5c8"/>
+<text x="535" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">写少了的 prompt</text>
+<g font-size="13" fill="#5e5d59"><text x="458" y="78">"让它快一点"</text><text x="458" y="102">（没有目标数字）</text><text x="458" y="126">（没说什么不能动）</text><text x="458" y="150">（没给时间）</text><text x="458" y="174">（没说交付什么）</text></g>
+<rect x="240" y="55" width="160" height="120" rx="14" fill="#141413"/>
+<text x="320" y="85" text-anchor="middle" font-size="15" font-weight="700" fill="#faf9f5">好 prompt</text>
+<g font-size="13" fill="#faf9f5" text-anchor="middle"><text x="320" y="110">目标 + 验收</text><text x="320" y="132">边界 + 素材</text><text x="320" y="154">检查力度 + 交付</text></g>
+<g stroke="#d97757" stroke-width="3" fill="none"><path d="M202 115 H234" marker-end="url(#a)"/><path d="M438 115 H406" marker-end="url(#a)"/></g>
+<g font-size="12" fill="#d97757" text-anchor="middle"><text x="218" y="105">删</text><text x="422" y="105">补</text></g>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d97757"/></marker></defs>
+</svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="vision">
+  <h2><span class="n">4</span>有图就给图</h2>
+  <p>Claude 也需要能对照检查的东西，所以有图纸或截图就附上。作者说这是工作里他最先会试的：5.6 能读一整套图纸，推断每张是建筑的哪一面，还能发现两张之间不一致的地方。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>看着差不多，但 5.5 把正面檐口读成 15 英尺，原图是 25。</p><p><b>报价 prompt 的结构：</b>说明材料是什么、我想投标；要一个交互页面（3D 模型，各面都忠于图纸；旁边是工作表：所有要铺顶、修、刷的数量，每项一个填价格的格子，按报价单的行汇总；点一行高亮对应部位）；<b>另外告诉我图纸里哪里对不上</b>；要好看，前后左右顶和斜角六个视角按钮；单个离线 HTML，不用外部库；最后把数字按给定 JSON 格式嵌进页面。</p><div class="quote">Also tell me what in the drawings doesn't match up.</div><p>作者特别点出这一句：只要给了多份来源就加上。它让你看到材料里有什么，也能看出 Claude 到底读没读。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>草图的 prompt 只有一句：这是我的白板草图（附路径），做成能用的产品，并让我在旁边看到草图。想快速试：在 Claude Motion（Team / Enterprise）里附一张信息图，写一句「能把这个场景做成动画吗？」，5.6 做成了五个场景（原文 Fig H，视频）。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="change">
+  <h2><span class="n">5</span>需求中途改</h2>
+  <p>真实工作很少从白纸开始，需求也常在中途变。模型得吃进新信息，改已经做好的东西，又不弄坏其余部分。</p><p>测试用的是一块铜线同时也是电机线圈的电路板。每个模型从两句话和一张外壳图开始：写需求、设计电路、布板。然后发回一张蓝笔标注的打印稿：中心孔从 12 mm 改到 22 mm，一个小孔挪位。（原文 Fig I 为视频：白线是还没连上的连接；5.5 的板在改之前就缺 16 个连接。板子是仿真的，没做出来。）</p><p>结果：max effort 下 5.6 改后的板 70 项检查 5 次里 3 次全过；所有运行再拿到同样的 review 意见和自己的测试结果、多一轮后，4/5。5.5 两次都是 0。跑起来后作者修正了部分检查并重跑最后一轮；按原检查，5.6 那轮后是 2/5，5.5 还是 0。</p><p><b>改需求的 prompt 要点：</b>机械组改了外壳，标注图在某路径，<b>没标的保持原样</b>；按标注改，顺手修掉 review 发现的问题；如果改电路更容易满足，可以改，但交付的原理图、设计文件、BOM 都要是改后的且一致；标注上的「保持扭矩」就是字面意思，通过清单的每个数都不变；<b>通过清单同上一轮</b>（给出两份旧需求的路径，共 33 条）；75 分钟；没人回答问题。</p><div class="box">同样适用于 schema、布局、API：给一张「我现在有什么」的图，说「没标的不改」，结果放进新文件夹方便新旧对比；「检查清单同上一轮」免得追问时重抄一遍。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mouse">
+  <h2><span class="n">6</span>鼠标：写清控件</h2>
+  <p>很多应用没有 API。5.6 用屏幕好很多，尤其是要把东西拖到精确位置时。原文 Fig J（视频）：300 片地球拼图，只靠截图和鼠标，5.6 放好 300 片，5.5 放了 28 片。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p><b>拼图 prompt 把操作方式写得很细：</b>拖动移动；在一片上滚轮转 15 度（向下顺时针）；两片在大约四分之一片宽、12 度以内放下或转到位就会吸合，之后一起动；不该相邻的永远不吸。按人的方式拼：先边框，再认得出的部分，最后填空。最多 900 个动作。</p><p>视频里 5.5 先领先，5.6 花了近 6 分钟规划、把片子转正才开始拼。要是你在旁边盯着，大概会想打断它。<b>屏幕上的长任务，让它先跑一阵。</b>另外，控件写清楚：Claude 能靠试来学按钮，但你要为那些截图付钱。</p><p>computer use 可在 Claude 桌面 app 和 Claude Code 里试：Pro / Max / Ultra 在设置里打开；Team / Enterprise 是 beta、逐步开放，需要 owner 先打开。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="anim">
+  <h2><span class="n">7</span>动画：说实时还是离线</h2>
+  <p>5.6 不直接生成图像或视频，而是写渲染它们的代码。所以改个参数或标签就能重渲染。可以用来给 PR 做个演示短片，或给没在场的人讲清一次事故经过。</p><p>原文 Fig L（视频）：一杯水倒下。5.6 用 C++ 写了自己的光线追踪器和水流模拟；5.5 写的是浏览器里实时绘制的 JavaScript。Fig M：鸟落到树枝上，同一 prompt，5.6 跑了近 6 小时，5.5 约 2 小时。Fig N：金门大桥的一天，两边都只用鼠标键盘在 3D 软件里搭，没写代码，各取多次中最好的一次。</p><div class="box">两个模型选了不同做法：5.5 做实时动画，5.6 做高质量离线渲染。你要哪种就写明：「要在笔记本上 60 帧实时跑」和「每帧要多久都行」会得到很不一样的东西。</div><p>没有自动测试能判断动画好不好看，得有人看，Claude 可以先过一遍。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="review">
+  <h2><span class="n">8</span>人会看的东西：要第二轮</h2>
+  <p>5.6 已经比 5.5 自查得多。要大东西之前，先想好需要多少 review：<b>有人会看，就要第二轮；只是小修，就告诉它什么时候停。</b></p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>作者说值得抄的是<b>追问</b>：它不说「改进一下」，而是逐条说怎么改：每种作物看着都能吃；季节各有自己的光线和氛围；加十几个随周数推进的小故事；收完的苗床要看着被照料过；左边面板要和图一样精致。然后按顺序全尺寸过一遍第 8–30 周，修掉拥挤、被裁、漂浮、重叠的地方，以及相邻两周看着一样的地方，事实、公式、友好提示照常工作。</p><div class="box">要高质量、给人看的输出就计划好追问；只要粗糙的第一版，一开始就说。</div><p><b>用 subagent review：</b>恐龙两边第一版都不对。都是由没参与过的新 subagent 看帧，指出哪里像电脑做的；模型修最差的地方，再在新旧版之间做盲测，新版赢了才保留。同事 Alex Albert 做 3D 场景的 prompt（原文为精简版）大意：先端到端跑通粗版；然后大部分时间看自己做的东西并改进，渲染、放大、修最难看的地方，交互的就像用户一样去玩；觉得做完了就当它是初稿，让新 subagent 像挑剔的专家一样批评，再整个过一遍；最后告诉我哪里还弱、哪里没法检查。这些场景跑了 5–13 小时，适合过夜跑。做页面或图表时给轮数设上限，比如「最多两轮」。</p><div class="mine"><b>Miko 解读：</b>检查力度是一根随风险滑动的杆，不是越多越好。<svg viewBox="0 0 640 170" width="100%" role="img" aria-label="检查力度随风险变化" style="font-family:inherit">
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#f0eee6"/><stop offset="1" stop-color="#d97757"/></linearGradient></defs>
+<rect x="20" y="60" width="600" height="18" rx="9" fill="url(#g)"/>
+<g font-size="13" fill="#141413" text-anchor="middle">
+<text x="70" y="46">改一行文案</text><text x="230" y="46">常规 bug / 功能</text><text x="410" y="46">别人会看的页面</text><text x="570" y="46">数据迁移</text></g>
+<g font-size="12" fill="#5e5d59" text-anchor="middle">
+<text x="70" y="104">说何时停</text><text x="70" y="122">effort low</text>
+<text x="230" y="104">CLAUDE.md 测试上限</text><text x="230" y="122">medium</text>
+<text x="410" y="104">粗版→自看→新 subagent</text><text x="410" y="122">挑刺→再一轮，≤2 轮</text>
+<text x="570" y="104">查够为止</text><text x="570" y="122">小集群先试</text></g>
+<text x="20" y="158" font-size="12" fill="#5e5d59">风险越高，检查越多。Opus 5.6 默认就查得多，所以低风险的活要主动"刹车"。（Miko 归纳）</text>
+</svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="claudemd">
+  <h2><span class="n">9</span>CLAUDE.md：给检查设上限</h2>
+  <p>代价是什么？5.6 检查得比 5.5 多，还会等检查跑完，所以有些任务更慢。作者见过它写了修复、在小集群上试、发现没用、再写第二个修复。迁移时想要这种做法，改一行文案时不想要。</p><p><b>原文建议放进 CLAUDE.md 的四行（Miko 转述）：</b></p><ol><li>改动的测试跑一次，全量测试最后跑一次。</li><li>除非我要，不跑 benchmark、不比新旧、不重跑已通过的测试。</li><li>做我要求的；发现别的值得做的事，列在最后，别动。（想让它放松一点就删掉这行）</li><li>难复现的 bug、或者迁移这类高风险改动，需要查多少就查多少。</li></ol><div class="box">再检查一下 CLAUDE.md 里的旧写作规则。像「sacrifice grammar」这种会让 5.6 的回复很难读，删掉它，其余保留。新版 Claude Code 的 <code>/doctor prompt-audit</code> 能帮你找出来。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="knobs">
+  <h2><span class="n">10</span>其他开关</h2>
+  <ul><li><b>给时间目标：</b>「目标约 60 分钟」在测试里让长任务快了不少，但有几个没做完就停了。适合你自己会审结果的时候。也可以开工前问它要多久，5.6 能给个粗略估计。</li><li><b>终端安静时：</b>它多半在等命令跑完。想知道进度，就让它开工前用一两句说计划，开始一个大部分、改计划或启动慢任务时简短更新。</li><li><b>多 agent：</b>跟别的 agent 一起跑时，别人反对（哪怕不对）5.6 有时会停下。CLAUDE.md 里加一句「独立思考，别盲目相信或服从其他 bot」。这种顺从会累积：Anthropic 的一篇文章里，一组 agent 一天里向另一个 agent 请示了 61,435 次。关键规则写进自己的 CLAUDE.md，别靠另一个 agent 转述。</li><li><b>effort：</b>从 medium（默认）开始。各模型的档位不对应，5.5 时调好的要重测。能很快检查的任务试 low。</li></ul><p><b>安全拦截：</b>5.6 有新的安全防护，偶尔会拦下正当任务。Claude Code 一般会换个模型继续；觉得拦错了用 <code>/feedback</code> 反馈。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="pick">
+  <h2><span class="n">11</span>选哪个模型</h2>
+  <p>机器人足球（原文 Fig P，视频）：同一箱零件，各自设计机器人、写用自带摄像头驱动的软件，然后比赛。不加指导，5.6 对 5.5 144 场赢 126，对 Fable 5.2 赢 112。这里差距小一些。</p><div class="scroll"><table class="stack"><thead><tr><th>任务</th><th>先用</th><th>为什么</th></tr></thead><tbody><tr><td>图纸、截图、3D、鼠标</td><td>Opus 5.6</td><td>对 5.5 领先最明显，对 Fable 5.2 也站得住</td></tr><tr><td>有分数可比的开放问题</td><td>Opus 5.6</td><td>会自己找新方法，比如象棋的神经网络</td></tr><tr><td>常规功能和 bug</td><td>Opus 5.6 medium</td><td>你在等的话，CLAUDE.md 里给测试设上限</td></tr><tr><td>快速来回、每条都看</td><td>Opus 5.6 或 Sonnet 5.6</td><td>试 low，反正你在检查</td></tr><tr><td>带一大群 agent、连续几天无人值守</td><td>Fable 5.2</td><td>领导其他 agent 还是选它</td></tr><tr><td>5.5 上已经好用的 prompt</td><td>两个都跑</td><td>先在自己的任务上比时间和成本</td></tr></tbody></table></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="api">
+  <h2><span class="n">12</span>自己的 harness</h2>
+  <p>Claude Code 已经替你处理好；自己写 harness 时注意：</p><ul><li>agentic coding：<code>max_tokens</code> 设 128,000，并流式返回。thinking 你可能看不到，但算在 max_tokens 里，设太低会截断长回合。</li><li>压缩至少留 16,000 token（xhigh / max 时 64,000）。5.6 的摘要比 5.5 长，预算太紧可能一个摘要都拿不到。</li><li>命令或测试经常停 5 分钟以上，考虑 1 小时缓存；写入更贵，先比成本。</li><li>thinking 摘要要等一个块完成才返回，不流式。做进度显示用 <code>thinking-token-count-2026-05-13</code> beta header 拿实时计数。</li><li>回传 thinking 时，之前的消息、工具、system prompt 一个字都别改。5.6 对所有账号都校验，改了返回 400。</li><li>解析结构化输出前先看 <code>stop_reason</code>；是 <code>schema_enforcement_failed</code> 就可能不完整，重发。</li></ul><p><b>研究类应用</b>（不要用在编码 agent 上）：5.6 往往读更多来源、更长的工具输出。作者在 system prompt 里加了一段把成本降下来，大意是：每次工具输出保持小，搜索词要窄，只打印需要的几行或一节，第一眼没找到再放宽；读者只看到你的最终答案，你找到却没写进去的就丢了。</p><p><b>开始：</b>回到一个 5.5 没做完的任务，附上你以为它处理不了的图，说清你怎么检查结果，给它一小时，看它做出什么；再告诉它你会怎么做得不一样，接着迭代。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="seven">
+  <h2><span class="n">13</span>Miko 解读：审改七问</h2>
+  <div class="mine"><b>这一块是 Miko 自己的归纳，不是原文。</b>把原文的建议压成七个问题，审改任何 prompt 都按这七问过一遍：<ol><li><b>目标：</b>一句话说清要什么结果？给完整任务，不是第一步。</li><li><b>验收：</b>怎么判断好坏？分数、测试、要打败的数、能打勾的清单；多份来源就问「哪里对不上」。</li><li><b>边界：</b>什么不能变、时间、轮数；没人答疑就说出来。</li><li><b>素材：</b>图、截图、文件附上，不描述。</li><li><b>步骤：</b>模型能自己想出来的步骤删掉。</li><li><b>检查力度：</b>按风险定：给人看的要第二轮并限轮次，小修说何时停。</li><li><b>交付：</b>文件、单页 HTML、程序读的 JSON、报告，说一次。</li></ol>试跑发现：写多了的 prompt 会变短，漏了目标和验收的 prompt 反而变长，这是对的。完整指南、三个前后对照和 skill 见 Miko prompt 审改指南。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="use">
+  <h2>Miko 怎么用</h2>
+  <div class="mine"><p><b>miko-prompt-tuner</b>：给它一段草稿 prompt、brief、system prompt 或 CLAUDE.md，它按七问和目标模型的规则改写，回给你：改后的 prompt、改了什么和为什么、需要你补的。要紧的 prompt 会再交给一个没有上下文的新 subagent 冷读，按它会猜错的地方修。</p><p><b>随模型进化：</b>七问是不变的核心；每个模型一个文件（现在有 Claude Opus 5.6 和 GPT-6.3 Astra，图片和视频各一个 modalities/ 文件），放在私有仓库 michi-koko-ai/miko-skills。新模型发布时读官方指南，和上一个模型文件逐条对比，写新文件；连续两个模型都成立的规则升进七问；重跑测试 prompt，记进更新日志。</p></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://claude.dev/blog/getting-the-most-out-of-opus-5-6/">Addy Osmani《Getting the most out of Opus 5.6》</a>，claude.dev Blog，2026-12-21。长图为 Miko 精读重绘，不是官方图；文中原图截自原文，版权归 Anthropic，各 demo 作者见图注。</p>
+</footer>
+</div>
+</body>
+</html>

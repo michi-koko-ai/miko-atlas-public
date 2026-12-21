@@ -1,0 +1,38 @@
+{
+  "id": "2026-w50",
+  "date": "2026-12-13",
+  "period": "2026 年 12 月 7 日 – 13 日",
+  "title": "这一周：agent 上生产，难点在模型周围",
+  "summary": [
+    "这周读了 10 篇，8 篇落在 AI Agents 和评测与安全两座岛上。几乎每一篇都在说同一件事：agent 做不好，往往不是模型不够强，而是模型周围的东西没做好，包括 harness、上下文、沙箱、权限和审查。",
+    "Harness 这条线有两篇互相补充：一篇说框架里的结构会随模型变强变成拖累，应该给目标、理由和完成标准；另一篇把生产级 harness 拆成七件事，给了上线清单。上下文工程那篇用实验把缓存边界、工具结果清理、压缩、子智能体逐项量化。",
+    "安全和可靠性这边，沙箱讲的是隔离怎么在 Linux 层面实现，ERP 那篇讲的是写权限怎么分级放开，Claude Code 团队的 PR 文章讲的是审查力度按风险分配。周末读到主动式 agent 平台，文章同时是 Agno 的产品介绍。"
+  ],
+  "entries": [
+    "2026-12-08-unhobbling-harnesses",
+    "2026-12-12-harness-engineering",
+    "2026-12-11-agent-context-engineering",
+    "2026-12-11-bwrap-agent-sandbox",
+    "2026-12-12-erp-write-30-checks",
+    "2026-12-10-prs-doubled-every-45-days",
+    "2026-12-10-new-problems-for-engineers",
+    "2026-12-10-agent-team-fixes-bugs",
+    "2026-12-12-openai-persistent-reasoning",
+    "2026-12-13-proactive-agent-platform"
+  ],
+  "insights": [
+    {
+      "island": "agents",
+      "text": "Harness 要随模型变强而变薄，但上生产仍需要一套检查：薄的是对模型的约束，厚的是周围的平台。"
+    },
+    {
+      "island": "eval",
+      "text": "放权要分级：只读、试运行、影子模式，最后才给写权限；审查人数按风险定。"
+    },
+    {
+      "island": "inference",
+      "text": "推理在变长，单个任务可以连续推理很久，这会把上下文管理和沙箱的要求一起抬高。"
+    }
+  ],
+  "by": "claude"
+}

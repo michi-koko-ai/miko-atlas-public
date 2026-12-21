@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-21-addyosmani-opus-5-6-prompting",
+  "section": "agents",
+  "act": "read",
+  "type": "blog",
+  "title": "用好 Opus 5.6：给完整问题，别给步骤",
+  "url": "https://claude.dev/blog/getting-the-most-out-of-opus-5-6/",
+  "source": "Addy Osmani · claude.dev",
+  "topic": "给新模型写 prompt",
+  "summary": "Addy Osmani 讲怎么给 Opus 5.6 写 prompt：给它整个问题和检查结果的办法，步骤留给它自己找。5.6 会检查得更多、跑得更久，所以低风险的活要说清何时停；给人看的东西加一轮有上限的复查。文中对比数字是作者自己的测试。这篇也促成了 miko-prompt-tuner 这个 skill（放在单独的私有仓库 miko-skills 里）。",
+  "insights": [
+    "好 prompt 的骨架：目标、怎么评分（测试、分数、要打败的数）、时间预算、没人答疑时别停、步骤留白",
+    "有图就给图，问它哪里对不上；需求中途改了就把改动标在图上，检查清单放进同一轮",
+    "代价是检查更多：在 CLAUDE.md 里给检查设上限，比如改动只测一次、不重跑跑过的 benchmark",
+    "给人看的东西要第二轮：粗版跑通、自己看，再开一个 subagent 像挑剔的专家来挑刺，最多两轮"
+  ],
+  "tags": [
+    "prompting",
+    "coding-agents",
+    "agent-harness",
+    "evaluation"
+  ],
+  "keywords": [
+    "opus-5-6",
+    "claude-code",
+    "claude-md",
+    "verification",
+    "subagents",
+    "miko-prompt-tuner"
+  ],
+  "sharedAt": "2026-12-21",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-addyosmani-opus-5-6-prompting/"
+}

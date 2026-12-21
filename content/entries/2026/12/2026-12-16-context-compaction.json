@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-16-context-compaction",
+  "section": "memory",
+  "act": "read",
+  "type": "x",
+  "title": "ok,这是我关于上下文压缩所知道的一切",
+  "url": "https://x.com/chengyongru/status/2133118826011357482",
+  "source": "chengyongru (@chengyongru) · X 长文",
+  "topic": "上下文压缩",
+  "summary": "nanobot 维护者讲上下文压缩：关键不是怎么删，而是怎么在不破坏 KV cache 的前提下删。快到上限时在原对话末尾追加一句“总结成不超过 N 字”，蹭前缀缓存价格，再清空上下文、带着摘要继续。",
+  "insights": [
+    "滑动窗口和分块滑窗都会让前缀缓存从错位点起全部失效；工具定义放在最前面，一变命中率就归零。",
+    "要提前估算 token、留出生成摘要的空间；已发前缀的 token 数直接复用 provider 的返回值。",
+    "空闲时、缓存快过期前主动压缩，摘要还能沉淀为 agent 记忆。",
+    "压缩只影响发给 API 的部分，完整历史留在库里，再给模型一个搜索历史的工具。"
+  ],
+  "tags": [
+    "context-compaction",
+    "kv-cache",
+    "prompt-caching",
+    "agent-memory",
+    "context-engineering"
+  ],
+  "keywords": [
+    "prefix-caching",
+    "context-management"
+  ],
+  "sharedAt": "2026-12-16",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-16-context-compaction/"
+}

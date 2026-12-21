@@ -1,0 +1,60 @@
+{
+  "id": "eval",
+  "name": "评测与安全",
+  "world": "评测灯塔",
+  "color": "#e0483a",
+  "art": "writing",
+  "links": [
+    "agents",
+    "ai"
+  ],
+  "blurb": "怎么知道系统做得好不好，又怎么让它不出事：基准、标注、提示注入。",
+  "log": "爬上灯塔照一照，看清哪些航线是安全的，再把它写进日志。",
+  "order": 4,
+  "overview": {
+    "path": {
+      "intro": [
+        {
+          "id": "2025-09-29-mast",
+          "why": "多智能体会怎么失败，一张地图"
+        },
+        {
+          "id": "2026-12-10-prs-doubled-every-45-days",
+          "why": "按风险决定审查力度"
+        }
+      ],
+      "advanced": [
+        {
+          "id": "2026-12-12-erp-write-30-checks",
+          "why": "agent 写数据前逐条过的 30 件事"
+        },
+        {
+          "id": "2026-12-11-bwrap-agent-sandbox",
+          "why": "沙箱背后的 Linux 底层知识"
+        },
+        {
+          "id": "2025-10-26-agent-failures",
+          "why": "单个 agent 出错时怎么定位根因"
+        }
+      ],
+      "frontier": [
+        {
+          "id": "2026-12-15-rl-environments-superintelligence",
+          "why": "后训练里 RL 环境为什么最关键"
+        },
+        {
+          "id": "2026-09-03-openai-huggingface",
+          "why": "一场推演：长期运行的 agent 失控会怎样"
+        },
+        {
+          "id": "2026-12-10-halo",
+          "why": "主动式 agent 的帮助怎么细粒度地评"
+        }
+      ]
+    },
+    "questions": [
+      "主动式 agent 的帮助怎么评才算好？",
+      "agent 的权限怎么随表现逐步放开？"
+    ]
+  }
+}

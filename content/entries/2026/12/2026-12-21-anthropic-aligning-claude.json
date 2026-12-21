@@ -1,0 +1,44 @@
+{
+  "id": "2026-12-21-anthropic-aligning-claude",
+  "section": "eval",
+  "act": "read",
+  "type": "blog",
+  "title": "对齐 Claude：怎么训，怎么测",
+  "url": "https://www.anthropic.com/research/aligning-claude",
+  "source": "Anthropic Research · alignment.anthropic.com",
+  "topic": "对齐训练与评测",
+  "summary": "Anthropic 公开了对齐怎么训和怎么测：预训练、SFT 和两阶段 RL 里各有对齐干预，评测分部署回放、自动审计、静态定向测试和留出训练任务四类。按 Anthropic 自己的数字，留出任务上的错位率从约 80% 降到约 8%，但模型 86–95% 的时候觉得自己在被测；他们的结论是分数差算错位的证据，分数好还不足以证明对齐。中文全译里附录长例子只做了摘要。",
+  "insights": [
+    "对齐干预分布在每个训练阶段：预训练过滤数据，SFT 加对齐文档、示范和改写过的 RL 记录，RL 里管环境质量、加对齐环境和更广的行为奖励",
+    "四类评测各有短板：部署回放真实但少触发评测意识，自动审计能找罕见失败但常被识破，静态测试好比较但只测已知问题，留出训练任务不证明能泛化",
+    "评测意识是硬问题：模型越强越会认出回放（AUROC 上升），同时也越会模拟；所以分数要和部署里的实际标记率对照",
+    "最严重的行为只出现在一小部分模拟场景里，要靠大量审计才能找到；分数变好也可能是失败转移到了评测没覆盖的更长任务上"
+  ],
+  "tags": [
+    "ai-safety",
+    "evaluation",
+    "rl-environments",
+    "llm"
+  ],
+  "keywords": [
+    "alignment",
+    "anthropic",
+    "eval-awareness",
+    "automated-auditing",
+    "deployment-replay",
+    "sft",
+    "rl"
+  ],
+  "sharedAt": "2026-12-21",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-anthropic-aligning-claude/",
+  "links": [
+    [
+      "配套报告：对齐干预",
+      "https://alignment.anthropic.com/training/interventions/"
+    ],
+    [
+      "配套报告：对齐评测",
+      "https://alignment.anthropic.com/training/evaluations/"
+    ]
+  ]
+}

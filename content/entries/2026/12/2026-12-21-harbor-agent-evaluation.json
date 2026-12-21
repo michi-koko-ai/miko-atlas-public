@@ -1,0 +1,32 @@
+{
+  "id": "2026-12-21-harbor-agent-evaluation",
+  "section": "eval",
+  "act": "read",
+  "type": "blog",
+  "title": "Harbor｜Agent 沙箱评估",
+  "url": "https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/",
+  "source": "Dima Melnyk、Jonah Tang、Bo Zheng / Google Developers Blog",
+  "summary": "独立检查最终产物，并结合过程证据；可重复的任务版本支持技能消融。",
+  "insights": [
+    "日志成功不保证最终产物正确；验证结果和过程是不同证据。",
+    "六道题的私有政策场景中，有技能36/36通过，无技能0/36；不能外推为所有技能的收益。",
+    "对 Miko 的建议：合成数据、独立验收、可比的质量与成本指标；未运行实际模型评测。"
+  ],
+  "tags": [
+    "evaluation",
+    "agent-harness",
+    "failure-analysis",
+    "cost",
+    "code-review"
+  ],
+  "keywords": [
+    "Harbor",
+    "ATIF",
+    "outcome evaluation",
+    "trajectory evaluation",
+    "skill ablation",
+    "Gemini"
+  ],
+  "sharedAt": "2026-12-21",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-harbor-agent-evaluation/"
+}

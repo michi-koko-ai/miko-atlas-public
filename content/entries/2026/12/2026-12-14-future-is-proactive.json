@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-14-future-is-proactive",
+  "section": "agents",
+  "act": "read",
+  "type": "x",
+  "title": "The future is proactive",
+  "url": "https://x.com/handotdev/status/2132548815358149086",
+  "source": "Han Wang (@handotdev) · X 长文",
+  "topic": "主动式智能体",
+  "summary": "Mintlify 联合创始人讲编码 agent 的下一步：不再等人提示，而是自己发现问题、主动开口。文中用他们的文档 agent Autopilot 和内部工程 agent Elo 举例，并公开了 dreamer / runner 架构；这篇同时是 Elo 的发布文。",
+  "insights": [
+    "信任阶梯：Tab 补全 → 逐个批准 → 交代任务就走开 → 让 agent 自己开始",
+    "Dreamer 每天扫描集成和日志、改 skills 与 memory、建触发器；runner 按触发器开工，发现再喂回下一次 dream",
+    "规模变大时用“梦境树”：每个组织节点各自每天做一次 dream，只管自己下面的触发器",
+    "作者认为缺的不是写代码的能力，而是“发现”；文中的采用率和 PR 数字都是作者自述，未经核实"
+  ],
+  "tags": [
+    "proactive-agents",
+    "coding-agents",
+    "agent-architecture",
+    "agent-memory"
+  ],
+  "keywords": [
+    "memory",
+    "triggers"
+  ],
+  "sharedAt": "2026-12-14"
+}

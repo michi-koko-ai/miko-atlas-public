@@ -1,0 +1,38 @@
+[
+  {
+    "date": "2026-12-17",
+    "text": "该不该打扰人，是“不做、问一下、直接做”之间按期望效用的权衡。",
+    "confidence": "有把握",
+    "status": "新提出",
+    "evidence": [
+      "2026-12-10-horvitz-mixed-initiative"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "text": "后台 agent 应该共享一个注意力预算，而不是各自决定打扰频率。",
+    "confidence": "试探",
+    "status": "新提出",
+    "evidence": [
+      "2026-12-10-notification-budget"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "text": "有了强模型，人要把目标定得更大，工作流也要跟着改。",
+    "confidence": "有把握",
+    "status": "新提出",
+    "evidence": [
+      "2026-10-26-felix-ambitious"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "text": "提示词语气会影响结果，但效果小、不稳定，不值得当成技巧。",
+    "confidence": "试探",
+    "status": "新提出",
+    "evidence": [
+      "2025-10-11-mind-your-tone"
+    ]
+  }
+]

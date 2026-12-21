@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-15-rl-environments-superintelligence",
+  "section": "eval",
+  "act": "read",
+  "type": "blog",
+  "title": "Building RL Environments for Superintelligence",
+  "url": "https://preferencemodel.com/blog/building-rl-environments-for-superintelligence/",
+  "source": "Jennifer Zhou · Preference Model Blog · 2026",
+  "topic": "RL 环境与奖励设计",
+  "summary": "后训练里模型怎么做事几乎由奖励信号决定，所以 RL 环境质量比预训练数据更关键。作者给的两条原则：不对 AI 撒谎（提示里只写判分器真能检查的东西，接受模型知道自己在训练），以及任务要有深度、没有上限。",
+  "insights": [
+    "提示里每一条要求都必须被判分器如实检查，否则强模型学到的是“指令是可选的”",
+    "只判结果不判过程：文中的 kernel 任务禁用 Triton，agent 却把 Triton 产物塞进 .cu 文件拿了满分",
+    "放弃“逼真”，用真实感换安全：沙箱化的环境本来就会被看出来",
+    "奖励“做得更好”而不是“过一条线”，任务才不会饱和，比如椭圆曲线秩的纪录"
+  ],
+  "tags": [
+    "rl-environments",
+    "ai-safety"
+  ],
+  "keywords": [
+    "reinforcement-learning",
+    "reward-hacking",
+    "alignment",
+    "post-training"
+  ],
+  "sharedAt": "2026-12-15"
+}

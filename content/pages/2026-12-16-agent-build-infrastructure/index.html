@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 agent 基础设施</title>
+<meta name="claude:search" content="一张长图概括一篇关于企业 agent 基础设施的文章：生产就绪三条件、一线数字、发票异常例子、七个组件的评估回路、MCP gateway 路由、transcript、自我改进回路、第一周要准备的东西和分工。点图上每一块可以跳到下方对应的细节说明和原文配图。类似信息图、一页纸总结或 cheat sheet。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--oat:#e3dacc;--pale:#f0eee6;--line:#e3dfd3}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #14141355;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:#d9775714;box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:#fbe9e1;border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>Miko 精读 · 一图读懂</small>
+  <h1>别让基础设施拖慢你的 agent</h1>
+  <p>Alexander Bricken · Claude Blog · 2026-12-14 · <a href="https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build">原文</a> · 中文要点</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="6004" alt="一图读懂：别让基础设施拖慢你的 agent。九块内容依次是：一句话结论和生产就绪三件事；一线数字；发票异常例子；七块基础设施的评估回路；gateway 两条路；transcript 实例；第二个 agent 的改进回路；第一周要准备的东西；什么时候不用全套；以及分工。">
+  <a href="#core" style="left:5.56%;top:11.33%;width:88.89%;height:9.19%"><span>1 一句话结论</span></a>
+  <a href="#nums" style="left:5.56%;top:21.52%;width:88.89%;height:6.33%"><span>2 一线数字</span></a>
+  <a href="#case" style="left:5.56%;top:29.05%;width:88.89%;height:7.66%"><span>3 发票例子</span></a>
+  <a href="#loop" style="left:5.56%;top:37.91%;width:88.89%;height:18.65%"><span>4 评估回路</span></a>
+  <a href="#gateway" style="left:5.56%;top:57.76%;width:43.52%;height:10.99%"><span>5 gateway</span></a>
+  <a href="#transcript" style="left:50.93%;top:57.76%;width:43.52%;height:10.99%"><span>6 transcript</span></a>
+  <a href="#loop2" style="left:5.56%;top:69.95%;width:88.89%;height:7.33%"><span>7 第二个 agent</span></a>
+  <a href="#week" style="left:5.56%;top:78.48%;width:43.52%;height:9.99%"><span>8 第一周</span></a>
+  <a href="#skip" style="left:50.93%;top:78.48%;width:43.52%;height:9.99%"><span>9 不用全套</span></a>
+  <a href="#own" style="left:5.56%;top:89.67%;width:88.89%;height:6.66%"><span>谁负责</span></a>
+</div>
+<p class="save">想保存这张图：在 iPhone 上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录">
+  <a href="#core">1 结论</a><a href="#nums">2 数字</a><a href="#case">3 例子</a><a href="#loop">4 回路</a><a href="#gateway">5 gateway</a><a href="#transcript">6 transcript</a><a href="#loop2">7 自我改进</a><a href="#week">8 第一周</a><a href="#skip">9 不用全套</a><a href="#own">分工</a>
+</nav>
+
+<section id="core">
+  <h2><span class="n">1</span>慢的不是 agent，是它周围那一圈</h2>
+  <p>作者的经验是，企业 agent 项目很少因为 agent 太难写而拖延，真正卡住的是数据、权限和基础设施。它们分属不同团队：专家知识在业务方，生产数据在数据团队，内部系统在各系统 owner 手里。每一项都要等，延迟会叠加，最后多出好几个月。</p>
+  <div class="box"><b>生产就绪的定义（原文开头那句）：</b>agent 只通过一条受管通道访问系统，每次运行都记录 transcript，并且在真实业务数据上有质量评估结果。</div>
+  <p>原文还提到，近百万次 agent 工具调用里近一半是软件工程。作者的推测是：软件团队天生就有 agent 需要的东西，能读的代码、能跑的地方、能验的测试；大多数企业团队一开始没有。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="nums">
+  <h2><span class="n">2</span>一线数字：为什么要第一周就提</h2>
+  <ul>
+    <li><b>14 / 15：</b>Anthropic 问了 15 位 forward deployed engineer，14 位说开工时 agent 需要的基础设施还没就位。</li>
+    <li><b>约 5 个月：</b>一个项目光等数据访问。</li>
+    <li><b>约 2 个月：</b>另一个项目等生产 MCP server。</li>
+    <li><b>近一半：</b>公共 API 上近百万次 agent 工具调用属于软件工程；金融、销售、客服各只占几个百分点。</li>
+  </ul>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+  <p class="mine"><b>要打折听：</b>15 人的调查样本小，选人和统计方法没说明；工具调用分布只来自 Anthropic 公共 API。看方向，别当行业比例。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="case">
+  <h2><span class="n">3</span>贯穿例子：一张对不上的发票</h2>
+  <p>假想一家制造企业的应付账款团队。供应商发票和采购单或收货单对不上，就是一个「发票异常」。agent 要读这三份单据，查供应商合同条款，判断原因（漏了收货记录、多了运费、重复发票），再给出处理建议。</p>
+  <p>它要调三个 MCP server：<b>Purchasing</b>（采购单和收货单）、<b>Invoices</b>（发票行和付款状态）、<b>Supplier master</b>（供应商信息和合同条款）。</p>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="loop">
+  <h2><span class="n">4</span>七块基础设施，连成一条评估回路</h2>
+  <ol>
+    <li><b>后端访问与容量：</b>系统要有 API，还要扛得住 agent 并发。内部系统按人点鼠标的速度限流，第一次生产运行前要压测。</li>
+    <li><b>用例 schema 与数据接入：</b>先和专家约定格式，给一个提交渠道；专家手写用例和历史用例用同一套。</li>
+    <li><b>MCP gateway：</b>一条受管通道，决定调用打到冻结副本还是生产。</li>
+    <li><b>Agent runtime：</b>容器化、固定 harness、网络策略和资源上限；评估和生产跑在同一个地方。</li>
+    <li><b>可观测平台：</b>存每次运行的 transcript 和产生它的版本，专家在这里复核。</li>
+    <li><b>评估 harness：</b>加载用例、在 runtime 上启动试跑、跑 grader、写回结果，一条命令完成；也能卡发布、跑 shadow mode。</li>
+    <li><b>发布 CI/CD：</b>新版本先过回归评估，达到阈值才 promote。</li>
+  </ol>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+  <p><b>500 次运行：</b>100 个用例各跑 5 次就是 500 次。笔记本上串行跑太慢、出错后状态难恢复、别人也复现不了，测的环境和部署的不一样，分数也就不可信。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="gateway">
+  <h2><span class="n">5</span>一个入口，两条路</h2>
+  <p>没有 gateway，每个系统都是一次单独集成：自己的凭证、自己的安全评审、自己的审计日志；从评估切到生产还要逐个改连接。</p>
+  <p>gateway 给 agent 一个 URL，每个环境一份凭证。它校验身份、逐个授权工具、记录每次调用，再按凭证选路。凭证放在公司的 secrets vault，runtime 启动时取，不写进代码或配置。同一个 gateway 还能服务公司里其他 AI 工具，比如 Claude.ai。</p>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+  <p class="quote">gateway 负责路由，但 agent 好不好用，取决于它背后的工具写得好不好。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="transcript">
+  <h2><span class="n">6</span>没有 transcript，就修不了</h2>
+  <p>每次运行都会产生一份 transcript：调了哪些工具、返回了什么、下一步怎么决定。可观测平台把它持久、可搜索地存下来，并关联用例 ID 和所有组件的版本。</p>
+  <div class="box"><b>原文实例：</b>agent 总是答错，摘要里只说「部分数据不可用」。看 trace 才发现，取数工具每次调用都失败，因为一个输入 key 需要去掉首尾空格。一行代码修好。（图上的日志是按这段描述重画的示意。）</div>
+  <p>这里也是专家复核的地方。工程师判断不了发票处理得对不对，专家也不会读原始 JSON。原文建议把用例、agent 答案、期望答案和 transcript 放在一页上，让专家标对错、写理由。</p>
+  <p class="quote">「不对，这家供应商的小额超出，一律是运费附加费。」专家很难凭空写下经验，但看到具体案例马上就能说。</p>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+  <p>合规要决定 transcript 存在哪、谁能看、保留多久；复核页面要部署在内网，接 SSO，走部署审批。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="loop2">
+  <h2><span class="n">7</span>第二个 agent 帮第一个变好</h2>
+  <p>有了 transcript，就能做自我改进回路：第二个 agent 读大量 transcript，找出常见失败，把最重要的变成评估，再据此调整第一个 agent 或它的架构。</p>
+  <p><b>留一份 holdout：</b>一部分评估不进这个循环，用来判断是真进步还是过拟合。</p>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+  <p class="mine"><b>Miko 解读：</b>这是一个 evaluator / optimizer 双 agent 结构。多 agent 系统里，每个子 agent 都要能单独评估和回归，否则一个子 agent 退化很难定位。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="week">
+  <h2><span class="n">8</span>第一周就去要</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>要什么</th><th>找谁</th><th>常见卡点</th></tr></thead>
+    <tbody>
+      <tr><td>生产数据只读访问</td><td>业务 IT 或中央平台团队</td><td>各方审批签字</td></tr>
+      <tr><td>API、限流和压测副本</td><td>系统 owner</td><td>暴露 API、准备副本</td></tr>
+      <tr><td>用例 schema ＋ 5 个专家用例</td><td>业务 sponsor、专家、数据治理、系统 owner</td><td>专家没空、数据签字</td></tr>
+      <tr><td>MCP gateway（评估/生产分开身份与路由）</td><td>平台、安全</td><td>认证设计、打通私有网络</td></tr>
+      <tr><td>Agent runtime（沙箱容器）</td><td>平台、安全</td><td>沙箱和出站网络的安全评审</td></tr>
+      <tr><td>transcript 存储、访问和保留期</td><td>合规、平台</td><td>敏感度判定、部署审批</td></tr>
+      <tr><td>一位写 harness 的工程师</td><td>构建 agent 的团队</td><td>没有专职工程时间</td></tr>
+      <tr><td>书面的安全、隐私、审计要求</td><td>安全、合规、审计</td><td>要求散在多个团队</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:16px"><b>九个就绪自检问题：</b></p>
+  <ol>
+    <li>不碰生产，能读到真实数据吗？能取到生产数据吗？</li>
+    <li>同一用例隔一周再跑，输入完全一样吗？</li>
+    <li>从评估切到生产，需要改 agent 吗？</li>
+    <li>作者以外的人能发起一次完整评估吗？</li>
+    <li>有获批的部署位置、审过的网络策略吗？</li>
+    <li>上周的失败用例，能打开 transcript 并说出 agent 版本吗？</li>
+    <li>专家知道写多少用例、什么格式、何时交吗？</li>
+    <li>安全与合规要求写成文档了吗？</li>
+    <li>每个线上系统能扛多少 agent 流量？</li>
+  </ol>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="skip">
+  <h2><span class="n">9</span>什么时候不用全套</h2>
+  <ul>
+    <li><b>还在验证值不值得做：</b>用 mock 数据做原型，尽快演示。能动的 demo 比任何架构图都更有说服力。</li>
+    <li><b>单次模型调用、不用工具：</b>一张输入和期望输出的表，加一个短脚本就够，没有要隔离的环境。</li>
+    <li><b>只读静态文档：</b>直接用 Claude Code 这类现成的 agent 产品。</li>
+    <li><b>想要早期见效、风险低：</b>Claude.ai 的定时任务或简单 workflow。</li>
+  </ul>
+  <p>作者的建议是先追求价值，不要一上来建覆盖所有场景的平台。有个客户来要平台帮助，他们一起先挑几个真实用例，再用这些用例决定平台怎么建。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="own">
+  <h2>谁负责什么</h2>
+  <ul>
+    <li><b>构建 agent 的团队：</b>评估 harness 和可观测平台。</li>
+    <li><b>系统 owner：</b>系统前面的 MCP server，和背后的容量。</li>
+    <li><b>安全与数据治理：</b>访问权限和保留期。</li>
+    <li><b>业务方：</b>测试集，以及复核结果的专家时间。</li>
+  </ul>
+  <p>原文还建议在开始生产级构建前，就向信息安全、隐私和审计团队要书面要求。用 Claude Managed Agents 时，循环和几个组件由平台代管，但后端访问、测试用例和专家复核仍要自己准备。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build">Alexander Bricken《Don't let infrastructure slow down your agent build》</a>，Claude Blog，2026-12-14。长图为 Miko 精读重绘，不是官方图；文中原图截自原文，版权归 Anthropic。</p>
+</footer>
+</div>
+</body>
+</html>

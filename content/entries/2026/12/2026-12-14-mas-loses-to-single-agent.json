@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-14-mas-loses-to-single-agent",
+  "section": "agents",
+  "act": "read",
+  "type": "x",
+  "title": "Why Your Multi-Agent System Loses to a Single Agent?",
+  "url": "https://x.com/erwinwu000/status/2132495996567572641",
+  "source": "Erwin (@ErwinWu000) · X 长文",
+  "topic": "多智能体架构",
+  "summary": "多数多智能体系统只是更贵的单 agent。只有需要不同模型、隔离权限或真正并行时才值得拆；拆了以后难点不在 prompt，而在把锁、版本校验、中断这些并发控制做进 agent 运行时。",
+  "insights": [
+    "同一个模型扮多个角色会丢掉 KV cache 复用，每次总结交接都是有损压缩；同等思考 token 下单 agent 持平或更好",
+    "自然语言是很差的通信协议：闲聊多、信息拼不起来、专家意见被平均掉，应改用带版本的状态更新和强类型 schema",
+    "推理延迟把过期读、更新丢失、写写竞争、死锁这些老问题放大了几个数量级；外部资源要靠工具网关强制锁、租约和幂等键",
+    "运行时要打破回合制：按 Read Set 触发事件中断，分硬中断和收件箱式软中断，短任务用乐观并发、长任务早停"
+  ],
+  "tags": [
+    "multi-agent",
+    "agent-infrastructure",
+    "kv-cache"
+  ],
+  "keywords": [
+    "concurrency-control",
+    "agent-runtime"
+  ],
+  "sharedAt": "2026-12-14",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-14-mas-loses-to-single-agent/"
+}

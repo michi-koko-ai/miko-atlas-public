@@ -1,0 +1,35 @@
+{
+  "id": "2026-12-19-agent-memory-deep-research",
+  "section": "memory",
+  "act": "note",
+  "type": "note",
+  "title": "Agent 记忆深度解读：从对话缓冲到“做梦”",
+  "url": "https://claude.ai/artifact/99u8MooAzPnCmUt7ReZje5",
+  "source": "我的深度调研 · agent 记忆",
+  "topic": "agent 记忆全景",
+  "summary": "自己做的一次深度调研：agent 记忆从把聊天记录塞回提示词，演进到“文件夹 + 日志 + 夜里整理它们的进程”。覆盖发展史、各家实验室和开源方案、记忆类型、dreaming（离线整理），以及对 2027 年的看法。",
+  "insights": [
+    "记忆形态跟着模型能力走：4K 时代靠缓冲和摘要，函数调用后模型自己分页（MemGPT），推理变强后退回到朴素的文件夹 + grep",
+    "2025–2026 年的共同转向是写入时少做、离线多做：多家推出了名为 dreaming 的后台整理进程",
+    "独立评测里纯文件系统和 BM25 常常不输专门的记忆产品，厂商自报分数难复现；检索结构不是胜负手",
+    "剩下的难题是信任：事实来源、过时信息、权限、删除、记忆投毒、多 agent 并发写；情景记忆是唯一的原始事实，语义和程序记忆都从它推导"
+  ],
+  "tags": [
+    "agent-memory",
+    "context-engineering",
+    "self-improvement",
+    "learning-path"
+  ],
+  "keywords": [
+    "dreaming",
+    "memgpt",
+    "letta",
+    "mem0",
+    "zep",
+    "coala",
+    "episodic-memory",
+    "semantic-memory",
+    "procedural-memory"
+  ],
+  "sharedAt": "2026-12-19"
+}

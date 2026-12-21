@@ -1,0 +1,27 @@
+{
+  "id": "2026-12-13-proactive-agent-platform",
+  "section": "agents",
+  "act": "read",
+  "type": "x",
+  "title": "The Proactive Agent Platform",
+  "url": "https://x.com/ashpreetbedi/status/2131797572226351178",
+  "source": "Ashpreet Bedi (@ashpreetbedi) · X 长文",
+  "topic": "主动式智能体",
+  "summary": "个人 agent 只能放大个人产能，公司里那些人人认同却总排不上的长尾工作需要一个属于公司的主动式 agent 平台：人只说一次目标，平台自己找活、提议任务，只在需要判断时找人。文章同时是 Agno 产品的介绍。",
+  "insights": [
+    "核心原语：持续性的 Goal 和它的信息来源，定时的 Routine 和实时的 Subscription，值得告诉人的 Finding 和由 agent 自己提议的 Task",
+    "Super Agent 当公司的 agent 总管：决定什么需要人关注、给任务配对的 agent 并跟进、还能自己设目标和建 Routine",
+    "人的角色从编排者变成做决策的人，公司里任何人都能做同样的决策",
+    "Agno 内部的运行细节是作者自己的说法，部分对话是设想场景"
+  ],
+  "tags": [
+    "proactive-agents",
+    "agent-infrastructure",
+    "orchestration"
+  ],
+  "keywords": [
+    "agent-platform",
+    "agno"
+  ],
+  "sharedAt": "2026-12-13"
+}

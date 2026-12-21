@@ -1,0 +1,32 @@
+{
+  "id": "2026-12-16-microsoft-agent-platform",
+  "section": "agents",
+  "act": "read",
+  "type": "x",
+  "title": "Inside Microsoft’s AI Agent Platform",
+  "url": "https://x.com/alexxubyte/status/2132884189729181988",
+  "source": "Alex Xu (@alexxubyte, ByteByteGo) · X 长文",
+  "topic": "Agent 平台与基础设施",
+  "summary": "作者在 Ignite 2026 采访微软四位负责人：规模化运行 agent 的难点在它周围的平台，分四层——sandbox、network、database、improvement loop，主线是把控制手段放在 agent 外面，被骗或犯错的 agent 也改不了规则。",
+  "insights": [
+    "规则不能只写在 prompt 里，要在 OS 层强制：MXC 按目录和主机白名单拦截，micro VM 用预热池解决冷启动。",
+    "出 sandbox 的每次工具调用都过 broker，用跟着 agent 走的短期 workload identity 识别是哪个 agent。",
+    "数据库把 agent 当内部风险：按 agent 身份记录每次修改，用 admission control 限流，让 agent 先在克隆库上练。",
+    "改进循环用 eval 集自动优化 prompt 和整个 harness（工具描述、skills、上下文、模型）；文中示例只有 20 个用例，微软的数字均为其自述。"
+  ],
+  "tags": [
+    "agent-infrastructure",
+    "security",
+    "evaluation",
+    "agent-harness"
+  ],
+  "keywords": [
+    "agent-platform",
+    "sandbox",
+    "workload-identity",
+    "agent-eval",
+    "harness-optimization"
+  ],
+  "sharedAt": "2026-12-16",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-16-microsoft-agent-platform/"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "2026-01-07-cursor-dynamic-context",
+  "section": "memory",
+  "act": "note",
+  "type": "blog",
+  "title": "Dynamic context discovery",
+  "url": "https://cursor.com/blog/dynamic-context-discovery",
+  "source": "Cursor Blog",
+  "topic": "上下文工程",
+  "summary": "Cursor 讲他们怎么让智能体按需去找上下文，而不是一开始就把所有东西塞进提示词。我把它整理成了一张信息图。",
+  "insights": [
+    "上下文少而准，比多而全更好",
+    "让智能体在需要时自己去取资料"
+  ],
+  "tags": [
+    "context-engineering",
+    "coding-agents"
+  ],
+  "keywords": [
+    "cursor"
+  ],
+  "sharedAt": "2026-01-07"
+}

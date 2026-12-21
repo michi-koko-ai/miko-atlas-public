@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 Claude Enterprise 模型路由 Auto：按任务挑模型，按会话定模型</title>
+<meta name="claude:search" content="一张长图解读 Anthropic 产品更新《Introducing a model router for Claude Enterprise》（2026-12-14）：模型路由 Auto（beta）读每个新对话第一条有具体任务的消息，在 Haiku 5.5、Sonnet 5.5、Opus 5.5 中选模型和思考力度；问候或泛泛问题先用 Sonnet；选定后整段对话一般不再换，因为每个模型的提示缓存分开，缓存读取约为标准输入价的 5–10%；成本在 Anthropic 测试中大致持平；Analytics 新页面、权限和暂不可用的组织；模型路由和副本路由两层的关系，以及对 agent 平台的启示。点图上每一块跳到下方中文要点和原图。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>Claude Enterprise 模型路由 Auto：按任务挑模型，按会话定模型</h1>
+  <p>Anthropic · Claude 官网产品更新 · 2026-12-14 · <a href="https://claude.com/resources/articles/auto-model-router">原文</a> · 中文详读</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="6744" alt="一图读懂 Claude Enterprise 的模型路由 Auto。依次是：结论（读首条任务消息选模型和力度，整段对话不换）；关键数字；一个对话怎么被路由；三档模型怎么分和问候怎么办；为什么不中途换模型（缓存按模型分开）；模型路由和副本路由两层；成本账与管理权限；对 agent 平台的启示；怎么用。">
+  <a href="#core" style="left:5.56%;top:10.14%;width:88.89%;height:9.31%"><span>core</span></a>
+  <a href="#nums" style="left:5.56%;top:20.52%;width:88.89%;height:5.81%"><span>nums</span></a>
+  <a href="#route" style="left:5.56%;top:27.40%;width:88.89%;height:7.91%"><span>route</span></a>
+  <a href="#tiers" style="left:5.56%;top:36.38%;width:43.52%;height:8.21%"><span>tiers</span></a>
+  <a href="#greet" style="left:50.93%;top:36.38%;width:43.52%;height:8.21%"><span>greet</span></a>
+  <a href="#cache" style="left:5.56%;top:45.66%;width:88.89%;height:13.20%"><span>cache</span></a>
+  <a href="#layers" style="left:5.56%;top:59.92%;width:88.89%;height:11.09%"><span>layers</span></a>
+  <a href="#cost" style="left:5.56%;top:72.08%;width:43.52%;height:9.79%"><span>cost</span></a>
+  <a href="#admin" style="left:50.93%;top:72.08%;width:43.52%;height:9.79%"><span>admin</span></a>
+  <a href="#agent" style="left:5.56%;top:82.94%;width:88.89%;height:7.23%"><span>agent</span></a>
+  <a href="#use" style="left:5.56%;top:91.23%;width:88.89%;height:4.74%"><span>use</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#nums">2 数字</a><a href="#route">3 路由流程</a><a href="#tiers">4 三档</a><a href="#greet">5 问候</a><a href="#cache">6 缓存</a><a href="#layers">7 两层路由</a><a href="#cost">8 成本</a><a href="#admin">9 管理</a><a href="#agent">10 启示</a><a href="#use">怎么用</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>Auto：首条任务定模型</h2>
+  <p>Anthropic 在 2026-12-14 宣布：面向“统一版 Claude 体验”（把聊天和 Cowork 合在一起）的模型路由，以 beta 形式向 Claude Enterprise 开放。管理员开启后，<b>Auto</b> 成为模型选择器里的默认项。Claude 读每个新对话的第一条消息，选模型（Haiku 5.5、Sonnet 5.5 或 Opus 5.5）和思考力度（effort）。</p><p>动机很朴素：从改语法到做战略规划，用户常常不知道该选哪个模型；组织为控制成本，常给全员设一个默认模型或限制前沿模型，结果真正需要强模型的工作也用不上。路由的目标是让复杂工作拿到更强的模型、简单工作不多花资源，用户也不必每开一个对话就选一次。</p><div class="quote">“From a rollout perspective, the new model router takes away a decision we'd otherwise have to train every user on.” —— Dan Powell，Tourplan 平台负责人（原文引用的客户评价）</div><p>原文开头还有一段动画（Figure 1），演示 Auto 把三条提示分别派给不同模型；动画没有收进本页。</p><div class="mine"><b>Miko 解读：</b>这篇的核心不是“有了路由”，而是路由的<b>粒度</b>：按会话，而不是按消息。这是被提示缓存的经济学逼出来的设计，后面第 6 节细讲。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="nums">
+  <h2><span class="n">2</span>先看数字</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>数字</th><th>含义</th><th>说明</th></tr></thead><tbody><tr><td>3 档</td><td>Haiku 5.5、Sonnet 5.5、Opus 5.5</td><td>上线时的候选；Fable 不在 Auto 的候选里</td></tr><tr><td>约 5–10%</td><td>提示缓存读取的价格，相对标准输入价</td><td>原文用 typically，是典型值</td></tr><tr><td>大致持平</td><td>开启 Auto 后的整体成本</td><td>Anthropic 自测，结果因组织而异，没给具体数字</td></tr><tr><td>略贵</td><td>以前默认 Sonnet 或 Haiku 的组织</td><td>原文 slightly more，没给幅度</td></tr><tr><td>0</td><td>路由本身的额外费用</td><td>按 Auto 选中模型的标准价计费</td></tr></tbody></table></div><div class="mine"><b>Miko 解读：</b>原文没有公布路由准确率、各档占比或具体省了多少，“大致持平”是厂商自测的定性结论。能直接拿来推理的硬数字只有缓存读价 5–10%：它意味着一段已缓存的长对话，换模型重算的输入成本是续写的 10–20 倍量级（按原文区间粗算，不含输出）。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="route">
+  <h2><span class="n">3</span>一个对话怎么被路由</h2>
+  <ol><li><b>新对话：</b>管理员开启后，Auto 是有权限成员的默认选项。</li><li><b>读首条：</b>根据第一条消息里的工作类型判断。</li><li><b>有没有具体任务：</b>只是问候或泛泛的问题，先用 Sonnet 5.5，直到出现可以匹配的任务。</li><li><b>选模型和力度：</b>出现具体任务（比如起草文档、分析数据）就选定。</li><li><b>整段留下：</b>选定之后，对话其余部分一般留在这个模型上，以保住提示缓存。</li></ol><p>成员仍然可以手动切到自己可用的其他任何模型。</p><div class="mine"><b>Miko 解读：</b>“第一条有具体任务的消息”是一个很聪明的触发点：它把判断推迟到信息够的时候，又不至于拖到对话已经很长、换模型很贵的时候。代价是：如果对话中途任务变难（比如从改一段文字变成重构整份方案），原文写的是“一般”不换，没说什么情况下会换。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="tiers">
+  <h2><span class="n">4</span>三档怎么分</h2>
+  <p>上线时，Auto 按第一条消息的工作类型选：</p><ul><li><b>Haiku 5.5：</b>简短、简单的任务，比如总结一串邮件、提取数据、修改语法。</li><li><b>Sonnet 5.5：</b>日常工作，比如起草文档、在已连接的应用里更新记录、财务和会计任务。</li><li><b>Opus 5.5：</b>多步骤或高风险的工作，比如数据分析、战略和规划。</li></ul><p>原文说明，匹配方式会随时间变化，包括有新模型推出时。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>图里比正文多了几项：编程和幻灯片归 Opus，数学统计和多媒体编辑归 Sonnet。分档依据是“任务类型 + 风险”，不是“提示多长”。对自己做路由的人，这比按 token 长度分档更合理：短提示也可能是高风险决策。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="greet">
+  <h2><span class="n">5</span>开头只是打招呼</h2>
+  <p>如果对话以“Hi, Claude”这样的问候，或一个泛泛的问题开头，Auto 通常先用 <b>Sonnet 5.5</b>，直到出现可以匹配的任务，才正式选定。</p><div class="mine"><b>Miko 解读：</b>这里有个细节：问候阶段先跑在 Sonnet 上，等任务出现再选定，如果选的是 Opus，前面那几轮问候是在 Sonnet 的缓存里，切过去要重算。但问候阶段的历史很短，重算几乎不花钱，这正是“等到具体任务再定”而不是“第一条消息就定”的好处。用 Sonnet 当默认，大概是在“答得好”和“便宜”之间取中。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="cache">
+  <h2><span class="n">6</span>为什么不中途换模型</h2>
+  <p>原文的解释：有了提示缓存，Claude 可以复用之前的对话内容，费用<b>通常约为标准输入价的 5–10%</b>，不必每条消息都重新处理一遍。<b>每个模型都有自己的缓存</b>，所以对话中途换模型，意味着要以更高的成本把整段对话重新处理一遍。</p><div class="quote">“Each model has its own cache, so switching mid-chat means reprocessing the full conversation at a higher cost.”</div><div class="mine"><b>Miko 解读：为什么缓存不能跨模型。</b>缓存里存的是这段前缀在某个模型里算出来的 KV（键值）张量，它取决于模型的权重和结构，换一个模型就完全不能用。所以“每条消息重新路由”看起来更灵活，实际上每换一次就丢一次缓存。对话越长、越靠后，丢得越贵。这就把路由的最佳粒度推到了“会话”。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="layers">
+  <h2><span class="n">7</span>两层路由，一个约束</h2>
+  <p>这一节是 Miko 的整理，原文没有讲推理服务内部。</p><ul><li><b>模型路由（model router）：</b>这条会话交给哪个模型。Auto 在这一层。</li><li><b>副本路由（replica routing）：</b>同一个模型有很多副本，这条请求发给哪个副本（轮询、最少负载、前缀缓存感知、会话亲和等）。</li><li><b>推理引擎：</b>在副本内部排批，管理 KV 缓存。</li><li><b>GPU：</b>算力和显存。</li></ul><div class="mine"><b>Miko 解读：</b>两层路由面对同一个约束：前缀缓存。副本路由要把同一会话送回存着这段 KV 的副本（会话亲和）；模型路由要把同一会话留在同一个模型。前者丢缓存是“换了一台机器”，后者是“换了一个模型”，后者更彻底，因为连换回去的机会都要从头算。所以 Auto 选择按会话定模型，和副本层的会话亲和是同一个道理，只是上升了一层。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="cost">
+  <h2><span class="n">8</span>成本账</h2>
+  <p>Auto 对成本的影响取决于组织的工作构成和目前用的模型：</p><ul><li>复杂工作多的组织，Opus 用量可能变多；简单工作多的组织，Sonnet 和 Haiku 用量可能变多。</li><li>Anthropic 测试中，Auto <b>整体大致不增不减成本</b>，但各组织结果不同。</li><li>以前默认用较小模型（Sonnet 或 Haiku）的组织，开启后往往会多付一点。</li><li>Auto 可以替代其他管控手段（全员默认小模型、限制前沿模型）。它的设计目标<b>不是比这些手段更省</b>，而是把前沿模型的钱花在最能受益的工作上。</li><li>路由本身不收费，每个对话按 Auto 选中模型的标准价计费。</li></ul><div class="mine"><b>Miko 解读：</b>官方很坦白地说了“可能更贵”，这个口径值得学：路由的价值是把预算从“平均分配”改成“按需分配”，而不是降低总价。评估时应该看“同样的钱换来了多少原本做不好的任务”，而不只看账单。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="admin">
+  <h2><span class="n">9</span>管理与可观测</h2>
+  <ul><li><b>可观测：</b>Analytics 里的新页面显示多少成员和对话在用 Auto、哪些模型处理了这些对话、开启以来用量和支出的变化。</li><li><b>只能主动开启：</b>管理员可为整个组织或自定义角色开启，开启后成为这些成员的默认项。</li><li><b>覆盖限制：</b>开启 Auto 会覆盖在统一版体验里给 Haiku 5.5、Sonnet 5.5、Opus 5.5 设的模型和力度限制，所以有 Auto 的成员三档都能用；对其他模型（包括 Fable）的限制不变。</li><li><b>暂不可用：</b>使用 Efficient 模式的成员；使用零数据保留、HIPAA 就绪配置或客户自管加密密钥的组织。</li><li><b>开始：</b>帮助中心有开启步骤。</li></ul><div class="mine"><b>Miko 解读：</b>“覆盖限制”是一个容易忽略的坑：如果组织原来靠“禁用 Opus”控制成本，给某个角色开 Auto 就等于给他们开了 Opus。建议先挑一个角色开，用 Analytics 看一两周的档位分布和支出，再决定是否全组织开。原文没有解释为什么零数据保留等配置暂不可用。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="agent">
+  <h2><span class="n">10</span>搬到自己的 agent 平台</h2>
+  <p>这一节是 Miko 的引申，给做 agent 基础设施的人参考：</p><ol><li><b>入口分类：</b>别在第一条消息就判，等出现可判断的任务；问候阶段用中档模型。</li><li><b>选档位：</b>模型和推理力度一起选，按任务类型和风险分，而不是按提示长度。</li><li><b>写进会话：</b>把选中的模型和力度作为会话元数据存进对话存储（conversation store），后续每一轮、每个子 agent 调用都读它，避免各处各选各的。</li><li><b>粘住会话：</b>模型层保持同一模型，副本层用会话亲和或前缀感知路由，两层一起保住缓存。上下文管理也要保持历史前缀逐字节稳定，否则缓存一样会失效。</li><li><b>看账回调：</b>按档位记录成本和结果，像 Analytics 那样给管理员看。</li></ol><div class="mine"><b>Miko 解读：</b>原文没说、但平台一定会遇到的问题：多 agent 系统里，协调者和子 agent 是不是同一档？子 agent 是新会话，可以单独路由，这反而是按会话定模型的好处：每个子任务一开始就是一个“首条任务消息”。另外，选错档的代价不对称（简单任务给了 Opus 只是贵，难任务给了 Haiku 可能直接做错），平台最好留一个“升级”的出口，并接受一次重算的成本。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="use">
+  <h2>怎么用</h2>
+  <ul><li><b>管理员：</b>先给一个角色开 Auto，留意它会覆盖三档的限制；用 Analytics 看档位分布和支出。</li><li><b>原来默认小模型的组织：</b>预期账单略涨，换来的是难任务能用上 Opus。</li><li><b>用户：</b>第一条消息就把任务说清楚，Auto 才能一次选对；寒暄完再给任务，会先在 Sonnet 上跑一段。</li><li><b>做平台的人：</b>路由粒度 = 会话；模型、副本、上下文三处一起维护缓存命中。</li></ul><div class="mine"><b>Miko 解读：</b>原文是产品公告，没有技术细节（分类器怎么做、准确率多少），成本结论是厂商自测。本页第 7、10 节的推理和启示是 Miko 的理解。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://claude.com/resources/articles/auto-model-router">Anthropic《Introducing a model router for Claude Enterprise》</a>，Claude 官网产品更新，2026-12-14。长图为 Miko 精读重绘，不是官方图；文中原图截自原文页面，版权归 Anthropic。</p>
+</footer>
+</div>
+</body>
+</html>

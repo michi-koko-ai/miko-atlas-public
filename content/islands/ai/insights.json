@@ -1,0 +1,29 @@
+[
+  {
+    "date": "2026-12-17",
+    "text": "2025 年大模型从惊艳的演示变成好用的工具，编程智能体是最先真正好用的地方。",
+    "confidence": "有把握",
+    "status": "新提出",
+    "evidence": [
+      "2026-01-01-simon-year-in-llms"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "text": "AI 为什么还没接手知识工作有两种答案：瓶颈在落地和人，或者在训练环境和任务。",
+    "confidence": "试探",
+    "status": "新提出",
+    "evidence": [
+      "2026-12-14-diffusion-vs-training"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "text": "AI 对经济的影响先出现在暗流里：入门岗位、学生选专业、事务性自动化；失业率和工资还看不出差别。",
+    "confidence": "试探",
+    "status": "新提出",
+    "evidence": [
+      "2026-12-16-economic-index-undercurrents"
+    ]
+  }
+]

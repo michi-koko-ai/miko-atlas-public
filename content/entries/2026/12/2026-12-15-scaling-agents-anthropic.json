@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-15-scaling-agents-anthropic",
+  "section": "agents",
+  "act": "read",
+  "type": "blog",
+  "title": "Evidence from scaling agents at Anthropic",
+  "url": "https://www.anthropic.com/institute/scaling-agents",
+  "source": "The Anthropic Institute · 2026",
+  "topic": "Agent 团队",
+  "summary": "Anthropic Institute 用 2026 年 3 到 10 月的内部数据说明，Agent 越来越多地组成大团队做长周期、开放式工作。受控实验里团队越大，出结果越快、多花的算力很少，但收益递减，文中用团队扩展系数 λ 来衡量。",
+  "insights": [
+    "团队扩展系数 λ：团队变成 k 倍大，速度变成 k^λ 倍；内部 14 个测试里 λ 在 0.38 到 0.91 之间，越好拆分越高",
+    "每个任务都有加人也快不了的准备期，所以大团队在任务后段优势更大、额外算力更少",
+    "共享硬件到上限时加 Agent 几乎没用：一台显微镜时从 8 个加到 32 个只多约 20% 观察",
+    "消息量和代码量会高估生产力，Agent 团队也可能陷入层层审批的自我内耗"
+  ],
+  "tags": [
+    "multi-agent",
+    "ai-economics"
+  ],
+  "keywords": [
+    "agent-teams",
+    "scaling",
+    "team-scaling-factor",
+    "ai-rnd"
+  ],
+  "sharedAt": "2026-12-15"
+}

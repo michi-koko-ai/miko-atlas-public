@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 Directionless to Inference：零基础学推理工程的路线</title>
+<meta name="claude:search" content="一张长图解读 Saylee（@say_lee_x）的 X 长文《Directionless to Inference (Part 1)》：没有 ML 背景，几个月学会推理工程。先打 ML 和 Transformer 地基；推理分 GPU 基础设施、引擎与工具（vLLM、SGLang）、运行时三层；不先学 Kernel，从不需要租 GPU 的路由与服务层（AIBrix）修 bug 入门，再提 2 个 RFC；一个请求从用户到 GPU 经 prefill、decode 再回来的生命周期；运行时核心是 KV 缓存要小、搬的字节要少，屋顶线模型（Roofline）不能跳；再学 vLLM 批处理和调度，最后在 M1 MacBook 上做本地推理。点图上每一块跳到下方中文要点。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>Directionless to Inference：零基础学推理工程的路线</h1>
+  <p>Saylee（@say_lee_x） · X 长文 · 2026-12-12 · <a href="https://x.com/say_lee_x/status/2131669364231258492">原文</a> · 中文详读</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="6962" alt="一图读懂 Saylee 的推理学习路线。依次是：零基础几个月学会推理工程的结论；关键数字；推理的三层加一层地基；8 步学习顺序；为什么不先学 Kernel 和修 bug 时才真懂的路由概念；一个请求的生命周期；运行时的核心：KV 要小、字节要少；作者用过的资源和学习方法；怎么用这条路线。">
+  <a href="#core" style="left:5.56%;top:9.82%;width:88.89%;height:8.27%"><span>core</span></a>
+  <a href="#nums" style="left:5.56%;top:19.13%;width:88.89%;height:5.63%"><span>nums</span></a>
+  <a href="#layers" style="left:5.56%;top:25.79%;width:88.89%;height:10.74%"><span>layers</span></a>
+  <a href="#route" style="left:5.56%;top:37.57%;width:88.89%;height:11.15%"><span>route</span></a>
+  <a href="#kernel" style="left:5.56%;top:49.76%;width:43.52%;height:7.96%"><span>kernel</span></a>
+  <a href="#concepts" style="left:50.93%;top:49.76%;width:43.52%;height:7.96%"><span>concepts</span></a>
+  <a href="#life" style="left:5.56%;top:58.75%;width:88.89%;height:12.78%"><span>life</span></a>
+  <a href="#runtime" style="left:5.56%;top:72.57%;width:88.89%;height:7.40%"><span>runtime</span></a>
+  <a href="#res" style="left:5.56%;top:81.00%;width:43.52%;height:9.48%"><span>res</span></a>
+  <a href="#method" style="left:50.93%;top:81.00%;width:43.52%;height:9.48%"><span>method</span></a>
+  <a href="#use" style="left:5.56%;top:91.52%;width:88.89%;height:4.60%"><span>use</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#nums">2 数字</a><a href="#layers">3 三层</a><a href="#route">4 顺序</a><a href="#kernel">5 不先学 Kernel</a><a href="#concepts">6 路由概念</a><a href="#life">7 请求生命周期</a><a href="#runtime">8 运行时</a><a href="#res">9 资源</a><a href="#method">10 方法</a><a href="#use">怎么用</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>零基础，几个月入门推理</h2>
+  <p>作者 Saylee 几个月前开始学推理工程（inference engineering），当时没有机器学习和深度学习背景。现在的自我评估：主要懂路由与服务侧（routing and serving），懂一些 GPU 原理（不含 kernel 优化），对运行时推理、基础设施和工具（vLLM、SGLang）有不错的理解。</p><p>这篇是写给“不知道从哪开始、学什么、做什么、跳过什么”的人。全文的路线可以压成四步：<b>先打地基 → 选一层能动手的切入 → 往运行时和引擎深挖 → 落到本地实践</b>，每一步都配一个能真正上手的东西。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="quote">“Hands-on work always beats just reading about it. I'll keep saying this.”</div><p>原文：<a href="https://x.com/say_lee_x/status/2131669364231258492">Directionless to Inference (Part 1)</a>，2026-12-12 发布，约 5 分钟读完。作者简介写着在做 AIBrix、vLLM 相关的 llm-d-router 和 M1 上的 Metal kernel。</p><div class="mine"><b>Miko 解读：</b>这篇的价值不在某个技术点，而在“入口选择”：从一个不需要 GPU、却能看到整条请求链路的层切进去。对已经在做服务端或 agent 平台的工程师，这几乎是零转换成本的入口：网关、调度、缓存索引都是熟悉的服务端问题，只是对象换成了 KV 缓存和推理副本。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="nums">
+  <h2><span class="n">2</span>先看数字</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>数字</th><th>含义</th><th>来源</th></tr></thead><tbody><tr><td>几个月（a couple of months）</td><td>从零开始到现在</td><td>作者自述</td></tr><tr><td>约 1 个月</td><td>靠修 bug 读懂路由与服务层的仓库</td><td>作者自述</td></tr><tr><td>2 个</td><td>找到的优化点和提出的 RFC</td><td>作者自述，原文没给 RFC 链接</td></tr><tr><td>8–10+ 小时</td><td>有些天的学习时长（“at times”）</td><td>作者自述</td></tr><tr><td>前 6 章</td><td>PMPP 一书里被总结的部分，作者说足够打 GPU 基础</td><td>作者自述</td></tr><tr><td>86.8K 浏览 · 1.8K 收藏</td><td>帖子的传播量</td><td>2026-12-19 读到时的页面数字</td></tr></tbody></table></div><div class="mine"><b>Miko 解读：</b>这些都是个人经历，没有对照组，也不是“几个月就能学会”的保证。真正值得记的数字是“约 1 个月修 bug”：它说明入门的门槛不在读多少书，而在找到一个能持续提交的真实仓库。收藏数是浏览量的 2% 左右，说明很多人把它当成路线图存着。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="layers">
+  <h2><span class="n">3</span>推理分三层，下面是地基</h2>
+  <p>作者把推理分成三层：</p><ul><li><b>基础设施（infra）：</b>GPU。入门用 PMPP（Programming Massively Parallel Processors），再用一份总结它前 6 章的资料 Before GPU Engineering 打底。</li><li><b>软件与工具：</b>vLLM、SGLang 等推理引擎。</li><li><b>运行时（runtime）：</b>主要是优化 KV 缓存、显存和数据搬运。</li></ul><p>三层下面还有一层地基。作者强调 ML 基础“跳不过去”：神经网络、MLP、反向传播、损失函数、梯度、softmax；然后是 Transformer。推理里大多数优化都依赖 Transformer 的形状：权重、注意力机制、KV 缓存、层数、头数。推理里最要紧的两件事，算力和显存，都由这个形状决定。</p><div class="mine"><b>Miko 解读：为什么“形状”这么重要。</b>KV 缓存的大小大致是 层数 × KV 头数 × 每头维度 × 序列长度 × 精度字节数 × 2（K 和 V）。层数、头数一定，序列越长、并发越多，显存就越紧。所以后面讲的 MQA、GQA、MLA，本质都是在改“KV 头数”或“每头存什么”这一项。（公式是通用常识，不是原文内容。）</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="route">
+  <h2><span class="n">4</span>作者的学习顺序</h2>
+  <ol><li><b>ML 地基：</b>神经网络、MLP、反向传播、损失函数、梯度、softmax。</li><li><b>Transformer：</b>Transformer 块、多头注意力、前向传播、预训练。</li><li><b>GPU 入门：</b>PMPP，再加 Before GPU Engineering（作者说是碰巧找到的，后来才发现多重要）。</li><li><b>推理教材：</b>让 Claude 按自己当时的水平生成一本教材 Inference infra from zero。</li><li><b>修路由层 bug：</b>给 AIBrix 修了约一个月的 bug，第一次做开源，连流程都要学。然后通读架构文档。</li><li><b>从 bug 到功能：</b>读懂仓库后找到 2 处可以优化或换个做法的地方，提了 2 个 RFC。</li><li><b>运行时 + 工具：</b>注意力变体、KV 缓存、Roofline、各种少搬字节的技术；再学 vLLM 的批处理和调度。</li><li><b>本地实践：</b>在 M1 MacBook 上跑基准，研究小模型、本地推理和边缘推理。Kernel 以后再学。</li></ol><p>中间还有一个转折：作者做了一段时间只做路由与服务，遇到“饱和”，意识到只选一层永远不够，于是开始并行学其他层。</p><div class="mine"><b>Miko 解读：</b>这条顺序的关键不是先后，而是“每学一层就找一个能交付的东西”：教材对应 GPU 和概念，修 bug 对应路由层，RFC 对应架构理解，本地基准对应运行时。缺了动手那一半，前面的阅读很难留下来。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="kernel">
+  <h2><span class="n">5</span>为什么不先学 Kernel</h2>
+  <p>Kernel 优化是推理里最赚钱的部分，圈子里也天天在聊。但作者当时连推理是什么都还不清楚，直接跳进去学习曲线太陡。作者特别说明这是个人选择，别人从 kernel 开始也可能没问题。</p><p>所以作者选了路由与服务层：<b>这一层的大多数 bug 根本不需要租 GPU。</b></p><div class="mine"><b>Miko 解读：</b>这是一个“成本最低的反馈回路”的选择。路由层的代码是普通的服务端代码（网关、调度、缓存索引），能在笔记本上跑测试；而 kernel 的每次实验都要真 GPU 和性能分析工具。先在便宜的回路里建立对整条链路的直觉，再去贵的回路里优化单点，顺序是合理的。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="concepts">
+  <h2><span class="n">6</span>修 bug 时才真懂的</h2>
+  <p>作者说，负载均衡、前缀缓存、会话亲和、前缀感知路由和负载感知路由这些概念，大概从书里学不好；是在修真实 bug 时碰到，才真正懂的。读懂 AIBrix 的架构，让作者知道每个部件在哪、怎么配合。</p><ul><li><b>负载均衡：</b>把请求分给不同副本，避免有的排长队、有的闲着。</li><li><b>前缀缓存（prefix caching）：</b>相同的前缀（系统提示、历史对话）算过一次 KV，就能复用。</li><li><b>会话亲和（session affinity）：</b>同一会话的请求尽量打到同一个副本，那里有这段对话的 KV。</li><li><b>前缀感知 / 负载感知路由：</b>前者按“谁手上有这段前缀”选副本，后者按“谁最闲”选副本；两者经常冲突，要权衡。</li></ul><p>这些名词的解释是 Miko 补的，原文只列了名字。AIBrix 的设计文档里还列了随机、最少请求、二选一（power-of-two）、公平性（VTC）、SLO 感知、PD 分离等策略（见中文要点页）。</p><div class="mine"><b>Miko 解读：</b>对做 agent 基础设施的人，这一块最直接相关。对话存储（conversation store）决定一段会话的历史长什么样、是不是逐字节稳定；路由层决定这段历史能不能命中已有的 KV。会话亲和打得太死会让负载不均，打得太松会丢缓存。agent 的长会话、多轮工具调用，正是前缀缓存收益最大的场景。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="life">
+  <h2><span class="n">7</span>一个请求的一生</h2>
+  <p>作者说，通过文档、笔记和网上资料深入架构之后，对推理的直觉才真正建立：vLLM 在哪、GPU 在哪、请求怎么被路由；一个请求从用户出发，到 GPU，经过 prefill 和 decode，再回到用户的完整一生。</p><ol><li><b>用户</b>发出提示词。</li><li><b>路由与服务层</b>（如 AIBrix）根据缓存、负载、会话挑一个推理副本。</li><li><b>推理引擎</b>（vLLM / SGLang）把它放进批次里调度。</li><li><b>Prefill：</b>一次性算完整段提示词，把 K、V 写进缓存；偏算力密集。</li><li><b>Decode：</b>每次只生成一个 token，每步都要读一遍 KV；偏访存密集。</li><li><b>流式返回：</b>token 一个个流回用户。</li></ol><div class="mine"><b>Miko 解读：</b>prefill 和 decode 的瓶颈不同（前者算力、后者带宽），这就是后来“PD 分离”的出发点：把两段放到不同的机器上各自优化。图里第 ⑥ 步用强调色，是因为对多轮 agent 来说，回到用户之后下一轮又会从 ① 开始，前面这段历史能不能被复用，取决于路由有没有把它送回同一处。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="runtime">
+  <h2><span class="n">8</span>运行时：KV 要小，字节要少</h2>
+  <p>路由之后，作者想往运行时靠近。这一段没人带，作者说“只是做感觉对的事”。顺序是：</p><ul><li><b>注意力变体：</b>多头注意力（MHA）、多查询注意力（MQA）、分组查询注意力（GQA）、多头潜在注意力（MLA）。理解 KV 缓存到底怎么生成、为什么要小。</li><li><b>顿悟点：</b>理解了显存怎么搬、计算怎么发生之后，就明白了：KV 缓存要小，搬的字节要少，因为搬字节才是真正的成本。</li><li><b>屋顶线模型（roofline model）：</b>作者说这个不能跳，运行时推理几乎都围绕它：你是被显存带宽限住，还是被算力限住。</li><li><b>少搬字节的技术：</b>滑动窗口注意力、FlashAttention、在线 softmax、PagedAttention、量化。</li></ul><div class="quote">“The KV cache should be small and the bytes moved should be few, because moving bytes is the real cost.”</div><div class="mine"><b>Miko 解读：</b>Roofline 的读法：横轴是“每搬一个字节做多少次运算”（算术强度），低于拐点就是访存密集，再多算力也没用。decode 阶段每个 token 都要把权重和 KV 读一遍，算术强度很低，所以几乎都卡在带宽上。这也解释了为什么上下文管理对成本这么敏感：上下文每长一截，每一步 decode 都要多搬一截 KV。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="res">
+  <h2><span class="n">9</span>作者用过的资源</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>用途</th><th>资源</th><th>说明</th></tr></thead><tbody><tr><td>ML 地基</td><td>作者自己的 ML foundation 帖子</td><td>原文以链接给出</td></tr><tr><td>GPU</td><td>PMPP 一书；Before GPU Engineering</td><td>后者总结 PMPP 前 6 章</td></tr><tr><td>推理</td><td>Inference infra from zero</td><td>作者让 Claude 按自己水平写的教材</td></tr><tr><td>路由层</td><td>AIBrix 设计文档（architecture）</td><td>作者入门用的开源路由与服务层</td></tr><tr><td>评论区补充</td><td>nano-vllm、Anatomy of vLLM、Zero to SGLang</td><td>读者推荐，不是作者本人</td></tr></tbody></table></div><p>原文的资源链接都在帖子里；Miko 没有逐个打开核对这些资源的内容。</p><div class="mine"><b>Miko 解读：</b>资源清单本身很短，真正的“教材”是 AIBrix 这个真实仓库加上一本按自己水平定制的书。照抄清单不如照抄结构：一份打底的通用资料、一份按自己水平生成的讲义、一个能持续提交的开源项目。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="method">
+  <h2><span class="n">10</span>学习方法</h2>
+  <ul><li><b>长对话追问：</b>跟 Claude 长时间对话，有疑问就一直问，直到真正想通。</li><li><b>让模型画出来：</b>让 Claude 把一个机制做成 HTML 页面可视化，帮助理解脑子里画不出来的东西。</li><li><b>量身定做的教材：</b>按自己当前水平生成教材，比通用教材合适得多。</li><li><b>动手胜过只读：</b>作者说会一直重复这句。</li><li><b>一层不够：</b>以为选一层就够了，其实永远不够，要并行学其他层。</li><li><b>马上用起来：</b>学到的东西都要落到实践，本地推理是最容易抓住的地方。</li></ul><div class="mine"><b>Miko 解读：</b>前三条是“用 AI 学 AI”的典型做法：模型负责按水平讲解和可视化，人负责追问和动手。风险在于模型讲错时初学者很难发现，所以作者用修真实 bug、跑真实基准来校准，这一步不能省。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="use">
+  <h2>怎么用这条路线</h2>
+  <ul><li><b>零基础：</b>先补 ML 基础和 Transformer 形状，再谈优化；形状决定算力和显存。</li><li><b>没有 GPU：</b>从路由与服务层的开源项目修 bug 入门，用一个月在真实仓库里建立整条链路的直觉。</li><li><b>卡住时：</b>先用 Roofline 判断是带宽瓶颈还是算力瓶颈，再选技术（量化、PagedAttention、FlashAttention……）。</li><li><b>做 agent 基础设施：</b>会话亲和和前缀缓存决定长会话的成本；对话存储保持历史前缀稳定，路由把同一会话送回同一副本，上下文管理控制 KV 的总量。</li><li><b>下一步：</b>作者说 Kernel 会放到后面，Part 2 值得等。</li></ul><div class="mine"><b>Miko 解读：</b>原文是学习路线，不是技术论文，里面没有基准数字可以复核；学习时长和成果都是作者自述。读者评论区推荐的资源也不在原文正文里。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://x.com/say_lee_x/status/2131669364231258492">Saylee（@say_lee_x）《Directionless to Inference (Part 1)》</a>，X 长文，2026-12-12。长图为 Miko 精读重绘，不是官方图；文中封面图截自原帖，版权归原作者。</p>
+</footer>
+</div>
+</body>
+</html>

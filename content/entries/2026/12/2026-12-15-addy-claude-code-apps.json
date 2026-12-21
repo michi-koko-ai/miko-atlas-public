@@ -1,0 +1,29 @@
+{
+  "id": "2026-12-15-addy-claude-code-apps",
+  "section": "agents",
+  "act": "read",
+  "type": "x",
+  "title": "How I use Claude Code to build apps",
+  "url": "https://x.com/addyosmani/status/2132737146096353512",
+  "source": "Addy Osmani (@addyosmani) · X 长文",
+  "topic": "编码 Agent 工作流",
+  "summary": "Addy Osmani 用一个浏览器滑雪小游戏做例子，讲他用 Claude Code 做应用的 10 条技巧。核心是：一次把整件事交给 Claude，给它能自己验证成果的办法，并把应用做成 Claude 能操作的样子。",
+  "insights": [
+    "每次插手都问“Claude 缺了什么”，把缺的补上，它就能少靠你走得更远",
+    "可复现种子、可单步时钟、自动驾驶，让 Claude 能自己试玩和测量；再用 goal 设目标，并写清什么不能改",
+    "审查交给没上下文的新代理去“弄坏”应用，三轮后还在挑出问题就该重想方案",
+    "把“为什么”写进 CLAUDE.md 和笔记，因为压缩后摘要恢复不了原因"
+  ],
+  "tags": [
+    "coding-agents",
+    "code-review",
+    "context-engineering"
+  ],
+  "keywords": [
+    "claude-code",
+    "verification",
+    "subagents",
+    "context-management"
+  ],
+  "sharedAt": "2026-12-15"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "2026-12-21-rsi-infrastructure-yang",
+  "section": "agents",
+  "act": "read",
+  "type": "blog",
+  "title": "RSI 为什么应当被视作基础建设？",
+  "url": "https://wanshuiyin.github.io/ARIS-in-AI-Offer/blogs/rsi_as_infrastructure.html",
+  "source": "杨若峰 / ARIS Research Notes",
+  "summary": "比较执行框架、数据、训练与基础设施的研究证据，区分程序变化、模型权重变化和研究主体变化。",
+  "insights": [
+    "一次实验改进并非持续递归增长的证明。",
+    "独立评估、预算、可追溯证据与授权范围应独立于被评价系统。"
+  ],
+  "tags": [
+    "agent-memory",
+    "self-improvement"
+  ],
+  "keywords": [
+    "RSI",
+    "harness",
+    "training",
+    "evaluation",
+    "research infrastructure"
+  ],
+  "sharedAt": "2026-12-21",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-rsi-infrastructure-yang/"
+}

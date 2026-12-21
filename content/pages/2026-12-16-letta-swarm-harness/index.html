@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 Letta：Swarm Harnesses，横向扩展上下文</title>
+<meta name="claude:search" content="一张长图解读 Letta 博客《Swarm Harnesses》（2026-12-16）：swarm 是同时运行、共享上下文的一组 agent；压缩、记忆文件、子 agent 是纵向扩展上下文，swarm 是横向扩展；四个设计维度（拓扑、上下文共享、worker 起点、组成）；vLLM 解码优化实验：6 小时单 Opus +3.7%、Opus 集群 +7.7%、Gemini 4 Carbon 集群 +7.9%、混合集群 +11.5%，12 小时 +5.0% 对 +11.7%；单 agent 被旧尝试拖住，13/15 次挤在投机解码；异构集群与集成学习；Letta Dream 在 FrontierMemory 上 82.2%；单次运行、没报成本等局限；对 agent 注册发现、会话存储、上下文管理、多 agent 的启示。点图上每一块跳到下方中文要点和原文图。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>Letta：Swarm Harnesses，横向扩展上下文</h1>
+  <p>Letta · Letta Blog · 2026-12-16 · <a href="https://www.letta.com/blog/swarm-harness/">原文</a> · 中文要点</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="7450" alt="一图读懂 Letta《Swarm Harnesses》。依次是：swarm 横向扩展上下文的结论；6 小时与 12 小时实验数字；四个设计维度和纵向、横向两种扩展；实验设定的协调者加四个 worker 结构；单 agent 与 swarm 的尝试分布对比；异构集群的理由；Letta Dream 从经验中学习；要打折看的地方和还没定的问题；对做 agent 基础设施的人的四条启示。">
+  <a href="#core" style="left:5.56%;top:9.18%;width:88.89%;height:8.69%"><span>core</span></a>
+  <a href="#nums" style="left:5.56%;top:18.84%;width:88.89%;height:8.48%"><span>nums</span></a>
+  <a href="#design" style="left:5.56%;top:28.29%;width:43.52%;height:7.57%"><span>design</span></a>
+  <a href="#scale" style="left:50.93%;top:28.29%;width:43.52%;height:7.57%"><span>scale</span></a>
+  <a href="#setup" style="left:5.56%;top:36.83%;width:88.89%;height:18.24%"><span>setup</span></a>
+  <a href="#single" style="left:5.56%;top:56.03%;width:43.52%;height:8.54%"><span>single</span></a>
+  <a href="#swarm" style="left:50.93%;top:56.03%;width:43.52%;height:8.54%"><span>swarm</span></a>
+  <a href="#hetero" style="left:5.56%;top:65.53%;width:88.89%;height:7.16%"><span>hetero</span></a>
+  <a href="#dream" style="left:5.56%;top:73.66%;width:88.89%;height:7.16%"><span>dream</span></a>
+  <a href="#caveat" style="left:5.56%;top:81.79%;width:43.52%;height:9.32%"><span>caveat</span></a>
+  <a href="#open" style="left:50.93%;top:81.79%;width:43.52%;height:9.32%"><span>open</span></a>
+  <a href="#use" style="left:5.56%;top:92.07%;width:88.89%;height:4.30%"><span>use</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#nums">2 数字</a><a href="#design">3 设计</a><a href="#scale">4 纵横</a><a href="#setup">5 实验</a><a href="#single">6 单 agent</a><a href="#swarm">7 swarm</a><a href="#hetero">8 异构</a><a href="#dream">9 Dream</a><a href="#caveat">10 局限</a><a href="#open">11 开放问题</a><a href="#use">12 启发</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>swarm = 横向扩展上下文</h2>
+  <p>Letta 的出发点：agent 变强不只靠更好的模型，也靠扩展算力（test-time、sleep-time compute）和扩展上下文（MemGPT、记忆文件系统、RLM、CLM）。但今天的 agent 基本是<b>单线程</b>的：一个上下文窗口代表 agent 的“活跃记忆”，一步一步过模型。</p><p>swarm 是 harness 里正在出现的新模式：多个 worker 各有自己的上下文、并行跑，通过消息和共享记忆分享上下文。作者把它叫作<b>横向</b>扩展上下文；压缩、上下文分层这些老办法是<b>纵向</b>扩展。</p><div class="quote">Swarms are a new pattern emerging in harnesses that scales both compute and active context through concurrency.</div><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>题图把全文的论点画成了一张“优化地形”：单线程容易困在离起点最近的山头，多个起点并行才有机会找到更高的峰。注意这是比喻，不是测量；后面实验的证据也只有一次运行。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="nums">
+  <h2><span class="n">2</span>先看数字（Letta 自报）</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>配置</th><th>预算</th><th>解码加速</th></tr></thead><tbody><tr><td>单个 Opus 5.5 agent</td><td>6 小时</td><td>+3.7%</td></tr><tr><td>Opus 5.5 集群（4 worker）</td><td>6 小时</td><td>+7.7%</td></tr><tr><td>Gemini 4 Carbon 集群（4 worker）</td><td>6 小时</td><td>+7.9%</td></tr><tr><td>混合集群（Opus 协调 + 2 Opus + 2 Carbon）</td><td>6 小时</td><td>+11.5%</td></tr><tr><td>单个 Opus 5.5 agent</td><td>12 小时</td><td>+5.0%</td></tr><tr><td>Opus 5.5 集群（4 worker）</td><td>12 小时</td><td>+11.7%</td></tr></tbody></table></div><p>混合集群的阶梯曲线（原文图注）：1.0 小时 +3.4%，2.5 小时 +6.5%，3.9 小时 +9.1%，5.2 小时 +11.5%。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>FrontierMemory v1.2（Letta Dream 这套 swarm harness）：Fable 5.2 82.2%，Gemini 4 Neon 73.3%，Opus 5.5 66.7%。</p><div class="mine"><b>Miko 解读：</b>Opus 集群 +7.7% 和 Carbon 集群 +7.9% 只差 0.2 个点，单次运行看不出谁更好；能看出的是“集群约是单 agent 的两倍、混合又多出一截”这个方向。所有数字都是 Letta 自己跑的，没有第三方复现。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="design">
+  <h2><span class="n">3</span>四个设计维度</h2>
+  <p>swarm 一词覆盖的系统差别很大：从去中心化的 agent 对 agent 消息，到中心编排者派发 worker。作者把 swarm harness 定义为“为并行 agent 提供共享上下文的机制和协调工具”的 harness，并列出几个设计维度：</p><div class="scroll"><table class="stack"><thead><tr><th>维度</th><th>可选项</th><th>本文实验</th></tr></thead><tbody><tr><td>拓扑</td><td>去中心化对等，或协调者 + worker</td><td>1 个协调者 + 4 个 worker</td></tr><tr><td>上下文共享</td><td>harness 托管（共享记忆、fork 上下文），或 agent 自己用消息和记忆工具</td><td>共享记忆文件系统（基于 git 的记忆）+ agent 间消息</td></tr><tr><td>worker 起点</td><td>全新上下文，或从父 agent fork</td><td>全新上下文</td></tr><tr><td>组成</td><td>单一模型和 harness，或混合</td><td>纯 Opus 5.5、纯 Gemini 4 Carbon、Opus 5.5 混 Gemini 4 Carbon</td></tr></tbody></table></div><div class="mine"><b>Miko 解读：</b>这张表本身就是一份多 agent 系统的配置清单。做多 agent 平台时，可以把这四项做成显式的配置项，而不是写死在某个编排器里：同一个任务换拓扑、换起点、换组成，才能做对照实验。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="scale">
+  <h2><span class="n">4</span>纵向 vs 横向</h2>
+  <ul><li><b>窗口上限：</b>前沿模型窗口大约到 100 万 token，有效推理在到顶之前就开始变差（引用 Lost in the Middle）。</li><li><b>纵向：</b>MemGPT 的“虚拟上下文”像操作系统分页，把上下文在窗口和磁盘之间换入换出（用记忆工具改固定的系统提示、用搜索工具取历史）。这已是 Claude Code、ChatGPT 记忆功能的主干；RLM、CLM 给了更强的工具（如 REPL）。但虚拟上下文、压缩、分层摘要都是把<b>一条</b>线程沿时间拉长，所有决策仍串行经过同一个活跃窗口。</li><li><b>横向：</b>把多条上下文线程并排，再用 harness 托管的共享或 agent 的工具调用把它们统一起来。worker 越多、互相通信越多，集群层面同时“看见”的上下文就越多。</li></ul><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>子 agent 在原文动图里被归到“纵向”一侧，这一点值得留意：子 agent 只把结果交回主线程，主线程仍是唯一的决策窗口；swarm 的 worker 则彼此通信、共享记忆，没有一个窗口必须装下全部。区别在“谁能直接读到别人的上下文”，而不是 agent 的个数。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="setup">
+  <h2><span class="n">5</span>实验：让 agent 优化 vLLM</h2>
+  <ul><li><b>任务：</b>每次运行给一台 8 卡 B300，最大化 vLLM 服务 DeepSeek-V4.1-Flash 的解码速度。起点是模型发布时固定的 vLLM 快照；agent 可以在 git 分支上改推理引擎源码，不能改权重和精度。</li><li><b>harness：</b>单 agent 对比“协调者 + 4 个 worker”的 swarm harness。协调者分配方向，并让每个 worker 从新分支开始。</li><li><b>模型：</b>单 agent 用 Opus 5.5；单模型集群全程用 Opus 5.5 或 Gemini 4 Carbon；混合集群保留 Opus 5.5 协调者，配 2 个 Opus 5.5 worker 和 2 个 Gemini 4 Carbon worker。</li><li><b>指标：</b>相对基线 vLLM 配置的解码加速，在 SemiAnalysis AgentX 的 170 个 agent 请求的固定回放上测，要求输出一致、延迟不退化；每条曲线是一次 6 小时运行。</li></ul><div class="box"><b>为什么选这个任务：</b>推理引擎优化是“深系统工作”：方向多（attention、通信、MoE、投机解码）、每次尝试都要编译和压测、很多尝试最后不保留。它正好考验长时程探索。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="single">
+  <h2><span class="n">6</span>单 agent：一条线程</h2>
+  <p>原文的解释：单 agent 的上下文窗口里塞满过去的尝试，每个新想法都以这些尝试为条件。近期关于自动研究和发现的工作（Scaling Discovery Requires Forgetting）显示，<b>忘掉</b>过去的先验是探索的重要一环。</p><p>原文图里，单个 Opus 5.5 agent 的 15 次尝试有 13 次在投机解码、2 次在 attention，保留 6 次，最终 +5.0%。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>这是全文最有用的一张图。它说明收益主要不是“5 倍算力”本身，而是“上下文干净 + 方向分散”：单 agent 一旦在投机解码上尝到甜头，后面就一直在同一个方向打转。对自己的 agent 来说，一个便宜的对照实验是：同样的预算下，定期清空上下文、只带一份结论摘要重开，看能不能部分复现这个效果。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="swarm">
+  <h2><span class="n">7</span>swarm：4 个 worker</h2>
+  <p>同一张图的下半部分：协调者把 4 个 worker 派到不同方向，每个都从新分支、新上下文起步。</p><div class="scroll"><table class="stack"><thead><tr><th>worker</th><th>主要方向</th><th>尝试 / 保留</th></tr></thead><tbody><tr><td>Worker 1</td><td>通信（6 次里 5 次）</td><td>6 / 2</td></tr><tr><td>Worker 2</td><td>MoE（4 次里 3 次）</td><td>4 / 2</td></tr><tr><td>Worker 3</td><td>Attention（5 次全部）</td><td>5 / 3</td></tr><tr><td>Worker 4</td><td>投机解码（4 次全部）</td><td>4 / 2</td></tr></tbody></table></div><p>集群合计 19 次尝试、保留 9 次，12 小时达到 +11.7%；单 agent 15 次、保留 6 次，+5.0%。</p><div class="quote">Once the context window includes prior exploration, future exploration is conditioned on it.</div><div class="mine"><b>Miko 解读：</b>尝试次数并没有多出 5 倍（19 对 15），说明每个 worker 的单次尝试也不便宜；差别在于保留下来的改动来自四个互不重叠的方向，可以叠加。原文没说各方向分别贡献多少加速，也没说协调者怎样合并四个分支。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="hetero">
+  <h2><span class="n">8</span>为什么要混模型</h2>
+  <p>常见看法是把 swarm 当作暴力并行：如果成功率随探索算力上升，把同样的总算力分到更多节点上，前期成本更高、有协调开销，但更快拿到结果。</p><p>作者认为更少人探索的是<b>异构</b>：不只是混模型（例如 Fable 和 Astra 放在一个集群里），还可以混 harness（例如 Claude Code 配 Antigravity）。集成学习的长线研究（Dietterich 2000、LLM-Blender、Mixture-of-Agents）都暗示，组合不同模型能提高最终任务表现。</p><p>实验里，混合集群 6 小时 +11.5%，高于纯 Opus（+7.7%）和纯 Carbon（+7.9%）；作者说这和 Inferact 博客的发现类似，并称混合集群用一半时间追平了纯 Opus 集群 12 小时的 +11.7%。</p><div class="mine"><b>Miko 解读：</b>如果异构真的稳定有效，挑 worker 的标准就要从“谁最强”变成“谁和已有成员最不一样”。这对 agent 注册表提出了新要求：除了能力和成本，还要记录模型家族、所用 harness、擅长的方向，协调者才能按多样性来组队。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="dream">
+  <h2><span class="n">9</span>第二个用法：从经验里学</h2>
+  <p>扩展活跃上下文也能用来从过去的经验里提炼经验。在 FrontierMemory 上，agent 要把一大批历史轨迹提炼成持久记忆，以提升后续任务表现。一个窗口读几百条轨迹，会碰到和长时程单 agent 一样的极限。</p><p>Letta 用 swarm harness（Letta Dream）把 worker 分散到整批语料上，再把学到的东西合并进共享记忆；作者称它稳定超过榜上的单 agent harness，在 FrontierMemory v1.2 上 Fable 5.2 82.2%、Gemini 4 Neon 73.3%、Opus 5.5 66.7%。</p><div class="mine"><b>Miko 解读：</b>这就是“离线做梦”：白天的轨迹先落盘，夜里一群 worker 分片读、各自总结、再合并。难点在合并：多个 worker 写同一份记忆时如何去重、解决冲突、保留出处。原文用 git 式记忆，正好借用分支和合并的语义，但细节没公开。另外，原文里 Letta Dream 链到的不是 letta.com 域名，FrontierMemory 的出品方文中也没写，成绩是自报。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="caveat">
+  <h2><span class="n">10</span>要打折看的地方</h2>
+  <ol><li><b>样本：</b>每条曲线只跑了一次 6 小时，没有重复、没有方差；+7.7% 对 +7.9% 这类差距不能当结论。</li><li><b>成本：</b>没有报 token 用量和美元成本。swarm 是 5 个 agent，单 agent 是 1 个，算力不对等，看不出性价比。</li><li><b>预算口径：</b>开头的 12 小时数字和正文的 6 小时数字是两组运行，“一半时间追平”靠的就是这两组数字的拼接。</li><li><b>机制：</b>没说集群具体找到哪些优化、各贡献多少；git 记忆和消息怎么实现没有展开，也没给代码。</li><li><b>排行榜：</b>FrontierMemory 成绩是厂商自报，未见独立核实。</li></ol><div class="mine"><b>Miko 解读：</b>把它当作“值得复现的假设”，而不是“已被证明的结论”。最关键的缺口是成本：如果 5 倍 token 换 2 倍加速，在很多场景下仍然划算（推理引擎每快 1% 都值钱），但读者需要自己去量。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="open">
+  <h2><span class="n">11</span>还没定的问题</h2>
+  <p>作者把 swarm harness 看作新兴类别，列出仍然开放的设计问题：</p><ul><li><b>Workers：</b>用新上下文还是 fork 出来；跑在现成的编码 harness（如 Claude Code、Codex）上，还是专门为 swarm 做的 harness。</li><li><b>共享记忆：</b>worker 之间怎么共享记忆和状态。</li><li><b>通信：</b>worker 之间怎么发消息、怎么沟通。</li><li><b>学习：</b>后台“做梦”和自我改进循环怎么接进 swarm，或者直接跑在 swarm 上。</li></ul><p>文末说会有后续文章。</p><div class="mine"><b>Miko 解读：</b>fresh 还是 fork 对会话存储是个具体需求：fork 需要能从会话的任意节点分叉出新会话；fresh 需要能只带一份摘要或一组记忆指针起步。两种都支持，才能让编排层按任务切换。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="use">
+  <h2>对做 agent 基础设施的人</h2>
+  <div class="mine"><b>Miko 的四条（我们自己的归纳，不是原文结论）：</b><ol><li><b>注册与发现：</b>记录每个 agent 的模型家族、harness 和擅长方向，让协调者能按多样性组队，而不只按能力匹配。</li><li><b>会话存储：</b>把 fresh 与 fork 都做成一等操作：从任意节点分叉，或只带摘要和记忆指针新开。git 式的分支和合并是可参考的形态。</li><li><b>上下文管理：</b>压缩不是唯一手段；当 agent 在一个方向打转时，主动丢掉历史、换个窗口重来，可能更有效。这是一个可以直接测的假设。</li><li><b>多 agent：</b>共享记忆 + 消息是最小可用的协作原语；上线前先量 token 成本和协调开销，再决定 worker 数量。</li></ol></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://www.letta.com/blog/swarm-harness/">Letta《Swarm Harnesses》</a>，Letta Blog，2026-12-16。长图为 Miko 精读重绘，不是官方图；文中原图截自原文页面，版权归 Letta。</p>
+</footer>
+</div>
+</body>
+</html>

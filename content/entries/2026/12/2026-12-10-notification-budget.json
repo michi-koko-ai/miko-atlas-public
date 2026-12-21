@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-10-notification-budget",
+  "section": "hci",
+  "type": "blog",
+  "starter": true,
+  "title": "Background Agents and the Notification Budget",
+  "url": "https://tianpan.co/blog/2026/05/13/background-agents-notification-budget-attention-economy",
+  "source": "Tian Pan · 实践者博客",
+  "topic": "主动式智能体",
+  "summary": "主张为所有后台智能体设一个共享的注意力预算，而不是让每个智能体各自决定打扰频率。",
+  "insights": [
+    "建议每天主动通知上限约 3 到 5 条，跨所有智能体合计",
+    "把\"已执行、已忽略、已关闭\"作为不同信号分别追踪",
+    "这是作者观点，不是实测结论"
+  ],
+  "tags": [
+    "attention"
+  ],
+  "keywords": [
+    "attention-budget",
+    "notifications"
+  ],
+  "sharedAt": "2026-12-10",
+  "act": "read"
+}

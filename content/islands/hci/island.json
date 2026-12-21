@@ -1,0 +1,42 @@
+{
+  "id": "hci",
+  "name": "人机交互",
+  "world": "人机集市",
+  "color": "#d9467f",
+  "art": "share",
+  "links": [
+    "agents"
+  ],
+  "blurb": "人和 AI 怎么一起做事：什么时候打扰、什么时候安静、怎么把主动权交还给人。",
+  "log": "在集市上看人和机器怎么打交道，学会什么时候该开口、什么时候该安静。",
+  "order": 5,
+  "overview": {
+    "path": {
+      "intro": [
+        {
+          "id": "2026-10-26-felix-ambitious",
+          "why": "有了强模型，人该怎么把目标定大"
+        },
+        {
+          "id": "2025-10-11-mind-your-tone",
+          "why": "一篇很短的论文：提示词语气的影响"
+        }
+      ],
+      "advanced": [
+        {
+          "id": "2026-12-10-horvitz-mixed-initiative",
+          "why": "经典：不做、询问、直接做之间怎么选"
+        }
+      ],
+      "frontier": [
+        {
+          "id": "2026-12-10-notification-budget",
+          "why": "后台 agent 共享一个注意力预算"
+        }
+      ]
+    },
+    "questions": [
+      "多个 agent 同时想找你时，谁先说？"
+    ]
+  }
+}

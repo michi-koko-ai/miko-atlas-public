@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-14-mas-vs-single-agent-research",
+  "section": "agents",
+  "act": "note",
+  "type": "note",
+  "title": "多智能体 vs 单 Agent：评论、业界观点与研究趋势",
+  "url": "https://claude.ai/artifact/9ZYSTfpZKpKrkkSewEJpjN",
+  "source": "研究整理 · 接 Erwin 那篇",
+  "topic": "多智能体架构",
+  "summary": "接着 Erwin 那篇，把 X 评论、各家业界观点和 2025 到 2026 年的论文放在一起看：共识是默认用单 agent，只在可并行的读多写少任务、上下文或权限隔离、异构模型互补时才拆。",
+  "insights": [
+    "Cognition 从“别做多 Agent”改成“写操作单线程时多 Agent 才好用”，Anthropic 和 Claude Code 文档也都只推荐用于独立的并行工作",
+    "算力对齐后多 agent 的优势大多消失；Google 180 组实验显示可并行任务提升 80.9%，顺序任务下降 39% 到 70%",
+    "研究重心从要不要多 agent 转向怎么协调：子 agent 用来隔离上下文、单写多读、干净上下文审查、训练编排器、并发控制、可中断的运行时",
+    "Kimi Agent Swarm 的 4.5 倍提速是厂商自报，场景也正好是读多的大规模搜索"
+  ],
+  "tags": [
+    "multi-agent",
+    "agent-architecture",
+    "learning-path"
+  ],
+  "keywords": [
+    "single-agent",
+    "research-trends"
+  ],
+  "sharedAt": "2026-12-14",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-14-mas-vs-single-agent-research/"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "2026-12-17-eladgil-ai-10x-2027",
+  "section": "ai",
+  "act": "read",
+  "type": "x",
+  "title": "AI 10X acceleration in 2027",
+  "url": "https://x.com/eladgil/status/2133665154470683001",
+  "source": "@eladgil on X",
+  "topic": "2027 年 AI 走向",
+  "summary": "投资人 Elad Gil 对 2027 年的随笔式预测：AI 能力指数增长而落地线性，世界被拉开成 1% 的指数型人和公司与 99% 的线性大多数；agent swarm、弱形式递归自我改进、网络安全和各学科“突然能用了”是主线。以下判断都是作者的说法。",
+  "insights": [
+    "两个鸿沟（作者估计）：头部实验室领先湾区约 6 个月，湾区领先其他科技圈约 6 个月；落地比认知更滞后",
+    "作者认为默认形态会从单个 agent 转向 agent swarm，公司要从“聊天实习生”重组为可随时启停的虚拟 agent 部门，或许由 evals 而非路线图驱动",
+    "作者认为大模型让人人拥有过去国家级的攻击能力，防守方也需要 swarm；企业内部 agent 治理会成为新安全领域",
+    "弱 RSI：每代模型承担更多下一代的研发；强 RSI 的四个条件是算力更少、构建更快、能力更强、能一直递归（作者引用 Ali Ghodsi 的框架）"
+  ],
+  "tags": [
+    "ai-economics",
+    "multi-agent",
+    "security",
+    "self-improvement"
+  ],
+  "keywords": [
+    "agent-swarm",
+    "recursive-self-improvement",
+    "cybersecurity",
+    "predictions",
+    "2027"
+  ],
+  "sharedAt": "2026-12-17",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-17-eladgil-ai-10x-2027/"
+}

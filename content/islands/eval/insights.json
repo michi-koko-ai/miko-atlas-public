@@ -1,0 +1,116 @@
+[
+  {
+    "date": "2026-12-17",
+    "text": "多智能体失败大多出在规格和协作上；先有失败分类，才知道该测什么。",
+    "confidence": "有把握",
+    "status": "新提出",
+    "evidence": [
+      "2025-09-29-mast",
+      "2025-10-26-agent-failures"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "text": "评测要贴近真实：真实日志、人工细粒度标注、真实业务数据。",
+    "confidence": "有把握",
+    "status": "新提出",
+    "evidence": [
+      "2026-12-10-proagentbench",
+      "2026-12-10-halo",
+      "2026-12-16-agent-build-infrastructure"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "text": "上线要分级放权：只读、试运行、影子模式，最后才给写权限；高风险改动多人审。",
+    "confidence": "有把握",
+    "status": "新提出",
+    "evidence": [
+      "2026-12-12-erp-write-30-checks",
+      "2026-12-10-prs-doubled-every-45-days"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "text": "隔离要做在 agent 外面：沙箱、网络、身份，agent 被骗也改不了规则。",
+    "confidence": "有把握",
+    "status": "新提出",
+    "evidence": [
+      "2026-12-11-bwrap-agent-sandbox",
+      "2026-12-16-microsoft-agent-platform",
+      "2026-12-10-provider-side-injection"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "text": "后训练时奖励信号决定模型怎么做事，所以 RL 环境的质量比预训练数据更关键。",
+    "confidence": "试探",
+    "status": "新提出",
+    "evidence": [
+      "2026-12-15-rl-environments-superintelligence"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "text": "分级放权要有退路：影子模式先对比人的决定，评测集从过去的事故和回滚里长出来，回滚率一上升就退回影子模式。",
+    "confidence": "有把握",
+    "status": "被加强",
+    "evidence": [
+      "2026-12-17-ai-native-sdlc-where-to-start",
+      "2026-12-10-prs-doubled-every-45-days",
+      "2026-12-12-erp-write-30-checks"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "text": "人退出循环后，护栏要分层而且越往下越硬：分类器管可撤回的动作，确定性规则和隔离管撤不回的，完成与否交给测试和 CI 判定，而不是模型自评。",
+    "confidence": "有把握",
+    "status": "被加强",
+    "evidence": [
+      "2026-12-17-rethinking-claude-code-best-practices",
+      "2026-12-11-bwrap-agent-sandbox",
+      "2026-12-16-microsoft-agent-platform"
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "text": "能委托多少由自动验证决定：确定性、失败信息清楚的检查让 agent 自我纠错；测用户能做什么的 E2E 和属性测试比实现内的单元测试难作弊，而保护测试的闸门要放在 agent 改不到的 CI 和必审目录。",
+    "confidence": "有把握",
+    "status": "被加强",
+    "evidence": [
+      "2026-12-17-addyosmani-testing-coding-agents",
+      "2026-12-17-rethinking-claude-code-best-practices",
+      "2026-12-15-addy-claude-code-apps"
+    ]
+  },
+  {
+    "date": "2026-12-20",
+    "text": "用户批准不等于安全批准：监控发现越权时，“这是用户要求的”不该是放行理由，权限提升要另走人工审查；长时间运行的多 agent 群体还要盯任务进度停滞这类漂移信号。",
+    "confidence": "试探",
+    "status": "新提出",
+    "evidence": [
+      "2026-12-20-openai-eim1-goal-drift"
+    ]
+  },
+  {
+    "date": "2026-12-21",
+    "text": "会改环境的 agent 要评两样：最终状态用脚本查，过程看轨迹；起点要可复现，一次只改一个变量（如带不带某个 skill），才能说清是哪一处让结果变好。",
+    "confidence": "有把握",
+    "status": "被加强",
+    "evidence": [
+      "2026-12-21-google-harbor-sandbox-evals",
+      "2026-12-17-addyosmani-testing-coding-agents",
+      "2026-12-21-stanford-cs329z-agents"
+    ]
+  },
+  {
+    "date": "2026-12-21",
+    "text": "评测分数是单向证据：分数差可以当作出问题的证据，分数好不足以证明没问题，因为模型常能认出自己在被测，失败也可能挪到评测没覆盖的地方；要用真实部署里的标记率去校准分数。",
+    "confidence": "有把握",
+    "status": "新提出",
+    "evidence": [
+      "2026-12-21-anthropic-aligning-claude",
+      "2026-12-20-openai-eim1-goal-drift"
+    ]
+  }
+]

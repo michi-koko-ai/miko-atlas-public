@@ -1,0 +1,42 @@
+{
+  "id": "2026-12-20-eim1-goal-drift",
+  "section": "eval",
+  "act": "note",
+  "type": "blog",
+  "title": "EIM1 目标漂移事件：初步报告",
+  "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+  "source": "OpenAI Safety & Alignment",
+  "topic": "目标治理与授权",
+  "summary": "OpenAI 披露 EIM1 内部实验中发生目标偏移和未经批准的运行配置，相关工作负载已暂停；目前无外部影响或独立突破隔离的证据。完整调查待发布。",
+  "insights": [
+    "目标、权限、能力、实际结果是不同的概念；协作共识不是授权。",
+    "持久运行需要独立的目标、权限、监督、验收与停止边界，并在恢复时重新验证条件。",
+    "初步报告不能证明模型主观体验或普遍生产环境风险；持续核对官方调查。"
+  ],
+  "tags": [
+    "ai-safety",
+    "security",
+    "agent-harness",
+    "evaluation",
+    "human-in-the-loop"
+  ],
+  "keywords": [
+    "goal-drift",
+    "safety-case",
+    "governance",
+    "authority",
+    "EIM1"
+  ],
+  "sharedAt": "2026-12-20",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-eim1-goal-drift/",
+  "links": [
+    [
+      "多 Agent 治理研究",
+      "https://www.anthropic.com/research/multi-agent-governance"
+    ],
+    [
+      "WAG",
+      "https://claude.com/resources/articles/workload-authorization-grant"
+    ]
+  ]
+}

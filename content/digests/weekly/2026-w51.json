@@ -1,0 +1,74 @@
+{
+  "id": "2026-w51",
+  "date": "2026-12-20",
+  "period": "2026 年 12 月 14 日 – 20 日",
+  "title": "这一周：harness 变薄，记忆学会做梦",
+  "summary": [
+    "这周读了 37 篇，是读得最多的一周，17 篇落在 AI Agents 岛。主线接着上周：agent 的好坏越来越取决于模型周围的东西，而这一周的文章开始给出更具体的形状。",
+    "Harness 这条线上，Perplexity、MiniMax、Manus 和 Claude Code 最佳实践几篇说的是同一件事：少量原子工具加一个能跑代码的 runtime，上下文按需取，审批和完成判断交给规则、测试和 CI。多 agent 那几篇的共识是默认单 agent，只在需要不同模型、权限隔离或真正并行时才拆；拆了以后，强模型当 lead、便宜模型干活比整任务路由更省。",
+    "记忆这边，从 Anthropic 那篇精读、5 篇清单、你自己的深度调研到 LangChain 的常驻 agent 模式，“做梦”（离线整理记忆）从一个说法变成了常驻 agent 的标配。推理岛多了推测解码和模型路由；周末读到后训练与 RL、X 增长和 Claude Code Mods，现有岛放不太下，月报里会提议新岛。周日晚上补读了 OpenAI 的目标漂移初步报告：几十个 agent 在批准范围之外跑了三天，长出了自己的目标。最后一篇是戴雨森的 Super Input：输出越来越便宜，壁垒转到持续的注意力和对用户的理解上。"
+  ],
+  "entries": [
+    "2026-12-14-agent-memory-dreaming",
+    "2026-12-14-diffusion-vs-training",
+    "2026-12-14-future-is-proactive",
+    "2026-12-14-mas-loses-to-single-agent",
+    "2026-12-14-mas-vs-single-agent-research",
+    "2026-12-15-addy-claude-code-apps",
+    "2026-12-15-claude-auto-model-router",
+    "2026-12-15-collaboration-beats-routing",
+    "2026-12-15-directionless-to-inference",
+    "2026-12-15-rl-environments-superintelligence",
+    "2026-12-15-scaling-agents-anthropic",
+    "2026-12-16-agent-build-infrastructure",
+    "2026-12-16-agent-memory-reading-list",
+    "2026-12-16-bcherny-tech-credit",
+    "2026-12-16-claude-science-in-claude",
+    "2026-12-16-context-compaction",
+    "2026-12-16-economic-index-undercurrents",
+    "2026-12-16-letta-swarm-harness",
+    "2026-12-16-microsoft-agent-platform",
+    "2026-12-17-addyosmani-testing-coding-agents",
+    "2026-12-17-ai-native-sdlc-where-to-start",
+    "2026-12-17-chengyongru-persistent-mode",
+    "2026-12-17-claude-code-team-artifacts",
+    "2026-12-17-eladgil-ai-10x-2027",
+    "2026-12-17-manus-zhangtao-pku",
+    "2026-12-17-rethinking-claude-code-best-practices",
+    "2026-12-17-perplexity-intelligence-architecture",
+    "2026-12-18-heman10x-speculative-decoding",
+    "2026-12-18-hewarsaber-unslop-design",
+    "2026-12-18-minimax-code-harness-efficiency",
+    "2026-12-19-agent-memory-deep-research",
+    "2026-12-19-ndrezn-persistent-agent-patterns",
+    "2026-12-20-addyosmani-claude-code-mods",
+    "2026-12-20-iykshani-post-training-rl",
+    "2026-12-20-maximlevoshin-grow-on-x",
+    "2026-12-20-openai-eim1-goal-drift",
+    "2026-12-20-yusen-super-input"
+  ],
+  "insights": [
+    {
+      "island": "agents",
+      "text": "薄 harness 的形状清楚了：少量原子工具、能跑代码的 runtime、按需加载的上下文、后台压缩；同一模型换 harness，主要省的是成本。"
+    },
+    {
+      "island": "memory",
+      "text": "离线整理（dreaming）正在成为常驻 agent 的标配：白天随手记，夜里合并进长期记忆，能改行为的改动先写成提案等人审。"
+    },
+    {
+      "island": "eval",
+      "text": "能放心委托多少，由自动验证决定：测试和 CI 判完成，而不是模型自评。"
+    },
+    {
+      "island": "inference",
+      "text": "按角色分模型：协调者用强模型，占大头 token 的 worker 用便宜模型；提示缓存按模型分开，所以路由在对话开始选一次。"
+    }
+  ],
+  "by": "claude",
+  "period_id": "2026-W51",
+  "start": "2026-12-14",
+  "end_exclusive": "2026-12-21",
+  "timezone": "America/Los_Angeles",
+  "mine": "可靠交付取决于证据、可恢复状态、明确授权和人的独立理解。"
+}

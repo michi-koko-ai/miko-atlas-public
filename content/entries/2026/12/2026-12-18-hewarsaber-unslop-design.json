@@ -1,0 +1,32 @@
+{
+  "id": "2026-12-18-hewarsaber-unslop-design",
+  "section": "hci",
+  "act": "read",
+  "type": "x",
+  "title": "How I unslop design",
+  "url": "https://x.com/hewarsaber/status/2133864530132214094",
+  "source": "@hewarsaber on X",
+  "topic": "AI 做的界面设计",
+  "summary": "AI 做的界面一眼能认出来，作者叫它 slop：一类是 AI 多加的东西（眉标、Emoji、发光、滚动动画），一类是默认选错（紫色渐变、Lucide 图标、差不多的间距、理想化的假数据）。办法是第一轮先删，再用七项检查把品味写成 DESIGN.md 里的规则。",
+  "insights": [
+    "第一轮永远是删：缩短文字、删整块说明、禁用箭头和中间点这类符号；命名要具体，按钮悬停色叫 hover，不叫 quiet",
+    "一种字体三个字号，层级也可以靠把次要信息调浅；间距只用刻度里的值，嵌套圆角用 外 r = 内 r + padding",
+    "颜色要有含义、强调色要少、中性色分级；只用一套图标；让 agent 读后端限制和数据库 schema，用真实数据设计",
+    "发现一种 slop 就写进 DESIGN.md 或设计 skill，下一轮几十个 agent 起草时从一开始就不会犯（这是作者的工作方式，不是测出来的结论）"
+  ],
+  "tags": [
+    "human-ai-collaboration",
+    "coding-agents",
+    "ai-products"
+  ],
+  "keywords": [
+    "ui-design",
+    "design-md",
+    "ai-slop",
+    "design-tokens",
+    "typography",
+    "lucide"
+  ],
+  "sharedAt": "2026-12-18",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-18-hewarsaber-unslop-design/"
+}

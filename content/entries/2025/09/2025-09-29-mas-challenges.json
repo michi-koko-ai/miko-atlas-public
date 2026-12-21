@@ -1,0 +1,23 @@
+{
+  "id": "2025-09-29-mas-challenges",
+  "section": "agents",
+  "act": "read",
+  "type": "paper",
+  "title": "LLM Multi-Agent Systems: Challenges and Open Problems",
+  "url": "https://arxiv.org/pdf/2402.03578",
+  "source": "arXiv · 2024",
+  "topic": "多智能体",
+  "summary": "一篇综述，梳理多智能体系统在任务分配、协作推理、上下文管理和记忆上的难题与开放问题。",
+  "insights": [
+    "多个智能体分工时，怎么拆任务、怎么同步上下文是核心难点",
+    "记忆和状态共享决定了协作能走多远"
+  ],
+  "tags": [
+    "multi-agent",
+    "learning-path"
+  ],
+  "keywords": [
+    "survey"
+  ],
+  "sharedAt": "2025-09-29"
+}

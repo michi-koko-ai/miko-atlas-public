@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent 记忆深度解读</title>
+<meta name="claude:search" content="一篇中文长文，按时间线讲 AI agent 记忆从对话缓冲、向量检索、MemGPT 到文件化记忆和离线 dreaming 的演进，并对比 Anthropic、OpenAI、Google、Letta、Mem0、Zep 等方案的优劣。页面用浅象牙底色和橙色强调，配有时间线、记忆层级图、流程图和对比表，结尾是对 2027 年记忆形态的观点与预测。也可称为 agent memory 调研报告、长期记忆综述。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#faf9f5,#1c1b19);--ink:light-dark(#141413,#efede6);--mute:light-dark(#5e5d59,#b4b1a8);
+--line:light-dark(#e3e0d6,#3a3833);--panel:light-dark(#f0eee6,#262522);--clay:light-dark(#c4623f,#e08a68);
+--clayt:light-dark(#f6e0d6,#4a2c20);--blue:light-dark(#4e7fae,#88b2d8);--bluet:light-dark(#dde8f2,#22303d);
+--olive:light-dark(#6b7d4f,#a9bd88);--olivet:light-dark(#e5ead9,#2b3324);--gold:light-dark(#b0862c,#dcb563);--goldt:light-dark(#f3e9cf,#3a321e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;font-weight:600;line-height:1.15;margin:0}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.08}
+h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}
+h3{font-size:21px;margin:30px 0 10px}
+p{margin:0 0 16px}
+a{color:var(--clay);text-underline-offset:3px}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.w{max-width:1180px;margin:0 auto}
+.read{max-width:760px}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.hero{background:var(--panel);border-bottom:1px solid var(--line)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:860px){.hero .grid{grid-template-columns:minmax(0,1fr)}}
+.lede{font-size:19px;color:var(--mute);margin-top:18px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px);white-space:nowrap}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:99px}
+.nav a:hover,.nav a:focus-visible{background:var(--clayt);outline:none}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:8px}
+.key div{background:var(--panel);border-radius:14px;padding:18px}
+.key b{display:block;font-family:"Source Serif 4","Noto Serif SC",serif;font-size:19px;margin-bottom:6px;line-height:1.3}
+.scroll{overflow-x:auto}
+svg text{font-family:Inter,"Noto Sans SC",sans-serif}
+.fig{margin:26px 0}
+.fig figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:10px 10px;text-align:start;vertical-align:top}
+th{font-weight:600;background:var(--panel)}
+.era{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;padding:26px 0;border-top:1px solid var(--line)}
+@media(max-width:700px){.era{grid-template-columns:minmax(0,1fr);gap:8px}}
+.era .yr{font-family:"Source Serif 4",serif;font-size:28px;color:var(--clay);line-height:1.1}
+.era .yr span{display:block;font-family:Inter,"Noto Sans SC",sans-serif;font-size:14px;color:var(--mute);margin-top:6px}
+.chip{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;margin:0 6px 6px 0;background:var(--panel);border:1px solid var(--line)}
+.chip.c{background:var(--clayt);border-color:transparent}
+.chip.b{background:var(--bluet);border-color:transparent}
+.ev{list-style:none;padding:0;margin:10px 0 0}
+.ev li{padding:6px 0 6px 0;border-bottom:1px dashed var(--line);font-size:15.5px}
+.ev li b{font-weight:600;margin-right:6px}
+.bars{display:grid;gap:9px;margin:14px 0}
+.bar{display:grid;grid-template-columns:120px minmax(0,1fr) 74px;gap:10px;align-items:center;font-size:14px}
+@media(max-width:520px){.bar{grid-template-columns:90px minmax(0,1fr) 60px}}
+.bar .t{position:relative;height:20px;background:var(--panel);border-radius:4px;overflow:hidden}
+.bar .t i{position:absolute;inset:0 auto 0 0;background:var(--mute);opacity:.45;border-radius:4px}
+.bar .t s{position:absolute;inset:0 auto 0 0;background:var(--clay);border-radius:4px;text-decoration:none}
+.bar .t u{position:absolute;inset:0 auto 0 0;background:var(--blue);border-radius:4px;text-decoration:none}
+.bar .n{text-align:end;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border-radius:14px;padding:20px 22px}
+.card h3{margin-top:0}
+.card ul{margin:0;padding-left:20px}
+.card li{margin:4px 0}
+.miko{background:var(--ink);color:var(--bg)}
+.miko a{color:light-dark(#f0a283,#c4623f)}
+.miko .card{background:light-dark(#26241f,#f0eee6);color:var(--bg)}
+.miko .mute{color:light-dark(#b4b1a8,#5e5d59)}
+.tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:6px;background:var(--clay);color:#fff;margin-right:6px;vertical-align:2px}
+.tag.f{background:var(--blue)}
+.pred{display:grid;gap:12px;margin:14px 0}
+.pred div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:14px;align-items:start;padding:14px 16px;border-radius:12px;background:light-dark(#26241f,#f0eee6)}
+.pred em{font-style:normal;font-size:13px;font-weight:600;padding:3px 0;color:light-dark(#f0a283,#c4623f)}
+.src{font-size:14px;columns:2 320px;column-gap:28px}
+.src li{break-inside:avoid;margin-bottom:6px}
+blockquote{margin:18px 0;padding:4px 0 4px 18px;border-left:3px solid var(--clay);color:var(--mute)}
+.note{font-size:14px;color:var(--mute);background:var(--panel);border-radius:10px;padding:10px 14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+<div class="w grid">
+<div>
+<p class="mute small" style="margin-bottom:14px">深度调研 · 2026 年 12 月 · 一图读懂：发展史 / 组成部分</p>
+<h1>Agent 记忆：从对话缓冲到“做梦”</h1>
+<p class="lede">七年里，agent 记忆从“把聊天记录塞回提示词”，变成了“一个文件夹、一条日志，外加一个夜里整理它们的进程”。模型越强，记忆系统反而越薄；但真正难的部分，从来不在检索。</p>
+</div>
+<figure class="fig" style="margin:0">
+<div class="scroll">
+<svg viewBox="0 0 620 420" style="width:100%;min-width:480px;height:auto" role="img" aria-label="记忆层级图：从下到上依次是会话记录、记忆笔记、记忆表示、注入上下文，右侧的 dreaming 进程在会话之间整理各层">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--clay)"/></marker></defs>
+<rect x="20" y="16" width="430" height="70" rx="12" fill="var(--clay)"/>
+<text x="40" y="46" fill="#fff" font-size="18" font-weight="600">上下文窗口（工作记忆）</text>
+<text x="40" y="70" fill="#fff" font-size="13" opacity=".9">本轮能“看见”的一切 · 有限、昂贵、越长越钝</text>
+<rect x="50" y="102" width="400" height="58" rx="10" fill="var(--clayt)"/>
+<text x="70" y="128" fill="var(--ink)" font-size="16" font-weight="600">④ 注入上下文</text>
+<text x="70" y="148" fill="var(--mute)" font-size="13">MEMORY.md 索引、规则、技能描述 · 每次会话开头加载</text>
+<rect x="80" y="172" width="370" height="58" rx="10" fill="var(--bluet)"/>
+<text x="100" y="198" fill="var(--ink)" font-size="16" font-weight="600">③ 记忆表示</text>
+<text x="100" y="218" fill="var(--mute)" font-size="13">wiki、知识图谱、向量索引、用户画像</text>
+<rect x="110" y="242" width="340" height="58" rx="10" fill="var(--olivet)"/>
+<text x="130" y="268" fill="var(--ink)" font-size="16" font-weight="600">② 记忆笔记</text>
+<text x="130" y="288" fill="var(--mute)" font-size="13">agent 写下的要点、纠错、经验规则</text>
+<rect x="140" y="312" width="310" height="58" rx="10" fill="var(--panel)" stroke="var(--line)"/>
+<text x="160" y="338" fill="var(--ink)" font-size="16" font-weight="600">① 会话记录（只追加）</text>
+<text x="160" y="358" fill="var(--mute)" font-size="13">完整的事件日志 · 事实的最终来源</text>
+<rect x="490" y="110" width="112" height="260" rx="14" fill="none" stroke="var(--clay)" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="546" y="232" text-anchor="middle" fill="var(--clay)" font-size="17" font-weight="600">Dreaming</text>
+<text x="546" y="254" text-anchor="middle" fill="var(--mute)" font-size="12.5">会话之间</text>
+<text x="546" y="272" text-anchor="middle" fill="var(--mute)" font-size="12.5">离线整理</text>
+<path d="M486 340 C470 340 462 300 456 270" fill="none" stroke="var(--clay)" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M486 290 C470 280 462 220 456 205" fill="none" stroke="var(--clay)" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M486 200 C470 180 462 150 456 135" fill="none" stroke="var(--clay)" stroke-width="2" marker-end="url(#ah)"/>
+<text x="20" y="404" fill="var(--mute)" font-size="12.5">层级划分取自 Anthropic《The components of agent memory》（2026-11-06），本图为重绘。</text>
+</svg>
+</div>
+</figure>
+</div>
+</header>
+
+<nav class="nav" aria-label="章节">
+<a href="#tldr">结论</a><a href="#terms">概念</a><a href="#timeline">时间线</a><a href="#curve">复杂度曲线</a><a href="#structures">存储与检索</a><a href="#players">各家方案</a><a href="#dreaming">Dreaming</a><a href="#bench">评测</a><a href="#pros">有益与无益</a><a href="#miko">Miko 的观点</a><a href="#one-image">一图读懂</a><a href="#sources">来源</a>
+</nav>
+
+<section class="band" id="tldr">
+<div class="w">
+<h2>先说结论</h2>
+<div class="key">
+<div><b>记忆形态跟着模型能力走</b>4K 上下文时代靠缓冲和摘要；工具调用出现后，模型能自己管理分页（MemGPT）；推理变强后，记忆退回到最朴素的文件夹 + grep。</div>
+<div><b>2025–2026 年的共同转向：写入时少做，离线多做</b>Anthropic、OpenAI、Letta、Mem0 都推出了名为 dreaming / Dream 的后台整理进程。</div>
+<div><b>检索结构不是胜负手</b>独立评测里，纯文件系统和 BM25 经常不输专门的记忆产品；厂商自报分数难以复现。</div>
+<div><b>强模型擅长判断“记什么”</b>Anthropic 的实验里，Fable 5 只留约 10 个文件就拿到 4 枚徽章，Sonnet 3.7 留了 413 个文件只拿到 1 枚。</div>
+<div><b>剩下的难题是信任，不是召回</b>事实来源、过时信息、权限、删除、记忆投毒、多 agent 并发写，这些不会因为模型变强而自动消失。</div>
+</div>
+<p class="note" style="margin-top:22px">关于“Manzaro”：没有找到叫这个名字的记忆项目。按读音，它最可能是 <b>Mem0</b>（读作 “mem-zero”）。下文按 Mem0 处理，也一并覆盖了 Zep、Cognee、Supermemory、Hindsight、MemOS、LangMem 等。</p>
+</div>
+</section>
+
+<section class="band" id="terms" style="background:var(--panel)">
+<div class="w">
+<h2>先把词说清楚</h2>
+<div class="read">
+<p>Anthropic 在 2026 年 11 月给出了一个很窄的定义：agent 记忆是 Claude 从经验（与用户的交互、被分配的任务）中获得、并在会话之间以“之后可读的上下文”形式保留下来的知识。它<b>不包括</b>权重更新、单次对话内的上下文学习，也不包括 compaction（用摘要替换旧轮次）。<a href="https://www.anthropic.com/research/components-of-agent-memory">[Anthropic]</a></p>
+<p>这个定义很有用：它把“记忆”从“上下文管理”里切了出来。前者跨会话，后者只在一个会话里腾挪空间。</p>
+</div>
+
+<h3>短期 vs 长期</h3>
+<div class="two">
+<div class="card"><h3>短期（工作记忆）</h3><ul>
+<li>就是上下文窗口本身：系统提示、对话轮次、工具结果。</li>
+<li>手段：截断、滑动窗口、摘要、compaction、清理旧工具结果（context editing）。</li>
+<li>代价：越长越贵，且模型在长输入上会变钝，Chroma 称之为 context rot。<a href="https://www.trychroma.com/research/context-rot">[Chroma]</a></li>
+</ul></div>
+<div class="card"><h3>长期（跨会话）</h3><ul>
+<li>写在窗口外、下次会话还能读到的东西。</li>
+<li>载体：文件、向量库、图数据库、KV 画像、SQL，以及更远期的权重本身。</li>
+<li>核心难题：记什么、怎么找回来、何时更新或作废。</li>
+</ul></div>
+</div>
+
+<h3>语义 / 情景 / 程序：从认知科学借来的分类</h3>
+<p class="read">2023 年的 CoALA 论文把语言 agent 的记忆拆成工作记忆和三类长期记忆，这套词汇后来被 LangMem 等框架直接沿用。<a href="https://arxiv.org/abs/2309.02427">[CoALA]</a> <a href="https://pypi.org/project/langmem/">[LangMem]</a></p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>类型</th><th>记的是什么</th><th>典型载体</th><th>今天的产品里长什么样</th></tr></thead>
+<tbody>
+<tr><td><b>工作记忆</b></td><td>当前任务需要的一切</td><td>上下文窗口</td><td>对话轮次、工具结果、compaction 摘要</td></tr>
+<tr><td><b>情景记忆</b> episodic</td><td>发生过什么：某次会话、某次失败</td><td>会话日志、事件流、时间戳</td><td>Anthropic 的 transcripts 层、ChatGPT“参考聊天记录”、Letta 的 trajectory</td></tr>
+<tr><td><b>语义记忆</b> semantic</td><td>事实与偏好：用户叫什么、项目用什么库</td><td>笔记、向量条目、图谱边、画像</td><td>ChatGPT saved memories、Claude 记忆摘要、Mem0 的事实条目、Zep 的时序图谱</td></tr>
+<tr><td><b>程序记忆</b> procedural</td><td>怎么做：流程、技能、规则</td><td>系统提示、技能文件、代码</td><td>CLAUDE.md、Skills、ACE 的 playbook、Voyager 的技能库</td></tr>
+</tbody></table>
+</div>
+<p class="read mute small" style="margin-top:12px">一个容易忽略的点：情景记忆是唯一的“原始事实”，语义和程序记忆都是从它<b>推导</b>出来的。推导会出错，所以好的系统总能从笔记追溯回原始记录。这一点在后面的 dreaming 部分会反复出现。</p>
+</div>
+</section>
+
+<section class="band" id="timeline">
+<div class="w">
+<h2>时间线：记忆形态如何跟着模型能力演进</h2>
+<p class="read">每个阶段左边是年份，右边先写当时模型能做到什么，再写记忆长什么样。上下文长度的条形图用对数刻度。</p>
+
+<figure class="fig">
+<div class="bars" id="ctx"></div>
+<figcaption>代表性模型的上下文窗口（对数刻度）。数字来自各家发布时的公开说明，本次调研没有逐条回到原始页面复核，见文末“未核实”。</figcaption>
+</figure>
+
+<div class="era">
+<div class="yr">2014–2021<span>前史</span></div>
+<div>
+<p><span class="chip b">模型：小上下文，没有工具调用</span><span class="chip">GPT-3 约 2K token</span></p>
+<p>记忆是模型外面的数据库。2020 年的 RAG 论文把“检索 + 生成”固定成范式：先用向量检索找到文档，再交给生成模型。<a href="https://arxiv.org/abs/2005.11401">[RAG]</a> 2021 年 Meta 的 “Beyond Goldfish Memory” 研究多轮对话里的长期记忆，用摘要和检索让聊天机器人记住几天前说过的话。<a href="https://arxiv.org/abs/2107.07567">[Xu et al.]</a></p>
+<p class="mute">特点：记忆由工程师设计、由检索器执行，模型本身不参与“记什么”的决定。</p>
+</div></div>
+
+<div class="era">
+<div class="yr">2022–2023 初<span>缓冲与摘要</span></div>
+<div>
+<p><span class="chip b">模型：ChatGPT 出现，4K–8K 上下文</span></p>
+<p>LangChain 的 memory 模块成了事实标准：ConversationBufferMemory 把全部历史塞回提示词，BufferWindow 只留最近 k 轮，SummaryMemory 让模型滚动压缩历史，SummaryBuffer 两者结合。<a href="https://python.langchain.com/docs/modules/memory/types/summary_buffer">[LangChain]</a> <a href="https://www.pinecone.io/learn/series/langchain/langchain-conversational-memory/">[Pinecone 教程]</a></p>
+<p class="mute">特点：“记忆”只是短期记忆的压缩策略，会话一结束就没了。</p>
+</div></div>
+
+<div class="era">
+<div class="yr">2023<span>向量检索 + 认知架构</span></div>
+<div>
+<p><span class="chip b">模型：GPT-4 8K/32K，Claude 100K，函数调用出现</span></p>
+<p>这一年奠定了几乎所有后来的概念：</p>
+<ul class="ev">
+<li><b>2023-04 Generative Agents</b>斯坦福小镇。每个 agent 有一条自然语言的“记忆流”，按相关性、新近性、重要性检索，并定期把记忆合成为更高层的“反思”。这是最早的离线整理雏形。<a href="https://arxiv.org/abs/2304.03442">[Park et al.]</a></li>
+<li><b>2023 Reflexion / Voyager</b>Reflexion 把失败经验写成文字反思供下次参考；Voyager 把学会的技能存成代码库，是程序记忆的早期样板。<a href="https://arxiv.org/abs/2303.11366">[Reflexion]</a> <a href="https://arxiv.org/abs/2305.16291">[Voyager]</a></li>
+<li><b>2023-09 CoALA</b>给语言 agent 的记忆起了名字：工作、情景、语义、程序。<a href="https://arxiv.org/abs/2309.02427">[CoALA]</a></li>
+<li><b>2023-10 MemGPT</b>把 LLM 当操作系统：上下文是内存，外部存储是磁盘，模型通过函数调用自己做“分页”。这是第一次让<b>模型自己</b>决定记什么、找什么。<a href="https://arxiv.org/abs/2310.08560">[MemGPT]</a></li>
+</ul>
+<p class="mute" style="margin-top:12px">转折点：函数调用让“记忆管理”从工程师写死的管线，变成模型可以调用的工具。</p>
+</div></div>
+
+<div class="era">
+<div class="yr">2024<span>产品化与长上下文冲击</span></div>
+<div>
+<p><span class="chip b">模型：128K–200K 成为常态，Gemini 1.5 到 1M</span></p>
+<ul class="ev">
+<li><b>2024-02 LoCoMo</b>超长多会话对话基准，后来成为记忆产品的“标配跑分”。<a href="https://arxiv.org/abs/2402.17753">[LoCoMo]</a></li>
+<li><b>2024-04 ChatGPT 保存的记忆</b>只在对话中、遇到强信号时写入，容易过时。OpenAI 后来自己这样描述它。<a href="https://openai.com/index/chatgpt-memory-dreaming/">[OpenAI]</a></li>
+<li><b>2024-09 Letta 出 stealth</b>MemGPT 团队成立 Letta，融资 1000 万美元；MemGPT 从此指设计模式，Letta 指框架。<a href="https://www.letta.com/blog/memgpt-and-letta/">[Letta]</a></li>
+<li><b>2024-10 LongMemEval</b>500 题、约 115K token 历史，测五种长期记忆能力。<a href="https://arxiv.org/abs/2410.10813">[LongMemEval]</a></li>
+<li><b>2024-12 Titans</b>Google 提出可在测试时学习的神经长期记忆模块，可扩展到 200 万以上 token。<a href="https://arxiv.org/abs/2501.00663">[Titans]</a></li>
+</ul>
+<p class="mute" style="margin-top:12px">这一年大家都在问：上下文都 1M 了，还要记忆吗？答案后来很清楚：要，因为长上下文贵、会变钝，而且装不下“下周的你”。</p>
+</div></div>
+
+<div class="era">
+<div class="yr">2025<span>记忆层创业 + 上下文工程</span></div>
+<div>
+<p><span class="chip b">模型：推理模型普及，agent 能连续工作数小时</span></p>
+<ul class="ev">
+<li><b>2025-01 Zep</b>时序知识图谱 Graphiti：事实带有效期，旧事实作废而不删除。<a href="https://arxiv.org/abs/2501.13956">[Zep]</a></li>
+<li><b>2025-04 ChatGPT 参考全部聊天记录</b>即 OpenAI 所说的 dreaming 第一版：后台从聊天记录里整理记忆。<a href="https://openai.com/index/chatgpt-memory-dreaming/">[OpenAI]</a> <a href="https://techcrunch.com/2025/04/10/openai-updates-chatgpt-to-reference-your-other-chats/">[TechCrunch]</a></li>
+<li><b>2025-04 Mem0 论文</b>抽取—整合—检索；相比全量上下文，p95 延迟低 91%、token 成本省 90% 以上。<a href="https://arxiv.org/abs/2504.19413">[Mem0]</a></li>
+<li><b>2025-04 Sleep-time compute</b>Letta 与 UC Berkeley：在用户不在时预先思考，同等准确率下测试时计算约省 5 倍。<a href="https://arxiv.org/abs/2504.13171">[论文]</a> <a href="https://www.letta.com/blog/sleep-time-compute/">[Letta]</a></li>
+<li><b>2025-07 Vertex AI Memory Bank</b>Google 托管记忆：后台抽取、用 Gemini 合并冲突、按范围召回。<a href="https://cloud.google.com/blog/products/ai-machine-learning/vertex-ai-memory-bank-in-public-preview">[Google Cloud]</a></li>
+<li><b>2025-07 Context rot</b>Chroma 系统性地展示：输入越长，模型表现越差，哪怕任务很简单。<a href="https://www.trychroma.com/research/context-rot">[Chroma]</a></li>
+<li><b>2025-08 Gemini 个人上下文</b>默认参考过去的聊天。<a href="https://blog.google/products/gemini/temporary-chats-privacy-controls/">[Google]</a></li>
+<li><b>2025-08 “文件系统就够了吗？”</b>Letta 用纯文件工具在 LoCoMo 上拿到 74.0，没有任何记忆产品参与。<a href="https://www.letta.com/blog/benchmarking-ai-agent-memory/">[Letta]</a></li>
+<li><b>2025-09 Claude 记忆 + memory tool</b>9 月 11 日 Team/Enterprise 上线记忆（按项目隔离、可编辑摘要）；9 月 29 日 API 推出客户端文件式 memory tool 和 context editing，内部评测提升 39%、token 消耗降 84%。<a href="https://claude.com/resources/articles/memory">[Claude]</a> <a href="https://claude.com/resources/articles/context-management">[Claude]</a></li>
+<li><b>2025-09 上下文工程</b>Anthropic 提出用最小的高信号 token 集合，推荐 compaction、结构化笔记、子 agent 三件套。<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">[Anthropic]</a></li>
+<li><b>2025-10 ACE</b>把上下文当“不断演化的 playbook”，用增量更新对抗“摘要越写越短”和“反复重写导致细节塌缩”。<a href="https://arxiv.org/abs/2510.04618">[ACE]</a></li>
+<li><b>2025-10 Mem0 融资 2400 万美元</b>API 调用量从 Q1 的 3500 万涨到 Q3 的 1.86 亿；被 AWS Agent SDK 选为独家记忆提供方。<a href="https://mem0.ai/series-a">[Mem0]</a></li>
+<li><b>2025-11 Nested Learning / HOPE</b>Google 把“不同更新频率的记忆”做进模型结构，走向权重内记忆。<a href="https://research.google/blog/introducing-nested-learning-a-new-ml-paradigm-for-continual-learning/">[Google Research]</a></li>
+<li><b>2025-12 Hindsight</b>retain / recall / reflect 三操作 + 四个逻辑网络，开源 20B 模型在 LongMemEval 上从 39% 提到 83.6%。<a href="https://arxiv.org/abs/2512.12818">[Hindsight]</a></li>
+</ul>
+</div></div>
+
+<div class="era">
+<div class="yr">2026<span>文件化 + 做梦</span></div>
+<div>
+<p><span class="chip b">模型：Opus 5.x / Fable 5.x / GPT-6 / Gemini 4 代</span><span class="chip c">记忆开始“学经验”，不只是“记事实”</span></p>
+<ul class="ev">
+<li><b>2026-02 Context Repositories</b>Letta 把每个 agent 的记忆变成本地 git 仓库里的文件，system/ 目录常驻提示词，子 agent 并发写、用 git 合并。<a href="https://www.letta.com/blog/context-repositories/">[Letta]</a></li>
+<li><b>2026-03 Letta 下一阶段</b>以 Letta Code 为主，记忆改为 git 支撑的文件（MemFS），sleep-time 改由客户端子 agent 做。<a href="https://www.letta.com/blog/our-next-phase/">[Letta]</a></li>
+<li><b>2026-03 Gemini 可导入其它 AI 的记忆</b>记忆开始可迁移。<a href="https://blog.google/innovation-and-ai/products/gemini-app/switch-to-gemini-app/">[Google]</a></li>
+<li><b>2026-04 Mem0 v2.0.0</b>抽取改为单次、只追加（ADD-only），去掉单独的 UPDATE/DELETE 判断，也移除了外部图数据库驱动。<a href="https://github.com/mem0ai/mem0/releases/tag/v2.0.0">[GitHub]</a></li>
+<li><b>2026-04 Claude Managed Agents 记忆</b>记忆以文件形式挂载，可多 agent 共享、按范围授权、有审计日志与回滚。Rakuten 报告首轮错误减少 97%。<a href="https://claude.com/blog/claude-managed-agents-memory">[Claude]</a></li>
+<li><b>2026-05 Anthropic Dreaming</b>研究预览：读取记忆库和最多 100 个历史会话，产出一个新的记忆库，原库不动。<a href="https://claude.com/changelog/managed-agents-dreaming-preview">[Changelog]</a> <a href="https://platform.claude.com/docs/en/managed-agents/dreams">[Docs]</a></li>
+<li><b>2026-06 ChatGPT Dreaming V3</b>后台整理记忆、让记忆随时间更新（“计划中的旅行”变成“已完成的旅行”），给免费用户的计算成本降约 5 倍。<a href="https://openai.com/index/chatgpt-memory-dreaming/">[OpenAI]</a></li>
+<li><b>2026-06 Memory Models</b>Letta 主张训练专门“写记忆”的模型，用内外两层 RL 优化记忆本身。<a href="https://www.letta.com/blog/towards-agents-that-learn/">[Letta]</a></li>
+<li><b>2026-10 FrontierMemory</b>第一个测“从经验中学习”而不是“记住个人事实”的基准。<a href="https://www.frontiermemory.com/blog/v1/">[FrontierMemory]</a></li>
+<li><b>2026-11 The components of agent memory</b>Anthropic 给出四层记忆和 dreaming 的系统实验。<a href="https://www.anthropic.com/research/components-of-agent-memory">[Anthropic]</a></li>
+<li><b>2026-12 搜索就够了吗？</b>Letta：用前沿模型做 dreaming 比只搜历史轨迹最多强 1.4 倍、便宜 1.5 倍；弱模型的“坏梦”反而不如搜索。<a href="https://www.letta.com/blog/is-search-all-you-need/">[Letta]</a></li>
+</ul>
+</div></div>
+</div>
+</section>
+
+<section class="band" id="curve" style="background:var(--panel)">
+<div class="w">
+<h2>一条曲线：记忆系统先变复杂，再变简单</h2>
+<div class="two" style="align-items:center">
+<figure class="fig" style="margin:0">
+<div class="scroll">
+<svg viewBox="0 0 560 330" style="width:100%;min-width:440px;height:auto" role="img" aria-label="示意曲线：模型能力单调上升，记忆系统的工程复杂度在 2024 到 2025 年达到峰值后下降">
+<line x1="50" y1="280" x2="540" y2="280" stroke="var(--line)" stroke-width="2"/>
+<line x1="50" y1="30" x2="50" y2="280" stroke="var(--line)" stroke-width="2"/>
+<path d="M50 262 C150 252 230 210 320 150 S470 50 540 36" fill="none" stroke="var(--blue)" stroke-width="3.5"/>
+<path d="M50 250 C120 236 170 160 240 100 C290 60 330 66 370 120 C410 175 460 196 540 192" fill="none" stroke="var(--clay)" stroke-width="3.5"/>
+<g font-size="12.5" fill="var(--mute)"><text x="58" y="300">2020</text><text x="150" y="300">2023</text><text x="250" y="300">2024–25</text><text x="380" y="300">2026</text><text x="470" y="300">2027?</text></g>
+<text x="420" y="58" fill="var(--blue)" font-size="14" font-weight="600">模型能力</text>
+<text x="400" y="216" fill="var(--clay)" font-size="14" font-weight="600">记忆系统的工程复杂度</text>
+<g font-size="12" fill="var(--ink)">
+<text x="70" y="232">缓冲 / 摘要</text>
+<text x="160" y="128">向量库 + 图谱</text>
+<text x="210" y="56">抽取管线、冲突判定、多层存储</text>
+<text x="420" y="178">文件夹 + 日志 + 做梦</text></g>
+<text x="50" y="324" fill="var(--mute)" font-size="12">示意图，非测量数据</text>
+</svg>
+</div>
+</figure>
+<div>
+<p>2024–2025 年，记忆层的典型做法是一条精心设计的写入管线：抽取事实、判定 ADD/UPDATE/DELETE、写进向量库和图数据库、再分层检索。这些设计本质上是在<b>替模型做判断</b>，因为当时的模型判断不好。</p>
+<p>2026 年发生的事情说明，模型一旦能自己判断，这些脚手架就开始被拆掉：</p>
+<ul>
+<li>Mem0 v2 去掉了 UPDATE/DELETE 判断和外部图库，理由是让模型把能力花在理解输入上。<a href="https://github.com/mem0ai/mem0/releases/tag/v2.0.0">[Mem0]</a></li>
+<li>Letta 放弃 core / recall / archival 三层工具，改成 git 文件 + bash。<a href="https://www.letta.com/blog/our-next-phase/">[Letta]</a> 据第三方整理，旧的 V1 服务端已于 2026-08-16 归档。<a href="https://mnemoverse.com/docs/library/ai-memory-solutions-2026-q3">[二手]</a></li>
+<li>Anthropic 发现：给强模型加“只记录失败”这种固定规则，记忆收益反而下降（Opus 5 掉 0.234）；只要告诉它有个记忆文件夹就够了。<a href="https://www.anthropic.com/research/components-of-agent-memory">[Anthropic]</a></li>
+</ul>
+<p>复杂度没有消失，它从<b>写入时</b>挪到了<b>离线整理</b>，也就是 dreaming。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="structures">
+<div class="w">
+<h2>存储与检索：向量只是工具箱里的一件</h2>
+<p class="read">“agent 记忆 = 向量数据库”是 2023 年的直觉。今天更准确的说法是：记忆是一组<b>可被 agent 调用</b>的存储，向量检索、关键词检索、图遍历、读文件都只是其中的读取方式，由模型按需组合。</p>
+
+<figure class="fig">
+<div class="scroll">
+<svg viewBox="0 0 1000 300" style="width:100%;min-width:760px;height:auto" role="img" aria-label="写入路径与读取路径：会话产生事件，写入日志并提炼为笔记；读取时 agent 选择用 grep、BM25、向量、图遍历或直接读文件">
+<defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--mute)"/></marker></defs>
+<text x="20" y="28" font-size="15" font-weight="600" fill="var(--clay)">写入路径</text>
+<rect x="20" y="44" width="150" height="56" rx="10" fill="var(--panel)" stroke="var(--line)"/><text x="95" y="77" text-anchor="middle" font-size="14" fill="var(--ink)">会话中的事件</text>
+<rect x="220" y="44" width="170" height="56" rx="10" fill="var(--panel)" stroke="var(--line)"/><text x="305" y="70" text-anchor="middle" font-size="14" fill="var(--ink)">追加到日志</text><text x="305" y="89" text-anchor="middle" font-size="12" fill="var(--mute)">完整、不改写</text>
+<rect x="440" y="44" width="200" height="56" rx="10" fill="var(--olivet)"/><text x="540" y="70" text-anchor="middle" font-size="14" fill="var(--ink)">在线写笔记（可选）</text><text x="540" y="89" text-anchor="middle" font-size="12" fill="var(--mute)">模型判断“这条以后有用”</text>
+<rect x="690" y="44" width="290" height="56" rx="10" fill="var(--clayt)"/><text x="835" y="70" text-anchor="middle" font-size="14" fill="var(--ink)">离线 dreaming</text><text x="835" y="89" text-anchor="middle" font-size="12" fill="var(--mute)">核对原文、合并去重、建 wiki、提升到注入层</text>
+<line x1="170" y1="72" x2="216" y2="72" stroke="var(--mute)" stroke-width="2" marker-end="url(#a2)"/>
+<line x1="390" y1="72" x2="436" y2="72" stroke="var(--mute)" stroke-width="2" marker-end="url(#a2)"/>
+<line x1="640" y1="72" x2="686" y2="72" stroke="var(--mute)" stroke-width="2" marker-end="url(#a2)"/>
+<text x="20" y="160" font-size="15" font-weight="600" fill="var(--blue)">读取路径</text>
+<rect x="20" y="176" width="150" height="56" rx="10" fill="var(--bluet)"/><text x="95" y="203" text-anchor="middle" font-size="14" fill="var(--ink)">会话开始</text><text x="95" y="222" text-anchor="middle" font-size="12" fill="var(--mute)">自动加载注入层</text>
+<rect x="220" y="176" width="170" height="56" rx="10" fill="var(--bluet)"/><text x="305" y="203" text-anchor="middle" font-size="14" fill="var(--ink)">模型决定要不要找</text><text x="305" y="222" text-anchor="middle" font-size="12" fill="var(--mute)">索引告诉它有什么</text>
+<g font-size="13" fill="var(--ink)">
+<rect x="440" y="160" width="100" height="40" rx="8" fill="var(--panel)" stroke="var(--line)"/><text x="490" y="185" text-anchor="middle">读文件 / ls</text>
+<rect x="550" y="160" width="100" height="40" rx="8" fill="var(--panel)" stroke="var(--line)"/><text x="600" y="185" text-anchor="middle">grep / BM25</text>
+<rect x="660" y="160" width="100" height="40" rx="8" fill="var(--panel)" stroke="var(--line)"/><text x="710" y="185" text-anchor="middle">向量相似度</text>
+<rect x="440" y="210" width="100" height="40" rx="8" fill="var(--panel)" stroke="var(--line)"/><text x="490" y="235" text-anchor="middle">图遍历</text>
+<rect x="550" y="210" width="100" height="40" rx="8" fill="var(--panel)" stroke="var(--line)"/><text x="600" y="235" text-anchor="middle">SQL / 时间过滤</text>
+<rect x="660" y="210" width="100" height="40" rx="8" fill="var(--panel)" stroke="var(--line)"/><text x="710" y="235" text-anchor="middle">搜原始日志</text></g>
+<rect x="810" y="176" width="170" height="56" rx="10" fill="var(--clay)"/><text x="895" y="203" text-anchor="middle" font-size="14" fill="#fff">放进上下文</text><text x="895" y="222" text-anchor="middle" font-size="12" fill="#fff" opacity=".9">只放需要的那部分</text>
+<line x1="170" y1="204" x2="216" y2="204" stroke="var(--mute)" stroke-width="2" marker-end="url(#a2)"/>
+<line x1="390" y1="204" x2="434" y2="204" stroke="var(--mute)" stroke-width="2" marker-end="url(#a2)"/>
+<line x1="764" y1="204" x2="806" y2="204" stroke="var(--mute)" stroke-width="2" marker-end="url(#a2)"/>
+<text x="20" y="290" font-size="12" fill="var(--mute)">综合 Anthropic 的 just-in-time 检索建议与 Letta、Claude Code 的文件式记忆整理，非某一家的官方架构图。</text>
+</svg>
+</div>
+</figure>
+
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>结构</th><th>擅长</th><th>短板</th><th>代表</th></tr></thead>
+<tbody>
+<tr><td><b>向量检索</b></td><td>措辞不同但意思相近的召回</td><td>精确名词、数字、时间顺序差；结果不可解释；更新和删除麻烦</td><td>早期 RAG、Mem0、Memory Bank 的相似度召回</td></tr>
+<tr><td><b>关键词 / BM25</b></td><td>专有名词、ID、代码符号；便宜、可解释</td><td>同义改写召回差</td><td>Mem0 混合检索；在独立评测中常是强基线</td></tr>
+<tr><td><b>知识图谱（时序）</b></td><td>多跳关系、实体消歧、事实有效期</td><td>抽取成本高、schema 难维护、抽取错误会固化</td><td>Zep/Graphiti、Cognee、HippoRAG</td></tr>
+<tr><td><b>文件 / Markdown</b></td><td>人可读可改、可版本化、模型最熟悉的工具（bash、grep）</td><td>规模大时需要索引；并发写需要协调</td><td>CLAUDE.md、Claude memory tool、Letta MemFS、Managed Agents 记忆</td></tr>
+<tr><td><b>KV / 用户画像</b></td><td>稳定偏好，读取极快</td><td>只适合少量高频事实</td><td>ChatGPT saved memories、Claude 记忆摘要</td></tr>
+<tr><td><b>原始日志 + 搜索</b></td><td>永远是真的；不丢细节</td><td>每次都要重新理解；token 贵</td><td>Anthropic transcripts 层、Letta trajectory search</td></tr>
+<tr><td><b>不透明压缩状态</b></td><td>少 token 带走推理状态</td><td>人不可读、不可审计</td><td>OpenAI Responses API 的加密 compaction 条目 <a href="https://developers.openai.com/api/docs/guides/compaction">[OpenAI]</a></td></tr>
+<tr><td><b>权重内记忆</b></td><td>无需检索，泛化最好</td><td>难删除、难审计、灾难性遗忘</td><td>Titans、Nested Learning（研究阶段）</td></tr>
+</tbody></table>
+</div>
+<p class="read" style="margin-top:18px">结合方式上，2026 年的主流不是“选一种”，而是<b>混合 + 由模型路由</b>：Mem0 把语义、BM25 和实体匹配融合；Letta 的结论是最先进的有状态 agent 同时用 dreaming 和搜索。<a href="https://mnemoverse.com/docs/library/ai-memory-solutions-2026-q3">[二手整理]</a> <a href="https://www.letta.com/blog/is-search-all-you-need/">[Letta]</a></p>
+</div>
+</section>
+
+<section class="band" id="players" style="background:var(--panel)">
+<div class="w">
+<h2>各家方案</h2>
+<div class="two">
+<div class="card"><h3>Anthropic</h3><ul>
+<li><b>哲学：</b>记忆就是文件，模型用自己的工具读写。</li>
+<li>Claude Code：CLAUDE.md（人写的规则）+ auto memory（Claude 自己写的笔记），MEMORY.md 索引只加载前 200 行或 25KB，细节放主题文件按需读。<a href="https://code.claude.com/docs/en/memory">[Docs]</a></li>
+<li>API：客户端 memory tool + context editing（2025-09）。</li>
+<li>Claude 应用：按项目隔离的记忆摘要、可导入导出（2025-09/10）。</li>
+<li>Managed Agents：共享记忆库、审计、回滚（2026-04），dreaming（2026-05）。</li>
+</ul></div>
+<div class="card"><h3>OpenAI</h3><ul>
+<li><b>哲学：</b>消费级个性化优先，记忆在后台自动维护。</li>
+<li>演进：保存的记忆（2024-04）→ dreaming V0 参考聊天记录（2025-04）→ Dreaming V3（2026-06）。<a href="https://openai.com/index/chatgpt-memory-dreaming/">[OpenAI]</a></li>
+<li>评价维度：延续上下文、遵循偏好、随时间保持最新。</li>
+<li>开发者侧：Responses API 的 compaction（服务端自动或 /compact 端点），产出不透明的加密条目；Agents SDK 有对应的 compaction session。<a href="https://developers.openai.com/api/docs/guides/compaction">[Docs]</a></li>
+</ul></div>
+<div class="card"><h3>Google</h3><ul>
+<li><b>哲学：</b>两条腿：产品里做个性化，研究里押注权重内记忆。</li>
+<li>Gemini：个人上下文参考过去聊天（2025-08），可从其它 AI 导入记忆和聊天记录（2026-03）。</li>
+<li>Vertex AI Memory Bank（2025-07）：后台抽取、合并冲突、相似度召回，接入 ADK。</li>
+<li>研究：Titans（2024-12）、Nested Learning / HOPE（2025-11）。</li>
+</ul></div>
+<div class="card"><h3>Letta（MemGPT）</h3><ul>
+<li><b>哲学：</b>记忆不是插件，是 agent 本身；记忆是会增值的资产，模型是会折旧的资产。</li>
+<li>MemGPT 分页（2023）→ sleep-time agents（2025）→ git 文件记忆 MemFS（2026）→ 训练专门的“记忆模型”（2026 构想）。</li>
+<li>推出 FrontierMemory 基准，测“从经验学习”。</li>
+</ul></div>
+<div class="card"><h3>Mem0（即“Manzaro”）</h3><ul>
+<li><b>哲学：</b>几行代码接入的托管记忆层，主打用户/agent/会话多范围的事实记忆。</li>
+<li>2025 论文：抽取 + 整合；v2（2026-04）简化为只追加，用实体链接替代外部图库。</li>
+<li>Dream：新旧矛盾时标记 superseded（保留历史），重复时 merge，Pro 版每周把重复出现的记忆合成“模式记忆”。<a href="https://docs.mem0.ai/platform/features/dream">[Docs]</a></li>
+<li>自报 LoCoMo 92.5 / LongMemEval 94.4；有第三方复现只得到 73.8%。<a href="https://mnemoverse.com/docs/library/ai-memory-solutions-2026-q3">[二手]</a></li>
+</ul></div>
+<div class="card"><h3>Zep / Graphiti 与其它</h3><ul>
+<li><b>Zep：</b>时序知识图谱，事实带有效期，被取代时作废而非删除；现定位为企业统一上下文层。</li>
+<li><b>Cognee：</b>图原生，remember / recall / improve / forget 四个操作。</li>
+<li><b>Supermemory：</b>“时序向量图”引擎 + 用户画像。</li>
+<li><b>Hindsight：</b>retain / recall / reflect，区分事实、经历、实体摘要和信念。</li>
+<li><b>LangMem：</b>沿用 CoALA 三类长期记忆，自 2025-10 后未再发布。</li>
+<li class="mute">以上非论文部分多来自第三方整理，见来源。</li>
+</ul></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="dreaming">
+<div class="w">
+<h2>Dreaming：为什么“睡一觉”能让记忆变好</h2>
+<div class="read">
+<p>人类在睡眠中把海马体的近期经历重放给新皮层，巩固成长期知识。Anthropic 直接借用了这个类比，并引用了 Letta 的 sleep-time compute。<a href="https://www.anthropic.com/research/components-of-agent-memory">[Anthropic]</a> 关键洞察是：<b>在会话中判断“什么值得记”，必须在不知道未来需要什么的情况下做出预测</b>；而离线时可以看到很多次会话，看到哪些东西反复出现、哪些笔记写错了。</p>
+</div>
+
+<figure class="fig">
+<div class="scroll">
+<svg viewBox="0 0 1000 250" style="width:100%;min-width:760px;height:auto" role="img" aria-label="Anthropic dreaming 流程：输入一个记忆库和 1 到 100 个历史会话，dream 进程产出新的记忆库，原库不变，开发者审阅后挂到后续会话或丢弃">
+<defs><marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--clay)"/></marker></defs>
+<rect x="20" y="30" width="190" height="64" rx="12" fill="var(--olivet)"/><text x="115" y="58" text-anchor="middle" font-size="15" fill="var(--ink)">现有记忆库</text><text x="115" y="78" text-anchor="middle" font-size="12" fill="var(--mute)">只读，永不修改</text>
+<rect x="20" y="130" width="190" height="64" rx="12" fill="var(--panel)" stroke="var(--line)"/><text x="115" y="158" text-anchor="middle" font-size="15" fill="var(--ink)">1–100 个历史会话</text><text x="115" y="178" text-anchor="middle" font-size="12" fill="var(--mute)">原始记录</text>
+<rect x="290" y="40" width="260" height="150" rx="14" fill="var(--clayt)" stroke="var(--clay)" stroke-width="2"/>
+<text x="420" y="72" text-anchor="middle" font-size="17" font-weight="600" fill="var(--clay)">Dream</text>
+<g font-size="13" fill="var(--ink)"><text x="312" y="100">· 用原文核对笔记、纠错</text><text x="312" y="122">· 合并重复、改写过时条目</text><text x="312" y="144">· 构建带交叉链接的 wiki</text><text x="312" y="166">· 把关键笔记提升到注入层</text></g>
+<rect x="630" y="85" width="170" height="64" rx="12" fill="var(--bluet)"/><text x="715" y="113" text-anchor="middle" font-size="15" fill="var(--ink)">新的输出记忆库</text><text x="715" y="133" text-anchor="middle" font-size="12" fill="var(--mute)">可选 instructions 定向</text>
+<rect x="860" y="40" width="120" height="56" rx="10" fill="var(--panel)" stroke="var(--line)"/><text x="920" y="73" text-anchor="middle" font-size="14" fill="var(--ink)">挂到新会话</text>
+<rect x="860" y="140" width="120" height="56" rx="10" fill="var(--panel)" stroke="var(--line)"/><text x="920" y="173" text-anchor="middle" font-size="14" fill="var(--ink)">丢弃</text>
+<line x1="210" y1="62" x2="286" y2="90" stroke="var(--clay)" stroke-width="2" marker-end="url(#a3)"/>
+<line x1="210" y1="162" x2="286" y2="140" stroke="var(--clay)" stroke-width="2" marker-end="url(#a3)"/>
+<line x1="550" y1="117" x2="626" y2="117" stroke="var(--clay)" stroke-width="2" marker-end="url(#a3)"/>
+<line x1="800" y1="105" x2="856" y2="72" stroke="var(--clay)" stroke-width="2" marker-end="url(#a3)"/>
+<line x1="800" y1="130" x2="856" y2="165" stroke="var(--clay)" stroke-width="2" marker-end="url(#a3)"/>
+<text x="20" y="236" font-size="12" fill="var(--mute)">根据 Claude Managed Agents 的 dreams 文档与 Anthropic 研究文章重绘。</text>
+</svg>
+</div>
+</figure>
+
+<h3>证据一：记忆的收益随模型能力放大（CL-Bench 1.0）</h3>
+<p class="read">每道题都开新会话，只保留一个持久的记忆目录。灰色是无记忆基线，橙色是带记忆。<a href="https://www.anthropic.com/research/components-of-agent-memory">[Anthropic]</a></p>
+<div class="legend"><span style="--c:var(--mute)">无记忆</span><span style="--c:var(--clay)">带记忆</span></div>
+<div class="bars" id="cl"></div>
+<p class="read mute small">Sonnet 4.6 几乎没有受益，因为它读记忆的次数不到一半；加上“先读记忆、验证理论”的提示后升到 0.641。Sonnet 5 则 10 次里读 9 次。</p>
+
+<h3>证据二：强模型记得更少，做得更好（Pokémon Red）</h3>
+<div class="bars" id="pk"></div>
+<p class="read mute small">各模型只跑了一次，作者自己也提醒这是单次对比。弱模型几乎把一切都写下来，甚至花 17 步只整理文件；强模型只记屏幕上看不到的东西：策略、计划、验证过的规则。</p>
+
+<h3>证据三：dreaming 修正错误记忆（Mt. Moon）</h3>
+<p class="read">一条把宝可梦中心位置记错的笔记，让 Claude 以为自己已经通过月见山，结果从单向的崖上跳下去三次，始终没到华蓝市。用 dreaming 纠正后的笔记，Claude 在第 1,935 步到达华蓝市；不带记忆的运行同样没到。</p>
+
+<h3>证据四：把大语料“梦”成 wiki（Stainless，约 35 万文件、4.2 亿 token）</h3>
+<div class="legend"><span style="--c:var(--blue)">wiki</span><span style="--c:var(--mute)">仅搜索</span><span style="--c:var(--clay)">wiki + 搜索</span></div>
+<div class="bars" id="wk"></div>
+<p class="read mute small">wiki + 搜索每题约省 2 万 token。但 128 次之后 wiki 单独作答仍有一半以上判分项不达标；在主要靠单一文档的任务上 wiki 没有明显收益，有的 wiki 甚至长到原文的 1.77 倍。</p>
+
+<h3>证据五：多 agent 并发写的坑</h3>
+<p class="read">多个 agent 往同一张共享表写合同条款时相互覆盖，57 条事实只留下 41 条（72%）。改成“每份合同一页、原文照引”后 57 条全部保留，简报达标率从 72% 升到 100%。这和 Letta 用 git 合并、Managed Agents 强调并发写不互相覆盖，是同一个问题。</p>
+
+<h3>表亲：别家的“做梦”</h3>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>系统</th><th>什么时候跑</th><th>做什么</th><th>输出</th></tr></thead>
+<tbody>
+<tr><td><b>Anthropic Dreaming</b></td><td>开发者触发，研究预览</td><td>核对、合并、建 wiki、提升注入层</td><td>新记忆库，人决定是否采用</td></tr>
+<tr><td><b>OpenAI Dreaming</b></td><td>后台自动</td><td>从聊天记录整理记忆，随时间刷新</td><td>用户可在摘要页查看和纠正</td></tr>
+<tr><td><b>Letta sleep-time / dreaming</b></td><td>异步子 agent，可用不同模型</td><td>改写记忆块或记忆文件</td><td>git 提交，可回溯</td></tr>
+<tr><td><b>Mem0 Dream</b></td><td>supersede/merge 随写随跑；合成按周或按天</td><td>作废旧事实、合并重复、合成模式</td><td>保留历史版本，默认隐藏</td></tr>
+<tr><td><b>Generative Agents 反思</b>（2023）</td><td>重要性累计超过阈值时</td><td>把观察合成高层反思</td><td>写回记忆流</td></tr>
+</tbody></table>
+</div>
+
+<div class="two" style="margin-top:26px">
+<div class="card"><h3>为什么它有效</h3><ul>
+<li><b>跨会话视角：</b>单次会话看不到“反复犯的错”和“团队共有的偏好”。</li>
+<li><b>可回到原文：</b>笔记是推导，transcript 是事实，离线时有时间去核对。</li>
+<li><b>把计算从在线挪到离线：</b>不占用户等待时间，也不分散 agent 主任务的注意力。</li>
+<li><b>让注入层保持小而准：</b>注入的每个 token 都在消耗注意力预算，错的规则还会扩散。</li>
+</ul></div>
+<div class="card"><h3>它的局限</h3><ul>
+<li><b>要算力：</b>成本大致随会话数和长度线性增长。</li>
+<li><b>要强模型：</b>弱模型的“坏梦”不如直接搜索。<a href="https://www.letta.com/blog/is-search-all-you-need/">[Letta]</a></li>
+<li><b>会漂移：</b>没有自动机制发现 wiki 已经和来源脱节；早期写错的规则可能一直留着。</li>
+<li><b>可复现性下降：</b>带着记忆的 agent 每次行为可能不同。</li>
+</ul></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="bench" style="background:var(--panel)">
+<div class="w">
+<h2>评测：分数能信几分</h2>
+<div class="read">
+<p>记忆产品的分数大多来自 LoCoMo 和 LongMemEval，但同一个系统在不同人手里能差二三十分。原因是答题模型、判分模型、数据摄入方式和提示词各不相同，LoCoMo 第 5 类题目甚至没有标准答案。<a href="https://www.ajayk.sh/blog/agent-memory-systems-2026/">[综述]</a></p>
+</div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>系统</th><th>自报</th><th>他人测得</th><th>出处</th></tr></thead>
+<tbody>
+<tr><td>Mem0</td><td>LongMemEval 93.4–94.4</td><td>73.8（Maximem）；49.0（一篇独立论文，用 GPT-5-mini 作答）</td><td><a href="https://mnemoverse.com/docs/library/ai-memory-solutions-2026-q3">二手整理</a></td></tr>
+<tr><td>Zep</td><td>LongMemEval 90.2（gpt-5.4）</td><td>63.8（Maximem，与其论文 gpt-4o-mini 结果一致）</td><td><a href="https://mnemoverse.com/docs/library/ai-memory-solutions-2026-q3">二手整理</a></td></tr>
+<tr><td>纯文件系统（Letta）</td><td colspan="2">LoCoMo 74.0，不用任何记忆产品</td><td><a href="https://www.letta.com/blog/benchmarking-ai-agent-memory/">Letta</a></td></tr>
+<tr><td>BM25 基线</td><td colspan="2">MemoryAgentBench 准确检索平均 60.5，多个记忆产品在 25–44 之间</td><td><a href="https://www.ajayk.sh/blog/agent-memory-systems-2026/">二手整理</a></td></tr>
+</tbody></table>
+</div>
+<p class="read" style="margin-top:16px">评测本身也在变：从“能不能记住用户说过的事”（LoCoMo、LongMemEval），转向“能不能从经验里学会做事”（CL-Bench、FrontierMemory）。FrontierMemory 还发现，用 Opus 5.5 生成的记忆交给 GPT-6 Sol 执行同样有效，记忆可以跨模型迁移；写成“何时使用”的祈使句指令会被加载，泛泛的摘要则从未被加载。<a href="https://www.frontiermemory.com/blog/v1/">[FrontierMemory]</a></p>
+</div>
+</section>
+
+<section class="band" id="pros">
+<div class="w">
+<h2>做记忆，哪些有益，哪些白费</h2>
+<div class="two">
+<div class="card"><h3>有益</h3><ul>
+<li><b>不再重复犯错：</b>Rakuten 首轮错误减少 97%、成本降 27%。<a href="https://claude.com/blog/claude-managed-agents-memory">[Claude]</a></li>
+<li><b>长任务能续上：</b>CL-Bench 上强模型带记忆提升 0.18–0.31。</li>
+<li><b>省 token：</b>Stainless 上 wiki + 搜索每题省约 2 万 token；Mem0 论文报告比全量上下文省 90% 以上。</li>
+<li><b>团队知识沉淀：</b>多 agent 共享记忆库，个人学到的能变成组织的。</li>
+<li><b>个性化：</b>用户不用每次重新介绍自己。</li>
+</ul></div>
+<div class="card"><h3>白费甚至有害</h3><ul>
+<li><b>替模型写死判断：</b>固定写入规则让强模型变差；复杂抽取管线很快被下一代模型淘汰。</li>
+<li><b>记太多：</b>413 个文件不如 10 个；注入层越长遵循度越低（Claude Code 建议 CLAUDE.md 控制在 200 行内）。</li>
+<li><b>表示比原文还大：</b>单文档任务上 wiki 没有收益。</li>
+<li><b>过时记忆：</b>OpenAI 自己承认早期保存的记忆容易过时。</li>
+<li><b>持久化的注入攻击：</b>记忆让一次提示注入变成永久的；Rehberger 演示过 ChatGPT 记忆投毒，MINJA 论文给出了攻击方法。<a href="https://embracethered.com/blog/posts/2024/chatgpt-hacking-memories/">[Rehberger]</a> <a href="https://arxiv.org/abs/2503.03704">[MINJA]</a></li>
+</ul></div>
+</div>
+</div>
+</section>
+
+<section class="band miko" id="miko">
+<div class="w">
+<h2>Miko 的观点</h2>
+<p class="read mute">以下是观点和推测，不是事实。<span class="tag">观点</span>标注推测，<span class="tag f">依据</span>标注它所依赖的有来源事实。</p>
+
+<h3>一、核心判断：记忆的本质是“写给未来自己的上下文”</h3>
+<div class="read">
+<p><span class="tag">观点</span>不管模型多强，有三件事不会变：上下文有限且有成本；输入越长注意力越分散；世界在训练截止之后继续变化。所以“窗口外的记忆”永远存在。会变的是<b>谁来管理它</b>：从工程师写死的管线，变成模型自己。</p>
+<p><span class="tag f">依据</span>context rot（Chroma）；Anthropic 的定义把记忆界定为“之后可读的上下文”；Letta 称记忆是增值资产、模型是折旧资产。</p>
+</div>
+
+<h3>二、最简单的最终形态：一条日志、一个文件夹、一个做梦的进程</h3>
+<figure class="fig">
+<div class="scroll">
+<svg viewBox="0 0 1000 300" style="width:100%;min-width:760px;height:auto" role="img" aria-label="Miko 设想的最简记忆形态：只追加的事件日志、小而精的记忆文件夹和索引、离线 dreaming 进程，外加治理层">
+<defs><marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e08a68"/></marker></defs>
+<rect x="20" y="40" width="280" height="190" rx="16" fill="#2b2a26" stroke="#4a4842"/>
+<text x="40" y="74" font-size="18" font-weight="600" fill="#efede6">① 只追加的日志</text>
+<g font-size="13.5" fill="#b4b1a8"><text x="40" y="104">每次会话、工具调用、人的纠正</text><text x="40" y="128">永不改写，是唯一的事实来源</text><text x="40" y="152">可搜索（BM25 + 向量，作为工具）</text><text x="40" y="176">删除请求从这里向上传播</text></g>
+<rect x="360" y="40" width="280" height="190" rx="16" fill="#3a2a22" stroke="#e08a68"/>
+<text x="380" y="74" font-size="18" font-weight="600" fill="#efede6">② 小而精的记忆文件夹</text>
+<g font-size="13.5" fill="#d8c9c0"><text x="380" y="104">一个常驻的索引（几百行以内）</text><text x="380" y="128">按主题的 Markdown 文件，按需读</text><text x="380" y="152">技能 = 程序记忆，也是文件</text><text x="380" y="176">每条笔记能链回日志原文</text><text x="380" y="200">git 版本化、可审计、可回滚</text></g>
+<rect x="700" y="40" width="280" height="190" rx="16" fill="#2b2a26" stroke="#4a4842"/>
+<text x="720" y="74" font-size="18" font-weight="600" fill="#efede6">③ 做梦的进程</text>
+<g font-size="13.5" fill="#b4b1a8"><text x="720" y="104">会话之间运行，用最强的模型</text><text x="720" y="128">核对、合并、作废、提升</text><text x="720" y="152">产出 diff，而不是直接覆盖</text><text x="720" y="176">按目标定向（这个 agent 要变好在哪）</text></g>
+<line x1="300" y1="135" x2="356" y2="135" stroke="#e08a68" stroke-width="2.5" marker-end="url(#a4)"/>
+<path d="M840 230 C840 270 160 270 160 234" fill="none" stroke="#e08a68" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a4)"/>
+<line x1="696" y1="135" x2="644" y2="135" stroke="#e08a68" stroke-width="2.5" marker-end="url(#a4)"/>
+<text x="500" y="290" text-anchor="middle" font-size="13" fill="#b4b1a8">外圈：治理层，负责权限、租户隔离、来源标记、删除传播、注入检测</text>
+</svg>
+</div>
+</figure>
+<div class="read">
+<p><span class="tag">观点</span>没有向量库作为“记忆本体”，没有图数据库作为必选项，没有写入时的复杂抽取管线。向量、BM25、图都退化成 agent 工具箱里的检索工具。这个形态在 2026 年已经被三家各自独立地收敛出来：Claude Code 的 MEMORY.md + 主题文件，Letta 的 git 记忆仓库，Managed Agents 的文件记忆库 + dreaming。</p>
+<p><span class="tag f">依据</span>Claude Code 文档；Letta Context Repositories；Claude Managed Agents 记忆与 dreams 文档。</p>
+</div>
+
+<h3>三、模型接近 AGI 后，哪些问题会被自然解决</h3>
+<div class="two">
+<div class="card"><h3>会被模型能力“吃掉”的</h3><ul>
+<li><b>记什么（salience）：</b>强模型已经比固定规则判断得好。</li>
+<li><b>抽取、去重、冲突判定：</b>Mem0 已经把它们从管线里拿掉。</li>
+<li><b>检索策略：</b>何时搜、搜什么、用 grep 还是向量，交给模型。</li>
+<li><b>组织结构：</b>建什么目录、怎么分主题、何时整理。</li>
+<li><b>写记忆的质量：</b>写成可执行的指令而非泛泛的摘要。</li>
+<li><b>大部分 schema 设计：</b>图谱的本体、画像的字段。</li>
+</ul></div>
+<div class="card"><h3>仍值得花时间投入的</h3><ul>
+<li><b>事实来源与可追溯：</b>笔记必须能回到原文，否则错误会自我强化。</li>
+<li><b>信任与安全：</b>记忆投毒、持久化注入、谁写的、可信度多少。</li>
+<li><b>权限、隔离与删除：</b>用户要求遗忘时，派生出的笔记、wiki、技能也要一起删。</li>
+<li><b>时间与新鲜度：</b>世界在变，记忆要知道自己何时可能过期。</li>
+<li><b>多 agent 并发写：</b>合同表 72% 到 100% 的教训。</li>
+<li><b>评测“学会了没有”：</b>而不是“记住了没有”。</li>
+<li><b>做梦的算力调度：</b>何时梦、梦多少、梦哪里。</li>
+<li><b>可迁移的格式与标准：</b>记忆比模型活得久。</li>
+</ul></div>
+</div>
+<p class="read" style="margin-top:16px"><span class="tag">观点</span>分界线很清楚：<b>涉及“理解和判断”的会被模型解决；涉及“责任和约束”的不会</b>。后者本质上不是智能问题，是系统与治理问题，模型越强、记忆越多、风险越大，反而越需要它们。</p>
+
+<h3>四、2027 年预测</h3>
+<div class="pred">
+<div><em>把握高</em><span>主要 agent 平台都会把离线整理（dreaming / consolidation）作为默认能力，而不是研究预览。Anthropic、OpenAI、Letta、Mem0 在 2026 年已经全部有了雏形。</span></div>
+<div><em>把握高</em><span>记忆评测的主战场从 LoCoMo 类“回忆个人事实”转向“从经验学习”（CL-Bench、FrontierMemory 一类），厂商在旧基准上的高分不再有说服力。</span></div>
+<div><em>把握高</em><span>记忆可导入导出、跨模型使用成为基本要求；会出现事实上的通用格式（候选：Markdown 文件夹 + frontmatter，以及 Letta 的 trajectory 格式）。</span></div>
+<div><em>把握中</em><span>独立的“个人记忆层”创业公司继续被平台挤压；活下来的会转向企业上下文（业务定义、权限、审计）和记忆安全。</span></div>
+<div><em>把握中</em><span>出现专门训练来写记忆、做梦的小模型（Letta 所说的 memory models），用来降低做梦成本。</span></div>
+<div><em>把握中低</em><span>权重内记忆（测试时训练、Titans/Nested Learning 一类）在特定场景进入生产，但 2027 年内不会取代 token 空间的记忆，因为它难以删除和审计。</span></div>
+<div><em>把握中</em><span>记忆投毒会出现至少一起有影响力的真实事件，推动“记忆来源标记 + 写入审查”成为企业标配。</span></div>
+</div>
+
+<h3>五、落到工程上：如果今天要设计一套企业级记忆</h3>
+<div class="read">
+<ol>
+<li><b>把会话存储当作地基。</b>完整、只追加、可搜索的会话记录，是所有派生记忆的事实来源，也是做梦的原料。</li>
+<li><b>派生层尽量薄。</b>小索引 + 主题文件；向量和图作为检索工具，而不是记忆本体。</li>
+<li><b>写入宽松，整理严格。</b>在线只做轻量记录，把判断留给离线 dreaming，并让它产出可审阅的 diff。</li>
+<li><b>每条笔记带来源。</b>来自哪次会话、哪个 agent、什么时间、是否被人确认过。</li>
+<li><b>删除可传播。</b>从日志删除时，能找到并清理所有派生笔记。</li>
+<li><b>为“学会了没有”建评测。</b>用重复任务的成功率和成本变化来衡量记忆，而不是召回率。</li>
+<li><b>不要替模型写死规则。</b>给目标、给工具、给文件夹，让下一代模型自然变好。</li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="band" id="one-image" style="background:var(--panel)">
+<div class="w">
+<h2>一图读懂</h2>
+<p class="read">两张单图页面，各用一张图讲清一件事：Agent 记忆七年演进，以及 Agent 记忆由什么组成。</p>
+</div>
+</section>
+
+<section class="band" id="sources">
+<div class="w">
+<h2>来源</h2>
+<p class="read mute small">“一手”指厂商或作者自己的页面与论文；“二手”指第三方整理，其中的数字未回到原始页面复核。</p>
+<ul class="src">
+<li>一手 · Anthropic，<a href="https://www.anthropic.com/research/components-of-agent-memory">The components of agent memory</a>，2026-11-06</li>
+<li>一手 · Anthropic，<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>，2025-09-29</li>
+<li>一手 · Claude，<a href="https://claude.com/resources/articles/context-management">Context management（memory tool、context editing）</a>，2025-09-29</li>
+<li>一手 · Claude，<a href="https://claude.com/resources/articles/memory">Bringing memory to Claude</a>，2025-09-11 / 10-23</li>
+<li>一手 · Claude，<a href="https://claude.com/blog/claude-managed-agents-memory">Managed Agents 记忆</a>，2026-04-23</li>
+<li>一手 · Claude，<a href="https://claude.com/changelog/managed-agents-dreaming-preview">Dreaming 研究预览</a>，2026-05-06；<a href="https://claude.com/resources/articles/new-in-claude-managed-agents">发布文章</a></li>
+<li>一手 · Claude Platform，<a href="https://platform.claude.com/docs/en/managed-agents/dreams">Dreams 文档</a></li>
+<li>一手 · Claude Code，<a href="https://code.claude.com/docs/en/memory">How Claude remembers your project</a></li>
+<li>一手 · OpenAI，<a href="https://openai.com/index/chatgpt-memory-dreaming/">Dreaming: better memory for ChatGPT</a>，2026-06-04</li>
+<li>一手 · OpenAI，<a href="https://developers.openai.com/api/docs/guides/compaction">Responses API compaction</a></li>
+<li>一手 · Google，<a href="https://blog.google/products/gemini/temporary-chats-privacy-controls/">Gemini 个人上下文</a>，2025-08-13</li>
+<li>一手 · Google，<a href="https://blog.google/innovation-and-ai/products/gemini-app/switch-to-gemini-app/">导入其它 AI 的记忆</a>，2026-03</li>
+<li>一手 · Google Cloud，<a href="https://cloud.google.com/blog/products/ai-machine-learning/vertex-ai-memory-bank-in-public-preview">Vertex AI Memory Bank</a>，2025-07-08</li>
+<li>一手 · Google Research，<a href="https://research.google/blog/introducing-nested-learning-a-new-ml-paradigm-for-continual-learning/">Nested Learning</a>，2025-11-07</li>
+<li>一手 · <a href="https://arxiv.org/abs/2501.00663">Titans</a>，2024-12-31</li>
+<li>一手 · <a href="https://arxiv.org/abs/2310.08560">MemGPT</a>，2023-10</li>
+<li>一手 · Letta，<a href="https://www.letta.com/research/">研究列表</a>、<a href="https://www.letta.com/blog/sleep-time-compute/">Sleep-time compute</a>、<a href="https://www.letta.com/blog/benchmarking-ai-agent-memory/">Filesystem benchmark</a>、<a href="https://www.letta.com/blog/context-repositories/">Context Repositories</a>、<a href="https://www.letta.com/blog/our-next-phase/">Next phase</a>、<a href="https://www.letta.com/blog/towards-agents-that-learn/">Memory Models</a>、<a href="https://www.letta.com/blog/is-search-all-you-need/">Is search all you need</a></li>
+<li>一手 · <a href="https://www.frontiermemory.com/blog/v1/">FrontierMemory 1.0</a>，2026-10</li>
+<li>一手 · <a href="https://arxiv.org/abs/2504.19413">Mem0 论文</a>，2025-04-28；<a href="https://mem0.ai/series-a">Mem0 融资</a>；<a href="https://github.com/mem0ai/mem0/releases/tag/v2.0.0">v2.0.0</a>；<a href="https://docs.mem0.ai/platform/features/dream">Dream 文档</a></li>
+<li>一手 · <a href="https://arxiv.org/abs/2501.13956">Zep 论文</a>，2025-01-20</li>
+<li>一手 · <a href="https://arxiv.org/abs/2304.03442">Generative Agents</a>，2023-04-07</li>
+<li>一手 · <a href="https://arxiv.org/abs/2309.02427">CoALA</a>，2023-09-05</li>
+<li>一手 · <a href="https://arxiv.org/abs/2510.04618">ACE</a>，2025-10-06</li>
+<li>一手 · <a href="https://arxiv.org/abs/2512.12818">Hindsight</a>，2025-12-14</li>
+<li>一手 · Chroma，<a href="https://www.trychroma.com/research/context-rot">Context rot</a></li>
+<li>二手 · <a href="https://www.ajayk.sh/blog/agent-memory-systems-2026/">Agent Memory in 2026（基准综述）</a></li>
+<li>二手 · <a href="https://mnemoverse.com/docs/library/ai-memory-solutions-2026-q3">Mem0 vs Zep vs Letta vs Cognee vs Supermemory（2026-09，竞品方撰写）</a></li>
+<li>二手 · <a href="https://latent.space/wiki/letta-ai-558a42a5/">Latent Space：Letta 时间线</a></li>
+<li>二手 · <a href="https://www.thedeepfeed.ai/posts/2026-06-12-agent-memory-seed-wave/">2026 记忆赛道融资</a></li>
+<li>引用但未打开 · <a href="https://arxiv.org/abs/2005.11401">RAG</a>、<a href="https://arxiv.org/abs/2107.07567">Beyond Goldfish Memory</a>、<a href="https://arxiv.org/abs/2303.11366">Reflexion</a>、<a href="https://arxiv.org/abs/2305.16291">Voyager</a>、<a href="https://arxiv.org/abs/2402.17753">LoCoMo</a>、<a href="https://arxiv.org/abs/2410.10813">LongMemEval</a>、<a href="https://arxiv.org/abs/2503.03704">MINJA</a></li>
+</ul>
+<h3>未核实</h3>
+<ul class="read small">
+<li>上下文窗口条形图里的各模型数字和年份，以及 2023 年函数调用的上线时间，来自公开常识，本次没有逐条打开原始页面。</li>
+<li>RAG、Beyond Goldfish Memory、Reflexion、Voyager、LoCoMo、LongMemEval、MINJA 的论文页面本次没有打开，只引用了标题与编号。</li>
+<li>各记忆产品的独立复现分数、Letta V1 服务端归档日期、MemoryAgentBench 的 BM25 结论，均来自第三方整理。</li>
+<li>Anthropic dreaming 的日期：更新日志写 2026-05-06，发布文章所载日期为 2026-05-19，两者不一致，这里按“2026 年 5 月”处理。</li>
+<li>MemOS、Memobase 本次没有找到可靠的一手资料，未写入对比。</li>
+</ul>
+</div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ctx=[["GPT-3 · 2020",2048,"2K"],["GPT-3.5 · 2022",4096,"4K"],["GPT-4 · 2023",32768,"32K"],["Claude · 2023",100000,"100K"],["GPT-4 Turbo · 2023",128000,"128K"],["Claude 2.1 · 2023",200000,"200K"],["Gemini 1.5 · 2024",1000000,"1M"]];
+const lo=Math.log10(1000),hi=Math.log10(2000000);
+document.getElementById('ctx').innerHTML=ctx.map(([n,v,l])=>`<div class="bar"><span>${esc(n)}</span><div class="t"><u style="width:${((Math.log10(v)-lo)/(hi-lo)*100).toFixed(1)}%"></u></div><span class="n">${esc(l)}</span></div>`).join('');
+const cl=[["Opus 5.5",.655,.838],["Sonnet 5.5",.644,.833],["Opus 5",.564,.828],["Opus 4.7",.383,.700],["Sonnet 5",.306,.610],["Sonnet 4.6",.330,.364]];
+document.getElementById('cl').innerHTML=cl.map(([n,a,b])=>`<div class="bar"><span>${esc(n)}</span><div class="t"><s style="width:${b*100}%"></s><i style="width:${a*100}%;opacity:.75"></i></div><span class="n">${a.toFixed(2)}→${b.toFixed(2)}</span></div>`).join('');
+const pk=[["Sonnet 3.7 文件数",413,"413 个"],["Fable 5 文件数",10,"约 10 个"],["Sonnet 3.7 徽章",1,"1 枚"],["Fable 5 徽章",4,"4 枚"]];
+document.getElementById('pk').innerHTML=pk.map(([n,v,l],i)=>{const m=i<2?413:8;return `<div class="bar"><span>${esc(n)}</span><div class="t">${i%2?`<s style="width:${v/m*100}%"></s>`:`<i style="width:${v/m*100}%;opacity:.8"></i>`}</div><span class="n">${esc(l)}</span></div>`}).join('');
+const wk=[["wiki · 2 次",13,"u"],["wiki · 128 次",48,"u"],["仅搜索",53,"i"],["wiki+搜索 · 2 次",54,"s"],["wiki+搜索 · 128 次",61,"s"]];
+document.getElementById('wk').innerHTML=wk.map(([n,v,t])=>`<div class="bar"><span>${esc(n)}</span><div class="t"><${t} style="width:${v}%;opacity:1"></${t}></div><span class="n">${v}%</span></div>`).join('');
+}
+</script>
+</body>
+</html>

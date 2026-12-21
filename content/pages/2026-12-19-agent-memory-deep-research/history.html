@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent 记忆发展史一图读懂</title>
+<meta name="claude:search" content="一张竖版信息图，用六个阶段讲清 AI agent 记忆从 2020 年的检索增强、对话缓冲，到 MemGPT、向量与图谱记忆层，再到 2026 年文件化记忆和离线 dreaming 的演进，每个阶段对应当时的模型能力。象牙底色配橙蓝两色，底部有三条主线总结和详细解读的链接。也可称为 agent memory 时间线海报、一图读懂。">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;600&family=Noto+Sans+SC:wght@400;700&family=Noto+Serif+SC:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#1c1b19);--ink:light-dark(#141413,#efede6);--mute:light-dark(#5e5d59,#b4b1a8);--line:light-dark(#e3e0d6,#3a3833);--panel:light-dark(#f0eee6,#262522);--clay:light-dark(#c4623f,#e08a68);--clayt:light-dark(#f6e0d6,#4a2c20);--blue:light-dark(#4e7fae,#88b2d8);--bluet:light-dark(#dde8f2,#22303d);--olivet:light-dark(#e5ead9,#2b3324)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans SC",sans-serif;overflow-x:clip}
+main{max-width:1100px;margin:0 auto;padding:16px max(3vw,16px) 40px}
+.scroll{overflow-x:auto}
+svg{display:block;width:100%;height:auto;min-width:640px}
+svg text{font-family:Inter,"Noto Sans SC",sans-serif}
+.t{font-family:"Source Serif 4","Noto Serif SC",serif}
+p{text-align:center;margin:18px 0 0}
+a{color:var(--clay);font-weight:600;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<div class="scroll">
+<svg viewBox="0 0 1100 1560" role="img" aria-label="Agent 记忆发展史一图读懂">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--clay)"/></marker></defs>
+<rect x="0" y="0" width="1100" height="1560" fill="var(--bg)"/>
+<text x="40" y="70" class="t" font-size="44" font-weight="700" fill="var(--ink)">一图读懂：Agent 记忆七年演进</text>
+<text x="40" y="108" font-size="19" fill="var(--mute)">模型越强，记忆系统越薄；复杂度从“写入时”搬到了“睡觉时”</text>
+
+<!-- spine -->
+<line x1="150" y1="160" x2="150" y2="1250" stroke="var(--line)" stroke-width="6"/>
+<path d="M150 1250 L150 1268" stroke="var(--clay)" stroke-width="6" marker-end="url(#ar)"/>
+
+<!-- column headers -->
+<text x="200" y="152" font-size="14" font-weight="600" fill="var(--blue)">当时的模型能做到</text>
+<text x="470" y="152" font-size="14" font-weight="600" fill="var(--clay)">记忆长什么样</text>
+<text x="820" y="152" font-size="14" font-weight="600" fill="var(--mute)">代表</text>
+
+<g id="eras"></g>
+
+<!-- three threads -->
+<rect x="40" y="1300" width="1020" height="200" rx="18" fill="var(--panel)"/>
+<text x="70" y="1342" class="t" font-size="24" font-weight="700" fill="var(--ink)">三条主线</text>
+<g font-size="16" fill="var(--ink)">
+<text x="70" y="1386"><tspan font-weight="700" fill="var(--clay)">谁决定记什么：</tspan>工程师写死的检索管线 → 模型通过工具自己分页 → 强模型自主判断，固定规则反而有害</text>
+<text x="70" y="1424"><tspan font-weight="700" fill="var(--clay)">复杂度在哪：</tspan>写入时的抽取 / 冲突判定 / 多层存储 → 离线 dreaming：核对、合并、建 wiki、提升</text>
+<text x="70" y="1462"><tspan font-weight="700" fill="var(--clay)">记住的是什么：</tspan>对话 → 关于用户的事实 → 从经验中学到的做事方法（可跨模型迁移）</text>
+</g>
+<text x="40" y="1540" font-size="13" fill="var(--mute)">数据与日期见详细解读页的来源列表。上下文长度为代表性模型的公开数字，未逐条复核。</text>
+</svg>
+</div>
+<p>想看每一步的来源、对比表和 Miko 的观点：打开详细解读</p>
+</main>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const E=[
+{y:"2020–21",n:"前史",ctx:"约 2K token，无工具调用",c:.08,m:["模型外的检索库","工程师设计、检索器执行"],r:"RAG · Beyond Goldfish Memory",k:"模型不参与“记什么”"},
+{y:"2022",n:"缓冲与摘要",ctx:"4K–8K，ChatGPT 出现",c:.16,m:["整段历史塞回提示词","或滚动摘要、只留最近 k 轮"],r:"LangChain Buffer / Summary Memory",k:"会话一结束就全忘"},
+{y:"2023",n:"向量 + 认知架构",ctx:"32K–100K，函数调用出现",c:.34,m:["记忆流 + 反思；技能库","模型用工具自己分页"],r:"Generative Agents · Reflexion · Voyager · CoALA · MemGPT",k:"第一次让模型自己管记忆"},
+{y:"2024",n:"产品化 + 长上下文",ctx:"128K–200K，Gemini 1M",c:.55,m:["ChatGPT 保存的记忆","“上下文都 1M 了还要记忆吗？”"],r:"ChatGPT Memory · Letta · LoCoMo · LongMemEval · Titans",k:"长上下文贵且会变钝"},
+{y:"2025",n:"记忆层 + 上下文工程",ctx:"推理模型，连续工作数小时",c:.75,m:["抽取→冲突判定→向量+图谱","客户端文件记忆、compaction"],r:"Mem0 · Zep · Memory Bank · Claude memory tool · Sleep-time · ACE",k:"复杂度到顶，也开始被质疑"},
+{y:"2026",n:"文件化 + 做梦",ctx:"Opus 5.x / GPT-6 / Gemini 4 代",c:.95,m:["日志 + 小文件夹 + git","会话之间离线 dreaming"],r:"Claude Dreaming · ChatGPT Dreaming V3 · Letta MemFS · Mem0 Dream · FrontierMemory",k:"强模型记得少、做得好"}];
+const g=document.getElementById('eras');
+g.innerHTML=E.map((e,i)=>{const y=180+i*178,last=i==E.length-1;
+const words=e.r.split(' · ');let lines=[],cur='';words.forEach(w=>{if((cur+w).length>26&&cur){lines.push(cur);cur=w}else cur=cur?cur+' · '+w:w});lines.push(cur);
+return `<g>
+<circle cx="150" cy="${y+40}" r="${last?20:15}" fill="${last?'var(--clay)':'var(--bg)'}" stroke="var(--clay)" stroke-width="5"/>
+<text x="40" y="${y+36}" class="t" font-size="24" font-weight="700" fill="var(--clay)">${esc(e.y)}</text>
+<text x="40" y="${y+62}" font-size="15" font-weight="600" fill="var(--ink)">${esc(e.n)}</text>
+<rect x="196" y="${y}" width="244" height="150" rx="14" fill="var(--bluet)"/>
+<text x="214" y="${y+34}" font-size="15" fill="var(--ink)">${esc(e.ctx)}</text>
+<text x="214" y="${y+72}" font-size="12.5" fill="var(--mute)">能力</text>
+<rect x="214" y="${y+84}" width="208" height="16" rx="8" fill="var(--bg)"/>
+<rect x="214" y="${y+84}" width="${(208*e.c).toFixed(0)}" height="16" rx="8" fill="var(--blue)"/>
+<rect x="456" y="${y}" width="344" height="150" rx="14" fill="${last?'var(--clay)':'var(--clayt)'}"/>
+<text x="476" y="${y+44}" font-size="18" font-weight="700" fill="${last?'#fff':'var(--ink)'}">${esc(e.m[0])}</text>
+<text x="476" y="${y+76}" font-size="15" fill="${last?'#fff':'var(--ink)'}">${esc(e.m[1])}</text>
+<text x="476" y="${y+122}" font-size="14" font-weight="600" fill="${last?'#fff':'var(--clay)'}">→ ${esc(e.k)}</text>
+${lines.map((l,j)=>`<text x="820" y="${y+34+j*24}" font-size="14" fill="var(--mute)">${esc(l)}</text>`).join('')}
+</g>`}).join('');
+}
+</script>
+</body>
+</html>

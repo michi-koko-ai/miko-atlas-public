@@ -1,0 +1,25 @@
+{
+  "id": "2025-10-13-reasoningbank",
+  "section": "memory",
+  "act": "read",
+  "type": "paper",
+  "title": "ReasoningBank: Scaling Agent Self-Evolving with Reasoning Memory",
+  "url": "https://arxiv.org/abs/2509.25140",
+  "source": "arXiv · ICLR 2026",
+  "topic": "经验记忆",
+  "summary": "让智能体从成功和失败的经历里都提炼出可复用的推理策略，存进记忆，下次遇到相似任务时取出来用。",
+  "insights": [
+    "失败经验和成功经验一样有价值",
+    "由模型自己判断一次尝试是否成功，再决定记下什么",
+    "提出与记忆结合的测试时扩展（MaTTS），多试几次能产出更好的记忆"
+  ],
+  "tags": [
+    "agent-memory",
+    "self-improvement"
+  ],
+  "keywords": [
+    "self-evolving",
+    "test-time-scaling"
+  ],
+  "sharedAt": "2025-10-13"
+}

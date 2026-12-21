@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 persistent 模式：给模型一只表</title>
+<meta name="claude:search" content="一张长图解读 chengyongru 的 X 文章《大致谈谈我对persistent模式的理解》（2026-12-17）：放宽 token 上限不会让模型想得更久；&lt;low&gt;/&lt;high&gt; 条件训练；让模型感知时间、追加当前时间；摊煎饼例子里时间预算如何改变第一步决策；随机时间预算的强化学习；时间成本估计与预算分配是两种能力；推理本身也耗时与 meta reasoning；OpenAI Responses API 的 persistent 参数、clock 工具与四种计时事件；persistent 与 /goal 的区别；并对照中文精读里的 Codex 源码接线和 nanobot 移植：会变的往后放、续期只动模型看到的截止时间、可打断的 sleep。点图上每一块跳到下方中文要点和原文配图。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>大致谈谈我对 persistent 模式的理解</h1>
+  <p>chengyongru · X 文章 · 2026-12-17 · <a href="https://x.com/chengyongru/status/2133555702631391364">原文</a> · 中文要点</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="7804" alt="一图读懂 persistent 模式。依次是：persistent 管的是时间而不是推理长度；作者从放宽上限到随机时间预算的推导五步；几个关键数字；摊煎饼例子里时间预算如何改变选择；几种需要分开的能力；OpenAI API 里 persistent 的组成；persistent 与 /goal 的区别以及作者想要的评测；Codex 里 persistent 的客户端接线；上下文里会变的东西往后放；模型眼里的上下文示意和要打折看的地方；对做 agent 基础设施的人意味着什么。">
+  <a href="#core" style="left:5.56%;top:8.76%;width:88.89%;height:7.38%"><span>core</span></a>
+  <a href="#story" style="left:5.56%;top:17.07%;width:88.89%;height:9.36%"><span>story</span></a>
+  <a href="#nums" style="left:5.56%;top:27.35%;width:88.89%;height:5.02%"><span>nums</span></a>
+  <a href="#budget" style="left:5.56%;top:33.30%;width:43.52%;height:7.23%"><span>budget</span></a>
+  <a href="#two" style="left:50.93%;top:33.30%;width:43.52%;height:7.23%"><span>two</span></a>
+  <a href="#api" style="left:5.56%;top:41.45%;width:88.89%;height:12.65%"><span>api</span></a>
+  <a href="#goal" style="left:5.56%;top:55.02%;width:43.52%;height:7.23%"><span>goal</span></a>
+  <a href="#bench" style="left:50.93%;top:55.02%;width:43.52%;height:7.23%"><span>bench</span></a>
+  <a href="#codex" style="left:5.56%;top:63.17%;width:88.89%;height:9.36%"><span>codex</span></a>
+  <a href="#order" style="left:5.56%;top:73.45%;width:88.89%;height:8.05%"><span>order</span></a>
+  <a href="#ctx" style="left:5.56%;top:82.42%;width:43.52%;height:9.07%"><span>ctx</span></a>
+  <a href="#caveat" style="left:50.93%;top:82.42%;width:43.52%;height:9.07%"><span>caveat</span></a>
+  <a href="#use" style="left:5.56%;top:92.42%;width:88.89%;height:4.10%"><span>use</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#story">2 推导</a><a href="#nums">3 数字</a><a href="#budget">4 摊煎饼</a><a href="#two">5 能力</a><a href="#api">6 API</a><a href="#goal">7 goal</a><a href="#bench">8 评测</a><a href="#codex">9 Codex</a><a href="#order">10 顺序</a><a href="#ctx">11 示意</a><a href="#caveat">12 局限</a><a href="#use">怎么用</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>persistent 管的是时间</h2>
+  <p>作者写这篇是因为 OpenAI 新出的 persistent 模式很多人没搞明白。他的结论放在最前面：</p><div class="quote">给予模型更多的时间和要求模型使用更多的时间是两件完全不同的事情。</div><p>例子：要找<b>一个</b>满足条件的正整数。模型 A 10 秒找到 37，用 Python 验证后结束；模型 B 同样 10 秒找到 37，又花 10 分钟多找了 20 个。我们要的是 A。只构造大量 tool call 的数据、让模型别轻易结束 ReAct loop，训练不出想要的东西。</p><p>全文最后一句话收束：我们从最开始试图控制模型应该思考多久，逐渐变成了<b>让模型自己决定什么时候值得思考，以及值得思考多久</b>。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="box"><b>别和 persisted reasoning 混：</b>中文精读提醒，OpenAI 文档里还有一个跨轮保留推理内容的设置（<code>reasoning.context: all_turns</code>），管的是推理的连续性，和时间无关。本文只讲 persistent（时间预算）。</div><div class="mine"><b>Miko 解读：</b>persistent 不在 low → max 那根「想多少 token」的梯子上，是另一根轴：<b>时间预算</b>。对 agent 来说，这把问题从「这一步想多深」换成了「这一天怎么花」，后者才是长任务真正的调度问题。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="story">
+  <h2><span class="n">2</span>作者的推导，五步</h2>
+  <ol><li><b>放宽上限没用。</b>一个推理模型想了 500 个 reasoning token 就给出答案。把最大推理 token 从 1k 提到 100k，结果不变：模型有两种结束方式（生成 &lt;eos&gt;，或撞到上限），它是主动结束的，根本不知道上限变了。要它想得更久，得改变它生成后续 token 的概率分布，而不只是放宽长度。</li><li><b>条件训练。</b>构造「快速作答」和「深入推理」两类数据，分别在上下文开头填 &lt;low&gt;/&lt;high&gt;。训练后同一道题、同样的上限，只换标记，模型就自主产生不同深度的推理。作者顺带提到：这也是为什么很多模型一切换 reasoning effort，KV cache 就失效；有些 provider 会把这种控制 token 放在每次推理的末端来避免。</li><li><b>让模型感知时间。</b>两个模型执行同样的工具调用，一个等了 1 秒、一个等了 23 小时 59 分，返回的都是 success，上下文完全一样。transformer 没有物理时钟，第二个模型不知道自己等了一天。办法：像加 effort 标记一样，每次推理前追加当前时间、还剩多少时间。</li><li><b>随机预算的强化学习。</b>RL 阶段给模型随机分配 5 分钟、1 小时、24 小时等预算，不教它怎么分配、不规定调用几次工具，只按规定时间内的最终成绩给 reward，希望它自己学会估计时间成本。</li><li><b>把推理强度也交给模型。</b>既然模型能自己决定做什么、试几次、何时放弃，推理强度本身也该是它要决定的变量。</li></ol><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>第 3 步作者自己也问了：这不就是 system prompt 写「你有 24 小时」、工具返回后追加时间，再配个 /goal 吗？精读的回答是：接线部分确实就这么多，Codex 也是这么做的；差别只能在模型一侧，即有没有经过第 4 步那样的训练。这一半 OpenAI 没公开。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="nums">
+  <h2><span class="n">3</span>几个数</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>数字</th><th>含义</th><th>出处</th></tr></thead><tbody><tr><td>500</td><td>思想实验里模型主动结束前生成的 reasoning token</td><td>原文假设</td></tr><tr><td>1k → 100k</td><td>放宽的推理 token 上限，结果不变</td><td>原文假设</td></tr><tr><td>24h</td><td>persistent 目前唯一支持的 deadline</td><td>原文引 OpenAI 文档</td></tr><tr><td>4 种</td><td>reasoning_deadline、current_time_reminder、clock_call、clock_call_output</td><td>原文引 OpenAI 文档</td></tr><tr><td>366 → 0</td><td>给 High 模式加上 clock 后，等待 10 秒模拟 CI 时推理 token 的中位数；模型请求次数 3 → 4</td><td>中文精读引 nanobot PR，5 种配置各 5 次</td></tr></tbody></table></div><div class="mine"><b>Miko 解读：</b>原文里的数字几乎都是思想实验的假设，用来讲道理，不是测量。唯一的实测（366 → 0）来自一个很小的等待场景，只说明「有了可以睡的表，模型就不再用思考打发等待」，不说明长任务质量变好。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="budget">
+  <h2><span class="n">4</span>预算改变第一步</h2>
+  <p>作者叫这一节「摊煎饼」：给模型一张 GPU，要在规定时间内训练一个准确率尽量高的分类模型。</p><div class="scroll"><table class="stack"><thead><tr><th>方案</th><th>训练耗时</th><th>准确率</th></tr></thead><tbody><tr><td>A</td><td>4 分钟</td><td>80%</td></tr><tr><td>B</td><td>9 分钟</td><td>95%</td></tr></tbody></table></div><p>只给 5 分钟才有 reward，就该选 A；给 10 分钟才该选 B。不用等训练结束，<b>在第一个决策时，时间预算就已经在起作用</b>。</p><p>反例：一个 <code>while True</code> 随机搜参数、更好就存的脚本完全没有时间感，给它 24 小时也可能比 1 小时成绩好。所以「得分随运行时间上升」的曲线再漂亮，也证明不了模型学会了时间管理。</p><p>再加难度：30 分钟、一张 GPU；A 确定 20 分钟 80 分，B 95 分但耗时未知，不能并行但可随时中止。合理做法是先试 B，10 分钟没完成就切 A 保底。<b>不知道 B 要多久，也可以知道自己最多愿意为 B 投入多久。</b></p><div class="mine"><b>Miko 解读：</b>「止损点」是这一节最可落地的东西。给 agent 的长任务设计里，可以要求它在开工时写下每个分支的时间上限，并把这个上限放进会话状态，压缩时不能丢。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="two">
+  <h2><span class="n">5</span>要分开的几种能力</h2>
+  <ul><li><b>有更多时间就能取得更好成绩</b>，和<b>知道自己有多少时间从而采取更好策略</b>，是两种不同的能力。</li><li><b>时间成本估计</b>和<b>时间预算分配</b>可以相对独立：不知道耗时也能设上限。</li><li><b>推理本身也耗时。</b>模型甲想了 5 分钟、模型乙想了 10 秒，得出同样的决定（先试 B，第 10 分钟没完就切 A）；B 恰好要 8 分钟，想得久的那个反而分低。当然也可能多想一分钟就发现一个 3 分钟、99% 的方案 C。</li><li><b>meta reasoning：</b>普通推理是想怎么解题，meta reasoning 是想该怎么推理。像考试时卡题 5 分钟先跳过，但如果是最后一题、还剩 30 分钟就继续。作者认为这种直觉也许能靠 RL 获得。</li><li><b>推理强度按步骤变。</b>少 import 一个包不用深想；发现架构有根本缺陷才值得停下来好好想。还可以先启动一个 10 分钟的测试，利用这 10 分钟去想别的方案，推理本身成了要调度的任务。</li></ul><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>「推理本身是要调度的任务」对多 agent 系统很直接：等长任务时，协调者不该阻塞着想，而应该把等待交给 sleep 或异步回调，把思考预算留给真正难的节点。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="api">
+  <h2><span class="n">6</span>OpenAI API 里的 persistent</h2>
+  <p>原文引用 OpenAI 的 persistent reasoning 文档，在 Responses API 里这样请求：</p><pre><code>response = client.responses.create(
+  model="gpt-6.3-astra",
+  input="...",
+  tools=[{"type": "clock"}],
+  reasoning={"experimental": {"persistent": {"deadline": "24h"}}}
+)</code></pre><ul><li>目前 deadline 只支持 24h。</li><li>要带一个 OpenAI 托管的 clock 工具，让模型能主动查时间。</li><li><b>persistent 和固定的 reasoning effort 不能同时指定。</b></li><li>等待工具执行的时间同样计入 24 小时预算。</li></ul><div class="scroll"><table class="stack"><thead><tr><th>事件</th><th>作用</th></tr></thead><tbody><tr><td>reasoning_deadline</td><td>提供当前推理任务的截止时间</td></tr><tr><td>current_time_reminder</td><td>向模型提供当前时间</td></tr><tr><td>clock_call</td><td>模型主动查询时间</td></tr><tr><td>clock_call_output</td><td>返回时间查询结果</td></tr></tbody></table></div><p>作者的感叹：是不是和前面一步步推导出来的东西非常相似？</p><div class="box"><b>精读补充（来自 OpenAI 文档，本页未再核对）：</b>功能标为 beta；不能和 Conversations API、truncation、Responses 的 multi-agent 一起用；用户发新一轮或发 configuration_update 会重新给 24 小时，中途补工具结果、压缩、steer 都不变；下一步开始前已超时则以 incomplete 结束（reasoning_deadline_exceeded）。</div><div class="mine"><b>Miko 解读：</b>四种计时事件本质上是把「时间」做成了上下文里的一等 item，和工具调用并列。做自己的 harness 时，可以照这个形状设计：时间提醒是一种消息类型，而不是混在 system prompt 里的一句话。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="goal">
+  <h2><span class="n">7</span>persistent 和 /goal</h2>
+  <p>熟悉 Codex 或 nanobot 的人会想到 /goal，作者自己也一度觉得「给 goal 加个 deadline 就是 persistent」。他的区分：</p><ul><li><b>/goal</b> 解决的是：模型调用一串工具后自认为做完了、输出最终回复、ReAct loop 结束，但目标其实没达成，于是 runtime 重新唤起模型继续。</li><li><b>persistent</b> 关注的是：任务还没结束时，模型该怎么用剩下的时间。</li></ul><p>例子：「接下来 24 小时内尽可能提高验证集准确率」。goal 维持持续执行；但第一个小时是读论文还是先花 10 分钟跑 baseline？试了 20 组超参数没收益，继续搜还是回头看特征工程？只剩 30 分钟，开新训练还是把最好的模型验证完整？这些是 persistent 的问题。</p><p>作者认为两者互补。一个足够好的普通推理模型加上精心设计的 prompt、goal 和时间管理工具，能不能达到 persistent 的效果，是很值得做的对照实验。时间管理好的模型也可能比 max 更快完成、用更少 reasoning token。</p><div class="mine"><b>Miko 解读：</b>放到 agent runtime 里，goal 是<b>外层循环</b>（谁判断真的做完了），persistent 是<b>内层调度</b>（这一轮里时间怎么分）。两层都需要，而且外层判断「做完」的标准越清楚，内层才不会为了「用满预算」而一直干下去。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="bench">
+  <h2><span class="n">8</span>作者想要的评测</h2>
+  <p>作者认为需要一个专门的 bench，测试 persistent 在这类任务上的效果：存在多种解决路径、能持续获得环境反馈、需要在探索与利用之间权衡。例如自动化机器学习、复杂的软件工程优化、长时间运行的科学实验。</p><p>还要看：模型在不同时间预算下会不会主动改变最初的决策，拿到新反馈后能不能重新分配剩余时间。</p><div class="mine"><b>Miko 解读：</b>评测设计可以直接抄第 4 节的思路：同一任务分别给 1 小时和 24 小时，比较<b>第一步</b>选了什么，而不是只比最终分数。再加一个对照组：普通模型 + prompt + 时间提醒 + sleep，看训练到底带来了多少。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="codex">
+  <h2><span class="n">9</span>Codex 怎么接线（据精读）</h2>
+  <p class="box" style="font-size:13px">本节的源码与 PR 细节来自中文精读（对照 openai/codex 2026-12-17 main 与 HKUDS/nanobot PR #7428 整理），本页没有再逐行核对。</p><ol><li><b>effort 变 disabled：</b>本地设置叫 persistent，发到 Responses API 时翻译成 <code>effort: "disabled"</code>，即不给固定推理强度。排序函数对 Persistent 返回 None，说明它不在 low→max 的梯子上。</li><li><b>预算写在模型目录：</b>models.json 里只有 gpt-6.3-astra 的档位包含 persistent；<code>persistent_turn_budget</code> 是 86400 秒预算、43200 秒可续一次，附带「Be extremely persistent. Use your 24-hour time budget fully…」的指令和截止时间模板。</li><li><b>策略和截止时间作为 developer 消息，只发差分：</b>首次开启发指令 + 截止时间；只有截止时间变了就发一句新时间加「This replaces the previous task deadline.」；没变不发；切出 persistent 时发「不再适用」。</li><li><b>续期只动模型看到的时间：</b>源码注释「Only the model-visible budget moves. Elapsed time and runtime limits keep the real turn start.」超过 12 小时就把起算点挪到现在，睡很久醒来也只发一次新预算。</li><li><b>工具结果后插时间提醒：</b>看到用户消息或工具输出就立标记，下次采样前插一条 &lt;current_time_reminder&gt;。</li><li><b>clock 命名空间：</b><code>clock.curr_time</code> 读 UTC；<code>clock.sleep</code> 最长 12 小时，有新输入会提前醒。</li></ol><p>精读的判断：Codex 并不发送 <code>reasoning.experimental.persistent</code>，而是在客户端把 API 里服务端做的事自己做了一遍，便于按模型下发策略、不发版就能改；两条路线是否一致没有官方说法。</p><div class="mine"><b>Miko 解读：</b>「上下文是只追加的日志，状态变化靠写一句更正」，这和事件溯源（event sourcing）是同一个模式。对话存储如果按这个思路设计，回放、压缩和缓存都会简单很多：历史永远不改，新状态永远是新事件。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="order">
+  <h2><span class="n">10</span>会变的往后放</h2>
+  <p>原文里有一句旁注：有些 provider 会把控制 reasoning effort 的 token 放在每次推理的末端，避免总是破坏 KV cache。中文精读在 nanobot 的移植 PR 里看到了同一条原则的工程版：</p><ul><li><b>错的做法：</b>把「现在 14:21，截止明天 14:00」写进 system prompt。每次请求都变，前缀缓存失效，WebSocket 的 previous_response_id 续接也失效，只能整段重放；24 小时、几十万 token 的任务每步都重算前缀。</li><li><b>对的做法：</b>策略放前面一直不动，时间和截止时间作为一条新 developer 消息追加在末尾。PR 实测第二个 persistent 轮次带 previous_response_id 只发了两个新 item。</li><li>PR 评论里还有人建议把 clock 工具定义放在不随模式切换而变的位置；最后 clock 被注册为所有前台 agent 默认都有的工具。</li><li>切回固定 effort 时，过滤掉历史里的旧时间提醒，避免 high 请求继承上一轮的截止时间。</li></ul><p class="box" style="font-size:13px">本节的源码与 PR 细节来自中文精读（对照 openai/codex 2026-12-17 main 与 HKUDS/nanobot PR #7428 整理），本页没有再逐行核对。</p><div class="mine"><b>Miko 解读：</b>上下文管理的第一条规矩：<b>按变化频率排序</b>。最稳定的（策略、工具 schema）放最前，越容易变的越往后。这条规矩同时服务于缓存命中、续接和可审计性。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="ctx">
+  <h2><span class="n">11</span>模型眼里的上下文</h2>
+  <p>中文精读用 Codex 的实际格式改写了一段示意（内容是虚构的例子：把 /search 接口 p99 从 260ms 降到 200ms 以下，给一天时间）：</p><pre><code>[developer] &lt;persistent_mode&gt; …长期策略… &lt;/persistent_mode&gt;
+[developer] Be extremely persistent. Use your 24-hour time budget…
+            The task deadline is 2026-12-18 14:00:00 UTC.
+[user]      把 /search 的 p99 降到 200ms 以下
+[assistant] (推理) → function_call: run_benchmark
+[tool]      p99 = 238ms（耗时 15 分钟）
+[developer] &lt;current_time_reminder&gt;It is 2026-12-17 14:21:07 UTC.&lt;/current_time_reminder&gt;
+[assistant] (推理) 剩 23h39m，先做快速修复…
+[assistant] function_call: clock.sleep(duration_ms=600000)</code></pre><p>两个细节：时间提醒紧跟在工具结果后面（工具可能耗了很久）；截止时间只在开头说一次，变了才重说。精读还对比了三种跑法：effort=max 想很久、40 分钟就交差；/goal 循环不早停，但第 22 小时还在开 3 小时的重构；persistent 会设止损点、最后 2 小时只做回归和报告。这三种跑法是精读为讲清楚而构造的，不是实测。</p><div class="mine"><b>Miko 解读：</b>示意里最值得注意的是 sleep：等压测时不空想，有新输入就醒。nanobot 的 clock 工具也是每秒查一次收件箱，有新消息就返回「Interrupted by pending input」但不消费那条消息。这是一个很好的 agent 等待原语。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="caveat">
+  <h2><span class="n">12</span>要打折看的地方</h2>
+  <ul><li>随机时间预算的 RL 是作者为讲道理构造的设想；OpenAI 没公开训练细节，模型是真的学会按剩余时间调整，还是主要靠提示词推着走，目前分不清。</li><li>deadline 只有 24h，参数在 <code>reasoning.experimental</code> 下，字段和行为都可能改。</li><li>Codex 指令写的是「Use your 24-hour time budget fully」，而作者认为理想的模型是「给更多时间 ≠ 要求用更多时间」，两者有张力。</li><li>续期（新一轮、configuration_update、Codex 每 12 小时）让任务实际上没有上限，真正的上限要靠自己的运行时长和费用限制。</li><li>366 → 0 只来自一个「等一会儿」的小测试。</li><li>Codex 源码和 nanobot PR 的细节来自中文精读，本页没有再打开代码核对；PR 在精读写作时尚未合并。</li><li>作者自己说这是个人见解，欢迎在评论区补充。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="use">
+  <h2>对做 agent 基础设施的人</h2>
+  <ul><li><b>上下文管理：</b>时间是上下文的一部分。工具返回后补一条「现在几点」，用追加的消息表达，不改 system prompt；按变化频率排序上下文。</li><li><b>运行时：</b>模型看到的预算和系统的硬限制分开。续期只移动给模型看的截止时间，真实运行时长和费用另外管。</li><li><b>工具注册：</b>clock / sleep 这类基础工具放在不随模式变化的位置，默认注册；sleep 要能被新输入打断。</li><li><b>对话存储与压缩：</b>压缩不重置时钟；摘要里保留截止时间、已用时间和每个分支的止损点。长任务的计时 item、加密推理和工具调用在回放时一个都不能丢。</li><li><b>多 agent：</b>goal 式的外层循环判断「真的做完了」，persistent 式的内层调度决定「这一轮时间怎么分」；协调者等待时去睡，不用思考打发时间。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://x.com/chengyongru/status/2133555702631391364">chengyongru《大致谈谈我对persistent模式的理解》</a>，X 文章，2026-12-17。长图为 Miko 精读重绘，不是官方图；文中原图截自原文，版权归原作者。Codex 源码和 nanobot PR 的细节来自中文精读。</p>
+</footer>
+</div>
+</body>
+</html>

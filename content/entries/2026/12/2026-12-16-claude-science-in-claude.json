@@ -1,0 +1,29 @@
+{
+  "id": "2026-12-16-claude-science-in-claude",
+  "section": "ai",
+  "act": "read",
+  "type": "blog",
+  "title": "Making Claude Science easier to use and share",
+  "url": "https://claude.com/resources/articles/claude-science-easier-to-use-and-share",
+  "source": "Claude 官网 · 2026-12-15",
+  "topic": "AI 产品",
+  "summary": "Claude Science 不再是单独的 app，搬进了 Claude 网页版和桌面版：查科学数据库、在自己的算力集群上跑长时间分析和 GPU 任务、把原始数据变成带代码的可复现图表，这些功能都跟着搬过来。",
+  "insights": [
+    "Team 和 Enterprise 用户可以把工作分享给同事接着做；长时间分析可以在别的电脑或手机 app 上查看进度。",
+    "旧 app 的数据存在安装它的机器上，不在 Claude 账号里，要在那台机器上手动迁移；实验室机器和集群要重新配置。",
+    "按文章说法，独立 app 对 Pro、Max、Ultra、Team 开到 2026 年 12 月 16 日，Enterprise 开到 2027 年 1 月 8 日；仍是测试版，付费计划包含，价格不变。"
+  ],
+  "tags": [
+    "ai-products",
+    "human-ai-collaboration"
+  ],
+  "keywords": [
+    "claude-science",
+    "anthropic",
+    "scientific-research",
+    "reproducibility",
+    "gpu"
+  ],
+  "sharedAt": "2026-12-16",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-16-claude-science-in-claude/"
+}

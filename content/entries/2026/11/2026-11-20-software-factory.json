@@ -1,0 +1,24 @@
+{
+  "id": "2026-11-20-software-factory",
+  "section": "agents",
+  "act": "note",
+  "type": "note",
+  "title": "软件工厂之争：AI 能不能「关灯」写软件？",
+  "url": "https://claude.ai/artifact/GrfFGcXMB19nBRjwbtqfwT",
+  "source": "Hacker News · X · Reddit",
+  "topic": "AI 编程",
+  "summary": "汇总各方对「软件工厂」的讨论。结论：有人值守的轻量工厂可行，完全无人值守的「关灯工厂」还没被证明。",
+  "insights": [
+    "支持方：StrongDM 用隐藏场景做验证；OpenAI 按风险分道，CI 负载涨了约 10 倍",
+    "反对方：Dex Horthy 认为关灯工厂行不通；SlopCodeBench 发现 80% 的运行里代码质量在退化，智能体写的代码约冗长 2.2 倍"
+  ],
+  "tags": [
+    "coding-agents",
+    "learning-path"
+  ],
+  "keywords": [
+    "software-factory",
+    "debate"
+  ],
+  "sharedAt": "2026-11-20"
+}

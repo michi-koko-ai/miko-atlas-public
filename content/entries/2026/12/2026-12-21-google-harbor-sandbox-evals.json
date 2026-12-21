@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-21-google-harbor-sandbox-evals",
+  "section": "eval",
+  "act": "read",
+  "type": "blog",
+  "title": "只看轨迹不够：用 Harbor 在沙箱里评 agent",
+  "url": "https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/",
+  "source": "Google Developers Blog",
+  "topic": "agent 评测方法",
+  "summary": "会改文件、数据库或服务的 agent，只看轨迹说明不了最后的状态对不对。Google 用开源的 Harbor 在可复现的沙箱里跑任务，同时评最终状态（test.sh）和过程（ATIF 格式的轨迹）；在一个 skill 消融实验里，带 skill 6/6、不带 0/6。数字是 Google 自己的小实验，平台是预览版。",
+  "insights": [
+    "轨迹全绿也可能报错：命令都 exit 0、agent 说“每一行都核对过了”，最后的总额却不对，所以要有脚本检查最终状态",
+    "一个任务就是一个文件夹：instruction.md、Dockerfile、task.toml、tests/test.sh；agent 看不到 tests，跑完才判分，同一批任务能在本地 Docker、托管沙箱和 RL 环境里复用",
+    "消融只改一个变量：不带 skill 的基线 36 次里 30 次超时在找规则，带上一份 SKILL.md 全过；读轨迹才知道该改 skill 的 description 还是正文",
+    "先确认空 agent 得 0 分、参考答案满分，再锁定修订版跑多模型多次，这套做法对 skill、记忆、prompt、harness 都适用"
+  ],
+  "tags": [
+    "evaluation",
+    "failure-analysis",
+    "security",
+    "rl-environments"
+  ],
+  "keywords": [
+    "harbor",
+    "sandbox",
+    "trajectory",
+    "atif",
+    "skills",
+    "ablation",
+    "gemini"
+  ],
+  "sharedAt": "2026-12-21",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-google-harbor-sandbox-evals/"
+}

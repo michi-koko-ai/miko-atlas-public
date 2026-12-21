@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-16-agent-memory-reading-list",
+  "section": "memory",
+  "act": "read",
+  "type": "x",
+  "title": "Agent 记忆 5 篇好文清单",
+  "url": "https://x.com/chasen_liao/status/2133098030828323197",
+  "source": "Chasen (@chasen_liao) · X 帖子",
+  "topic": "Agent 记忆",
+  "summary": "Chasen 把 5 篇讲 agent 记忆的文章按“怎么记、怎么查、写进去之后怎么管”串起来：Anthropic、Hatchery、Databricks MemCurrent、Marmelab、AWS AgentCore。共同线索是难的不是记住，而是记什么、何时作废、何时去查。",
+  "insights": [
+    "Hatchery：让 agent 直接用 SQL + 全文检索查原始日志，在自家基准上追平或超过专门的记忆系统；dreaming wiki 主要帮弱模型。",
+    "Databricks：原始会话和提炼文件两层都要；用户明确要求走工具立刻写，其余交给后台 dreaming（内部评测，数字为厂商自报）。",
+    "Marmelab：项目记忆放进 Git 里的 Markdown，像代码一样走 PR 评审，难点是撤掉已经不成立的旧决定。",
+    "AWS：记忆会变垃圾场，关键在写入前过滤（能实时查到的就不记）和按类型触发检索。"
+  ],
+  "tags": [
+    "agent-memory",
+    "learning-path"
+  ],
+  "keywords": [
+    "memory-consolidation",
+    "raw-logs",
+    "memory-retrieval",
+    "reading-list"
+  ],
+  "sharedAt": "2026-12-16"
+}

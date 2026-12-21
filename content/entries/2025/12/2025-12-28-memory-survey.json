@@ -1,0 +1,23 @@
+{
+  "id": "2025-12-28-memory-survey",
+  "section": "memory",
+  "act": "note",
+  "type": "paper",
+  "title": "Memory in the Age of AI Agents: A Survey",
+  "url": "https://arxiv.org/pdf/2512.13564",
+  "source": "arXiv · 2025",
+  "topic": "智能体记忆",
+  "summary": "一篇大型综述，从记忆的形式、功能和动态变化三个角度，给智能体记忆研究搭了一个统一的框架。",
+  "insights": [
+    "形式、功能、动态三维分类，能把零散的记忆方法放到同一张图上",
+    "47 位作者，引用 200 多篇论文，适合当索引用"
+  ],
+  "tags": [
+    "agent-memory",
+    "learning-path"
+  ],
+  "keywords": [
+    "survey"
+  ],
+  "sharedAt": "2025-12-28"
+}

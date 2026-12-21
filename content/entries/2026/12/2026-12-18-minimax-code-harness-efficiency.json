@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-18-minimax-code-harness-efficiency",
+  "section": "agents",
+  "act": "read",
+  "type": "paper",
+  "title": "MiniMax Code: Harness Engineering for Agent Efficiency",
+  "url": "https://arxiv.org/abs/2612.13801",
+  "source": "arXiv 2612.13801 · MiniMax Code 团队",
+  "topic": "harness 的效率",
+  "summary": "同一个 M4 模型跑 8 个 coding harness，前六名分数只差约 1.3 个点，每任务 token 却差到近 3 倍；论文把效率分成 Token、注意力、复用三层，各给机制和实测。“比 Claude Code 少 57% token”是论文在 M4、各家默认配置下的自测结果。",
+  "insights": [
+    "模型决定能不能做成，harness 决定每做成一件花多少；效率按“验证器接受的工作 ÷ 稀缺资源”算，质量要先过非劣门槛",
+    "压住上下文账单的机制能跨模型代际留下来：窗口内冻结前缀、Tool Search 把每个工具常驻开销从约 285 降到约 12 token、程序化批量调用、后台提早压缩；替模型补错的机制到新模型上就没用了",
+    "协调者只占约 10% token 却管约束和核验，所以贵模型放协调、便宜模型干活最划算（论文点估计：成本 0.23–0.45 倍，质量略低）",
+    "复用能力有持有成本：没用到它的请求也要为它占上下文，延迟加载让回本门槛降约 23 倍；注意力节省是换算的，不是给真人计时"
+  ],
+  "tags": [
+    "agent-harness",
+    "cost",
+    "model-routing",
+    "context-engineering"
+  ],
+  "keywords": [
+    "tool-search",
+    "prefix-freeze",
+    "programmatic-tool-calling",
+    "coordinator",
+    "async-compaction",
+    "minimax"
+  ],
+  "sharedAt": "2026-12-18",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-18-minimax-code-harness-efficiency/"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "2026-12-15-directionless-to-inference",
+  "section": "inference",
+  "act": "read",
+  "type": "x",
+  "title": "Directionless to Inference (Part 1)",
+  "url": "https://x.com/say_lee_x/status/2131669364231258492",
+  "source": "Saylee (@say_lee_x) · X 长文",
+  "topic": "推理学习路线",
+  "summary": "作者没有 ML 背景，几个月从零学会推理工程：先打 ML 和 Transformer 基础，再从不需要 GPU 的路由与服务层切入，靠给 AIBrix 修 bug、提 RFC 建立直觉，最后往运行时和 vLLM 深入，并在 M1 MacBook 上做本地推理实践。",
+  "insights": [
+    "推理分三层：基础设施（GPU）、软件与工具（vLLM、SGLang）、运行时；运行时的核心是让 KV 缓存小、搬的字节少。",
+    "屋顶线模型（Roofline）不能跳，它决定你卡在显存带宽还是算力。",
+    "从路由与服务层入门最省钱：大多数 bug 不用租 GPU，修真实 bug 才真正懂前缀缓存、会话亲和等路由策略。",
+    "动手永远胜过只读：作者从修 bug 到提 2 个 RFC，再到本地跑基准测试，Kernel 留到最后。"
+  ],
+  "tags": [
+    "inference",
+    "learning-path",
+    "kv-cache"
+  ],
+  "keywords": [
+    "vllm",
+    "routing",
+    "roofline"
+  ],
+  "sharedAt": "2026-12-15",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-15-directionless-to-inference/"
+}

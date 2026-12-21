@@ -1,0 +1,27 @@
+{
+  "id": "2026-12-10-new-problems-for-engineers",
+  "section": "agents",
+  "act": "read",
+  "type": "x",
+  "title": "The new set of problems for engineers to solve",
+  "url": "https://x.com/katelyn_lesse/status/2114542280535318557",
+  "source": "Katelyn Lesse · X 长文",
+  "topic": "多智能体基础设施",
+  "summary": "Anthropic 平台负责人写给感到身份危机的工程师：想让成千上万个长期运行的智能体可靠地解决难题，工程师得先解决四类新问题。",
+  "insights": [
+    "基础设施：智能体是隔离、有状态、单实例、经常闲置等待的负载，不适合 Kubernetes 原来的假设",
+    "身份与授权：认证可以借用微服务的短期证书；更难的是代人执行时的授权和长期同意，以及智能体之间怎么互相信任",
+    "安全与隔离：一个被注入的智能体会把指令传给同伴，甚至写进记忆；要用强隔离的沙箱限制波及范围",
+    "监控与叫停：跨智能体追踪且不能被智能体自己改；要有一键停掉整个系统并吊销凭证的开关，难点在判断它是否跑偏"
+  ],
+  "tags": [
+    "multi-agent",
+    "agent-infrastructure",
+    "security",
+    "observability"
+  ],
+  "keywords": [
+    "agent-identity"
+  ],
+  "sharedAt": "2026-12-10"
+}

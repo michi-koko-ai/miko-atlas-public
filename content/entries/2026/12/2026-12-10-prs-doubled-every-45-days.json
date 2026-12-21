@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-10-prs-doubled-every-45-days",
+  "section": "eval",
+  "act": "read",
+  "type": "blog",
+  "title": "Our PRs doubled every 45 days. Here's how code review kept up.",
+  "url": "https://claude.dev/blog/our-prs-doubled-every-45-days/",
+  "source": "claude.dev · Mohamed Hegazy",
+  "topic": "AI 代码审查",
+  "summary": "Claude Code 和 Claude 应用团队的 PR 每 45 天翻一倍，人工审查却没有成为瓶颈：他们按风险决定每个改动要几个人看，低风险的一个人或不用人，高风险的仍要两个人。",
+  "insights": [
+    "6 月到 10 月，每周合并的改动涨了 7 倍多，每千个改动的回滚数从 4.9 降到 1.6",
+    "到 11 月初，96% 的改动只需一个人或不需要人审，约三分之一完全没有人审",
+    "评测从过去 12 个月的事故、回滚、用户报告里建，不靠主观意见；每天回看结果、调整风险分类器",
+    "计费、用户数据、安全、登录等高风险路径永远要人批；数字都是内部自报，没有外部核验"
+  ],
+  "tags": [
+    "code-review",
+    "coding-agents",
+    "evaluation"
+  ],
+  "keywords": [
+    "ai-coding",
+    "risk-based-review",
+    "evals"
+  ],
+  "sharedAt": "2026-12-10"
+}

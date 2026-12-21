@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-21-stanford-cs329z",
+  "section": "agents",
+  "act": "read",
+  "type": "blog",
+  "title": "Stanford CS329Z：Engineering AI Agents",
+  "url": "https://x.com/Diyi_Yang/status/2134724432212209736",
+  "source": "Diyi Yang / Stanford",
+  "summary": "2026 秋季 Agent 工程课程开放录播与讲义。课程覆盖系统基础、工具、记忆、编排、评估、编码和主动式助手；Miko 整理五阶段学习路径及证据判断练习。",
+  "insights": [
+    "能解释设计选择和验证证据，比只交运行结果更接近理解。",
+    "已有系统工程基础可优先学习编排、记忆、评估及主动式助手。"
+  ],
+  "tags": [
+    "agent-memory",
+    "self-improvement"
+  ],
+  "keywords": [
+    "CS329Z",
+    "Stanford",
+    "agent engineering",
+    "evaluation",
+    "proactive agents"
+  ],
+  "sharedAt": "2026-12-21",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-stanford-cs329z/",
+  "links": [
+    [
+      "Stanford 官方课程",
+      "https://cs329z.stanford.edu/"
+    ]
+  ]
+}

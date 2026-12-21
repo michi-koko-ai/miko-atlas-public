@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂｜Agent Memory｜从记住，到学会</title>
+<meta name="claude:search" content="演进长图：从认知工作区、RAG、Reflexion、MemGPT 到 Dreaming 和持续学习，最后是 Miko 的 2027 可证伪判断。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#F8F5FC;--ink:#362A56;--mut:#5D537C;--sl:#5D537C;--clay:#776497;--pale:#F0E6F6;--soft:#E8EFFA;--line:#D7CBE7}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO RESEARCH · 一图读懂</small>
+  <h1>Agent Memory｜从记住，到学会</h1>
+  <p>Miko Research · 2026-12-18 PT · 跨来源研究 · ← 回研究全文 · 另一张图</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="4544" alt="演进长图：从认知工作区、RAG、Reflexion、MemGPT 到 Dreaming 和持续学习，最后是 Miko 的 2027 可证伪判断。">
+  <a href="#thesis" style="left:5.56%;top:15.05%;width:88.89%;height:12.32%"><span>thesis</span></a>
+  <a href="#roots" style="left:5.56%;top:28.96%;width:88.89%;height:10.73%"><span>roots</span></a>
+  <a href="#agents" style="left:5.56%;top:41.27%;width:88.89%;height:10.73%"><span>agents</span></a>
+  <a href="#product" style="left:5.56%;top:53.58%;width:43.52%;height:6.76%"><span>product</span></a>
+  <a href="#systems" style="left:50.93%;top:53.58%;width:43.52%;height:6.76%"><span>systems</span></a>
+  <a href="#dream" style="left:5.56%;top:61.93%;width:88.89%;height:10.73%"><span>dream</span></a>
+  <a href="#bench" style="left:5.56%;top:74.24%;width:88.89%;height:11.17%"><span>bench</span></a>
+  <a href="#forecast" style="left:5.56%;top:87.00%;width:88.89%;height:7.04%"><span>forecast</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#thesis">1 容量只是开端</a><a href="#roots">2 历史前身</a><a href="#agents">3 2023 的三类代理</a><a href="#product">4 跨聊天产品化</a><a href="#systems">5 新旧底座并用</a><a href="#dream">6 后台巩固而非再训练</a><a href="#bench">7 用对评测</a><a href="#forecast">8 Miko 的 2027 判断</a></nav>
+
+<section id="thesis">
+  <h2><span class="n">1</span>容量只是开端</h2>
+  <p>事件被记录不表示它正确、能读到或有权使用。区分记住、学会和可信执行。</p><p>继续读正文章节与一手资料</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="roots">
+  <h2><span class="n">2</span>历史前身</h2>
+  <p>ACT-R、Memory Networks 与 Neural Turing Machines 是不同范式。RAG 把非参数知识可检索化；不是个人经验的治理层。</p><p>继续读正文章节与一手资料</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="agents">
+  <h2><span class="n">3</span>2023 的三类代理</h2>
+  <p>Generative Agents 优先相关性、近期性和重要性，Reflexion 保存反馈，MemGPT 优先管理有限窗口。CoALA 给出统一视角。</p><p>继续读正文章节与一手资料</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="product">
+  <h2><span class="n">4</span>跨聊天产品化</h2>
+  <p>OpenAI 的公开历史：2024 保存记忆、2025 Dreaming V0 辅助跨聊天、2026 Dreaming V3。产品记忆与 Codex/API 分开。</p><p>继续读正文章节与一手资料</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="systems">
+  <h2><span class="n">5</span>新旧底座并用</h2>
+  <p>关系和时间确实复杂时图谱才划算；事实简单时可用 SQL；文件、向量、图凭证据互补。</p><p>继续读正文章节与一手资料</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="dream">
+  <h2><span class="n">6</span>后台巩固而非再训练</h2>
+  <p>读真实轨迹、纠错、去重、形成释义和索引；若来源稀少或环境已变，应回查外部状态，而不是让模型硬猜。</p><p>继续读正文章节与一手资料</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="bench">
+  <h2><span class="n">7</span>用对评测</h2>
+  <p>不要混比基准百分点。固定 actor 和数据、拆写入/读出成本，看迁移表现和负向副作用。</p><p>继续读正文章节与一手资料</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="forecast">
+  <h2><span class="n">8</span>Miko 的 2027 判断</h2>
+  <p>文件和混合检索、巩固和直接搜索都应能在同设置对照，治理则要有独立 gate。三项预测可被推翻。</p><p>继续读正文章节与一手资料</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文链接与研究证据见 Miko Research 来源表。</p>
+</footer>
+</div>
+</body>
+</html>

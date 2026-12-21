@@ -1,0 +1,330 @@
+{
+  "note": "规范标签表。entries 的 tags 只用这里的 id；aliases 里的旧写法构建时自动换成规范 id；其他具体的词放进条目的 keywords，照样能搜到。",
+  "tags": [
+    {
+      "id": "multi-agent",
+      "zh": "多智能体",
+      "island": "agents",
+      "aliases": [
+        "agent-teams",
+        "team-scaling-factor",
+        "delegation",
+        "single-agent",
+        "concurrency-control"
+      ]
+    },
+    {
+      "id": "coding-agents",
+      "zh": "编程智能体",
+      "island": "agents",
+      "aliases": [
+        "ai-coding",
+        "claude-code",
+        "cursor",
+        "software-factory"
+      ]
+    },
+    {
+      "id": "proactive-agents",
+      "zh": "主动式智能体",
+      "island": "agents",
+      "aliases": [
+        "ambient-agents",
+        "trigger",
+        "triggers",
+        "gating-model",
+        "event-driven",
+        "latency"
+      ]
+    },
+    {
+      "id": "agent-architecture",
+      "zh": "智能体架构",
+      "island": "agents",
+      "aliases": [
+        "ai-agents",
+        "design",
+        "model-capability",
+        "production"
+      ]
+    },
+    {
+      "id": "agent-harness",
+      "zh": "Harness",
+      "island": "agents",
+      "aliases": [
+        "harness-engineering",
+        "harness-optimization",
+        "minimalism",
+        "agent-reliability"
+      ]
+    },
+    {
+      "id": "agent-infrastructure",
+      "zh": "Agent 基础设施",
+      "island": "agents",
+      "aliases": [
+        "agent-platform",
+        "agent-runtime",
+        "mcp-gateway"
+      ]
+    },
+    {
+      "id": "enterprise-agents",
+      "zh": "企业智能体",
+      "island": "agents",
+      "aliases": [
+        "erp",
+        "data-pipeline"
+      ]
+    },
+    {
+      "id": "mcp",
+      "zh": "MCP 与工具",
+      "island": "agents",
+      "aliases": [
+        "tool-use",
+        "code-mode"
+      ]
+    },
+    {
+      "id": "orchestration",
+      "zh": "编排与长任务",
+      "island": "agents",
+      "aliases": [
+        "long-horizon",
+        "long-running-reasoning"
+      ]
+    },
+    {
+      "id": "observability",
+      "zh": "可观测性",
+      "island": "agents",
+      "aliases": []
+    },
+    {
+      "id": "agent-memory",
+      "zh": "智能体记忆",
+      "island": "memory",
+      "aliases": [
+        "memory",
+        "memory-consolidation",
+        "memory-retrieval",
+        "dreaming",
+        "knowledge-wiki",
+        "raw-logs",
+        "offline-compute"
+      ]
+    },
+    {
+      "id": "context-engineering",
+      "zh": "上下文工程",
+      "island": "memory",
+      "aliases": [
+        "context-management",
+        "sub-agents",
+        "subagents"
+      ]
+    },
+    {
+      "id": "context-compaction",
+      "zh": "上下文压缩",
+      "island": "memory",
+      "aliases": [
+        "compaction"
+      ]
+    },
+    {
+      "id": "self-improvement",
+      "zh": "自我改进",
+      "island": "memory",
+      "aliases": [
+        "self-evolving",
+        "test-time-scaling"
+      ]
+    },
+    {
+      "id": "prompt-caching",
+      "zh": "提示缓存",
+      "island": "inference",
+      "aliases": [
+        "prefix-caching"
+      ]
+    },
+    {
+      "id": "kv-cache",
+      "zh": "KV 缓存",
+      "island": "inference",
+      "aliases": []
+    },
+    {
+      "id": "inference",
+      "zh": "推理服务",
+      "island": "inference",
+      "aliases": [
+        "vllm",
+        "roofline",
+        "routing",
+        "responses-api"
+      ]
+    },
+    {
+      "id": "model-routing",
+      "zh": "模型路由",
+      "island": "inference",
+      "aliases": []
+    },
+    {
+      "id": "cost",
+      "zh": "成本",
+      "island": "inference",
+      "aliases": [
+        "inference-cost"
+      ]
+    },
+    {
+      "id": "evaluation",
+      "zh": "评测",
+      "island": "eval",
+      "aliases": [
+        "evals",
+        "agent-eval",
+        "benchmark",
+        "real-world-data",
+        "human-labels"
+      ]
+    },
+    {
+      "id": "failure-analysis",
+      "zh": "失败分析",
+      "island": "eval",
+      "aliases": [
+        "failure-taxonomy",
+        "agent-debugging"
+      ]
+    },
+    {
+      "id": "security",
+      "zh": "安全与权限",
+      "island": "eval",
+      "aliases": [
+        "agent-security",
+        "agent-safety",
+        "sandbox",
+        "bubblewrap",
+        "linux-namespaces",
+        "prompt-injection",
+        "workload-identity",
+        "agent-identity",
+        "guardrails",
+        "audit"
+      ]
+    },
+    {
+      "id": "ai-safety",
+      "zh": "AI 安全与对齐",
+      "island": "eval",
+      "aliases": [
+        "alignment",
+        "reward-hacking",
+        "scenario"
+      ]
+    },
+    {
+      "id": "rl-environments",
+      "zh": "RL 环境",
+      "island": "eval",
+      "aliases": [
+        "reinforcement-learning",
+        "post-training"
+      ]
+    },
+    {
+      "id": "code-review",
+      "zh": "代码审查与验证",
+      "island": "eval",
+      "aliases": [
+        "risk-based-review",
+        "verification"
+      ]
+    },
+    {
+      "id": "human-in-the-loop",
+      "zh": "人在回路",
+      "island": "hci",
+      "aliases": [
+        "mixed-initiative",
+        "expected-utility"
+      ]
+    },
+    {
+      "id": "attention",
+      "zh": "注意力与打扰",
+      "island": "hci",
+      "aliases": [
+        "attention-budget",
+        "notifications"
+      ]
+    },
+    {
+      "id": "human-ai-collaboration",
+      "zh": "人与 AI 协作",
+      "island": "hci",
+      "aliases": [
+        "ambition",
+        "workflow"
+      ]
+    },
+    {
+      "id": "prompting",
+      "zh": "提示词",
+      "island": "hci",
+      "aliases": [
+        "tone",
+        "llm-behavior"
+      ]
+    },
+    {
+      "id": "llm",
+      "zh": "大模型",
+      "island": "ai",
+      "aliases": [
+        "year-in-review"
+      ]
+    },
+    {
+      "id": "ai-economics",
+      "zh": "AI 与经济",
+      "island": "ai",
+      "aliases": [
+        "productivity",
+        "labor-market",
+        "economic-index",
+        "ai-adoption",
+        "knowledge-work",
+        "ai-industry",
+        "ai-rnd",
+        "scaling"
+      ]
+    },
+    {
+      "id": "learning-path",
+      "zh": "学习路线与综述",
+      "island": "ai",
+      "aliases": [
+        "reading-list",
+        "survey",
+        "research-trends",
+        "debate"
+      ]
+    },
+    {
+      "id": "ai-products",
+      "zh": "AI 产品与发布",
+      "island": "ai",
+      "aliases": [
+        "product-launch"
+      ]
+    }
+  ]
+}

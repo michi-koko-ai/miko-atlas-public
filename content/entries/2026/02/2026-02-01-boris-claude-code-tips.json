@@ -1,0 +1,24 @@
+{
+  "id": "2026-02-01-boris-claude-code-tips",
+  "section": "agents",
+  "act": "note",
+  "type": "x",
+  "title": "Boris Cherny：Claude Code 使用技巧",
+  "url": "https://x.com/bcherny/status/2017742741636321619",
+  "source": "@bcherny on X",
+  "topic": "AI 编程",
+  "summary": "Claude Code 作者分享的一组日常用法，我把它们整理成了一篇博客。",
+  "insights": [
+    "用多个 git worktree 并行跑几个会话",
+    "复杂任务先在计划模式里把方案定下来，再动手"
+  ],
+  "tags": [
+    "coding-agents",
+    "human-ai-collaboration"
+  ],
+  "keywords": [
+    "claude-code",
+    "workflow"
+  ],
+  "sharedAt": "2026-02-01"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "2025-10-26-agent-failures",
+  "section": "eval",
+  "act": "note",
+  "type": "paper",
+  "title": "Where LLM Agents Fail and How They Can Learn From Failures",
+  "url": "https://arxiv.org/pdf/2509.25370",
+  "source": "arXiv · 2025",
+  "topic": "智能体失败",
+  "summary": "把单个智能体的错误按记忆、反思、规划、行动、系统五个模块分类，并给出一个能定位根因、帮智能体从失败中恢复的调试方法。",
+  "insights": [
+    "AgentErrorBench 标注了 200 条失败轨迹",
+    "AgentDebug 让错误定位准确率提高约 24%，任务成功率最多提高约 26%",
+    "一个早期错误会一路传下去，找到第一个出错点最关键"
+  ],
+  "tags": [
+    "failure-analysis",
+    "evaluation"
+  ],
+  "keywords": [
+    "agent-debugging",
+    "failure-taxonomy"
+  ],
+  "sharedAt": "2025-10-26"
+}

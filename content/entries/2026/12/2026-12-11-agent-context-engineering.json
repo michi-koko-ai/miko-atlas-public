@@ -1,0 +1,29 @@
+{
+  "id": "2026-12-11-agent-context-engineering",
+  "section": "memory",
+  "act": "read",
+  "type": "x",
+  "title": "Agent Context Engineering",
+  "url": "https://x.com/xiangnong111/status/2131323608366764503",
+  "source": "ssldy (@xiangnong111) · X 长文",
+  "topic": "上下文工程",
+  "summary": "用 DeepSeek 做实验，把 agent 的上下文管理拆成缓存边界、工具结果清理、锚点压缩加文件记忆、异步压缩和子智能体几块，每一步都有数据。",
+  "insights": [
+    "提示缓存是严格前缀匹配，改前缀就失效；工具结果要原地替换成 [cleared]，阈值调高、少而大地清，缓存命中率能从 12.9% 回到 97.7%",
+    "只做压缩会丢信息（召回 9/16），配上外部文件记忆才回到 16/16，两轮总成本降一半：压缩和记忆要一起用",
+    "异步压缩靠水位线和单飞保护，把切换停顿从 14 秒降到几乎为零",
+    "三维蓝图：时间靠主窗口，存储靠 /memories，空间靠子智能体隔离嘈杂的只读探索"
+  ],
+  "tags": [
+    "context-engineering",
+    "prompt-caching",
+    "context-compaction",
+    "agent-memory"
+  ],
+  "keywords": [
+    "compaction",
+    "memory",
+    "sub-agents"
+  ],
+  "sharedAt": "2026-12-11"
+}

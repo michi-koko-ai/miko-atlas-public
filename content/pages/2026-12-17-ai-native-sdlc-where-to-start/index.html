@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 AI-native SDLC：从哪里、怎么起步</title>
+<meta name="claude:search" content="一张长图解读 Anthropic《The path to an AI-native SDLC: where and how to start》（Louis Claxton、Reshmi Krishna、Bernard Park，2026-12-17）：写代码只要几分钟，改动却在评审和发布等好几天；前置条件；一个速度指标配一个质量指标；探索、常规、关键三级风险；从事故和回滚里建小 eval 集；画出各阶段等待时间找瓶颈；Crawl、Walk、Run 三级成熟度；人工、shadow mode、自动化三步测 agent；30 天试点四格判断；标准化共享 skill 和 plugin；下一个瓶颈常是测试和 CI。点图上每一块跳到下方中文要点和原文配图。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>AI-native SDLC：从哪里、怎么起步</h1>
+  <p>Louis Claxton、Reshmi Krishna、Bernard Park · Anthropic · Claude Blog · 2026-12-17 · <a href="https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start">原文</a> · 中文要点</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="7042" alt="一图读懂 AI-native SDLC 起步指南。依次是：结论，代码几分钟写完却在部署前等好几天；起步前的六个前置条件；第一步对齐目标，一个速度指标加一个质量指标；按探索、常规、关键三级风险决定人看多少；第二步量各阶段等待找瓶颈，示例 20 天里 15 天在等、部署评审 7 天最长；Crawl、Walk、Run 三级成熟度；第三步修瓶颈，人工、shadow mode、自动化三步测 agent；30 天试点四格判断；标准化共享配置；修完一个瓶颈下一个就来；对做 agent 基础设施的人怎么用。">
+  <a href="#core" style="left:5.56%;top:9.71%;width:88.89%;height:9.20%"><span>core</span></a>
+  <a href="#prereq" style="left:5.56%;top:19.93%;width:43.52%;height:9.37%"><span>prereq</span></a>
+  <a href="#target" style="left:50.93%;top:19.93%;width:43.52%;height:9.37%"><span>target</span></a>
+  <a href="#tiers" style="left:5.56%;top:30.33%;width:88.89%;height:8.92%"><span>tiers</span></a>
+  <a href="#wait" style="left:5.56%;top:40.27%;width:88.89%;height:4.88%"><span>wait</span></a>
+  <a href="#maturity" style="left:5.56%;top:46.17%;width:88.89%;height:6.92%"><span>maturity</span></a>
+  <a href="#chain" style="left:5.56%;top:54.12%;width:88.89%;height:12.64%"><span>chain</span></a>
+  <a href="#shadow" style="left:5.56%;top:67.78%;width:88.89%;height:7.31%"><span>shadow</span></a>
+  <a href="#pilot" style="left:5.56%;top:76.12%;width:43.52%;height:7.87%"><span>pilot</span></a>
+  <a href="#standard" style="left:50.93%;top:76.12%;width:43.52%;height:7.87%"><span>standard</span></a>
+  <a href="#next" style="left:5.56%;top:85.01%;width:88.89%;height:5.57%"><span>next</span></a>
+  <a href="#use" style="left:5.56%;top:91.60%;width:88.89%;height:4.54%"><span>use</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#prereq">2 前置</a><a href="#target">3 目标</a><a href="#tiers">4 风险分级</a><a href="#wait">5 找瓶颈</a><a href="#maturity">6 成熟度</a><a href="#chain">7 产物链</a><a href="#shadow">8 Shadow</a><a href="#pilot">9 试点判断</a><a href="#standard">10 标准化</a><a href="#next">11 下一个</a><a href="#use">怎么用</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>代码几分钟，等待好几天</h2>
+  <p>这篇是 Anthropic 在之前那份覆盖计划、设计、构建、测试、部署、维护六个阶段的「AI-native SDLC playbook」之上写的起步指南。出发点很简单：多数团队写代码已经快了，但改动还是要在评审队列、变更委员会和发布窗口前等好几天。只加速构建，活就堆到下一段。</p><p>作者给的总方法一句话：<b>找到等得最久的那一段，用一个团队把它修好，再去修下一段。</b>经验来自 Anthropic 自己的工程实践和受监管的大企业，所以每一步都把治理和可审计性带上。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>这和排队论里的约束理论是一回事：系统吞吐由最慢的环节决定，优化非瓶颈环节只会让队列变长。对 agent 来说更明显，构建阶段的吞吐被放大几十倍，下游的人工评审立刻成为瓶颈。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="prereq">
+  <h2><span class="n">2</span>起步前的前置条件</h2>
+  <p>至少有一个团队满足下面几条，才算准备好进入第一步：</p><ol><li><b>每周真的在用 Claude Code。</b>文中举例 Stripe 以零配置方式推给了 1,370 名工程师（作者的说法）。</li><li><b>agent 能读代码库和工单系统。</b>repo 里要有准确的 repo map 和一份简短的共享 <code>CLAUDE.md</code>，记录 session 以便做评测。注意功能可用性：Code Review 需要 GitHub 仓库和 Team 或 Enterprise 方案；Claude Ship 在零数据保留、HIPAA 配置或客户自管密钥下不可用。</li><li><b>遥测导出。</b>把 session 用量、成本、工具失败送进现有监控，用来找瓶颈、算 ROI。</li><li><b>先设边界，再给自主。</b>Claude Code 的 sandbox 限制可写路径和可访问站点，文中说在 Anthropic 内部让权限弹窗减少 84%；工程师用带白名单出口的远程 VM。</li><li><b>技术就绪。</b>一条命令能跑测试和构建；重复的手工检查做成 verification skill；Claude 至少能通过 MCP 之类的工具查询一个内部系统。</li><li><b>有人负责。</b>一个 DRI 或团队负责推进，一位高层领导背书。</li></ol><div class="mine"><b>Miko 解读：</b>六条里有三条是基础设施：可观测（遥测）、可控（sandbox 和出口白名单）、可验证（一条命令跑测试）。没有这三样，后面的「量瓶颈」「shadow 对比」「回滚率」都无从谈起。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="target">
+  <h2><span class="n">3</span>一个速度 + 一个质量</h2>
+  <p>工程、安全、产品、发布要对齐同一套目标，否则会互相拉扯。作者建议只选两个数：一个速度指标，一个质量指标。例子：「ticket 到上线的中位天数从 20 降到 15，回滚率（revert PR ÷ merged PR）不上升」。</p><div class="scroll"><table class="stack"><thead><tr><th>谁</th><th>速度指标</th><th>质量指标</th></tr></thead><tbody><tr><td>示例</td><td>ticket→上线中位天数 20→15</td><td>回滚率不上升</td></tr><tr><td>Claude Code 团队</td><td>多数 PR 最多一个人参与就能合并</td><td>revert 和事故不上升</td></tr><tr><td>Intercom</td><td>R&amp;D 人均合并 PR 数</td><td>破坏性变更带来的停机时间</td></tr></tbody></table></div><p>Claude Code 团队的结果（作者自述）：6 月到 9 月合并的 PR 翻了一倍多，需要 revert 的占比下降超过 40%。PR 数好统计但不完美，有些组织用「有效产出」类指标，文中提到 Salesforce 和 Stanford 合作的一种，按每次提交的质量、复杂度和工作量加权（原文没有给出定义或链接，未核实）。</p><p>角色：一位高管赞助人、产品负责人（管 intent）、技术负责人（管评审策略）、从一开始就参与的安全负责人，以及负责审批关口的平台工程师和发布或变更经理。</p><div class="mine"><b>Miko 解读：</b>「速度配质量」的意义是防止只看吞吐。对 agent 平台同理：上线一个新 agent，至少要配一对指标，比如任务完成时延和人工纠正率，单看任一个都会被刷。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="tiers">
+  <h2><span class="n">4</span>按风险分三级，决定人看多少</h2>
+  <p>让资深工程师和管控负责人把最近的改动分成三级，依据是法规、影响面、历史事故和回滚。目的不是「全自动」，而是把评审人的注意力集中到高风险改动上，数据支持时再给低风险改动减负。在减少审批之前，先加强护栏、用上 AI 辅助评审。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><ul><li>Claude Code 团队用一个分类器标出高风险改动，并在缩小 CLI 启动路径来隔离风险；Claude Approvals（beta）支持这类按规则的批准。</li><li>也可以每个改动都保留人工批准。文中引 Block 的 AI 负责人：即使面对上千个 agent 编排出来的 PR，「合并到 main 和部署到生产，我们始终交给人」。</li><li>小 eval 集：从过去的事故、回滚、fix-forward、漏掉的 bug、有价值的 review 评论里提取用例，<code>/eval-builder</code>（beta）可以帮忙；也可以回放保存的 session，提取任务和人的纠正。保持小规模。</li></ul><div class="mine"><b>Miko 解读：</b>风险分类器本身就是一个需要评测的 agent：它漏判一个「关键」改动，代价远高于误判一个「探索」改动。所以它的 eval 集应该偏向召回率，并且用历史事故来造负样本。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="wait">
+  <h2><span class="n">5</span>量每段等待，找最长的</h2>
+  <p>用 1 到 3 个月的数据，把从想法到上线的各段分别量出来：计划（需求提出→批准）、设计（需求→spec 批准）、构建和测试（开工→PR 可评审）、部署 CI（触发→最终结果，含排队和重跑）、部署评审（PR 可评审→审批完成）、部署发布（合并→上线）、维护（发现问题→修复上线）。找等待最长的那段，并确认有个愿意干、每周有时间的负责人。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="box">原文说明：这里的 20 天、15 天、7 天是示意，不是某个真实团队的数据。</div><div class="mine"><b>Miko 解读：</b>注意图里构建已经是 Run 级而且「不等」，但这并没有让交付变快。量的是<b>等待</b>而不是<b>工时</b>，这正是很多 AI 提效报告的盲点：报告写代码快了多少，却不报 PR 在队列里躺了多久。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="maturity">
+  <h2><span class="n">6</span>Crawl → Walk → Run</h2>
+  <p>每个阶段都可以按三级来评：Crawl（人来提示）、Walk（人来批准）、Run（人来定边界和策略）。原文按阶段给了演进路径：</p><div class="scroll"><table class="stack"><thead><tr><th>阶段</th><th>常见问题</th><th>Crawl</th><th>Walk</th><th>Run</th></tr></thead><tbody><tr><td>计划</td><td>想法卡在决策前</td><td>Claude 起草 PRD</td><td>受管控 skill 起草 <code>intent.md</code>，产品负责人接受</td><td>intent 定义成 plugin，业务上下文一到就起草</td></tr><tr><td>设计</td><td>评审慢，安全合规问题发现晚</td><td>写设计文档，影响评估另做</td><td>从 intent 写 <code>spec.md</code>，套用安全合规隐私策略</td><td>规划直接在 PR 和原型里，低风险上线团队自批</td></tr><tr><td>构建</td><td>同时只能管几件事</td><td>先对齐方案、文件和测试，每步都审</td><td>从 spec 在 auto mode 下构建，用共享 skill、hook</td><td>边界内多个并行 session 在隔离环境里跑</td></tr><tr><td>测试</td><td>缺陷发现晚</td><td>提 PR 前检查不统一</td><td><code>CLAUDE.md</code> 要求完成前跑构建、测试、lint</td><td>提 PR 前跑 <code>/code-review</code>、<code>/verify</code>，用 eval 评判配置改动</td></tr><tr><td>部署</td><td>CI 慢，PR 评审不过来</td><td>每个 PR 同样测试，人工互审</td><td>Claude 诊断 CI、按 <code>REVIEW.md</code> 评审，<code>/ship</code> 开 PR，hook 拦部署命令</td><td>测试影响分析，PR Steward 和 Claude Approvals（beta）</td></tr><tr><td>维护</td><td>事故等人响应</td><td>被动响应告警</td><td>指标漂移时只读调查并写 intent；Claude Security 定期扫描</td><td>开 PR 或执行预批准 runbook；Claude Tag 在 Slack 响应</td></tr></tbody></table></div><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>Walk 的关键词是「受管控的 skill」和「hook」：先把规则写成 skill 让模型遵守，再把没有例外的规则写成 hook 强制执行。这是把软约束逐步硬化的路径，和 agent 平台里「prompt 规则 → 网关策略」的演进一致。很多产品名带 beta，可用性以官方文档为准。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="chain">
+  <h2><span class="n">7</span>产物链：intent → spec → PR</h2>
+  <p>把各阶段的 Walk 连起来，就是一条有明确签收点的产物链：Claude 起草 intent，产品负责人接受；Claude 写 spec，人签收；Claude 规划再写代码，人批准方案；Claude 跑测试修失败，人看结果；Claude 评审每个 PR，人批准 PR 和发布；Claude 诊断事故，人决定修什么。线上问题再回到计划。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>附录里几条和产物链相关的实操建议：不用把所有东西都搬成 git 里的 markdown，每类产物只认一个权威来源，其他地方放链接，先从「记录链接到 commit」开始；改动跨多个服务时，spec 只有一个负责人，各团队写链接过去的子 spec，只有 intent 横跨很多 repo 时才单独建 intent repo。</p><div class="mine"><b>Miko 解读：</b>这条链本质上是跨阶段的上下文管理：上一段的产出就是下一段 agent 的输入，签收点就是上下文被「冻结」并获得权威性的时刻。对做 Conversation Store 和 Context Management 的人，这是一个现成的数据模型：每个产物带版本、签收人和指向上游的链接。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="shadow">
+  <h2><span class="n">8</span>自动化前先测 agent</h2>
+  <p>第三步是在一个真实生产改动上试新方案，然后和基线比。执行时先手动提示每一步，稳定的再自动化；策略先写成 skill 再强制；没有例外的规则用 hook。上线新 agent 分三步：</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><ul><li><b>shadow 怎么做：</b>在 eval 集上打分；对线上改动只评估不执行，并和团队的实际决定对比。</li><li>Anthropic 自己的评审 agent 一开始也是 shadow mode，由人批准它的评论，直到建立信任。Claude Approvals 有只观察模式。</li><li>规则、skill 或模型一变就重跑 eval。</li></ul><div class="mine"><b>Miko 解读：</b>这条「人工 → 只观察 → 自动、指标变坏就回退」的曲线适用于任何新 agent，不只是代码评审。平台层面可以把它做成标准的发布状态机：每个 agent 在 registry 里带一个 rollout 阶段字段，shadow 阶段的输出只写日志不执行，回退条件写成可监控的规则。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="pilot">
+  <h2><span class="n">9</span>30 天后看四格</h2>
+  <p>准备工作要尽早：在已有 repo 上选一个核心功能，产品负责人在场，规模介于一人改动和 4 到 6 人小组之间；准备脱敏的真实输入和<b>至少 10 个带预期结果的验收用例</b>；把策略放进 repo 并写明负责人；提前开好 repo、CI、生产部署权限，拿到安全、SSO、连接器的审批；提前两天过一遍清单。上线 30 天后，用两个指标画四格：</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>四格把「要不要扩」变成一个预先约定的决策规则，避免试点结束后凭感觉吹成功。注意它只有在第一步真的定下了基线（20 天、当前回滚率）时才能用。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="standard">
+  <h2><span class="n">10</span>推广时统一什么</h2>
+  <p>只有速度变快且 revert 持平，才加团队。推广时：</p><ul><li>跨团队统一 intent 格式、评审策略和审批关口，团队在边界内自由发挥、可以提改动。</li><li>把个人私有配置挪进共享 skill、plugin 和 managed settings。</li><li>每个共享 plugin 由 2 到 3 个不同团队的工程师批准内容并保持更新，并至少有一人对 settings 和 plugin 有最终决定权。</li><li>managed settings 可以给所有人统一安装 plugin。</li></ul><p>附录还给了不同代码库的起步建议：现代应用让 Claude 起草 repo map 由负责人修正；遗留应用需要能访问的 API 文档和业务规则；几十年的老代码库从补测试、on-call 分诊或一次迁移这类小任务开始；超大 monorepo 从一个 package 开始，屏蔽生成和 vendored 代码，每个区域有自己的测试和 lint 命令。</p><div class="mine"><b>Miko 解读：</b>「共享 plugin 有 2–3 个跨团队负责人 + managed settings 统一下发」是一个能力注册与分发的治理模型，可以直接对照 Agent Registry 的设计：每个能力条目要有所有者、版本、审批人和下发范围，而不是谁写了谁维护。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="next">
+  <h2><span class="n">11</span>奖励：一个新瓶颈</h2>
+  <p>修好一个瓶颈，下一个就会出现。文中引 Anthropic 副 CISO 的话：做这类转型的团队，下一个最痛的通常是<b>测试和 CI</b>。每修一个，组织就离 AI-native SDLC 更近一步。</p><div class="scroll"><table class="stack"><thead><tr><th>数字</th><th>含义</th><th>性质</th></tr></thead><tbody><tr><td>1,370</td><td>Stripe 零配置推给的工程师数</td><td>客户自述</td></tr><tr><td>84%</td><td>sandbox 在 Anthropic 内部减少的权限弹窗</td><td>Anthropic 自述</td></tr><tr><td>&gt;2×、−40%+</td><td>Claude Code 团队 6–9 月合并 PR、revert 占比</td><td>Anthropic 自述</td></tr><tr><td>≥10</td><td>试点准备的带预期结果的验收用例</td><td>建议</td></tr><tr><td>~2 分钟</td><td>测试命令超过就为正在改的区域找更快子集</td><td>建议</td></tr><tr><td>20 / 15 / 7 天</td><td>找瓶颈示例</td><td>示意</td></tr></tbody></table></div><div class="mine"><b>Miko 解读：要打折看的地方。</b>这是 Anthropic 官方最佳实践文章，带推广自家产品的目的，数字多为自述，没有方法或原始数据；很多功能是 beta 或新名字（Claude Ship、Claude Approvals、PR Steward、Claude Tag、Claude Security、<code>/eval-builder</code>）。「下一个瓶颈是测试和 CI」是个人经验判断，不是统计结论。方法论本身（量等待、配对指标、shadow 上线）不依赖这些产品，可以照搬。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="use">
+  <h2>对做 agent 基础设施的人</h2>
+  <ul><li><b>上线任何新 agent：</b>人工 → shadow（只评估不执行，与人的决定对比）→ 自动，并预先写好回退条件。</li><li><b>评测：</b>eval 集从事故、回滚、漏掉的 bug 和人的纠正里来，保持小；规则、skill 或模型一变就重跑。</li><li><b>上下文管理：</b>把 intent → spec → PR 当成带签收点的产物链，每个产物有唯一权威来源，下游 agent 只读上游已签收的版本。</li><li><b>注册与分发：</b>共享 skill 和 plugin 要有跨团队负责人和统一下发通道；风险分级决定每类改动要多少人工。</li><li><b>度量：</b>量等待而不是工时，一个速度指标永远配一个质量指标。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start">Louis Claxton、Reshmi Krishna、Bernard Park《The path to an AI-native SDLC: where and how to start》</a>，Claude Blog（Anthropic），2026-12-17。长图为 Miko 精读重绘，不是官方图；文中原图截自原文，版权归 Anthropic。</p>
+</footer>
+</div>
+</body>
+</html>

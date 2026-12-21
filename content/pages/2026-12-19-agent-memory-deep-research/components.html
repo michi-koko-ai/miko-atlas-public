@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent 记忆组成一图读懂</title>
+<meta name="claude:search" content="一张信息图，拆解 AI agent 记忆的组成部分：上下文窗口、注入层、记忆表示、记忆笔记、只追加的会话日志四层结构，写入与读取两条路径，离线 dreaming 整理循环，情景、语义、程序三类记忆的位置，检索工具箱和外圈的治理层。象牙底色配橙蓝两色，附详细解读链接。也可称为 agent memory 架构图、记忆系统组件图。">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;600&family=Noto+Sans+SC:wght@400;700&family=Noto+Serif+SC:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#1c1b19);--ink:light-dark(#141413,#efede6);--mute:light-dark(#5e5d59,#b4b1a8);--line:light-dark(#e3e0d6,#3a3833);--panel:light-dark(#f0eee6,#262522);--clay:light-dark(#c4623f,#e08a68);--clayt:light-dark(#f6e0d6,#4a2c20);--blue:light-dark(#4e7fae,#88b2d8);--bluet:light-dark(#dde8f2,#22303d);--olive:light-dark(#6b7d4f,#a9bd88);--olivet:light-dark(#e5ead9,#2b3324);--gold:light-dark(#b0862c,#dcb563);--goldt:light-dark(#f3e9cf,#3a321e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans SC",sans-serif;overflow-x:clip}
+main{max-width:1100px;margin:0 auto;padding:16px max(3vw,16px) 40px}
+.scroll{overflow-x:auto}
+svg{display:block;width:100%;height:auto;min-width:640px}
+svg text{font-family:Inter,"Noto Sans SC",sans-serif}
+.t{font-family:"Source Serif 4","Noto Serif SC",serif}
+p{text-align:center;margin:18px 0 0}
+a{color:var(--clay);font-weight:600;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<div class="scroll">
+<svg viewBox="0 0 1100 1380" role="img" aria-label="Agent 记忆组成部分一图读懂">
+<defs>
+<marker id="ac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--clay)"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--blue)"/></marker>
+</defs>
+<rect width="1100" height="1380" fill="var(--bg)"/>
+<text x="40" y="70" class="t" font-size="44" font-weight="700" fill="var(--ink)">一图读懂：Agent 记忆由什么组成</text>
+<text x="40" y="108" font-size="19" fill="var(--mute)">四层存储、两条路径、一个离线循环，外面套一圈治理</text>
+
+<!-- governance ring -->
+<rect x="30" y="140" width="1040" height="900" rx="30" fill="none" stroke="var(--gold)" stroke-width="3" stroke-dasharray="10 8"/>
+<rect x="430" y="128" width="240" height="26" rx="13" fill="var(--goldt)"/>
+<text x="550" y="146" text-anchor="middle" font-size="14" font-weight="600" fill="var(--gold)">治理层：权限 · 来源 · 删除 · 防投毒</text>
+
+<!-- context window -->
+<rect x="300" y="180" width="500" height="96" rx="18" fill="var(--clay)"/>
+<text x="550" y="218" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">上下文窗口 = 工作记忆（短期）</text>
+<text x="550" y="250" text-anchor="middle" font-size="15" fill="#fff" opacity=".92">本轮看得见的一切 · compaction / context editing 只在这里腾地方</text>
+
+<!-- stack -->
+<g>
+<rect x="320" y="310" width="460" height="104" rx="16" fill="var(--clayt)"/>
+<text x="344" y="346" font-size="20" font-weight="700" fill="var(--ink)">④ 注入上下文</text>
+<text x="344" y="374" font-size="15" fill="var(--mute)">每次会话开头自动加载：MEMORY.md 索引、</text>
+<text x="344" y="396" font-size="15" fill="var(--mute)">规则（CLAUDE.md）、技能描述。必须小而准</text>
+<rect x="320" y="430" width="460" height="104" rx="16" fill="var(--bluet)"/>
+<text x="344" y="466" font-size="20" font-weight="700" fill="var(--ink)">③ 记忆表示</text>
+<text x="344" y="494" font-size="15" fill="var(--mute)">把很多次经历组织起来：wiki、时序知识图谱、</text>
+<text x="344" y="516" font-size="15" fill="var(--mute)">向量索引、用户画像</text>
+<rect x="320" y="550" width="460" height="104" rx="16" fill="var(--olivet)"/>
+<text x="344" y="586" font-size="20" font-weight="700" fill="var(--ink)">② 记忆笔记</text>
+<text x="344" y="614" font-size="15" fill="var(--mute)">agent 当场写下的要点、纠错、经验规则；</text>
+<text x="344" y="636" font-size="15" fill="var(--mute)">写一条笔记 = 预测它以后还会用到</text>
+<rect x="320" y="670" width="460" height="104" rx="16" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/>
+<text x="344" y="706" font-size="20" font-weight="700" fill="var(--ink)">① 会话记录（只追加）</text>
+<text x="344" y="734" font-size="15" fill="var(--mute)">完整事件日志，唯一的“原始事实”；</text>
+<text x="344" y="756" font-size="15" fill="var(--mute)">其它层都是从它推导出来的</text>
+</g>
+<line x1="550" y1="306" x2="550" y2="282" stroke="var(--clay)" stroke-width="3" marker-end="url(#ac)"/>
+
+<!-- types mapping left -->
+<text x="60" y="330" font-size="16" font-weight="700" fill="var(--ink)">三类长期记忆在哪</text>
+<rect x="60" y="346" width="220" height="70" rx="12" fill="var(--clayt)"/>
+<text x="76" y="374" font-size="16" font-weight="700" fill="var(--ink)">程序记忆</text>
+<text x="76" y="398" font-size="13.5" fill="var(--mute)">怎么做：规则、技能、playbook</text>
+<rect x="60" y="466" width="220" height="70" rx="12" fill="var(--bluet)"/>
+<text x="76" y="494" font-size="16" font-weight="700" fill="var(--ink)">语义记忆</text>
+<text x="76" y="518" font-size="13.5" fill="var(--mute)">是什么：事实、偏好、关系</text>
+<rect x="60" y="686" width="220" height="70" rx="12" fill="var(--panel)" stroke="var(--line)"/>
+<text x="76" y="714" font-size="16" font-weight="700" fill="var(--ink)">情景记忆</text>
+<text x="76" y="738" font-size="13.5" fill="var(--mute)">发生过什么：会话、失败、轨迹</text>
+<g stroke="var(--line)" stroke-width="2" stroke-dasharray="4 4"><line x1="280" y1="381" x2="318" y2="362"/><line x1="280" y1="501" x2="318" y2="482"/><line x1="280" y1="501" x2="318" y2="600"/><line x1="280" y1="721" x2="318" y2="721"/></g>
+
+<!-- dreaming right -->
+<rect x="830" y="330" width="210" height="440" rx="22" fill="none" stroke="var(--clay)" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="935" y="372" text-anchor="middle" class="t" font-size="24" font-weight="700" fill="var(--clay)">Dreaming</text>
+<text x="935" y="398" text-anchor="middle" font-size="14" fill="var(--mute)">会话之间 · 离线</text>
+<g font-size="14.5" fill="var(--ink)">
+<text x="852" y="446">1 用原文核对笔记</text>
+<text x="852" y="482">2 合并重复、作废过时</text>
+<text x="852" y="518">3 建 wiki、补交叉链接</text>
+<text x="852" y="554">4 把关键笔记提升到</text>
+<text x="868" y="576">注入层</text>
+<text x="852" y="612">5 产出新版本，人审阅</text>
+</g>
+<text x="935" y="672" text-anchor="middle" font-size="13" fill="var(--mute)">Anthropic · OpenAI</text>
+<text x="935" y="692" text-anchor="middle" font-size="13" fill="var(--mute)">Letta · Mem0 都有</text>
+<path d="M828 720 C800 720 800 720 784 720" stroke="var(--clay)" stroke-width="3" fill="none"/>
+<path d="M828 360 C806 360 800 362 786 362" stroke="var(--clay)" stroke-width="3" fill="none" marker-end="url(#ac)"/>
+<path d="M828 480 C806 480 800 482 786 482" stroke="var(--clay)" stroke-width="3" fill="none" marker-end="url(#ac)"/>
+<path d="M828 600 C806 600 800 602 786 602" stroke="var(--clay)" stroke-width="3" fill="none" marker-end="url(#ac)"/>
+
+<!-- write / read paths -->
+<rect x="60" y="810" width="470" height="200" rx="18" fill="var(--olivet)"/>
+<text x="84" y="848" font-size="20" font-weight="700" fill="var(--ink)">写入路径</text>
+<g font-size="15" fill="var(--ink)">
+<text x="84" y="884">事件 → 追加到日志（永不改写）</text>
+<text x="84" y="914">→ 在线：模型判断“值得记”，写一条笔记</text>
+<text x="84" y="944">→ 离线：dreaming 统一整理</text>
+<text x="84" y="984" fill="var(--olive)" font-weight="600">原则：写入宽松，整理严格</text>
+</g>
+<rect x="570" y="810" width="470" height="200" rx="18" fill="var(--bluet)"/>
+<text x="594" y="848" font-size="20" font-weight="700" fill="var(--ink)">读取路径</text>
+<g font-size="15" fill="var(--ink)">
+<text x="594" y="884">会话开始 → 自动加载注入层</text>
+<text x="594" y="914">→ 索引告诉模型“有什么” → 模型决定要不要找</text>
+<text x="594" y="944">→ 只把需要的片段放进上下文</text>
+<text x="594" y="984" fill="var(--blue)" font-weight="600">原则：即用即取，不预先塞满</text>
+</g>
+
+<!-- toolbox -->
+<text x="40" y="1090" class="t" font-size="24" font-weight="700" fill="var(--ink)">检索工具箱：由模型挑着用，不是二选一</text>
+<g id="tools"></g>
+
+<text x="40" y="1300" font-size="16" fill="var(--ink)"><tspan font-weight="700" fill="var(--clay)">一句话：</tspan>短期记忆是窗口，长期记忆是“写给未来自己的上下文”；越强的模型记得越少、越准。</text>
+<text x="40" y="1350" font-size="13" fill="var(--mute)">四层划分取自 Anthropic《The components of agent memory》（2026-11），其余综合 CoALA、Claude Code、Letta、Mem0 等资料，本图为重绘与归纳。</text>
+</svg>
+</div>
+<p>每个组件的来源、各家实现对比和 Miko 的观点：打开详细解读</p>
+</main>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T=[["读文件 / ls","人可读可改，可版本化"],["grep / BM25","名词、ID、代码最准"],["向量相似度","换了说法也能找到"],["时序图谱","多跳关系、事实有效期"],["SQL / 时间过滤","结构化、可精确筛选"],["搜原始日志","永远是真的，但贵"]];
+document.getElementById('tools').innerHTML=T.map(([a,b],i)=>{const x=40+(i%3)*345,y=1112+Math.floor(i/3)*82;return `<rect x="${x}" y="${y}" width="325" height="68" rx="12" fill="var(--panel)" stroke="var(--line)"/><text x="${x+18}" y="${y+30}" font-size="17" font-weight="700" fill="var(--ink)">${esc(a)}</text><text x="${x+18}" y="${y+54}" font-size="14" fill="var(--mute)">${esc(b)}</text>`}).join('');
+}
+</script>
+</body>
+</html>

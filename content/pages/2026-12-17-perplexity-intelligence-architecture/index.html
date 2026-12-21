@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 Perplexity：智能的计算机体系结构</title>
+<meta name="claude:search" content="一张长图概括 Perplexity Frontier Research 的博客《The emerging computer architecture of intelligence》：把 agent harness 类比成计算机体系结构，模型像编译器，Code Mode runtime 像 CPU，上下文窗口像内存。内容包括一线数字、CISC 与 RISC 两种工具设计、精简工具集、内存墙和三条原则、延迟加载上下文、前缀缓存效率、异步压缩、按决策复杂度分配算力，以及对 agent 基础设施的启发。点图上每一块可以跳到下方中文要点和原文配图。类似信息图、一页纸总结、cheat sheet。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>智能的计算机体系结构：Perplexity 怎么重做 harness</h1>
+  <p>Perplexity Frontier Research · Perplexity Blog · 2026-12-17 · <a href="https://www.perplexity.ai/hub/blog/intelligence-architecture">原文</a></p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="7194" alt="一图读懂 Perplexity 的 intelligence architecture。依次是：一句话结论和三条主线；一线数字；计算机体系结构和智能体系结构的对应；二分查找例子里 CISC 24 次交接对 RISC 2 次；工具从 42 个精简到十来个；内存墙的分层；延迟加载上下文和前缀缓存；后台异步压缩；只在需要判断时才叫模型；最后是带回去用的四条。">
+  <a href="#core" style="left:5.56%;top:9.51%;width:88.89%;height:8.00%"><span>core</span></a>
+  <a href="#nums" style="left:5.56%;top:18.51%;width:88.89%;height:6.12%"><span>nums</span></a>
+  <a href="#arch" style="left:5.56%;top:25.63%;width:88.89%;height:16.86%"><span>arch</span></a>
+  <a href="#risc" style="left:5.56%;top:43.49%;width:43.52%;height:9.84%"><span>risc</span></a>
+  <a href="#toolset" style="left:50.93%;top:43.49%;width:43.52%;height:9.84%"><span>toolset</span></a>
+  <a href="#memwall" style="left:5.56%;top:54.33%;width:88.89%;height:12.07%"><span>memwall</span></a>
+  <a href="#defer" style="left:5.56%;top:67.40%;width:43.52%;height:7.84%"><span>defer</span></a>
+  <a href="#cache" style="left:50.93%;top:67.40%;width:43.52%;height:7.84%"><span>cache</span></a>
+  <a href="#compact" style="left:5.56%;top:76.24%;width:88.89%;height:6.78%"><span>compact</span></a>
+  <a href="#think" style="left:5.56%;top:84.02%;width:88.89%;height:6.78%"><span>think</span></a>
+  <a href="#use" style="left:5.56%;top:91.80%;width:88.89%;height:4.45%"><span>use</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#nums">2 数字</a><a href="#arch">3 类比</a><a href="#risc">4 RISC</a><a href="#toolset">5 工具集</a><a href="#memwall">6 内存墙</a><a href="#defer">7 按需加载</a><a href="#cache">8 缓存</a><a href="#compact">9 压缩</a><a href="#think">10 分配智能</a><a href="#use">11 启发</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>瓶颈从推理变成了系统工程</h2>
+  <p>作者的判断：模型能力已经跑在落地前面。把一件事自动化，现在主要是系统工程问题，而不只是推理问题。性能、效率和可靠性，和模型有多聪明一样重要。</p><p>Perplexity 重做了 harness，新的 <b>Perplexity Harness</b> 同时支撑 Computer、Teammates 和本地推理，写代码只是其中一个场景。整篇文章用计算机体系结构做类比，讲他们怎么设计这套 harness。</p><div class="box"><b>三条主线：</b>① 工具集从「复杂指令」改成「少量原语 + 代码」（Code Mode）；② 上下文窗口和环境之间出现新的内存墙，要按需加载、讲局部性；③ 上下文是状态的一个可改视图，压缩放到后台做。</div><div class="mine"><b>Miko 解读：</b>这和我们做 agent 基础设施的体感一致：同一个模型，换 harness 分数和成本都能变。值得注意的是，作者说和 CPU 不同，agent 的目标函数是模糊的，改架构可能连结果本身都改了，所以每个改动都要 A/B 看效果，而不只是看速度。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="nums">
+  <h2><span class="n">2</span>一线数字（都来自 Perplexity 自己）</h2>
+  <ul><li><b>Coding Agent Index（Artificial Analysis）：</b>Perplexity CLI 60.2 排第一，用的是 Gemini 4 Carbon 干活、Claude Opus 5.5 当 critic 的组合；第二名 GitHub Copilot 60.1，差距很小。</li><li><b>Terminal-Bench 4.1，同用 Opus 5.5：</b>低/中/高三档，Computer 31% / 52% / 56%，Claude Code 28% / 50% / 55%；高档每任务成本 $3.04 对 $4.31。</li><li><b>前缀缓存命中率：</b>Claude 90.9% → 94.8%，GPT 89.3% → 93.8%。</li><li><b>每次压缩的阻塞时间：</b>同步 39 秒，异步 2.2 秒。</li><li>CLI 还报了 FrontierCode-AA 2.0 46.3、Terminal-Bench 4.1 67.7、SWE-Atlas-QnA-AA 66.7。</li></ul><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>这些都是厂商自测和自报，和 Claude Code 的对比也是 Perplexity 的说法，我没法核实。看方向就好：同一个模型，harness 能拉开成本差距（约 30%），分数差距反而不大。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="arch">
+  <h2><span class="n">3</span>计算机体系结构 vs 智能体系结构</h2>
+  <p>作者把两套结构一一对上：</p><div class="scroll"><table class="stack"><thead><tr><th>计算机</th><th>Agent 系统</th><th>说明</th></tr></thead><tbody><tr><td>源程序 → 编译器</td><td>用户目标 → 模型</td><td>模型把目标「编译」成一段程序</td></tr><tr><td>CPU（控制单元 + ALU）</td><td>Code Mode runtime（控制流 + 工具调用）</td><td>真正执行程序的地方</td></tr><tr><td>寄存器 / 各级缓存</td><td>上下文窗口 / runtime memory</td><td>离计算最近、容量最小</td></tr><tr><td>I/O、内存、存储</td><td>工具和环境状态</td><td>文件、数据库、远程服务</td></tr></tbody></table></div><p class="quote">CPU 继续执行同一个程序的下一条指令；模型根据上一段程序做了什么，再写下一段程序。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>长图上的图是我按这个类比重画的：①→⑦ 走一圈就是一个 turn。关键是第 ⑦ 步不是「全部结果塞回上下文」，而是程序挑出来的那部分。这一步就是后面所有优化（工具设计、内存墙、压缩）的着力点。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="risc">
+  <h2><span class="n">4</span>RISC 回来了：少量原语 + 代码</h2>
+  <p>CISC 式的 harness 有很多专门的组合工具；RISC 式的只给几个简单原语，再让模型写代码把它们组合起来。原文用一个例子说明差别：</p><div class="box"><b>任务：</b>4,096 个 build 里，测试从通过变成失败恰好一次，找出第一个失败的 build。每次检查能排除一半。<br><b>CISC：</b>一个组合工具 <code>verify_build</code>（内部是 checkout → compile → run_tests），模型只能一次派发一个 build，12 次调用，每次都要在模型和 runtime 之间来回，共 <b>24 次交接</b>。<br><b>RISC：</b>三个薄包装函数 <code>checkout</code>、<code>compile</code>、<code>run_tests</code>，模型写一段二分查找程序，一次跑完 36 次调用，只有 <b>2 次交接</b>。答案是 build 2,717。</div><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>原文 FIG.04 还有一个包迁移的例子（本页未截到）：grep、manifest 和依赖图三路结果加起来 219 行原始数据（58 个服务 import 这个包，61 个声明了它，100 棵依赖树），在上下文里让模型逐个对齐很贵；Code Mode 让 runtime 去做 join。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="toolset">
+  <h2><span class="n">5</span>精简指令集</h2>
+  <ul><li>核心工具从 <b>42 个</b>减到 Code Mode 下的<b>十来个</b>；作为对照，Claude Code 现在是 54 个。</li><li>A/B 测试：Code Mode 让平均输入 token 降 <b>21–29%</b>，会话成本降 <b>8–12%</b>，任务满意度还提高了。</li><li>Code Mode 的工具执行里，<b>67%</b> 来自一步就派发 10 个以上调用的步骤，说明模型真的在用代码批量干活。</li><li>不同模型要适配：GPT 处理自由格式 schema 很顺；原版 GLM 5.3 调 <code>exec_wait</code> 失败 78%，后训练后降到 7.1%。</li></ul><div class="mine"><b>Miko 解读：</b>这对上了把大量 API 转成 MCP 工具时的难题：与其给模型几百个组合工具，不如给少量原子操作和一个能跑代码的地方。代价是要为每个模型做适配，GLM 的例子说明「能写代码」不等于「会用你的 runtime」。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="memwall">
+  <h2><span class="n">6</span>内存墙和三条原则</h2>
+  <p>计算机里，CPU 和 DRAM 的速度差叫内存墙。作者说 agent 也有一堵新的内存墙，在<b>上下文窗口和环境之间</b>：上下文是模型唯一的输入，有上限；环境里的东西多得多，要靠工具取。</p><div class="box"><b>三条原则：</b>① 晚点加载信息（defer）；② 尽量讲计算局部性和时间局部性；③ 把上下文当成状态的一个可改视图。</div><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>长图上的阶梯是我把右半边画成一条从上到下的层级。对我们的 Context Management 来说，最有用的一句是「硬件取整条缓存行，模型的程序自己挑什么进上下文」：取数这件事应该交给程序，而不是把整页结果塞给模型。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="defer">
+  <h2><span class="n">7</span>用知识层级延迟加载上下文</h2>
+  <ul><li>旧 harness 一个技能的内容就可能超过 2 万 token。</li><li>中位会话的技能目录从 41 个内置技能减到 15 个；8 个平台技能（各超过 1,000 token）收进一个 <code>perplexity-catalog</code>，只有不到 1% 的会话会调用它。</li><li>常驻（evergreen）上下文在所有模型家族上都少了 1 万多 token。</li></ul><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>这就是 tool search / 技能索引的思路：常驻的只是目录，详情按需拉。和动态加载 MCP 工具是同一个方向，它给了一个可以拿来对比的量级：常驻上下文能砍掉一半左右。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="cache">
+  <h2><span class="n">8</span>局部性和前缀缓存</h2>
+  <p><b>计算局部性：</b>Code Mode 把计算搬到数据旁边。沙箱里访问是微秒级，远程访问是毫秒级。他们也不再截断中间工具输出，只在模型从 runtime 读结果时才限长。</p><p><b>时间局部性：</b>缓存命中率 h、每次命中的节省倍数 s，效率提升 E = 1 / ((1 − h) + h/s)。按 s = 20× 和实测命中率算：Claude 从 7.33× 到 10.06×（+37.3%），GPT 从 6.59× 到 9.18×（+39.3%）。</p><p>缓存有寿命：Claude 5 分钟，GPT 30 分钟。他们默认每 240 秒轮询一次，让缓存不冷；作者说 Claude Code 的轮询方式经常导致缓存失效。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>曲线的意思是：命中率从 90% 涨到 95%，看着只多 5 个点，效率却多了三分之一多。所以保持前缀稳定（工具列表、系统提示不要乱动）和控制轮询间隔，是很便宜的大收益。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="compact">
+  <h2><span class="n">9</span>上下文是可改的状态视图：异步压缩</h2>
+  <ol><li>到压缩阈值的 <b>70%</b> 时，先给 agent 的轨迹拍一张快照。</li><li>在后台做压缩，复用已经缓存的前缀，所以便宜。</li><li>agent 不停下来，继续干活。</li><li>压缩好了再换上新的上下文。</li></ol><p>结果：每次压缩的阻塞时间从 39 秒降到 2.2 秒，每轮成本降 4.4%；在 Claude Opus 上，单次压缩平均成本从 42 美分降到 8 美分。</p><p>作者预计，模型最终会自己管理上下文，并提到 recursive language models。</p><div class="mine"><b>Miko 解读：</b>「上下文是一个视图」这个说法很好用：真正的状态在环境和 transcript 里，上下文只是此刻给模型看的那一份投影，可以随时重建。这和对话存储的常见设计对得上：存储是事实来源，上下文是从它派生的。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="think">
+  <h2><span class="n">10</span>最贵的指令是一次思考</h2>
+  <p>作者区分两种复杂度：<b>动作复杂度</b>（要做多少步）和<b>决策复杂度</b>（要做多少真正的判断）。模型算力应该跟着决策复杂度走。</p><ul><li>模型写程序时，可以写明什么时候把控制交回给它。</li><li>遇到模糊条件，交给 Decider 模型判断，agent 可以把自己「委托出循环」。</li><li>常驻的 agent 可以定义自己的事件处理器，Teammates 就靠这些触发器。</li><li>原文例子：一个循环只在检查失败时才回到前沿模型，省下 3 次调用，Decider 一次都没被叫到。</li><li>Hydra：让一个 agent 把工作分给同伴，它们发现「怎么分工」本身也是可以再分的任务。</li></ul><p class="quote">What kind of computer have we built? That depends on what you'd like it to do.（我们造的是什么计算机？取决于你想让它做什么。）</p><p>原文后面还有 FIG.08–12（缓存保温、压缩、评测表、算力分配示意），本页没有截到，可以去原文看动图。</p><div class="mine"><b>Miko 解读：</b>这一节其实是在讲 proactive agent 的底层：让模型自己声明「什么事件值得叫醒我」，日常的检查交给便宜的程序和小模型。和我们研究的「什么时候该开口」是同一个问题，只是放到了 harness 里。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="use">
+  <h2>带回 agent 基础设施的四条</h2>
+  <div class="mine"><b>Miko 的四条（我们自己的归纳，不是原文结论）：</b><ol><li><b>工具：</b>少而原子，给一个能跑代码的 runtime，让模型自己组合，而不是堆组合工具。</li><li><b>上下文：</b>常驻的只是目录和索引，详情按需查；中间结果留在 runtime，只把挑出来的部分送回上下文。</li><li><b>缓存：</b>保持前缀稳定，按缓存寿命设轮询间隔；命中率的最后几个点最值钱。</li><li><b>控制：</b>让模型声明什么时候叫醒它，日常判断交给程序和小模型，压缩放到后台。</li></ol></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://www.perplexity.ai/hub/blog/intelligence-architecture">Perplexity Frontier Research《The emerging computer architecture of intelligence》</a>，Perplexity Blog，2026-12-17。长图为 Miko 精读重绘，不是官方图；文中原图截自原文的交互动图，版权归 Perplexity。</p>
+</footer>
+</div>
+</body>
+</html>

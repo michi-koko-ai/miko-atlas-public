@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 Super Input</title>
+<meta name="claude:search" content="一张长图概括戴雨森的文章《Super Input：下一代 AI 超级应用的机会》：Output 通缩后应用壁垒转向 Input，注意力×智能 2×2 象限，未知的潜在需求，第一人称与第三人称视角，负向 trigger，心智理论，以及 Miko 的架构解读。点图上的每一块跳到下方细节和原文表格。类似信息图、一页纸总结或 cheat sheet。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>Super Input：下一代 AI 超级应用的机会</h1>
+  <p>戴雨森 · X 长文 · 2026-12-21 · <a href="https://x.com/yusen/status/2134858025735500233">原帖</a> · 原文全文</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="8126" alt="一图读懂 Super Input。依次是一句话结论和两大基石、Output 通缩为什么让壁垒转向 Input、注意力乘智能的 2×2 象限、注意力从规则变智能和未知的潜在需求、潜在需求为什么被压掉、外部世界与内部世界对照、两种没有事件的变化、不懂事的助理更累、Miko 解读的 Super Input 管线、Miko 解读的衡量方式，以及过去二十年和未来二十年的对照。">
+  <a href="#core" style="left:5.56%;top:8.42%;width:88.89%;height:7.97%"><span>core</span></a>
+  <a href="#deflation" style="left:5.56%;top:17.27%;width:88.89%;height:8.81%"><span>deflation</span></a>
+  <a href="#quadrant" style="left:5.56%;top:26.97%;width:88.89%;height:10.95%"><span>quadrant</span></a>
+  <a href="#attention" style="left:5.56%;top:38.81%;width:43.52%;height:7.58%"><span>attention</span></a>
+  <a href="#latent" style="left:50.93%;top:38.81%;width:43.52%;height:7.58%"><span>latent</span></a>
+  <a href="#why" style="left:5.56%;top:47.28%;width:88.89%;height:5.26%"><span>why</span></a>
+  <a href="#pov" style="left:5.56%;top:53.42%;width:43.52%;height:9.60%"><span>pov</span></a>
+  <a href="#notrigger" style="left:50.93%;top:53.42%;width:43.52%;height:9.60%"><span>notrigger</span></a>
+  <a href="#assistant" style="left:5.56%;top:63.90%;width:88.89%;height:6.34%"><span>assistant</span></a>
+  <a href="#pipeline" style="left:5.56%;top:71.13%;width:88.89%;height:12.15%"><span>pipeline</span></a>
+  <a href="#metric" style="left:5.56%;top:84.16%;width:43.52%;height:6.94%"><span>metric</span></a>
+  <a href="#caveat" style="left:50.93%;top:84.16%;width:43.52%;height:6.94%"><span>caveat</span></a>
+  <a href="#summary" style="left:5.56%;top:91.99%;width:88.89%;height:4.68%"><span>summary</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#deflation">2 通缩</a><a href="#quadrant">3 象限</a><a href="#attention">4 注意力</a><a href="#latent">5 潜在需求</a><a href="#why">6 需求机制</a><a href="#pov">7 两种视角</a><a href="#notrigger">8 负向 trigger</a><a href="#assistant">9 助理悖论</a><a href="#pipeline">10 管线</a><a href="#metric">11 衡量</a><a href="#caveat">12 留意</a><a href="#summary">总结</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>一句话：下一个机会在 Input</h2>
+  <p>过去几年的 AI 超级应用都在比谁的 <b>Output</b> 更强。作者认为模型的 Output 已经足够强，下一波机会很多来自<b>超级 Input</b>：一个 agent 每天持续观察、理解海量信息，最后可能只在一个关键时刻说一句话，促使你做出一个关键决定。</p><div class="quote">持续实时智能注意力：persistent real-time intelligent attention 和心智理论：Theory of Mind 将可能是超级 Input 的两大基石。</div><ul><li><b>第三人称外在观察</b>：持续实时智能注意力，盯着外部世界和你。</li><li><b>第一人称内在理解</b>：心智理论，推断你在想什么。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="deflation">
+  <h2><span class="n">2</span>为什么壁垒转向 Input</h2>
+  <p>原文的推理链：</p><ol><li>从 ChatGPT（一句话答好问题）、Manus（一句话做网页/PPT）到 Astra（一句话做视频或游戏），超级应用都是靠模型给出超强 Output。</li><li>模型对一个问题的 Output 已经超越顶级人类，于是 Output 越来越同质化、越来越便宜，也就是行业热议的「通缩」。</li><li>如果应用公司和模型公司拿到的 Input 完全一样，应用的 Output 质量和成本可能永远打不过模型公司。</li><li>所以 <b>Input 的差异化</b>才可能是应用的核心壁垒。</li></ol><div class="quote">Output 是模型擅长的领域，Input 可能是应用擅长的领域。</div><p>好的 Input 首先是分发问题：先要被部署进用户的 domain。但拿到代码库、邮件、日程这些上下文，只是 Input 的一部分。</p><div class="mine"><b>Miko 解读：</b>这和「context engineering」常说的“上下文决定上限”是同一件事，只是作者把它上升到商业壁垒：模型公司能复制你的 prompt 和工具，复制不了你部署在用户身边、长期攒下的观察和对用户的理解。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="quadrant">
+  <h2><span class="n">3</span>注意力 × 智能：2×2 象限</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th></th><th>低 Intelligence</th><th>高 Intelligence</th></tr></thead><tbody><tr><td>低 Attention</td><td>普通搜索引擎</td><td>需要主动请教的顶级专家、ChatGPT</td></tr><tr><td>高 Attention</td><td>传统传感器监控、自动报警器</td><td>私人教练、资深管家、优秀助理、贴身专家</td></tr></tbody></table></div><p class="box">原文表格 1：Attention × Intelligence 2×2 象限，照录。来源：戴雨森原文。</p><p>作者的观察：过去两年整个 AI 行业都在<b>智能的横轴</b>上狂奔，而注意力在<b>持续 + 实时</b>两个维度上提升并不明显。很多现成的场景需要的是「找个人盯着」：一个不用顶级、但足够智能的人持续实时关注一件事，比如机场安检的 X 光机后面、健身教练看学员动作。</p><div class="mine"><b>Miko 解读：</b>长图把作者的表格画成了一张移动路线：① 搜索引擎到 ChatGPT 是过去两年的智能升级；② ChatGPT 到「贴身助理」是作者说的下一步，要补的是注意力这一维，而不是更聪明。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="attention">
+  <h2><span class="n">4</span>注意力：从规则到智能</h2>
+  <p>以前机器的持续实时注意力基本是<b>基于规则</b>的：安防监控做运动检测，AI 健身做视觉识别和骨骼检测，替代不了人类的持续实时智能注意力。作者认为以 Skydive 和 GPT-live-1.2 为代表的<b>全双工实时视频理解</b>，可能把智能注意力带进大量原本要人盯着的领域。</p><div class="quote">一个非常聪明但每个月只能见你一次的医生，和一个水平稍逊但住在家里能持续观察你身体变化的医生，谁对你的健康更有价值？</div><p>作者的回答：很多场景下后者可能胜出，智能和注意力之间有很强的互补性。</p><p class="box">Skydive、GPT-live-1.2 是原文提到的产品名，这次没有另外查证它们的发布细节。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="latent">
+  <h2><span class="n">5</span>「未知的潜在需求」</h2>
+  <p>还有一类更高级的注意力需求，因为成本高得离谱，大部分人连这个念头都没有形成。原文四个例子：</p><ul><li>希望每顿饭营养搭配合理，但不可能全职请营养师住在家里；</li><li>希望每次演讲都有专业复盘，但不可能从撰写、彩排到演讲都请演讲家全程辅导；</li><li>希望打游戏时发现所有值得探索的隐藏剧情，但不想边玩边查攻略、破坏沉浸感；</li><li>希望每次和创业者面谈后有人指出漏问了什么，但不可能每场都请资深投资人旁听。</li></ul><div class="mine"><b>Miko 解读：</b>这四个例子有同一个结构：一个持续进行的活动（吃饭、演讲、玩、开会）+ 一个专家在旁边看 + 事后或实时的一句提醒。这正好是「Super Input，Minimal Output」的最小形态，也是做 proactive agent 时最好验证的场景。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="why">
+  <h2><span class="n">6</span>需求为什么会消失</h2>
+  <p>作者区分了两种需求：</p><ul><li><b>已知的潜在需求</b>：我们通常把「我想解决这个问题」当成独立于技术供给的主观意愿。</li><li><b>未知的潜在需求</b>：其实人在形成解决意愿之前，已经按自己对世界供给能力的认知，下意识估算过成本。成本太高的需求久而久之根本不进入意识。</li></ul><div class="quote">当 AI 可以提供持续实时智能注意力时，很多原来完全想不到的需求，可能会突然变得不那么遥远。</div><div class="mine"><b>Miko 解读：</b>这对产品发现有个直接含义：用户访谈问不出这类需求，因为用户自己都没意识到。更可行的办法是先把注意力的成本打下来，再看用户开始让 agent 盯什么。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="pov">
+  <h2><span class="n">7</span>外部世界 vs 内部世界</h2>
+  <p>目前 AI 拿到的输入，基本是从第三人称视角观察世界和用户的客观结果。作者认为好的 personal agent 要能推测、理解并持续跟踪用户的<b>内心世界</b>，即第一人称视角。</p><div class="scroll"><table class="stack"><thead><tr><th>外部世界（第三人称视角）</th><th>内部世界（第一人称视角）</th></tr></thead><tbody><tr><td>你收到了哪些邮件</td><td>你正在等哪些邮件</td></tr><tr><td>你明天有什么会议</td><td>你对哪些会议有所期待或担忧</td></tr><tr><td>你持有哪些股票</td><td>你最近正在验证什么投资假设</td></tr><tr><td>哪些公司发布了新产品</td><td>哪些进展可能改变你的判断</td></tr><tr><td>你最近和谁见过面</td><td>你正在犹豫哪些人值得继续接触</td></tr><tr><td>你正在做什么</td><td>你本来想做但一直没有做什么</td></tr></tbody></table></div><p class="box">原文表格 2：外部世界与内部世界，照录。来源：戴雨森原文。</p><div class="mine"><b>Miko 解读：</b>右列几乎每一行都是一个「状态」，不是「事件」：在等的邮件、在验证的假设、在犹豫的人、想做没做的事。对应到 agent 的记忆设计，就是在事件日志之外，单独维护一份用户的 open loops / 假设 / 担忧，并且持续更新。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="notrigger">
+  <h2><span class="n">8</span>没有事件的变化</h2>
+  <p>只看外部世界的 personal agent 主要是 <b>Event Driven</b>：收到邮件、触发日程、看到新闻，再想下一步，像一个带智能的 IFTTT。作者举了两种没有明确事件触发的变化：</p><ol><li><b>长程多因素影响</b>：最近两个月见过的 17 家 AI 应用公司里，有 11 家提到客户把原本买 SaaS 的预算转到模型 API；三个月前几乎没人提；最近两家被投公司也出现类似情况。没有哪封邮件或会议能触发它，事先甚至不知道该关注这个指标。人能把分散的信号综合起来判断。</li><li><b>负向 trigger</b>：某件本应发生的事一直没发生。比如一家被投公司的 CEO 过去每月主动找你两三次，最近两个月突然安静；同时招聘放缓，几个核心高管对外对未来的说法也变了。</li></ol><div class="quote">现在 AI 能比较好处理「一个/些事情发生了」的正面 trigger，但无法很好处理「一个/些事情没有发生」的负向 trigger。</div><div class="mine"><b>Miko 解读：</b>负向 trigger 在工程上需要一个「期望」：先从历史里学出每个人、每件事的正常节奏（多久联系一次、多久回复一次），再拿当前观察和期望做差。没有基线，就没有「没发生」。长程多因素则更像定期的跨源归纳：把一段时间里所有会议纪要和邮件里反复出现的主题拉出来，而不是等单个事件。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="assistant">
+  <h2><span class="n">9</span>不懂事的助理更累</h2>
+  <p>好的人类助理懂老板在想什么，会察言观色、能共情，因为人对另一个人有 Theory of Mind，能从各种线索推断和模拟对方在想什么。作者说这有点像更有效地利用海量多模态的 latent context；有了持续实时智能注意力，AI 的第一人称推断能力应该能提升，持续推断你的<b>目标、预期、信念、疑虑和注意力分布</b>。</p><p>没有好的 ToM 会怎样：agent 每天推 10 封它觉得重要的邮件，但你不确定它会不会漏掉你真正关心的那几封，所以你照样每天自己查 5 次邮箱，等于多了一个要管理的下属。</p><div class="quote">AI 拥有的 Attention 越多，人类需要付出的 Attention 本来应该越少。但如果 AI 对用户缺乏 Theory of Mind，结果可能恰好相反。</div><div class="mine"><b>Miko 解读：</b>问题的关键不在推得准不准，而在召回率能不能被信任。只要用户觉得它可能漏，就会自己再查一遍，agent 省下的注意力就归零了。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="pipeline">
+  <h2><span class="n">10</span>Miko 解读：Super Input 管线</h2>
+  <div class="mine"><b>Miko 解读：</b>把作者的两大基石拼成一条可以搭的管线（这是我们的理解，不是原文的图）：<ol><li>外在观察流：多模态的输入，越持续越好。</li><li>持续注意力层：便宜、常驻地看，大部分时间什么都不说。</li><li>用户心智模型：从观察里推出目标、预期、信念、疑虑，作为长期记忆单独存放和更新。</li><li>期望事件表：从心智模型里推出“接下来应该发生什么”，用来发现负向 trigger。</li><li>开口阈值：只有当一句话的价值超过打扰的成本时才说。</li><li>用户对这句话的反应再回到观察流，修正心智模型。</li></ol>这和多 agent 系统里常见的「watcher + reasoner + gate」拆法很像，难点在第 3、4 步：心智模型要可检查、可纠正，否则就变成一份没人能核对的猜测。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="metric">
+  <h2><span class="n">11</span>Miko 解读：怎么衡量</h2>
+  <p>原文的判断：很多 AI 应用的价值，可能很难再用使用时长、对话次数、任务完成数、生成 token 数来衡量。</p><div class="mine"><b>Miko 解读：</b>如果产品形态是「关键时刻一句话」，可以试着看这几样：每次主动开口里有多少被用户采纳；用户真正在乎、事后发现 agent 漏掉的事有几件；用户自己回头再查的次数有没有下降。最后一项最直接，它就是作者那个「还是查 5 次邮箱」的反面。另外，沉默本身要能被信任，比如定期给一句「你关心的几件事都没有变化」。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="caveat">
+  <h2><span class="n">12</span>读的时候留意</h2>
+  <ul><li>这是一篇观点文（作者自称「抛砖引玉」），没有系统的数据或实验。</li><li>17 家里 11 家、推 10 封查 5 次这些数字是作者见闻或举例，不是统计。</li><li>Skydive、GPT-live-1.2 是作者提到的产品，这次没有另外查证。</li><li>作者是真格基金管理合伙人，个人简介写着投了 Manus 等公司；文中举例的产品可能和其投资有关，看观点即可。</li><li>Theory of Mind 意味着 agent 去推断用户的内心状态，原文没有展开隐私和用户可控性的问题。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="summary">
+  <h2>一句话总结</h2>
+  <div class="quote">过去二十年世界上最优秀的一批科技公司在想方设法获得用户的 Attention 并从中赚钱。未来二十年世界上最优秀的一批科技公司，可能会想方设法为用户提供持续的，带有智能的Attention。</div><p>原文全文见原文全文页（中文原文照录，包括两张表格）。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://x.com/yusen/status/2134858025735500233">戴雨森《Super Input：下一代 AI 超级应用的机会》</a>，X 长文，2026-12-21。全文见 原文全文页。长图为 Miko 精读重绘，原文表格照录并注明来源；标着「Miko 解读」的内容是我们自己的理解，不是作者观点。</p>
+</footer>
+</div>
+</body>
+</html>

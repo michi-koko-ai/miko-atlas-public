@@ -1,0 +1,65 @@
+{
+  "id": "agents",
+  "name": "AI Agents",
+  "world": "智能体浮空岛",
+  "color": "#12a6a0",
+  "art": "agents",
+  "links": [
+    "ai",
+    "inference"
+  ],
+  "blurb": "智能体的架构、主动性、工具和多智能体协作。",
+  "log": "船飞上了云端的岛。这里的小机器人会自己帮忙做事，两只猫坐在岛边畅想下一段航程。",
+  "order": 2,
+  "overview": {
+    "path": {
+      "intro": [
+        {
+          "id": "2025-11-14-google-agent-whitepapers",
+          "why": "从智能体是什么一路讲到上线，最好的全景"
+        },
+        {
+          "id": "2026-02-01-boris-claude-code-tips",
+          "why": "上手编码 agent 的日常用法"
+        },
+        {
+          "id": "2026-02-20-tool-search-tool",
+          "why": "工具很多时怎么不撑爆上下文"
+        }
+      ],
+      "advanced": [
+        {
+          "id": "2026-12-14-mas-loses-to-single-agent",
+          "why": "什么时候不该拆成多个 agent"
+        },
+        {
+          "id": "2026-12-12-harness-engineering",
+          "why": "生产级 harness 的七件事和上线清单"
+        },
+        {
+          "id": "2026-12-15-collaboration-beats-routing",
+          "why": "lead 加 partner 的协作方式"
+        }
+      ],
+      "frontier": [
+        {
+          "id": "2026-12-16-microsoft-agent-platform",
+          "why": "规模化运行 agent 的四层平台"
+        },
+        {
+          "id": "2026-12-14-future-is-proactive",
+          "why": "编码 agent 的下一步：主动开口"
+        },
+        {
+          "id": "2026-12-15-scaling-agents-anthropic",
+          "why": "agent 组成大团队时的收益和递减"
+        }
+      ]
+    },
+    "questions": [
+      "主动式 agent 什么时候该开口、什么时候该安静？",
+      "多 agent 的并发控制应该放在运行时还是框架里？",
+      "无人值守的软件工厂能不能成立？"
+    ]
+  }
+}

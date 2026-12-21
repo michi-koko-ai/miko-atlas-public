@@ -1,0 +1,24 @@
+{
+  "id": "2025-10-11-mind-your-tone",
+  "section": "hci",
+  "act": "share",
+  "type": "paper",
+  "title": "Mind Your Tone: Investigating How Prompt Politeness Affects LLM Accuracy",
+  "url": "https://arxiv.org/pdf/2510.04950",
+  "source": "arXiv · 2025",
+  "topic": "提示词语气",
+  "summary": "一篇很短的论文：在 GPT-4o 上，语气越粗鲁的提示词，选择题准确率反而略高。",
+  "insights": [
+    "语气是会影响结果的变量，不只是礼貌问题",
+    "结论来自单一模型和小规模测试，换了新模型很可能不同"
+  ],
+  "tags": [
+    "prompting"
+  ],
+  "keywords": [
+    "tone",
+    "llm-behavior"
+  ],
+  "sharedAt": "2025-10-11",
+  "take": "This is really fun to read, it is short paper … With newer models this likely be different, don't recommend to be rude, testing your own prompts and use tones wisely."
+}

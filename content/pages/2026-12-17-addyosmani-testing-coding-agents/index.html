@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 给编程 Agent 的测试</title>
+<meta name="claude:search" content="一张长图概括 Addy Osmani 的 X 长文《Testing for coding agents》：验证循环决定能委托 agent 多少、好检查的五条标准、测试金字塔六层（类型/lint/build、单元、集成、端到端、基于属性、TLA+）、单元测试同向出错、E2E 难作弊与防 flaky、属性测试四种模式、TLA+ 找重复扣款、用 Claude Code 搭 E2E 的七步、hook 能被绕过、哪些判断仍要人来做。点图上每一块可跳到下方细节和原文配图。类似信息图、cheat sheet。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>给编程 Agent 的测试</h1>
+  <p>Addy Osmani · X 长文 · 2026-12-17 · <a href="https://x.com/addyosmani/status/2133821323004760171">原文</a> · 中文要点</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="8164" alt="一图读懂：给编程 agent 的测试。依次是一句话结论和有无检查的区别、几个数字、好检查的五条标准、测试金字塔六层、单元测试同向出错的例子、集成测试抓什么、端到端测试的多点验证和防 flaky、属性测试四种模式、TLA+ 找出重复扣款、用 Claude Code 搭 E2E 的七步、委托回路，以及仍要人判断的四件事。">
+  <a href="#core" style="left:5.56%;top:8.38%;width:88.89%;height:7.69%"><span>core</span></a>
+  <a href="#nums" style="left:5.56%;top:16.95%;width:88.89%;height:5.39%"><span>nums</span></a>
+  <a href="#checks" style="left:5.56%;top:23.22%;width:43.52%;height:8.74%"><span>checks</span></a>
+  <a href="#unit" style="left:50.93%;top:23.22%;width:43.52%;height:8.74%"><span>unit</span></a>
+  <a href="#pyramid" style="left:5.56%;top:32.84%;width:88.89%;height:12.10%"><span>pyramid</span></a>
+  <a href="#integ" style="left:5.56%;top:45.83%;width:43.52%;height:8.08%"><span>integ</span></a>
+  <a href="#prop" style="left:50.93%;top:45.83%;width:43.52%;height:8.08%"><span>prop</span></a>
+  <a href="#e2e" style="left:5.56%;top:54.79%;width:88.89%;height:6.53%"><span>e2e</span></a>
+  <a href="#tla" style="left:5.56%;top:62.21%;width:88.89%;height:12.09%"><span>tla</span></a>
+  <a href="#steps7" style="left:5.56%;top:75.18%;width:88.89%;height:9.51%"><span>steps7</span></a>
+  <a href="#deleg" style="left:5.56%;top:85.58%;width:88.89%;height:6.31%"><span>deleg</span></a>
+  <a href="#human" style="left:5.56%;top:92.77%;width:88.89%;height:3.92%"><span>human</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#nums">2 数字</a><a href="#checks">3 好检查</a><a href="#unit">4 单元</a><a href="#pyramid">5 金字塔</a><a href="#integ">6 集成</a><a href="#prop">7 属性</a><a href="#e2e">8 E2E</a><a href="#tla">9 TLA+</a><a href="#steps7">10 七步</a><a href="#deleg">11 委托</a><a href="#human">人的判断</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>让 agent 能自己检查结果</h2>
+  <p>作者的核心观点：提升 agent 表现最有效的办法，是给它一个能自己检查结果的手段，让它自我纠错。自动验证越多，能放心交给 agent 的活就越大。测试套件的质量决定你能委托多少，而缺的测试也可以让 agent 来补。</p>
+<ul><li><b>没有检查：</b>agent 写出看起来对的代码就停下；你得自己找 bug、描述 bug、等它再试。</li><li><b>有检查：</b>agent 能看到失败和报错，在你介入之前就自己重试。</li><li><b>agent 越多越重要：</b>一次细看一个 diff 可以，同时看十个不行。</li></ul>
+<p class="mine"><b>Miko 解读：</b>人从“逐行审 diff”退到“审测试和验证循环”。验证循环是并行 agent 数量的上限，不是模型能力。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="nums">
+  <h2><span class="n">2</span>几个数字</h2>
+  <ul><li><b>约 90%：</b>作者说 Claude Code 团队约九成代码由 Claude 写。</li><li><b>一两个 → 几十个：</b>没有验证循环只能同时跑一两个 Claude，有了能跑几十个。</li><li><b>5 条 / 6 层：</b>好检查的标准，和文中测试金字塔的层数。</li></ul>
+<p class="mine"><b>要打折听：</b>前两个数字是作者自己的说法，原文没给统计方法，我们没有核实。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="checks">
+  <h2><span class="n">3</span>好检查的 5 条</h2>
+  <ol><li><b>一步就能跑：</b>不需要手动登录或先启动服务。</li><li><b>结果明确：</b>通过或失败，不需要 agent 去解读输出。</li><li><b>失败信息有用：</b>“期望总价 $40，实际 $45”远好过 “Test failed”。</li><li><b>确定性：</b>agent 不能靠重跑来混过 flaky 测试。</li><li><b>够快：</b>能反复跑。要跑一小时的测试最后只会在结尾跑一次。</li></ol>
+<p>类型检查、lint、build 天然满足这 5 条，先把它们打开。它们能抓很多小问题，但说明不了应用对不对，那是测试的事。</p>
+<p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="unit">
+  <h2><span class="n">4</span>单元测试：代码和测试可能一起错</h2>
+  <p>代码和测试都由 agent 写时，两者可能朝同一个错误方向一起错。例子：“订单满 $100 打九折”，agent 理解成 ≥100，代码写 <code>total &gt;= 100</code>，测试也验证 $100 能打折。测试通过，只证明代码符合 agent 自己的理解。</p>
+<ul><li><b>直接给输入和输出：</b>“$100 订单付 $100，$101 订单付 $90.90”，一行就没有歧义。</li><li><b>先写测试，看它失败一次：</b>从没失败过的测试，你不知道它有没有在检查东西。</li><li><b>修 bug 先要复现测试：</b>这样能确定是修复让测试变绿。</li></ul>
+<p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="pyramid">
+  <h2><span class="n">5</span>测试金字塔：各抓各的问题</h2>
+  <p>作者把测试分成六层，每层抓不同的问题。底层便宜、先开；越往上越接近用户、越难让 agent 凑出来。</p>
+<p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+<p class="mine"><b>Miko 解读：</b>这里的金字塔不是“数量越往上越少”的传统含义，更像“防作弊能力越往上越强”。agent 写实现时，越靠近实现的测试越容易被它一起写偏。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="integ">
+  <h2><span class="n">6</span>集成测试：抓接缝里的问题</h2>
+  <p>检查各部分接起来能不能工作，比如 API 和数据库。它能抓到不属于任何单一部分的问题：</p>
+<ul><li>代码里改了名，migration 没改；</li><li>日期按一个时区存、按另一个时区读；</li><li>API 返回 null，而调用方期望空列表。</li></ul>
+<p>尽量用真服务：容器里的真 Postgres 能抓到无效查询、缺失的约束，mock 的数据库抓不到。只 mock 你控制不了的服务（比如支付），并且优先用它们的 test mode。</p>
+<p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="prop">
+  <h2><span class="n">7</span>属性测试：写下永远成立的规则</h2>
+  <p>不写具体用例，而是写“永远成立”的规则，比如购物车总价永远不为负，再用 fast-check 或 Hypothesis 生成输入。agent 不知道输入会是什么，很难写代码去凑。失败时工具会自动缩小到最简反例（“没有商品，1 分钱优惠券”），可以直接交给 agent。</p>
+<div class="scroll"><table class="stack"><thead><tr><th>模式</th><th>例子</th></tr></thead><tbody><tr><td>往返</td><td>存进去再读出来，得到同样的东西</td></tr><tr><td>边界</td><td>总价、库存永远不为负</td></tr><tr><td>幂等</td><td>同一个 webhook 处理两次和一次结果一样</td></tr><tr><td>一致性</td><td>快实现和已知正确的慢实现结果相同</td></tr></tbody></table></div>
+<p style="margin-top:16px">单个属性很少够用：总是返回 0 的实现也满足“不为负”，要配一条“不传优惠券时总价 = 单价 × 数量”。agent 可以提议属性，但哪些成立由你决定。重点领域：定价、权限、解析、日期。</p>
+<p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+<p class="mine"><b>Miko 解读：</b>往返和幂等正好对应会话存储、记忆写入的读回和重放，是 agent 基础设施里最值得先写的两类属性。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="e2e">
+  <h2><span class="n">8</span>端到端：难作弊，适合交付大改动</h2>
+  <p>像用户一样走完整流程：找商品 → 加购物车 → 付款。和 agent 的约定是：<b>不准改测试，只让它通过。</b>它不属于实现，agent 可以重写购物车、换状态库、重构 API，只要用户仍能买到东西就过。所以先约定用户应该能做什么，实现交给 agent。</p>
+<div class="box"><b>难作弊 ≠ 不能作弊：</b>agent 可以硬编码返回值，或给测试用户开特例。多点验证能缓解，比如既查付款后确认页的总价，也查订单历史里出现了这单。</div>
+<p><b>先测什么：</b>什么坏了要半夜把你叫醒？注册、登录、购买通常在列，换头像通常不在。再补这些旅程的失败路径，比如支付失败、商品缺货。</p>
+<p><b>防 flaky 四件事：</b>种子数据（每个测试独立用户和数据）、可靠选择器（按标签找按钮）、封闭环境（app、数据库、mock 都在本地）、并行（数据不共享才行）。另外，别固定 sleep 2 秒，要等一个具体信号，比如确认消息出现。flaky 测试当 bug 处理：团队会学会忽略它，而 agent 分不清 flake 和真 bug。</p>
+<p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="tla">
+  <h2><span class="n">9</span>TLA+：在写代码前找出坏顺序</h2>
+  <p>用于设计并发、队列和分布式协议：写下设计，model checker 穷举各种执行顺序，找出会破坏设计的那种，写代码前就能做。</p>
+<div class="box"><b>例子：</b>任务队列里 worker 领取任务、执行、标记完成；worker 挂掉后领取会过期，由别的 worker 接手。但如果第一个 worker 只是慢，最后它也完成了，客户就被扣两次款。修法：给每次领取一个编号，计费步骤拒绝旧编号，再重跑 checker 确认。</div>
+<p><b>局限：</b>checker 只看设计，而且通常是小规模（如 3 个 worker、2 个任务），不知道代码是否真照设计实现；可以把同样的规则转成代码里的属性测试或断言。agent 擅长写和维护形式化规格，但要确认规格说的是你想的：读规则、让 agent 用自然语言解释，再故意弄坏设计，确认 checker 会报错。</p>
+<p>大多数应用用不上。多个东西同时改同一份状态、出错代价高（支付、锁、重试、设备同步）时值得做。</p>
+<p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+<p class="mine"><b>Miko 解读：</b>这和多 agent 任务分派里“租约过期、重复执行”是同一类问题，fencing token（领取编号）是标准解。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="steps7">
+  <h2><span class="n">10</span>用 Claude Code 搭一套 E2E：7 步</h2>
+  <ol><li>根据代码库找出关键用户旅程。</li><li>和你一起核对这份清单。</li><li>搭测试框架（Playwright 是不错的默认选择）。</li><li>用种子数据和一行命令，让其中一个旅程跑通。</li><li>逐个加上其余旅程，每写一个就让它通过。</li><li>在真浏览器里跑，像用户那样找元素。</li><li>把测试命令写进 CLAUDE.md；再写两个 hook：一个阻止 agent 未经询问改测试，一个确保测试会被执行。</li></ol>
+<ul><li><b>第 2 步最重要：</b>代码说明应用能做什么，说明不了业务在乎什么。还要确认每个旅程的预期行为本身是对的，而不是一个 bug。</li><li><b>第一条选复杂的：</b>比如结账，一次解决登录、种子数据和第三方服务；它会成为其余测试的模板。</li><li><b>新测试失败时：</b>先问是测试错了还是应用错了；通过后故意弄坏功能，确认测试会失败。</li><li><b>CLAUDE.md 是指令，可能被跳过；hook 是自动运行的脚本。</b>有了测试套件再开 hook，否则会在每个新测试上打断你。</li></ul>
+<div class="box"><b>hook 的漏洞：</b>保护测试的 hook 只拦得住 Claude 的编辑工具，用 sed 这类 shell 命令仍能改测试文件。对策是在 CI 里跑测试套件，并要求改动 e2e 目录的 PR 必须人工审。全量 E2E 太慢时，每轮结束只跑最关键的几条，其余交给 CI。</div>
+<p class="mine"><b>Miko 解读：</b>防护要放在 agent 改不到的那一层（CI、必审目录），不能只靠工具级拦截。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="deleg">
+  <h2><span class="n">11</span>测试套件决定你能委托多少</h2>
+  <p>团队常靠直觉掩盖测试薄弱：有人记得“动日期处理就会搞坏计费”，或“发版前要手测某个页面”。agent 只能依据仓库和收到的 prompt，只存在于某人脑子里的规则，对它来说等于不存在。</p>
+<p>每发现一个本该测却没测的点，就把它变成测试用例。只解释一次，之后 agent 和新同事都会知道。关键路径有你信得过的测试覆盖，就把大改动交给 agent 再验证结果；没有，就坚持小改动、读 diff，或者先让 agent 写测试。</p>
+<p class="quote">不知道从哪开始：挑一个你最不想坏的关键用户旅程，让它用一条命令跑通。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="human">
+  <h2>测试管不到，仍要你判断</h2>
+  <p>有些判断测试做不了：这个功能值不值得做、UI/UX 对不对、代码一年后好不好维护，还有安全性。测试套件主要覆盖预期的用户流程。</p>
+<p class="mine"><b>Miko 解读：</b>和 12 月 15 日 Addy 那篇（把应用做成 Claude 能操作的样子：可复现随机种子、可单步时钟）是同一条线：先让环境确定、可复现，再谈让 agent 自己验证。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://x.com/addyosmani/status/2133821323004760171">Addy Osmani《Testing for coding agents》</a>，X 长文，2026-12-17。长图为 Miko 精读重绘，不是作者原图；文中原图截自原文，版权归 Addy Osmani（@addyosmani）。</p>
+</footer>
+</div>
+</body>
+</html>

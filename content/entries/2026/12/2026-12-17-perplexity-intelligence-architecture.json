@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-17-perplexity-intelligence-architecture",
+  "section": "agents",
+  "act": "read",
+  "type": "blog",
+  "title": "The emerging computer architecture of intelligence",
+  "url": "https://www.perplexity.ai/hub/blog/intelligence-architecture",
+  "source": "Perplexity Blog（Perplexity Frontier Research）",
+  "topic": "harness 的体系结构",
+  "summary": "Perplexity 把 agent harness 类比成计算机体系结构：模型像编译器，Code Mode runtime 像 CPU，上下文窗口像内存。新 harness 用少量原语加代码、按需加载上下文、后台异步压缩，同一模型下成本降约 30%；和 Claude Code 的对比数字是 Perplexity 自测自报。",
+  "insights": [
+    "RISC 式工具：给少量原子操作和能跑代码的 runtime，二分查找的例子从 24 次模型交接降到 2 次；核心工具从 42 个减到十来个",
+    "上下文窗口和环境之间有一堵新内存墙：晚点加载、讲局部性，中间结果留在 runtime，只把挑出来的部分送回上下文",
+    "前缀缓存命中率从约 90% 到 95%，效率多三分之一以上；异步压缩把每次阻塞从 39 秒降到 2.2 秒（均为作者数字）",
+    "算力跟着决策复杂度走：让模型声明何时把控制交回，模糊判断交给 Decider，日常检查交给程序"
+  ],
+  "tags": [
+    "agent-harness",
+    "context-engineering",
+    "prompt-caching",
+    "context-compaction"
+  ],
+  "keywords": [
+    "code-mode",
+    "risc",
+    "tool-design",
+    "deferred-loading",
+    "async-compaction",
+    "perplexity"
+  ],
+  "sharedAt": "2026-12-18",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-17-perplexity-intelligence-architecture/"
+}

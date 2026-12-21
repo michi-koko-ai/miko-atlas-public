@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-17-addyosmani-testing-coding-agents",
+  "section": "eval",
+  "act": "read",
+  "type": "x",
+  "title": "Testing for coding agents",
+  "url": "https://x.com/addyosmani/status/2133821323004760171",
+  "source": "@addyosmani on X",
+  "topic": "给 agent 的测试",
+  "summary": "让 agent 能自己检查结果是提升效果最有效的办法；测试套件的质量决定能放心委托多少，文章按单元、集成、E2E、属性测试和 TLA+ 讲各自抓什么，并给出用 Claude Code 搭 E2E 的 7 步流程。",
+  "insights": [
+    "好的检查五条：一步能跑、结果明确、失败信息有用、确定性、够快",
+    "代码和单元测试都由 agent 写时可能一起错；直接给输入输出、先看测试失败一次、修 bug 先写复现测试",
+    "E2E 测用户能做什么而不管实现，最难作弊，适合交付大改动；flaky 测试要当 bug 修",
+    "保护测试的 hook 能被 sed 绕过，所以测试套件还要在 CI 跑，改 e2e 目录的 PR 要人审；“Claude Code 团队约 90% 代码由 Claude 写”是作者说法，未核实"
+  ],
+  "tags": [
+    "evaluation",
+    "coding-agents",
+    "agent-harness",
+    "code-review"
+  ],
+  "keywords": [
+    "e2e-testing",
+    "property-based-testing",
+    "tla-plus",
+    "playwright",
+    "hooks",
+    "claude-code"
+  ],
+  "sharedAt": "2026-12-17",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-17-addyosmani-testing-coding-agents/"
+}

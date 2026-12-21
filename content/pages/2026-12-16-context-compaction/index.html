@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 上下文压缩：别破坏 KV cache</title>
+<meta name="claude:search" content="一张长图解读 chengyongru（nanobot 维护者）的 X 长文《ok,这是我关于上下文压缩所知道的一切》：为什么要压缩上下文；前缀缓存从第 0 个 token 逐位匹配，滑动窗口、分块滑窗都会让缓存失效，工具定义变了命中率归零；全量总结重开太贵；推荐在对话末尾追加总结指令蹭缓存命中价，再清空上下文带摘要继续；协议无关、兼容服务端压缩、可滚动压缩；消息顺序约束和失败降级；提前估算 token、复用 provider 返回的 token 数；空闲时在缓存过期前主动压缩并沉淀为 agent memory；摘要质量、工作区召回和历史搜索工具。点图上每一块跳到下方中文要点和原文配图。上下文管理、context compaction、prompt caching、prefix caching。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>上下文压缩：关键是别破坏 KV cache</h1>
+  <p>chengyongru（nanobot 维护者）· X 长文 · 2026-12-16 · <a href="https://x.com/chengyongru/status/2133118826011357482">原文</a> · 中文要点</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="7238" alt="一图读懂 chengyongru 的上下文压缩长文。依次是：一句话结论，压缩的关键是不破坏 KV cache；作者举的数字；四种压缩做法的演进；前缀缓存怎么失效；末尾追加总结的循环；这种做法的附带好处和滚动压缩；顺序约束与失败兜底；什么时候压缩；空闲时主动压缩；摘要为什么不太会忘；对 agent 基础设施的启发。">
+  <a href="#core" style="left:5.56%;top:9.45%;width:88.89%;height:7.95%"><span>core</span></a>
+  <a href="#nums" style="left:5.56%;top:18.40%;width:88.89%;height:5.42%"><span>nums</span></a>
+  <a href="#evolve" style="left:5.56%;top:24.81%;width:88.89%;height:6.74%"><span>evolve</span></a>
+  <a href="#prefix" style="left:5.56%;top:32.54%;width:43.52%;height:11.77%"><span>prefix</span></a>
+  <a href="#chunk" style="left:50.93%;top:32.54%;width:43.52%;height:11.77%"><span>chunk</span></a>
+  <a href="#append" style="left:5.56%;top:45.31%;width:88.89%;height:7.12%"><span>append</span></a>
+  <a href="#perks" style="left:5.56%;top:53.42%;width:43.52%;height:9.78%"><span>perks</span></a>
+  <a href="#roll" style="left:50.93%;top:53.42%;width:43.52%;height:9.78%"><span>roll</span></a>
+  <a href="#when" style="left:5.56%;top:64.19%;width:43.52%;height:7.79%"><span>when</span></a>
+  <a href="#fail" style="left:50.93%;top:64.19%;width:43.52%;height:7.79%"><span>fail</span></a>
+  <a href="#idle" style="left:5.56%;top:72.98%;width:88.89%;height:6.53%"><span>idle</span></a>
+  <a href="#quality" style="left:5.56%;top:80.51%;width:88.89%;height:10.33%"><span>quality</span></a>
+  <a href="#use" style="left:5.56%;top:91.84%;width:88.89%;height:4.42%"><span>use</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#nums">2 数字</a><a href="#evolve">3 演进</a><a href="#prefix">4 前缀</a><a href="#chunk">5 分块</a><a href="#append">6 推荐做法</a><a href="#perks">7 好处</a><a href="#roll">8 滚动</a><a href="#when">9 时机</a><a href="#fail">10 兜底</a><a href="#idle">11 空闲压缩</a><a href="#quality">12 摘要质量</a><a href="#use">怎么用</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>压缩的关键：别碰坏缓存</h2>
+  <p>作者 chengyongru 是开源个人 agent 项目 nanobot（HKUDS/nanobot）的维护者，做 agent harness 和多会话体验。这篇长文是他“对上下文压缩的绝大部分理解和经验”。</p><p>为什么要压缩：每个模型都有训练时定好的上下文长度（256k、1M 等），受 O(n²) 复杂度和注意力稀释限制，只能在有限范围内稳定工作；推理服务商在接口层直接做硬限制，传入 256k+1 个 token 就报 context exceeded。所以压缩的第一目的很朴素：聊得再久，也别给用户弹一个“上下文超限”。</p><div class="quote">上下文压缩的核心不是“怎么删”，而是“怎么在不破坏 KV cache 的前提下删”。（作者观点的概括）</div><p>作者在评论里补充：文中做法对应的代码可以看 nanobot 仓库。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>这篇把“压缩策略”从“保留哪些内容”的问题，改写成了“成本和延迟”的问题：每次压缩都会让一段前缀重新 prefill，命中缓存与否直接决定账单和首 token 延迟（TTFT）。做上下文管理时，缓存命中率应当和摘要质量一起，当作压缩策略的一等指标。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="nums">
+  <h2><span class="n">2</span>作者举的数字</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>数字</th><th>含义</th><th>口径</th></tr></thead><tbody><tr><td>256k+1</td><td>超出 256k 模型的上限一个 token，接口就报超限</td><td>举例</td></tr><tr><td>约 1 元（高峰约 2 元）</td><td>1M 上下文另起请求全量总结一次的成本</td><td>作者按 DeepSeek 4.1 flash 价格估算</td></tr><tr><td>0.02 元 / 1M token</td><td>缓存命中价</td><td>作者引 DeepSeek 文档</td></tr><tr><td>3–4 个字母 / 0.7–1.5 字</td><td>英文、中文每个 token 的粗估</td><td>经验值</td></tr><tr><td>几分钟到十几分钟</td><td>各家 KV cache 的常见过期时间</td><td>作者的说法</td></tr></tbody></table></div><div class="mine"><b>Miko 解读：</b>价格是作者原话，没有独立核实，而且会变。真正值得记住的是两者的数量级差：同样 1M token，未命中缓存按普通输入价计，命中缓存按很低的单价计，作者举例的差距在五十倍左右（1 元对 0.02 元，粗算）。“另起请求总结”和“顺着对话总结”的差别就在这里。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="evolve">
+  <h2><span class="n">3</span>四种做法，一步步演进</h2>
+  <p>讨论限定在 OpenAI chat 兼容接口：每次请求本质上是把一个 message 列表（system / user / assistant + tool_calls / tool）整个发给 provider。作者按演进顺序讲了四种做法：</p><ol><li><b>滑动窗口：</b>让最早的消息退出窗口。问题是每轮都破坏 KV cache，成本高、TTFT 慢（prefill 很慢），用户体验差。</li><li><b>分块滑动窗口：</b>快超限时把前一百条或前一半消息让 LLM 总结成一条，后半段原样保留。</li><li><b>全量总结重开：</b>干脆把全部历史总结成摘要，新对话从“摘要 + 空白”开始。思路很第一性原理，但 1M 上下文另起请求总结一次要花钱。</li><li><b>顺着末尾追加总结（作者推荐）：</b>不把历史打包另起请求，而是在当前对话末尾追加一句“把你知道的重要内容总结成不超过 xxx 字”，整段历史命中前缀缓存，总结完再清空上下文、带摘要继续。</li></ol><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>第 3 和第 4 种其实内容一样（都是全量总结），差别只在“总结请求”怎么发：单独发一个新请求，前缀从零开始；接在原对话后面，前缀原样复用。一个小的工程选择，账单差一个数量级。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="prefix">
+  <h2><span class="n">4</span>前缀缓存怎么失效</h2>
+  <div class="quote">前缀缓存是从第 0 个 token 开始逐位严格匹配的。只要前面挤掉一条消息，后面整体前移，从第一个错位点开始后面的缓存就全都失效了。</div><p>作者举的坑：很多 provider 会把注册给模型的工具定义放在上下文的开头。你可能已经完美保持了 system prompt 和后续消息不变，但工具定义一变，cache rate 直接归零。“控制前缀不变并不难，但也并不简单。”</p><div class="mine"><b>Miko 解读：</b>这一条对动态加载工具（比如按需从工具注册表里挑工具）影响最大：每次换一批工具，等于每次都在改前缀开头。可行的方向是让工具前缀保持稳定（固定一小组常驻工具，其余通过搜索或代理调用按需展开），把会变的部分放到消息尾部。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="chunk">
+  <h2><span class="n">5</span>分块滑窗的坑</h2>
+  <ul><li><b>只是推迟失效：</b>分块滑窗避免了每轮破坏缓存，但只是把“每轮失效”变成“攒一批失效一次”。</li><li><b>后半段也救不回来：</b>前半段一换成摘要，后半段的位置就变了，依旧无法命中缓存。</li><li><b>摘要质量无从得知：</b>前一半总结得到不到位、有没有漏掉重要的点，没法知道。作者先“挖了个坑”，在文末“摘要质量”一节回应。</li><li><b>全量总结重开：</b>更彻底，假设摘要质量足够好，用户就无感；但另起请求意味着全量 prefill，作者估 1M 上下文一次约 1 元，高峰约 2 元。</li></ul><div class="mine"><b>Miko 解读：</b>分块滑窗看起来是“保留更多原文”的折中，但从缓存角度看，它和全量重开一样都要重付后半段；如果摘要质量够好，全量总结反而更简单。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="append">
+  <h2><span class="n">6</span>作者推荐：顺着末尾总结</h2>
+  <p>做法：一段对话快触及上下文上限时，不要把历史消息打包另起一个专门的总结请求，而是顺着对话末尾追加一句话，让 agent “把你所知道的重要内容总结成一段不超过 xxx 字的总结”。总结完毕就清空上下文，基于这段总结继续往下聊。</p><p>这样整段历史都走缓存命中价（作者引用 DeepSeek 的 0.02 元 / 1M token），只多付一段摘要的生成费用。前提仍然是摘要质量足够高，用户发现不了丢掉了那么多内容。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="box"><b>前提：</b>这个省钱办法只在前缀完全不变时成立。如果中途换了工具定义、system prompt 或模型，追加的总结请求同样命中不了缓存。</div><div class="mine"><b>Miko 解读：</b>评论区有读者分享了另一种做法：给 agent 一个压缩工具，让它自己判断什么时候该压缩，调用工具时自己总结，再把摘要放进新上下文。两者可以结合：由 harness 决定“必须压缩”的硬阈值，由 agent 决定“适合压缩”的软时机，总结请求都顺着原对话发。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="perks">
+  <h2><span class="n">7</span>附带好处</h2>
+  <ul><li><b>协议无关：</b>chat completions、responses API、Anthropic API 本质上都是在一个消息列表上做文章，都适用。</li><li><b>兼容服务端压缩：</b>比如 OpenAI responses API 到阈值会在服务端压缩，结果是加密黑盒。作者的做法是在知道服务端压缩完成后，同样让 agent 再生成一份自己的摘要，用于跨厂商故障切换、本地持久化、可观测性等。作者提到有些模型会把这类请求当成在套取 system prompt 而拒绝。</li><li><b>摘要可复用：</b>同一份摘要可以存下来，换模型、换厂商时直接接着用。</li></ul><div class="mine"><b>Miko 解读：</b>“服务端压缩之外再留一份自己的摘要”值得单独记下：服务端压缩的结果你看不见、带不走，自己的摘要才是可移植、可审计的状态。对需要多厂商路由或故障切换的网关来说，这是一个低成本的保险。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="roll">
+  <h2><span class="n">8</span>滚动压缩</h2>
+  <p>压缩可以滚动进行。作者的例子：在一个 1M 上下文的模型里触发了压缩，偏偏这个模型欠费了，只能换一个 256k 的模型兜底。这时上下文是 [a, b, c, d]，可以先压成 [ab, c, d]，再压成 [abc, d]，依此类推，只是缓存复用没那么极限。</p><p>注意：API 不允许随便切消息列表，user / assistant / tool / tool result 这些角色，各家厂商对排列都有要求，切分点要落在合法的边界上。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>滚动压缩让“降级到小窗口模型”变成可行的故障切换路径。实现时，切分点最好按“完整的一轮”（用户消息 + 其后的 assistant 和工具往返）来切，避免切出孤立的 tool result。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="when">
+  <h2><span class="n">9</span>什么时候压缩</h2>
+  <ul><li><b>别等 API 报错：</b>必须预留一段空间，模型才能生成摘要，所以要提前估算下一次请求的 token 数。</li><li><b>估算方法：</b>粗略按字符估（英文约 3 到 4 个字母一个 token，中文约 0.7 到 1.5 字一个 token）；用厂商的 token 计数接口；或用本地 tokenizer（如 tiktoken）。跨厂商用别家 tokenizer 估算，误差会很大（比如拿 OpenAI 的 tokenizer 估 Anthropic 的 token 数）。</li><li><b>只估新增：</b>已经发过的前缀，provider 会在返回里给出 token 数，直接复用，只估新增部分。作者说这是工程问题，只点到为止。</li></ul><div class="mine"><b>Miko 解读：</b>一个简单的实现：会话存储里记下上一次请求返回的 usage（输入 token 数），下一次只用本地估算新增消息，加起来和“上限减去摘要预算”比较。这样每次检查几乎零成本，也不受 tokenizer 不一致的影响太多。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="fail">
+  <h2><span class="n">10</span>压缩失败怎么办</h2>
+  <p>压缩也会失败。简单的做法是先重试，重试不成功就降级，比如直接丢掉这些内容，或者只截取最后一部分、其余都丢掉。</p><p>作者认为，用户偶尔遇到“agent 突然不知道你上一句说了什么”，很可能就是走到了这条降级路径。这里可以加一些事务性的操作让处理更健壮，但这属于健壮性策略，不涉及压缩本身。</p><div class="mine"><b>Miko 解读：</b>降级时“直接丢弃”会造成静默遗忘。生产系统里至少要记日志、打指标，并考虑给用户一个可见的提示；被丢掉的原文仍应留在会话存储里，之后可以搜回来。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="idle">
+  <h2><span class="n">11</span>空闲时主动压缩</h2>
+  <p>各家 KV cache 都会过期，毕竟它占着昂贵的显存或内存，通常是几分钟到十几分钟。作者提到，有些厂商 infra 更强，比如 DeepSeek 能把 KV cache 卸载到磁盘，命中率高、有效期也更长；OpenAI 甚至宣称 Codex 的 session 缓存不过期（作者转述 X 上的说法，未给出处）。</p><p>为了避免缓存失效后重新冷启动的高额 prefill，可以在对话空闲一段时间、缓存快过期时就主动压缩，而不是等上下文过长再压缩。就算用户不再回来，这份摘要也不浪费，可以拿去做 agent memory。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>这是一个很自然的记忆写入点：会话空闲、缓存将过期时，顺手生成摘要并写进长期记忆。触发器可以由会话存储的“最后活跃时间”驱动，在各家缓存时长之前一点点触发。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="quality">
+  <h2><span class="n">12</span>摘要为什么不太会忘</h2>
+  <p>作者回到前面挖的坑：他的直观感受是，当前 SOTA 模型都很会总结，基本感觉不到遗忘造成的大问题。原因有几方面：</p><ul><li>模型能力本身强，再配上合理的压缩提示词。</li><li>工作区就是潜在的上下文：模型忘了 xxx.py 的细节、改完 CI 报错，自然会重新阅读文件，召回必要的上下文。</li><li>还可以给模型一个“搜索自己历史对话”的工具：压缩的只是发给 API 的部分，完整对话其实都还在数据库里。</li></ul><p>作者最后说，“什么时候做压缩”本身也是个有趣的话题，推荐延伸阅读 NVIDIA 的 “you don&#39;t need long context”。</p><div class="mine"><b>Miko 解读：</b>“基本不忘事”是作者的体感，文中没有评测数据。长程任务里，摘要漏掉约束或用户偏好的风险仍要用 eval 来量化。比较稳的设计是：约束和偏好单独存（不只放在摘要里），完整历史留在会话存储里，并给模型一个检索它的工具。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="use">
+  <h2>对做 agent 基础设施的人</h2>
+  <ul><li><b>上下文管理：</b>把“末尾追加总结 + 清空”当默认压缩策略，它成本最低、协议无关；把压缩是否命中前缀缓存当成明确的设计约束和监控指标。</li><li><b>工具注册与发现：</b>工具定义通常在上下文最前面，一变缓存命中就归零。动态加载工具时，保持一个稳定的工具前缀，按需部分放到后面或走搜索。</li><li><b>会话存储：</b>压缩只影响 API payload，完整历史留在库里，再给模型一个搜索历史的工具；摘要可以作为存储里的一层索引。</li><li><b>记忆与多 agent：</b>空闲时、缓存过期前压缩，把摘要沉淀为长期记忆；多 agent 交接时，也可以用同样的“末尾追加总结”生成交接摘要；滚动压缩支持跨窗口大小不同的模型做故障切换。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://x.com/chengyongru/status/2133118826011357482">chengyongru《ok,这是我关于上下文压缩所知道的一切》</a>，X 长文，2026-12-16。长图为 Miko 精读重绘，不是官方图；文中配图截自原文，版权归作者。</p>
+</footer>
+</div>
+</body>
+</html>

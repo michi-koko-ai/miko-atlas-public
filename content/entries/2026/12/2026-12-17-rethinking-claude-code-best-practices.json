@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-17-rethinking-claude-code-best-practices",
+  "section": "agents",
+  "act": "read",
+  "type": "blog",
+  "title": "Rethinking Claude Code best practices",
+  "url": "https://claude.dev/blog/rethinking-claude-code-best-practices/",
+  "source": "Claude Blog（Lydia Hallie）",
+  "topic": "编程 agent 的环境",
+  "summary": "最佳实践从写提示词转向搭环境：引导交给模型，审批交给 auto mode 分类器，说不交给 deny 规则和沙箱或云端隔离，是否完成交给 Stop hook、验收测试和 CI。",
+  "insights": [
+    "约束分层、越往下越硬：提示词、分类器、deny 规则、系统沙箱、独立云端机器、CI 和分支保护，每层都写明自己挡不住什么",
+    "判断用哪层拦的标准：如果它错一次，你能撤回吗",
+    "CLAUDE.md 里强语气的指令会被过度执行；删掉过时指令、写明原因，换模型时重新审一遍",
+    "多 agent 编排里子会话不继承 deny 规则和 hooks，所以最后一道闸门是 CI"
+  ],
+  "tags": [
+    "agent-harness",
+    "coding-agents",
+    "security",
+    "orchestration"
+  ],
+  "keywords": [
+    "claude-code",
+    "auto-mode",
+    "deny-rules",
+    "sandbox",
+    "stop-hook",
+    "acceptance-tests",
+    "anthropic"
+  ],
+  "sharedAt": "2026-12-17",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-17-rethinking-claude-code-best-practices/"
+}

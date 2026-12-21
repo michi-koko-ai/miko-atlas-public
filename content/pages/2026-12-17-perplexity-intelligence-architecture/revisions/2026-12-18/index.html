@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂｜Perplexity 的智能架构</title>
+<meta name="claude:search" content="Perplexity 智能架构长图：核心论点、数字、断链例子、Code Mode、两层记忆、异步压缩、事件调度与 Miko 实验。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>Perplexity 的智能架构</h1>
+  <p>Perplexity · 技术博客 · 2026-12-17 · <a href="https://www.perplexity.ai/en-GB/hub/blog/intelligence-architecture">原文</a> · <a href="https://artificialanalysis.ai/agents/coding-agents/perplexity-cli">评测方榜单</a> · 回双篇比较</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="5312" alt="Perplexity 智能架构长图：核心论点、数字、断链例子、Code Mode、两层记忆、异步压缩、事件调度与 Miko 实验。">
+  <a href="#thesis" style="left:5.56%;top:12.88%;width:88.89%;height:10.84%"><span>一句话：让推理用在决策</span></a>
+  <a href="#evidence" style="left:5.56%;top:25.07%;width:88.89%;height:7.38%"><span>数字能证明什么</span></a>
+  <a href="#example" style="left:5.56%;top:33.81%;width:88.89%;height:9.18%"><span>贯穿例子：找断链</span></a>
+  <a href="#runtime" style="left:5.56%;top:44.34%;width:88.89%;height:10.67%"><span>代码模式：谁负责跑？</span></a>
+  <a href="#memory" style="left:5.56%;top:56.37%;width:88.89%;height:9.56%"><span>记忆：两层，不是一锅</span></a>
+  <a href="#compact" style="left:5.56%;top:67.29%;width:88.89%;height:9.18%"><span>上下文压缩：边走边整理</span></a>
+  <a href="#wake" style="left:5.56%;top:77.82%;width:88.89%;height:9.70%"><span>谁来把模型叫回来？</span></a>
+  <a href="#takeaway" style="left:5.56%;top:88.87%;width:88.89%;height:6.02%"><span>Miko：先让系统会验收</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#thesis">1 一句话：让推理用在决策</a><a href="#evidence">2 数字能证明什么</a><a href="#example">3 贯穿例子：找断链</a><a href="#runtime">4 代码模式：谁负责跑？</a><a href="#memory">5 记忆：两层，不是一锅</a><a href="#compact">6 上下文压缩：边走边整理</a><a href="#wake">7 谁来把模型叫回来？</a><a href="#takeaway">8 Miko：先让系统会验收</a></nav>
+
+<section id="thesis">
+  <h2><span class="n">1</span>一句话：让推理用在决策</h2>
+  <p>CPU 的指令集尽量保持程序语义；Agent 不一样。换工具、换上下文或换唤醒条件，可能改变它知道什么，也改变最后的行为。作者的重点是可组合与按需分配，不是用 RISC 这个词包装工具数量。</p><div class="mine">Miko 判断：工具应按责任边界切，不该拆掉内建审批、参数校验或幂等保障。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="evidence">
+  <h2><span class="n">2</span>数字能证明什么</h2>
+  <p>工具闭包约从 42 缩到十来个；21–29% 和 8–12% 分别是厂商 A/B 报的平均输入 token、会话花费降幅，不能归给某一个组件。39 秒到 2.2 秒量的是每次压缩造成的阻塞，另报单轮成本下降 4.4%。</p><p>60.2 是 Gemini 4 Carbon 执行、Opus 5.5 审核的 CLI 整套配置；Copilot 60.1，<a href="https://artificialanalysis.ai/agents/coding-agents/perplexity-cli">评测方按整数显示并列</a>，并报告 $10.92 和 58.7 分钟每任务。榜单不是单因素消融。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="example">
+  <h2><span class="n">3</span>贯穿例子：找断链</h2>
+  <p>验一个私人学习站：对入口、正文标题和段落锚点分别检查。程序记录状态和最终 URL，并核对正文是不是登录页。失败时只上报影响结果的差异及证据位置。<a href="https://www.perplexity.ai/en-GB/hub/blog/intelligence-architecture">对照原文 Figure 03、04 的构建二分和依赖连接演示</a>。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="runtime">
+  <h2><span class="n">4</span>代码模式：谁负责跑？</h2>
+  <p>模型只写一次小程序：读取页面→抽取证据→关联目标→返回异常。复杂但确定的机械操作无需逐次推理。若数据很小、每一步都要重判断，批处理未必划算。权限检查、资源上限和日志仍由运行时执行。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="memory">
+  <h2><span class="n">5</span>记忆：两层，不是一锅</h2>
+  <p>Context Window（上下文窗口）是模型本轮读到的视图；Environment（环境）保存可追溯原记录。Prefix Cache（前缀缓存）重用相同前缀的计算，不替代业务状态。厂商报 GPT 缓存命中从 89.3% 到 93.8%；采用命中节约 20 倍的模型得到约 39.3% 的估算效率提升，不是整体任务加速。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="compact">
+  <h2><span class="n">6</span>上下文压缩：边走边整理</h2>
+  <p>后台构建摘要与前台工作可以并行。设快照序号 k，切换前按顺序重新带上 k 之后的消息；最新用户改动和未完成承诺还必须可回读。压缩并不是删掉授权或完成证据。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="wake">
+  <h2><span class="n">7</span>谁来把模型叫回来？</h2>
+  <p>已知条件用代码（例如文件缺失），模糊判断可用小模型（例如报告是否答了新增要求），真正的冲突再唤回主模型。小模型允许判定「不确定」，任何外部写入仍走原审批。调度要区分没有事件、事件丢失、事件迟到。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="takeaway">
+  <h2><span class="n">8</span>Miko：先让系统会验收</h2>
+  <div class="mine">先做 A 逐条读取、B 相同函数批量读取、C 批量加短回执。用同一模型、任务和预算，比每个验收成功件的总消耗。若 C 省了 token 却漏掉假成功，不发版。这是实验方案，未运行。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>图为 Miko 原创解读。<a href="https://www.perplexity.ai/en-GB/hub/blog/intelligence-architecture">原作及图表</a>。保留数据口径、限制和出处。</p>
+</footer>
+</div>
+</body>
+</html>

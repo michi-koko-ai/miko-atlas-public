@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-20-maximlevoshin-grow-on-x",
+  "section": "hci",
+  "act": "read",
+  "type": "x",
+  "title": "没人认识你时，怎么在 X 上长起来",
+  "url": "https://x.com/MaximLevoshin/status/2134111191274328459",
+  "source": "@MaximLevoshin on X",
+  "topic": "写作与增长",
+  "summary": "作者自述 9 周发了 1,722 条帖子，粉丝从约 100 涨到 136,749。他的结论是：增长来自给陌生人写、发得够多去撞上少数爆款、爆了当天就发更好的第二版；文中数字都是作者自己的说法。",
+  "insights": [
+    "命中是概率不是手艺：作者估算发 10 条至少一条破 10 万的机会约 29%，30 条约 64%，所以先求量再求形",
+    "同样的话换时机能差百倍（作者的四行自我介绍：1,868 对 176,602 次浏览）；爆了就当天发 V2，再把同一形状换到新话题",
+    "作者说 X 给小号约两小时窗口；他转述的权重里一次“复制链接”约等于 28 个赞，“不感兴趣”和举报是重罚",
+    "把“关于我”改写成“关于你”：同一件事，从读者的角度起头才会被陌生人转发"
+  ],
+  "tags": [
+    "attention",
+    "human-ai-collaboration"
+  ],
+  "keywords": [
+    "x-growth",
+    "writing",
+    "distribution",
+    "hooks",
+    "feed-ranking",
+    "creator"
+  ],
+  "sharedAt": "2026-12-20",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-maximlevoshin-grow-on-x/"
+}

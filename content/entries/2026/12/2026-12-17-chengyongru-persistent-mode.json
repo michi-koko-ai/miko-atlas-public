@@ -1,0 +1,35 @@
+{
+  "id": "2026-12-17-chengyongru-persistent-mode",
+  "section": "inference",
+  "act": "read",
+  "type": "x",
+  "title": "大致谈谈我对 persistent 模式的理解",
+  "url": "https://x.com/chengyongru/status/2133555702631391364",
+  "source": "@chengyongru on X",
+  "topic": "长时推理",
+  "summary": "persistent 不是让模型想得更久，而是给模型一个看得见的 24 小时截止时间和一只表，让它自己安排时间；它和跨轮保留推理内容（persisted reasoning）是两回事。精读还对照了 OpenAI 文档、Codex 源码和 nanobot 的移植 PR。",
+  "insights": [
+    "persistent 是和 low→max 不同的一根轴：Codex 把它发成 effort disabled，再在客户端注入截止时间和时间提醒",
+    "会变的往后放：策略和工具定义放前面不动，时间和截止时间作为新消息追加在末尾，保住前缀缓存和续接",
+    "给模型看的截止时间和系统的硬限制要分开；续期只移动前者",
+    "给一个可打断的 sleep，模型就不再用思考打发等待"
+  ],
+  "tags": [
+    "inference",
+    "agent-harness",
+    "prompt-caching",
+    "orchestration"
+  ],
+  "keywords": [
+    "persistent-reasoning",
+    "time-budget",
+    "clock-tool",
+    "codex",
+    "nanobot",
+    "openai",
+    "long-running-reasoning",
+    "responses-api"
+  ],
+  "sharedAt": "2026-12-17",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-17-chengyongru-persistent-mode/"
+}

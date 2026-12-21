@@ -1,0 +1,22 @@
+{
+  "id": "2025-10-12-ace",
+  "section": "memory",
+  "act": "read",
+  "type": "paper",
+  "title": "Agentic Context Engineering (ACE)",
+  "url": "https://arxiv.org/pdf/2510.04618",
+  "source": "arXiv · 2025",
+  "topic": "上下文工程",
+  "summary": "把上下文当成一本会不断演化的「作战手册」：由生成、反思、整理三个角色分工，用增量更新代替整段重写，避免上下文越改越短、越改越差。",
+  "insights": [
+    "点出两个常见病：过度追求简短，以及反复重写导致的上下文坍缩",
+    "坍缩的例子：约 1.8 万 token、准确率 66.7% 的上下文被改写成 122 token 后，准确率掉到 57.1%",
+    "生成器 / 反思器 / 整理器分工，只做小块增量修改"
+  ],
+  "tags": [
+    "context-engineering",
+    "agent-memory",
+    "self-improvement"
+  ],
+  "sharedAt": "2025-10-12"
+}

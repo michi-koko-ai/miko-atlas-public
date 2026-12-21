@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-16-bcherny-tech-credit",
+  "section": "hci",
+  "act": "read",
+  "type": "x",
+  "title": "Tech Credit：把活留给下一代模型",
+  "url": "https://x.com/bcherny/status/2133385146942529738",
+  "source": "@bcherny on X",
+  "topic": "人与 AI 协作",
+  "summary": "Boris Cherny 观察到，模型变强以后，团队里有人会把功能推迟一两个月，等更强的模型来做得更快更好。他把这叫 Tech Credit，和技术债正好相反；后来又说也可以叫 tech deflation。",
+  "insights": [
+    "原因是进步在加速、人的时间机会成本变高：一小时用来发布东西，常常比一小时慢慢啃一个未来模型很快就能解决的问题更值。",
+    "他也写了不那么好听的解读：工程师变懒了，越来越不想做模型没法比较自主完成的活。",
+    "这是一条个人观察，没有给数据。"
+  ],
+  "tags": [
+    "human-ai-collaboration",
+    "coding-agents"
+  ],
+  "keywords": [
+    "tech-credit",
+    "tech-debt",
+    "tech-deflation",
+    "anthropic",
+    "opportunity-cost"
+  ],
+  "sharedAt": "2026-12-16"
+}

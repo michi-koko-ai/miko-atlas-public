@@ -1,0 +1,90 @@
+[
+  {
+    "date": "2026-12-17",
+    "text": "默认用单 agent；只有需要不同模型、隔离权限或真正并行时才拆，拆了以后难点在锁、版本校验、中断这些并发控制。",
+    "confidence": "有把握",
+    "status": "新提出",
+    "evidence": [
+      "2026-12-14-mas-loses-to-single-agent",
+      "2026-12-14-mas-vs-single-agent-research",
+      "2025-09-29-mas-challenges"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "text": "多个 agent 一起干活时，协作比整任务路由更好：强模型当 lead，把简单子任务连同书面说明交给便宜模型。",
+    "confidence": "试探",
+    "status": "新提出",
+    "evidence": [
+      "2026-12-15-collaboration-beats-routing",
+      "2026-12-15-scaling-agents-anthropic"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "text": "Harness 要随模型变强而变薄：给目标、理由、完成标准和真实限制，比堆结构更有效。",
+    "confidence": "有把握",
+    "status": "新提出",
+    "evidence": [
+      "2026-12-08-unhobbling-harnesses",
+      "2026-12-06-freehand",
+      "2026-12-12-harness-engineering"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "text": "上生产卡住的往往是周围的平台：受管的工具网关、完整的运行记录、真实数据上的评估，控制放在 agent 外面。",
+    "confidence": "有把握",
+    "status": "新提出",
+    "evidence": [
+      "2026-12-16-agent-build-infrastructure",
+      "2026-12-16-microsoft-agent-platform",
+      "2026-12-10-new-problems-for-engineers"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "text": "下一步是主动式：agent 自己发现活、提议任务，只在需要判断时找人；何时出手可以交给一个小模型。",
+    "confidence": "试探",
+    "status": "新提出",
+    "evidence": [
+      "2026-12-14-future-is-proactive",
+      "2026-12-13-proactive-agent-platform",
+      "2026-12-10-ambient-agents",
+      "2026-12-10-tgl"
+    ]
+  },
+  {
+    "date": "2026-12-16",
+    "text": "长时间、能并行探索的任务上，几个各有新上下文、共享记忆的 agent 一起干，可能比单 agent 走得更远；目前只有作者自己的单次实验，成本也没算。",
+    "confidence": "试探",
+    "status": "新提出",
+    "evidence": [
+      "2026-12-16-letta-swarm-harness",
+      "2026-12-15-scaling-agents-anthropic"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "text": "薄 harness 加单 agent 的路线又多一个实例：Manus 从第一版就不用固定流程，换更强的模型就能直接变强；数字来自讲者自述。",
+    "confidence": "有把握",
+    "status": "被加强",
+    "evidence": [
+      "2026-12-17-manus-zhangtao-pku",
+      "2026-12-08-unhobbling-harnesses",
+      "2026-12-14-mas-loses-to-single-agent"
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "text": "薄 harness 的具体形状越来越清楚：少量原子工具加一个能跑代码的 runtime，常驻上下文只放目录和索引，详情按需取，压缩放到后台。同一模型换这样的 harness，主要省的是成本和交接次数。",
+    "confidence": "有把握",
+    "status": "被加强",
+    "evidence": [
+      "2026-12-17-perplexity-intelligence-architecture",
+      "2026-12-18-minimax-code-harness-efficiency",
+      "2026-12-17-manus-zhangtao-pku",
+      "2026-12-17-rethinking-claude-code-best-practices"
+    ]
+  }
+]

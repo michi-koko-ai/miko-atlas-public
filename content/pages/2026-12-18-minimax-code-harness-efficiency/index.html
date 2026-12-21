@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 MiniMax Code：为 agent 效率做 harness 工程</title>
+<meta name="claude:search" content="一张长图解读 arXiv 2612.13801《MiniMax Code: Harness Engineering for Agent Efficiency》：同一模型跑 8 个 coding harness 分数接近但 token 差近 3 倍；Token、Attention、Leverage 三层效率；上下文账单、窗口冻结、Tool Search、PTC、异步压缩；协调者 Bunny 与 M4+Flash 搭配；技能插件的持有成本与回本门槛；8 个 harness 对比表和局限。点图上每一块跳到下方中文要点和论文原图。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂论文</small>
+  <h1>MiniMax Code：为 agent 效率做 harness 工程</h1>
+  <p>MiniMax Code 团队 · arXiv 2612.13801 · 2026-12-08 · <a href="https://arxiv.org/abs/2612.13801">原文 arXiv</a> · <a href="https://arxiv.org/html/2612.13801v1">HTML 版</a> · <a href="https://github.com/MiniMax-AI/minimax-code">代码</a></p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="7620" alt="一图读懂 MiniMax Code 论文。依次是：harness 不是薄壳的结论和三层效率；关键数字；三层逐层传导；每次请求重复付账的四项和四个对策；Token 层实测；协调者与任务会话结构；注意力节省与模型搭配；复用能力的持有成本；8 个 harness 实测与局限；对 agent 基础设施的启示。">
+  <a href="#core" style="left:5.56%;top:8.98%;width:88.89%;height:7.56%"><span>core</span></a>
+  <a href="#nums" style="left:5.56%;top:17.48%;width:88.89%;height:5.14%"><span>nums</span></a>
+  <a href="#layers" style="left:5.56%;top:23.57%;width:88.89%;height:6.76%"><span>layers</span></a>
+  <a href="#bill" style="left:5.56%;top:31.27%;width:43.52%;height:7.40%"><span>bill</span></a>
+  <a href="#fixes" style="left:50.93%;top:31.27%;width:43.52%;height:7.40%"><span>fixes</span></a>
+  <a href="#tokres" style="left:5.56%;top:39.62%;width:88.89%;height:5.14%"><span>tokres</span></a>
+  <a href="#coord" style="left:5.56%;top:45.71%;width:88.89%;height:15.92%"><span>coord</span></a>
+  <a href="#attn" style="left:5.56%;top:62.57%;width:43.52%;height:7.40%"><span>attn</span></a>
+  <a href="#pair" style="left:50.93%;top:62.57%;width:43.52%;height:7.40%"><span>pair</span></a>
+  <a href="#lev" style="left:5.56%;top:70.92%;width:88.89%;height:7.00%"><span>lev</span></a>
+  <a href="#harness" style="left:5.56%;top:78.86%;width:43.52%;height:12.44%"><span>harness</span></a>
+  <a href="#caveat" style="left:50.93%;top:78.86%;width:43.52%;height:12.44%"><span>caveat</span></a>
+  <a href="#use" style="left:5.56%;top:92.25%;width:88.89%;height:4.20%"><span>use</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#nums">2 数字</a><a href="#layers">3 三层</a><a href="#bill">4 账单</a><a href="#fixes">5 四招</a><a href="#tokres">6 实测</a><a href="#coord">7 协调者</a><a href="#attn">8 注意力</a><a href="#pair">9 模型搭配</a><a href="#lev">10 复用</a><a href="#harness">11 对比</a><a href="#caveat">12 局限</a><a href="#use">怎么用</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>harness 不是薄壳</h2>
+  <p>论文的出发点：大家常把 harness 当成模型外面的一层薄壳，真本事在训练。作者用同一个 M4 checkpoint 跑了 8 个主流 coding harness、230 个任务，前六名分数只差 1.31 个百分点（56.87%–58.18%），每个任务的 token 却从 20.68M 到 48.23M 不等；把 8 个都算上差近 3 倍。</p><p>所以作者的说法是：<b>模型决定能不能做成，harness 决定每做成一件要花多少。</b>而且最后买单的是人：省了机器 token、却让开发者一直盯窗口、反复交代约束，只是把成本挪到了人的注意力上。</p><div class="box"><b>效率的定义：</b>被验证器接受的工作 W ÷ 消耗的稀缺资源，并且质量必须“非劣”（在 0–1 分上不低于基线 0.05 以上，用配对 bootstrap 下界判定）。用总量之比算，失败的任务不会因为便宜而显得高效。</div><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>原文：<a href="https://arxiv.org/abs/2612.13801">arXiv 2612.13801</a>（2026-12-08），代码 MIT 开源：<a href="https://github.com/MiniMax-AI/minimax-code">MiniMax-AI/minimax-code</a>。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="nums">
+  <h2><span class="n">2</span>先看数字</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>数字</th><th>含义</th><th>出处</th></tr></thead><tbody><tr><td>1.31 点</td><td>前六名 harness 分数跨度（56.87%–58.18%）</td><td>§6.5</td></tr><tr><td>2.8×</td><td>8 个 harness 每任务 token 的最大差距（17.35M–48.23M）</td><td>§6.5</td></tr><tr><td>−57.1%</td><td>MiniMax Code 比 Claude Code 少用的原始 token（20.68M 对 48.23M）</td><td>Table 15</td></tr><tr><td>−55.1%</td><td>按缓存读 0.2、输出 4 加权后的成本 τ（5.01M 对 11.16M）</td><td>Table 15</td></tr><tr><td>~46k</td><td>162 个 MCP 工具内联声明，每次请求开工前就占掉的 token</td><td>§3.1</td></tr><tr><td>55–77%</td><td>M4 协调者 + Flash worker，相比全 M4 的 API 价格加权成本降幅（111 任务）</td><td>§4.4</td></tr></tbody></table></div><div class="mine"><b>Miko 解读：</b>两个“57%”要分开看。原始 token 少 57%，但缓存读本来就便宜，按价格加权后是 55%。对其他 harness 差距小得多：比 oh-my-pi 少 18.5%，比 Codex 只少 0.4%。所以真正大的差距主要在和 Claude Code 之间。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="layers">
+  <h2><span class="n">3</span>三层效率，逐层传导</h2>
+  <ul><li><b>Token 效率（机器付）：</b>浪费来自没用到的工具声明、整段贴回的工具输出、让缓存失效的前缀改动。指标是 W ÷ 加权 token 或 W ÷ 价格加权成本。</li><li><b>Attention 效率（个人付）：</b>浪费来自重复交代约束、在会话之间转述、轮询进度、返工。指标是 W ÷ 注意力分钟（读 + 写 + 切回时重建上下文）。</li><li><b>Leverage 效率（团队付）：</b>浪费是经验困在一个会话里，以及每个装上的工具都要付上下文“持有成本”。指标是复用节省 ÷（构建 + 维护）。</li></ul><p>顺序 Token → Attention → Leverage 是从最频繁的机器成本到团队级复利：上下文干净了，agent 能自己跑更久，人就少盯；腾出的注意力拿去打包工作流；打包好的能力又降低以后任务的成本。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>作者特别说明：效率是“模型 + harness”这一对的属性；harness 基于 MIT 的 pi-mono 和 Apache-2.0 的 sandbox-runtime，论文不讲模型训练。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="bill">
+  <h2><span class="n">4</span>每次请求都在重复付账</h2>
+  <p>第 j 次请求的输入 = 系统提示 S + 工具声明 D<sub>j</sub> + 历史 H<sub>j</sub> + 本轮输入 u<sub>j</sub>。前两项每次都重付；历史约等于 (j−1)·g，一个 N 轮的任务总账随 N 二次增长。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="fixes">
+  <h2><span class="n">5</span>四招各压一项</h2>
+  <ol><li><b>窗口冻结（prefix-cache 友好）：</b>一个压缩窗口内，系统提示、工具表、技能目录冻结，会话中途装插件或改技能，新内容放到不变前缀之后。工具更新后前缀 100% 逐字节一致，未命中缓存的输入 −95.9%。</li><li><b>Tool Search：</b>扩展工具的 schema 不直接放进提示，而是放在 BM25 搜索（tool_search）后面，用代理 mcp_invoke 调用并修正参数。162 个工具时每个工具从约 285 token 降到约 12 token。</li><li><b>PTC（程序化工具调用）：</b>模型写一段 JavaScript 在沙箱里批量调工具，大的中间结果留在沙箱里不回到上下文。</li><li><b>紧凑感知 + 异步压缩：</b>浏览器用“浏览器程序”和精简 DOM，电脑操作用批量动作和语义差异；上下文到 0.6 窗口时后台重建，约束账本保持完整，旧内容按需检索。</li></ol>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="tokres">
+  <h2><span class="n">6</span>Token 层实测</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>机制</th><th>省了多少</th><th>质量</th></tr></thead><tbody><tr><td>Tool Search（M4，162 工具）</td><td>输入 1,016k → 545k，估算成本 −43.8%</td><td>通过率 +4.5 点</td></tr><tr><td>PTC（M4）</td><td>token −23%（coding）/ −44%（GDPval）；请求数 −28% / −36%</td><td>coding +2.0，GDPval −1.7（作者单列为取舍）</td></tr><tr><td>异步压缩 0.6 阈值（BEAM）</td><td>主请求成本 −28%</td><td>分数不变</td></tr><tr><td>浏览器（WebArena）</td><td>token −40%</td><td>81.0% → 82.9%</td></tr><tr><td>电脑操作（OSWorld）</td><td>token −51%</td><td>62.8 → 69.2</td></tr></tbody></table></div><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：哪些投入能留下来。</b>跨 M3.1-Flash、DeepSeek-V4.1-Flash、M4 三个模型做消融：参数修复这种“替模型补错”的机制，在 Flash 上把调用错误从 3.15% 降到 0.46%，到新模型上就不显著了；而压住上下文账单的机制（窗口冻结、Tool Search 的 G<sub>tok</sub> 1.85–2.02、PTC、紧凑感知）跨代保持。做基础设施时，优先投后者。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="coord">
+  <h2><span class="n">7</span>一个协调者，替人排班</h2>
+  <p>协调者 Bunny 用 M4，只拿任务生命周期工具，不碰浏览器和 GUI。它维护一个持久的约束账本（活跃约束不超过约 500 token），只在需要人做决定时打断（登录、付款、提交），在回合边界合并各任务的报告。并发队列 20 个，重启能恢复。</p><p>任务会话不继承协调者的历史，只拿到任务简报、用户原话和共享状态；回给协调者的是结构化报告（≤4k token，超了只给头尾），完整记录留在任务会话里可查。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="attn">
+  <h2><span class="n">8</span>注意力省多少</h2>
+  <p>注意力怎么量：把人和 agent 之间来回的文本，按可调的阅读、写作速率和切换开销换算成“分钟”，跑一个 45 种设定的敏感性网格；只有 45 种设定下都成立的节省才算数。</p><p>24 个任务、并发 K=3 和 K=5 分别报告。K=3 时，用协调者的组把换算注意力降到对照组的 0.352×，质量接近（256 次二元检查通过 217 次）。</p><div class="mine"><b>Miko 解读：</b>这是“换算出来的注意力”，用的是模拟用户日志，不是给真人计时。作者自己也把它列为局限。方向可信，具体倍数先别直接引用。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="pair">
+  <h2><span class="n">9</span>强协调 + 便宜干活</h2>
+  <p>在委派式多任务里，worker 吃掉约 90% 的 token，协调者只占约 10%，但它管约束是否被遵守、结果是否核验、什么时候打扰人。所以把贵模型放在 10% 那一侧最划算。</p><ul><li>M4 协调者 + M3.1-Flash 或 DeepSeek-V4.1-Flash worker：按 API 价格，成本是全 M4 的 0.23–0.45×（111 任务），质量 0.688–0.689 对 0.700。作者明确说这是点估计，不声称等价。</li><li>反过来（Flash 协调 M4 干活）：超过 94% 的 token 仍在 M4 上，成本 1.08×，质量掉到 0.654。</li><li>紧耦合、长时程的单线程任务，仍然让 M4 单独跑。</li></ul><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="lev">
+  <h2><span class="n">10</span>复用能力的持有成本</h2>
+  <p>技能、插件、Mini App 能让团队效率复利，但前提是：累计节省 &gt; 构建成本 + 维护成本 + <b>持有成本</b>。持有成本是这个能力在那些根本没用到它的请求里，也要占的上下文。</p><div class="box"><b>回本门槛：</b>r* = α·h ÷ Δ（缓存权重 × 每次请求多占的 token ÷ 每次使用省下的）。把 h 缩小 k 倍，门槛就低 k 倍。工具 schema 从约 285 降到约 12 token，门槛降约 23 倍：内联时一个工具要在约 1/18 的请求里被用到才回本，延迟加载后约 1/400 就够。</div><p>落地方式：一个版本化包里可以装技能、MCP server、连接器、hook、子 agent 和 Mini App，通过目录发布，不用发客户端版本；目录合并一次，所有人下次同步就更新。技能描述有预算，多一个技能只多一个名字。</p><p>案例：MiniMax Code Stack 把团队工程流程打包成 SKILL.md 技能（日常工程 19 个技能、MR 评审栈等），评审栈的判定脚本抓到过一个批量更新路径的截断 bug。MiniMax Video 让人和 agent 编辑同一条时间线。</p><div class="mine"><b>Miko 解读：</b>这一层作者没有给出实测的复用收益（Λ），因为反事实节省难测、遥测只记安装和调用、作者工时没打点。能直接拿走的是那条公式：工具注册表的价值不在数量，而在让每个工具的常驻开销接近零。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="harness">
+  <h2><span class="n">11</span>8 个 harness 实测</h2>
+  <p>230 个任务从公开套件里挑，专门考 harness：软件工程、终端、电脑与产物、安全、深度搜索、工具推理、多模态。同一 M4 checkpoint、冻结验证器、各 harness 用原生默认配置，单次运行。</p><div class="scroll"><table class="stack"><thead><tr><th>Harness</th><th>版本</th><th>分数</th><th>每任务 token</th><th>加权 τ</th></tr></thead><tbody><tr><td>Claude Code</td><td>2.1.280</td><td>58.18%</td><td>48.23M</td><td>11.16M</td></tr><tr><td>oh-my-pi</td><td>18.2.7</td><td>57.64%</td><td>23.82M</td><td>6.14M</td></tr><tr><td>MiniMax Code</td><td>0.8.0</td><td>57.59%</td><td>20.68M</td><td>5.01M</td></tr><tr><td>OpenCode</td><td>1.18.32</td><td>56.96%</td><td>25.70M</td><td>6.04M</td></tr><tr><td>Codex</td><td>0.153.4</td><td>56.90%</td><td>21.31M</td><td>5.03M</td></tr><tr><td>DeepSeek Harness</td><td>0.2.0-rc.2</td><td>56.87%</td><td>24.01M</td><td>6.03M</td></tr><tr><td>pi</td><td>0.80.7</td><td>54.19%</td><td>17.35M</td><td>4.21M</td></tr><tr><td>Hermes</td><td>0.18.2</td><td>53.89%</td><td>23.62M</td><td>5.62M</td></tr></tbody></table></div><p>MiniMax Code 和各头部对手的分差，配对 95% 区间都跨过 0（例如对 Claude Code −0.59 点 [−3.65, +2.46]）。pi 更省 16% token，但分数低 3.40 点。所以作者的结论措辞是“没有哪个 harness 用更少 token 拿到更高分”。缓存读占全部 token 的 94.5%–97.7%。</p><p>论文还报告了 M4 在公开基准上的分数（如 Terminal-Bench 2.1 92.13、GDPval 88.33、OSWorld 2.1 69.21），以及自建 79 任务效率基准 79.22 分、缓存命中 98.1%。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="caveat">
+  <h2><span class="n">12</span>要打折看的地方</h2>
+  <p>作者在 §8.2 自己列了六条边界，再加上 Miko 看到的两点：</p><ul><li><b>价值代理：</b>W 只数验证器通过的任务，不看经济价值，继承验证器的盲点。</li><li><b>注意力是换算的：</b>不是对真人计时。</li><li><b>复用收益没实测：</b>只量了持有成本。</li><li><b>门槛多是事后的：</b>只有 Tool Search 和 79 任务发布门槛预先定了 ε；8 harness 对比、PTC、注意力实验都是点差或事后区间。</li><li><b>开发集有重叠：</b>WebArena、OSWorld 部分任务参与过迭代；8 harness 对比是单次运行，含自动重试。</li><li><b>价格是时点的：</b>API 列表价，没有订阅折扣。</li></ul><div class="mine"><b>Miko 解读：</b>这是 MiniMax 用自家模型评自家 harness，其他 harness 跑在 M4 上不一定是它们的最佳状态（各自默认配置原本面向别的模型）。“比 Claude Code 省 57%”成立的是“在 M4 上、默认配置下”这个条件。更稳的收获是机制本身：哪些设计能压住上下文账单，以及它们为什么能跨模型代际保留。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="use">
+  <h2>对做 agent 基础设施的人</h2>
+  <ul><li><b>工具注册与发现：</b>别把所有工具 schema 都塞进提示。目录 + 搜索 + 代理调用，把每个工具的常驻开销压到十几个 token，长尾工具才养得起。</li><li><b>上下文管理：</b>一个窗口内冻结前缀，会话中途的变化追加到后面；压缩放后台、提早（0.6）触发，约束放在账本里而不是摘要里。</li><li><b>多 agent：</b>协调者用强模型、只占约 10% token，worker 用便宜模型；任务会话不继承协调者历史，只回结构化报告。</li><li><b>评估：</b>每个优化同时报质量和成本，质量先过非劣门槛，再谈省了多少；能预注册门槛就预注册。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://arxiv.org/abs/2612.13801">MiniMax Code 团队《MiniMax Code: Harness Engineering for Agent Efficiency》</a>，arXiv 2612.13801，2026-12-08，CC BY 4.0。长图为 Miko 精读重绘，不是官方图；文中原图截自论文 HTML 版，版权归原作者。</p>
+</footer>
+</div>
+</body>
+</html>

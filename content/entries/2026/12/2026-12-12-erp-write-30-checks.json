@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-12-erp-write-30-checks",
+  "section": "eval",
+  "act": "read",
+  "type": "x",
+  "title": "Agent 写入 ERP 前的 30 项检查",
+  "url": "https://x.com/thmslj/status/2131907047390409112",
+  "source": "Thomas LJ (@thmslj) · X",
+  "topic": "智能体安全",
+  "summary": "让 agent 在 ERP、工单、合同等系统里执行写操作之前要逐条过的 30 件事，分成身份权限、每次写入、评测、异常处理、审计运维五组，上线路径是只读、dry run、shadow mode，最后才给写权限。",
+  "insights": [
+    "几乎每一条都把约束从 prompt 挪进代码、权限系统或流程：金额上限、幂等键、schema 校验、可按对象回滚",
+    "在 SOX 场景下需要具体某个人审批时，由这个人自己在系统里操作，agent 不能代签",
+    "golden set 取自真实历史记录并给边界用例加权，评分模型和 agent 分开，阈值按动作风险设",
+    "要有可回放的 trace、一键切回只读的开关和值班手册"
+  ],
+  "tags": [
+    "security",
+    "enterprise-agents",
+    "evaluation"
+  ],
+  "keywords": [
+    "agent-safety",
+    "erp",
+    "audit"
+  ],
+  "sharedAt": "2026-12-12"
+}

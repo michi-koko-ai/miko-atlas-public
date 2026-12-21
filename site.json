@@ -1,0 +1,134 @@
+{
+  "site": {
+    "name": "Miko",
+    "owner": "Snowan",
+    "tagline": "Snowan 的个人主页。和家里的两只猫 Michi、Koko 一起，把读过、学过、写过的东西慢慢攒成一片知识之海。",
+    "updated": "2026-12-21"
+  },
+  "profile": {
+    "projects": [
+      {
+        "id": "super-agent",
+        "name": "个人超级智能体",
+        "where": "个人项目 · 进行中",
+        "text": "把不同工具里的记忆连成一张统一的图谱，在此之上试验数字分身与多智能体协作。"
+      }
+    ]
+  },
+  "acts": [
+    {
+      "id": "learn",
+      "name": "学习"
+    },
+    {
+      "id": "read",
+      "name": "阅读"
+    },
+    {
+      "id": "note",
+      "name": "整理"
+    },
+    {
+      "id": "write",
+      "name": "写作"
+    },
+    {
+      "id": "share",
+      "name": "分享"
+    }
+  ],
+  "themes": [
+    {
+      "id": "sea",
+      "name": "知识之海",
+      "note": "日系动漫风的航海日志图：每座岛是一类知识，Michi 和 Koko 一站一站去探索；猫和插画都来自 Snowan 自己的图",
+      "start": {
+        "name": "出发港",
+        "log": "Michi 和 Koko 把航海日志翻到第一页。船上装了小鱼干、一盏灯，还有很多很多问题。"
+      },
+      "layout": {
+        "ai": {
+          "x": 560,
+          "y": 600,
+          "s": 0.95,
+          "dock": [
+            700,
+            612
+          ]
+        },
+        "inference": {
+          "x": 900,
+          "y": 490,
+          "s": 0.68,
+          "dock": [
+            786,
+            498
+          ]
+        },
+        "agents": {
+          "x": 600,
+          "y": 205,
+          "s": 0.9,
+          "dock": [
+            790,
+            300
+          ]
+        },
+        "memory": {
+          "x": 330,
+          "y": 505,
+          "s": 0.78,
+          "dock": [
+            458,
+            515
+          ]
+        },
+        "eval": {
+          "x": 1080,
+          "y": 620,
+          "s": 0.9,
+          "dock": [
+            945,
+            640
+          ]
+        },
+        "hci": {
+          "x": 130,
+          "y": 650,
+          "s": 0.8,
+          "dock": [
+            262,
+            664
+          ]
+        },
+        "harbor": [
+          800,
+          655
+        ]
+      },
+      "photos": {
+        "harbor": "img/ph-harbor.webp",
+        "ai": "img/ph-ai.webp",
+        "inference": "img/ph-inference.webp",
+        "agents": "img/ph-agents.webp",
+        "memory": "img/ph-memory.webp",
+        "eval": "img/ph-eval.webp",
+        "hci": "img/ph-hci.webp"
+      },
+      "photoAlt": {
+        "harbor": "Michi 和 Koko 坐在电车座位上，窗外是蓝天",
+        "ai": "Michi 和 Koko 在樱花下的野餐布上",
+        "inference": "Michi 和 Koko 在饭团小店的柜台前",
+        "agents": "Michi 和 Koko 躺在云朵上做梦",
+        "memory": "Michi 和 Koko 盖着小被子睡觉",
+        "eval": "Michi 和 Koko 盯着碗里的金鱼",
+        "hci": "Michi 和 Koko 在红色邮筒旁的乡间小路上"
+      }
+    },
+    {
+      "id": "mini",
+      "name": "极简科技",
+      "note": "石灰底、黑字、砖红点缀的安静排版"
+    }
+  ]
+}

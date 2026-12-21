@@ -1,0 +1,65 @@
+[
+  {
+    "date": "2026-12-17",
+    "text": "难的不是记住，而是记什么、什么时候作废、什么时候去查。",
+    "confidence": "有把握",
+    "status": "新提出",
+    "evidence": [
+      "2026-12-16-agent-memory-reading-list",
+      "2025-12-28-memory-survey"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "text": "边干边记不够，还要离线回看原始日志、纠错并整理笔记，也就是“做梦”。",
+    "confidence": "有把握",
+    "status": "新提出",
+    "evidence": [
+      "2026-12-14-agent-memory-dreaming",
+      "2026-12-10-sleep-time-compute",
+      "2026-12-16-agent-memory-reading-list"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "text": "上下文要按需发现，不要一开始全塞进去：工具、文件、子任务都可以延迟展开。",
+    "confidence": "有把握",
+    "status": "新提出",
+    "evidence": [
+      "2026-01-07-cursor-dynamic-context",
+      "2026-02-20-tool-search-tool",
+      "2026-12-11-agent-context-engineering"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "text": "压缩上下文要顺着 KV 缓存来：在原对话末尾追加总结请求，用上前缀缓存，再带着摘要继续。",
+    "confidence": "有把握",
+    "status": "新提出",
+    "evidence": [
+      "2026-12-16-context-compaction",
+      "2026-12-11-agent-context-engineering"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "text": "把经验提炼成可复用的策略或手册，增量更新，而不是整段重写。",
+    "confidence": "试探",
+    "status": "新提出",
+    "evidence": [
+      "2025-10-12-ace",
+      "2025-10-13-reasoningbank"
+    ]
+  },
+  {
+    "date": "2026-12-20",
+    "text": "离线整理（dreaming）正在变成常驻 agent 的标配：白天只随手记，夜里把笔记合并进长期记忆，能改行为的改动（如技能改进）先写成提案等人审。",
+    "confidence": "有把握",
+    "status": "被加强",
+    "evidence": [
+      "2026-12-19-ndrezn-persistent-agent-patterns",
+      "2026-12-19-agent-memory-deep-research",
+      "2026-12-14-agent-memory-dreaming"
+    ]
+  }
+]

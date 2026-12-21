@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-20-iykshani-post-training-rl",
+  "section": "ai",
+  "act": "learn",
+  "type": "x",
+  "title": "LLM 后训练与 RL，从零讲到深处",
+  "url": "https://x.com/iykshani/status/2132494929977065958",
+  "source": "@iykshani on X",
+  "topic": "后训练与 RL",
+  "summary": "后训练归结为两个问题：分数从哪来（奖励模型或 verifier），以及怎样把分数变成不把模型搞坏的更新（PPO、GRPO）。作者用 0.5B 小模型、1–3 个 seed 的实验检验了几种流行说法，数字是作者的小实验，看方向。",
+  "insights": [
+    "GRPO 用组内均值代替 PPO 的 critic：同一题采 8 个 rollout，对的往上推、错的往下压；作者实验里，先验弱时只罚错答案会让训练崩掉",
+    "全组结果一致时优势为 0，惩罚传不到梯度里：8 个都作弊或都失败，这一步等于白算；每组留一个诚实样本能解",
+    "作者认为“RL 只更新一个小子网络”大多是 bf16 舍入造成的错觉；RL 更新离 base 近，所以忘得少",
+    "系统侧：rollout 占大部分 GPU（作者估计 70–90%），采样器和训练器算出的概率不一致、MoE 路由翻转都会悄悄带偏更新；rollout 引擎本身就是推理引擎"
+  ],
+  "tags": [
+    "llm",
+    "rl-environments",
+    "inference"
+  ],
+  "keywords": [
+    "post-training",
+    "grpo",
+    "ppo",
+    "rlvr",
+    "verifiers",
+    "reward-models",
+    "pass-at-k",
+    "async-rl"
+  ],
+  "sharedAt": "2026-12-20",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-iykshani-post-training-rl/"
+}

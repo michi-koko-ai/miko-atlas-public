@@ -1,0 +1,42 @@
+# AI 推理（推理齿轮工坊）
+
+模型怎么跑得又快又省：服务、批处理、缓存、量化和硬件。
+
+相连的岛：AI Agents、AI
+
+## 现在的见解
+由 Claude 根据岛上的阅读整理，会随新的阅读更新。
+
+- [有把握 · 2026-12-17] 学推理不必先有 GPU：先打 Transformer 基础，从路由和服务层切入，再往运行时和 vLLM 深入。（依据：Directionless to Inference (Part 1)）
+- [有把握 · 2026-12-17] 提示缓存按模型分开，所以模型路由通常在对话开始选一次，之后尽量不换；压缩上下文也要顺着缓存来。（依据：Introducing a model router for Claude Enterprise、ok,这是我关于上下文压缩所知道的一切）
+- [试探 · 2026-12-17] 推理在变长：模型可以围绕一个目标连续推理、调工具很久，推理服务要按长任务来设计。（依据：Persistent reasoning（OpenAI API 指南））
+- [试探 · 2026-12-17] 长时推理的关键是让模型知道时间：给它截止时间、时钟和可打断的 sleep，这些接线在 harness 侧就能做；模型是否真学会按剩余时间分配，还没有公开证据。（依据：Persistent reasoning（OpenAI API 指南）、大致谈谈我对 persistent 模式的理解）
+- [试探 · 2026-12-18] 多 agent 里按角色分模型：协调者 token 占比小却决定约束和核验，放强模型；占大头 token 的 worker 用便宜模型。反过来配，成本不降、质量还掉。（依据：MiniMax Code: Harness Engineering for Agent Efficiency）
+
+## 学习路径
+- 入门：[Directionless to Inference (Part 1)](https://x.com/say_lee_x/status/2131669364231258492) — 没有 ML 背景也能入门推理工程的路线
+- 进阶：[Introducing a model router for Claude Enterprise](https://claude.com/resources/articles/auto-model-router) — 模型路由为什么只在对话开头选一次
+- 前沿：[Persistent reasoning（OpenAI API 指南）](https://developers.openai.com/api/docs/guides/persistent-reasoning) — 单个任务连续推理很久，服务要怎么设计
+
+## 还在想的问题
+- 长时推理任务的状态、成本和中断该怎么管？
+- 路由放在请求开始，还是边做边换？
+
+## 标签
+推理服务（4）、学习路线与综述（2）、提示缓存（2）、编排与长任务（2）、Harness（1）、KV 缓存（1）、模型路由（1）、成本（1）
+
+## 条目（5）
+- [Speculative Decoding: 0 to 1 LLM Inference](https://x.com/heman10x/status/2133880647605244113) — decode 时 GPU 大部分时间在搬权重，所以先让小草稿器猜几个词，大模型读一次权重并行检查；修正拒绝采样让输出分布和大模型单独跑完全一样。草稿器从独立小模型演进到 EAGLE、EAGLE-3、DSpark 和 Saguaro。（X 帖子 · 2026-12-18）
+  - 收获：加速取决于接受率 α、草稿成本 c、一次猜几个 γ 和 batch：代码比开放文字接受率高，batch 打满后算力不再空闲，收益趋近 1 倍；接受规则 min(1, p/q)，被拒就从 max(0, p−q) 重新抽，所以是无损的：不改大模型的任何输出概率；EAGLE 读大模型的隐藏状态做 1 层草稿头，EAGLE-3 融合早中晚三层并用 Training-Time Test 训练；文中速度数字来自各论文自报；选型：先看 batch 和显存，有空闲 GPU 可考虑异步的 Saguaro；上线前把代码和开放文字分开测，并和 KV 压缩一起用
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-18-heman10x-speculative-decoding/
+- [大致谈谈我对 persistent 模式的理解](https://x.com/chengyongru/status/2133555702631391364) — persistent 不是让模型想得更久，而是给模型一个看得见的 24 小时截止时间和一只表，让它自己安排时间；它和跨轮保留推理内容（persisted reasoning）是两回事。精读还对照了 OpenAI 文档、Codex 源码和 nanobot 的移植 PR。（X 帖子 · 2026-12-17）
+  - 收获：persistent 是和 low→max 不同的一根轴：Codex 把它发成 effort disabled，再在客户端注入截止时间和时间提醒；会变的往后放：策略和工具定义放前面不动，时间和截止时间作为新消息追加在末尾，保住前缀缓存和续接；给模型看的截止时间和系统的硬限制要分开；续期只移动前者；给一个可打断的 sleep，模型就不再用思考打发等待
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-17-chengyongru-persistent-mode/
+- [Directionless to Inference (Part 1)](https://x.com/say_lee_x/status/2131669364231258492) — 作者没有 ML 背景，几个月从零学会推理工程：先打 ML 和 Transformer 基础，再从不需要 GPU 的路由与服务层切入，靠给 AIBrix 修 bug、提 RFC 建立直觉，最后往运行时和 vLLM 深入，并在 M1 MacBook 上做本地推理实践。（X 帖子 · 2026-12-15）
+  - 收获：推理分三层：基础设施（GPU）、软件与工具（vLLM、SGLang）、运行时；运行时的核心是让 KV 缓存小、搬的字节少。；屋顶线模型（Roofline）不能跳，它决定你卡在显存带宽还是算力。；从路由与服务层入门最省钱：大多数 bug 不用租 GPU，修真实 bug 才真正懂前缀缓存、会话亲和等路由策略。；动手永远胜过只读：作者从修 bug 到提 2 个 RFC，再到本地跑基准测试，Kernel 留到最后。
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-15-directionless-to-inference/
+- [Introducing a model router for Claude Enterprise](https://claude.com/resources/articles/auto-model-router) — Claude Enterprise 推出模型路由 Auto（beta）：读每个新对话里第一条有具体任务的消息，在 Haiku、Sonnet、Opus 5.5 中选模型和思考力度。之后整段对话一般不再换模型，因为每个模型的提示缓存是分开的。（博客 · 2026-12-15）
+  - 收获：路由的粒度是“会话”而不是“每条消息”：中途换模型要按高价重算整段对话；打招呼或泛泛的开头先用 Sonnet，等出现具体任务再选；目标不是比全员小模型更省，而是把前沿模型的钱花在最需要的工作上；这是副本路由之上的一层：同样受前缀缓存亲和的约束
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-15-claude-auto-model-router/
+- [Persistent reasoning（OpenAI API 指南）](https://developers.openai.com/api/docs/guides/persistent-reasoning) — Responses API 的测试版功能：给模型一个长期目标，让它在多次工具调用之间持续推理，单个任务最长可以做 24 小时。（链接 · 2026-12-12）
+  - 收获：打开方式是设 24 小时截止时间并带上内置的 clock 工具，不能同时设固定的推理强度；截止时间只在新一轮用户输入或显式的配置更新时续期，上下文压缩不会延长；用量和成本可能明显变高，文档建议和固定推理强度对比后再用；暂不支持 Conversations API、truncation 参数和多智能体

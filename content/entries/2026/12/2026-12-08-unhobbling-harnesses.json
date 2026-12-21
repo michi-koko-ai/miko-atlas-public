@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-08-unhobbling-harnesses",
+  "section": "agents",
+  "act": "read",
+  "type": "blog",
+  "title": "Unhobbling agent harnesses",
+  "url": "https://claude.dev/blog/unhobbling-agent-harnesses/",
+  "source": "claude.dev",
+  "topic": "Harness",
+  "summary": "框架里的各种结构是为了补某一代模型的短板，模型变强后反而成了拖累。更好的做法是给模型目标、理由、完成标准和真实的资源限制。",
+  "insights": [
+    "作者的工单测试里，这些结构让每张工单多花 11% 到 89%，准确率却没有提升",
+    "token 预算设得太低时，每个班次最后 5 张工单的解决率从 100% 掉到 41%",
+    "测试规模小，基线准确率已超过 99%，结论要打折看"
+  ],
+  "tags": [
+    "agent-harness",
+    "agent-architecture"
+  ],
+  "keywords": [
+    "model-capability",
+    "design"
+  ],
+  "sharedAt": "2026-12-08"
+}

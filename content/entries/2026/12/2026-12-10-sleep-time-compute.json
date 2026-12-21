@@ -1,0 +1,27 @@
+{
+  "id": "2026-12-10-sleep-time-compute",
+  "section": "memory",
+  "type": "paper",
+  "starter": true,
+  "title": "Sleep-time Compute: Beyond Inference Scaling at Test-time",
+  "url": "https://arxiv.org/abs/2504.13171",
+  "source": "arXiv · 2025 · Letta",
+  "topic": "记忆与上下文",
+  "summary": "在用户提问之前，利用空闲时间预先整理上下文与记忆，减少提问时的推理开销。",
+  "insights": [
+    "同等准确率下，测试时计算量约减少 5 倍",
+    "离线整合记忆是主动式智能体的重要基础",
+    "与 Letta 的后台记忆智能体思路一致"
+  ],
+  "tags": [
+    "agent-memory",
+    "context-engineering"
+  ],
+  "keywords": [
+    "memory",
+    "offline-compute",
+    "context-management"
+  ],
+  "sharedAt": "2026-12-10",
+  "act": "read"
+}

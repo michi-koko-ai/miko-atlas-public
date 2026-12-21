@@ -1,0 +1,25 @@
+{
+  "id": "2025-09-29-mast",
+  "section": "eval",
+  "act": "read",
+  "type": "paper",
+  "title": "Why Do Multi-Agent LLM Systems Fail?",
+  "url": "https://arxiv.org/pdf/2503.13657",
+  "source": "arXiv · 2025",
+  "topic": "多智能体失败",
+  "summary": "分析了 200 多条多智能体运行记录，整理出 14 种失败方式，分成三大类，给多智能体系统的问题排查提供了一张地图。",
+  "insights": [
+    "规格问题最多（约 42%），其次是智能体之间配合失调（约 37%），验证不足约 21%",
+    "标注一致性很高（Kappa 0.88），分类可以复用",
+    "很多失败不是模型不够强，而是系统设计和分工出了问题"
+  ],
+  "tags": [
+    "multi-agent",
+    "failure-analysis",
+    "evaluation"
+  ],
+  "keywords": [
+    "failure-taxonomy"
+  ],
+  "sharedAt": "2025-09-29"
+}

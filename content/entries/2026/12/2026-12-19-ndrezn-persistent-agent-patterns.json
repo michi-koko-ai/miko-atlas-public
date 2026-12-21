@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-19-ndrezn-persistent-agent-patterns",
+  "section": "agents",
+  "act": "read",
+  "type": "x",
+  "title": "Patterns for building persistent agents",
+  "url": "https://x.com/ndrezn/status/2134335659980521886",
+  "source": "Nathan Drezner (LangChain) on X",
+  "topic": "常驻 agent",
+  "summary": "常驻 agent 可以拆成六个能一个个加上的模式：Watch mode、Goals、Skills、Heartbeat、Dreaming、Agent swarms。每小时的心跳和频道新消息唤醒同一个 agent，它先判断要不要开口，没事就回 [quiet]；文中的产品能力是作者（LangChain）的说法。",
+  "insights": [
+    "Watch mode 看频道每条消息，自己判断要不要插话，没必要就回 [quiet]，需要时排一个之后的回看",
+    "每个长任务一份目标文件：状态、期望结果、当前状态、下一步，由统一的心跳推进，完成后停掉检查",
+    "主动性要有预算：作者建议 24 小时最多 1 条主动提议，只在工作时间，拒绝过的话题不再提",
+    "Dreaming 每晚把白天随手记的笔记合并进长期记忆文件，不清空整个缓冲；技能改进先写成提案等人审"
+  ],
+  "tags": [
+    "proactive-agents",
+    "agent-harness",
+    "agent-memory",
+    "multi-agent"
+  ],
+  "keywords": [
+    "persistent-agents",
+    "heartbeat",
+    "watch-mode",
+    "dreaming",
+    "agent-swarms",
+    "langchain",
+    "langsmith"
+  ],
+  "sharedAt": "2026-12-20",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-19-ndrezn-persistent-agent-patterns/"
+}

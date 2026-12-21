@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-18",
+  "date": "2026-12-18",
+  "period": "2026-12-18 Pacific",
+  "title": "12 月 18 日｜让 Agent 的成本与记忆都可验证",
+  "summary": [
+    "在能核实的记录里：分享 2 个来源；Miko 完成 2 项整理；9 件新作品上线，另有 1 批旧作品入档。没有可确认的本人已读记录，不代表没有阅读。",
+    "两条研究线：同一模型换 Harness 会改变成本；同一个回答正确，也不代表 Agent Memory 的持久记录已经写对。",
+    "时光展从静态时间线升级到连续可播放的路线；这是交互更新，不再计作一件新作品。"
+  ],
+  "entries": [
+    "2026-12-17-perplexity-intelligence-architecture",
+    "2026-12-18-minimax-code-harness-efficiency"
+  ],
+  "insights": [
+    {
+      "island": "memory",
+      "text": "待复验。本日未运行旧／新模型 × 旧绕路开／关四组同题对照，没有证据把任何历史问题标为已被模型解决。MiniMax 的同模型跨 Harness 对照和 FEB-30 的状态评测，只作各自范围内的证据。"
+    }
+  ],
+  "mine": "先把可用能力和可验证结果分开：模型可以少被唤醒，但每一次外部写入仍应能回读，跨会话记忆仍要能追溯与撤回。",
+  "start": "2026-12-18",
+  "end_exclusive": "2026-12-19",
+  "timezone": "America/Los_Angeles"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "2025-11-14-google-agent-whitepapers",
+  "section": "agents",
+  "act": "share",
+  "type": "course",
+  "title": "Google × Kaggle AI Agents Intensive：五篇智能体白皮书",
+  "url": "https://blog.google/technology/developers/ai-agents-intensive-recap/",
+  "source": "Google · Kaggle",
+  "topic": "智能体入门到上线",
+  "summary": "Google 五天智能体课程配套的五篇白皮书，从智能体是什么，一路讲到工具与 MCP、会话与记忆、质量评估和上线生产。",
+  "insights": [
+    "五篇依次是：智能体入门、工具与 MCP、上下文工程（会话与记忆）、智能体质量、从原型到生产",
+    "适合当作一套完整的智能体工程地图来读"
+  ],
+  "tags": [
+    "agent-architecture",
+    "mcp",
+    "context-engineering"
+  ],
+  "keywords": [
+    "ai-agents",
+    "production"
+  ],
+  "sharedAt": "2025-11-14"
+}

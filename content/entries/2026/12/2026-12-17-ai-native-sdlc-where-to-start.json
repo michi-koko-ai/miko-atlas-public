@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-17-ai-native-sdlc-where-to-start",
+  "section": "agents",
+  "act": "read",
+  "type": "blog",
+  "title": "The path to an AI-native SDLC: where and how to start",
+  "url": "https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start",
+  "source": "Claude Blog",
+  "topic": "AI-native 研发流程",
+  "summary": "只加速写代码没用，活会堵在评审和发布上。先找整条流程里等得最久的那一步，让一个团队在 30 天里修好，速度指标和回滚率一起看，再去修下一个瓶颈。",
+  "insights": [
+    "一个速度指标配一个质量指标，比如上线天数下降、回滚率不上升",
+    "按风险分三级决定人看多少：探索、常规、关键",
+    "新 agent 先跑影子模式，只评审不动手；回滚率上升就暂停",
+    "评测集从过去的事故、回滚和漏掉的 bug 里来，规则或模型一变就重跑"
+  ],
+  "tags": [
+    "coding-agents",
+    "enterprise-agents",
+    "evaluation",
+    "human-in-the-loop"
+  ],
+  "keywords": [
+    "ai-native-sdlc",
+    "shadow-mode",
+    "claude-code",
+    "anthropic",
+    "rollout",
+    "bottleneck"
+  ],
+  "sharedAt": "2026-12-17",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-17-ai-native-sdlc-where-to-start/"
+}

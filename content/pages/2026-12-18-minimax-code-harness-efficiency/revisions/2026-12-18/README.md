@@ -1,0 +1,1 @@
+2026-12-18 Miko One Image · deployed source snapshot c9457076f6b4f237e145122080db9b928549ac07. Current design renderer c8e597e007ecff8cc865690abd93ad76b6019d32. The page HTML and displayed images are preserved here as delivered; the previous spec is at the entry root and is not an exact source for this revision. MiniMax figures retain their on-page arXiv CC BY 4.0 attribution.

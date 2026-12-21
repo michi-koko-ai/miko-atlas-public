@@ -1,0 +1,24 @@
+{
+  "id": "2026-02-20-cloudflare-code-mode",
+  "section": "agents",
+  "act": "note",
+  "type": "blog",
+  "title": "Code Mode: give agents an entire API in 1,000 tokens",
+  "url": "https://blog.cloudflare.com/code-mode-mcp/",
+  "source": "Cloudflare Blog",
+  "topic": "MCP 工具发现",
+  "summary": "Cloudflare 把整个 API 做成一个 MCP 服务器，只开放搜索和执行两个工具：模型对着类型化的 SDK 写代码，在沙箱里运行，而不是每个接口一个工具。和工具搜索是互补的两种扩展方式。",
+  "insights": [
+    "2500 多个接口，上下文成本却只有约 1000 token",
+    "比每个接口一个工具的做法少用约 99.9% 的输入 token",
+    "生成的代码在隔离的沙箱里执行"
+  ],
+  "tags": [
+    "mcp"
+  ],
+  "keywords": [
+    "code-mode",
+    "tool-use"
+  ],
+  "sharedAt": "2026-02-20"
+}

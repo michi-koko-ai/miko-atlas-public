@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-20-addyosmani-claude-code-mods",
+  "section": "agents",
+  "act": "read",
+  "type": "x",
+  "title": "Claude Code Mods 入门",
+  "url": "https://x.com/addyosmani/status/2115326629488824753",
+  "source": "@addyosmani on X",
+  "topic": "harness 扩展",
+  "summary": "Mods 是打包进插件、在会话里加载一次的小段 JS/TS：用 hook 接事件、改行为、加界面。事件像中间件一样穿过一条 hook 链，每个 hook 可以观察、改写后往下传、或直接接管；作者用三个例子说明，并提醒 mods 没有沙箱。",
+  "insights": [
+    "hook 链就是会话里的中间件：await next(e) 是观察，next({...e}) 是改写，不调 next 直接返回 deny 就是接管",
+    "和 settings 里的 hook 比：mod 加载一次、自己记状态、能画横条和窗格、能注册命令和工具",
+    "三个例子各答一个问题：Token Weather 还剩多少上下文，Blast Radius 马上跑的命令会毁掉什么，Replay Theater Claude 刚改了啥",
+    "mods 能读文件、发请求，没有沙箱；真正拦命令要靠权限规则，mod 是护栏不是防火墙，装之前读源码"
+  ],
+  "tags": [
+    "agent-harness",
+    "coding-agents",
+    "observability",
+    "security"
+  ],
+  "keywords": [
+    "claude-code",
+    "mods",
+    "hooks",
+    "plugins",
+    "middleware",
+    "context-window"
+  ],
+  "sharedAt": "2026-12-20",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-addyosmani-claude-code-mods/"
+}

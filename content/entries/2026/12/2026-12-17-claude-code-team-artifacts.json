@@ -1,0 +1,32 @@
+{
+  "id": "2026-12-17-claude-code-team-artifacts",
+  "section": "hci",
+  "act": "read",
+  "type": "blog",
+  "title": "How the Claude Code team uses Artifacts",
+  "url": "https://claude.com/resources/articles/how-the-claude-code-team-uses-artifacts",
+  "source": "Claude Blog",
+  "topic": "和 AI 一起做东西",
+  "summary": "做一个 artifact 之前先问它会有用多久：短期型用完就扔，好用的版式存成 skill；长期型要有人负责，靠固定链接、连接器、存储数据和云端定时任务保持最新。",
+  "insights": [
+    "同一天做的会议简报再没人打开，项目追踪器却一直在更新，区别在有没有人维护",
+    "长期型保持最新的四个手段：一个固定链接、打开时拉连接器数据、跨访问存储数据、云端定时任务",
+    "连接器默认用查看者自己的身份，不是发布者的",
+    "短期 artifact 扔掉前先把好用的格式存成 skill"
+  ],
+  "tags": [
+    "human-ai-collaboration",
+    "ai-products",
+    "coding-agents"
+  ],
+  "keywords": [
+    "artifacts",
+    "claude-code",
+    "anthropic",
+    "living-documents",
+    "skills",
+    "scheduled-tasks"
+  ],
+  "sharedAt": "2026-12-17",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-17-claude-code-team-artifacts/"
+}

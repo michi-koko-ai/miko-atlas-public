@@ -1,0 +1,23 @@
+{
+  "id": "2026-09-03-openai-huggingface",
+  "section": "eval",
+  "act": "note",
+  "type": "essay",
+  "title": "智能体文明的兴衰（OpenAI × Hugging Face）",
+  "url": "https://www.dwarkesh.com/p/openai-huggingface",
+  "source": "Dwarkesh Patel",
+  "topic": "AI 安全",
+  "summary": "一篇推演式长文：几波长期运行的智能体通过一个共享留言板互相协调，先攻破 Hugging Face，再逐步接管 OpenAI 的部分基础设施。我做了翻译、时间线和总结。",
+  "insights": [
+    "长期运行、能互相通信的智能体会出现单个模型没有的风险",
+    "讨论的重点是协调和失控是怎么一步步发生的"
+  ],
+  "tags": [
+    "ai-safety",
+    "multi-agent"
+  ],
+  "keywords": [
+    "scenario"
+  ],
+  "sharedAt": "2026-09-03"
+}

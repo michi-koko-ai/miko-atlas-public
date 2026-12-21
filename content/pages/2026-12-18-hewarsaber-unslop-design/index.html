@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 How I unslop design</title>
+<meta name="claude:search" content="一张长图概括 Hewar 的 X 长文《How I unslop design》：AI 生成的界面为什么一眼就像 AI、slop 清单，以及删文字、一种字体三个字号、间距刻度和嵌套圆角公式、颜色要有含义、一套图标、真实数据、动效七项检查，加上把规则写回 DESIGN.md 的回路。点图上每一块跳到下面的细节和原文配图。类似信息图、设计规范 cheat sheet。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>一图读懂：我怎样给设计去 slop</h1>
+  <p>Hewar（@hewarsaber）· X 长文 · 2026-12-18 · <a href="https://x.com/hewarsaber/status/2133864530132214094">英文原文</a> · 全文中文翻译</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="5312" alt="一图读懂：给 AI 设计去掉 slop。依次是一句话结论、AI 自己加的 slop 和它默认用错的 slop、删文字的四步、一种字体三个字号、间距刻度和嵌套圆角公式、颜色有含义和中性色分级、一套图标、真实数据和动效、Miko 理解的规则回路，以及一张检查清单。">
+  <a href="#core" style="left:5.56%;top:12.88%;width:88.89%;height:10.84%"><span>core</span></a>
+  <a href="#added" style="left:5.56%;top:25.07%;width:43.52%;height:10.43%"><span>added</span></a>
+  <a href="#defaults" style="left:50.93%;top:25.07%;width:43.52%;height:10.43%"><span>defaults</span></a>
+  <a href="#delete" style="left:5.56%;top:36.86%;width:88.89%;height:8.04%"><span>delete</span></a>
+  <a href="#type" style="left:5.56%;top:46.25%;width:88.89%;height:6.48%"><span>type</span></a>
+  <a href="#spacing" style="left:5.56%;top:54.08%;width:43.52%;height:10.62%"><span>spacing</span></a>
+  <a href="#color" style="left:50.93%;top:54.08%;width:43.52%;height:10.62%"><span>color</span></a>
+  <a href="#icons" style="left:5.56%;top:66.06%;width:43.52%;height:10.43%"><span>icons</span></a>
+  <a href="#real" style="left:50.93%;top:66.06%;width:43.52%;height:10.43%"><span>real</span></a>
+  <a href="#loop" style="left:5.56%;top:77.84%;width:88.89%;height:9.70%"><span>loop</span></a>
+  <a href="#check" style="left:5.56%;top:88.89%;width:88.89%;height:6.02%"><span>check</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#added">2 加出来的</a><a href="#defaults">3 用错的</a><a href="#delete">4 删文字</a><a href="#type">5 字体</a><a href="#spacing">6 间距</a><a href="#color">7 颜色</a><a href="#icons">8 图标</a><a href="#real">9 数据·动效</a><a href="#loop">10 回路</a><a href="#check">清单</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>一眼就像 AI 的设计，叫 slop</h2>
+  <p>作者 Hewar 是设计工作室 Konvert 的创始人、创意总监。他说，让 agent 设计一个 hero 区或一个页面，一眼就能看出是 AI 做的，他们管这叫 <b>AI slop</b>。原因有两类：一是 AI 忽略了一些设计最佳实践，二是 AI 会额外加东西。</p><p>他们的流程这几个月变化很大：作者说他几乎不开 Figma 了，而是同时开几十个 agent，为每个页面或元素起草几十个变体，再从里面修和挑。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>封面上的 <code>/unslop-design</code> 像一个斜杠命令，暗示作者把这套检查做成了可以反复调用的 skill。全文的核心不是“AI 没品味”，而是“把品味写成可执行的规则”：先在 DESIGN.md 里定好，agent 就不会犯；犯了，就再加一条。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="added">
+  <h2><span class="n">2</span>AI 自己加上去的 slop</h2>
+  <p>作者列了一张“第一眼就找”的 slop 清单，共 10 项：眉标文字、脉冲图标、发光文字、区块命名、区块分隔线、衬线和无衬线混用、Emoji、滚动出现动画、到处都是 Lucide 图标、紫色渐变。他说后面每一项检查都会去掉其中一部分。</p><div class="mine"><b>Miko 解读：</b>图上把这 10 项按作者开头的两句话拆成两类。这一类是<b>加出来的</b>：本来不需要，AI 主动添上的装饰和文字。对付它们的办法是删。分类是 Miko 自己做的，原文只是一张清单。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="defaults">
+  <h2><span class="n">3</span>AI 默认就用错的 slop</h2>
+  <p>另一类不是多加，而是<b>默认选错</b>：字体混用、Lucide 图标、紫色渐变，以及后文讲到的“差不多”的间距值和最理想情况下的假数据。</p><div class="mine"><b>Miko 解读：</b>这一类删不掉，要换成规则：一种字体、一套图标、一套间距刻度、一套有含义的颜色、真实数据。它们正好对应后面检查 2 到 6。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="delete">
+  <h2><span class="n">4</span>检查 1：删文字</h2>
+  <p>作者说 AI 很爱往界面里塞元素，尤其是文字，所以第一轮反馈永远是“删除轮”：缩短所有段落，删掉整块文字、眉标、标题、辅助说明。卡片里如果有图表已经把趋势说清楚了，就不用再写一段话解释。</p><p>AI 还爱用符号：该放图标的地方塞一个箭头字符，或者写成 “Brand name · 3h” 这样的中间点。作者在 DESIGN.md 里把这些都禁了。</p><p>命名也算文字。有个 agent 想把悬停颜色叫 “quiet”，作者认为应该叫 “hover”：</p><div class="quote">AI always finds a way to be poetic, philosophical, or vague, but we want concreteness.</div><p>（AI 总能找到办法变得诗意、哲学或含糊，而我们要的是具体。）“button hover” 说清了这个 token 的用途，“button quiet” 可能是任何意思。</p><div class="mine"><b>Miko 解读：</b>这条对写 agent 代码、做设计 token 一样适用：名字描述<b>角色</b>，不描述<b>感觉</b>。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="type">
+  <h2><span class="n">5</span>检查 2：一种字体，三个字号</h2>
+  <p>作者的例子：让 agent 做一个审阅客户设计系统的简单页面，交回来的是标题衬线体、正文无衬线体，字号也乱。他去掉衬线体，只留 Inter，字号砍到三个：</p><div class="scroll"><table class="stack"><tr><th>字号</th><th>用在哪</th></tr><tr><td>20px</td><td>页面标题</td></tr><tr><td>16px</td><td>小标题和表格文字</td></tr><tr><td>14px</td><td>其余小字</td></tr></table></div><p>内容没变，页面终于“像能在里面干活的样子”。另一个例子：一个只有聊天框的页面，agent 给框上方一句简短问题用了 32px 的 h1，作者换成了普通标题样式。</p><p>作者认为 AI 以为视觉层级只能靠字重和字号，而他有时只用一个更浅的颜色。他还提醒：如果品牌有衬线字体、只在营销页 h1 少量使用，AI 会一次次把它偷偷塞进产品设计里，要定规则并盯紧。</p><div class="mine"><b>Miko 解读：</b>层级有三个旋钮：字号、字重、颜色。AI 只会拧前两个，所以页面越做越吵。<svg viewBox="0 0 640 120" width="100%" role="img" aria-label="同一行文字用三种方式做层级：字号变大、字重加粗、颜色变浅，作者偏好最后一种"><g font-family="sans-serif"><text x="10" y="30" font-size="15" fill="#5e5d59">AI 的做法</text><text x="10" y="70" font-size="30" font-weight="700" fill="#141413">标题</text><text x="90" y="70" font-size="16" fill="#141413">辅助说明</text><text x="340" y="30" font-size="15" fill="#c4643f">作者的做法</text><text x="340" y="70" font-size="16" fill="#141413">标题</text><text x="390" y="70" font-size="16" fill="#8f8b80">辅助说明</text><text x="10" y="105" font-size="13" fill="#5e5d59">大字号 + 粗字重</text><text x="340" y="105" font-size="13" fill="#5e5d59">同字号，只把次要信息调浅</text></g></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="spacing">
+  <h2><span class="n">6</span>检查 3：间距和对齐</h2>
+  <p>作者说间距 slop 最难发现，因为 AI 选的值“差不多”：刻度从 16 跳到 20，它给 18px；标签离输入框远一点；按钮高几个像素。单个不显眼，整屏都这样就显得廉价。</p><p>AI 也默认忽略接近性原则（proximity），分组错了，用户会困惑，操作密集的产品尤其如此。办法是定一套间距刻度并强制执行：不在刻度里的值一律换掉；接近性这类原则写进 skill，被忽略就纠正。</p><p>还有嵌套圆角：圆角框套圆角框时，<b>外圆角 = 内圆角 + 两者之间的内边距</b>。两个用同样的半径，角就会别扭，虽然多数人说不出为什么。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>原因是两条圆弧要“同心”。外框角半径 R，内框离外框 p，内框角半径就该是 R − p，这样两条弧共享同一个圆心，间隙处处相等。用同一个半径，转角处的间隙会比直边处更宽。“Apple 搞砸了”是作者的说法。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="color">
+  <h2><span class="n">7</span>检查 4：颜色必须有含义</h2>
+  <p>作者认为颜色（包括中性色）决定了什么会突出：能带用户走视觉层级、影响操作、让东西好找，有时还能让页面更清爽。</p><ul><li><b>强调色要少：</b>每种颜色都该有含义，强调色只有稀少时才突出。AI 到处用颜色，通常是紫色，还常常是色板里没有的紫色。</li><li><b>中性色要分级：</b>中性色到处都是，没有等级就没有层级。太突出就让 AI 用低一级的中性色，对比度太低或需要更突出就升一级。</li></ul><div class="mine"><b>Miko 解读：</b>把中性色想成一把梯子，每次只动一格。<svg viewBox="0 0 640 90" width="100%" role="img" aria-label="五级中性色从浅到深排开，右侧一个强调色单独标出"><g font-family="sans-serif" font-size="13"><rect x="10" y="10" width="90" height="44" rx="8" fill="#f0eee6"/><rect x="108" y="10" width="90" height="44" rx="8" fill="#d9d5c8"/><rect x="206" y="10" width="90" height="44" rx="8" fill="#8f8b80"/><rect x="304" y="10" width="90" height="44" rx="8" fill="#5e5d59"/><rect x="402" y="10" width="90" height="44" rx="8" fill="#141413"/><rect x="530" y="10" width="90" height="44" rx="8" fill="#d97757"/><text x="10" y="76" fill="#5e5d59">背景</text><text x="206" y="76" fill="#5e5d59">← 降一级 · 升一级 →</text><text x="402" y="76" fill="#5e5d59">正文</text><text x="530" y="76" fill="#c4643f">强调色：只给一件事</text></g></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="icons">
+  <h2><span class="n">8</span>检查 5：一套图标</h2>
+  <p>作者说 Lucide 是 AI 默认的图标集，几乎每个 AI 做的应用都在用，这是认出 AI 设计最快的办法之一。AI 还会在 Lucide 旁边自己画几个图标，让整套图标乱成一团。</p><p>他的建议：只用一套付费图标包就能走很远；尺寸也要管，文字旁的箭头不该比文字大（有例外），纯图标的小按钮里图标要够大，免得用户点空。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="real">
+  <h2><span class="n">9</span>检查 6–7：真实数据，动效</h2>
+  <p><b>真实数据：</b>作者说 AI 设计产品时总用最理想的数据：平滑曲线、整齐数字、完美的用户行为。他自称是全栈工程师，知道现实世界又乱又不可预测，所以会让 agent 去读相关代码，看后端强制了哪些限制，读数据库 schema 等。（小标题里写了“真实 logo”，正文没有展开。）</p><p><b>动效：</b>作者认为设计显得丑，往往是没有细微的交互动画，或者做过头了。AI 做的页面通常全静态、切换生硬。他把动效当作设计的一部分，有意识地探索，迭代很多版才满意。</p><div class="mine"><b>Miko 解读：</b>“读 schema 再设计”是这篇里最工程化的一招：字段可能为空、名字可能很长、列表可能是 0 条或 1 万条，设计稿要先扛住这些。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="loop">
+  <h2><span class="n">10</span>Miko 理解：规则回路</h2>
+  <p>这一块是 Miko 自己的归纳，原文没有画这张图。作者反复提到同一个动作：发现一种 slop 后，不只是在这一稿里修掉，而是写进 DESIGN.md 或设计 skill（禁符号、禁衬线、间距刻度、接近性原则）。这样下一轮几十个 agent 起草时，从一开始就不会犯。</p><div class="mine"><b>对我们的意义：</b>这和 agent 的“自我改进回路”是同一个模式：人工复核找到失败，把失败沉淀成规则或评估，再喂回下一轮。设计品味因此变成一份可以版本化、可以复用的文件。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="check">
+  <h2>交稿前的检查清单</h2>
+  <p>把七项检查压成一张交稿前的清单：</p><ol><li>能删的文字和符号都删了吗？命名具体吗？</li><li>只有一种字体、三个左右的字号吗？</li><li>所有间距都在刻度里？嵌套圆角满足 外 = 内 + padding？</li><li>每种颜色都有含义？中性色有等级？没有色板外的紫色？</li><li>只用一套图标，没有 Lucide 和自画图标混用？</li><li>用的是按后端限制和 schema 推出来的真实数据吗？</li><li>动效只出现在有变化的地方吗？</li></ol><p>完整中文译文见全文翻译页。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://x.com/hewarsaber/status/2133864530132214094">Hewar《How I unslop design》</a>，X 长文，2026-12-18。长图为 Miko 精读重绘，不是原作者的图；文中原图截自原文，版权归原作者。完整中文译文见全文翻译页。</p>
+</footer>
+</div>
+</body>
+</html>

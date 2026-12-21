@@ -1,0 +1,27 @@
+{
+  "id": "2026-12-11-bwrap-agent-sandbox",
+  "section": "eval",
+  "act": "read",
+  "type": "x",
+  "title": "从零设计一个 Agent Sandbox：沙箱背后的 Linux 底层知识",
+  "url": "https://x.com/antiAIvo/status/2131029999323078930",
+  "source": "纳米AI (@antiAIvo) · X 长文",
+  "topic": "智能体安全",
+  "summary": "讲清楚 bwrap 这类轻量沙箱怎么用 Linux 的挂载和命名空间，把 agent 跑的每一条 shell 命令关进隔离环境，挡住删桌面、读配置、偷偷联网。",
+  "insights": [
+    "一旦交给 bash 子进程，应用层路径校验就拦不住，必须靠操作系统的隔离原语",
+    "绑定挂载不复制数据：根目录只读，只把当前项目开成可写；/tmp 换成内存 tmpfs，退出即清空",
+    "Mount、PID、Network、User 四种命名空间分别隔离挂载表、进程、网络和权限，User Namespace 让沙箱不用 sudo",
+    "轻量沙箱保护的是项目之外的整台电脑，项目内靠 git 兜底；容器里常禁用 User Namespace，需要 Landlock 降级"
+  ],
+  "tags": [
+    "security"
+  ],
+  "keywords": [
+    "sandbox",
+    "bubblewrap",
+    "linux-namespaces",
+    "agent-security"
+  ],
+  "sharedAt": "2026-12-11"
+}

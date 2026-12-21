@@ -1,0 +1,26 @@
+1968|concept|记忆不止一个时间尺度|短时与长时分层|short,long|Atkinson–Shiffrin · 理论模型|心理学的多储存模型区分感官登记、短时、长时存储。借亲缘关系理解 Agent；不是 Agent short-term memory 的发明年份。|https://doi.org/10.1016/S0079-7421(08)60422-3
+1972|concept|事件与事实分开|Episodic / Semantic|episodic,semantic|Tulving · 术语里程碑|情景记忆关乎带具体时间和情境的经历；语义记忆关乎脱离某次经历的事实。今天的工程术语是借用，不是等价生物机制。|https://garfield.library.upenn.edu/classics1987/A1987K827400001.pdf
+1980|concept|会做，和会说不同|程序性记忆前史|procedural|Cohen & Squire · 实验|遗忘症研究区分保持技能的 knowing how 与陈述事实的 knowing that。这是代表证据，不是 procedural 一词的首用日期。|https://doi.org/10.1126/science.7414331
+1995|concept|什么叫智能 Agent？|经典 Agent 的参照点|session|Wooldridge & Jennings · 综述|经典工作讨论自主性、反应性与主动性。选它做前史路标，不假定 AI Agent 有唯一出生日期；现代 LLM Agent 另从 2022 左右起算。|https://www.cs.ox.ac.uk/people/michael.wooldridge/pubs/ker95/ker95-html.html
+2014-10-15|paper|Memory Networks|单次模型能访问外存|working,long|arXiv v1 · Weston 等|将记忆组件和推理结合，证明模型可以访问外部存储；距离跨用户、可撤回的代理记忆还很远。|https://arxiv.org/abs/1410.3916
+2020-05-22|paper|RAG|事实不必全存在权重|semantic|arXiv v1 · Lewis 等|用非参数检索补充模型已有知识；能查文档，不等于会归纳会话或记住用户更正。|https://arxiv.org/abs/2005.11401
+2022-10-06|paper|ReAct|动作与观察喂回当轮|session,working|arXiv v1 · Yao 等|将推理、行动和环境观察交错起来。解决当前行动所需的反馈，不提供天然跨会话记忆。|https://arxiv.org/abs/2210.03629
+2023-03-20|paper|Reflexion|把失败反馈带到下一次|episodic,procedural|arXiv v1 · Shinn 等|把语言化反思写进情景缓冲，供下一次尝试。未来的程序性经验来自可迁移反馈，而不是权重更新。|https://arxiv.org/abs/2303.11366
+2023-04-07|paper|Generative Agents|经历可检索并反思|episodic,semantic,long|arXiv v1 · Park 等|经验流结合相关性、近期性和重要性检索，并反思与规划。用虚拟社交验证，不代表生产系统可靠。|https://arxiv.org/abs/2304.03442
+2023-09-05|paper|CoALA|把记忆类型画进架构|working,episodic,semantic,procedural|arXiv v1 · Sumers 等|一种语言 Agent 架构框架，把工作记忆与长期的情景、语义和程序性记忆区分。不是那天才有这些概念。|https://arxiv.org/abs/2309.02427
+2023-10-12|paper|MemGPT|有限窗口像分页一样用|session,short,long|arXiv v1 · Packer 等|分层管理上下文，把低频材料移出工作窗口，按需读回；是层级记忆路线，不是无限可用的上下文。|https://arxiv.org/abs/2310.08560
+2024-02-13|product|ChatGPT Memory|把偏好带进新会话|semantic,long|OpenAI · 小范围测试|这天宣布小范围测试，不等于全面上线。2026 年 OpenAI 回顾把 2024 年 4 月称为 saved memories 首发；两日期分别指测试与首发里程碑。|https://openai.com/index/memory-and-new-controls-for-chatgpt/
+2024-10-14|eval|LongMemEval|独立测时间、更新和拒答|episodic,semantic,long|arXiv v1 · 基准|500 个问题测试跨会话回忆、时间推理、知识更新和在缺证据时拒答；不是新任务学习或权限测评。|https://arxiv.org/abs/2410.10813
+2024-12-19|anthropic|Building Effective Agents|先解释工作流和 Agent|session,working|Anthropic · 工程文章|区分预设流程和由模型控制行动的 Agent，推荐从简单机制开始。这是架构基线，不是 Anthropic 发布记忆组件的日期。|https://www.anthropic.com/research/building-effective-agents
+2025-01-20|paper|Zep / Graphiti|关系变了，历史还可查|episodic,semantic,long|arXiv v1 · 论文|将源事件、实体关系和时效写进时序图，支持「当时」或「现在」的判断。这里是论文日，不是开源库首发日。|https://arxiv.org/abs/2501.13956
+2025-04-10|product|ChatGPT Chat History|不只读取显式已保存项|semantic,long|OpenAI · 更新|公开更新把 saved memories 和 chat history 分开；后来的公开回顾将此阶段与早期 Dreaming V0 关联。|https://openai.com/index/memory-and-new-controls-for-chatgpt/
+2025-04-17|paper|Sleep-time Compute|把可预测计算搬到离线|procedural,long|arXiv v1 · 论文|研究用户请求到来前做预计算；相近查询可摊销。和长期经验巩固有关，但不等于产品功能或训练。|https://arxiv.org/abs/2504.13171
+2025-04-28|paper|Mem0|抽取、更新、找回事实|semantic,long|arXiv v1 · 厂商论文|把多轮记录转换成小量可复用事实，另外试图变体。论文性能依赖模型、数据与基线。|https://arxiv.org/abs/2504.19413
+2025-09-29|anthropic|Effective Context Engineering|压缩、笔记、子代理|session,short,working,long|Anthropic · 工程文章|压缩是保持当次工作，结构化笔记可跨窗口继续，子代理用独立上下文。短期会话管理不等于长期事实治理。|https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+2026-02|product|Mastra Observational Memory|用观察日志稳住前缀|short,session,long|Mastra · 研究公开（月）|Observer 形成稠密观察，Reflector 进一步压缩。主要解决长线程和缓存友好的上下文组织，不是通用 RAG 替代。|https://mastra.ai/research/observational-memory
+2026-04-16|product|Codex Memory Preview|保存跨任务偏好与纠错|semantic,procedural,long|OpenAI · 预览|发布记忆预览，用过去经验辅助将来的工程任务。区分 Codex 记忆和 ChatGPT 消费者记忆。|https://openai.com/index/codex-for-almost-everything/
+2026-05-06|anthropic|Claude Managed Agents Dreaming|批量纠错、合并和审查|episodic,semantic,procedural,long|Anthropic · 研究预览|后台结合过去会话和现有笔记，保留审核或自动更新选项。是公开预览，不等于普遍可用，也不是模型改权重。|https://claude.com/changelog/managed-agents-dreaming-preview
+2026-06-04|product|ChatGPT Dreaming V3|跨聊天合成更及时|semantic,episodic,long|OpenAI · 发布与滚动开放|披露可管理的记忆概要与跨会话合成，强调保持新鲜、减少过时事实。不能由公告倒推出未公开后台细节。|https://openai.com/index/chatgpt-memory-dreaming/
+2026-10|eval|FrontierMemory 1.0|测旧经验能否改好新任务|episodic,procedural,long|Letta · 基准公开（月）|用依赖过去经验的下游任务评估系统，和单纯回答历史问答不同。|https://www.frontiermemory.com/blog/v1/
+2026-11-06|anthropic|Components of Agent Memory|从原轨迹到常驻注入|working,episodic,semantic,procedural,long|Anthropic · 研究文章|公开研究把原始轨迹、笔记、Wiki/知识表示、少量注入区分；个别实验比较搜索、巩固与笔记，不代表所有任务。|https://www.anthropic.com/research/components-of-agent-memory
+2026-12-04|eval|Letta: Search vs Dreaming|验证何时原始搜索更好|episodic,procedural,long|Letta · 对照研究|性能较好的 Dreamer 能产出可迁移经验，但弱模型错误巩固可能不如搜索；要计入后台成本，不能默认每次都做梦。|https://www.letta.com/blog/is-search-all-you-need/

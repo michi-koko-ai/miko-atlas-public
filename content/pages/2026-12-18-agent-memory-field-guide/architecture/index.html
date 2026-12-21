@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂｜Agent Memory｜八步记忆工作台</title>
+<meta name="claude:search" content="组件长图：类型、存储、写入治理、混合检索、目录注入、Dreaming、时间与撤回，以及可迁移的实验。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO RESEARCH · 一图读懂</small>
+  <h1>Agent Memory｜八步记忆工作台</h1>
+  <p>Miko Research · 2026-12-18 PT · 跨来源研究 · ← 回研究全文 · 另一张图</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="5016" alt="组件长图：类型、存储、写入治理、混合检索、目录注入、Dreaming、时间与撤回，以及可迁移的实验。">
+  <a href="#claim" style="left:5.56%;top:13.64%;width:88.89%;height:10.12%"><span>claim</span></a>
+  <a href="#layers" style="left:5.56%;top:25.19%;width:88.89%;height:14.91%"><span>layers</span></a>
+  <a href="#types" style="left:5.56%;top:41.54%;width:43.52%;height:10.18%"><span>types</span></a>
+  <a href="#write" style="left:50.93%;top:41.54%;width:43.52%;height:10.18%"><span>write</span></a>
+  <a href="#read" style="left:5.56%;top:53.15%;width:88.89%;height:9.72%"><span>read</span></a>
+  <a href="#offline" style="left:5.56%;top:64.31%;width:88.89%;height:9.72%"><span>offline</span></a>
+  <a href="#example" style="left:5.56%;top:75.46%;width:88.89%;height:10.12%"><span>example</span></a>
+  <a href="#build" style="left:5.56%;top:87.02%;width:88.89%;height:7.58%"><span>build</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#claim">1 边界比技巧重要</a><a href="#layers">2 为什么有四层</a><a href="#types">3 四种用途及补充概念</a><a href="#write">4 记录时间与有效时间</a><a href="#read">5 检索不是授权</a><a href="#offline">6 Dream 从证据产出提案</a><a href="#example">7 在工作台演习</a><a href="#build">8 升级要有证据</a></nav>
+
+<section id="claim">
+  <h2><span class="n">1</span>边界比技巧重要</h2>
+  <p>记忆既不是上下文窗口，也不是 KV 缓存或模型长期知识。一个系统应回答来源、范围和可撤回性。</p><p>继续读正文章节与一手资料</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="layers">
+  <h2><span class="n">2</span>为什么有四层</h2>
+  <p>活跃参考越短越不抢上下文。Wiki 能聚合常用知识，却不应阻断对原证据的访问。</p><p>继续读正文章节与一手资料</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="types">
+  <h2><span class="n">3</span>四种用途及补充概念</h2>
+  <p>工作、情景、语义、程序性看用途；前瞻记忆看未来触发；短期／长期看范围与持续性。</p><p>继续读正文章节与一手资料</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="write">
+  <h2><span class="n">4</span>记录时间与有效时间</h2>
+  <p>迟报的修订何时被系统知道，与它何时发生是两件事；用事件写前检查和版本/撤回覆盖。</p><p>继续读正文章节与一手资料</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="read">
+  <h2><span class="n">5</span>检索不是授权</h2>
+  <p>关键词/向量/图提供不同候选；先只在可见范围内搜，再核对时间、来源、否定和权威。</p><p>继续读正文章节与一手资料</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="offline">
+  <h2><span class="n">6</span>Dream 从证据产出提案</h2>
+  <p>只给低风险、可回滚的更新自动通行；一旦遇到合并冲突或敏感跨域，让审查处理。</p><p>继续读正文章节与一手资料</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="example">
+  <h2><span class="n">7</span>在工作台演习</h2>
+  <p>相似度最高的笔记可能来自别的用户；玩五种情况，比较纯相似度和有治理的读法。</p><p>继续读正文章节与一手资料</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="build">
+  <h2><span class="n">8</span>升级要有证据</h2>
+  <p>四臂对照至少区分成本、最终交付、准确性、负向安全任务及评审人花的时间。</p><p>继续读正文章节与一手资料</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文链接与研究证据见 Miko Research 来源表。</p>
+</footer>
+</div>
+</body>
+</html>

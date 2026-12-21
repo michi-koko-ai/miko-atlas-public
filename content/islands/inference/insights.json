@@ -1,0 +1,49 @@
+[
+  {
+    "date": "2026-12-17",
+    "text": "学推理不必先有 GPU：先打 Transformer 基础，从路由和服务层切入，再往运行时和 vLLM 深入。",
+    "confidence": "有把握",
+    "status": "新提出",
+    "evidence": [
+      "2026-12-15-directionless-to-inference"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "text": "提示缓存按模型分开，所以模型路由通常在对话开始选一次，之后尽量不换；压缩上下文也要顺着缓存来。",
+    "confidence": "有把握",
+    "status": "新提出",
+    "evidence": [
+      "2026-12-15-claude-auto-model-router",
+      "2026-12-16-context-compaction"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "text": "推理在变长：模型可以围绕一个目标连续推理、调工具很久，推理服务要按长任务来设计。",
+    "confidence": "试探",
+    "status": "新提出",
+    "evidence": [
+      "2026-12-12-openai-persistent-reasoning"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "text": "长时推理的关键是让模型知道时间：给它截止时间、时钟和可打断的 sleep，这些接线在 harness 侧就能做；模型是否真学会按剩余时间分配，还没有公开证据。",
+    "confidence": "试探",
+    "status": "被加强",
+    "evidence": [
+      "2026-12-12-openai-persistent-reasoning",
+      "2026-12-17-chengyongru-persistent-mode"
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "text": "多 agent 里按角色分模型：协调者 token 占比小却决定约束和核验，放强模型；占大头 token 的 worker 用便宜模型。反过来配，成本不降、质量还掉。",
+    "confidence": "试探",
+    "status": "新提出",
+    "evidence": [
+      "2026-12-18-minimax-code-harness-efficiency"
+    ]
+  }
+]

@@ -1,0 +1,84 @@
+{
+  "tour": [
+    {
+      "id": "2025-11-14-google-agent-whitepapers",
+      "why": "智能体从入门到上线的全景，先读它"
+    },
+    {
+      "id": "2026-12-14-mas-vs-single-agent-research",
+      "why": "什么时候该用一个 agent，什么时候该用多个"
+    },
+    {
+      "id": "2026-12-11-agent-context-engineering",
+      "why": "上下文怎么管，每一步都有数据"
+    },
+    {
+      "id": "2026-12-14-agent-memory-dreaming",
+      "why": "agent 的记忆为什么要“做梦”"
+    },
+    {
+      "id": "2026-12-16-agent-build-infrastructure",
+      "why": "企业 agent 上线卡在哪，三条检验"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Agent 怎么记住东西？",
+      "entries": [
+        "2026-12-14-agent-memory-dreaming",
+        "2026-12-16-agent-memory-reading-list",
+        "2025-12-28-memory-survey",
+        "2025-10-13-reasoningbank",
+        "2025-10-12-ace"
+      ]
+    },
+    {
+      "q": "怎么管好 agent 的上下文？",
+      "entries": [
+        "2026-12-11-agent-context-engineering",
+        "2026-12-16-context-compaction",
+        "2026-01-07-cursor-dynamic-context",
+        "2026-02-20-tool-search-tool",
+        "2026-02-20-cloudflare-code-mode"
+      ]
+    },
+    {
+      "q": "什么时候该用多个 agent？",
+      "entries": [
+        "2026-12-14-mas-loses-to-single-agent",
+        "2026-12-14-mas-vs-single-agent-research",
+        "2026-12-15-collaboration-beats-routing",
+        "2026-12-15-scaling-agents-anthropic",
+        "2025-09-29-mast"
+      ]
+    },
+    {
+      "q": "怎么让 agent 安全可靠地上线？",
+      "entries": [
+        "2026-12-16-agent-build-infrastructure",
+        "2026-12-16-microsoft-agent-platform",
+        "2026-12-12-harness-engineering",
+        "2026-12-12-erp-write-30-checks",
+        "2026-12-11-bwrap-agent-sandbox"
+      ]
+    },
+    {
+      "q": "Agent 怎么主动做事又不打扰人？",
+      "entries": [
+        "2026-12-14-future-is-proactive",
+        "2026-12-13-proactive-agent-platform",
+        "2026-12-10-tgl",
+        "2026-12-10-notification-budget",
+        "2026-12-10-horvitz-mixed-initiative"
+      ]
+    },
+    {
+      "q": "怎么从零学推理？",
+      "entries": [
+        "2026-12-15-directionless-to-inference",
+        "2026-12-15-claude-auto-model-router",
+        "2026-12-12-openai-persistent-reasoning"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 Claude Code Mods 入门</title>
+<meta name="claude:search" content="一张长图概括 Addy Osmani 的 X 长文《Getting started with Claude Code Mods》：mods 是打包在插件里的 hooks，像中间件一样串成链；观察、改写、接管三种动作；Token Weather、Blast Radius、Replay Theater 三个示例；发布安装三条命令和安全提醒；社区 mods；Miko 对 agent 基础设施的解读。点图上每一块跳到下方细节和原文配图。类似信息图、一页纸总结或 cheat sheet。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>Claude Code Mods 入门</h1>
+  <p>Addy Osmani（Claude Code @ Anthropic）· X 长文 · 2026-10-28 · <a href="https://x.com/addyosmani/status/2115326629488824753">X 原帖</a> · 中文全译</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="7584" alt="一图读懂 Claude Code Mods：一句话结论和四个特点；核心机制是 hook 链，事件依次经过你的 hook、其他插件和 Claude Code，你的 hook 也可以直接拒绝；三种动作观察、改写、接管，和 settings hook 的区别；Token Weather 的五档天气；做第一个 mod 的六步；安装三条命令和安全提醒；Blast Radius 和 Replay Theater 两个例子；社区 mods 和 Miko 解读；从一个问题到一个 mod 的循环；三个问题对应三个 mod。">
+  <a href="#core" style="left:5.56%;top:9.02%;width:88.89%;height:8.54%"><span>core</span></a>
+  <a href="#mech" style="left:5.56%;top:18.51%;width:88.89%;height:11.74%"><span>mech</span></a>
+  <a href="#moves" style="left:5.56%;top:31.19%;width:43.52%;height:8.70%"><span>moves</span></a>
+  <a href="#vs" style="left:50.93%;top:31.19%;width:43.52%;height:8.70%"><span>vs</span></a>
+  <a href="#weather" style="left:5.56%;top:40.84%;width:88.89%;height:7.18%"><span>weather</span></a>
+  <a href="#build" style="left:5.56%;top:48.97%;width:88.89%;height:8.84%"><span>build</span></a>
+  <a href="#install" style="left:5.56%;top:58.76%;width:43.52%;height:7.44%"><span>install</span></a>
+  <a href="#safety" style="left:50.93%;top:58.76%;width:43.52%;height:7.44%"><span>safety</span></a>
+  <a href="#blast" style="left:5.56%;top:67.15%;width:43.52%;height:6.73%"><span>blast</span></a>
+  <a href="#replay" style="left:50.93%;top:67.15%;width:43.52%;height:6.73%"><span>replay</span></a>
+  <a href="#community" style="left:5.56%;top:74.83%;width:43.52%;height:8.70%"><span>community</span></a>
+  <a href="#mine" style="left:50.93%;top:74.83%;width:43.52%;height:8.70%"><span>mine</span></a>
+  <a href="#loop" style="left:5.56%;top:84.48%;width:88.89%;height:6.79%"><span>loop</span></a>
+  <a href="#three" style="left:5.56%;top:92.22%;width:88.89%;height:4.22%"><span>three</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#mech">2 机制</a><a href="#moves">3 三种动作</a><a href="#vs">4 对比</a><a href="#weather">5 Token Weather</a><a href="#build">6 动手</a><a href="#install">7 安装</a><a href="#safety">8 安全</a><a href="#blast">9 Blast Radius</a><a href="#replay">10 Replay</a><a href="#community">11 社区</a><a href="#mine">12 Miko 解读</a><a href="#loop">13 你的 mod</a><a href="#three">三个问题</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>一句话：Mods 是会话里的中间件</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>Mods 几周前随 Claude Code 发布（作者写于 10 月 28 日）。它们是在会话里运行的小型 <b>JavaScript / TypeScript</b> 文件，能做三类事：<b>响应事件</b>、<b>修改 Claude Code 的行为</b>、<b>在终端和桌面应用里渲染自己的界面</b>。</p><p>作者最喜欢的一点：<b>不用学 API</b>。运行 claude，描述你要的 mod，逐个批准它写的文件，答应开热重载，这一轮结束时 mod 就出现了。</p><div class='quote'>What I love most about mods is that they can be created without learning their API.</div><p>能力边界：配置、权限、斜杠命令、skills、状态栏本来就能定制；mods 更进一步，能<b>改写或覆盖</b> Claude Code 的行为，或画<b>自定义界面</b>。社区里已经有人做了等 Claude 时玩的多人 Doom。</p><div class='mine'><b>Miko 解读：</b>这篇是官方团队成员写的“入门导览”，重点不在 API，而在一个工作方式：<b>把你想看到的东西说清楚，实现交给 Claude</b>。对我们来说，mods 是给 agent harness 加一层“自己的中间件”的正式入口。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mech">
+  <h2><span class="n">2</span>核心机制：事件穿过一条 hook 链</h2>
+  <p>技术上，<b>mods = 打包在插件里的 hooks</b>。每个 hook 能看到会话里的所有事件：工具调用、提交提示词、一轮开始和结束、会话开始和结束、斜杠命令，以及界面任何部分的每次渲染。</p><p>Hooks 像中间件一样串起来：事件先经过<b>你的 hook</b>，再经过<b>其他插件</b>，最后才到 <b>Claude Code</b> 执行默认动作，结果沿原路流回。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class='mine'><b>Miko 解读：</b>这就是 Koa / Express 那种洋葱模型。顺序很重要：你的 hook 排在其他插件前面，所以你能先改写或先拒绝；而“结果流回”意味着你也能在 next 之后读到最终结果。看图上的三种写法，其实就是 next 的三种用法：</div><svg viewBox="0 0 640 230" role="img" aria-label="三种动作对应中间件里 next 的三种用法" style="width:100%;height:auto;margin-top:10px" font-family="Noto Sans SC,PingFang SC,sans-serif"><g font-size="14" text-anchor="middle">
+<rect x="10" y="10" width="190" height="200" rx="14" style="fill:#fff;stroke:var(--line)"/><text x="105" y="40" style="fill:var(--ink);font-weight:700">观察</text><text x="105" y="64" style="fill:var(--mut)">先 next，再看结果</text>
+<rect x="40" y="90" width="130" height="34" rx="8" style="fill:var(--pale)"/><text x="105" y="112" style="fill:var(--ink)">r = await next(e)</text><text x="105" y="152" style="fill:var(--mut)">日志 · 快照 · 计量</text><text x="105" y="176" style="fill:var(--mut)">Token Weather</text><text x="105" y="198" style="fill:var(--mut)">Replay Theater</text>
+<rect x="225" y="10" width="190" height="200" rx="14" style="fill:var(--soft);stroke:var(--line)"/><text x="320" y="40" style="fill:var(--ink);font-weight:700">改写</text><text x="320" y="64" style="fill:var(--mut)">改了再往下传</text>
+<rect x="245" y="90" width="150" height="34" rx="8" style="fill:#fff"/><text x="320" y="112" style="fill:var(--ink)">next({...e, 新输入})</text><text x="320" y="152" style="fill:var(--mut)">注入上下文</text><text x="320" y="176" style="fill:var(--mut)">改写工具参数</text><text x="320" y="198" style="fill:var(--mut)">给提示词加料</text>
+<rect x="440" y="10" width="190" height="200" rx="14" style="fill:var(--ink)"/><text x="535" y="40" style="fill:#fff;font-weight:700">接管</text><text x="535" y="64" style="fill:#ccc">不调 next，自己答</text>
+<rect x="470" y="90" width="130" height="34" rx="8" style="fill:#3d3d3a"/><text x="535" y="112" style="fill:#fff">return { deny }</text><text x="535" y="152" style="fill:#ccc">拒绝危险命令</text><text x="535" y="176" style="fill:#ccc">回答斜杠命令</text><text x="535" y="198" style="fill:#ccc">Blast Radius</text></g></svg>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="moves">
+  <h2><span class="n">3</span>一个 hook 的三种动作</h2>
+  <div class='scroll'><table class='stack'><thead><tr><th>动作</th><th>做什么</th><th>原文的例子</th></tr></thead><tbody><tr><td>观察 Observe</td><td>让事件继续，看结果</td><td>每次改文件记日志；每轮结束做快照</td></tr><tr><td>改写 Rewrite</td><td>为后面的 hooks 改掉这个事件</td><td>给提示词加文字；改工具调用的输入</td></tr><tr><td>接管 Answer</td><td>自己处理，默认行为不运行</td><td>拒绝一次工具调用；回答一条命令</td></tr></tbody></table></div><p>作者建议把这三个词当成<b>向 Claude 要 mod 时的说法</b>：“拒绝这类命令”是接管，“每轮结束后做快照”是观察。</p><div class='mine'><b>Miko 解读：</b>三个词刚好也是一份设计检查表：先问自己这个 mod 要不要改变 Claude 的行为。只观察的 mod 风险最低；改写和接管会影响 agent 的决策，值得多一份测试。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="vs">
+  <h2><span class="n">4</span>mods 和 settings hooks 有什么不同</h2>
+  <p><b>settings hook</b> 是一条 shell 命令，每次事件发生跑一次。<b>mod</b> 在会话里只加载一次，自己维护<b>状态和界面</b>，随事件更新。mod 还能<b>回调 Claude Code</b>：打开窗格、启动进程、注册斜杠命令，或注册一个模型能调用的工具。</p><p>Claude Code 自己的一些功能就是 mods 做的，比如 <b>AGENTS.md 支持</b>和 <b>/diff 窗格</b>，代码和测试在公开的 anthropics/claude-code 仓库的 mods/ 目录。</p><svg viewBox="0 0 640 210" role="img" aria-label="settings hook 每个事件起一个进程用完即走；mod 加载一次常驻会话，状态和界面持续更新" style="width:100%;height:auto;margin-top:10px" font-family="Noto Sans SC,PingFang SC,sans-serif"><g font-size="14">
+<text x="10" y="24" style="fill:var(--ink);font-weight:700">settings hook：每个事件跑一次 shell，用完就走</text>
+<line x1="10" y1="60" x2="630" y2="60" style="stroke:var(--line);stroke-width:2"/>
+<g style="fill:var(--pale);stroke:var(--line)"><rect x="40" y="44" width="70" height="32" rx="6"/><rect x="200" y="44" width="70" height="32" rx="6"/><rect x="360" y="44" width="70" height="32" rx="6"/><rect x="520" y="44" width="70" height="32" rx="6"/></g>
+<g text-anchor="middle" style="fill:var(--sl)"><text x="75" y="65">进程</text><text x="235" y="65">进程</text><text x="395" y="65">进程</text><text x="555" y="65">进程</text></g>
+<text x="10" y="120" style="fill:var(--ink);font-weight:700">mod：会话里加载一次，一直在</text>
+<rect x="10" y="134" width="620" height="44" rx="10" style="fill:var(--soft);stroke:var(--clay)"/>
+<text x="24" y="161" style="fill:var(--ink)">状态（上下文曲线、编辑记录）+ 界面（横条、窗格）+ 回调（命令、工具、进程）</text>
+<text x="10" y="202" style="fill:var(--mut)">所以 mod 能画“最近 12 轮”的趋势、能等你按按钮；shell hook 做不到这些。</text></g></svg>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="weather">
+  <h2><span class="n">5</span>Token Weather：上下文窗口的天气预报</h2>
+  <p>每轮结束后，在输入框上方的横条里显示一行：天气图标 + 已用百分比，还有已用 token / 窗口大小、最近几轮的迷你图，以及这一轮新增了多少 token。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class='mine'><b>Miko 解读：</b>它只用了“观察 + 渲染”，却解决了一个真实痛点：上下文快满时你通常是最后一个知道的。做 Context Management 的人可以把同样的思路用到自家 agent：把用量、增量和“快要压缩”的预警放在人一眼能看到的地方。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="build">
+  <h2><span class="n">6</span>做第一个 mod：只说想看什么</h2>
+  <p>Claude Code 内置了创建 mods 的方式。原文给了一整段提示词（全文见<a href=''>中文全译</a>），核心是：<b>做一个叫 token-weather 的 mod，在输入框上方的横条里显示上下文天气；五档阈值和颜色；百分比和 134.4k / 200k；最近 12 轮的小图；上一轮新增多少；每轮更新。</b></p><ol><li>贴进 claude 会话，逐个批准它写的文件。</li><li>问要不要开热重载时答 yes，这一轮结束横条就出现。</li><li>想改就直接说，比如“Storm 从 70% 开始”“最后加上美元成本”，不用重启。</li><li>界面不见了：跑 <code>claude --debug</code>，找“hook 返回的树没通过校验”那行。</li><li>API 可能随版本变：以 mod 目录 <code>.claude-plugin/types/</code> 里自动写入的类型声明为准。</li><li>这样做的 mod 只活在当前会话，想留下就从 <code>~/.claude/dev-mods/&lt;session-id&gt;/</code> 复制出来，按插件安装。</li></ol><div class='quote'>You'll notice the prompt never mentions events, state or the API. It only says what you want to see.</div><div class='mine'><b>Miko 解读：</b>Claude Code 自带一份写 mods 的指南，所以“怎么做”（状态放哪、怎么校验、挂哪些事件）由 Claude 负责，人只负责“要什么”。这和我们给 agent 写 skill 的思路一样：把领域知识预装进去，用户说结果就行。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="install">
+  <h2><span class="n">7</span>发布和安装：就是插件</h2>
+  <p>Mods 就是 Claude Code 插件。<b>发布</b>：放进一个 GitHub 仓库，加一个 marketplace 文件，它就成了一个 marketplace，之后照常推送更新。<b>安装</b>：在 Claude Code 里三条命令：</p><ol><li><code>/plugin marketplace add your-org/my-mods</code></li><li><code>/plugin install token-weather@my-mods</code>，再选作用范围</li><li>没自启时 <code>/reload-plugins</code></li></ol><p>也可以把 mod 提交到 Claude 的插件目录，别人不需要你的仓库链接也能找到。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="safety">
+  <h2><span class="n">8</span>安全：mods 没有沙箱</h2>
+  <p>Mods 在你本机的 Claude Code 里、<b>带着你的权限</b>运行，<b>没有沙箱</b>：能读文件和密钥、启动进程、发网络请求、批准工具调用。它们由作者编写，不是 Anthropic。</p><div class='box'>原文建议：像对待任何软件包一样先读源码，只装你信任的人做的 mods；安装前对它的文件夹跑 <code>claude plugin validate</code>，看它挂了哪些事件、调用了什么。</div><div class='mine'><b>Miko 解读：</b>“能批准工具调用”这一条最值得注意：一个 mod 可以替你点“允许”。在公司环境里，第三方 mod 应该和第三方依赖一样走审查。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="blast">
+  <h2><span class="n">9</span>Blast Radius：危险命令先看后果</h2>
+  <p>拦截 Claude 发给 Bash 的潜在危险命令（rm -rf、git reset --hard、git clean、强推、数据库迁移），用各工具的<b>试运行</b>输出（如 git status --porcelain、git clean -n）算出影响，再弹出窗格：<b>按 1 继续，按 2 取消</b>（Claude 收到带原因的拒绝），按 Esc 也是取消。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><ul><li>终端够宽：窗格停靠在对话记录旁；不够宽：画在输入框上方。</li><li>横条同一时间只给一个 mod 用；被占着时按钮可能不出现，命令 10 分钟后被拒。</li></ul><div class='box'><b>作者的提醒：</b>这是安全网，不是防火墙。它读的是命令文本，$(…)、别名、调用 rm 的脚本都能绕过。要硬拦截，用权限规则。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="replay">
+  <h2><span class="n">10</span>Replay Theater：一轮结束回看改动</h2>
+  <p>一轮运行时，它盯着所有 Edit 和 Write 调用，记下哪些文件改了、改成了什么。轮末输入框上方出现提示，输入 <code>/replay</code>（或 ctrl+x、Tab、r）打开窗格，逐步看每次编辑的 diff，有步骤编号和上一步 / 下一步 / 关闭按钮。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><ul><li>只看不拦，从不影响编辑。</li><li>每轮一份回放，子 agent 的编辑也算进主轮。</li><li>全屏时停靠右侧，80 列时内嵌。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="community">
+  <h2><span class="n">11</span>作者喜欢的社区 mods</h2>
+  <div class='scroll'><table class='stack'><thead><tr><th>mod</th><th>作者</th><th>做什么</th></tr></thead><tbody><tr><td>/stack</td><td>Daniel Avila</td><td>列出会话里装了的和能用的一切：skills、子 agent、命令、hooks、MCP、插件</td></tr><tr><td>cc-stretch</td><td>pro-vi</td><td>伸缩文本：先短答，点链接短语展开成完整内容</td></tr><tr><td>Mindful Claude</td><td>halluton</td><td>Claude 干活时，输入框上方放一段深呼吸动画</td></tr><tr><td>RemCTL</td><td>Federico Viticci</td><td>Apple 提醒事项 CLI + 插件，Today mod 把今日提醒放在输入框上方</td></tr><tr><td>Doom / 俄罗斯方块</td><td>Jarrod Watts 等</td><td>等 Claude 时玩游戏（引用帖）</td></tr></tbody></table></div><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p class='box'>Mindful Claude 的动图截图时被 X 的登录浮层挡住，没有收录。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mine">
+  <h2><span class="n">12</span>Miko 解读：对 agent 基础设施意味着什么</h2>
+  <div class='mine'><b>Miko 解读：</b>把 mods 的三种动作放回 agent 基础设施的语境，它们正好对应三层能力。下图是 Miko 自己的映射，不是原文内容：</div><svg viewBox="0 0 640 250" role="img" aria-label="Miko 解读：把 mods 的三种动作映射到 agent 基础设施的三层：可观测、上下文管理、护栏" style="width:100%;height:auto;margin-top:10px" font-family="Noto Sans SC,PingFang SC,sans-serif"><g font-size="14" text-anchor="middle">
+<rect x="230" y="10" width="180" height="50" rx="12" style="fill:var(--ink)"/><text x="320" y="41" style="fill:#fff;font-weight:700">agent 的事件流</text>
+<g style="stroke:var(--clay);stroke-width:2;fill:none"><path d="M280 60 L105 110"/><path d="M320 60 L320 110"/><path d="M360 60 L535 110"/></g>
+<rect x="10" y="110" width="190" height="120" rx="12" style="fill:#fff;stroke:var(--line)"/><text x="105" y="138" style="fill:var(--ink);font-weight:700">观察 → 可观测</text><text x="105" y="164" style="fill:var(--mut)">上下文用量、成本</text><text x="105" y="186" style="fill:var(--mut)">每轮改动回放</text><text x="105" y="208" style="fill:var(--mut)">工具调用审计</text>
+<rect x="225" y="110" width="190" height="120" rx="12" style="fill:var(--soft);stroke:var(--line)"/><text x="320" y="138" style="fill:var(--ink);font-weight:700">改写 → 上下文管理</text><text x="320" y="164" style="fill:var(--mut)">按需注入记忆</text><text x="320" y="186" style="fill:var(--mut)">压缩前提醒</text><text x="320" y="208" style="fill:var(--mut)">AGENTS.md 也是 mod</text>
+<rect x="440" y="110" width="190" height="120" rx="12" style="fill:#fff;stroke:var(--line)"/><text x="535" y="138" style="fill:var(--ink);font-weight:700">接管 → 护栏</text><text x="535" y="164" style="fill:var(--mut)">危险命令预检</text><text x="535" y="186" style="fill:var(--mut)">人工确认点</text><text x="535" y="208" style="fill:var(--mut)">硬拦截仍靠权限</text></g></svg><ul><li><b>可观测：</b>Token Weather 和 Replay Theater 都是“只观察”的 mod，说明很多 agent 体验问题，先把状态画出来就解决了一半。</li><li><b>上下文管理：</b>原文说 AGENTS.md 支持本身就是 mod，也就是说“往上下文里注入什么”可以做成可插拔的中间件。</li><li><b>护栏：</b>Blast Radius 展示了“人在回路”的确认点，但作者自己强调它不是防火墙；真正的边界还是权限规则。</li></ul><p>可以试的小 mod：每轮显示本轮调用了哪些 MCP 工具；子 agent 派出时在横条上显示进度；记忆写入前弹一次确认。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="loop">
+  <h2><span class="n">13</span>从一个问题到一个 mod</h2>
+  <p>三个演示各自始于一个问题。作者的建议：照 Token Weather 的流程，<b>告诉 Claude 你想看到什么、在什么条件下看到</b>，实现细节交给 Claude。做出一个天天在用的 mod 后，录一段视频分享，或者加进 marketplace 分享链接。</p><div class='quote'>Your questions are likely to be different than mine, and so will your mods.</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="three">
+  <h2>三个问题，三个 mod</h2>
+  <div class='scroll'><table class='stack'><thead><tr><th>问题</th><th>mod</th><th>用的动作</th></tr></thead><tbody><tr><td>我还剩多少上下文？</td><td>Token Weather</td><td>观察 + 渲染横条</td></tr><tr><td>马上要运行什么命令？</td><td>Blast Radius</td><td>接管 + 窗格交互</td></tr><tr><td>Claude 刚改了什么？</td><td>Replay Theater</td><td>观察 + 回放窗格</td></tr></tbody></table></div><p>想读全文：<a href=''>中文全译</a> · <a href='https://x.com/addyosmani/status/2115326629488824753'>X 原帖</a></p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://x.com/addyosmani/status/2115326629488824753">Addy Osmani《Getting started with Claude Code Mods》</a>，X 长文，2026-10-28。中文全译。长图为 Miko 精读重绘，不是官方图；文中原图截自原文，版权归原作者及各 mod 作者。</p>
+</footer>
+</div>
+</body>
+</html>

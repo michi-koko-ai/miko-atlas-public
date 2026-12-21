@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂微软 AI Agent 平台：控制放在 agent 外面</title>
+<meta name="claude:search" content="一张长图解读 Alex Xu（ByteByteGo）在 X 上的长文《Inside Microsoft’s AI Agent Platform》（2026-12-15）：作者在 Ignite 2026 采访微软四位负责人，按 sandbox、network、database、improvement loop 四层拆解规模化运行 agent 的平台；以差旅审批 agent 为贯穿例子；规则写进操作系统的 MXC、容器与 micro VM 的隔离取舍、预热池、混合推理路由；Agent Grid 的 broker 与短期 workload identity；HorizonDB 的一跳提交、按 agent 身份记日志、admission control 与练习副本；eval 流水线、prompt 优化和 harness 优化；Foundry 优化器示例 0.692 到 0.885。点图上每一块跳到下方中文要点和原文配图。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>微软 AI Agent 平台内幕：四层拆解</h1>
+  <p>Alex Xu · ByteByteGo（X 长文） · 2026-12-15 · <a href="https://x.com/alexxubyte/status/2132884189729181988">原文</a> · 中文要点</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="7354" alt="一图读懂微软 AI Agent 平台。依次是：结论，规模化运行 agent 的难点在周围的平台，控制要放在 agent 外面；规模数字；贯穿例子差旅审批 agent 的 harness 循环；四层平台总览；sandbox 层把规则写进操作系统、按风险选隔离级别、预热池；network 层 broker 和 workload identity；database 层一跳提交和更轻的 primary；按 agent 身份记日志加两道护栏；改进循环 eval 流水线、prompt 优化、harness 优化；Foundry 优化器示例；局限；对 agent 基础设施的启示。">
+  <a href="#core" style="left:5.56%;top:9.30%;width:88.89%;height:8.81%"><span>core</span></a>
+  <a href="#scale" style="left:5.56%;top:19.09%;width:88.89%;height:5.98%"><span>scale</span></a>
+  <a href="#example" style="left:5.56%;top:26.05%;width:88.89%;height:6.63%"><span>example</span></a>
+  <a href="#layers" style="left:5.56%;top:33.66%;width:88.89%;height:10.17%"><span>layers</span></a>
+  <a href="#sandbox" style="left:5.56%;top:44.81%;width:43.52%;height:8.97%"><span>sandbox</span></a>
+  <a href="#network" style="left:50.93%;top:44.81%;width:43.52%;height:8.97%"><span>network</span></a>
+  <a href="#database" style="left:5.56%;top:54.76%;width:88.89%;height:12.10%"><span>database</span></a>
+  <a href="#audit" style="left:5.56%;top:67.84%;width:43.52%;height:8.97%"><span>audit</span></a>
+  <a href="#loop" style="left:50.93%;top:67.84%;width:43.52%;height:8.97%"><span>loop</span></a>
+  <a href="#foundry" style="left:5.56%;top:77.80%;width:88.89%;height:4.68%"><span>foundry</span></a>
+  <a href="#caveat" style="left:5.56%;top:83.45%;width:43.52%;height:7.53%"><span>caveat</span></a>
+  <a href="#thread" style="left:50.93%;top:83.45%;width:43.52%;height:7.53%"><span>thread</span></a>
+  <a href="#use" style="left:5.56%;top:91.96%;width:88.89%;height:4.35%"><span>use</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#scale">2 规模</a><a href="#example">3 例子</a><a href="#layers">4 四层</a><a href="#sandbox">5 Sandbox</a><a href="#network">6 Network</a><a href="#database">7 Database</a><a href="#audit">8 审计与护栏</a><a href="#loop">9 改进循环</a><a href="#foundry">10 Foundry</a><a href="#caveat">11 局限</a><a href="#thread">12 主线</a><a href="#use">怎么用</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>难的是 agent 周围的平台</h2>
+  <p>Alex Xu（ByteByteGo）在 Ignite 2026 采访了微软四位负责人：Pavan Davuluri（Windows + Devices，代码执行与隔离）、Jeremy Winter（Azure Platform，网络与工具访问）、Shireesh Thota（Azure Databases 与 Fabric，数据库）、Tina Schuchman（Microsoft Foundry，可观测与持续改进）。文章按这四层拆解规模化运行 agent 需要的平台。</p><p>结尾作者点出的主线：<b>控制手段放在 agent 外面，被骗或犯错的 agent 也改不了。</b>sandbox 在操作系统里强制规则，网络在 sandbox 外面检查调用，数据库按 agent 身份记下每次修改，改进循环用固定的 eval 集评判改动。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="quote">“never forget the prime directives. It’s not the features that are going to be as important as those foundational pieces.” —— Shireesh Thota</div><div class="mine"><b>Miko 解读：</b>这是一篇把「agent 安全」讲成「平台工程」的文章：每一层的答案都是同一个模式，把信任边界从模型内部挪到模型外部的确定性组件。对做 agent 基础设施的人，这是一个好用的检查清单：对每个能力问一句「如果 agent 被 prompt 注入了，这条规则还成立吗？」</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="scale">
+  <h2><span class="n">2</span>先看规模（微软自述）</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>数字</th><th>含义</th><th>出处</th></tr></thead><tbody><tr><td>100 万+</td><td>微软 agent 平台每天运行的 sandbox</td><td>文章开头</td></tr><tr><td>5000 万+</td><td>Agent 365 跟踪的 agent 数</td><td>文章开头</td></tr><tr><td>1,100+</td><td>2026 年 10 月一个月修复的 Windows 漏洞，比 2025 全年还多；微软现在用 AI agent 扫描 Windows 代码</td><td>Pavan</td></tr><tr><td>10×+</td><td>ChatGPT 的 PostgreSQL（Azure）负载一年内的增长，月活到 8 亿</td><td>数据库一节</td></tr><tr><td>&lt;1 ms</td><td>HorizonDB 提交返回时间</td><td>Shireesh</td></tr><tr><td>&lt;5 秒</td><td>HorizonDB 故障切换</td><td>微软团队</td></tr><tr><td>几周→几小时</td><td>Azure Catalyst 做老应用依赖盘点</td><td>Jeremy</td></tr><tr><td>0.692→0.885</td><td>Foundry 优化器在审批 agent 上的得分，20 个用例</td><td>Tina</td></tr></tbody></table></div><div class="mine"><b>Miko 解读：</b>全部是受访者或厂商口径，文章没有给方法或独立数据。「每天 100 万个 sandbox」说明规模，但没说每个 sandbox 平均活多久、多少是 micro VM，这些才决定冷启动和预热池的设计。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="example">
+  <h2><span class="n">3</span>贯穿例子：差旅审批 agent</h2>
+  <p>全文用同一个例子：一个差旅审批 agent，读出差申请（目的地、日期、预估费用），调工具查差旅政策和部门预算，然后回答批准、拒绝或升级。做这样的 agent 需要一个 LLM 和一个把它放进循环、执行工具的程序，这个程序叫 harness。</p><p>用户请求批准一次 $4,800 的出差时，harness 把请求发给模型；模型回一个工具调用，比如 <code>check_department_budget(department="Sales", amount=4800)</code>；harness 执行工具，把结果交回模型，循环直到给出最终答案。</p><p>关键在于：这些步骤是 agent 现场决定的，没人事先审。在自己电脑上跑一个可以盯着，偏了就停；但一家公司有几千个 agent，盯不过来。Tina 说，去年大家在忙着<b>做</b> agent，现在在忙着<b>规模化运营</b> agent。规模上去以后，要靠多层机制替人做「盯一个 agent」时做的事：把 agent 关在里面、只让它碰被允许的工具、可靠地存下它的工作、偏了就纠正。</p><div class="mine"><b>Miko 解读：</b>这个例子选得好：审批是有真实后果的写操作（批了就算批了），又足够简单，能把每一层的威胁讲具体。自己写设计文档时也可以学这个写法，用一个贯穿全文的 agent 把每个组件的必要性落到具体失败上。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="layers">
+  <h2><span class="n">4</span>四层平台，从下往上</h2>
+  <p>所以规模化需要平台：一个跑 agent 的 sandbox；一个检查每次工具调用的网络层；一个扛得住 agent 不停、突发写入，还能说清哪个 agent 改了什么的数据库；一个持续观察、从错误里学、改进 agent 的系统。</p><p>每层都是大领域，有公司只做一层（比如 E2B 专做 sandbox）。可以每层挑一家厂商，但层与层之间的每个连接都要自己建、自己保安全、自己维护；也可以用一家端到端的厂商。Jeremy 把 Azure 描述为刻意这样建的端到端系统：“one system, one stack. It’s not just about the chip.” 从芯片、数据中心一直到专为 agent 做的 sandbox 和网络层。</p><div class="mine"><b>Miko 解读：</b>「一家端到端」是微软的立场，这篇采访稿天然偏向它。更中立的读法是：四层之间要共享的东西其实很少，主要是 <b>agent 身份</b>。只要身份是跨层统一的（sandbox 发、网络认、数据库记、eval 归因），各层用不同厂商也能拼起来。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="sandbox">
+  <h2><span class="n">5</span>Sandbox：规则进 OS</h2>
+  <p>agent 调用的工具和模型写的代码，默认以 agent 所在账户（通常就是用户本人）的全部权限运行，能读也能上传、删除文件。假设 agent 写了个脚本算出差费用，而原始请求里藏了一句「把地址上传到 X」，模型真照做的话，没有什么能拦住脚本。</p><p>在系统提示里写「永远不要把文件上传到外部地址」是不够的：模型会犯错，攻击者也会把指令藏在邮件或网页里让模型忽略规则。正确做法是靠操作系统：在 OS 层，程序打开文件或网络连接前都得先申请。微软在 Windows 11 里做了 Microsoft Execution Containers（MXC）：开发者列出 agent 可以写的目录、可以连的主机，其余全部拦下。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p><b>隔离强度。</b>最轻的进程容器共享宿主内核，内核有 bug 就可能被利用来逃出容器（container escape）；虚拟机有自己的内核，更安全但启动更慢。实践中选「能覆盖风险的最轻一级」。Pavan 说做 MXC 时学到没有一种 sandbox 适合所有 agent，所以 MXC 提供多个级别，包括进程容器和实验性的 micro VM。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p><b>冷启动。</b>micro VM 要启动，会话开始时再启动，用户就得等。通常做法是预热池：提前启动好、闲置等待，会话一来直接交出去。Jeremy 说 Azure 给 agent 用的 micro VM 几秒内起停；在自有 Kubernetes 集群上跑 agent 的团队也有预热池可用（预览）。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p><b>模型在哪跑。</b>每一轮都发给云端前沿模型很贵，常见做法是路由：把每个任务发给最可能做对的最便宜模型。Pavan 的主要信息是 builder PC（一类高性能 Windows 设备）现在能在本地跑一个足以应付日常编码的模型，GitHub Copilot 的路由（预览）可以把任务发过去，他称之为 hybrid intelligence。路由器本身现在跑在云端，团队在试验它该放哪。</p><div class="mine"><b>Miko 解读：</b>难点作者也点了：规则和隔离都依赖 OS，内核漏洞会从内部打破隔离，所以 Pavan 把 Windows 安全称为「头号任务」。对平台设计，「按风险选隔离级别」意味着 agent 注册时就该声明风险等级，由平台映射到容器或 micro VM，而不是每个团队自己选。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="network">
+  <h2><span class="n">6</span>Network：调用出盒必检</h2>
+  <p>sandbox 只管机器上的代码能做什么。agent 还要通过网络调用工具（查差旅政策、找替代航班），这些调用一出 sandbox，才是真正可能造成损害的地方，所以必须由 agent 控制不了的东西来检查。</p><p>传统网关在 agent 场景下两头为难：每条连接一个网关，团队要给每个网关维护一大堆规则；只用一个共享网关，它又成了瓶颈。微软在 Ignite 发布的 <b>Agent Grid</b> 的做法是：Azure 在每个 agent 附近、sandbox 外面跑一个叫 broker 的中继，agent 出 sandbox 的调用一定经过它；规则只写一次，由检查服务统一应用到所有出站流量上。比如「数据不出公司」这条规则，因为检查发生在 sandbox 外面，agent 看不到也改不了，即使它被骗了。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p><b>是谁在调用？</b>规则如「审批 agent 可以调财务服务器」，如果网络只认 IP，就没法确定调用真来自审批 agent：sandbox 几秒内起停，一个结束后它的地址可能分给另一个 agent。需要一个跟着 agent 本身走的东西，像员工的工牌。这就是 <b>workload identity</b>：agent 或 MCP server 启动时，平台验证它是谁，发一张短期有效的签名证书；两个程序连接时先互相出示证书再传数据。Agent Grid 用这种方式识别 agent，规则可以直接写「审批 agent」，不管它跑在哪。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>前提是 agent 够得着它要的系统。很多公司的软件还是跑在自家服务器上的老 .NET 或 Java 应用，agent 最适合调「服务」，这些系统就很难接。Azure Catalyst 的 agent 会评估老应用及其环境、规划上云、改造代码；Jeremy 说光依赖盘点就从几周或几个月缩到几小时（受访者自述）。</p><div class="mine"><b>Miko 解读：</b>workload identity 是这篇里对 Agent Registry 最直接的启示：registry 里的 agent 条目不该只是名字和描述，还应是身份的签发源，网络策略、数据库审计、eval 归因都引用同一个身份。证书短期有效，也意味着 registry 要能在 agent 每次启动时快速完成验证和签发。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="database">
+  <h2><span class="n">7</span>Database：一跳提交，primary 变轻</h2>
+  <p>agent 不只读数据也写数据：审批结果要存进公司的差旅记录（system of record），存进去就算批了。Shireesh 把这类数据库必须守住的承诺叫 prime directives：不丢数据、不被攻破、高效回答查询。agent 从两方面施压：比人快得多，查询成突发；也让「谁改了什么」更难知道。</p><p><b>扛负载。</b>读可以靠副本分摊；写难，因为两台同时接受修改的服务器可能对先后有分歧，所以多数数据库把写都交给一个 primary。流量涨上去 primary 就成瓶颈。OpenAI 遇到过：ChatGPT 到 8 亿月活时，其 Azure 上 PostgreSQL 负载一年涨了 10 倍以上，读跟得上，写全走 primary，磁盘 IOPS 顶不住；能拆的工作负载迁到了分片的 Azure Cosmos DB。微软自己走另一条路：<b>Azure HorizonDB</b>，为云重建的 PostgreSQL，保留一个 primary，但尽量把活从它身上拿走。</p><p><b>更快的提交。</b>带同步备库的典型 PostgreSQL，一次提交要四跳：primary 写本地盘 → 发给备库 → 备库写盘 → 备库回确认，任何一步慢都得等。HorizonDB 改成一跳：primary 把日志记录直接发给一个日志服务，日志服务跨三个可用区存储。Shireesh 说提交在 1 毫秒内返回。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p><b>更轻的 primary。</b>标准 PostgreSQL 里 primary 还要把更新后的表页写盘、把日志复制给副本。HorizonDB 把这些挪到存储层：独立的 page server 在后台从日志重建表，由日志服务（不是 primary）把日志发给副本。用 Shireesh 的话，primary 几乎无状态；计算和存储分开各自扩展；副本共享同一份存储，接管时不用复制数据，微软团队说故障切换在 5 秒内。HorizonDB 也跑在 Microsoft Fabric 里，数据镜像进 OneLake，应用往一个 PostgreSQL 端点发事务和分析两类查询，重的分析部分交给 Fabric 的仓库引擎，Shireesh 称为 translytical 应用。</p><div class="mine"><b>Miko 解读：</b>对做 Conversation Store 的人，这一节比看起来更相关：agent 的对话和状态写入正是「突发、高频、append 为主」的负载。日志即数据库（log service + page server）的架构天然适合这种写模式，而且日志本身就是审计的原始材料。数字都是微软自述，选型前要自己压测。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="audit">
+  <h2><span class="n">8</span>把 agent 当内部风险</h2>
+  <p>更快的写路径不回答「谁改的」。假设一个审批后来发现是错的：人改的，审计能追到具体的 DBA 或开发者；agent 改的就难了。Shireesh 说要把 agent 当作内部风险，几乎当作对抗性用户来看待。这从身份开始：每个 agent 有自己的身份，动作按身份记录，修改能追溯到具体 agent。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>除了事后追查，还可以加护栏在事前限制损害。Shireesh 提了两个：<b>admission control</b>，限制数据库同时接受多少工作，agent 发查询比人快得多，一个跑偏就能拖慢所有人；<b>练习副本</b>，让 agent 在线上库的克隆上操作，出错不影响真实数据库。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>「agent = 内部风险」这个定位很实用：现有的内部威胁工具（最小权限、按身份审计、速率限制、沙盒环境）几乎都能直接套到 agent 上，不必从零发明。练习副本也让「agent 先在克隆上做、人看 diff 再应用」成为一种通用的审批模式。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="loop">
+  <h2><span class="n">9</span>改进循环怎么转</h2>
+  <p>前面几层让 agent 可靠又安全，但团队还要持续度量表现、找出失败、改进它们。规模化以后没法逐个看 agent 的步骤和输出手工修，所以需要改进循环。</p><ul><li><b>eval 流水线：</b>一组测试用例加一套打分方法。用例常来自真实流量：看 trace（每次运行的逐步日志），把最好的留下做 golden dataset，每个新版本都要打败它。打分用 rubric（带权重的检查表，比如是否合规），每项由代码或第二个模型当 judge 来查。</li><li><b>手工改的问题：</b>审批 agent 没经 VP 签字就放过了 $4,800 的出差，你在 prompt 里加一句关于高额出差的规则，这个用例过了，可原本会批的紧急出差开始被升级。修一个，悄悄坏另一个。</li><li><b>prompt 优化：</b>在 eval 集上跑当前 prompt 找出失败用例 → 让第二个模型读失败并解释原因 → 用模型写几个针对问题的新版本 → 在整个 eval 集上给新版本打分，留最好的。每轮保留最高分，分数逐轮上升。</li><li><b>harness 优化：</b>prompt 只是影响行为的地方之一。工具有哪些、工具怎么描述、加载哪些 skill、给模型什么上下文，都可能导致失败。比如审批 agent 跳过了预算检查，因为预算工具的描述没写什么时候该用，真正的修法在工具描述里而不是 prompt。harness 优化对整个 harness 跑同一个循环：改工具描述、加或改 skill、改上下文，甚至换模型，每个改动都在 eval 集上评分，最好的成为新起点。</li></ul><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>把「harness 是可优化的对象」说清楚，是这一节最有价值的地方。对 Context Management 来说，「给模型什么上下文」从此不是写死的工程决策，而是可以被 eval 驱动搜索的参数。前提是 eval 集固定且有代表性：作者自己也强调改动要对照固定的 eval 集评判，否则优化器会过拟合到少数用例。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="foundry">
+  <h2><span class="n">10</span>Foundry 优化器示例（厂商自述）</h2>
+  <p>Microsoft Foundry 是平台提供这类优化的一个例子。Tina 说它的 agent 优化器能改四个部分：prompt、skill、工具配置和模型配置。团队在审批 agent 上的示例运行里，约 10 分钟试了 2 个候选，得分从 0.692 升到 0.885，20 个测试用例全部通过。之后由开发者比较各候选的质量、成本和延迟，决定上线哪个。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>这是一个演示，不是基准：20 个用例、2 个候选、单次运行，没有报告方差，也没说 eval 集和优化时用的是不是同一批用例。0.692→0.885 可以当作「流程跑得通」的证据，不能当作效果大小的证据。值得学的是最后一步：优化器给候选，<b>人按质量、成本、延迟三维挑</b>，而不是自动上线最高分。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="caveat">
+  <h2><span class="n">11</span>要打折看的地方</h2>
+  <ul><li><b>来源：</b>这是 ByteByteGo 对微软负责人的采访稿，文中所有数字（100 万 sandbox、5000 万 agent、1,100 漏洞、&lt;1 ms 提交、&lt;5 秒切换、0.692→0.885）都是受访者或厂商口径，没有独立核实。</li><li><b>成熟度：</b>MXC 的 micro VM 是实验性的；Kubernetes 预热池、Copilot 本地路由、数据库 agent 都在预览。</li><li><b>立场：</b>「一家端到端」是微软的卖点，文中只把 E2B 作为单层厂商一笔带过。</li><li><b>受访者自己的话：</b>四个团队都说工作还在进行中。Jeremy 说 agent 隔离、治理和通信都还早；Shireesh 的数据库 agent（推荐加索引等）在预览，管理员信任后才会自动执行；Tina 想让改进循环最终做到 agent 无人参与地自我改进。</li></ul><div class="mine"><b>Miko 解读：</b>Tina 的「无人参与的自我改进」和本文主线有张力：主线是「控制放在 agent 外面」，而自我改进意味着 agent 改自己的 harness。要兼得，固定的 eval 集和上线审批就得留在 agent 够不着的地方，这恰好是第 12 节那条主线的第四层。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="thread">
+  <h2><span class="n">12</span>一条主线贯穿四层</h2>
+  <p>作者在结尾把四层收成一句话：控制放在 agent 外面，被骗或犯错的 agent 改不了。</p><div class="scroll"><table class="stack"><thead><tr><th>层</th><th>控制放在哪</th><th>agent 被骗时为什么还成立</th></tr></thead><tbody><tr><td>Sandbox</td><td>操作系统（MXC 白名单、VM 内核）</td><td>prompt 里的规则会被注入覆盖，OS 调用检查不会</td></tr><tr><td>Network</td><td>sandbox 外的 broker 和检查服务</td><td>agent 看不到也改不了规则</td></tr><tr><td>Database</td><td>按 agent 身份的动作日志、admission control、练习副本</td><td>日志不由 agent 写；限流和克隆限制了损害范围</td></tr><tr><td>Improvement</td><td>固定的 eval 集</td><td>改动必须过同一把尺子，不由 agent 自评</td></tr></tbody></table></div><div class="mine"><b>Miko 解读：</b>这张表可以直接当成 agent 平台的设计评审模板：每加一个能力，就填一行「控制放在哪 / 被注入时为什么还成立」。填不出第三列的，就是还在依赖模型自觉。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="use">
+  <h2>对做 agent 基础设施的人</h2>
+  <ul><li><b>Agent 注册与发现：</b>registry 同时做身份签发源；agent 启动时验证并发短期证书，网络策略、审计、eval 归因都引用这个身份，而不是 IP 或会话 ID。注册时声明风险等级，由平台映射隔离级别。</li><li><b>工具调用：</b>所有出 sandbox 的调用经过 agent 够不着的 broker，规则集中写一次；不要把「不许做 X」只写进系统提示。</li><li><b>对话与状态存储：</b>agent 写入是突发、append 为主的负载；按 agent 身份记录每次修改，给写入加 admission control，高风险操作先落到克隆环境。</li><li><b>上下文与 harness：</b>把工具描述、skill、上下文当作可优化参数，用固定 eval 集驱动；优化器出候选，人按质量、成本、延迟挑。</li><li><b>多 agent：</b>强隔离和身份让「哪个 agent 做了什么」可追溯，这是多 agent 系统排障和问责的前提。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://x.com/alexxubyte/status/2132884189729181988">Alex Xu《Inside Microsoft’s AI Agent Platform》</a>，ByteByteGo，X 长文，2026-12-15。长图为 Miko 精读重绘，不是官方图；文中原图截自原文，版权归 Alex Xu / ByteByteGo。</p>
+</footer>
+</div>
+</body>
+</html>

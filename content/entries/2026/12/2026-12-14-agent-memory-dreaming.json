@@ -1,0 +1,27 @@
+{
+  "id": "2026-12-14-agent-memory-dreaming",
+  "section": "memory",
+  "act": "read",
+  "type": "x",
+  "title": "讲透 Agent Memory：从怎么记，到为什么需要“做梦”",
+  "url": "https://x.com/chasen_liao/status/2132405033723379929",
+  "source": "Chasen (@chasen_liao) · X 长文",
+  "topic": "智能体记忆",
+  "summary": "对 Anthropic《The components of agent memory》的中文精读：记忆是对未来需求的预测，在线边干边记不够，还要离线“做梦”回看原始日志、纠错并整理笔记。",
+  "insights": [
+    "强模型学会只记不记就会丢的东西：宝可梦里 Fable 5 用 9 份文件拿 4 枚徽章，Sonnet 3.7 写了 413 份只拿 1 枚",
+    "别给强模型写死该记什么，讲清记忆的用途更有效；硬性规则只对较弱的模型有帮助",
+    "做梦能对照原始日志纠正记错的事实、把海量日志编成互相链接的 Wiki，Wiki 加搜索答题率从 54% 到 61%",
+    "顶层注入要克制，细节下沉到子文件；多 agent 共写一张表会互相覆盖，改成各写各的页面后关键事实保留率到 100%"
+  ],
+  "tags": [
+    "agent-memory",
+    "context-engineering"
+  ],
+  "keywords": [
+    "dreaming",
+    "knowledge-wiki",
+    "context-management"
+  ],
+  "sharedAt": "2026-12-14"
+}

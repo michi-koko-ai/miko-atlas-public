@@ -1,0 +1,27 @@
+{
+  "id": "2026-12-14-diffusion-vs-training",
+  "section": "ai",
+  "act": "read",
+  "type": "x",
+  "title": "The most interesting question in the world right now",
+  "url": "https://x.com/michaelrbock/status/2132137691672105342",
+  "source": "Michael R. Bock (@michaelrbock) · X 长文",
+  "topic": "AI 与知识工作",
+  "summary": "作者和约 40 家公司聊过，想回答 AI 为什么还没接手知识工作。答案分两派：Diffusion 派认为瓶颈在落地和人，卖给企业；Training 派认为瓶颈在训练环境和任务，卖给大模型实验室。",
+  "insights": [
+    "落地派的三种做法：派工程师进企业做定制 agent、直接收购公司强推 AI、用企业数据后训练开源模型（作者不看好最后一种）",
+    "训练派从采购和收购数据，到把数据做成可验证任务、专家众包、手工难题、合成任务；作者称任务的价值约为原始数据的 5 到 10 倍",
+    "现在模型能力远超实际落地，中间这段空档是落地派的机会",
+    "人类数据终会用尽，训练最后只剩合成任务和自我对弈，作者的结论是所有路线都通向递归自我改进"
+  ],
+  "tags": [
+    "ai-economics",
+    "rl-environments"
+  ],
+  "keywords": [
+    "ai-adoption",
+    "knowledge-work",
+    "ai-industry"
+  ],
+  "sharedAt": "2026-12-14"
+}

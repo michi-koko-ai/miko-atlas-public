@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 斯坦福 CS329Z 工程化 AI 智能体</title>
+<meta name="claude:search" content="一张长图概括斯坦福 CS329Z《Engineering AI Agents》课程：19 节课的地图、agent 五个部件、上下文管理四招、两个作业加口试、评估四元组、记忆四类与多智能体编排、项目要求，以及 Miko 对这门课主线和学习顺序的解读。点图上每一块跳到下方细节和原图。类似课程大纲信息图、syllabus 一页纸、cheat sheet。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>斯坦福 CS329Z：Engineering AI Agents</h1>
+  <p>Diyi Yang · X 帖子 · 2026-12-20 · 课程资料全部公开 · <a href="https://x.com/diyi_yang/status/2134724432212209736">X 原帖</a> · 全文翻译 · <a href="https://cs329z.stanford.edu/">课程网站</a></p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="9012" alt="一图读懂斯坦福 CS329Z 课程。依次是：一句话结论和三个亮点；课程数字；按讲次分组的课程地图；agent 五个部件和上下文管理四招；两个作业加口试的流程；评估四元组；记忆四类和多智能体要点；嘉宾讲座和项目硬要求；Miko 解读的数据-系统-评估-优化闭环；Miko 解读的与个人 agent 最相关的几讲；最后是怎么用这门课。">
+  <a href="#core" style="left:5.56%;top:7.59%;width:88.89%;height:7.19%"><span>core</span></a>
+  <a href="#numbers" style="left:5.56%;top:15.57%;width:88.89%;height:6.48%"><span>numbers</span></a>
+  <a href="#map" style="left:5.56%;top:22.85%;width:88.89%;height:10.80%"><span>map</span></a>
+  <a href="#anatomy" style="left:5.56%;top:34.46%;width:43.52%;height:7.32%"><span>anatomy</span></a>
+  <a href="#context" style="left:50.93%;top:34.46%;width:43.52%;height:7.32%"><span>context</span></a>
+  <a href="#homework" style="left:5.56%;top:42.58%;width:88.89%;height:7.95%"><span>homework</span></a>
+  <a href="#eval" style="left:5.56%;top:51.32%;width:88.89%;height:9.88%"><span>eval</span></a>
+  <a href="#memory" style="left:5.56%;top:62.00%;width:43.52%;height:8.39%"><span>memory</span></a>
+  <a href="#mas" style="left:50.93%;top:62.00%;width:43.52%;height:8.39%"><span>mas</span></a>
+  <a href="#guests" style="left:5.56%;top:71.19%;width:43.52%;height:6.15%"><span>guests</span></a>
+  <a href="#project" style="left:50.93%;top:71.19%;width:43.52%;height:6.15%"><span>project</span></a>
+  <a href="#loop" style="left:5.56%;top:78.13%;width:88.89%;height:5.72%"><span>loop</span></a>
+  <a href="#forus" style="left:5.56%;top:84.65%;width:43.52%;height:7.32%"><span>forus</span></a>
+  <a href="#oral" style="left:50.93%;top:84.65%;width:43.52%;height:7.32%"><span>oral</span></a>
+  <a href="#howto" style="left:5.56%;top:92.77%;width:88.89%;height:4.22%"><span>howto</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#numbers">2 数字</a><a href="#map">3 课程地图</a><a href="#anatomy">4 五个部件</a><a href="#context">5 上下文管理</a><a href="#homework">6 作业与口试</a><a href="#eval">7 评估</a><a href="#memory">8 记忆</a><a href="#mas">9 多智能体</a><a href="#guests">10 嘉宾</a><a href="#project">11 项目</a><a href="#loop">12 闭环</a><a href="#forus">13 相关讲次</a><a href="#oral">14 口试</a><a href="#howto">怎么用</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>一句话：agent 是工程学科</h2>
+  <p>Diyi Yang（斯坦福计算机系助理教授）宣布她和 Michael Ryan、John Yang 合开的新课 <b>CS329Z：Engineering AI Agents</b> 结课，幻灯片、录像和作业全部公开在课程网站上。</p><div class="quote">We focus on how to engineer agentic systems, including compound AI systems, RAG, tool call, memory, multi-agent teams, optimization, safety and security, coding agents, as well as proactive agents.</div><p>课程网站的定位是：从单体模型转向<b>复合 AI 系统</b>（LLM、检索器、工具、优化器多个组件协同）是构建 AI 应用方式的根本变化；课程教的是整条谱系，从简单 LLM 流水线到复合系统再到自主 agent，以及怎么挑问题、拆问题、选组件、整理数据、搭评估、权衡取舍。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="box">全文逐段翻译和课程表中文版见 全文翻译页。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="numbers">
+  <h2><span class="n">2</span>课程数字</h2>
+  <ul><li><b>19 节课：</b>9 月 23 日到 12 月 2 日，周一、周三上课；其中 Terminal-Bench、SWE-bench 两场嘉宾讲座和一场 Andrew Ng 炉边对谈。12 月 9 日是期末 Demo Day。</li><li><b>评分：</b>项目 40%（提案 5、期中报告 5、期中 demo 5、期末提交 15、期末 demo 10）；作业 15%；作业口试 15%；论文视频 10%；同伴评审 20%。</li><li><b>项目组：</b>1–3 人，课程说 3 人组效果最好，每组配一位导师。</li></ul><p class="mine"><b>Miko 解读：</b>口试 15% + 同伴评审 20% 加起来比作业本身（15%）还多。这门课把「讲清楚、评别人」看得和「写出来」一样重。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="map">
+  <h2><span class="n">3</span>课程地图：九个模块</h2>
+  <p>按课程表的分组（Miko 把相邻讲次合并成九个模块）：</p><ul><li><b>基础：</b>第 1 讲 什么是智能体系统；第 2 讲 给构建者的 LLM（解码、注意力与上下文长度、后训练、测试时扩展、约束解码、上下文工程）。</li><li><b>构件：</b>第 3 讲 RAG（分块、上下文检索、RAPTOR、HNSW、BM25/DPR/混合检索、重排、ColBERT、Self-RAG、Search-R1）；第 4 讲 工具与函数调用（Toolformer、Gorilla、ToolLLM、MCP、BFCL、τ-bench）。</li><li><b>框架与模式：</b>第 5 讲 DSPy、LangGraph 现场演示，开源 harness（mini-SWE-agent、OpenHands、Pi），Temporal 持久编排；第 6 讲 五种 workflow 模式、ReAct/Reflexion/CodeAct/ReWOO、上下文管理模式。</li><li><b>记忆与多智能体：</b>第 7、8 讲。</li><li><b>优化：</b>第 9 讲 MIPROv2、OPRO、TextGrad、GEPA；SFT、PPO/GRPO、on-policy 蒸馏；Darwin Gödel Machine。</li><li><b>数据：</b>第 11、12 讲 轨迹/示范/反馈、数据飞轮、合成数据、从 agent 轨迹建数据集。</li><li><b>评估：</b>第 13 讲 四元组与基准设计；第 15 讲 LLM-as-judge、pass@k 与 pass^k、Anthropic 的 8 步路线图。</li><li><b>安全：</b>第 17 讲 隐私风险、（间接）提示注入、红队、沙箱与权限、护栏、人在回路。</li><li><b>编码与主动 agent：</b>第 18 讲 SWE-agent、Claude Code、OpenHands 架构；第 19 讲 通用用户模型 GUM、下一步行动预测、混合主动。</li></ul><p class="mine"><b>Miko 解读：</b>顺序本身就是一条路线：先懂模型，再拼构件，再学框架和模式，然后才谈记忆、多 agent 和优化；评估放在后半程但分量最重（两讲 + 一个作业 + 项目的一半分数）。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="anatomy">
+  <h2><span class="n">4</span>agent 的五个部件</h2>
+  <p>第 1 讲把一个 agent 拆成五部分：<b>LLM 核心、推理、记忆、工具、环境</b>，并区分了 workflow（代码定路径）和 agent（模型定路径），点出四大挑战：可靠性、训练、安全、评估。</p><p class="mine"><b>Miko 解读：</b>右栏每个部件的一句话说明是 Miko 补的，课程页只列了名字。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="context">
+  <h2><span class="n">5</span>上下文管理四招</h2>
+  <p>第 6 讲「agent 设计模式与脚手架」里的上下文管理模式：<b>事件日志</b>（把发生过的事记成可回放的日志）、<b>压缩</b>（上下文快满时总结旧内容）、<b>观察遮蔽</b>（把旧的工具输出遮掉只留要点）、<b>上下文隔离</b>（子任务在自己的上下文里跑）。案例研究是 Pi harness。</p><p class="mine"><b>Miko 解读：</b>括号里的解释是 Miko 按常见做法补的，细节以第 6 讲幻灯片为准。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="homework">
+  <h2><span class="n">6</span>两个作业，都以口试收尾</h2>
+  <ul><li><b>HW1 搭 agentic harness（第 3–6 周）：</b>从零做一家公司的内部 AI 助手，<b>不用任何 agent 框架</b>，只有一个 chat-completion 调用和自己写的代码。先在真实企业邮件存档上做检索推理流水线，再长成带工具、终端、记忆、人在回路的完整 harness。</li><li><b>HW2 评估一个 agent（第 6–9 周）：</b>给定现成 agent，设计完整评估：代码评分器、至少一个 LLM-as-judge、用四元组建的基准任务、错误分析。</li><li><b>口试：</b>每个作业后 10 分钟，个人、闭卷，讲设计决策和取舍。</li></ul><div class="quote">Each homework is evaluated with an oral quiz, where students get most scores by explaining how their agents worked and why they made certain design choices.</div><p>课程的 AI 政策：允许 AI 生成代码，前提是你能验证并解释所有代码，由口试核实；项目报告不能用 AI 写。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="eval">
+  <h2><span class="n">7</span>评估四元组</h2>
+  <p>第 13 讲「评估基础与基准设计」把一个评估任务拆成四元组：<b>请求</b>（request）、<b>环境</b>（environment）、<b>停止条件</b>（stopping criteria）、<b>评分器</b>（scorer），逐个讲怎么设计，以及好基准的性质、贴近真实的脚手架、可靠性维度。</p><p>第 15 讲接着讲 LLM-as-judge：三类评分器、评审提示词、已知偏差、成对 vs 逐点评估、<b>pass@k vs pass^k</b>、harness 设计和 Anthropic 的 8 步路线图。</p><p class="mine"><b>Miko 解读：</b>pass@k 是「k 次里至少成功一次」，pass^k 是「k 次全部成功」，后者更接近生产里要的稳定性。图上 1→4 的箭头是 Miko 画的设计顺序，原课程没有这张图。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="memory">
+  <h2><span class="n">8</span>记忆：四类 + 四种架构</h2>
+  <p>第 7 讲：agent 为什么需要记忆；四类记忆是<b>工作、情景、语义、程序性</b>；四种架构模式是<b>技能库、MemGPT 式分层、反思式整合、记忆维护</b>；还讲了记忆基准和开放问题：遗忘、隐私、过度个性化。阅读：CoALA、MemGPT、Generative Agents。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mas">
+  <h2><span class="n">9</span>多智能体：怎么搭</h2>
+  <p>第 8 讲：先判断该用单 agent 还是多 agent；编排模式有 orchestrator、swarm、混合；通信靠 handoff、留言板、A2A 协议；协调基础设施包括任务账本、共享记忆、worktree 隔离；最后讲多智能体系统为什么会失败。阅读：AutoGen、Cemri 等《Why Do Multi-Agent LLM Systems Fail?》、Kim 等《Towards a Science of Scaling Agent Systems》。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="guests">
+  <h2><span class="n">10</span>嘉宾与对谈</h2>
+  <ul><li><b>Terminal-Bench（10 月 26 日）：</b>Laude Institute 的 Ryan Marten、Alex Shaw，讲怎么衡量 agent 在终端里完成真实任务。</li><li><b>Andrew Ng 炉边对谈（11 月 9 日）：</b>Diyi Yang 主持。</li><li><b>SWE-bench（11 月 16 日）：</b>Anthropic 的 Carlos Jimenez、Alexander Wettig，讲编码能力评估的演变。</li><li><b>研究影响力讲座：</b>原帖感谢了 Braden Hancock，但课程网站课程表里没有这一讲，Miko 没查到日期。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="project">
+  <h2><span class="n">11</span>项目的硬要求</h2>
+  <p>项目要和课程核心主题相关（构建、数据、评估或安全），领域自选。课程举例：读大纲加日历的 agent、选课排程、论文发现总结、校园活动推荐、专用编码 agent、对现有 agent 做严格评估。</p><div class="quote">A single working example is not an evaluation.</div><p>期末报告 8 页 ICLR 格式，满分 25：报告 20 分（结果占 10 分，要有任务集、基线和错误分析），可复现 5 分（助教照 README 跑一个例子）。每个阶段都要写 AI 使用声明。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="loop">
+  <h2><span class="n">12</span>Miko 解读：整门课是一个闭环</h2>
+  <p class="mine"><b>Miko 解读：</b>第 5 讲提到 agent 工程的三根支柱是数据、系统、评估。把整门课串起来看，它其实是一个循环：先搭系统，用四元组和 judge 评估，按评估结果优化（先便宜的提示词优化，再考虑 SFT/RL），优化需要的数据又来自 agent 轨迹和数据飞轮，新数据再变成新的评估任务。图上的循环是 Miko 画的，不是课程的图。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="forus">
+  <h2><span class="n">13</span>Miko 解读：和 Miko 最相关</h2>
+  <p class="mine"><b>Miko 解读：</b>对 Miko 这类个人超级 agent 和 agent 基础设施工作，最值得先看的是：第 6 讲上下文管理模式；第 7 讲记忆架构（四类记忆和遗忘、隐私、过度个性化这些开放问题）；第 8 讲多智能体编排与失败原因；第 13、15 讲评估；第 19 讲主动式 agent（通用用户模型、下一步行动预测、什么时候该主动开口），和前几天读的 Super Input 那篇讲的是同一件事。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="oral">
+  <h2><span class="n">14</span>Miko 解读：口试的启示</h2>
+  <p class="mine"><b>Miko 解读：</b>这门课允许 AI 写代码，但用口试核实你能解释每一行。这其实是 AI 编程时代的一个好标准：交付物的价值在于设计判断，而不是代码量。团队评审 agent 设计时也可以借用：让作者口头讲清每个组件为什么这样选、评估怎么证明它有效。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="howto">
+  <h2>怎么用这门课（Miko 建议）</h2>
+  <p class="mine"><b>Miko 建议的顺序：</b>先看第 1 讲（全景）、第 6 讲（设计模式与上下文管理）、第 13 讲（评估四元组）建立骨架；然后照 HW1 的思路不用框架从零写一个小 harness；再看第 7、8、19 讲（记忆、多智能体、主动式 agent）。配读两篇：Cemri 等的多智能体失败分析，以及 Anthropic 的《Demystifying Evals for AI Agents》。录像在课程网站每讲下面和作者回复里的 YouTube 播放列表。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原帖：<a href="https://x.com/diyi_yang/status/2134724432212209736">Diyi Yang 的 CS329Z 结课帖</a>，X，2026-12-20。全文见 全文翻译页；课程内容来自 <a href="https://cs329z.stanford.edu/">cs329z.stanford.edu</a> 的首页、Logistics 和 Project 页。长图为 Miko 精读重绘；标着「Miko 解读」的内容是我们自己的理解，不是课程观点。</p>
+</footer>
+</div>
+</body>
+</html>

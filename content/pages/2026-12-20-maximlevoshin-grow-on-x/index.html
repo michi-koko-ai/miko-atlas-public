@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂：没人认识你时，怎么在 X 上长起来</title>
+<meta name="claude:search" content="一张长图概括 Max Levoshin 的长文《How to grow on X when nobody knows you exist》：13 年 100 粉到 9 周 13.6 万粉，1,722 条帖子的复盘；陌生人问题、命中率曲线、X 推荐代码里的 48 小时窗口和小号两小时窗口、动作权重、四行自我介绍、先跟陌生人说话、观点无聊生活不无聊、让读者当主角、首行八种钩子、可收藏清单、找到形状只换话题、当天发第二版、X 创作者收入规则、AI 只找料不代写、30 天计划。点图上每块跳到细节和原文配图。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>没人认识你时，怎么在 X 上长起来</h1>
+  <p>Max Levoshin（@MaximLevoshin）· X Article · 2026-12-19 · <a href="https://x.com/MaximLevoshin/status/2134111191274328459">原文</a> · 中文全文翻译</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="9432" alt="一图读懂 Max Levoshin 的 X 增长长文。依次是：一句话结论（同样四行字，第二次多了近百倍浏览）、关键数字、命中率随帖子数变化、X 推荐代码里对小号重要的五件事和动作权重、四行自我介绍、先跟陌生人说话的顺序、观点 vs 生活和把椅子转向读者、首行八种钩子和可收藏清单规则、找到形状并当天发第二版的增长回路、钱和 AI 的边界、30 天计划，以及 Miko 把它看成探索-利用搜索的解读和发帖前五问。">
+  <a href="#core" style="left:5.56%;top:7.25%;width:88.89%;height:6.10%"><span>core</span></a>
+  <a href="#nums" style="left:5.56%;top:14.12%;width:88.89%;height:6.19%"><span>nums</span></a>
+  <a href="#odds" style="left:5.56%;top:21.07%;width:88.89%;height:5.17%"><span>odds</span></a>
+  <a href="#feed" style="left:5.56%;top:27.01%;width:43.52%;height:10.05%"><span>feed</span></a>
+  <a href="#weights" style="left:50.93%;top:27.01%;width:43.52%;height:10.05%"><span>weights</span></a>
+  <a href="#four" style="left:5.56%;top:37.82%;width:43.52%;height:6.74%"><span>four</span></a>
+  <a href="#strangers" style="left:50.93%;top:37.82%;width:43.52%;height:6.74%"><span>strangers</span></a>
+  <a href="#chair" style="left:5.56%;top:45.33%;width:43.52%;height:5.98%"><span>chair</span></a>
+  <a href="#life" style="left:50.93%;top:45.33%;width:43.52%;height:5.98%"><span>life</span></a>
+  <a href="#hooks" style="left:5.56%;top:52.07%;width:43.52%;height:9.72%"><span>hooks</span></a>
+  <a href="#lists" style="left:50.93%;top:52.07%;width:43.52%;height:9.72%"><span>lists</span></a>
+  <a href="#loop" style="left:5.56%;top:62.55%;width:88.89%;height:5.95%"><span>loop</span></a>
+  <a href="#money" style="left:5.56%;top:69.27%;width:43.52%;height:7.08%"><span>money</span></a>
+  <a href="#ai" style="left:50.93%;top:69.27%;width:43.52%;height:7.08%"><span>ai</span></a>
+  <a href="#plan" style="left:5.56%;top:77.11%;width:88.89%;height:5.66%"><span>plan</span></a>
+  <a href="#miko" style="left:5.56%;top:83.53%;width:88.89%;height:9.44%"><span>miko</span></a>
+  <a href="#check" style="left:5.56%;top:93.73%;width:88.89%;height:3.39%"><span>check</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#nums">2 数字</a><a href="#odds">3 概率</a><a href="#feed">4 Feed</a><a href="#weights">5 权重</a><a href="#four">6 四行</a><a href="#strangers">7 陌生人</a><a href="#chair">8 主角</a><a href="#life">9 生活</a><a href="#hooks">10 钩子</a><a href="#lists">11 清单</a><a href="#loop">12 回路</a><a href="#money">13 钱</a><a href="#ai">14 AI</a><a href="#plan">15 计划</a><a href="#miko">16 解读</a><a href="#check">发前检查</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>再发一次：全文的根</h2>
+  <p>10 月 17 日，作者在 X 上发了四行自我介绍，1,868 次浏览。9 天后原样再发，一个字没改，176,602 次。他说自己并没有在 9 天里变聪明，只是给了它第二次机会，而几乎没人这么做。</p><div class="quote">You don't have an audience problem. You have a stranger problem.</div><p>第一课：问题不在受众，在陌生人。以后每条帖子都要让一个不认识你、还不在乎你、一手拿手机一手拿三明治的人看得懂。作者 13 年里发了 347 条，几乎全是写给熟人的（「激动地宣布……」「对今天发布的看法」）。</p><div class="box"><b>两分钟练习：</b>翻开最近十条帖子，陌生人能懂且在乎的标 S，要是朋友才懂的标 F。作者 13 年几乎全是 F。</div><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p class="mine"><b>Miko 读：</b>这篇的骨架就三句话：写给陌生人；按批次看结果；火了就马上迭代。后面所有章节都是这三句的展开。全文所有数字都是作者自报，大多能在他主页核对，但没有第三方验证。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="nums">
+  <h2><span class="n">2</span>作者的账本</h2>
+  <ul><li><b>13 年 / ~100 粉：</b>2013 年注册，发 347 条，约 100 个关注者（作者怀疑有些是机器人）。</li><li><b>9 周 / 136,749 粉：</b>10 月中开始认真发，到 12 月 18 日。</li><li><b>1,722 条：</b>9 周里的帖子和引用帖，不算回复。</li><li><b>$16,127.90：</b>X 创作者分成，两次（$9,013.01 + $7,114.89）。</li><li><b>1,232 条 &lt; 5,000 浏览（7 成）；</b>58 条过 10 万；15 条过百万；前 10 条占全部浏览的 59%；最大单帖 2,440 万。</li></ul><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p class="mine"><b>Miko 读：</b>看第三列和第四列的差距：中位帖只涨了不到 3 倍，周总浏览涨了约 2,000 倍，帖子数涨了 56 倍。典型帖子并没有变好，是样本量把尾部的大帖「抽」了出来。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="odds">
+  <h2><span class="n">3</span>命中是概率，不是手艺</h2>
+  <p>作者的命中率：1,722 条里 58 条过 10 万。按这个比率，发 10 条至少中一次的概率约 29%，30 条 64%，100 条 97%。你的比率可能更高或更低，会随话题变，但曲线的形状不会变：它惩罚发到第十条就停下的人。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="box"><b>怎么用：</b>别给单条打分，给 30 条一批打分。每批只问一个问题：哪一两条表现得很怪，它们有什么共同点？其他 28 条是问这个问题的代价。</div><div class="mine"><b>Miko 验算：</b>这就是 P = 1 − (1 − p)<sup>n</sup>。p = 58/1,722 ≈ 3.37%：n=10 → 29.0%，n=30 → 64.2%，n=100 → 96.7%；过百万 p = 15/1,722 ≈ 0.87%，n=100 → 58%，和原图虚线一致。注意前提是每条独立同分布，实际中话题、时机、账号规模都会改变 p。<svg viewBox="0 0 520 200" width="100%" role="img" aria-label="至少命中一次的概率随帖子数增长的曲线"><g font-size="12" fill="#5b5550"><line x1="40" y1="170" x2="500" y2="170" stroke="#ccc"/><line x1="40" y1="20" x2="40" y2="170" stroke="#ccc"/><text x="8" y="24">100%</text><text x="14" y="99">50%</text><text x="30" y="186">0</text><text x="470" y="186">100 条</text><polyline fill="none" stroke="#c4622d" stroke-width="3" points="40,170 86,126 132,98 178,75 224,60 270,48 316,40 362,34 408,29 454,26 500,25"/><polyline fill="none" stroke="#1f1d1a" stroke-width="2" stroke-dasharray="6 5" points="40,170 86,157 132,145 178,133 224,123 270,113 316,104 362,96 408,89 454,82 500,83"/><circle cx="86" cy="126" r="5" fill="#c4622d"/><text x="92" y="122">10 条 29%</text><circle cx="178" cy="75" r="5" fill="#c4622d"/><text x="184" y="71">30 条 64%</text><text x="380" y="20" fill="#c4622d">过 10 万</text><text x="380" y="78">过百万（虚线）</text></g></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="feed">
+  <h2><span class="n">4</span>Feed 看你时看什么</h2>
+  <p>作者说 X 公开了推荐代码，他读了，截至 12 月 18 日有五件事对小号重要，没有一件是秘籍：</p><ol><li><b>48 小时：</b>For You 在打分前就丢掉超过 48 小时的帖子。好点子要再说一次。</li><li><b>小号的小门：</b>粉丝 ≤ 5 万、帖子不到 2 小时、首页曝光不到 200 次时，代码可能把它提到别人 feed 的第 16 位左右。每次刷新挑一条，看它在已有浏览里拿到多少赞。只对原创帖有效，回复和转发不算。前 200 次浏览就是试镜，所以在能守两小时的时候发，别把这扇门浪费在「早上好」上。</li><li><b>自己跟自己抢：</b>在同一个人的 feed 里，你的第一条记全分，第二条约 63%，第三条约 44%，最低 25%。十分钟发十条不好，一天分散发十条可以。</li><li><b>非粉丝打折：</b>给非粉丝看时分数 × 0.75。只能写得足够强去扛住这个折扣。</li><li><b>动作不平等：</b>Feed 预测每个人做每种动作的概率，再乘权重（见下一节）。</li></ol><div class="mine"><b>Miko 推算：</b>63% / 44% / 底 25% 正好符合「0.25 + 0.75 × 0.5<sup>k</sup>」：k=1 → 62.5%，k=2 → 43.75%，k→∞ → 25%。这是我拟合的形状，不是作者给的公式，代码里的实际参数可能不同。<svg viewBox="0 0 520 170" width="100%" role="img" aria-label="同一作者连续帖子在同一 feed 里的分数衰减柱状图"><g font-size="12" fill="#5b5550"><line x1="30" y1="140" x2="500" y2="140" stroke="#ccc"/><line x1="30" y1="104" x2="500" y2="104" stroke="#c4622d" stroke-dasharray="4 4"/><text x="430" y="99" fill="#c4622d">底线 25%</text><rect x="50" y="20" width="50" height="120" fill="#1f1d1a"/><text x="58" y="158">第 1 条</text><text x="58" y="14">100%</text><rect x="120" y="65" width="50" height="75" fill="#c4622d"/><text x="128" y="158">第 2 条</text><text x="132" y="60">63%</text><rect x="190" y="87" width="50" height="53" fill="#c4622d" opacity=".8"/><text x="198" y="158">第 3 条</text><text x="202" y="82">44%</text><rect x="260" y="98" width="50" height="42" fill="#c4622d" opacity=".6"/><text x="268" y="158">第 4 条</text><rect x="330" y="101" width="50" height="39" fill="#c4622d" opacity=".45"/><text x="338" y="158">第 5 条</text><rect x="400" y="104" width="50" height="36" fill="#c4622d" opacity=".3"/><text x="408" y="158">……</text></g></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="weights">
+  <h2><span class="n">5</span>动作权重：复制链接 = 28 个赞</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>两点最显眼：一次复制链接 ≈ 28 个赞；一次「不感兴趣」的伤害 ≈ 87 个赞的好处。所以赢的帖子不是人人礼貌点赞的那种，而是少数人急着要转给某个人、又不惹恼其他人的那种。</p><p>常听说收藏是最强信号，但公开分数里没有收藏的权重。作者把收藏当成给自己的信息：这有用，多做。权重几乎每周都在变（夏天点赞是 0.5），记方向，别记小数。</p><div class="box"><b>替代整套代码的一个问题：</b>发之前补完这句话：<i>有人会把这条发给 ____，因为 ____。</i>「一个女人会发给她丈夫，因为他就是这样」是帖子；「我这行的人会觉得有洞见」是没人打开的 newsletter。</div><p class="mine"><b>Miko 读：</b>这和排序系统常见的设计一致：用多任务模型预测各动作概率，再线性加权，负反馈的权重远大于正反馈。对写作的启示是优化「被转给特定一个人」这个目标，而不是平均满意度。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="four">
+  <h2><span class="n">6</span>四行字比最好的长文更有用</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>10/26 那次带来 2,700 个关注，是他 2013 年以来所有关注的二十多倍，只用了 23 个词。作者认为它有效有四个原因：回答了陌生人唯一的问题「这是谁」；有一根刺（「他们永远不会去上学」），让人有感觉；容易接话（967 条回复，都在说自己）；短到装不下形容词。</p><div class="box"><b>写你的四行（计时十分钟）：</b>一个带数字的事实 · 两个词说你是谁 · 你在做的事，把奇怪的细节留着 · 你想认识谁，具体到对的人觉得被点名。</div><p>主页也要配套：脸比背景大的头像；说清楚关注能得到什么的简介；置顶这四行；下面是和吸引来的那条类似的帖子。他一个月测了 15 个版本。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="strangers">
+  <h2><span class="n">7</span>怎么跟陌生人认识又不显得怪</h2>
+  <p>小号最尴尬的事实：写出人生最好的帖子，也只有 11 个人看到，其中 3 个是你自己的设备。所以最初几周，发帖只是一半工作，另一半是走进已经有人的房间。</p><p>「let's connect」类帖子对小号覆盖很高：「如果你做科技，来认识一下」6,236；「我是 Max，43 岁，独立创始人。你最近在做什么？」12,942 次浏览、245 条回复。同一时期他精心写的商业长文，一半不到 1,200 浏览。原因：这种帖子把读者的名字放在桌上，把自己放在角落。</p><p><b>做过头：</b>11 月他一天回复了 250 多条，被限流 3 天，后来又碰到关注上限。X 没公布上限，他自定每天 80 条以内，回复太快也有过滤器。11 月 12 日他半开玩笑：「我停止评论那天，一夜涨了 2.7k 粉。」回复负责开门，门后得站着一条帖子。</p><div class="box"><b>没话说时回什么：</b>一个数字；一个例外；一个问题；只在这条下面成立的笑话；一句话的故事。回复是借别人观众的小帖子，要能单独成立。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="chair">
+  <h2><span class="n">8</span>把椅子转过来，让读者当主角</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>他住过 34 个国家，可以写「我在 34 国学到的事」，但他发的是「你的国家有多糟（How cooked is your country）？」。读者不在想作者，在找自己的国旗，发现位置不对，已经在打字了。差别只在一个词：<b>你的</b>。人们转发不是为了说你，是为了说他们自己。</p><p>例外：自我介绍和里程碑是关于你的。人因为自己而来，因为你而留。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="life">
+  <h2><span class="n">9</span>观点无聊，生活不无聊</h2>
+  <p>一个月里他在 X 上谈 AI、加密、银行、选举，中位帖 757 次浏览。11 月 14 日他写了「让带婴儿的日子轻松些的十件事」，第一条是「别买婴儿床」（买地上能放下的最大床垫，另给婴儿留一个安全睡眠空间），115 万浏览，当时他不到 5,000 粉。</p><div class="quote">On opinions I compete with everyone. On my life I have no competition at all.</div><p>挖素材的办法：让人（或 Grok）采访你，一次一个问题，答案不寻常就追问，别夸我。口头回答，存下文字稿，里面会有十件你绝不会写下来的事，就是前十条帖子。选三个能聊几个小时不用查资料的话题：一个挣钱的，一个热爱的，一个停不下来争论的。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p><b>两个数字：</b>11 月底，育儿清单过百万浏览，带来 65 个关注；置顶介绍 7.4 万浏览，带来 445 个。<b>清单让人看见，故事让人关注。</b>两者要一键之隔。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="hooks">
+  <h2><span class="n">10</span>首行就是整条帖子</h2>
+  <p>长帖大部分藏在「Show more」后面，手机上人们以拇指的速度划过。十个人里九个只看第一行。好的首行做八种事之一（带 * 的是作者真帖）：</p><div class="scroll"><table class="stack"><tr><th>类型</th><th>作者例子</th><th>填空模板</th></tr><tr><td>别扭的数字</td><td>13 年 100 粉，1 天 4.4 万*</td><td>我花了 ___ 才 ___，又只花 ___ 就 ___</td></tr><tr><td>认错</td><td>四个孩子和一堆垃圾母婴产品之后学到的事*（80.1 万）</td><td>经历 ___ 和一堆 ___ 之后学到的，和我现在会怎么做</td></tr><tr><td>带镜子的问题</td><td>你老婆有多糟*（280 万）</td><td>你的 ___ 有多 ___？</td></tr><tr><td>不公平的排名</td><td>最被高估的车*（250 万）</td><td>最被高估的 ___，排好了</td></tr><tr><td>错误的指令</td><td>别买婴儿床*</td><td>别再 ___，改做 ___</td></tr><tr><td>正经事说成玩笑</td><td>如何专业地当中产*（108 万）</td><td>如何像专业人士一样 ___</td></tr><tr><td>小场景</td><td>今天孩子们终于相信我有份正经工作*（40.6 万）</td><td>我的 ___ 看着 ___ 说「___」</td></tr><tr><td>现成结果</td><td>250 美元以内真正改善生活的东西*（170 万）</td><td>___ 美元以内能 ___ 的 ___ 件东西</td></tr></table></div><div class="box"><b>五行再选：</b>同一个点子写五个首行。前两个是陈词滥调，第三个太聪明，第四或第五个才像你。三个检查：陌生人写的我会停吗？有洗碗机声和孩子在场时能看懂吗？第二行配得上第一行吗？</div><p>拆一个钩子：他第一次拿到 $9,013 分成时，没用金额开头，而是写「今天，我的孩子们终于相信我有份正经工作」。数字属于拥有它的人，不相信你有工作的孩子属于所有人。有了成果，就去家里找那个不为所动的人，帖子就站在他身后。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="lists">
+  <h2><span class="n">11</span>怎么写让人收藏的清单</h2>
+  <p>他 11 月的长清单有个怪现象：收藏比点赞多，最大的一条 8,246 收藏、6,542 赞。点赞是点头，收藏是「周四我要用」。</p><ul><li>从你经历过的一团乱开始，别从概念开始。</li><li>一条一个这周能做的动作，做不了的是想法，放别的帖子。</li><li>给价格、数字或尺寸：「10 岁时犯 20 美元的错，好过 25 岁时犯 2 万的」。</li><li>每三四条放一条带刺的，没人为「多喝水」争，人人对「不要婴儿床」有看法。</li><li>半句话说为什么（「两个僵尸父母会做糟糕的决定」）。</li><li>故意漏一条显而易见的，大家爱纠正清单，明天的帖子就有了。</li><li>一条长帖，不要串推，没人点 1/17。</li><li>结尾问一个不用想就能答的问题。</li><li>不打标签。用说话的口气写，嫌写得僵就先录语音再整理。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="loop">
+  <h2><span class="n">12</span>找到形状，只换话题；火了当天出第二版</h2>
+  <p><b>咖啡的故事：</b>女儿把咖啡洒在他键盘上，说「做张图表吧，好笑」。11 月 29 日晚他 6,067 粉，做了一张「你的国家有多糟？」两条线交叉、散着小国旗的图。当晚又做了车、30 岁、40 岁后、老婆、老公、歌单……第二天早上主页上 37 张图，其中 11 张后来过 10 万，10 张不到 2,000，同一晚、同样做法。</p><p>能传播的形状同时做到五件事：一秒能懂；你得在里面找自己；有点不对（总有一个标签让人生气）；能发给某个具体的人；明天还能再做一张。第五点区分了「爆款」和「格式」。别抄他的：X 的 feed 会把相同图片合进一个位置，只留分最高的。两周里用三个话题试尽量多的形状，遮住最好五条的话题，看剩下的是不是同一种形状。他的第一张图出现在第 46 天。</p><p><b>14 个半小时值 2,440 万：</b>第一张国家图 21.5 万。他读评论，补上漏掉的国家，14.5 小时后发了「V2 完整版」，至今 2,440 万，是第一版的一百多倍，约占他 X 全部浏览的三分之一。第二版常赢，因为第一版免费测过了点子，评论写好了改进，话题还热（48 小时），大多数人根本没看过第一版。</p><div class="box"><b>V2 规则：</b>某条表现是平时的 5 倍时，放下当天计划：先回前几条评论 → 记下所有「你漏了」「这不对因为」→ 当天做更好的版本 → 说明是第二版（「读了每条评论，补上了你们说缺的」）→ 在旧帖下回复新帖链接。</div><p><b>一个点子是五条帖子：</b>换人（婴儿→青少年→孕妻→疲惫的父亲）、换形状、换立场（「有用的」→「再也不买的」）、换尺寸（二十条规则→最重要的一条）、回应最好的评论。</p><p><b>安静的一周：</b>12 月 8 日 7.9 万粉，10 日增长放缓，第三版国家图只有 8,377。他保持形状、换话题（最被高估的车 250 万、如何专业地 ___、富人去哪儿），12 月 15 日过 10 万。<b>格式冷了先换话题；三个新话题也死了再换形状。一次只改一个变量。</b></p><p><b>搭便车：</b>小号引用正在上升的帖子，加一句有料的话（数字、故事、笑话、反驳），能拿到大量曝光；两小时还在涨的是火车，两天的是车站。互相关注的人之间的回复权重是普通回复的四倍，所以回复时多问「为什么？」，然后闭嘴等。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="money">
+  <h2><span class="n">13</span>钱：X 只为特定的浏览付费</h2>
+  <p>12 月 4 日，孩子们说如果这天的分成够买一辆沙滩车，他们就信他在做有用的事。结果 $9,013.01。他 11 月 27 日才被接受进计划，两天后做了第一张图：如果把文书拖到后面，最好的那几天一分钱都拿不到。12 月 18 日第二笔 $7,114.89，主页大了一倍、浏览更多，钱却少了 21%。</p><div class="quote">X doesn't pay for views. It pays for particular views.</div><p>规则只算 Premium 用户在首页时间线上看到你原创帖、且帖子至少一半在屏幕上的曝光。点赞不算，回复上的浏览不算。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>建议：今天就去 Creator Studio 看状态、做身份验证、绑收款账户。别拿它付房租。站外的钱：他开了一个页面，付 5 美元以上就能上他的图表，他先付了 500，十小时后一个 568 粉的人付了 501 站到他上面。主页上要有一句说明你做什么，因为人来的那天从来不是你计划的那天。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="ai">
+  <h2><span class="n">14</span>十个机器人和一条规矩</h2>
+  <p>他有十个 Grok 机器人，各干一件事：研究员看哪些帖子起飞了；新闻雷达；回复雷达找值得加入的对话；钩子实验室写首行；分析教练……但门上有条规矩：<b>机器人不替我发帖，也不替我回复。</b>人闻得出来，被抓到一次，你写过的所有真东西都可疑。</p><div class="box"><b>可以复制的四个用法：</b><br>① 找争论：给 20 条热帖和下面的回复，问人们反复在吵什么，给五个分歧、每边一句。<br>② 找你的角度：给你的人生访谈稿和该话题的流行观点，问你的亲身经历在哪里和大家说的相反。<br>③ 攻击你的钩子：给首行，要十个疲惫陌生人划走的理由，要粗鲁。<br>④ 读你的数据：给最近 100 条帖子的浏览、收藏、关注，问前十条和后五十条差在哪，并说出你不确定的地方。</div><p>他把 563 条帖子给 Grok 问第四个问题，答案写得下在餐巾纸上：清单带来覆盖，个人故事带来关注。警告：机器会忘，他的画图机器人大约每五十张会漏掉重要的东西，所有带数字的都要自己核。</p><p class="mine"><b>Miko 读：</b>这条分工和我们做 agent 的直觉一致：AI 负责检索、对抗性批评和数据分析（可验证、可回退），最后对外的「声音」由人负责，因为信任一旦失去就很难恢复。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="plan">
+  <h2><span class="n">15</span>每天一小时，30 天计划</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>能分就分：早上、午饭、晚上各 20 分钟，每次新发帖都会重开两小时窗口。有三小时就多发，别把每件事做长。</p><div class="scroll"><table class="stack"><tr><th>阶段</th><th>每天一个主任务</th></tr><tr><td>第 1–7 天 立脸</td><td>写四行并置顶 · 修头像简介 · 做访谈存稿 · 定三个话题各写十个真故事 · 发一条 let's connect · 第一个故事 · 改一处再发四行</td></tr><tr><td>第 8–14 天 出声</td><td>每天两条：清单 + 问题 · 排名 · 错误指令 · 引用三条上升帖 · 最贵的错误 · 带日期的前后对比 · 第 14 天批量复盘</td></tr><tr><td>第 15–21 天 找形状</td><td>最怪那条写五个新首行 · 发 V2 · 同形状第二、第三个话题 · 有点怕的话题 · 把最好的回复变成帖子 · 复盘</td></tr><tr><td>第 22–30 天 骑上去</td><td>系列编号 · 同形状隔几小时发三条 · 最好帖下回复链向下一条 · 引用自己补漏 · 查 Creator Studio · 更新四行 · 给常来的三个人写信 · 月度复盘 · 公开 30 天真实数字</td></tr></table></div><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>原文还有 40 个开头模板（来自生活、来自工作、关于读者、挑起争论），以及常见问答：要不要 Premium（他认为要，之前每条约 15 浏览）；几点发（能守两小时的时候）；要不要垂直领域（三个话题、一种形状）；链接（开源代码里没有惩罚，但他带链接的帖子没有过 10 万，所以链接放回复里）。全文见中文翻译。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="miko">
+  <h2><span class="n">16</span>Miko 解读：这是一个探索-利用搜索</h2>
+  <p>把作者的做法换成我们熟悉的语言：每条帖子是一次采样，Feed 是有噪声的打分环境，结果是重尾分布。他的方法本质上是：</p><ol><li><b>先保证样本量</b>（探索）：便宜、多形状、多话题地发。命中概率由 1 − (1 − p)<sup>n</sup> 决定，n 小时任何经验都是噪声。</li><li><b>按批评估</b>：不看单条，看一批里的离群值，并且「遮住话题看形状」，即把内容变量和结构变量分开。</li><li><b>用免费反馈定向改进</b>（利用）：评论直接告诉你缺什么，48 小时内发 V2，相当于在已验证的方向上做局部搜索。</li><li><b>一次只改一个变量</b>：格式冷了先换话题，再换形状，否则无法归因。</li></ol><div class="mine"><b>和 agent / 评估的类比：</b>这和我们做 agent 评估回路几乎同构：先有足够的 eval 样本，再看失败/成功的离群案例，用 transcript（这里是评论）做定向修改，每次改一个变量并复测。差别在于 X 的打分函数会每周变，所以作者说「记方向，别记小数」。<svg viewBox="0 0 560 210" width="100%" role="img" aria-label="发帖增长回路与 agent 评估回路的对照图"><g font-size="13" fill="#1f1d1a"><text x="20" y="22" font-weight="700">发帖增长</text><text x="300" y="22" font-weight="700" fill="#c4622d">agent 评估回路</text><g><rect x="20" y="36" width="230" height="30" rx="8" fill="#efe9df"/><text x="32" y="56">一批 30 条，多种形状</text><rect x="300" y="36" width="240" height="30" rx="8" fill="#f6e3d6"/><text x="312" y="56">一组 eval 用例</text></g><g><rect x="20" y="76" width="230" height="30" rx="8" fill="#efe9df"/><text x="32" y="96">Feed 打分，重尾结果</text><rect x="300" y="76" width="240" height="30" rx="8" fill="#f6e3d6"/><text x="312" y="96">跑 harness，打分</text></g><g><rect x="20" y="116" width="230" height="30" rx="8" fill="#efe9df"/><text x="32" y="136">找怪帖 + 读评论</text><rect x="300" y="116" width="240" height="30" rx="8" fill="#f6e3d6"/><text x="312" y="136">看离群案例 + transcript</text></g><g><rect x="20" y="156" width="230" height="30" rx="8" fill="#1f1d1a"/><text x="32" y="176" fill="#fff">当天 V2，只换一个变量</text><rect x="300" y="156" width="240" height="30" rx="8" fill="#c4622d"/><text x="312" y="176" fill="#fff">改一处 prompt/工具，复测</text></g><line x1="255" y1="51" x2="295" y2="51" stroke="#999" stroke-dasharray="3 3"/><line x1="255" y1="91" x2="295" y2="91" stroke="#999" stroke-dasharray="3 3"/><line x1="255" y1="131" x2="295" y2="131" stroke="#999" stroke-dasharray="3 3"/><line x1="255" y1="171" x2="295" y2="171" stroke="#999" stroke-dasharray="3 3"/><text x="20" y="204" font-size="12" fill="#5b5550">虚线：对应关系（Miko 的类比，不是作者原话）</text></g></svg></div><p class="mine"><b>要打折听：</b>这是一个人 9 周的幸存者样本，内容主题（育儿、图表）天然有大众传播性；他也在推销自己的课程和订阅。可迁移的是方法（样本量、批量评估、快速迭代、写给陌生人），不是具体数字。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="check">
+  <h2>发布前的五个问题</h2>
+  <p>大声读一遍，然后问：陌生人能看懂吗？首行我会停下来吗？谁会发给谁？里面有没有只有我知道的细节？我能留下来回复一阵吗？</p><p>五个是：发。四个是：发。三个：改首行再发。别放草稿箱，草稿箱是好帖子被亲生父母遗忘的地方。</p><div class="quote">They've just stopped treating the first answer as the final one. They posted the same four lines again.</div><p>结尾作者说他 136,749 粉，女儿说圣诞前到不了一百万她就要「拆穿 X」。最后一段：「43 岁。四个孩子的父亲。在为孩子们做 AI 教育。仍在寻找同道。现在轮到你：把你的四行写在这篇文章下面，我会读，然后问你为什么。」</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://x.com/MaximLevoshin/status/2134111191274328459">Max Levoshin《How to grow on X when nobody knows you exist》</a>，X Article，2026-12-19。中文全文翻译。长图为 Miko 精读重绘；文中原图截自原文，版权归作者（levoshin.com）。</p>
+</footer>
+</div>
+</body>
+</html>

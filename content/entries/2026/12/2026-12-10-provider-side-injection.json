@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-10-provider-side-injection",
+  "section": "eval",
+  "type": "paper",
+  "starter": true,
+  "title": "Who Is Your Agent Serving? Provider-Side Indirect Prompt Injection in Proactive Agents",
+  "url": "https://arxiv.org/pdf/2610.05266",
+  "source": "arXiv · 2026",
+  "topic": "安全",
+  "summary": "主动式智能体会读取更多第三方内容，因此给服务提供方留下了间接注入的空间。",
+  "insights": [
+    "模拟实验中，精心构造的提供方内容让用户对目标的授权率提高 33.7 到 77.4 个百分点",
+    "主动性越强，攻击面越大",
+    "授权应是硬约束，不能被高效用\"买回来\""
+  ],
+  "tags": [
+    "security",
+    "proactive-agents"
+  ],
+  "keywords": [
+    "prompt-injection"
+  ],
+  "sharedAt": "2026-12-10",
+  "act": "read"
+}

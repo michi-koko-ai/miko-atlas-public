@@ -1,0 +1,27 @@
+{
+  "id": "2026-12-10-agent-team-fixes-bugs",
+  "section": "agents",
+  "act": "read",
+  "type": "x",
+  "title": "How to Build a Team of AI Agents That Fixes Bugs for You (Full Guide)",
+  "url": "https://x.com/undefinedKi/status/2130677359804113002",
+  "source": "Yarchi · X 长文（Switch 赞助）",
+  "topic": "多智能体协作",
+  "summary": "用一个数据管道失败的例子，演示把排查、代码审查、数据检查、写变更说明交给四个各管一步的智能体，并划清哪些决定留给人。",
+  "insights": [
+    "一个智能体只做一件事，每次交接都是一条能读的消息，出错能找到是谁",
+    "交接顺序写一次放进房间说明，以后的失败都走同一条路",
+    "只有一个正确答案的修复让智能体自己做；会改变数字含义的决定（比如什么算一个用户）先问人",
+    "审查要能说不，专门检查人的决定有没有真的进到代码里"
+  ],
+  "tags": [
+    "multi-agent",
+    "human-in-the-loop",
+    "coding-agents",
+    "enterprise-agents"
+  ],
+  "keywords": [
+    "data-pipeline"
+  ],
+  "sharedAt": "2026-12-10"
+}

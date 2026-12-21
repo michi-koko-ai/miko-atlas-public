@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 投机解码从 0 到 1</title>
+<meta name="claude:search" content="一张长图概括 Hemant 的长文《Speculative Decoding: 0 to 1 LLM Inference》：decode 受内存带宽限制、起草—审核桌、无损的修正拒绝采样、加速公式与 batch 墙、EAGLE 读隐藏状态、EAGLE-3 多层融合与 Training-Time Test、Inkling-2-Mini 的 DSpark 半自回归起草与置信度门控、Saguaro 异步投机、选型与上线前检查。点图上每一块跳到下方细节和原文配图，另有详细中文页。LLM 推理、speculative decoding、cheat sheet。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>投机解码从 0 到 1</h1>
+  <p>Hemant (@heman10x) · X 长文 · 2026-12-18 · <a href="https://x.com/heman10x/status/2133880647605244113">原文</a> · 详细中文版（点这里）</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="7000" alt="一图读懂投机解码：一句话结论、关键数字、起草—审核三步、无损接受规则的例子、加速取决于三个数、草稿器五代演进、EAGLE 和 EAGLE-3 的结构、DSpark、Saguaro，以及上线前四项检查。">
+  <a href="#core" style="left:5.56%;top:9.77%;width:88.89%;height:9.99%"><span>core</span></a>
+  <a href="#nums" style="left:5.56%;top:20.79%;width:88.89%;height:9.71%"><span>nums</span></a>
+  <a href="#desk" style="left:5.56%;top:31.54%;width:88.89%;height:8.44%"><span>desk</span></a>
+  <a href="#rule" style="left:5.56%;top:41.00%;width:43.52%;height:10.11%"><span>rule</span></a>
+  <a href="#speed" style="left:50.93%;top:41.00%;width:43.52%;height:10.11%"><span>speed</span></a>
+  <a href="#evo" style="left:5.56%;top:52.15%;width:88.89%;height:9.57%"><span>evo</span></a>
+  <a href="#eagle" style="left:5.56%;top:62.75%;width:88.89%;height:17.33%"><span>eagle</span></a>
+  <a href="#dspark" style="left:5.56%;top:81.11%;width:43.52%;height:9.43%"><span>dspark</span></a>
+  <a href="#saguaro" style="left:50.93%;top:81.11%;width:43.52%;height:9.43%"><span>saguaro</span></a>
+  <a href="#check" style="left:5.56%;top:91.56%;width:88.89%;height:4.57%"><span>check</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#nums">2 数字</a><a href="#desk">3 机制</a><a href="#rule">4 接受规则</a><a href="#speed">5 加速</a><a href="#evo">6 演进</a><a href="#eagle">7 EAGLE</a><a href="#dspark">8 DSpark</a><a href="#saguaro">9 Saguaro</a><a href="#check">检查</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>读一次权重，出好几个词</h2>
+  <div class="box"><b>详细中文版：</b>按原文 00–07 节逐段讲解的中文页在 投机解码从 0 到 1（中文详解），例子、公式和数字都在那里。这一页是一图读懂的整理。</div>
+<p>这是 Hemant「Inference Engineering 0 to 1」系列第 5 篇。前四篇讲 decode 的物理原理、批处理、vLLM 与 SGLang、KV cache 压缩。这篇讲投机解码：怎样让大模型每读一次权重就产出 3–6 个词，而且一个输出概率都不改。</p>
+<p>作者用一个贯穿全文的场景：Nadia 一个人用 1 张 GPU 等编程助手写 300 词的补丁（batch size 1），每个词浪费的每一毫秒她都直接感受为打字卡顿。</p>
+<p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+<p class="mine"><b>Miko 解读：</b>全文的主线是一条「瓶颈接力」：先证明能无损并行验证，再把草稿器做小、做准、做快，最后连草稿等待都藏起来。读的时候抓住每一代修的是哪个瓶颈，就不会被论文名字淹没。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="nums">
+  <h2><span class="n">2</span>关键数字（都带前提）</h2>
+  <ul>
+<li><b>&gt;90%：</b>7B 模型 batch 1 时，生成一个词要把 14 GB 权重搬一遍，计算核心九成以上时间在等。</li>
+<li><b>2.95× / 1.58× / 1.80×：</b>代入 Leviathan 公式算出来的，不是实测。配置是 70B、1B 草稿（c=0.05）、γ=5；代码 α=0.80、开放文字 α=0.50、64 用户时 v=1.8。</li>
+<li><b>3.4×：</b>Leviathan 等实测，T5-XXL 11B 配 77M 的 T5-small，WMT 英德翻译，temp=0。</li>
+<li><b>4.12×：</b>EAGLE-3 在 Llama-3.3 70B Instruct 上（EAGLE-2 是 2.85×），每轮接受 5.88 个 token。</li>
+<li><b>~4,400 tok/s/GPU：</b>vLLM Recipe 的官方数字，1 张 GB200、TP1、32K 智能体会话，同时每用户 100 tok/s。</li>
+<li><b>+30%：</b>Saguaro 在 Llama-3.1-70B（4×H100 目标 + 1×H100 草稿）上比优化过的投机解码基线平均快 30%，相对自回归最高 5×。</li>
+</ul>
+<p class="mine"><b>要打折听：</b>这些数字来自不同硬件、不同模型、不同任务，不能横向直接比。原文 Table 02 把它们放在一把尺子上是为了看趋势，Miko 也只当趋势看。DSpark 的论文日期是 2026 年 7 月，较新，社区复现还少。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="desk">
+  <h2><span class="n">3</span>起草—审核桌</h2>
+  <p><b>图书馆类比：</b>资深编辑每写 1 个词都要去档案室搬 30 公斤书再搬回去，走路 10 分钟，写字 2 秒。让一个手快的初级文案先在便利贴上写 5 个词，编辑跑一趟就把 5 个词一起检查完。</p>
+<p>放到 GPU 上：瓶颈在内存带宽（把权重从 HBM 搬进计算单元的速度），不在计算吞吐。一次喂进 5 个候选词，权重仍只读一次；计算核心本来就闲着，所以并行打 5 个分和打 1 个分时间差不多。往前猜的个数叫 γ（gamma）。</p>
+<p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="rule">
+  <h2><span class="n">4</span>无损的修正拒绝采样</h2>
+  <p>只保留「和大模型第一选择一样」的贪心做法，在 temperature &gt; 0 时会改变分布。Leviathan 等（Google，ICML 2023）和 Chen 等（DeepMind）在 2023 年初各自提出同一条规则：</p>
+<ul>
+<li>p ≥ q：直接保留。</li>
+<li>p &lt; q：以 p/q 的概率保留（掷加权硬币）。</li>
+<li>没过：扔掉这个词和它后面所有草稿词，从 norm(max(0, p − q)) 里抽一个替换词。</li>
+<li>全过：再免费拿第 γ+1 位的奖励词。</li>
+</ul>
+<div class="box"><b>为什么无损：</b>任一个词有两条路被输出，要么被起草并接受，要么别的词被拒后从剩余分布抽到。p ≤ q 时总概率 = q × p/q = p；p &gt; q 时 = q + (p − q) = p。每轮至少出 1 个词，全过出 γ+1 个。</div>
+<p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+<p class="quote">汤厨房：主厨要 45% 番茄、45% 蘑菇，学徒做成 60% / 30%；主厨偶尔退一碗番茄换蘑菇，晚上结束正好 45% / 45%。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="speed">
+  <h2><span class="n">5</span>加速公式与 batch 墙</h2>
+  <p>Leviathan 等 Theorem 3.8：每轮期望接受数 = (1 − α<sup>γ+1</sup>) / (1 − α)，加速 = 同一个分子 / ((1 − α)(γc + v))。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>场景</th><th>α</th><th>v</th><th>每轮通过</th><th>加速</th></tr></thead>
+<tbody>
+<tr><td>Python 代码</td><td>0.80</td><td>1.0</td><td>3.69</td><td>2.95×</td></tr>
+<tr><td>开放创意文字</td><td>0.50</td><td>1.0</td><td>1.97</td><td>1.58×</td></tr>
+<tr><td>64 用户打满</td><td>0.80</td><td>1.8</td><td>3.69</td><td>1.80×</td></tr>
+</tbody></table></div>
+<p><b>咖啡店 batch 墙：</b>只有一个顾客时多拉 5 杯几乎不花时间；门外排了 64 个人、机器已经满负荷，再猜 5 杯可能做错的饮料，就是从付钱的顾客那里抢时间。α 再低或 γ 太长，净加速会低于 1。</p>
+<p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+<p class="quote">最聪明的草稿模型很少是最快的。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="evo">
+  <h2><span class="n">6</span>五代草稿器的接力</h2>
+  <ol>
+<li><b>独立小模型（2023）：</b>证明可行，但要多加载一份权重和 KV cache；而且它只看得到印出来的词，看不到大模型的内部状态。</li>
+<li><b>EAGLE（ICML 2024）：</b>在大模型后面接 1 层，直接读隐藏状态，借用冻结的 embedding 和 LM Head，草稿器不到 70B 的 1%。LLaMA2-Chat 70B 上延迟降 2.7–3.5 倍。</li>
+<li><b>EAGLE-3（NeurIPS 2025）：</b>数据加 8 倍接受率不动，原因是只看顶层、还要复印顶层特征。改成三层融合、直接预测 token、训练时彩排多步。</li>
+<li><b>DSpark（2026）：</b>EAGLE 头里仍要串行走 7 小步，固定验证块在开放文字和大 batch 上浪费。改成并行起草 + 小 RNN 接力 + 置信度截断。</li>
+<li><b>Saguaro / SSD（ICLR 2026）：</b>前面所有方法都是草稿和验证轮流空等。把草稿放到另一张 GPU 上异步预写。</li>
+</ol>
+<p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+<p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="eagle">
+  <h2><span class="n">7</span>EAGLE 与 EAGLE-3 的结构</h2>
+  <p><b>特征不确定性：</b>提示是 "I"，大模型脑子里同时有 "I am happy" 和 "I always walk" 两条路。只给草稿头看上一步的隐藏状态，它不知道掷骰子选了 "am"，只好把 happy 和 walk 平均成一个模糊猜测。EAGLE 的解法是同时喂上一步隐藏状态 f_t 和刚写下的词 e_t+1，"am" 一出现 happy 就清楚了。</p>
+<p><b>猜一棵树：</b>EAGLE 不猜一条单链，而是猜一棵小树（如 3 步 7 个候选），用树注意力掩码让大模型一次检查所有分支。EAGLE-2 再把固定树改成按把握动态长深或剪枝。训练只要 1 张 A100 跑 1–2 天，目标模型全程冻结。</p>
+<p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+<p><b>EAGLE-3 的两处改动：</b>去掉 L_feature（不再逐个复印顶层 8,192 维向量，只看最终的词概率对不对），再从早、中、晚三层取隐藏状态融合成 g。训练时用 Training-Time Test 模拟第 2、3 步读自己上一步输出的情形，避免实战时多步起草崩掉。</p>
+<p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="dspark">
+  <h2><span class="n">8</span>DSpark：并行起草 + 置信度门控</h2>
+  <p>Inkling-2-Mini 是 Thinking Machines Lab 的 264 亿参数循环 MoE：磁盘上 24 个物理层，中间 12 层循环 3 次，每个词走 48 个逻辑层。checkpoint 里自带一个 0.6 GB、3 层的 DSpark 草稿器，从逻辑第 5、23、41、48 次访问取特征。</p>
+<p>每词耗时 L = (T_draft + T_verify) / τ。串行草稿（EAGLE）τ 高但 T_draft 随词数增长；纯并行草稿（Medusa）T_draft 小，但各位互相看不见，会拼出 "of problem" 这种话，τ 崩掉。</p>
+<ul>
+<li><b>半自回归：</b>主干一次并行算所有位，输出端一个 RNN Markov 小头把第 k 位选中的词「耳语」给第 k+1 位。</li>
+<li><b>置信度调度：</b>每个草稿词估一个存活率 c_i，连乘 a_j = ∏c_i，低于分数线（如 0.45）就由硬件感知调度器截短验证块。</li>
+</ul>
+<p><b>数字：</b>GB200 上每 GPU 约 4,400 tok/s、每用户 100 tok/s（vLLM Recipe）；Apple Silicon 上门控让代码快约 20%，开放文字不再像固定块那样慢 5–9%（Quorafind/inkling2-mlx）。</p>
+<p class="mine"><b>Miko 解读：</b>原文 DSpark 和 Saguaro 两张动图在截图时还停在第一帧，数字是空的，这里不放，免得误导；完整动画请看原文。门控这个思路和 agent 很搭：工具调用、JSON、代码这类结构化输出 α 高，自然语言回复 α 低，同一个服务里按请求类型自动调 γ，比全局一个 γ 稳。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="saguaro">
+  <h2><span class="n">9</span>Saguaro：把草稿等待藏起来</h2>
+  <p>Speculative Speculative Decoding（Tanishq Kumar、Tri Dao、Avner May，ICLR 2026）把草稿器放到单独的 GPU 上。大模型还在检查便利贴 1 时，草稿器就预测编辑会怎么改（留几个词、换成哪个奖励词），为每种可能先写好便利贴 2，放进「托盘」缓存。猜中时，大模型马上开始下一轮，起草等待为 0。</p>
+<ul>
+<li><b>几何式扇出：</b>把更多预算放在更靠前、更可能被拒的位置；用草稿自己的 top logits，奖励词预测准确率最高约 90%。</li>
+<li><b>Saguaro 采样：</b>把已缓存 token 的草稿 logits 乘一个 0–1 的系数 C，剩余 p − q 就落到这些 token 上，牺牲一点接受率换更高命中率，分布仍无损。</li>
+<li><b>按 batch 回退：</b>小 batch 未命中回主草稿器；过了临界 batch 换成 n-gram 这类快速备用投机器。</li>
+</ul>
+<p class="mine"><b>Miko 解读：</b>这本质上是把「投机」再套一层：对验证结果本身做投机执行，像 CPU 的分支预测。代价是多一张 GPU 和异步引擎的复杂度，适合延迟敏感、预算充足的单租户场景。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="check">
+  <h2>上线前 4 项检查与选型</h2>
+  <ol>
+<li><b>先看 batch 处境：</b>交互式写代码、智能体、低到中并发时 decode 受内存限制，收益最大；GPU 已经计算受限时，验证被拒的词会拖累吞吐，除非开置信度调度或异步回退。</li>
+<li><b>先用自带或特征级草稿器：</b>模型自带 DSpark，或 vLLM / SGLang 有官方 EAGLE-3 头，就先用它，省掉独立草稿模型的显存和 KV。</li>
+<li><b>代码和文字分开测：</b>分别看墙钟 tok/s 和每轮平均接受数 τ；文字慢了 5–10%，就开门控或缩短 γ。</li>
+<li><b>和 KV cache 压缩配对：</b>KV 压缩减少每个记住的词要读的字节，投机解码把剩下的每次权重读取摊到 3–6 个词上，两半 decode 墙一起拆。</li>
+</ol>
+<p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+<div class="mine"><b>Miko 解读：对 agent 推理意味着什么</b>
+<svg viewBox="0 0 680 170" width="100%" role="img" aria-label="agent 请求按类型和并发选投机解码策略" style="margin-top:10px">
+<g font-family="Noto Sans SC, sans-serif" font-size="14">
+<rect x="8" y="60" width="130" height="50" rx="10" fill="#fff" stroke="#d9d5c8"/><text x="73" y="90" text-anchor="middle" fill="#141413">agent 请求</text>
+<rect x="200" y="10" width="200" height="50" rx="10" fill="#e3dacc"/><text x="300" y="32" text-anchor="middle" fill="#141413">工具调用 / JSON / 代码</text><text x="300" y="50" text-anchor="middle" fill="#5e5d59" font-size="12">α 高 → γ 拉长</text>
+<rect x="200" y="110" width="200" height="50" rx="10" fill="#f0eee6"/><text x="300" y="132" text-anchor="middle" fill="#141413">自然语言回复</text><text x="300" y="150" text-anchor="middle" fill="#5e5d59" font-size="12">α 低 → 门控截短</text>
+<rect x="462" y="60" width="210" height="50" rx="10" fill="#141413"/><text x="567" y="82" text-anchor="middle" fill="#fff">并发上来时</text><text x="567" y="100" text-anchor="middle" fill="#bdb9ae" font-size="12">batch 墙 → 回退 / 关投机</text>
+<path d="M138 78 L198 40" stroke="#5e5d59" stroke-width="2" fill="none"/><path d="M138 92 L198 130" stroke="#5e5d59" stroke-width="2" fill="none"/>
+<path d="M400 35 L460 78" stroke="#d97757" stroke-width="2" fill="none"/><path d="M400 135 L460 92" stroke="#d97757" stroke-width="2" fill="none"/>
+</g></svg>
+<p>多 agent 系统里大量 token 是结构化的工具调用和 JSON，正是 α 最高、投机解码最赚的部分；但多 agent 并发一高就撞 batch 墙。所以对 agent 平台，比起选哪个草稿器，更关键的是按请求类型和实时负载动态调 γ 或开关投机，并把 τ、tok/s 按请求类型分开监控。这是 Miko 的推断，原文没有专门讨论 agent 平台。</p></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://x.com/heman10x/status/2133880647605244113">Hemant《Speculative Decoding: 0 to 1 LLM Inference》</a>，X，2026-12-18。逐节详细中文版：投机解码从 0 到 1（中文详解）。长图为 Miko 精读重绘；文中原图截自原文，版权归原作者。</p>
+</footer>
+</div>
+</body>
+</html>

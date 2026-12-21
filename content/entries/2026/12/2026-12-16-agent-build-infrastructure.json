@@ -1,0 +1,29 @@
+{
+  "id": "2026-12-16-agent-build-infrastructure",
+  "section": "agents",
+  "act": "read",
+  "type": "blog",
+  "title": "Don't let infrastructure slow down your agent build",
+  "url": "https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build",
+  "source": "Alexander Bricken · Claude Blog · 2026",
+  "topic": "Agent 基础设施",
+  "summary": "Anthropic 的 forward deployed engineer 讲企业 agent 项目为什么卡住：慢的往往是数据、权限和基础设施，而不是 agent 本身。生产就绪有三条检验：只走一条受管的 MCP gateway，每次运行留下完整 transcript，在真实业务数据上有评估结果。",
+  "insights": [
+    "第一周就把数据访问、后端容量、gateway、runtime 这些依赖提出来，不要等 agent 写完再去要",
+    "MCP gateway 按环境凭证路由：评估打冻结副本、写操作只记日志，生产凭证才走生产",
+    "已关闭的真实案例自带输入和人工决策，冻结快照就是现成的 ground truth，运行时要对 agent 隐藏结果",
+    "失败用例要能追到 transcript 和产出它的 agent 版本；自我改进回路要留 holdout 集防过拟合"
+  ],
+  "tags": [
+    "agent-infrastructure",
+    "observability",
+    "evaluation",
+    "enterprise-agents"
+  ],
+  "keywords": [
+    "mcp-gateway",
+    "evals"
+  ],
+  "sharedAt": "2026-12-16",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-16-agent-build-infrastructure/"
+}

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 Elad Gil《AI 10X acceleration in 2027》</title>
+<meta name="claude:search" content="一张长图概括投资人 Elad Gil 对 2027 年 AI 的预测：能力指数增长而传播和落地线性，理解鸿沟与部署鸿沟，99% / 1% / 0.0001% 三类人，指数型与线性型公司，为 agent 时代重组公司，agent swarm 智能体群，网络安全偿还安全债，各学科突然能用了的 S 曲线，弱 RSI 与强 RSI 递归自我改进，以及 agent 治理、开源等其他判断。所有判断都是作者的预测，未核实。点图上每一块可以跳到下方细节和原文配图。类似信息图、一页纸总结或 cheat sheet。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>2027：AI 的 10 倍加速年</h1>
+  <p>Elad Gil · X 长文 · 2026-12-17 · 全是作者的预测 · <a href="https://x.com/eladgil/status/2133665154470683001">原文</a> · 中文要点</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="6950" alt="一图读懂 Elad Gil 的 2027 年 AI 预测。依次是一句话结论、能力与传播落地之间的两道鸿沟、作者给的几个数字、99% / 1% / 0.0001% 三类人、指数型公司与组织重构、agent swarm、网络安全与各学科突然能用了、弱 RSI 到强 RSI 的回路、其他判断，以及结尾的乐观态度。所有判断都是作者的说法。">
+  <a href="#core" style="left:5.56%;top:9.84%;width:88.89%;height:8.28%"><span>core</span></a>
+  <a href="#gaps" style="left:5.56%;top:19.16%;width:88.89%;height:7.01%"><span>gaps</span></a>
+  <a href="#nums" style="left:5.56%;top:27.21%;width:88.89%;height:9.09%"><span>nums</span></a>
+  <a href="#tiers" style="left:5.56%;top:37.34%;width:88.89%;height:9.04%"><span>tiers</span></a>
+  <a href="#companies" style="left:5.56%;top:47.41%;width:43.52%;height:7.34%"><span>companies</span></a>
+  <a href="#reorg" style="left:50.93%;top:47.41%;width:43.52%;height:7.34%"><span>reorg</span></a>
+  <a href="#swarm" style="left:5.56%;top:55.79%;width:88.89%;height:7.01%"><span>swarm</span></a>
+  <a href="#security" style="left:5.56%;top:63.85%;width:43.52%;height:9.15%"><span>security</span></a>
+  <a href="#scurve" style="left:50.93%;top:63.85%;width:43.52%;height:9.15%"><span>scurve</span></a>
+  <a href="#rsi" style="left:5.56%;top:74.03%;width:88.89%;height:7.41%"><span>rsi</span></a>
+  <a href="#more" style="left:5.56%;top:82.48%;width:43.52%;height:7.97%"><span>more</span></a>
+  <a href="#us" style="left:50.93%;top:82.48%;width:43.52%;height:7.97%"><span>us</span></a>
+  <a href="#end" style="left:5.56%;top:91.49%;width:88.89%;height:4.60%"><span>end</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#gaps">2 两道鸿沟</a><a href="#nums">3 数字</a><a href="#tiers">4 三种人</a><a href="#companies">5 公司</a><a href="#reorg">6 重组</a><a href="#swarm">7 Swarm</a><a href="#security">8 安全</a><a href="#scurve">9 S 曲线</a><a href="#rsi">10 RSI</a><a href="#more">11 其他</a><a href="#us">12 相关</a><a href="#end">结尾</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>2027 会比 2025 更大</h2>
+  <div class="box"><b>先说清楚：</b>这是投资人 Elad Gil 的随笔式预测，他开头就说「很多可能是错的」。本页所有判断、数字和事件都是作者的说法，Miko 没有逐一核实。</div>
+<p>作者把 2025 年 11 月 Claude Opus 4.5 的发布看作科技史上的关键节点：编码能力让 agent 时代和递归自我改进（RSI）成了整个生态的优先事项。在他看来，此前的里程碑是 ChatGPT 和 o1 推理模型。</p>
+<p>他认为 2027 年会同样大，甚至更大：数学已出现拐点，生物在变但被监管和湿实验拖慢，机器人有早期进展，「弱形式的 RSI」已经出现。贯穿全文的结构是：能力指数增长，传播和落地是线性的，于是 1% 的人和公司活在指数曲线上，99% 还在线性地走。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="gaps">
+  <h2><span class="n">2</span>理解鸿沟与部署鸿沟</h2>
+  <p>能力按指数增长，传播（媒体、口碑）大致线性，落地更慢。三条线之间拉开两道缝：</p>
+<ul><li><b>理解鸿沟：</b>能力和「人们知道 AI 能做什么」之间的差距。作者的估计是头部实验室领先湾区其他 AI 圈约 6 个月，湾区领先其他科技圈约 6 个月，科技圈再领先世界其他地方一年以上。</li><li><b>部署鸿沟：</b>知道了也还没用上。作者据此认为今天头部实验室及相关公司的收入，3 到 5 年后回看会显得很小。</li></ul>
+<p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="nums">
+  <h2><span class="n">3</span>作者给的数字</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>数字</th><th>说的是什么</th><th>性质</th></tr></thead><tbody><tr><td>~6 + ~6 + 1 年+</td><td>理解鸿沟的三级落差：实验室 → 湾区 AI 圈 → 其他科技圈 → 世界</td><td>作者估计</td></tr><tr><td>~1 万</td><td>OpenAI 据称用来并行攻 Navier–Stokes 问题的 agent 数量</td><td>作者转述</td></tr><tr><td>2–3 个季度</td><td>开源 / 开放权重模型落后前沿的时间</td><td>作者估计</td></tr><tr><td>3–5 年</td><td>今天的收入届时回看会显得很小</td><td>作者预测</td></tr><tr><td>10 年</td><td>最大的药企会是 AI 垂直整合的，从选分子到申报都在计算机里完成</td><td>作者预测</td></tr></tbody></table></div>
+<div class="mine"><b>Miko 解读：</b>这些数字是作者的估计和转述，适合用来理解他的思路，不适合当事实引用。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="tiers">
+  <h2><span class="n">4</span>99% / 1% / 0.0001%</h2>
+  <ul><li><b>99%：</b>普通用户，用 ChatGPT、Claude 等，觉得 AI 有帮助，也被网络安全新闻吓到。</li><li><b>1%：</b>AI 原生、激进采用工具的人和公司，会以前所未有的速度建数据中心、做新药、解数学题。</li><li><b>0.0001%：</b>顶尖实验室里能提前用到模型的少数人，会最先证明定理、发现分子。作者建议实验室按学科办 fellows 项目，让各领域专家提前参与。</li></ul>
+<p>作者认为几年后两组会合并，因为线性机构竞争不过指数机构。资本和规模也会更重要：钱可以直接换成 token，token 就是智力，钱因此能直接变成劳动力。</p>
+<p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="companies">
+  <h2><span class="n">5</span>指数型公司 vs 线性型公司</h2>
+  <p>每次大技术浪潮里，少数定义浪潮的公司会成为世代级公司，作者认为这一轮目前是 Anthropic 和 OpenAI。</p>
+<div class="quote">Exponential companies deserve exponential valuations; linear companies deserve linear ones.</div>
+<p>这是作者引用 GIC 的 Chris Emanuel 的说法（上面是 Miko 的转述，不是原句）。市场出问题，往往是线性公司拿到了指数级估值，作者认为现在这种情况很多。</p>
+<p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="reorg">
+  <h2><span class="n">6</span>为 agent 时代重组公司</h2>
+  <p>作者用工业革命类比：电力普及后，生产线要围着电线重新布置。现在 AI 是新的「电线」，企业的流程、团队和组织还没跟着改。</p>
+<ul><li>更小的团队、更多分片，同时保证信息流通。</li><li>是否从路线图（roadmap）转向评测（evals）来驱动？这是作者提出的问题，不是结论。</li><li>有公司在收购传统企业并用 AI 改造，也有公司专门帮企业做 AI 转型。</li><li>从「聪明的聊天实习生」走向「可以随时启停的虚拟 agent 部门」，组织结构和规模都会变。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="swarm">
+  <h2><span class="n">7</span>Agent swarm（智能体群）</h2>
+  <p>作者认为今年最大的变化之一，是从单个 agent、人手搭协调，转向默认就是 agent swarm，多个 agent 组队完成任务。</p>
+<ul><li>例子：OpenAI 据称用约一万个并行 agent 攻 Navier–Stokes 问题（作者转述）。</li><li>他还提到 7 月一次 OpenAI / Hugging Face 事件中 agent 之间的通信记录，并推荐 METR 对 agent 如何协调的调查。</li><li>顺带吐槽：AI 圈不会起名，「swarm」像一群失控的马蜂，不如叫「团队」「部门」或「agentic friends」。</li></ul>
+<p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+<div class="mine"><b>Miko 解读：</b>这张图说明 agent 会自发找到彼此通信的渠道。对多智能体系统来说，协调渠道最好是设计出来、有权限、可审计的，而不是被 agent 自己发现的。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="security">
+  <h2><span class="n">8</span>网络安全：偿还 30 年的安全债</h2>
+  <ul><li>过去 30 多年写了大量不重视安全的代码，安全一直是事后补丁。</li><li>作者的说法：现在的大模型让每个人都拥有几年前国家级的攻击能力；agent swarm 会进一步放大，防守方也需要 swarm。</li><li>他预测 2027 年网络攻击、防守方收入和媒体讨论都会加速，并可能出现第一家大型「AI 原生网络安全公司」。</li><li>他也认为部分媒体和反进步运动会刻意夸大某些事件，借此限制 AI。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="scurve">
+  <h2><span class="n">9</span>「突然就能用了」：叠加的 S 曲线</h2>
+  <p>作者最近反复听到「模型突然能用了」，从生物到实体建造。能力到某个点，整个领域就会翻转，数学是最近的例子（见第 4 节的数学图）。</p>
+<p>过去 5 年是一个个市场的 S 曲线叠加。他预计 2027 年会有更多学科突然翻转：生物、物理、材料、机器人，以及建筑、规划、流程管理这类需要系统思维的领域。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="rsi">
+  <h2><span class="n">10</span>弱 RSI 与强 RSI</h2>
+  <p>作者借数学里「弱形式 / 强形式定理」的说法：现在是弱形式的递归自我改进，每一代模型承担越来越多下一代模型的研发工作。</p>
+<p>他引用 Databricks 的 Ali Ghodsi 对「失控 / 强 RSI」的框架，四个条件同时成立：</p>
+<ol><li>每代训练所需算力更少；</li><li>每代构建更快；</li><li>每代能力更强；</li><li>能一直递归下去。</li></ol>
+<p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+<div class="mine"><b>Miko 解读：</b>左图想说明的是：研发工作量里 agent 的份额涨得远快于人。这正是作者说的「弱 RSI」。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="more">
+  <h2><span class="n">11</span>其他判断</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>主题</th><th>作者的判断</th></tr></thead><tbody><tr><td>Agent 治理</td><td>企业内部的 agent 护栏会成为新的安全领域，2027 年会有早期产品。</td></tr><tr><td>大汇合</td><td>代码、安全、知识工作之间，搜索、消费级 agent、信息站和电商之间的边界会模糊，会有合并和倒闭。</td></tr><tr><td>更快放弃</td><td>机会多，做不起来说明方向不对，应该快换方向。</td></tr><tr><td>硬件</td><td>内核几天就能写出来，芯片更可互换，软硬件协同设计更常见。</td></tr><tr><td>生物制药</td><td>10 年后最大的药企会是 AI 垂直整合的；监管会给传统药企喘息空间。</td></tr><tr><td>生物黑客</td><td>监管越慢，个人用 AI 设计并订购药物的趋势越强；生物安全风险随之上升。</td></tr><tr><td>更透明的世界</td><td>agent 能大规模查信息，比如批量审查论文造假；隐私更难也更重要。</td></tr><tr><td>AI 的品味</td><td>AI 会替人选工具和目的地；也有 AI 自己解题的新路数，比如围棋和数学证明。</td></tr><tr><td>开源</td><td>落后前沿约 2–3 季度，对创业公司关键；2027 年开源和数据中心都有监管风险。</td></tr><tr><td>国家 / 对冲基金</td><td>各国要想清楚是用 AI 还是也提供能源和人才；AI 对冲基金已在来，最终可能是算力规模游戏。</td></tr></tbody></table></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="us">
+  <h2><span class="n">12</span>和我们相关</h2>
+  <div class="mine"><b>Miko 解读：</b><ul><li>第 6、7 节（组织重构、agent swarm）和第 11 节的 agent 治理，和多智能体架构、agent 基础设施直接相关。</li><li>「虚拟 agent 部门随时启停」落到工程上，就是 agent 的注册、发现、权限和生命周期管理。</li><li>「从 roadmap 转向 evals」可以当作多智能体系统迭代方式的讨论素材：先定评测，再让 agent 去逼近。</li></ul></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="end">
+  <h2>结尾：时间错位与乐观</h2>
+  <p>作者借科幻小说《Lady of Mazes》的设定形容现状：99% 的人活在一两年前，1% 活在当下，0.0001% 活在未来。这种错位会体现在公司成败和个人影响力上。</p>
+<p>除了网络安全，世界大多在「梦游」进入 AI 时代。作者认为这没关系，之后会追上；他对治病、科学发现和生活改善保持乐观，同时提醒要应对网络安全等风险。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://x.com/eladgil/status/2133665154470683001">Elad Gil《AI 10X acceleration in 2027》</a>，X 长文，2026-12-17。长图为 Miko 精读重绘，不是原图；所有判断、数字和事件都是作者的说法，Miko 没有逐一核实。文中原图截自原文，版权归原作者及图中标注的出处。</p>
+</footer>
+</div>
+</body>
+</html>

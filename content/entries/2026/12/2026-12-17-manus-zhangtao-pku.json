@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-17-manus-zhangtao-pku",
+  "section": "agents",
+  "act": "learn",
+  "type": "talk",
+  "title": "北大创投课：AI时代的产品创新",
+  "url": "https://youtu.be/mfWsUDV12IM",
+  "source": "张涛（Manus 联合创始人）· YouTube",
+  "topic": "通用 Agent 产品",
+  "summary": "Manus 的三个判断：Claude 3.5 Sonnet 的长程规划和工具调用已能做普通人的通用任务；架构上坚持单 agent、少预设结构，为半年后的模型设计；产品上让 agent 的过程看得见、放得下、传得开，并且尽早收费。",
+  "insights": [
+    "讲者说换上 Claude 3.7、harness 一行不改，内部难题又多解决约 20% 到 30%（讲者自述，未核实）",
+    "为旧模型缺陷打的补丁会变成新模型的天花板",
+    "步骤透明和任务回放既建信任又帮传播，本质是给用户看的 trace",
+    "agent 每个日活的 token 消耗是聊天产品的几百倍，所以要早收费、做容量规划（讲者自述）"
+  ],
+  "tags": [
+    "agent-architecture",
+    "agent-harness",
+    "ai-products",
+    "cost"
+  ],
+  "keywords": [
+    "manus",
+    "general-agent",
+    "single-agent",
+    "session-replay",
+    "pricing",
+    "hidecloud"
+  ],
+  "sharedAt": "2026-12-17",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-17-manus-zhangtao-pku/"
+}

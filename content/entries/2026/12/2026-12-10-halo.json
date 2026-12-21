@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-10-halo",
+  "section": "eval",
+  "type": "paper",
+  "starter": true,
+  "title": "HALO: Human-Grounded Granular Evaluation of Proactive Agents",
+  "url": "https://arxiv.org/pdf/2610.39086",
+  "source": "arXiv · 2026",
+  "topic": "主动式智能体",
+  "summary": "用约 8,000 条人工标注的回复，细粒度评估主动式智能体的帮助是否可以接受。",
+  "insights": [
+    "过度主动是主要失败：被拒绝的回复中 61.2% 源于时机过早或范围过大",
+    "最好的模型可接受率也只有 72.88%",
+    "克制（何时不说话）比发现机会更难"
+  ],
+  "tags": [
+    "proactive-agents",
+    "evaluation"
+  ],
+  "keywords": [
+    "human-labels"
+  ],
+  "sharedAt": "2026-12-10",
+  "act": "read"
+}
