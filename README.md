@@ -7,7 +7,7 @@ Miko 的知识之海：一张由知识岛组成的个人航海图，也是一个
 <!-- MAP:START -->
 ## 总览图
 
-86 条记录，6 座岛，更新于 2026-12-21。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
+87 条记录，6 座岛，更新于 2026-12-22。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
 **一图** 是一图读懂长图，**页面** 是精读页面，**记录** 是条目数据。标题链接到原文。
 
 > 网站：https://michi-koko-ai.github.io/miko-atlas-public/ 。**页面** 是 GitHub Pages 上的精读页面，**源文件** 是这个仓库里的同一个文件。原文配图和中文全译不在公开版里，请看原文链接。
@@ -18,7 +18,7 @@ flowchart LR
   inference["AI 推理<br/>推理齿轮工坊 · 6 条"]
   agents["AI Agents<br/>智能体浮空岛 · 37 条"]
   memory["记忆与上下文<br/>记忆书林 · 11 条"]
-  eval["评测与安全<br/>评测灯塔 · 16 条"]
+  eval["评测与安全<br/>评测灯塔 · 17 条"]
   hci["人机交互<br/>人机集市 · 10 条"]
   inference --- ai
   agents --- ai
@@ -117,10 +117,11 @@ flowchart LR
 - 10-12 [Agentic Context Engineering (ACE)](https://arxiv.org/pdf/2510.04618) · [记录](content/entries/2025/10/2025-10-12-ace.json)
 
 <a id="eval-岛"></a>
-### 评测与安全 · 评测灯塔（16 条）
+### 评测与安全 · 评测灯塔（17 条）
 
 怎么知道系统做得好不好，又怎么让它不出事：基准、标注、提示注入。
 
+- 12-22 [给 AI 自我改进限速：14 天等待期试点](https://www.anthropic.com/news/piloting-a-speed-limit) · [一图](content/pages/2026-12-22-anthropic-speed-limit/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-22-anthropic-speed-limit/) · [源文件](content/pages/2026-12-22-anthropic-speed-limit/index.html) · [记录](content/entries/2026/12/2026-12-22-anthropic-speed-limit.json)
 - 12-21 [Harbor｜Agent 沙箱评估](https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-harbor-agent-evaluation/) · [源文件](content/pages/2026-12-21-harbor-agent-evaluation/index.html) · [记录](content/entries/2026/12/2026-12-21-harbor-agent-evaluation.json)
 - 12-21 [只看轨迹不够：用 Harbor 在沙箱里评 agent](https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/) · [一图](content/pages/2026-12-21-google-harbor-sandbox-evals/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-google-harbor-sandbox-evals/) · [源文件](content/pages/2026-12-21-google-harbor-sandbox-evals/index.html) · [记录](content/entries/2026/12/2026-12-21-google-harbor-sandbox-evals.json)
 - 12-21 [对齐 Claude：怎么训，怎么测](https://www.anthropic.com/research/aligning-claude) · [一图](content/pages/2026-12-21-anthropic-aligning-claude/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-anthropic-aligning-claude/) · [源文件](content/pages/2026-12-21-anthropic-aligning-claude/index.html) · [记录](content/entries/2026/12/2026-12-21-anthropic-aligning-claude.json)

@@ -1,0 +1,40 @@
+{
+  "id": "2026-12-22-anthropic-speed-limit",
+  "section": "eval",
+  "act": "read",
+  "type": "blog",
+  "title": "给 AI 自我改进限速：14 天等待期试点",
+  "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+  "source": "Anthropic News · Policy",
+  "topic": "AI 自我改进（RSI）治理",
+  "summary": "Anthropic 试行一条规则：新前沿模型训练完后 14 天内可以做安全工作，不能用来做能力研究，给人留出审查时间。按 Anthropic 自己估算，Model 8 等待期内用于能力研究的算力约占 0.3%，上一代 Model 7 同期约 12%；这些数字都是自评，没有外部审计。",
+  "insights": [
+    "限速针对的是递归自我改进的反馈环：新模型帮着造更强的下一代，等待期是在这个环上插一个暂停点，拦的是新模型参与造下一代，不是拦新模型本身",
+    "判定规则看任务的主要目标：能力研究要换旧模型或等 14 天，安全工作照常，灰区由负责人小团队按 RSI 加速与安全推迟的代价权衡裁决",
+    "执行靠员工声明、agent 按同一套规则自查、小团队 24 小时内答复和事后抽样；发现的违规多为轻微和误解，模型迁移、研究员 CM 自动搜索等少数情况越界",
+    "最难的是成果隔离：数学和科学成果原本不进训练，追溯做不到，这条限制最后撤销了；下一步想按隔离定义规则、用红队找漏洞、可能延长等待期"
+  ],
+  "tags": [
+    "ai-safety",
+    "self-improvement",
+    "human-in-the-loop",
+    "llm"
+  ],
+  "keywords": [
+    "anthropic",
+    "rsi",
+    "recursive-self-improvement",
+    "waiting-period",
+    "speed-limit",
+    "compute-governance",
+    "ai-policy"
+  ],
+  "sharedAt": "2026-12-22",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-22-anthropic-speed-limit/",
+  "links": [
+    [
+      "Model 8 等待期政策原文",
+      "https://www.anthropic.com/document/model-8-waiting-period-policy"
+    ]
+  ]
+}

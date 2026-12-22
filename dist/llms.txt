@@ -3,8 +3,8 @@
 > Snowan 的个人主页。和家里的两只猫 Michi、Koko 一起，把读过、学过、写过的东西慢慢攒成一片知识之海。
 
 作者：Snowan
-更新于：2026-12-21
-条目总数：86
+更新于：2026-12-22
+条目总数：87
 
 ## 如何读取
 - 全部数据（JSON）：同目录 entries.json，或页面内 <script type="application/json" id="miko-data">
@@ -64,7 +64,7 @@
   - Persistent reasoning（OpenAI API 指南） #entry-2026-12-12-openai-persistent-reasoning
 
 ## 标签
-多智能体（multi-agent，15）、编程智能体（coding-agents，18）、主动式智能体（proactive-agents，11）、智能体架构（agent-architecture，5）、Harness（agent-harness，18）、Agent 基础设施（agent-infrastructure，5）、企业智能体（enterprise-agents，4）、MCP 与工具（mcp，4）、编排与长任务（orchestration，5）、可观测性（observability，5）、智能体记忆（agent-memory，16）、上下文工程（context-engineering，14）、上下文压缩（context-compaction，3）、自我改进（self-improvement，6）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，3）、推理服务（inference，6）、模型路由（model-routing，3）、成本（cost，6）、评测（evaluation，16）、失败分析（failure-analysis，4）、安全与权限（security，12）、AI 安全与对齐（ai-safety，5）、RL 环境（rl-environments，5）、代码审查与验证（code-review，5）、人在回路（human-in-the-loop，5）、注意力与打扰（attention，4）、人与 AI 协作（human-ai-collaboration，9）、提示词（prompting，2）、大模型（llm，3）、AI 与经济（ai-economics，5）、学习路线与综述（learning-path，10）、AI 产品与发布（ai-products，5）、可复现（reproducibility，1）
+多智能体（multi-agent，15）、编程智能体（coding-agents，18）、主动式智能体（proactive-agents，11）、智能体架构（agent-architecture，5）、Harness（agent-harness，18）、Agent 基础设施（agent-infrastructure，5）、企业智能体（enterprise-agents，4）、MCP 与工具（mcp，4）、编排与长任务（orchestration，5）、可观测性（observability，5）、智能体记忆（agent-memory，16）、上下文工程（context-engineering，14）、上下文压缩（context-compaction，3）、自我改进（self-improvement，7）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，3）、推理服务（inference，6）、模型路由（model-routing，3）、成本（cost，6）、评测（evaluation，16）、失败分析（failure-analysis，4）、安全与权限（security，12）、AI 安全与对齐（ai-safety，6）、RL 环境（rl-environments，5）、代码审查与验证（code-review，5）、人在回路（human-in-the-loop，6）、注意力与打扰（attention，4）、人与 AI 协作（human-ai-collaboration，9）、提示词（prompting，2）、大模型（llm，4）、AI 与经济（ai-economics，5）、学习路线与综述（learning-path，10）、AI 产品与发布（ai-products，5）、可复现（reproducibility，1）
 
 ## 总结
 - 日报 2026 年 12 月 21 日：这一天：评测说了算，工具和软件都在变薄
@@ -142,6 +142,7 @@
 54. 2026-12-21 评测与安全：对齐 Claude：怎么训，怎么测；只看轨迹不够：用 Harbor 在沙箱里评 agent；Harbor｜Agent 沙箱评估
 55. 2026-12-21 人机交互：Software Singularity：造软件比计划软件还快
 56. 2026-12-21 AI 推理：温度为零，答案为什么还会变？
+57. 2026-12-22 评测与安全：给 AI 自我改进限速：14 天等待期试点
 
 ## 岛屿与条目
 
@@ -348,6 +349,11 @@
 - 见解（试探，2026-12-20）：用户批准不等于安全批准：监控发现越权时，“这是用户要求的”不该是放行理由，权限提升要另走人工审查；长时间运行的多 agent 群体还要盯任务进度停滞这类漂移信号。
 - 见解（有把握，2026-12-21）：会改环境的 agent 要评两样：最终状态用脚本查，过程看轨迹；起点要可复现，一次只改一个变量（如带不带某个 skill），才能说清是哪一处让结果变好。
 - 见解（有把握，2026-12-21）：评测分数是单向证据：分数差可以当作出问题的证据，分数好不足以证明没问题，因为模型常能认出自己在被测，失败也可能挪到评测没覆盖的地方；要用真实部署里的标记率去校准分数。
+- 见解（试探，2026-12-22）：安全不只靠测，也可以靠节奏：在「新模型帮着造下一代」这个环上插一个固定的等待期，给人留出审查时间；它的效果目前只有实验室自己的算力自估，缺外部核验。
+- [给 AI 自我改进限速：14 天等待期试点](https://www.anthropic.com/news/piloting-a-speed-limit) — Anthropic 试行一条规则：新前沿模型训练完后 14 天内可以做安全工作，不能用来做能力研究，给人留出审查时间。按 Anthropic 自己估算，Model 8 等待期内用于能力研究的算力约占 0.3%，上一代 Model 7 同期约 12%；这些数字都是自评，没有外部审计。（阅读 · 博客 · Anthropic News · Policy · 分享于 2026-12-22） #entry-2026-12-22-anthropic-speed-limit
+  - 收获：限速针对的是递归自我改进的反馈环：新模型帮着造更强的下一代，等待期是在这个环上插一个暂停点，拦的是新模型参与造下一代，不是拦新模型本身；判定规则看任务的主要目标：能力研究要换旧模型或等 14 天，安全工作照常，灰区由负责人小团队按 RSI 加速与安全推迟的代价权衡裁决；执行靠员工声明、agent 按同一套规则自查、小团队 24 小时内答复和事后抽样；发现的违规多为轻微和误解，模型迁移、研究员 CM 自动搜索等少数情况越界；最难的是成果隔离：数学和科学成果原本不进训练，追溯做不到，这条限制最后撤销了；下一步想按隔离定义规则、用红队找漏洞、可能延长等待期
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-22-anthropic-speed-limit/
+  - Model 8 等待期政策原文：https://www.anthropic.com/document/model-8-waiting-period-policy
 - [Harbor｜Agent 沙箱评估](https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/) — 独立检查最终产物，并结合过程证据；可重复的任务版本支持技能消融。（阅读 · 博客 · Dima Melnyk、Jonah Tang、Bo Zheng / Google Developers Blog · 分享于 2026-12-21） #entry-2026-12-21-harbor-agent-evaluation
   - 收获：日志成功不保证最终产物正确；验证结果和过程是不同证据。；六道题的私有政策场景中，有技能36/36通过，无技能0/36；不能外推为所有技能的收益。；对 Miko 的建议：合成数据、独立验收、可比的质量与成本指标；未运行实际模型评测。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-harbor-agent-evaluation/

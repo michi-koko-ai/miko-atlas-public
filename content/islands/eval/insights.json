@@ -112,5 +112,14 @@
       "2026-12-21-anthropic-aligning-claude",
       "2026-12-20-openai-eim1-goal-drift"
     ]
+  },
+  {
+    "date": "2026-12-22",
+    "text": "安全不只靠测，也可以靠节奏：在「新模型帮着造下一代」这个环上插一个固定的等待期，给人留出审查时间；它的效果目前只有实验室自己的算力自估，缺外部核验。",
+    "confidence": "试探",
+    "status": "新提出",
+    "evidence": [
+      "2026-12-22-anthropic-speed-limit"
+    ]
   }
 ]

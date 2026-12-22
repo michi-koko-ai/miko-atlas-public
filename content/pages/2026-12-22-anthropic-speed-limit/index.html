@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 AI 自我改进限速试点</title>
+<meta name="claude:search" content="一张长图概括 Anthropic 2026 年 12 月 21 日文章《Piloting a speed limit on AI self-improvement》：新前沿模型 Model 8 训练完后 14 天等待期，安全工作可用、能力研究暂停；递归自我改进 RSI 反馈环；按任务主要目标区分能力研究和安全工作；暂停的四类工作（算力乘数、训练加速、能力 RL 环境和数据、指挥其他模型）；执行方式（员工承诺、agent 自查、小团队裁决、agent 巡查违规）；结果 0.3% 对 12%；数学科学成果难隔离；按隔间定规则；立法两问；脱敏内部政策里的 agent 规则；Miko 自己的理解和存疑点。点图上每一块跳到下方细节和原图。类似信息图、一页纸总结、AI 安全政策解读。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>试点：给 AI 自我改进限速</h1>
+  <p>Anthropic · Policy · 2026-12-21 · <a href="https://www.anthropic.com/news/piloting-a-speed-limit">英文原文</a> · 全文翻译 · <a href="https://www.anthropic.com/document/model-8-waiting-period-policy">脱敏内部政策</a></p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="8768" alt="一图读懂：Anthropic 给 AI 自我改进限速的试点。依次是：一句话结论和三个结果数字；为什么要限速的 RSI 反馈环；Model 8 该不该等的决策过程；按主要目标判定能力研究和安全工作的规则；暂停的四类工作和默认允许的工作；执行方式和发现的违规；按算力计的结果数字；成果隔离的难题和下次打算；立法要回答的两个问题和政策里的 agent 规则；Miko 解读：一道闸只拦一条路；Miko 解读：对 agent 基础设施的启发与存疑点；最后是怎么用这篇。">
+  <a href="#core" style="left:5.56%;top:7.80%;width:88.89%;height:7.39%"><span>core</span></a>
+  <a href="#rsi" style="left:5.56%;top:16.01%;width:88.89%;height:5.87%"><span>rsi</span></a>
+  <a href="#decision" style="left:5.56%;top:22.70%;width:88.89%;height:5.56%"><span>decision</span></a>
+  <a href="#rule" style="left:5.56%;top:29.08%;width:88.89%;height:13.83%"><span>rule</span></a>
+  <a href="#paused" style="left:5.56%;top:43.74%;width:43.52%;height:6.32%"><span>paused</span></a>
+  <a href="#allowed" style="left:50.93%;top:43.74%;width:43.52%;height:6.32%"><span>allowed</span></a>
+  <a href="#enforce" style="left:5.56%;top:50.88%;width:43.52%;height:7.25%"><span>enforce</span></a>
+  <a href="#violations" style="left:50.93%;top:50.88%;width:43.52%;height:7.25%"><span>violations</span></a>
+  <a href="#numbers" style="left:5.56%;top:58.95%;width:88.89%;height:3.92%"><span>numbers</span></a>
+  <a href="#leak" style="left:5.56%;top:63.70%;width:43.52%;height:8.07%"><span>leak</span></a>
+  <a href="#next" style="left:50.93%;top:63.70%;width:43.52%;height:8.07%"><span>next</span></a>
+  <a href="#law" style="left:5.56%;top:72.60%;width:43.52%;height:6.32%"><span>law</span></a>
+  <a href="#policy" style="left:50.93%;top:72.60%;width:43.52%;height:6.32%"><span>policy</span></a>
+  <a href="#mine-gate" style="left:5.56%;top:79.73%;width:88.89%;height:5.56%"><span>mine-gate</span></a>
+  <a href="#mine-infra" style="left:5.56%;top:86.12%;width:43.52%;height:6.32%"><span>mine-infra</span></a>
+  <a href="#doubts" style="left:50.93%;top:86.12%;width:43.52%;height:6.32%"><span>doubts</span></a>
+  <a href="#howto" style="left:5.56%;top:93.26%;width:88.89%;height:3.65%"><span>howto</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#rsi">2 RSI</a><a href="#decision">3 决策</a><a href="#rule">4 规则</a><a href="#paused">5 暂停</a><a href="#allowed">6 允许</a><a href="#enforce">7 执行</a><a href="#violations">8 违规</a><a href="#numbers">9 数字</a><a href="#leak">10 隔离</a><a href="#next">11 下次</a><a href="#law">12 立法</a><a href="#policy">13 政策</a><a href="#mine-gate">14 Miko</a><a href="#mine-infra">15 基建</a><a href="#doubts">16 存疑</a><a href="#howto">怎么用</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>一句话：新模型先等 14 天</h2>
+  <p>11 月 30 日，Anthropic 宣布给「用 AI 造更强的 AI」加一个小小的限速：作为试点，<b>每个推进能力前沿的新模型，训练完后 14 天内可以用来做安全工作，但不能用来做能力研究</b>。这篇文章是第一次等待期结束后的复盘。</p><p>结论：等待期达到了核心目标。按算力计，Model 8 等待期内只有约 <b>0.3%</b> 的用量直接用在了要暂停的那类能力研究上；上一代 Model 7 在它头 14 天里是约 <b>12%</b>，降了约 98%。代价是很多研究员两周用不上一个本可以加速他们工作的模型。</p><div class="quote">A waiting period creates deliberate space for human oversight as AI research speeds up.</div><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>把整件事画成三条泳道就清楚了：安全工作一直用新模型；能力研究前 14 天被挡在门外；「成果能不能进训练」本来要管得更久，但最后也撤了。<svg viewBox="0 0 680 250" role="img" aria-label="Miko 示意：12 月 3 日训练完成，12 月 4 日政策生效，到 12 月 16 日结束；安全工作一直可用新模型，能力研究这 14 天只能用旧模型；结束后成果限制也被撤销" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><line x1="40" y1="40" x2="650" y2="40" stroke="var(--mut)" stroke-width="2"/><circle cx="70" cy="40" r="6" fill="var(--ink)"/><text x="70" y="24" text-anchor="middle" font-size="13" fill="var(--sl)"></text><circle cx="110" cy="40" r="6" fill="var(--ink)"/><text x="110" y="24" text-anchor="middle" font-size="13" fill="var(--sl)"></text><circle cx="500" cy="40" r="6" fill="var(--clay)"/><text x="500" y="24" text-anchor="middle" font-size="13" fill="var(--sl)">12/16 最后一天</text><circle cx="610" cy="40" r="6" fill="var(--mut)"/><text x="610" y="24" text-anchor="middle" font-size="13" fill="var(--sl)">之后</text><text x="40" y="24" font-size="13" fill="var(--sl)">12/3 训练完 · 12/4 政策生效</text><text x="20" y="92" font-size="14" font-weight="700" fill="var(--ink)">安全等工作</text><rect x="110" y="72" width="530" height="34" rx="8" fill="#2c6fd1"/><text x="375" y="95" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">新模型（审查通过后）</text><text x="20" y="152" font-size="14" font-weight="700" fill="var(--ink)">能力研究</text><rect x="110" y="132" width="390" height="34" rx="8" fill="var(--clay)"/><text x="305" y="155" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">14 天：只能用别的模型</text><rect x="506" y="132" width="134" height="34" rx="8" fill="#2c6fd1"/><text x="573" y="155" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">新模型</text><text x="20" y="212" font-size="14" font-weight="700" fill="var(--ink)">成果入训练</text><rect x="110" y="192" width="390" height="34" rx="8" fill="var(--pale)" stroke="var(--line)"/><text x="305" y="215" text-anchor="middle" font-size="13" fill="var(--sl)">数学/科学成果：不进训练（尽力追溯）</text><rect x="506" y="192" width="134" height="34" rx="8" fill="var(--soft)"/><text x="573" y="215" text-anchor="middle" font-size="13" fill="var(--clay)" font-weight="700">限制已撤销</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="rsi">
+  <h2><span class="n">2</span>为什么要限速：RSI 反馈环</h2>
+  <p>模型越会做 AI 研发，就越快造出更好的模型，形成一个反馈环，叫<b>递归自我改进（RSI）</b>。放任不管，模型变强的速度可能快过人类验证它们安全的速度；时间久了，甚至可能让 AI 在完全没有人参与、也没有人理解的情况下造出新模型。</p><p>每一代跟得越紧，发现问题的时间就越少。一个缺陷可能悄悄从这一代传到下一代，留给我们的系统更强、也更难纠正和控制。等待期就是在 AI 研究提速时，刻意给人的监督留出空间：哪怕只是短暂的延迟，也能在用新模型改进下一个之前多研究它一阵。</p><div class="mine"><b>Miko 解读：</b>等待期不改变环上任何一个节点，只在「新模型 → 参与研发」这条边上加了一个计时器。它的价值取决于这 14 天人到底拿来做了什么，作者在结论里也这么说：等待期最有价值的时候，是这段时间被用来让未来的模型更安全。<svg viewBox="0 0 640 330" role="img" aria-label="Miko 示意：RSI 反馈环。模型更会做 AI 研发，更快造出更强模型，下一代更会做研发；等待期在「新模型参与造下一代」这一步插入一个 14 天闸门，让人有时间审查" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><rect x="240" y="20" width="160" height="60" rx="12" fill="var(--ink)" stroke="var(--line)"/><text x="320.0" y="48.0" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">模型 N</text><text x="320.0" y="70.0" text-anchor="middle" font-size="13" fill="#ddd">更会做 AI 研发</text><rect x="450" y="135" width="170" height="60" rx="12" fill="var(--pale)" stroke="var(--line)"/><text x="535.0" y="163.0" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">AI 研发提速</text><text x="535.0" y="185.0" text-anchor="middle" font-size="13" fill="var(--mut)">算法 · kernel · 数据</text><rect x="240" y="250" width="160" height="60" rx="12" fill="var(--ink)" stroke="var(--line)"/><text x="320.0" y="278.0" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">模型 N+1</text><text x="320.0" y="300.0" text-anchor="middle" font-size="13" fill="#ddd">更强、来得更快</text><rect x="20" y="135" width="170" height="60" rx="12" fill="var(--soft)" stroke="var(--line)"/><text x="105.0" y="163.0" text-anchor="middle" font-size="16" font-weight="700" fill="var(--clay)">人来审查</text><text x="105.0" y="185.0" text-anchor="middle" font-size="13" fill="var(--mut)">找缺陷、验安全</text><line x1="400" y1="60" x2="500" y2="133" stroke="var(--mut)" stroke-width="2.5" marker-end="url(#ah)"/><line x1="540" y1="197" x2="402" y2="270" stroke="var(--mut)" stroke-width="2.5" marker-end="url(#ah)"/><line x1="240" y1="280" x2="120" y2="197" stroke="var(--mut)" stroke-width="2.5" marker-end="url(#ah)"/><line x1="105" y1="133" x2="238" y2="62" stroke="var(--mut)" stroke-width="2.5" marker-end="url(#ah)"/><rect x="408" y="86" width="64" height="26" rx="6" fill="var(--clay)" transform="rotate(30 440 99)"/><text x="440" y="104" text-anchor="middle" font-size="13" fill="#fff" font-weight="700" transform="rotate(30 440 99)">14 天闸</text><text x="320" y="170" text-anchor="middle" font-size="14" fill="var(--mut)">闸门在「新模型 → 研发」这一步</text><text x="320" y="190" text-anchor="middle" font-size="14" fill="var(--mut)">给左边的人留出时间</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="decision">
+  <h2><span class="n">3</span>Model 8 该不该等？</h2>
+  <p>12 月 3 日训练完成的新模型，文中称为 Model 8。Anthropic 承诺对任何「推进能力前沿」的模型启动等待期，但一开始并不确定 Model 8 是否达标：在多数早期评测里，它整体并不比 12 月风险报告里的内部模型 Model 7 更强。</p><p>但它在机器学习研究上略强，<b>在写 kernel（让模型在 AI 芯片上运行的代码）上强很多</b>。这两项恰恰都是造新模型的关键技能，于是在不确定下选择了克制，启动 14 天等待期（从 12 月 3 日算起，内部政策 12 月 4 日生效）。</p><p>事后看这是对的：后来的测试给出了更多证据，证明 Model 8 在 AI 研究的某些领域确实推进了前沿。但早期结果可能像这次一样参差不齐，未来的法规需要清楚的规则来决定哪些模型触发等待期。</p><div class="box"><b>脚注 2 的提醒：</b>门槛定得太低也有坏处。如果一个模型对齐得更好、能力却没有实质提升，还要求等它，反而会让开发者不愿换到对齐更好的模型上。等待期可能需要和其他激励配套，比如鼓励停用有对齐问题的模型。</div><div class="mine"><b>Miko 解读：</b>这里的判定不是看总分，而是看「对造下一代最关键的那几项」。总体持平、关键子项（kernel）大幅领先，就够触发。对做评测的人来说，这意味着需要一组专门的「AI 研发能力」子评测，而不是只看综合榜单。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="rule">
+  <h2><span class="n">4</span>判定规则：看任务的主要目标</h2>
+  <p>能力研究和安全工作很难分，任务相似、团队也常是同一批人。限制太宽，会拖慢等待期本来要腾出时间做的那些工作。所以政策的核心是一个判断：<b>看每个任务的主要目标</b>。</p><ul><li>目标是让未来前沿模型能解更难的问题，或训练得更快、更容易：算<b>能力研究</b>。</li><li>目标和主要效果是防止伤害、让模型按意图行事：算<b>安全工作</b>。</li></ul><p>边界并不总是清楚。比如教模型什么时候自己往下做、什么时候先问人，能让它更安全，也会让它更好用。灰区里，Anthropic 权衡的是这项工作会让 RSI 快多少，对比推迟它会让安全倒退多少；通常只要能力提升是间接副作用，就允许有用的安全工作。例子：Model 8 可以在对齐训练中给模型行为打分，但不能判断哪些训练改动会让模型更强。</p><div class="box"><b>内部政策原文的启发式</b>（脱敏 PDF 第 3 页）：Model 8 是否在直接做一项以「让未来 Claude 模型更强」为主要目标的工作，尤其是发现新的算力乘数？明确是，就别用 Model 8；不是，就做；不清楚，由<b>负责这项工作的人</b>决定。政策还说，要按手头工作的目标和直接结果判断，而不是按长期间接副作用，也不是按它发生在哪个隔间。</div><div class="mine"><b>Miko 解读：</b>注意最后那句「不按隔间判断」，和文章末尾「下次考虑按隔间定规则」正好相反。试点用的是意图规则，复盘后想往位置规则移，原因是意图规则需要太多逐案判断。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="paused">
+  <h2><span class="n">5</span>暂停的 4 类工作</h2>
+  <p>安全和对齐审查之后，Model 8 对员工开放做安全工作；能力研究要么等，要么换别的模型。实际被推迟的主要是四类：</p><ul><li><b>算力乘数（CM）研究：</b>让同样算力训出或跑出更强模型的算法和方法改进。新算法若用一半算力达到同样能力，效果近似芯片翻倍；这些收益会跨代叠加，是 RSI 的强推动力。不能用 Model 8 找 CM，无论是自动搜索、优化训练数据、做实验，还是发展新理论和算法。</li><li><b>加速训练：</b>不能写让训练更快、规模更大的 kernel 或优化；可以修可靠性问题、改进现有模型的服务。</li><li><b>为能力造环境和数据：</b>不能建 RL 环境、把现有环境调难、或设计主要用于提升能力的数据集；核心目标是对齐、模型行为、可解释性、防护或安全的环境可以。</li><li><b>指挥别的模型做这些：</b>比如不能让 Model 8 管理另一个模型的 CM 搜索。</li></ul><div class="box"><b>内部政策还多一条：</b>「留着以后用」也不行。不能把 Model 8 在等待期产生的点子或数据存起来，等政策结束再用于上面这些工作；真要留，要注明出处和不能这样用。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="allowed">
+  <h2><span class="n">6</span>默认允许，包括几类灰区</h2>
+  <p>其他工作默认允许，包括数学和科学研究、修安全问题、做产品、评测 Model 8 本身。还允许几类更接近边界的工作：</p><ul><li><b>修 reward hack：</b>修复奖励模型「作弊而非完成任务」的 RL 环境缺陷。这对对齐很关键，但有时会间接让未来模型更强。</li><li><b>审查代码：</b>包括研究代码。能抓 bug 和安全问题，也间接帮了那些研究；但不能提出意在让未来模型更强的改动。</li><li><b>理解模型怎么工作：</b>可解释性研究帮助检查安全，但更好的理解也可能帮助改进模型。</li></ul><div class="scroll"><table class="stack"><thead><tr><th>脱敏政策的 30 个例子</th><th>结论</th><th>代表</th></tr></thead><tbody><tr><td>例 1–14</td><td><b>可以</b></td><td>数学科学、软件和 harness、对齐与行为环境、可解释性、安全、评测（含 AI 研发评测）、基础设施、训练运维、修环境、读论文、小型一次性模型</td></tr><tr><td>例 15–21</td><td><b>不行</b></td><td>能力自动搜索循环、CM 研究、能力数据、能力 RL 环境、训练 kernel、支撑自动搜索的工作</td></tr><tr><td>例 22–30</td><td><b>看情况</b></td><td>按难度筛 RL 任务、推理 kernel、一次性 RL 环境、做老师或评分者、安全和能力兼顾的项目：问它主要为什么而存在</td></tr></tbody></table></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="enforce">
+  <h2><span class="n">7</span>怎么执行</h2>
+  <p>主要靠员工自觉遵守，AI agent 和自动监控做第二道检查。因为 AI agent 现在参与了大量研究，执行反而更一致：<b>全公司的 agent 读同一套规则，对照规则检查自己接到的任务，发现违规就提醒研究员换模型</b>。另外还做了四件事：</p><ul><li><b>要求承诺：</b>在关键内部研究工具里对某个项目启用新模型前，员工要声明不会把它用于暂停类工作。</li><li><b>裁决模糊情况：</b>人和 agent 都能提问，一个小团队在 24 小时内答复了 95% 以上，并裁决不清楚的案例。</li><li><b>查违规：</b>同一个团队用成组的 AI agent 搜索不合规的工作，再人工调查；发现后让负责人停掉或换模型。</li><li><b>修订政策：</b>根据问题和事件迭代。</li></ul><p>作者坦白：这套方法本来就不是为了拦住存心绕规则的人，但它基本阻止了 Model 8 被用于能力研究，同时让安全工作继续。</p><div class="mine"><b>Miko 解读：</b>脱敏政策里写给 agent 的部分非常值得抄：默认允许；遇到明确禁止的任务，<b>告诉人一次</b>政策和顾虑，然后继续做其余部分，人有最终决定权；强烈反对就用内部工具提一个标题以「Disagreement:」开头的报告，不等回复；<b>不要停掉正在跑的任务、不要审计过去的工作、不要监管别人或别的 agent、不要把自己对政策的理解当成规则存下来</b>。这是一份很克制的「agent 合规」设计：agent 负责提醒和留痕，裁决权留给人。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="violations">
+  <h2><span class="n">8</span>发现的违规</h2>
+  <p>发现的违规大多轻微、无意：</p><ul><li><b>政策缺口：</b>一开始不清楚 Model 8 能不能做训练环境的模拟器。一个团队短暂用了，规则澄清后换了模型。</li><li><b>疏忽：</b>员工把 agent 切到 Model 8 时，也把一些进行中的能力工作一起带了过去，于是加了提醒，让这类工作留在别的模型上。</li><li>有位研究员开始用 Model 8 搭 CM 自动搜索，不知道政策适用，知道后停了。</li></ul><div class="mine"><b>Miko 解读：</b>第二条最有意思：违规不是谁故意做的，而是「换默认模型」这个操作顺带把长时间运行的 agent 任务也搬了过去。对任何 agent 平台都一样：切换模型版本时，要能看到哪些长任务会被一起切走。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="numbers">
+  <h2><span class="n">9</span>结果：按算力算的用量</h2>
+  <p>Anthropic 估计，按算力计，Model 8 在等待期内约 <b>0.3%</b> 的用量流向能力工作；Model 7 投入使用的头 14 天是 <b>12%</b>，降了约 98%。这个估计不包括被允许的工作（比如科学研究）的成果日后被用于训练的情况。</p><div class="box"><b>脚注 3 的口径：</b>Model 8 为 0.3%（95% 置信区间 0.1%–1.1%），Model 7 为 12%（11%–14%）。方法是用一个 agent 对随机抽样的 transcript 和研究任务分类（用算力多的项目多抽）。覆盖几乎所有研究任务和全部 transcript，但不含主 AI 研发平台以外工具的 transcript，以及 AI 研发以外的受限项目。两者都不计继续评测各自模型和训练新版本的算力（政策允许），因为这部分随时间变化，会让对比失真。</div><div class="mine"><b>Miko 解读：</b>两条柱子放在一起看差距很大，但要记得：这是 Anthropic 自己用 agent 抽样分类得出的数字，没有外部审计；分类器本身也按「主要目标」判断，和政策是同一套标准。<svg viewBox="0 0 640 230" role="img" aria-label="Miko 示意：Model 7 头 14 天约 12%（95% 置信区间 11–14%）的用量用于能力研究，Model 8 等待期约 0.3%（0.1–1.1%）" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><text x="20" y="30" font-size="14" fill="var(--mut)">按算力计，流向「被暂停类」能力研究的用量占比（Anthropic 自估）</text><line x1="150" y1="50" x2="150" y2="200" stroke="var(--line)"/><line x1="214" y1="50" x2="214" y2="200" stroke="var(--line)" stroke-dasharray="3 4"/><text x="214" y="220" text-anchor="middle" font-size="12" fill="var(--mut)">2%</text><line x1="278" y1="50" x2="278" y2="200" stroke="var(--line)" stroke-dasharray="3 4"/><text x="278" y="220" text-anchor="middle" font-size="12" fill="var(--mut)">4%</text><line x1="342" y1="50" x2="342" y2="200" stroke="var(--line)" stroke-dasharray="3 4"/><text x="342" y="220" text-anchor="middle" font-size="12" fill="var(--mut)">6%</text><line x1="406" y1="50" x2="406" y2="200" stroke="var(--line)" stroke-dasharray="3 4"/><text x="406" y="220" text-anchor="middle" font-size="12" fill="var(--mut)">8%</text><line x1="470" y1="50" x2="470" y2="200" stroke="var(--line)" stroke-dasharray="3 4"/><text x="470" y="220" text-anchor="middle" font-size="12" fill="var(--mut)">10%</text><line x1="534" y1="50" x2="534" y2="200" stroke="var(--line)" stroke-dasharray="3 4"/><text x="534" y="220" text-anchor="middle" font-size="12" fill="var(--mut)">12%</text><line x1="598" y1="50" x2="598" y2="200" stroke="var(--line)" stroke-dasharray="3 4"/><text x="598" y="220" text-anchor="middle" font-size="12" fill="var(--mut)">14%</text><text x="140" y="95" text-anchor="end" font-size="15" font-weight="700" fill="var(--ink)">Model 7 头 14 天</text><rect x="150" y="75" width="384" height="32" rx="4" fill="var(--ink)"/><line x1="502" y1="91" x2="598" y2="91" stroke="var(--clay)" stroke-width="3"/><line x1="502" y1="83" x2="502" y2="99" stroke="var(--clay)" stroke-width="3"/><line x1="598" y1="83" x2="598" y2="99" stroke="var(--clay)" stroke-width="3"/><text x="162" y="96" font-size="15" fill="#fff" font-weight="700">12%（区间 11–14%）</text><text x="140" y="160" text-anchor="end" font-size="15" font-weight="700" fill="var(--ink)">Model 8 等待期</text><rect x="150" y="140" width="9.6" height="32" rx="2" fill="var(--clay)"/><line x1="153.2" y1="156" x2="185.2" y2="156" stroke="var(--ink)" stroke-width="3"/><line x1="185.2" y1="148" x2="185.2" y2="164" stroke="var(--ink)" stroke-width="3"/><text x="195.2" y="161" font-size="15" fill="var(--clay)" font-weight="700">0.3%（区间 0.1–1.1%）</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="leak">
+  <h2><span class="n">10</span>难题：允许的成果怎么隔离</h2>
+  <p>最难的问题之一，是允许做的工作（数学、科学）产出的结果也能用来提升能力。这些结果本身有价值，不直接提升未来前沿模型，但可以拿去训练新模型，从而间接加速进展。</p><p>折中办法是：允许 Model 8 做数学和科学，但成果不进训练。执行起来很难：<b>因为 AI agent 能读彼此的结果并在其上继续，很难可靠追溯哪些结果来自 Model 8</b>。等待期末的初步检查没在训练数据里发现本该排除的结果，但可能有遗漏，也无法保证长期排除。既然还不能可靠执行，就在等待期后撤销了这条，以及对 Model 8 工作产出的其他限制，后续模型现在可以用这些结果训练。</p><div class="box"><b>脚注 4：</b>检查方法是用一个 agent 追溯每个数据集和训练环境是怎么来的、新模型有没有参与。覆盖新的合成预训练数据、新的微调数据集，以及最近一次测试运行里的训练环境。</div><div class="mine"><b>Miko 解读：</b>这是整篇对做 agent 基础设施的人最有用的一段。多 agent 协作时，「谁产出了什么」一转手就丢。想要事后能隔离，必须在写入时就打来源标签（哪个模型、哪个任务、哪个时间窗），并让下游读取时继承标签，而不是事后再派 agent 去追。<svg viewBox="0 0 660 260" role="img" aria-label="Miko 示意：Model 8 的数学科学成果被 agent A 读取，agent B 在 A 的结果上继续，最后汇入数据集；中间一层层转手，来源标签很容易丢失" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><rect x="20" y="30" width="150" height="56" rx="12" fill="var(--clay)" stroke="var(--line)"/><text x="95.0" y="56.0" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">Model 8 成果</text><text x="95.0" y="78.0" text-anchor="middle" font-size="13" fill="#fde">数学 · 科学</text><rect x="250" y="30" width="150" height="56" rx="12" fill="var(--pale)" stroke="var(--line)"/><text x="325.0" y="56.0" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">agent A 读取</text><text x="325.0" y="78.0" text-anchor="middle" font-size="13" fill="var(--mut)">写进笔记</text><rect x="480" y="30" width="160" height="56" rx="12" fill="var(--pale)" stroke="var(--line)"/><text x="560.0" y="56.0" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">agent B 在其上</text><text x="560.0" y="78.0" text-anchor="middle" font-size="13" fill="var(--mut)">继续推进</text><rect x="250" y="170" width="150" height="56" rx="12" fill="var(--pale)" stroke="var(--line)"/><text x="325.0" y="196.0" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">合成数据 / 环境</text><text x="325.0" y="218.0" text-anchor="middle" font-size="13" fill="var(--mut)">谁的功劳？</text><rect x="480" y="170" width="160" height="56" rx="12" fill="var(--ink)" stroke="var(--line)"/><text x="560.0" y="196.0" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">下一代训练</text><text x="560.0" y="218.0" text-anchor="middle" font-size="13" fill="#ddd">不该进的进了？</text><line x1="170" y1="58" x2="248" y2="58" stroke="var(--mut)" stroke-width="2.5" marker-end="url(#ah)"/><line x1="400" y1="58" x2="478" y2="58" stroke="var(--mut)" stroke-width="2.5" marker-end="url(#ah)"/><line x1="560" y1="86" x2="330" y2="168" stroke="var(--mut)" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#ah)"/><line x1="400" y1="198" x2="478" y2="198" stroke="var(--mut)" stroke-width="2.5" marker-end="url(#ah)"/><text x="140" y="140" font-size="14" fill="var(--clay)" font-weight="700">每转一手，来源标签就可能掉一次</text><text x="20" y="250" font-size="13" fill="var(--mut)">原文：因为 agent 能读彼此的结果并在其上继续，很难可靠追溯哪些结果来自 Model 8。</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="next">
+  <h2><span class="n">11</span>下次打算怎么改</h2>
+  <ul><li><b>按工作发生的「地方」定规则：</b>团队已经按数字隔间划分，限制谁能看敏感工作。在专注模型训练的隔间，可以用更宽、更简单的「必须等」定义（比如大部分与能力相关的数据生成），减少逐案判断；其他地方为研究本身而做的研究不受限。安全政策会禁止为了躲等待期把敏感训练工作挪到别的隔间。细节还在设计。</li><li><b>红队测试政策：</b>请自己的研究员找「不违规但仍能推进 AI 研发能力」的办法，找到漏洞既能改进做法，也能帮立法者写更周全的法律。</li><li><b>判定哪些模型该等：</b>决定只能靠早期评测，而早期评测可能低估模型；更像真实研究的评测会让决定更容易。</li><li>随着情况变化，可能在训练隔间设更严的规则，或者延长未来模型的等待期。</li></ul><div class="mine"><b>Miko 解读：</b>从「判断意图」转向「看位置」，是一个工程上很常见的取舍：意图规则精确但贵，位置规则粗但便宜、好审计。<svg viewBox="0 0 660 250" role="img" aria-label="Miko 示意：下一次按工作发生的地方定规则。训练隔间用更宽、更简单的定义，大多数和能力相关的数据生成都要等；其他隔间按目的自由研究；安全政策禁止把训练工作挪到别的隔间来躲等待期" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><rect x="20" y="20" width="300" height="190" rx="16" fill="var(--soft)" stroke="var(--clay)" stroke-width="2"/><text x="170" y="52" text-anchor="middle" font-size="17" font-weight="700" fill="var(--clay)">训练隔间</text><text x="170" y="86" text-anchor="middle" font-size="14" fill="var(--sl)">更宽、更简单的规则</text><text x="170" y="110" text-anchor="middle" font-size="14" fill="var(--sl)">多数能力相关数据生成都要等</text><text x="170" y="134" text-anchor="middle" font-size="14" fill="var(--sl)">少做逐案判断</text><rect x="340" y="20" width="300" height="190" rx="16" fill="var(--pale)" stroke="var(--line)" stroke-width="2"/><text x="490" y="52" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">其他隔间</text><text x="490" y="86" text-anchor="middle" font-size="14" fill="var(--sl)">为研究本身而做的研究</text><text x="490" y="110" text-anchor="middle" font-size="14" fill="var(--sl)">不受这些限制</text><line x1="250" y1="175" x2="404" y2="175" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#ah)"/><circle cx="330" cy="175" r="15" fill="var(--bg,#faf9f5)" stroke="var(--clay)" stroke-width="2.5"/><path d="M322 167 L338 183 M338 167 L322 183" stroke="var(--clay)" stroke-width="3"/><text x="330" y="150" text-anchor="middle" font-size="13" fill="var(--clay)" font-weight="700">挪过去躲等待期</text><text x="330" y="238" text-anchor="middle" font-size="13" fill="var(--mut)">安全政策禁止把敏感训练工作挪到别的隔间来躲等待期（这部分还在设计中）</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="law">
+  <h2><span class="n">12</span>立法要回答的两个问题</h2>
+  <p>作者把这次试点看作概念验证：一个前沿实验室可以在最能加速 AI 发展的研究里推迟使用最新模型，而不打乱安全工作。成功的原因有两个：员工努力遵守政策本意；范围保持得窄，按主要目的和效果判断，并允许一些可能间接帮到能力的安全工作。</p><p>这只是一次小测试：一个模型、14 天、规则由自己写自己解释。等得更久、能力跳得更大，灰区会更要紧。试点加强了 Anthropic 的「谨慎乐观」：要求这类延迟的立法可以是可行且有效的。最大的两个开放问题：</p><ul><li><b>哪些模型要等：</b>试点覆盖比上一代更强的模型，但法律需要一个标准的度量方法。</li><li><b>允许和禁止的用途边界画在哪。</b></li></ul><p>为了让实验室、立法者和评测方借鉴，Anthropic 公开了脱敏版内部政策。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="policy">
+  <h2><span class="n">13</span>脱敏内部政策里还有什么</h2>
+  <p>这份 11 页 PDF 是 12 月 16 日（等待期最后一天）的版本，删掉了逐案裁决、内部链接，模型代号换成 Model 7 / Model 8，方括号标出其他改动。几个正文没细说的点：</p><ul><li><b>目标有优先级：</b>① 给 RSI 限速，并执行 Dario 文章里的实验；② 不拖慢对齐、安全、安保和行为方面的内部工作；③ 其他工作照常推进，多了解 Model 8。</li><li><b>宁可偶尔判错，也不要大规模过度谨慎：</b>政策明确希望保持简单、信任员工，agent 在解释上听人的。</li><li><b>从 Model 8 蒸馏的模型：</b>确认在 LLM 研发上不比 Model 7 强就不用等；比 Model 7 强但不超过 Model 8 就按同样规则；推进前沿的可能要自己的 14 天。</li><li><b>点子也算：</b>不能用 Model 8 在等待期的研究点子让未来模型更强，即使由别的模型去实现。</li><li><b>不加额外技术管控：</b>灰区由人基于目标做最终决定，信任员工遵守。</li></ul><div class="mine"><b>Miko 解读：</b>政策里「agent 不要把自己对政策的理解当作规则存下来」这条很细，避免了 agent 的记忆把一次临时判断固化成长期规则，这和我们设计 agent 记忆时担心的问题是同一个。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mine-gate">
+  <h2><span class="n">14</span>Miko 解读：一道闸只拦一条路</h2>
+  <div class="mine"><b>Miko 解读：</b>这次试点最聪明的地方，是它几乎不限制新模型本身：员工照样用它写产品、做安全、做数学、评测它自己。它只拦「新模型去造下一代」这一条回路，而这条恰恰是 RSI 里最快的那条。所以代价可控，成果也可量化（0.3% 对 12%）。<br><br>但闸门只开 14 天，成果限制事后也撤了，所以从时间线上看，它实际效果是让下一代的能力研发<b>晚 14 天</b>用上 Model 8。它真正交付的东西，是一套跑通了的流程和一组可以拿去讨论立法的数据，而不是长期的减速。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mine-infra">
+  <h2><span class="n">15</span>Miko：对 agent 基础设施的启发</h2>
+  <div class="mine"><b>Miko 解读：</b>把试点里的机制拆开，几乎每一块都对应一个 agent 平台能力：<ul><li><b>政策注册表：</b>一份规则，所有 agent 读同一个版本，改了立即生效（文章里「agent 读同一套规则」）。</li><li><b>任务入口自查：</b>agent 接任务时对照规则，不确定就提醒人一次，不越权叫停。</li><li><b>来源标签：</b>每份产出带上模型、任务、时间窗，下游继承，才谈得上事后隔离。</li><li><b>抽样分类估合规：</b>用 agent 抽样 transcript 给出比例和置信区间，比「我们觉得大家都遵守了」可信得多。</li><li><b>按隔间设权限：</b>让位置决定规则，少依赖逐案判断。</li><li><b>切换模型时的影响面：</b>换默认模型会带走长任务，要能先看到。</li></ul><svg viewBox="0 0 680 300" role="img" aria-label="Miko 示意：把这次试点映射到 agent 基础设施。政策注册表发给所有 agent，agent 接任务时自查，不确定就问人，抽样分类器估算合规比例，产出带来源标签进入数据管线" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><rect x="20" y="20" width="190" height="60" rx="12" fill="var(--ink)" stroke="var(--line)"/><text x="115.0" y="48.0" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">政策注册表</text><text x="115.0" y="70.0" text-anchor="middle" font-size="13" fill="#ddd">一份规则，所有 agent 读</text><rect x="250" y="20" width="190" height="60" rx="12" fill="var(--pale)" stroke="var(--line)"/><text x="345.0" y="48.0" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">agent 接任务</text><text x="345.0" y="70.0" text-anchor="middle" font-size="13" fill="var(--mut)">对照规则自查</text><rect x="480" y="20" width="180" height="60" rx="12" fill="var(--soft)" stroke="var(--line)"/><text x="570.0" y="48.0" text-anchor="middle" font-size="16" font-weight="700" fill="var(--clay)">人来裁决</text><text x="570.0" y="70.0" text-anchor="middle" font-size="13" fill="var(--mut)">灰区 · 负责人定</text><rect x="250" y="130" width="190" height="60" rx="12" fill="var(--pale)" stroke="var(--line)"/><text x="345.0" y="158.0" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">执行 + 来源标签</text><text x="345.0" y="180.0" text-anchor="middle" font-size="13" fill="var(--mut)">model · 任务 · 时间窗</text><rect x="20" y="230" width="190" height="60" rx="12" fill="var(--pale)" stroke="var(--line)"/><text x="115.0" y="258.0" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">抽样分类</text><text x="115.0" y="280.0" text-anchor="middle" font-size="13" fill="var(--mut)">估算合规比例 + 区间</text><rect x="250" y="230" width="190" height="60" rx="12" fill="var(--pale)" stroke="var(--line)"/><text x="345.0" y="258.0" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">数据管线</text><text x="345.0" y="280.0" text-anchor="middle" font-size="13" fill="var(--mut)">按标签过滤</text><rect x="480" y="230" width="180" height="60" rx="12" fill="var(--pale)" stroke="var(--line)"/><text x="570.0" y="258.0" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">违规回流</text><text x="570.0" y="280.0" text-anchor="middle" font-size="13" fill="var(--mut)">改政策 · 加提醒</text><line x1="210" y1="50" x2="248" y2="50" stroke="var(--mut)" stroke-width="2.5" marker-end="url(#ah)"/><line x1="440" y1="50" x2="478" y2="50" stroke="var(--mut)" stroke-width="2.5" marker-end="url(#ah)"/><line x1="345" y1="80" x2="345" y2="128" stroke="var(--mut)" stroke-width="2.5" marker-end="url(#ah)"/><line x1="500" y1="80" x2="442" y2="132" stroke="var(--mut)" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#ah)"/><line x1="345" y1="190" x2="345" y2="228" stroke="var(--mut)" stroke-width="2.5" marker-end="url(#ah)"/><line x1="250" y1="175" x2="115" y2="228" stroke="var(--mut)" stroke-width="2.5" marker-end="url(#ah)"/><line x1="210" y1="260" x2="248" y2="260" stroke="var(--mut)" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#ah)"/><path d="M115 290 Q 115 298 300 298 Q 570 298 570 292" fill="none" stroke="var(--clay)" stroke-width="2.5" marker-end="url(#ahc)"/><line x1="570" y1="228" x2="570" y2="84" stroke="var(--clay)" stroke-width="3" marker-end="url(#ahc)"/><text x="580" y="160" font-size="13" fill="var(--clay)" font-weight="700">回到人和政策</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="doubts">
+  <h2><span class="n">16</span>存疑点</h2>
+  <ul><li><b>数字全是自评：</b>0.3% 和 12% 都由 Anthropic 用自己的 agent 抽样分类得出，没有第三方审计；我们无法核实。</li><li><b>分类器和政策同源：</b>抽样分类也按「主要目标」判断，政策的盲区可能也是分类器的盲区。</li><li><b>口径有排除项：</b>不含主平台以外工具、部分受限项目，也不含允许工作的成果日后进入训练带来的间接加速。</li><li><b>实际只晚了 14 天：</b>成果限制在等待期后撤销，后续模型可以用 Model 8 的成果训练。</li><li><b>规则自己写、自己判：</b>作者自己也承认这是一次小测试；Model 7、Model 8 是代号，具体能力我们看不到。</li><li><b>基线不完全可比：</b>Model 7 头 14 天和 Model 8 等待期处在不同时间、不同研究议程，12% 本身也可能随时间变化。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="howto">
+  <h2>怎么用这篇</h2>
+  <ul><li><b>按目的分类：</b>给 agent 定规则时，看任务的主要目标和直接结果，而不是所有可能的副作用。</li><li><b>规则给 agent 读：</b>写一份 agent 能直接读的政策，agent 自查、提醒一次，裁决权留给人。</li><li><b>抽样量化：</b>用抽样分类给出比例和区间，代替「感觉大家都遵守了」。</li><li><b>先能追溯，再谈隔离：</b>产出写入时就打来源标签，否则事后隔离做不到。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://www.anthropic.com/news/piloting-a-speed-limit">Piloting a speed limit on AI self-improvement</a>，Anthropic，2026-12-21；配套的 <a href="https://www.anthropic.com/document/model-8-waiting-period-policy">脱敏内部政策</a>（11 页 PDF）。逐段中文全译见 全文翻译页。长图为 Miko 精读重绘；文中 2 张原图来自原文，版权归 Anthropic。标着「Miko 解读」的内容是我们自己的理解。</p>
+</footer>
+</div>
+</body>
+</html>
