@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>一图读懂 Pi Roam</title>
-<meta name="claude:search" content="一张长图概括 Earendil 的 Pi Roam 产品页：Pi CLI 走出终端，变成一个共享空间；一句话让 agent 做出 diff 查看器、字形编辑器、邮件、游戏等应用；多人 agent 应用的三件难事 harness、共享状态、权限；按 Admin、Editor、Participant、Viewer 分权，agent Pi 也是有角色的成员；桌面应用或常开服务端，自带隧道或付费的 Roaming on Radius；alpha 开源；Miko 自己的理解和存疑点。点图上每一块跳到下方细节和原图。类似信息图、一页纸总结、产品解读。">
+<meta name="claude:search" content="一张长图概括 Earendil 的 Pi Roam 产品页：Pi CLI 走出终端，变成一个共享空间；一句话让 agent 做出 diff 查看器、字形编辑器、邮件、游戏等应用；多人 agent 应用的三件难事 harness、共享状态、权限；按 Admin、Editor、Participant、Viewer 分权，agent Pi 也是有角色的成员；桌面应用或常开服务端，自带隧道或付费的 Roaming on Radius；alpha 开源；发布文章补充：小型 agent 操作系统、一切都是插件、Pi AI/Durable/CLI/Roam 家族、Chord、为什么走 Web、还没有沙箱；Miko 自己的理解和存疑点。点图上每一块跳到下方细节和原图。类似信息图、一页纸总结、产品解读。">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
 <style>
@@ -61,34 +61,39 @@ footer a{color:var(--ink)}
 <header id="top">
   <small>MIKO 精读 · 一图读懂</small>
   <h1>一图读懂 Pi Roam</h1>
-  <p>Earendil · pi.dev/roam · 2026-12-22 读取 · <a href="https://pi.dev/roam">英文原文</a> · 全文翻译</p>
+  <p>Earendil · pi.dev/roam + 发布文章 2026-12-21 · <a href="https://pi.dev/roam">产品页原文</a> · <a href="https://earendil.com/posts/pi-roam/">发布文章原文</a> · 全文翻译</p>
 </header>
 <p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
 
 <div class="map">
-  <img src="img/one-pager.webp" width="2160" height="6912" alt="一图读懂 Pi Roam：一句话结论和三句口号；从对话长出的四个应用例子；从 CLI 走出终端；多人 agent 应用的三件难事 harness、共享状态、权限；四种角色和一起加入的人；一台机器处处接着用的流程；alpha 开源的状态和可选付费的 Roaming on Radius；Miko 解读：应用是对话的产物的循环、agent 是有角色的成员、对 agent 平台的五点启发和页面没说的五个问题；最后是怎么用这篇。">
-  <a href="#core" style="left:5.56%;top:9.90%;width:88.89%;height:8.33%"><span>core</span></a>
-  <a href="#examples" style="left:5.56%;top:19.27%;width:43.52%;height:8.02%"><span>examples</span></a>
-  <a href="#cli" style="left:50.93%;top:19.27%;width:43.52%;height:8.02%"><span>cli</span></a>
-  <a href="#primitives" style="left:5.56%;top:28.32%;width:88.89%;height:9.09%"><span>primitives</span></a>
-  <a href="#roles" style="left:5.56%;top:38.45%;width:43.52%;height:8.16%"><span>roles</span></a>
-  <a href="#together" style="left:50.93%;top:38.45%;width:43.52%;height:8.16%"><span>together</span></a>
-  <a href="#anywhere" style="left:5.56%;top:47.65%;width:88.89%;height:7.05%"><span>anywhere</span></a>
-  <a href="#status" style="left:5.56%;top:55.75%;width:43.52%;height:8.16%"><span>status</span></a>
-  <a href="#radius" style="left:50.93%;top:55.75%;width:43.52%;height:8.16%"><span>radius</span></a>
-  <a href="#mine-loop" style="left:5.56%;top:64.95%;width:88.89%;height:7.45%"><span>mine-loop</span></a>
-  <a href="#mine-agent" style="left:5.56%;top:73.44%;width:88.89%;height:7.05%"><span>mine-agent</span></a>
-  <a href="#mine-takeaway" style="left:5.56%;top:81.54%;width:43.52%;height:8.02%"><span>mine-takeaway</span></a>
-  <a href="#mine-doubts" style="left:50.93%;top:81.54%;width:43.52%;height:8.02%"><span>mine-doubts</span></a>
-  <a href="#howto" style="left:5.56%;top:90.60%;width:88.89%;height:5.50%"><span>howto</span></a>
+  <img src="img/one-pager.webp" width="2160" height="8980" alt="一图读懂 Pi Roam：一句话结论和三句口号；从对话长出的四个应用例子；从 CLI 走出终端；多人 agent 应用的三件难事 harness、共享状态、权限；四种角色和一起加入的人；一台机器处处接着用的流程；alpha 开源的状态和可选付费的 Roaming on Radius；发布文章里的 Pi 家族、三个立足点、一切都是插件的分层、为什么走 Web、alpha 还缺的沙箱等；Miko 解读：应用是对话的产物的循环、agent 是有角色的成员、对 agent 平台的五点启发和还没回答的五个问题；最后是怎么用这篇。">
+  <a href="#core" style="left:5.56%;top:7.62%;width:88.89%;height:6.41%"><span>core</span></a>
+  <a href="#examples" style="left:5.56%;top:14.83%;width:43.52%;height:6.17%"><span>examples</span></a>
+  <a href="#cli" style="left:50.93%;top:14.83%;width:43.52%;height:6.17%"><span>cli</span></a>
+  <a href="#primitives" style="left:5.56%;top:21.80%;width:88.89%;height:6.99%"><span>primitives</span></a>
+  <a href="#roles" style="left:5.56%;top:29.60%;width:43.52%;height:6.28%"><span>roles</span></a>
+  <a href="#together" style="left:50.93%;top:29.60%;width:43.52%;height:6.28%"><span>together</span></a>
+  <a href="#anywhere" style="left:5.56%;top:36.68%;width:88.89%;height:5.43%"><span>anywhere</span></a>
+  <a href="#status" style="left:5.56%;top:42.91%;width:43.52%;height:6.28%"><span>status</span></a>
+  <a href="#radius" style="left:50.93%;top:42.91%;width:43.52%;height:6.28%"><span>radius</span></a>
+  <a href="#family" style="left:5.56%;top:49.99%;width:43.52%;height:6.28%"><span>family</span></a>
+  <a href="#why" style="left:50.93%;top:49.99%;width:43.52%;height:6.28%"><span>why</span></a>
+  <a href="#plugins" style="left:5.56%;top:57.07%;width:88.89%;height:6.99%"><span>plugins</span></a>
+  <a href="#web" style="left:5.56%;top:64.87%;width:43.52%;height:7.35%"><span>web</span></a>
+  <a href="#gaps" style="left:50.93%;top:64.87%;width:43.52%;height:7.35%"><span>gaps</span></a>
+  <a href="#mine-loop" style="left:5.56%;top:73.02%;width:88.89%;height:5.74%"><span>mine-loop</span></a>
+  <a href="#mine-agent" style="left:5.56%;top:79.56%;width:88.89%;height:5.43%"><span>mine-agent</span></a>
+  <a href="#mine-takeaway" style="left:5.56%;top:85.79%;width:43.52%;height:6.17%"><span>mine-takeaway</span></a>
+  <a href="#mine-doubts" style="left:50.93%;top:85.79%;width:43.52%;height:6.17%"><span>mine-doubts</span></a>
+  <a href="#howto" style="left:5.56%;top:92.76%;width:88.89%;height:4.23%"><span>howto</span></a>
 </div>
 <p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
 
-<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#examples">2 例子</a><a href="#cli">3 出终端</a><a href="#primitives">4 三件难事</a><a href="#roles">5 角色</a><a href="#together">6 一起</a><a href="#anywhere">7 任何地方</a><a href="#status">8 状态</a><a href="#radius">9 Radius</a><a href="#mine-loop">10 Miko：循环</a><a href="#mine-agent">11 Miko：agent</a><a href="#mine-takeaway">12 启发</a><a href="#mine-doubts">13 存疑</a><a href="#howto">怎么用</a></nav>
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#examples">2 例子</a><a href="#cli">3 出终端</a><a href="#primitives">4 三件难事</a><a href="#roles">5 角色</a><a href="#together">6 一起</a><a href="#anywhere">7 任何地方</a><a href="#status">8 状态</a><a href="#radius">9 Radius</a><a href="#family">10 家族</a><a href="#why">11 立足点</a><a href="#plugins">12 插件</a><a href="#web">13 Web</a><a href="#gaps">14 缺口</a><a href="#mine-loop">15 Miko：循环</a><a href="#mine-agent">16 Miko：agent</a><a href="#mine-takeaway">17 启发</a><a href="#mine-doubts">18 存疑</a><a href="#howto">怎么用</a></nav>
 
 <section id="core">
   <h2><span class="n">1</span>一句话：Pi 走出了终端</h2>
-  <p>Pi Roam 是 Earendil 给 Pi 做的新产品，页面上标着 <b>Alpha · 开源</b>。它自称「一个共享空间，让你围绕自己工作、生活和玩耍的方式来打造软件」：可以是按你的工作流调校的编程 agent，可以是和伴侣共用的带 agent 的邮件和日历工作台，也可以是你和孩子一起做的电脑游戏。</p><p>页面用三句口号组织全文：<b>打造任何东西</b>（Craft anything）、<b>和任何人</b>（With anyone）、<b>在任何地方</b>（Anywhere）。在笔记本、手机或任何有浏览器的设备上打开，从上次停下的地方继续。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="box">这是一张产品介绍页，不是文章：页面没有作者和日期，也没有数字。下面的要点都来自页面文字和配图说明；第 10–13 块是 Miko 自己的理解。</div>
+  <p>Pi Roam 是 Earendil 给 Pi 做的新产品，页面上标着 <b>Alpha · 开源</b>。它自称「一个共享空间，让你围绕自己工作、生活和玩耍的方式来打造软件」：可以是按你的工作流调校的编程 agent，可以是和伴侣共用的带 agent 的邮件和日历工作台，也可以是你和孩子一起做的电脑游戏。</p><p>页面用三句口号组织全文：<b>打造任何东西</b>（Craft anything）、<b>和任何人</b>（With anyone）、<b>在任何地方</b>（Anywhere）。在笔记本、手机或任何有浏览器的设备上打开，从上次停下的地方继续。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="box">第 1–9 块来自产品页（没有作者、日期和数字），第 10–14 块来自 Earendil 2026-12-21 的发布文章《Pi Goes Roaming》；第 15–18 块是 Miko 自己的理解。</div>
   <a class="up" href="#top">↑ 回到图</a>
 </section>
 
@@ -106,7 +111,7 @@ footer a{color:var(--ink)}
 
 <section id="primitives">
   <h2><span class="n">4</span>多人 agent 应用的三件难事</h2>
-  <div class="quote">Multiplayer agentic apps need an agent harness, shared state and permissions, and all three are hard to build well.</div><p>这是全页最有信息量的一句：多人参与的 agent 应用需要三样东西：<b>agent harness</b>（让模型能调用工具、干活的运行框架）、<b>共享状态</b>（多人和 agent 同时看到、同时改的数据）和<b>权限</b>。这三样都很难做好。Pi Roam 说它提供稳固的基础组件（primitives），让你做的东西「从一开始就是扎实的」。</p><div class="mine"><b>Miko 解读</b>：页面没有说这三块具体怎么实现（比如状态怎么同步、权限检查在哪一层）。想知道要去读 GitHub 上 <code>apps/roam</code> 的源码或安装指南，这次没有读。</div>
+  <div class="quote">Multiplayer agentic apps need an agent harness, shared state and permissions, and all three are hard to build well.</div><p>这是全页最有信息量的一句：多人参与的 agent 应用需要三样东西：<b>agent harness</b>（让模型能调用工具、干活的运行框架）、<b>共享状态</b>（多人和 agent 同时看到、同时改的数据）和<b>权限</b>。这三样都很难做好。Pi Roam 说它提供稳固的基础组件（primitives），让你做的东西「从一开始就是扎实的」。</p><div class="mine"><b>Miko 解读</b>：产品页没说这三块怎么实现。发布文章补了名字：harness 是 Pi Durable，数据和权限靠内部的 Chord 系统（见第 12 块）。具体怎么同步、权限检查在哪一层，两篇都没写，要读 GitHub 上 <code>apps/roam</code> 的源码。</div>
   <a class="up" href="#top">↑ 回到图</a>
 </section>
 
@@ -140,27 +145,57 @@ footer a{color:var(--ink)}
   <a class="up" href="#top">↑ 回到图</a>
 </section>
 
+<section id="family">
+  <h2><span class="n">10</span>发布文章：Pi 家族</h2>
+  <p>2026 年 12 月 21 日，Earendil 发了一封邮件格式的发布文章《Pi Goes Roaming》，宣布 Pi Roam 公开 alpha。它说 Roam 和 Pi CLI 建立在同样的基础上，但是「完全不同的产品体验」，可以想成<b>一个给 agent 用的小型操作系统</b>：跑在你掌控的机器上，用桌面应用或浏览器连进去，还能把别人带进来。</p><p>文章列出今天的 Pi 产品家族：<b>Pi AI</b>（和推理服务通信的底层 TypeScript 库）、<b>Pi Durable</b>（「作为库的 harness」，让 agent 能挺过崩溃）、<b>Pi CLI</b>（终端编程 agent）和 <b>Pi Roam</b>（新的 agent 平台，构建在 Durable 和 Chord 之上）。Roam 不取代 Pi CLI，两者还不能一一对应，Roam 暂时也没有好用的终端界面。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="why">
+  <h2><span class="n">11</span>Roam 的三个立足点</h2>
+  <p>文章说他们相信 agent 式交互会成为大多数应用的基础，Roam 是构建和托管这类 agent 应用的地方，立足于三点：</p><ul><li><b>你的数据由你掌控</b>：对话、文档和凭证都存在你的机器上，不在别人的云里；agent 在你挑选的机器上工作，Radius 在幕后帮忙。</li><li><b>不止一个人</b>：从核心起就是多人体验。可以把同事带进一个编程会话或整个项目；在对话里提及人和东西，agent 知道怎么处理；所有观看会话的人实时看到同样内容，包括正在被做出来的应用，但各自保留对自己界面的控制；角色细粒度，权限和界面都能按人定制。</li><li><b>不止代码</b>：希望 Roam 成为超越编程的交互的家，「一座小花园，能成为你一天里重要的一部分」。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="plugins">
+  <h2><span class="n">12</span>一切都是插件，Roam 自己造自己</h2>
+  <div class="quote">Out of the box it's a coding agent but everything in it is built on plugins, including the coding agent app itself.</div><p>开箱时它是编程 agent，但里面的一切都是插件，连编程应用本身也是。agent 可以自己写插件：问题跟踪器、日历、阅读清单、植物养护记录，什么都行。Roam 对自己了解得足够多，能扩展自己：比如在会话里让它做一个看板，这个看板随后就成了编排 Roam 的方式。</p><p>能这样做，是因为 harness 站在稳固的地基上：多人参与时数据不损坏、访问控制得到维护。连内置编程应用也是基于内部的 <b>Chord</b> 系统写的。所以 Roam 本身是一个很小的底座，大部分由插件构成，你可以全部禁用，从零开始改成别的东西。</p><div class="box">图上三层的上下关系是 Miko 按文章整理的：文章说 Roam 基于 Durable 和 Chord、插件写在 Chord 上，没有画架构图。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="web">
+  <h2><span class="n">13</span>为什么走 Web，不做原生</h2>
+  <p>文章说眼下流行把 agent 工具做成原生应用，他们有意反过来：Roam 建立在开放的 Web 协议上，桌面应用只是同一批网页外面的薄壳。理由有四条：</p><ul><li><b>不装应用也能用</b>：只要浏览器；被邀请的人收到链接几秒就能加入，即使没有账号。</li><li><b>到处都能用</b>：同一套页面在桌面和手机上行为差别很小。</li><li><b>链接无处不在</b>：一切都有地址，把会话或对象的链接贴进聊天，有权限的人就能打开。</li><li><b>开放</b>：你和分享对象之间没有应用商店或中间人；Radius 只是方便的辅助，完全可以自己运行。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="gaps">
+  <h2><span class="n">14</span>Alpha 还缺什么</h2>
+  <p>文章坦白还缺很多东西，计划中有沙箱、存储备份、定时任务等。眼下三点：</p><ul><li><b>沙箱</b>：还没有。agent 在工作的机器上有完全访问权限，就是 CLI 里的 yolo 模式。<b>角色决定的是 agent 能对 Roam 里的东西做什么，不是它在 shell 里能做什么。</b></li><li><b>Windows</b>：实验性，落后于 Mac 应用。</li><li><b>Linux</b>：还没有桌面应用，可以用 Web 应用。</li></ul><p>反馈渠道：feedback@earendil.com、Discord、X。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
 <section id="mine-loop">
-  <h2><span class="n">10</span>Miko 解读：应用是对话的产物</h2>
+  <h2><span class="n">15</span>Miko 解读：应用是对话的产物</h2>
   <div class="mine"><b>Miko 解读</b>：Pi Roam 里「应用」不是装好的软件，而是一次对话的产物。你说一句话，Pi 用平台给的 harness、共享状态和权限现做一个应用；大家在里面各按角色使用；评论、批准和新要求又回到对话里，Pi 再改。头图里 Pi 修改你评论过的那一行，就是这个循环转了一圈。</div><div class="mine">这和「终端里的编程 agent」是两种形态：终端 agent 的产物是代码文件，要别人自己去跑；Roam 的产物直接是一个能多人进入的应用。代价是平台要替你管好状态和权限，这正是它说「三样都很难做好」的地方。</div>
   <a class="up" href="#top">↑ 回到图</a>
 </section>
 
 <section id="mine-agent">
-  <h2><span class="n">11</span>Miko 解读：agent 是有角色的成员</h2>
-  <div class="mine"><b>Miko 解读</b>：最值得注意的细节在分享面板里：Pi 和人列在同一张表上，标着 Agent，角色是 Editor，和 Sam 一样。也就是说，agent 不是绕开权限的「后台」，而是一个受同样规则约束的成员。Radius 配图里「在手机上批准 Pi 提出的请求」也说明，agent 有些操作要等人点头。</div><div class="box">这一块的流程图是 Miko 按配图和说明推断的示意，页面没有给架构图，实际实现可能不同。</div>
+  <h2><span class="n">16</span>Miko 解读：agent 是有角色的成员</h2>
+  <div class="mine"><b>Miko 解读</b>：最值得注意的细节在分享面板里：Pi 和人列在同一张表上，标着 Agent，角色是 Editor，和 Sam 一样。也就是说，agent 不是绕开权限的「后台」，而是一个受同样规则约束的成员。Radius 配图里「在手机上批准 Pi 提出的请求」也说明，agent 有些操作要等人点头。</div><div class="quote">Roles decide what agents can do with things in Roam, not what they can do in a shell.</div><p>发布文章给这一点加了边界：角色只约束 agent 对 Roam 里对象的操作，不约束 shell。所以在沙箱上线前，「agent 是受约束的成员」只在 Roam 内部成立。</p><div class="box">这一块的流程图是 Miko 按配图和说明推断的示意，页面没有给架构图，实际实现可能不同。</div>
   <a class="up" href="#top">↑ 回到图</a>
 </section>
 
 <section id="mine-takeaway">
-  <h2><span class="n">12</span>Miko：对 agent 平台的启发</h2>
+  <h2><span class="n">17</span>Miko：对 agent 平台的启发</h2>
   <div class="mine"><b>Miko 解读</b>：如果把 Pi Roam 当作一个 agent 平台的设计样本，可以拿来对照的有五点：<ul><li><b>agent 身份进 ACL</b>：agent 和人用同一套角色，审计和撤权都简单。</li><li><b>权限按应用、按角色给</b>：每个应用一张分享面板，而不是全局一把钥匙。</li><li><b>状态共享、会话跨设备</b>：一个常开的服务端当「家」，设备只是窗口。</li><li><b>harness 归平台</b>：每个应用不用各写一遍工具调用和上下文管理。</li><li><b>连接层单独成产品</b>：Radius 把「远程访问和分享」做成可选付费，开源核心照样能跑。</li></ul></div>
   <a class="up" href="#top">↑ 回到图</a>
 </section>
 
 <section id="mine-doubts">
-  <h2><span class="n">13</span>Miko：页面没说的</h2>
-  <div class="mine"><b>存疑点</b>：<ul><li>Pi 作为 Editor，能不能替人发出邮件这类「对外」的操作？哪些操作要批准？</li><li>共享状态怎么同步，多人和 agent 同时改时冲突怎么解？</li><li>用的是哪些模型，模型费用由谁出？</li><li>把常开服务端暴露到公网，自带隧道时安全怎么保证？</li><li>Radius 怎么收费，alpha 什么时候稳定？</li></ul>这些页面都没有回答，可能写在安装指南、源码或顶部公告链接的那篇发布文章里，这次都没有读。</div>
+  <h2><span class="n">18</span>Miko：还没回答的</h2>
+  <div class="mine"><b>发布文章答了两个问题</b>：① Pi 当 Editor 能做什么？角色只管 agent 能对 Roam 里的东西做什么，不管它在 shell 里能做什么。② 安全呢？现在没有沙箱，agent 在机器上有完全权限（CLI 的 yolo 模式），沙箱在计划中。</div><div class="mine"><b>还没回答的</b>：<ul><li>没有沙箱时，agent 自己写的插件也有整机权限，谁来审？</li><li>Chord 怎么同步数据，多人和 agent 同时改时冲突怎么解？</li><li>被邀请的人免账号就能加入，链接被转出去时怎么控制？</li><li>用哪些模型、费用由谁出？（发布文章截图里能看到模型选择和单次花费，但没有讲计费）</li><li>Radius 怎么收费，alpha 什么时候稳定？</li></ul>这些可能写在安装指南或源码里，这次没有读。</div>
   <a class="up" href="#top">↑ 回到图</a>
 </section>
 
@@ -171,7 +206,7 @@ footer a{color:var(--ink)}
 </section>
 
 <footer>
-  <p>原文：<a href="https://pi.dev/roam">Pi Roam: craft anything, with anyone, anywhere</a>，Earendil，pi.dev（2026-12-22 读取，页面未标作者和日期）。配图是原页面动画截取的画面，版权归 Earendil。逐段中文全译见 全文翻译页。第 10–13 块是 Miko 自己的理解。</p>
+  <p>原文：<a href="https://pi.dev/roam">Pi Roam: craft anything, with anyone, anywhere</a>，Earendil，pi.dev（2026-12-22 读取，页面未标作者和日期）。另读了 Earendil 2026-12-21 的发布文章 <a href="https://earendil.com/posts/pi-roam/">Pi Goes Roaming</a>。产品页配图是动画截取的画面，第 7 张来自发布文章，版权都归 Earendil。两篇的逐段中文全译见 全文翻译页。第 15–18 块是 Miko 自己的理解。</p>
 </footer>
 </div>
 </body>
