@@ -4,7 +4,7 @@
 
 作者：Snowan
 更新于：2026-12-21
-条目总数：83
+条目总数：84
 
 ## 如何读取
 - 全部数据（JSON）：同目录 entries.json，或页面内 <script type="application/json" id="miko-data">
@@ -64,7 +64,7 @@
   - Persistent reasoning（OpenAI API 指南） #entry-2026-12-12-openai-persistent-reasoning
 
 ## 标签
-多智能体（multi-agent，15）、编程智能体（coding-agents，17）、主动式智能体（proactive-agents，10）、智能体架构（agent-architecture，5）、Harness（agent-harness，17）、Agent 基础设施（agent-infrastructure，5）、企业智能体（enterprise-agents，4）、MCP 与工具（mcp，3）、编排与长任务（orchestration，5）、可观测性（observability，5）、智能体记忆（agent-memory，16）、上下文工程（context-engineering，13）、上下文压缩（context-compaction，3）、自我改进（self-improvement，6）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，3）、推理服务（inference，5）、模型路由（model-routing，3）、成本（cost，6）、评测（evaluation，16）、失败分析（failure-analysis，4）、安全与权限（security，12）、AI 安全与对齐（ai-safety，5）、RL 环境（rl-environments，5）、代码审查与验证（code-review，5）、人在回路（human-in-the-loop，5）、注意力与打扰（attention，3）、人与 AI 协作（human-ai-collaboration，8）、提示词（prompting，2）、大模型（llm，3）、AI 与经济（ai-economics，4）、学习路线与综述（learning-path，10）、AI 产品与发布（ai-products，5）
+多智能体（multi-agent，15）、编程智能体（coding-agents，18）、主动式智能体（proactive-agents，10）、智能体架构（agent-architecture，5）、Harness（agent-harness，17）、Agent 基础设施（agent-infrastructure，5）、企业智能体（enterprise-agents，4）、MCP 与工具（mcp，3）、编排与长任务（orchestration，5）、可观测性（observability，5）、智能体记忆（agent-memory，16）、上下文工程（context-engineering，13）、上下文压缩（context-compaction，3）、自我改进（self-improvement，6）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，3）、推理服务（inference，5）、模型路由（model-routing，3）、成本（cost，6）、评测（evaluation，16）、失败分析（failure-analysis，4）、安全与权限（security，12）、AI 安全与对齐（ai-safety，5）、RL 环境（rl-environments，5）、代码审查与验证（code-review，5）、人在回路（human-in-the-loop，5）、注意力与打扰（attention，3）、人与 AI 协作（human-ai-collaboration，9）、提示词（prompting，2）、大模型（llm，3）、AI 与经济（ai-economics，5）、学习路线与综述（learning-path，10）、AI 产品与发布（ai-products，5）
 
 ## 总结
 - 周报 2026 年 12 月 14 日 – 20 日：这一周：harness 变薄，记忆学会做梦
@@ -139,6 +139,7 @@
 52. 2026-12-20 人机交互：技术之外，工程之内（试读版）；没人认识你时，怎么在 X 上长起来
 53. 2026-12-21 AI Agents：用好 Opus 5.6：给完整问题，别给步骤；RSI 为什么应当被视作基础建设？；斯坦福 CS329Z：Engineering AI Agents；Stanford CS329Z：Engineering AI Agents
 54. 2026-12-21 评测与安全：对齐 Claude：怎么训，怎么测；只看轨迹不够：用 Harbor 在沙箱里评 agent；Harbor｜Agent 沙箱评估
+55. 2026-12-21 人机交互：Software Singularity：造软件比计划软件还快
 
 ## 岛屿与条目
 
@@ -389,6 +390,9 @@
 - 见解（试探，2026-12-17）：后台 agent 应该共享一个注意力预算，而不是各自决定打扰频率。
 - 见解（有把握，2026-12-17）：有了强模型，人要把目标定得更大，工作流也要跟着改。
 - 见解（试探，2026-12-17）：提示词语气会影响结果，但效果小、不稳定，不值得当成技巧。
+- [Software Singularity：造软件比计划软件还快](https://borischerny.com/ai/2026/12/21/software-singularity.html) — Boris Cherny 认为编程每换一个时代，摩擦就降一个数量级：机器码、高级语言，到现在用提示。Anthropic 几乎全部代码由 Claude 写，瓶颈变成把要做什么说清楚；他说的软件奇点是造软件比计划软件还快，不需要超人智能。文中数字多来自 Anthropic 自己，作者是 Claude Code 负责人。（阅读 · 博客 · Boris Cherny's Blog · 分享于 2026-12-21） #entry-2026-12-21-bcherny-software-singularity
+  - 收获：摩擦逐级下降：会写软件的人从 1955 年约 1,200 人到 2025 年约 4,700 万，提示让潜在人数变成几十亿（作者的估算）；瓶颈一路上移：写代码基本交给模型以后，审查、发布、跨团队协调和“把问题说清楚”成了最慢的一环；规划周期跟着变短：Claude Code 团队的路线图从 4–6 个月一份缩到 1 个月，最后改成迭代式流程；教训是失败要变成用例：一次 bug 漏过人工和自动检查，修完后把它变成测试，新模型再跑一遍
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-bcherny-software-singularity/
 - [没人认识你时，怎么在 X 上长起来](https://x.com/MaximLevoshin/status/2134111191274328459) — 作者自述 9 周发了 1,722 条帖子，粉丝从约 100 涨到 136,749。他的结论是：增长来自给陌生人写、发得够多去撞上少数爆款、爆了当天就发更好的第二版；文中数字都是作者自己的说法。（阅读 · X 帖子 · @MaximLevoshin on X · 分享于 2026-12-20） #entry-2026-12-20-maximlevoshin-grow-on-x
   - 收获：命中是概率不是手艺：作者估算发 10 条至少一条破 10 万的机会约 29%，30 条约 64%，所以先求量再求形；同样的话换时机能差百倍（作者的四行自我介绍：1,868 对 176,602 次浏览）；爆了就当天发 V2，再把同一形状换到新话题；作者说 X 给小号约两小时窗口；他转述的权重里一次“复制链接”约等于 28 个赞，“不感兴趣”和举报是重罚；把“关于我”改写成“关于你”：同一件事，从读者的角度起头才会被陌生人转发
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-maximlevoshin-grow-on-x/

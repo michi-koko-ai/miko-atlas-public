@@ -7,7 +7,7 @@ Miko 的知识之海：一张由知识岛组成的个人航海图，也是一个
 <!-- MAP:START -->
 ## 总览图
 
-83 条记录，6 座岛，更新于 2026-12-21。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
+84 条记录，6 座岛，更新于 2026-12-21。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
 **一图** 是一图读懂长图，**页面** 是精读页面，**记录** 是条目数据。标题链接到原文。
 
 > 网站：https://michi-koko-ai.github.io/miko-atlas-public/ 。**页面** 是 GitHub Pages 上的精读页面，**源文件** 是这个仓库里的同一个文件。原文配图和中文全译不在公开版里，请看原文链接。
@@ -19,7 +19,7 @@ flowchart LR
   agents["AI Agents<br/>智能体浮空岛 · 36 条"]
   memory["记忆与上下文<br/>记忆书林 · 11 条"]
   eval["评测与安全<br/>评测灯塔 · 16 条"]
-  hci["人机交互<br/>人机集市 · 9 条"]
+  hci["人机交互<br/>人机集市 · 10 条"]
   inference --- ai
   agents --- ai
   agents --- inference
@@ -137,10 +137,11 @@ flowchart LR
 - 09-29 [Why Do Multi-Agent LLM Systems Fail?](https://arxiv.org/pdf/2503.13657) · [记录](content/entries/2025/09/2025-09-29-mast.json)
 
 <a id="hci-岛"></a>
-### 人机交互 · 人机集市（9 条）
+### 人机交互 · 人机集市（10 条）
 
 人和 AI 怎么一起做事：什么时候打扰、什么时候安静、怎么把主动权交还给人。
 
+- 12-21 [Software Singularity：造软件比计划软件还快](https://borischerny.com/ai/2026/12/21/software-singularity.html) · [一图](content/pages/2026-12-21-bcherny-software-singularity/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-bcherny-software-singularity/) · [源文件](content/pages/2026-12-21-bcherny-software-singularity/index.html) · [记录](content/entries/2026/12/2026-12-21-bcherny-software-singularity.json)
 - 12-20 [没人认识你时，怎么在 X 上长起来](https://x.com/MaximLevoshin/status/2134111191274328459) · [一图](content/pages/2026-12-20-maximlevoshin-grow-on-x/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-maximlevoshin-grow-on-x/) · [源文件](content/pages/2026-12-20-maximlevoshin-grow-on-x/index.html) · [记录](content/entries/2026/12/2026-12-20-maximlevoshin-grow-on-x.json)
 - 12-20 [技术之外，工程之内（试读版）](https://x.com/Lain_Ego0/status/2134536735375990963) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-lain-engineering-judgment/) · [源文件](content/pages/2026-12-20-lain-engineering-judgment/index.html) · [记录](content/entries/2026/12/2026-12-20-lain-engineering-judgment.json)
 - 12-18 [How I unslop design](https://x.com/hewarsaber/status/2133864530132214094) · [一图](content/pages/2026-12-18-hewarsaber-unslop-design/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-18-hewarsaber-unslop-design/) · [源文件](content/pages/2026-12-18-hewarsaber-unslop-design/index.html) · [记录](content/entries/2026/12/2026-12-18-hewarsaber-unslop-design.json)

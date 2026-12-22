@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 软件奇点</title>
+<meta name="claude:search" content="一张长图概括 Boris Cherny 的博客文章《We are entering the software singularity》：软件编程的三个时代与摩擦下降、会编程的人数、AI 写代码占比、Anthropic 的开发提速和一次 bug 的教训、路线图越来越短、新瓶颈是把要做什么说清楚、软件奇点的定义，以及 Miko 自己的理解和存疑点。点图上每一块跳到下方细节和原图。类似信息图、一页纸总结。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>我们正在进入软件奇点</h1>
+  <p>Boris Cherny · Boris Cherny&#x27;s Blog · 2026-12-21 · <a href="https://borischerny.com/ai/2026/12/21/software-singularity.html">英文原文</a> · 全文翻译</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="7116" alt="一图读懂：软件奇点。依次是：一句话定义和三个要点；三个编程时代；会编程的人数和任务长度；AI 写代码的占比；一次 bug 的教训和提速来源；路线图越来越短；新瓶颈是把要做什么说清楚；仍然慢的地方和与经典奇点的区别；Miko 解读的瓶颈迁移；Miko 解读的对 agent 基础设施的意义与存疑点；最后是怎么用。">
+  <a href="#core" style="left:5.56%;top:9.61%;width:88.89%;height:9.10%"><span>core</span></a>
+  <a href="#eras" style="left:5.56%;top:19.72%;width:88.89%;height:6.85%"><span>eras</span></a>
+  <a href="#people" style="left:5.56%;top:27.59%;width:88.89%;height:4.83%"><span>people</span></a>
+  <a href="#share" style="left:5.56%;top:33.43%;width:88.89%;height:4.83%"><span>share</span></a>
+  <a href="#bug" style="left:5.56%;top:39.28%;width:43.52%;height:9.95%"><span>bug</span></a>
+  <a href="#speed" style="left:50.93%;top:39.28%;width:43.52%;height:9.95%"><span>speed</span></a>
+  <a href="#roadmap" style="left:5.56%;top:50.24%;width:88.89%;height:6.85%"><span>roadmap</span></a>
+  <a href="#articulate" style="left:5.56%;top:58.10%;width:88.89%;height:7.24%"><span>articulate</span></a>
+  <a href="#slow" style="left:5.56%;top:66.35%;width:43.52%;height:8.66%"><span>slow</span></a>
+  <a href="#narrow" style="left:50.93%;top:66.35%;width:43.52%;height:8.66%"><span>narrow</span></a>
+  <a href="#mine-bottleneck" style="left:5.56%;top:76.02%;width:88.89%;height:6.85%"><span>mine-bottleneck</span></a>
+  <a href="#mine-infra" style="left:5.56%;top:83.88%;width:43.52%;height:6.80%"><span>mine-infra</span></a>
+  <a href="#doubts" style="left:50.93%;top:83.88%;width:43.52%;height:6.80%"><span>doubts</span></a>
+  <a href="#howto" style="left:5.56%;top:91.70%;width:88.89%;height:4.50%"><span>howto</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#eras">2 三个时代</a><a href="#people">3 人数</a><a href="#share">4 占比</a><a href="#bug">5 bug</a><a href="#speed">6 提速</a><a href="#roadmap">7 路线图</a><a href="#articulate">8 说清楚</a><a href="#slow">9 例外</a><a href="#narrow">10 定义</a><a href="#mine-bottleneck">11 Miko 瓶颈</a><a href="#mine-infra">12 Miko 意义</a><a href="#doubts">13 存疑</a><a href="#howto">怎么用</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>一句话：软件造得比计划快</h2>
+  <p>作者给软件奇点的定义只有一句：<b>软件变得造起来比计划起来还快的那个点</b>。他的论证分三步：编程的「摩擦」每个时代降一个数量级；现在写代码已经不是主要工作，主要工作是把要做什么说清楚；所以项目周期塌缩到连路线图都跟不上。</p><div class="quote">We are entering the software singularity: the point at which software becomes faster to build than to plan.</div><div class="mine"><b>Miko 解读：</b>把它画成两条线最好懂。一条是「把软件造出来要多久」，七十多年一路往下掉；另一条是「决定下一步做什么要多久」，基本不变，因为它取决于人和组织。两线相交，就是作者说的奇点：从这以后，限制速度的不再是造，而是想。<svg viewBox="0 0 640 270" role="img" aria-label="Miko 示意：构建所需时间一路下降，计划所需时间基本不变，两线相交处就是软件奇点" style="width:100%;height:auto;display:block;margin:8px 0">
+<line x1="60" y1="225" x2="610" y2="225" stroke="var(--mut)" stroke-width="2"/><line x1="60" y1="20" x2="60" y2="225" stroke="var(--mut)" stroke-width="2"/>
+<text x="610" y="252" text-anchor="end" font-size="15" fill="var(--mut)">时间 →（1948 → 今天）</text>
+<text x="16" y="30" font-size="15" fill="var(--mut)">耗时</text>
+<path d="M70 40 C 220 50, 300 120, 380 150 S 540 205, 600 212" fill="none" stroke="var(--clay)" stroke-width="5"/>
+<text x="80" y="66" font-size="16" fill="var(--clay)" font-weight="700">把软件造出来的时间</text>
+<line x1="70" y1="160" x2="600" y2="160" stroke="var(--ink)" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="600" y="150" text-anchor="end" font-size="16" fill="var(--ink)" font-weight="700">决定下一步做什么的时间</text>
+<circle cx="404" cy="160" r="11" fill="var(--clay)"/><circle cx="404" cy="160" r="20" fill="none" stroke="var(--clay)" stroke-width="2"/>
+<text x="404" y="200" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">软件奇点</text>
+<text x="404" y="218" text-anchor="middle" font-size="13" fill="var(--mut)">造得比想得快</text>
+</svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="eras">
+  <h2><span class="n">2</span>三个时代，摩擦逐级下降</h2>
+  <p>作者把「表达同一个程序要多少字符」当作摩擦的近似指标（他自己说这是不完美的代理）。摩擦就是一个人想要的东西和机器把它做出来之间的开销，经济学家叫<b>交易成本</b>。按这个看，编程有三个时代：</p><ul><li><b>机器码与汇编（1948–1957）</b></li><li><b>高级语言（1957–2024）：</b>从汇编过来摩擦降了一个数量级，按键更少，要的专门训练也更少，编程的人和软件的量都暴涨。但大多数能用软件解决的问题仍没人去做，因为程序员太少、成本太高。</li><li><b>提示 AI（2024 至今）：</b>摩擦又降一个数量级，而且还在降。路径是硬件 → 机器码 → 高级语言 → agent → agent 管 agent。</li></ul><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>把图里的点云压成三级台阶就是下图。数值是 Miko 从原图目测的量级，只为看清「每一级降一个数量级」。<svg viewBox="0 0 640 250" role="img" aria-label="Miko 示意：三个时代的摩擦台阶，机器码约三千字符，高级语言几百到一千，提示约一百多" style="width:100%;height:auto;display:block;margin:8px 0">
+<line x1="40" y1="210" x2="620" y2="210" stroke="var(--mut)" stroke-width="2"/>
+<rect x="50" y="30" width="110" height="180" rx="8" fill="var(--ink)"/><text x="105" y="70" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">机器码/汇编</text><text x="105" y="92" text-anchor="middle" font-size="13" fill="#fff">约 3,000 字</text>
+<rect x="170" y="100" width="300" height="110" rx="8" fill="var(--pale)" stroke="var(--line)"/><text x="320" y="140" text-anchor="middle" font-size="15" fill="var(--ink)" font-weight="700">高级语言</text><text x="320" y="162" text-anchor="middle" font-size="13" fill="var(--mut)">几百 ~ 一千多字</text>
+<rect x="480" y="168" width="130" height="42" rx="8" fill="var(--clay)"/><text x="545" y="194" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">提示 ≈ 100+</text>
+<text x="50" y="232" font-size="13" fill="var(--mut)">1948</text><text x="170" y="232" font-size="13" fill="var(--mut)">1957</text><text x="480" y="232" font-size="13" fill="var(--mut)">2024</text>
+<text x="620" y="22" text-anchor="end" font-size="13" fill="var(--mut)">高度 = 表达一个程序的字符数（对数，示意）</text>
+</svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="people">
+  <h2><span class="n">3</span>谁能写软件，模型能独立干多久</h2>
+  <p>原文第二张图把「会写软件的人」画成星球：1955 年机器码时代约 <b>1,200</b> 人；2025 年会写高级语言的约 <b>4,700 万</b>人；有了提示，<b>83 亿</b>人都潜在地能写软件。</p><p>另一条线是模型能独立完成的任务长度（按熟练人类要花的时间算）：2025 年 3 月约 <b>50 分钟</b>，现在约 <b>30–40 小时</b>，作者说实际中常常更长。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="share">
+  <h2><span class="n">4</span>AI 写的代码占比</h2>
+  <ul><li><b>Anthropic：</b>Claude Code 在 2025 年 2 月发布时，Claude 写的代码只占合并代码的个位数低位百分比；15 个月后超过 80%；今天接近 100%。作者说自己一年多没手写过一行代码。</li><li><b>Google：</b>AI 写的新代码占比在约一年半里涨到三倍，达到四分之三。原文还链到几家公司的类似报道，说这在行业里越来越普遍。</li><li><b>产出：</b>在 Anthropic，一名产品工程师的产出等于几年前 10–100 名工程师，而且增长速度本身还在加快。作者特意说明，这指的是产品开发的节奏，不是模型研究的加速。</li><li><b>质量：</b>代码多了，上线缺陷反而大幅减少，可靠性和性能提升。Claude Code 和发布工具本身都是 Claude 写的。</li></ul><div class="box">这些数字都是作者和他引用的来源的说法，Miko 没有逐一核对原始数据。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="bug">
+  <h2><span class="n">5</span>一次 bug 的教训</h2>
+  <p>作者坦白这条路并不直：今年 3 月他上线了一个让 Claude「变健忘」的 bug，持续两周，它通过了所有人工和自动检查。事后把全部代码摆出来重放审查，<b>Opus 4.6 仍然漏掉了，十周后发布的 Opus 4.7 抓住了</b>。</p><p>他的做法是：每次失败都当作一个测试用例，审视、迭代，然后把解决办法自动化，让它不再发生。</p><div class="mine"><b>Miko 解读：</b>这个例子顺带说明了一件事：同一个失败，旧模型看不出、新模型看得出。所以把失败存成可回放的用例很值，每出一个新模型就重跑一遍旧失败，能直接看到它能多接过哪些活。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="speed">
+  <h2><span class="n">6</span>提速从哪来</h2>
+  <ul><li><b>逐个拆瓶颈：</b>设计、编码、权限提示、代码审查、合并、安全审查，一环一环地解决。</li><li><b>双重杠杆：</b>基础设施本身是代码，模型既写产品代码，又写让交付更快更便宜的基础设施。</li><li><b>文化：</b>个人可以试新想法、提出并负责大的产品和业务线，很少繁文缛节。结果是一两个人负责过去要几十上百人的产品。</li><li><b>小团队做最难的软件：</b>一两个人做新的编程语言、浏览器、操作系统。在越来越多领域，得不停找更难的问题给模型。</li><li><b>周期塌缩：</b>过去几百名工程师做几年的事，现在几个人几个月。</li></ul><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="roadmap">
+  <h2><span class="n">7</span>路线图一份比一份短</h2>
+  <p>作者刚组建 Claude Code 团队时做六个月路线图。第一份花了 4–6 个月做完，下一份 2–3 个月，再下一份 1 个月，之后他们<b>放弃了长期路线图</b>，改为改进「迭代并想清楚下一步做什么」的流程：团队定目标、对齐做法，然后让个人和小组自己决定怎么走。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>路线图的长度在指数式缩短，这正是「计划跟不上构建」的现场证据。<svg viewBox="0 0 640 230" role="img" aria-label="Miko 示意：Claude Code 团队的路线图越来越短，4到6个月，2到3个月，1个月，最后改为改进流程" style="width:100%;height:auto;display:block;margin:8px 0">
+<text x="20" y="40" font-size="15" fill="var(--ink)">第 1 份</text><rect x="100" y="24" width="480" height="24" rx="6" fill="var(--ink)"/><text x="590" y="42" font-size="14" fill="var(--mut)" text-anchor="end" dx="40">4–6 月</text>
+<text x="20" y="86" font-size="15" fill="var(--ink)">第 2 份</text><rect x="100" y="70" width="240" height="24" rx="6" fill="var(--sl)"/><text x="350" y="88" font-size="14" fill="var(--mut)">2–3 月</text>
+<text x="20" y="132" font-size="15" fill="var(--ink)">第 3 份</text><rect x="100" y="116" width="96" height="24" rx="6" fill="var(--mut)"/><text x="206" y="134" font-size="14" fill="var(--mut)">1 月</text>
+<text x="20" y="182" font-size="15" fill="var(--ink)">现在</text><rect x="100" y="164" width="300" height="30" rx="15" fill="var(--clay)"/><text x="250" y="184" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">不做长期路线图 → 改进迭代流程</text>
+</svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="articulate">
+  <h2><span class="n">8</span>新瓶颈：把要做什么说清楚</h2>
+  <p>作者说他越来越发现，构建软件的大部分工作已经不是写代码，而是<b>把要做什么说清楚</b>：产品问题、高层系统设计、验证假设的流程。说清楚之后，就把执行交给 Claude，人去构想下一个大点子。</p><p>他还提到：十年后会有什么今天听起来不可能的东西？就像 1950 年的程序员无法想象 Chromium、70 年代的游戏开发者无法想象《侠盗猎车手》一样。新的「高级语言」就是英语（或日语、西班牙语）。他的感受是：极限不再是代码，而是自己想象下一步的能力。</p><div class="mine"><b>Miko 解读：</b>把他描述的工作方式画成一个回路：人负责「说清楚」和挑出新问题，Claude 负责构建，验证把失败变成用例再回到起点。人站在回路的两头，不在中间。<svg viewBox="0 0 640 260" role="img" aria-label="Miko 示意：人负责说清楚和验证，Claude 负责构建，失败变成测试用例再回到说清楚" style="width:100%;height:auto;display:block;margin:8px 0">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs>
+<rect x="30" y="30" width="170" height="70" rx="14" fill="var(--ink)"/><text x="115" y="60" text-anchor="middle" font-size="16" fill="#fff" font-weight="700">人：说清楚</text><text x="115" y="82" text-anchor="middle" font-size="12.5" fill="#fff">问题 · 设计 · 验证方法</text>
+<rect x="440" y="30" width="170" height="70" rx="14" fill="var(--clay)"/><text x="525" y="60" text-anchor="middle" font-size="16" fill="#fff" font-weight="700">Claude：构建</text><text x="525" y="82" text-anchor="middle" font-size="12.5" fill="#fff">写码 · 审查 · 发布</text>
+<rect x="440" y="160" width="170" height="70" rx="14" fill="var(--pale)" stroke="var(--line)"/><text x="525" y="190" text-anchor="middle" font-size="16" fill="var(--ink)" font-weight="700">验证</text><text x="525" y="212" text-anchor="middle" font-size="12.5" fill="var(--mut)">自动检查 + 回放</text>
+<rect x="30" y="160" width="170" height="70" rx="14" fill="var(--soft)"/><text x="115" y="190" text-anchor="middle" font-size="16" fill="var(--ink)" font-weight="700">失败 → 用例</text><text x="115" y="212" text-anchor="middle" font-size="12.5" fill="var(--mut)">修好后自动化</text>
+<path d="M205 65 H432" stroke="var(--clay)" stroke-width="3" marker-end="url(#ar)"/><path d="M525 105 V152" stroke="var(--clay)" stroke-width="3" marker-end="url(#ar)"/>
+<path d="M435 195 H208" stroke="var(--clay)" stroke-width="3" marker-end="url(#ar)"/><path d="M115 155 V108" stroke="var(--clay)" stroke-width="3" marker-end="url(#ar)"/>
+<text x="320" y="56" text-anchor="middle" font-size="13" fill="var(--mut)">交出执行</text><text x="320" y="186" text-anchor="middle" font-size="13" fill="var(--mut)">挑出新问题</text>
+</svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="slow">
+  <h2><span class="n">9</span>仍然慢的地方</h2>
+  <p>作者也列了例外：一些大型基础设施项目仍要好几个月；影响很多用户、需要很多团队协调的产品变更仍可能很久。<b>多数情况下拖慢的是协调</b>：和非工程职能、其他团队和组织，或者公司自己的流程。还有些时候，引导模型写出正确的代码、连贯的系统和好用的产品仍要大量人力，他说自己也在头疼，预计更强的模型很快会改善。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="narrow">
+  <h2><span class="n">10</span>比经典奇点窄</h2>
+  <p>作者特意说，软件奇点比 Good、Vinge、Kurzweil、Hanson 说的奇点窄：<b>不需要比人更聪明的机器</b>，只需要能把想法变成可运行软件、速度比我们决定下一步还快的机器。他推测，这也许是更普遍的奇点正在成形的第一个证据。结尾一句：接下来是什么，取决于我们所有人。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mine-bottleneck">
+  <h2><span class="n">11</span>Miko 解读：瓶颈一路往上移</h2>
+  <div class="mine"><b>Miko 解读：</b>文章里的提速，本质是一条流水线上的瓶颈不断上移。写代码先被模型接走，接着审查、合并、权限、安全审查被逐个自动化，剩下的是作者自己点名的两样：<b>组织协调</b>和<b>把要做什么说清楚</b>。这有点像 Amdahl 定律：一段流程再快，总速度也被没加速的那段卡住。软件奇点可以理解成「决定做什么」成了那段没加速的流程。</div><div class="mine">和作者 12 月中那条 Tech Credit 帖子是同一条线：那时他说模型进步快到「推迟一两个月等新模型」都划算；这篇再往前推一步，说计划本身成了瓶颈。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mine-infra">
+  <h2><span class="n">12</span>Miko 解读：对 agent 基础设施的意义</h2>
+  <div class="mine"><ul><li><b>说清楚 = 新的源码：</b>目标、验收标准、系统设计说明值得像代码一样版本化、审查和复用，因为它们才是人手里最贵的产出。</li><li><b>失败回放：</b>作者的 bug 例子说明，把失败存成可回放的用例，新模型一来就重跑，最快看到能多交出什么。</li><li><b>agent 管 agent：</b>一两个人负责过去几十人的产品，靠的是很多 agent 并行。这需要能发现和登记 agent、保存对话和决策、管理上下文，不然「谁在做什么、为什么」很快就乱了。</li><li><b>投资流程胜过投资计划：</b>审查、合并、权限这些环节的自动化，比做更长的计划回报更高。</li></ul></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="doubts">
+  <h2><span class="n">13</span>存疑点</h2>
+  <ul><li><b>来源：</b>大部分数字来自 Anthropic 自己（公司文件、自家博客和视频），作者是 Claude Code 的负责人，立场明显。</li><li><b>代码占比 ≠ 工作占比：</b>「近 100% 的代码由 Claude 写」不等于工程师的工作少了 100%，作者自己也说引导模型仍费力。</li><li><b>口径：</b>「1 人 = 10–100 人」区间很宽，没说怎么算；任务长度这类指标也依赖测量方法，原文没有展开。</li><li><b>例外：</b>协调、跨组织流程这些慢的部分，正是多数公司的主要耗时，作者的结论在小而自主的团队里最成立。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="howto">
+  <h2>怎么用这篇</h2>
+  <ul><li><b>写清楚：</b>动手前先写清产品问题、高层设计和验证方法，这是现在最值钱的部分。</li><li><b>失败即用例：</b>每次出错都存成可回放的检查，修好后自动化。</li><li><b>拆流程瓶颈：</b>看审查、合并、权限、安全审查哪一环最慢，先自动化它。</li><li><b>短周期：</b>用目标和共同做法代替长路线图，让个人和小组自己决定路径。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://borischerny.com/ai/2026/12/21/software-singularity.html">We are entering the software singularity</a>，Boris Cherny，2026-12-21。逐段中文全译见 全文翻译页。长图为 Miko 精读重绘；文中 4 张原图来自原文，版权归作者。标着「Miko 解读」的内容是我们自己的理解。</p>
+</footer>
+</div>
+</body>
+</html>

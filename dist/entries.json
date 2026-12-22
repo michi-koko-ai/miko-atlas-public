@@ -2673,6 +2673,38 @@
    ]
   },
   {
+   "id": "2026-12-21-bcherny-software-singularity",
+   "section": "hci",
+   "act": "read",
+   "type": "blog",
+   "title": "Software Singularity：造软件比计划软件还快",
+   "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
+   "source": "Boris Cherny's Blog",
+   "topic": "AI 与软件工程的未来",
+   "summary": "Boris Cherny 认为编程每换一个时代，摩擦就降一个数量级：机器码、高级语言，到现在用提示。Anthropic 几乎全部代码由 Claude 写，瓶颈变成把要做什么说清楚；他说的软件奇点是造软件比计划软件还快，不需要超人智能。文中数字多来自 Anthropic 自己，作者是 Claude Code 负责人。",
+   "insights": [
+    "摩擦逐级下降：会写软件的人从 1955 年约 1,200 人到 2025 年约 4,700 万，提示让潜在人数变成几十亿（作者的估算）",
+    "瓶颈一路上移：写代码基本交给模型以后，审查、发布、跨团队协调和“把问题说清楚”成了最慢的一环",
+    "规划周期跟着变短：Claude Code 团队的路线图从 4–6 个月一份缩到 1 个月，最后改成迭代式流程",
+    "教训是失败要变成用例：一次 bug 漏过人工和自动检查，修完后把它变成测试，新模型再跑一遍"
+   ],
+   "tags": [
+    "coding-agents",
+    "ai-economics",
+    "human-ai-collaboration"
+   ],
+   "keywords": [
+    "software-singularity",
+    "claude-code",
+    "boris-cherny",
+    "abstraction",
+    "planning",
+    "bottleneck"
+   ],
+   "sharedAt": "2026-12-21",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-bcherny-software-singularity/"
+  },
+  {
    "id": "2026-12-21-google-harbor-sandbox-evals",
    "section": "eval",
    "act": "read",
