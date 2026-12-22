@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 RHE：用行为准则进化 agent harness</title>
+<meta name="claude:search" content="一张长图概括 arXiv 2612.33053 论文《From Failures to Evolution: Behavioral Rubrics for Self-Evolving Agent Harnesses》（浙江大学、西湖大学、美团，2026-12-20）：准则引导的 harness 进化 RHE；行为准则四字段（期望行为、适用情境、边界、证据）；结构类和引导类两种实现；分层经验记忆（证据、准则、历史实现）；每轮流程；SWE-bench Verified 和 AppWorld 上 GPT-5、GLM-5、MiniMax-M2.5 的结果；对比 AHE、ReasoningBank、ACE 和人写 harness；消融；跨环境迁移要挑着搬；token 成本；Miko 自己的理解和存疑点。类似 agent harness 自进化、递归自我改进、经验记忆论文解读。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>从失败到进化：用行为准则进化 agent harness</h1>
+  <p>Fang 等 · 浙大 / 西湖大学 / 美团 · arXiv 2612.33053 · 2026-12-20 · <a href="https://arxiv.org/abs/2612.33053">arXiv 原文</a> · 逐节中文详解</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="10128" alt="一图读懂 RHE 论文。依次是：一句话结论和三个提升数字；缺的那一层，做什么和怎么做分开；一条准则的四个字段和反复重跑测试的例子；每一轮的六步流程；结构类和引导类两种实现及两个真实改动；分层经验记忆三层；两个基准三个模型的结果；对比其他方法和人写 harness，进化曲线；消融的增量；跨环境迁移要挑着搬；token 成本和作者提醒；Miko 解读：像团队写复盘规范；对 agent 基建的启发和存疑点；最后是怎么用这篇。">
+  <a href="#core" style="left:5.56%;top:6.75%;width:88.89%;height:7.10%"><span>core</span></a>
+  <a href="#gap" style="left:5.56%;top:14.57%;width:88.89%;height:5.27%"><span>gap</span></a>
+  <a href="#rubric" style="left:5.56%;top:20.54%;width:43.52%;height:5.57%"><span>rubric</span></a>
+  <a href="#example" style="left:50.93%;top:20.54%;width:43.52%;height:5.57%"><span>example</span></a>
+  <a href="#loop" style="left:5.56%;top:26.82%;width:88.89%;height:9.75%"><span>loop</span></a>
+  <a href="#realize" style="left:5.56%;top:37.28%;width:43.52%;height:5.57%"><span>realize</span></a>
+  <a href="#cases" style="left:50.93%;top:37.28%;width:43.52%;height:5.57%"><span>cases</span></a>
+  <a href="#memory" style="left:5.56%;top:43.56%;width:88.89%;height:6.20%"><span>memory</span></a>
+  <a href="#results" style="left:5.56%;top:50.47%;width:88.89%;height:6.71%"><span>results</span></a>
+  <a href="#compare" style="left:5.56%;top:57.90%;width:43.52%;height:5.57%"><span>compare</span></a>
+  <a href="#dynamics" style="left:50.93%;top:57.90%;width:43.52%;height:5.57%"><span>dynamics</span></a>
+  <a href="#ablation" style="left:5.56%;top:64.18%;width:88.89%;height:5.77%"><span>ablation</span></a>
+  <a href="#transfer" style="left:5.56%;top:70.65%;width:88.89%;height:4.81%"><span>transfer</span></a>
+  <a href="#cost" style="left:5.56%;top:76.18%;width:43.52%;height:5.57%"><span>cost</span></a>
+  <a href="#ethics" style="left:50.93%;top:76.18%;width:43.52%;height:5.57%"><span>ethics</span></a>
+  <a href="#mine-flow" style="left:5.56%;top:82.46%;width:88.89%;height:4.81%"><span>mine-flow</span></a>
+  <a href="#mine-infra" style="left:5.56%;top:87.98%;width:43.52%;height:5.47%"><span>mine-infra</span></a>
+  <a href="#doubts" style="left:50.93%;top:87.98%;width:43.52%;height:5.47%"><span>doubts</span></a>
+  <a href="#howto" style="left:5.56%;top:94.16%;width:88.89%;height:3.16%"><span>howto</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#gap">2 问题</a><a href="#rubric">3 准则</a><a href="#example">4 例子</a><a href="#loop">5 流程</a><a href="#realize">6 实现</a><a href="#cases">7 案例</a><a href="#memory">8 记忆</a><a href="#results">9 结果</a><a href="#compare">10 对比</a><a href="#dynamics">11 曲线</a><a href="#ablation">12 消融</a><a href="#transfer">13 迁移</a><a href="#cost">14 成本</a><a href="#ethics">15 提醒</a><a href="#mine-flow">16 Miko</a><a href="#mine-infra">17 启发</a><a href="#doubts">18 存疑</a><a href="#howto">怎么用</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>一句话：先写准则，再改 harness</h2>
+  <p>agent 的能力不只看底座模型，还看包在外面的 <b>harness</b>：管上下文、工具、执行策略的那一层。只改 harness、不动权重，也能让 agent 变强，这条路被叫作 harness 层面的「递归自我改进」（RSI）。</p><p>这篇论文（浙大、西湖大学、美团，2026-12-20 上传 arXiv）提出 <b>RHE（rubric-guided harness evolution，准则引导的 harness 进化）</b>。它的核心只有一句话：<b>看到失败，先别急着改，先把它写成一条行为准则</b>。准则只说 agent 应该怎么表现、什么情况下适用、边界在哪，不说用哪种代码去实现；然后再让编辑器决定是加工具、加中间件，还是改 prompt 或记忆。</p><p>在 SWE-bench Verified 和 AppWorld 两个基准、GPT-5 / GLM-5 / MiniMax-M2.5 三个模型上，从同一个只有一个工具的初始 harness 出发跑 10 轮，RHE 的提升在 6 组设置里都是最大的。</p><div class="quote">behavioral rubrics as an implementation-agnostic interface between execution evidence and harness modifications</div><div class="mine"><b>Miko 重绘：</b>同样是「提升」，差别很大。AppWorld 上 GLM-5 涨了 17 个点，SWE-bench 上 MiniMax 只涨 2.6 个点；起点越低，空间越大。<svg viewBox="0 0 680 270" role="img" aria-label="Miko 重绘：RHE 相对共同初始 harness 的提升，单位百分点。AppWorld GLM-5 加 17.22，MiniMax 加 10.37，GPT-5 加 4.08；SWE-bench Verified GPT-5 加 7.27，GLM-5 加 4.60，MiniMax 加 2.60" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><text x="200" y="33.68" text-anchor="end" font-size="14" fill="var(--ink)">AppWorld · GLM-5</text><rect x="210" y="16" width="344.4" height="26" rx="5" fill="var(--clay)" opacity="1"/><text x="562.4" y="33.68" font-size="14" font-weight="700" fill="var(--ink)">17.22 点</text><text x="633.4" y="33.68" font-size="12.5" fill="var(--mut)">75.00→92.22</text><text x="200" y="73.68" text-anchor="end" font-size="14" fill="var(--ink)">AppWorld · MiniMax</text><rect x="210" y="56" width="207.4" height="26" rx="5" fill="var(--clay)" opacity="1"/><text x="425.4" y="73.68" font-size="14" font-weight="700" fill="var(--ink)">10.37 点</text><text x="496.4" y="73.68" font-size="12.5" fill="var(--mut)">53.15→63.52</text><text x="200" y="113.68" text-anchor="end" font-size="14" fill="var(--ink)">SWE-V · GPT-5</text><rect x="210" y="96" width="145.4" height="26" rx="5" fill="var(--clay)" opacity="1"/><text x="363.4" y="113.68" font-size="14" font-weight="700" fill="var(--ink)">7.27 点</text><text x="425.4" y="113.68" font-size="12.5" fill="var(--mut)">61.40→68.67</text><text x="200" y="153.68" text-anchor="end" font-size="14" fill="var(--ink)">SWE-V · GLM-5</text><rect x="210" y="136" width="92.0" height="26" rx="5" fill="var(--mut)" opacity="0.55"/><text x="310.0" y="153.68" font-size="14" font-weight="700" fill="var(--ink)">4.6 点</text><text x="363.0" y="153.68" font-size="12.5" fill="var(--mut)">72.13→76.73</text><text x="200" y="193.68" text-anchor="end" font-size="14" fill="var(--ink)">AppWorld · GPT-5</text><rect x="210" y="176" width="81.6" height="26" rx="5" fill="var(--mut)" opacity="0.55"/><text x="299.6" y="193.68" font-size="14" font-weight="700" fill="var(--ink)">4.08 点</text><text x="361.6" y="193.68" font-size="12.5" fill="var(--mut)">89.44→93.52</text><text x="200" y="233.68" text-anchor="end" font-size="14" fill="var(--ink)">SWE-V · MiniMax</text><rect x="210" y="216" width="52.0" height="26" rx="5" fill="var(--mut)" opacity="0.55"/><text x="270.0" y="233.68" font-size="14" font-weight="700" fill="var(--ink)">2.6 点</text><text x="323.0" y="233.68" font-size="12.5" fill="var(--mut)">73.20→75.80</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="gap">
+  <h2><span class="n">2</span>缺的那一层：做什么 ≠ 怎么做</h2>
+  <p>近一年已有不少自动改 harness 的工作：Meta-Harness、AutoHarness、AHE（Agentic Harness Engineering）、HarnessDev、HarnessEvolve、Co-Harness 等。它们都会读执行证据、生成改动、评测、再迭代。</p><p>作者认为它们缺了一个<b>中间表示</b>：没有把「哪种行为该变」和「这种变化怎么实现」分开。直接从一条轨迹跳到一处代码改动，改动容易贴着这条轨迹写，换个任务就不灵。</p><p>论文的例子：agent 反复重跑一个失败的回归测试，中间既没改相关代码，也没调查失败原因。背后更一般的要求是：<b>重试必须有意义，要么有改动，要么有新的诊断进展</b>。这句话可以指导以后的行为，又不规定具体怎么做。</p><div class="mine"><b>Miko 示意：</b><svg viewBox="0 0 680 330" role="img" aria-label="Miko 示意：上半是旧做法，失败轨迹经过诊断直接变成一处具体改动，换个任务就不一定适用；下半是 RHE，诊断先抽象成一条行为准则，写清做什么、何时适用、边界，再由它引出工具、中间件、prompt、记忆等多种实现" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><text x="20" y="26" text-anchor="start" font-size="14" fill="var(--ink)" font-weight="700">旧：轨迹 → 直接改</text><rect x="20" y="40" width="150" height="56" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="95.0" y="64.0" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--ink)">失败轨迹</text><text x="95.0" y="83.0" text-anchor="middle" font-size="12.5" fill="var(--mut)">某个任务</text><line x1="170" y1="68" x2="240" y2="68" stroke="var(--mut)" stroke-width="2"  marker-end="url(#ah)"/><rect x="240" y="40" width="150" height="56" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="315.0" y="64.0" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--ink)">诊断</text><text x="315.0" y="83.0" text-anchor="middle" font-size="12.5" fill="var(--mut)">这次哪里错了</text><line x1="390" y1="68" x2="460" y2="68" stroke="var(--mut)" stroke-width="2"  marker-end="url(#ah)"/><rect x="460" y="40" width="200" height="56" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="560.0" y="64.0" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--ink)">一处改动</text><text x="560.0" y="83.0" text-anchor="middle" font-size="12.5" fill="var(--mut)">贴着这条轨迹写</text><text x="20" y="140" text-anchor="start" font-size="14" fill="var(--clay)" font-weight="700">RHE：轨迹 → 准则 → 多种实现</text><rect x="20" y="160" width="120" height="56" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="80.0" y="193.0" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--ink)">失败轨迹</text><line x1="140" y1="188" x2="175" y2="188" stroke="var(--mut)" stroke-width="2"  marker-end="url(#ah)"/><rect x="175" y="160" width="110" height="56" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="230.0" y="193.0" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--ink)">诊断</text><line x1="285" y1="188" x2="320" y2="188" stroke="var(--clay)" stroke-width="2"  marker-end="url(#ahc)"/><rect x="320" y="150" width="150" height="78" rx="10" fill="var(--ink)" stroke="var(--ink)"/><text x="395.0" y="185.0" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--bg)">行为准则</text><text x="395.0" y="204.0" text-anchor="middle" font-size="12.5" fill="var(--mut)">做什么·何时·边界</text><line x1="470" y1="189" x2="520" y2="154" stroke="var(--clay)" stroke-width="2"  marker-end="url(#ahc)"/><rect x="520" y="130" width="140" height="48" rx="10" fill="var(--bg)" stroke="var(--line)"/><text x="590.0" y="150.0" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--ink)">工具</text><text x="590.0" y="169.0" text-anchor="middle" font-size="12.5" fill="var(--mut)">结构类</text><line x1="470" y1="189" x2="520" y2="212" stroke="var(--clay)" stroke-width="2"  marker-end="url(#ahc)"/><rect x="520" y="188" width="140" height="48" rx="10" fill="var(--bg)" stroke="var(--line)"/><text x="590.0" y="208.0" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--ink)">中间件</text><text x="590.0" y="227.0" text-anchor="middle" font-size="12.5" fill="var(--mut)">结构类</text><line x1="470" y1="189" x2="520" y2="270" stroke="var(--clay)" stroke-width="2"  marker-end="url(#ahc)"/><rect x="520" y="246" width="140" height="48" rx="10" fill="var(--bg)" stroke="var(--line)"/><text x="590.0" y="266.0" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--ink)">prompt / 记忆</text><text x="590.0" y="285.0" text-anchor="middle" font-size="12.5" fill="var(--mut)">引导类</text><text x="340" y="318" text-anchor="middle" font-size="13" fill="var(--mut)" >「做什么」和「怎么做」分开：一条准则可以有好几种落地方式</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="rubric">
+  <h2><span class="n">3</span>一条准则 = 四个字段</h2>
+  <p>每一轮，系统先用当前 harness 跑任务得到轨迹，再从轨迹里找出行为缺陷、所在情境和证据，形成一条诊断（问题、情境、初步的改进假设、证据）。诊断仍然绑在这条轨迹上。</p><p>然后把诊断抽象成<b>行为准则</b> ρ = (g, a, b, E)：</p><ul><li><b>g 期望行为：</b>agent 应该怎么做。</li><li><b>a 适用情境：</b>什么时候适用。</li><li><b>b 边界约束：</b>什么时候不适用、什么必须保留。</li><li><b>E 证据：</b>支撑它的执行证据，保留原始引用（任务、动作、环境回应、轨迹位置），不用自由摘要替代。</li></ul><p>原文 Figure 2 左上角的例子：一次宽泛搜索返回了很长的结果，截断后相关匹配丢了。准则写成：行为「让大输出保持可控，同时保留找回关键细节的途径」；情境「工具返回太大、无法完整放入」；边界「短输出不变，必要结果要保留」。</p><p>新证据到来时，系统三选一：<b>复用</b>已有准则并挂上新证据、<b>修订</b>行为/情境/边界、或<b>新增</b>一条。是否算同一条，不只看文字相似度，还要看证据和适用条件。每一轮开始改之前，准则状态会被冻结。</p><div class="mine"><b>Miko 示意：</b>论文附录 E 给了一组真实数字：SWE-bench 上攒下的 40 条准则里，30 条（75%）有不止一条证据；60 次更新里，复用 32 次、修订 20 次、新增 8 次。<svg viewBox="0 0 680 250" role="img" aria-label="Miko 示意：准则库的生命周期。新诊断先和已有准则比对，然后三选一：复用并附上新证据、修订行为或边界、新增一条。论文里 40 条准则共 60 次更新，复用 32 次，修订 20 次，新增 8 次" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><rect x="20" y="90" width="140" height="64" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="90.0" y="118.0" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--ink)">新诊断</text><text x="90.0" y="137.0" text-anchor="middle" font-size="12.5" fill="var(--mut)">来自本轮轨迹</text><line x1="160" y1="122" x2="215" y2="122" stroke="var(--mut)" stroke-width="2"  marker-end="url(#ah)"/><rect x="215" y="90" width="140" height="64" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="285.0" y="118.0" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--ink)">和准则库比对</text><text x="285.0" y="137.0" text-anchor="middle" font-size="12.5" fill="var(--mut)">不只看文字相似</text><line x1="355" y1="122" x2="420" y2="48" stroke="var(--mut)" stroke-width="2"  marker-end="url(#ah)"/><rect x="420" y="18" width="170" height="60" rx="10" fill="var(--bg)" stroke="var(--line)"/><text x="505.0" y="44.0" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--ink)">复用</text><text x="505.0" y="63.0" text-anchor="middle" font-size="12.5" fill="var(--mut)">挂上新证据</text><text x="632" y="54" text-anchor="middle" font-size="15" fill="var(--clay)" font-weight="700">32 次</text><line x1="355" y1="122" x2="420" y2="124" stroke="var(--clay)" stroke-width="2"  marker-end="url(#ahc)"/><rect x="420" y="94" width="170" height="60" rx="10" fill="var(--bg)" stroke="var(--line)"/><text x="505.0" y="120.0" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--ink)">修订</text><text x="505.0" y="139.0" text-anchor="middle" font-size="12.5" fill="var(--mut)">改行为/情境/边界</text><text x="632" y="130" text-anchor="middle" font-size="15" fill="var(--clay)" font-weight="700">20 次</text><line x1="355" y1="122" x2="420" y2="200" stroke="var(--mut)" stroke-width="2"  marker-end="url(#ah)"/><rect x="420" y="170" width="170" height="60" rx="10" fill="var(--bg)" stroke="var(--line)"/><text x="505.0" y="196.0" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--ink)">新增</text><text x="505.0" y="215.0" text-anchor="middle" font-size="12.5" fill="var(--mut)">没有准则覆盖</text><text x="632" y="206" text-anchor="middle" font-size="15" fill="var(--clay)" font-weight="700">8 次</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="example">
+  <h2><span class="n">4</span>例子：反复重跑测试</h2>
+  <p>同一条准则「在重复操作前先验证相关状态有没有变化」，可以有两种实现：</p><ul><li><b>结构类：</b>加一个执行监控中间件，发现重复重试时拦一下。</li><li><b>引导类：</b>在指令里要求 agent 重试前先检查相关状态。</li></ul><p>附录 F 的配图（Figure 6）里也是这个场景：被改过的回归测试缺了一个 import，agent 却一直重跑。准则写成「重跑前确认被改的回归测试自包含、隔离」，情境是测试搭建或依赖错误，边界是「真正的产品失败仍算测试失败」；对应的结构改动是包一层测试运行器、检测重复失败，引导改动是重跑前先检查 import、helper 和 fixture。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="loop">
+  <h2><span class="n">5</span>每一轮怎么转</h2>
+  <p>一轮的步骤（原文 3.1、3.3 节）：</p><ol><li>用当前 harness 跑训练集（论文叫 held-in）任务，得到轨迹。</li><li>诊断，抽象成准则，更新准则库后冻结。</li><li>每条当前准则去经验记忆里检索最相似的 3 条历史准则，带出它们的证据和历史实现（含评测结果）。</li><li>结构编辑器和引导编辑器从<b>同一个父 harness</b>、同一份冻结准则出发，各出 1 个候选。</li><li>如果两个改动互补且机械上兼容，整合器再出 1 个合并候选；它单独评测，不继承任一部分的分数。</li><li>每个候选在训练集上评测一次，选最好的进下一轮；没有被接受的改进就保留当前 harness。10 轮后返回最终保留的 harness。</li></ol><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="realize">
+  <h2><span class="n">6</span>两种实现</h2>
+  <ul><li><b>结构类（structural）：</b>可执行的机制，包括工具实现、中间件、执行控制、子 agent 配置。基准的评分器、任务定义和底座模型不在可改范围内。</li><li><b>引导类（guidance）：</b>给 agent 的指令和上下文，包括 system prompt、工具描述、可复用 skills、记忆内容。它改变模型被怎样指示，不直接改执行环境。</li></ul><p>论文统计了「一条准则能引出几处改动」（Figure 4）：37.14%–43.75% 的准则至少引出一处具体改动；这些准则平均引出 1.625–1.786 处；引出两处及以上的比例，GPT-5 61.54%、GLM-5 64.29%、MiniMax 50.00%。另外，独立标注者给「准则匹配正确」的改动打的对齐分，高于准则错配和没有准则的对照。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="cases">
+  <h2><span class="n">7</span>论文里的两个真实改动</h2>
+  <p>附录 F.2 给了两个案例（这里是要点，不是原文）：</p><ul><li><b>R16，引导类：</b>任务 sympy__sympy-20438 的 bug 报告里有两个问题，agent 只盯着第一个，第二个从没单独验证；测试环境没有 pytest，管道却返回 exit 0。准则：报告里提到的每个功能都要验证，不能只修主要症状。编辑器在 LongTermMEMORY.md 里加了一条「完整解决 bug 报告」规则：重读报告、列出不同问题、逐条有针对性地验证后再宣布完成。规则里没有任何 SymPy 专属条件。</li><li><b>R12，结构类：</b>任务 matplotlib__matplotlib-23476，三个本地复现检查都过了，但仓库测试在收集阶段就报 AttributeError，外层 shell 管道仍返回 0。准则：在认为任务完成前，先确认测试收集没有错误。编辑器加了工具 validate_test_collection，输入测试路径和框架，返回明确的 collection_success 状态和诊断信息；pytest 下用只收集模式，把发现失败和测试结果分开报。工具里没有 Matplotlib 专属条件。</li></ul><div class="mine"><b>Miko 解读：</b>两个例子都在治同一种病：<b>「看起来通过了」≠「真的验证了」</b>。exit 0 被当成成功，是 coding agent 很常见的坑。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="memory">
+  <h2><span class="n">8</span>分层经验记忆：三层，互相链接</h2>
+  <p>准则把细节抽象掉了，所以要另存它和原始证据、历史实现的关系。记忆分三层，外加两类链接：</p><ul><li><b>证据层：</b>任务描述、结构化交互记录、诊断、轨迹引用。</li><li><b>准则层：</b>行为准则及其修订历史。</li><li><b>实现层：</b>历史改动、改了哪些组件、验证结果、评测记录。</li><li><b>链接：</b>证据↔准则、准则↔实现，都是多对多。评测结果挂在实现上，只记录分数，不断言是哪条准则导致的变化。</li></ul><p>检索方式：用冻结的 all-MiniLM-L6-v2 编码「行为 + 情境 + 边界」拼成的文本，余弦相似度取 Top-3，再沿链接带出证据和历史实现。历史实现只作参考，编辑器必须按当前 harness 和准则范围改写，不能照抄。对照人工相关性判断，Recall@3 = 0.72。</p><p>附录 D 的对照：不复用经验时，20 个有效改动里接受 4 个（20.0%）；只给检索到的准则，21 个接受 6 个（28.6%）；给完整分层记忆（加证据和历史实现），19 个接受 7 个（36.8%）。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="results">
+  <h2><span class="n">9</span>结果：两个基准 × 三个模型</h2>
+  <p>设置（原文 4.1 节和附录 B）：同一模型、同一基准下，四种方法都从同一个单工具 harness 出发（SWE-bench 是 shell，AppWorld 是 execute_code），用相同的任务划分。SWE-bench Verified 500 题按仓库分层切成 150 题训练、350 题测试；AppWorld 180 题，90 题训练（官方 train 全部）、90 题测试（按场景抽样）。RHE 和 AHE 跑 10 轮；ReasoningBank 和 ACE 按各自原本的经验更新流程走。每个最终 harness 冻结后在两个集合上各评 3 次。</p><p>图上 SWE 指 SWE-bench Verified，App 指 AppWorld，「原」是共同初始 harness 的分数。</p><p>下表是「总体」成功率（%，3 次评测的均值；标准差见原文 Table 1，大多在 0.3–1.3 之间）：</p><div class="scroll"><table class="stack"><thead><tr><th>基准</th><th>模型</th><th>初始</th><th>AHE</th><th>ReasoningBank</th><th>ACE</th><th>RHE</th></tr></thead><tbody><tr><td>SWE-V</td><td>GLM-5</td><td>72.13</td><td>72.33</td><td>72.13</td><td>72.27</td><td><b>76.73</b></td></tr><tr><td>SWE-V</td><td>GPT-5</td><td>61.40</td><td>65.00</td><td>65.00</td><td>65.53</td><td><b>68.67</b></td></tr><tr><td>SWE-V</td><td>MiniMax-M2.5</td><td>73.20</td><td>74.00</td><td>73.27</td><td>73.40</td><td><b>75.80</b></td></tr><tr><td>AppWorld</td><td>GLM-5</td><td>75.00</td><td>88.33</td><td>89.63</td><td>83.15</td><td><b>92.22</b></td></tr><tr><td>AppWorld</td><td>GPT-5</td><td>89.44</td><td>91.67</td><td>90.00</td><td>90.93</td><td><b>93.52</b></td></tr><tr><td>AppWorld</td><td>MiniMax-M2.5</td><td>53.15</td><td>59.81</td><td>61.30</td><td>58.33</td><td><b>63.52</b></td></tr></tbody></table></div><p>RHE 在 6 组里都给出最大的总体提升。注意 SWE-bench 上的差距多数在 2–4 个点，AppWorld 上 GLM-5 的 ReasoningBank（89.63）也很接近 RHE（92.22）。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="compare">
+  <h2><span class="n">10</span>对比别人，也对比人写的</h2>
+  <p>三个对比方法：<b>AHE</b> 也是迭代改 harness（用可观测性证据改 prompt、工具、中间件、长期记忆）；<b>ReasoningBank</b> 从成功和失败轨迹里提炼推理策略、检索进指令；<b>ACE</b> 通过生成、反思、整理维护结构化的「上下文 playbook」。</p><p>Figure 1 还放了三个人写的 harness（OpenCode、Mini-SWE-Agent、OpenHands）在 SWE-bench Verified 上的实测分（灰柱）。从一个 bash 工具起步进化出来的 RHE harness，和最好的人写 harness 基本持平或略高：GPT-5 68.67 对 OpenCode 68.50；GLM-5 76.73 对 OpenHands 76.50；MiniMax 75.80 对 OpenCode 75.50。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>图里的 +11.8%、+6.4% 是<b>相对</b>提升，换成百分点是 +7.27、+4.60。人写 harness 的分数也是作者在自己环境里测的，不是各项目官方榜单。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="dynamics">
+  <h2><span class="n">11</span>进化曲线</h2>
+  <p>Figure 3 跟踪 MiniMax-M2.5 在 SWE-bench 训练集上的 10 轮。两条线都从 71.33% 出发：RHE 第 4 轮到 77.33%，AHE 第 5 轮到 75.33%，之后都没再超过。图上标出了 RHE 的四次关键改进：</p><ol><li>针对失败的验证：要验证报告的那个失败，相关测试通过不够 → 加「验证发现」工具。</li><li>安全的状态修改：改集合或共享状态时保持遍历正确 → 运行时安全提示写进记忆。</li><li>超越测试的诊断：测试通过但任务仍失败时，去查运行时和集成 → 差异排查提示写进记忆。</li><li>保留上下文的配置：配置执行环境时保留继承的默认值 → 加环境校验工具。</li></ol><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>虚线上下跳 2–3 个点很正常，第 9 轮 RHE 候选也冲到过 76.7%。单轮的高分里有评测噪声，所以作者对每个最终 harness 重新评 3 次。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="ablation">
+  <h2><span class="n">12</span>拆开看：每一层各加多少</h2>
+  <p>消融都在 MiniMax-M2.5 + SWE-bench Verified 上做，每个条件独立跑 3 次进化。</p><ul><li><b>只看轨迹直接改</b>（无准则、无记忆，允许最多 3 次自我修正）：总体 73.91%，最佳轮中位数第 7 轮。</li><li><b>RHE 不带记忆</b>（每轮清空经验）：75.31%，第 6 轮。</li><li><b>完整 RHE</b>：75.82%，第 4 轮。</li></ul><p>2×2 析因实验：准则只写「行为」或写全「行为 + 情境 + 边界」；记忆平铺检索或分层检索。写全准则加 0.82–0.89 个点；分层记忆比平铺多 0.95–1.02 个点。完整组合 26 个生成改动里有 7 个被接受（26.9%），最简组合 34 个里只有 4 个（11.8%）。</p><p>实现空间：只允许引导类 74.47%，只允许结构类 75.20%，两类都允许 75.82%。</p><div class="mine"><b>Miko 重绘：</b><svg viewBox="0 0 680 190" role="img" aria-label="Miko 重绘：消融实验的总成功率。初始 harness 73.20，只看轨迹直接改 73.91，加上行为准则 75.31，再加经验记忆 75.82；MiniMax-M2.5，SWE-bench Verified" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><text x="200" y="33.68" text-anchor="end" font-size="14" fill="var(--ink)">初始 harness</text><rect x="210" y="16" width="66.5" height="26" rx="5" fill="var(--mut)" opacity="0.55"/><text x="284.5" y="33.68" font-size="14" font-weight="700" fill="var(--ink)">73.2%</text><text x="200" y="73.68" text-anchor="end" font-size="14" fill="var(--ink)">轨迹直接改</text><rect x="210" y="56" width="133.9" height="26" rx="5" fill="var(--mut)" opacity="0.55"/><text x="351.9" y="73.68" font-size="14" font-weight="700" fill="var(--ink)">73.91%</text><text x="413.9" y="73.68" font-size="12.5" fill="var(--mut)">最佳轮 7</text><text x="200" y="113.68" text-anchor="end" font-size="14" fill="var(--ink)">+ 行为准则</text><rect x="210" y="96" width="267.0" height="26" rx="5" fill="var(--mut)" opacity="0.55"/><text x="485.0" y="113.68" font-size="14" font-weight="700" fill="var(--ink)">75.31%</text><text x="547.0" y="113.68" font-size="12.5" fill="var(--mut)">最佳轮 6</text><text x="200" y="153.68" text-anchor="end" font-size="14" fill="var(--ink)">+ 经验记忆（完整 RHE）</text><rect x="210" y="136" width="315.4" height="26" rx="5" fill="var(--clay)" opacity="1"/><text x="533.4" y="153.68" font-size="14" font-weight="700" fill="var(--ink)">75.82%</text><text x="595.4" y="153.68" font-size="12.5" fill="var(--mut)">最佳轮 4</text></svg>每一层的增量都在 1 个点上下，三次运行的标准差在 0.04–0.7 之间。方向一致，但幅度不大。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="transfer">
+  <h2><span class="n">13</span>跨环境迁移：要挑着搬</h2>
+  <p>在 SWE-bench Verified 上进化 10 轮攒下 40 条准则。迁移时只搬准则，不搬源任务的解法、轨迹、改动和代码。人按预先定好的标准挑 6 条，另一个 MiniMax-M2.5 当裁判、用固定提示挑 8 条，两种选择都在看 AppWorld 测试结果之前定下。导入的准则只是初始化 AppWorld 的准则库，进化中还可以被新证据确认、修订或停用。</p><ul><li>不搬（只在 AppWorld 本地进化）：测试 60.49%，总体 63.64%。</li><li>人挑 6 条：61.60%，64.44%。</li><li>LLM 挑 8 条：61.11%，64.07%。</li><li>全搬 40 条：59.26%，61.79%，<b>比不搬还差</b>。</li></ul><p>不进化、只用挑出来的准则改一次初始 harness：测试集从 49.63% 到 53.33%；随机 8 条准则 50.00%，8 条通用行为指南 51.11%。另外从 SWE-bench Verified 迁到 SWE-Bench Pro（源和目标仓库不重叠），进化 10 轮后测试 56.25%，不导入是 55.00%。</p><p>三位 CS 博士给 40 条准则按四个维度打 1–5 分：全部 40 条平均 3.04，人挑的 4.14，LLM 挑的 4.05；标注一致性 Krippendorff α 宏平均 0.71。人和 LLM 挑的有 5 条重合。</p><div class="mine"><b>Miko 重绘：</b><svg viewBox="0 0 680 190" role="img" aria-label="Miko 重绘：从 SWE-bench Verified 把准则迁移到 AppWorld 后的总成功率。全搬 40 条 61.79，不搬 63.64，LLM 挑 8 条 64.07，人挑 6 条 64.44" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><text x="200" y="33.68" text-anchor="end" font-size="14" fill="var(--ink)">全搬 40 条</text><rect x="210" y="16" width="104.3" height="26" rx="5" fill="var(--mut)" opacity="0.55"/><text x="322.3" y="33.68" font-size="14" font-weight="700" fill="var(--ink)">61.79%</text><text x="384.3" y="33.68" font-size="12.5" fill="var(--mut)">反而变差</text><text x="200" y="73.68" text-anchor="end" font-size="14" fill="var(--ink)">不搬，只在本地进化</text><rect x="210" y="56" width="253.9" height="26" rx="5" fill="var(--mut)" opacity="0.55"/><text x="471.9" y="73.68" font-size="14" font-weight="700" fill="var(--ink)">63.64%</text><text x="200" y="113.68" text-anchor="end" font-size="14" fill="var(--ink)">LLM 挑 8 条</text><rect x="210" y="96" width="288.6" height="26" rx="5" fill="var(--clay)" opacity="1"/><text x="506.6" y="113.68" font-size="14" font-weight="700" fill="var(--ink)">64.07%</text><text x="200" y="153.68" text-anchor="end" font-size="14" fill="var(--ink)">人挑 6 条</text><rect x="210" y="136" width="318.6" height="26" rx="5" fill="var(--clay)" opacity="1"/><text x="536.6" y="153.68" font-size="14" font-weight="700" fill="var(--ink)">64.44%</text></svg>结论是「挑着搬」有点用，「全搬」有害。差距也不大，挑选本身还要人或另一个模型来判断适用性。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="cost">
+  <h2><span class="n">14</span>花多少 token</h2>
+  <p>附录 D.7（MiniMax-M2.5，SWE-bench Verified，10 轮）：</p><ul><li><b>进化过程本身</b>（诊断、建准则、编辑、整合）：RHE 约 657 万 token，AHE 约 3218 万。建准则只占 RHE 进化过程的 3.2%。</li><li><b>候选评测</b>占大头：RHE 约 25.65 亿，AHE 约 23.45 亿。</li><li><b>总量</b>：RHE 约 25.72 亿，AHE 约 23.77 亿，RHE 多约 8%。</li><li>两边都卡在 24 亿 token 上限时：RHE 跑了 9 轮，测试集 74.95%；AHE 跑满 10 轮，73.05%（各只跑一次进化）。</li><li>RHE 一次完整运行 15 小时 20 分，平均每轮约 92 分钟。部署时每题 token，RHE 也比 AHE 略少（训练集约 104 万对 109 万）。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="ethics">
+  <h2><span class="n">15</span>作者的提醒</h2>
+  <p>论文的伦理声明：RHE 会改 agent 的 prompt、记忆、工具和中间件，所以进化出的 harness 即使基准分更高，也可能带来意外行为。实验只在基准环境里做，不证明生产环境安全。涉及敏感代码或数据时，要保护存下来的执行证据，生成的 harness 改动上线前要经过沙箱评测和人工审查。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mine-flow">
+  <h2><span class="n">16</span>Miko 解读：像团队写复盘规范</h2>
+  <p>这篇论文做的事，和一个好团队处理线上事故很像：出了事故不直接打补丁了事，而是先写一条规范（做什么、什么时候适用、例外是什么），再决定这条规范用 lint、模板还是文档去落实。下次事故来了，先翻规范库：已有的就补充案例，有漏洞就修订，真没有才新增。</p><p>RHE 把这套流程交给了 agent 自己：诊断是复盘，准则是规范，结构类和引导类编辑是不同的落地手段，分层记忆是规范库加案例库。</p><div class="mine"><b>Miko 解读：</b>它和「把失败写进 prompt」的区别在于：prompt 只是落地手段之一。把「行为要求」单独存下来，才能换手段、换环境、换模型后继续复用。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mine-infra">
+  <h2><span class="n">17</span>Miko：对 agent 基建</h2>
+  <ul><li><b>失败日志先抽成准则库：</b>agent 出错时，记录「应该怎么做 + 何时适用 + 边界 + 证据链接」，而不是直接往 system prompt 里追加一句。</li><li><b>准则必须带边界：</b>论文里写全情境和边界的准则比只写行为的高约 0.85 个点；没有边界的规则很容易把正常情况也管住。</li><li><b>记忆存链接，不只存摘要：</b>证据—准则—实现三层链接，让以后能回头核对这条规则当初为什么成立。做对话存储和上下文管理时，「可追溯」也是同一个要求。</li><li><b>跨项目只搬准则，而且先挑：</b>全搬 40 条反而变差。共享规则库需要一个「适用性筛选」步骤。</li><li><b>验证类规则价值最高：</b>论文的案例几乎都在治「看起来过了 ≠ 真过了」，这类规则最值得先沉淀。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="doubts">
+  <h2><span class="n">18</span>存疑点</h2>
+  <ul><li><b>提升幅度有限：</b>SWE-bench 上 MiniMax 只 +2.6 个点，几个对比方法之间常常只差 1–3 个点。</li><li><b>样本少：</b>主表是同一个 harness 评 3 次，消融和迁移是 3 次独立进化；作者在附录 A 自己写明「三次运行本身不足以证明统计显著」。</li><li><b>消融只在一个模型上：</b>2×2 析因、实现空间、迁移都只用 MiniMax-M2.5。</li><li><b>成本更高：</b>10 轮总 token 比 AHE 多约 8%；同预算对比只各跑了一次进化。</li><li><b>全是作者自测：</b>包括人写 harness 的分数和 Recall@3 的人工标注，外部还没有复现。</li><li><b>迁移靠挑选：</b>效果依赖人或另一个模型判断适用性，这一步本身就是新的成本和误差来源。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="howto">
+  <h2>怎么用这篇</h2>
+  <ul><li><b>先写准则：</b>agent 失败后，先写「应该怎么做」，再谈怎么改。</li><li><b>写清边界：</b>每条准则带上适用情境和例外。</li><li><b>一条多实现：</b>同一条准则同时试工具类和提示类改动，交给评测挑。</li><li><b>记忆留链接：</b>证据、准则、实现三层互相能查到。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://arxiv.org/abs/2612.33053">From Failures to Evolution: Behavioral Rubrics for Self-Evolving Agent Harnesses</a>，Ruishan Fang、Xin Ye、Huaisheng Zhu、Bowen Ding、Jingang Wang、Zhengyu Chen、Tao Lin，arXiv:2612.33053v1，2026-12-20。原图版权归作者，这里只作引用并注明出处。逐节中文详解见 这里。标「Miko 解读」「Miko 重绘」「Miko 示意」的是我们自己的理解和重画。</p>
+</footer>
+</div>
+</body>
+</html>

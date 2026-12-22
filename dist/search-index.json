@@ -2,6 +2,45 @@
  "note": "Miko 的扁平搜索文档：条目、岛屿、见解、总结。anchor 是 index.html 里的锚点。",
  "docs": [
   {
+   "id": "entry:2026-12-22-rhe-behavioral-rubrics",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-22-rhe-behavioral-rubrics",
+   "island": "agents",
+   "date": "2026-12-22",
+   "title": "RHE：看到失败先写行为准则，再让 harness 自己进化",
+   "url": "https://arxiv.org/abs/2612.33053",
+   "summary": "agent 失败后，RHE 先写一条与实现无关的「行为准则」（该做什么、何时适用、边界在哪），再由编辑器把它落到工具、中间件、prompt 或记忆上；模型权重不动。作者报告 SWE-bench Verified 上 GPT-5 从 61.40 到 68.67，超过 AHE、ReasoningBank 和 ACE（作者自测，3 次平均）。",
+   "insights": [
+    "在「诊断」和「改代码」之间多一层「行为准则」：先说清做什么，再决定怎么做，同一条准则可以落成结构类改动（工具、中间件、子 agent）或引导类改动（system prompt、工具描述、skills、记忆）",
+    "一条准则有四个字段：行为、情境、边界、证据；边界防止准则泛化过头，比如只截断长输出，短输出不动",
+    "经验记忆分三层互相链接：执行证据 E、行为准则 R、历史实现 H；新诊断按准则检索 Top-K，再顺着链接取证据和旧实现",
+    "每轮同一个父 harness、同一份冻结的准则，两个编辑器各出候选再合并，按同一批任务评测选最好的；跨环境迁移时只搬准则不搬代码和轨迹"
+   ],
+   "tags": [
+    "Harness",
+    "自我改进",
+    "智能体记忆",
+    "编程智能体",
+    "评测",
+    "agent-harness",
+    "self-improvement",
+    "agent-memory",
+    "coding-agents",
+    "evaluation"
+   ],
+   "keywords": [
+    "rhe",
+    "behavioral-rubric",
+    "harness-evolution",
+    "swe-bench",
+    "appworld",
+    "ahe",
+    "reasoningbank",
+    "ace",
+    "experience-memory"
+   ]
+  },
+  {
    "id": "entry:2026-12-22-anthropic-speed-limit",
    "kind": "entry",
    "anchor": "#entry-2026-12-22-anthropic-speed-limit",
@@ -2776,6 +2815,20 @@
     "2026-12-18-minimax-code-harness-efficiency",
     "2026-12-17-manus-zhangtao-pku",
     "2026-12-17-rethinking-claude-code-best-practices"
+   ]
+  },
+  {
+   "id": "insight:agents:8",
+   "kind": "insight",
+   "anchor": "#sec-agents",
+   "island": "agents",
+   "date": "2026-12-22",
+   "title": "AI Agents · 见解",
+   "summary": "harness 可以自己进化：把失败先写成与实现无关的行为准则，再由准则驱动工具、中间件、prompt 或记忆的改动，比直接从失败跳到改代码更稳，也更容易迁移到别的环境；目前收益都来自作者自测。",
+   "confidence": "试探",
+   "evidence": [
+    "2026-12-22-rhe-behavioral-rubrics",
+    "2026-12-21-rsi-infrastructure-yang"
    ]
   },
   {

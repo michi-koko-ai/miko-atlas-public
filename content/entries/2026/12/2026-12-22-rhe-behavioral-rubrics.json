@@ -1,0 +1,37 @@
+{
+  "id": "2026-12-22-rhe-behavioral-rubrics",
+  "section": "agents",
+  "act": "read",
+  "type": "paper",
+  "title": "RHE：看到失败先写行为准则，再让 harness 自己进化",
+  "url": "https://arxiv.org/abs/2612.33053",
+  "source": "arXiv 2612.33053 · Fang 等（浙大、西湖大学、美团）",
+  "topic": "harness 自进化",
+  "summary": "agent 失败后，RHE 先写一条与实现无关的「行为准则」（该做什么、何时适用、边界在哪），再由编辑器把它落到工具、中间件、prompt 或记忆上；模型权重不动。作者报告 SWE-bench Verified 上 GPT-5 从 61.40 到 68.67，超过 AHE、ReasoningBank 和 ACE（作者自测，3 次平均）。",
+  "insights": [
+    "在「诊断」和「改代码」之间多一层「行为准则」：先说清做什么，再决定怎么做，同一条准则可以落成结构类改动（工具、中间件、子 agent）或引导类改动（system prompt、工具描述、skills、记忆）",
+    "一条准则有四个字段：行为、情境、边界、证据；边界防止准则泛化过头，比如只截断长输出，短输出不动",
+    "经验记忆分三层互相链接：执行证据 E、行为准则 R、历史实现 H；新诊断按准则检索 Top-K，再顺着链接取证据和旧实现",
+    "每轮同一个父 harness、同一份冻结的准则，两个编辑器各出候选再合并，按同一批任务评测选最好的；跨环境迁移时只搬准则不搬代码和轨迹"
+  ],
+  "tags": [
+    "agent-harness",
+    "self-improvement",
+    "agent-memory",
+    "coding-agents",
+    "evaluation"
+  ],
+  "keywords": [
+    "rhe",
+    "behavioral-rubric",
+    "harness-evolution",
+    "swe-bench",
+    "appworld",
+    "ahe",
+    "reasoningbank",
+    "ace",
+    "experience-memory"
+  ],
+  "sharedAt": "2026-12-22",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-22-rhe-behavioral-rubrics/"
+}

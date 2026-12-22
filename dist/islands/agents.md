@@ -15,6 +15,7 @@
 - [试探 · 2026-12-16] 长时间、能并行探索的任务上，几个各有新上下文、共享记忆的 agent 一起干，可能比单 agent 走得更远；目前只有作者自己的单次实验，成本也没算。（依据：Swarm Harnesses、Evidence from scaling agents at Anthropic）
 - [有把握 · 2026-12-17] 薄 harness 加单 agent 的路线又多一个实例：Manus 从第一版就不用固定流程，换更强的模型就能直接变强；数字来自讲者自述。（依据：北大创投课：AI时代的产品创新、Unhobbling agent harnesses、Why Your Multi-Agent System Loses to a Single Agent?）
 - [有把握 · 2026-12-18] 薄 harness 的具体形状越来越清楚：少量原子工具加一个能跑代码的 runtime，常驻上下文只放目录和索引，详情按需取，压缩放到后台。同一模型换这样的 harness，主要省的是成本和交接次数。（依据：The emerging computer architecture of intelligence、MiniMax Code: Harness Engineering for Agent Efficiency、北大创投课：AI时代的产品创新、Rethinking Claude Code best practices）
+- [试探 · 2026-12-22] harness 可以自己进化：把失败先写成与实现无关的行为准则，再由准则驱动工具、中间件、prompt 或记忆的改动，比直接从失败跳到改代码更稳，也更容易迁移到别的环境；目前收益都来自作者自测。（依据：RHE：看到失败先写行为准则，再让 harness 自己进化、RSI 为什么应当被视作基础建设？）
 
 ## 学习路径
 - 入门：[Google × Kaggle AI Agents Intensive：五篇智能体白皮书](https://blog.google/technology/developers/ai-agents-intensive-recap/) — 从智能体是什么一路讲到上线，最好的全景
@@ -33,9 +34,12 @@
 - 无人值守的软件工厂能不能成立？
 
 ## 标签
-Harness（14）、多智能体（11）、编程智能体（9）、主动式智能体（8）、上下文工程（7）、智能体记忆（6）、评测（5）、安全与权限（5）、智能体架构（5）、Agent 基础设施（5）、MCP 与工具（4）、学习路线与综述（4）、可观测性（4）、成本（4）、编排与长任务（3）、企业智能体（3）、人在回路（3）、自我改进（2）、AI 产品与发布（2）、模型路由（2）、提示缓存（2）、提示词（1）、注意力与打扰（1）、上下文压缩（1）、AI 与经济（1）、代码审查与验证（1）、KV 缓存（1）、人与 AI 协作（1）
+Harness（15）、多智能体（11）、编程智能体（10）、主动式智能体（8）、智能体记忆（7）、上下文工程（7）、评测（6）、安全与权限（5）、智能体架构（5）、Agent 基础设施（5）、MCP 与工具（4）、学习路线与综述（4）、可观测性（4）、成本（4）、自我改进（3）、编排与长任务（3）、企业智能体（3）、人在回路（3）、AI 产品与发布（2）、模型路由（2）、提示缓存（2）、提示词（1）、注意力与打扰（1）、上下文压缩（1）、AI 与经济（1）、代码审查与验证（1）、KV 缓存（1）、人与 AI 协作（1）
 
-## 条目（37）
+## 条目（38）
+- [RHE：看到失败先写行为准则，再让 harness 自己进化](https://arxiv.org/abs/2612.33053) — agent 失败后，RHE 先写一条与实现无关的「行为准则」（该做什么、何时适用、边界在哪），再由编辑器把它落到工具、中间件、prompt 或记忆上；模型权重不动。作者报告 SWE-bench Verified 上 GPT-5 从 61.40 到 68.67，超过 AHE、ReasoningBank 和 ACE（作者自测，3 次平均）。（论文 · 2026-12-22）
+  - 收获：在「诊断」和「改代码」之间多一层「行为准则」：先说清做什么，再决定怎么做，同一条准则可以落成结构类改动（工具、中间件、子 agent）或引导类改动（system prompt、工具描述、skills、记忆）；一条准则有四个字段：行为、情境、边界、证据；边界防止准则泛化过头，比如只截断长输出，短输出不动；经验记忆分三层互相链接：执行证据 E、行为准则 R、历史实现 H；新诊断按准则检索 Top-K，再顺着链接取证据和旧实现；每轮同一个父 harness、同一份冻结的准则，两个编辑器各出候选再合并，按同一批任务评测选最好的；跨环境迁移时只搬准则不搬代码和轨迹
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-22-rhe-behavioral-rubrics/
 - [从 CLI 回到 MCP：今天我们该如何为 Agent 设计工具](https://x.com/yan5xu/status/2134976432480944478) — yan5xu 认为 CLI 和 MCP 不是二选一：早期 MCP 难用，是因为把裸接口和原始 JSON 直接丢给模型，少了一层 App。好的 Agent 工具做三件事：做（按意图打包的动作，结果尾部带 hint）、存（保真底账，分层给状态）、推（状态翻转时才叫醒 Agent）；Harness 做薄，沙盒按需挂载。文中数字是作者转述，未核对。（X 帖子 · 2026-12-21）
   - 收获：早期 MCP 的两难：中途增删工具会让 KV 缓存失效，为保缓存又把几十上百个 schema 全塞进开头，吃掉上下文、分散注意力；做：工具按意图打包动作，返回值尾部带动态 hint，踩到边界才出现，比写在系统提示里的规则更贴近当前决策；存：Record System 分三层给状态，HEAD 是现在能做什么，目录和摘要在中间，原始底账按需下钻；推：工具内部静默记账，只在越界或恢复的那一刻推一次自带因果的事件给 Agent，常态不花 token
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-yan5xu-cli-to-mcp-tools/

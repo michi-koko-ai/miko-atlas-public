@@ -86,5 +86,15 @@
       "2026-12-17-manus-zhangtao-pku",
       "2026-12-17-rethinking-claude-code-best-practices"
     ]
+  },
+  {
+    "date": "2026-12-22",
+    "text": "harness 可以自己进化：把失败先写成与实现无关的行为准则，再由准则驱动工具、中间件、prompt 或记忆的改动，比直接从失败跳到改代码更稳，也更容易迁移到别的环境；目前收益都来自作者自测。",
+    "confidence": "试探",
+    "status": "新提出",
+    "evidence": [
+      "2026-12-22-rhe-behavioral-rubrics",
+      "2026-12-21-rsi-infrastructure-yang"
+    ]
   }
 ]
