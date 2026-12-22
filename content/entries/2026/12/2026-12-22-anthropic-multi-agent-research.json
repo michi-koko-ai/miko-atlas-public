@@ -1,0 +1,37 @@
+{
+  "id": "2026-12-22-anthropic-multi-agent-research",
+  "section": "agents",
+  "act": "read",
+  "type": "blog",
+  "title": "Anthropic 怎么搭多智能体研究系统：一个主 agent 拆题，一群子 agent 并行搜",
+  "url": "https://www.anthropic.com/research/multi-agent-research-system",
+  "source": "Anthropic Engineering · 2025-06-13",
+  "topic": "多智能体编排",
+  "summary": "Claude 的 Research 功能用编排者-工作者结构：主 agent 拆题并派活，子 agent 在各自独立的上下文里并行搜索，只把要点交回，最后由引用 agent 标出处。Anthropic 自己的评测里多智能体比单 agent 高 90.2%，但 token 用量能解释约 80% 的表现差异，成本约是聊天的 15 倍；这些数字都是内部评测，没有和同等预算的单 agent 比。",
+  "insights": [
+    "多智能体的收益主要是「多花 token」：并行子 agent 让总上下文变大，所以只适合价值高、能拆成多个独立方向、信息超出一个上下文窗口的问题",
+    "共享上下文多、彼此依赖强的任务（比如大部分写代码）暂时不适合多智能体，子 agent 之间很难实时协调",
+    "委派要写清四件事：目标、输出格式、工具和来源、任务边界；写得太短会让几个子 agent 重复查同一件事",
+    "按问题难度配投入：简单事实 1 个 agent 3–10 次调用，复杂研究 10 个以上子 agent；工具描述也能让 agent 自己改，完成时间降约 40%",
+    "生产难点是有状态的长任务：出错要能从断点恢复，部署用彩虹发布，评测先从约 20 个真实问题起步，用 LLM 评委按事实、引用、完整、来源、工具效率打分"
+  ],
+  "tags": [
+    "multi-agent",
+    "orchestration",
+    "agent-architecture",
+    "cost",
+    "evaluation"
+  ],
+  "keywords": [
+    "anthropic",
+    "claude-research",
+    "orchestrator-worker",
+    "subagents",
+    "parallel-search",
+    "llm-as-judge",
+    "token-budget",
+    "citations"
+  ],
+  "sharedAt": "2026-12-22",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-22-anthropic-multi-agent-research/"
+}

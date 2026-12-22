@@ -96,5 +96,16 @@
       "2026-12-22-rhe-behavioral-rubrics",
       "2026-12-21-rsi-infrastructure-yang"
     ]
+  },
+  {
+    "date": "2026-12-22",
+    "text": "多智能体的适用面更清楚了：Anthropic 的研究系统说明，真正并行、能拆成独立方向、信息超出一个上下文的问题才值得拆，收益主要来自多花 token（约 15 倍成本）；共享上下文多的任务（比如写代码）仍然更适合单 agent。",
+    "confidence": "有把握",
+    "status": "被加强",
+    "evidence": [
+      "2026-12-22-anthropic-multi-agent-research",
+      "2026-12-14-mas-loses-to-single-agent",
+      "2026-12-14-mas-vs-single-agent-research"
+    ]
   }
 ]

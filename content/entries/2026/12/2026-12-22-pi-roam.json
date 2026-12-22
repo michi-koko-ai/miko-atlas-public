@@ -1,0 +1,36 @@
+{
+  "id": "2026-12-22-pi-roam",
+  "section": "agents",
+  "act": "read",
+  "type": "link",
+  "title": "Pi Roam：把 Pi 搬出终端，变成一起造软件的地方",
+  "url": "https://pi.dev/roam",
+  "source": "Earendil · pi.dev 产品页（无作者和日期）",
+  "topic": "多人 agent 应用",
+  "summary": "Pi Roam 把 Pi CLI 搬出终端，做成一个共享空间：一句话让 agent 现做一个应用，大家按角色一起用，agent 自己也是 Editor；它跑在桌面或常开的服务器上，任何浏览器都能打开。页面把多人 agent 应用的三件难事归为 harness、共享状态和权限，并把它们做成现成的基础组件。",
+  "insights": [
+    "应用是对话的产物：在 Home 里说一句需求，Pi 现做出邮件、日历、字形编辑器或小游戏，大家在里面评论、批准、提下一个要求，软件不再一次写完",
+    "agent 和人在同一张角色表上：Admin、Editor、Participant、Viewer，Pi 也只是 Editor，每个人看到按自己角色定制的视图",
+    "多人 agent 应用的三件难事是 harness、共享状态和权限；Pi Roam 把这三样做成平台的基础组件，让每个应用不用自己再写",
+    "一台机器、处处接着用：应用跑在自己的桌面或服务器上，通过自建隧道或付费的 Radius 从任何浏览器接着上次继续；目前是 Alpha，开源",
+    "页面没说的：Pi 当 Editor 能否替人发邮件、共享状态怎么同步和解决冲突、用哪些模型、常开服务器暴露在公网的安全"
+  ],
+  "tags": [
+    "ai-products",
+    "human-ai-collaboration",
+    "agent-harness",
+    "agent-infrastructure"
+  ],
+  "keywords": [
+    "pi",
+    "pi-roam",
+    "earendil",
+    "shared-state",
+    "permissions",
+    "roles",
+    "multiplayer",
+    "radius"
+  ],
+  "sharedAt": "2026-12-22",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-22-pi-roam/"
+}

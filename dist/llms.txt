@@ -4,7 +4,7 @@
 
 作者：Snowan
 更新于：2026-12-22
-条目总数：88
+条目总数：90
 
 ## 如何读取
 - 全部数据（JSON）：同目录 entries.json，或页面内 <script type="application/json" id="miko-data">
@@ -64,7 +64,7 @@
   - Persistent reasoning（OpenAI API 指南） #entry-2026-12-12-openai-persistent-reasoning
 
 ## 标签
-多智能体（multi-agent，15）、编程智能体（coding-agents，19）、主动式智能体（proactive-agents，11）、智能体架构（agent-architecture，5）、Harness（agent-harness，19）、Agent 基础设施（agent-infrastructure，5）、企业智能体（enterprise-agents，4）、MCP 与工具（mcp，4）、编排与长任务（orchestration，5）、可观测性（observability，5）、智能体记忆（agent-memory，17）、上下文工程（context-engineering，14）、上下文压缩（context-compaction，3）、自我改进（self-improvement，8）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，3）、推理服务（inference，6）、模型路由（model-routing，3）、成本（cost，6）、评测（evaluation，17）、失败分析（failure-analysis，4）、安全与权限（security，12）、AI 安全与对齐（ai-safety，6）、RL 环境（rl-environments，5）、代码审查与验证（code-review，5）、人在回路（human-in-the-loop，6）、注意力与打扰（attention，4）、人与 AI 协作（human-ai-collaboration，9）、提示词（prompting，2）、大模型（llm，4）、AI 与经济（ai-economics，5）、学习路线与综述（learning-path，10）、AI 产品与发布（ai-products，5）、可复现（reproducibility，1）
+多智能体（multi-agent，16）、编程智能体（coding-agents，19）、主动式智能体（proactive-agents，11）、智能体架构（agent-architecture，6）、Harness（agent-harness，20）、Agent 基础设施（agent-infrastructure，6）、企业智能体（enterprise-agents，4）、MCP 与工具（mcp，4）、编排与长任务（orchestration，6）、可观测性（observability，5）、智能体记忆（agent-memory，17）、上下文工程（context-engineering，14）、上下文压缩（context-compaction，3）、自我改进（self-improvement，8）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，3）、推理服务（inference，6）、模型路由（model-routing，3）、成本（cost，7）、评测（evaluation，18）、失败分析（failure-analysis，4）、安全与权限（security，12）、AI 安全与对齐（ai-safety，6）、RL 环境（rl-environments，5）、代码审查与验证（code-review，5）、人在回路（human-in-the-loop，6）、注意力与打扰（attention，4）、人与 AI 协作（human-ai-collaboration，10）、提示词（prompting，2）、大模型（llm，4）、AI 与经济（ai-economics，5）、学习路线与综述（learning-path，10）、AI 产品与发布（ai-products，6）、可复现（reproducibility，1）
 
 ## 总结
 - 日报 2026 年 12 月 21 日：这一天：评测说了算，工具和软件都在变薄
@@ -142,8 +142,8 @@
 54. 2026-12-21 评测与安全：对齐 Claude：怎么训，怎么测；只看轨迹不够：用 Harbor 在沙箱里评 agent；Harbor｜Agent 沙箱评估
 55. 2026-12-21 人机交互：Software Singularity：造软件比计划软件还快
 56. 2026-12-21 AI 推理：温度为零，答案为什么还会变？
-57. 2026-12-22 评测与安全：给 AI 自我改进限速：14 天等待期试点
-58. 2026-12-22 AI Agents：RHE：看到失败先写行为准则，再让 harness 自己进化
+57. 2026-12-22 AI Agents：Anthropic 怎么搭多智能体研究系统：一个主 agent 拆题，一群子 agent 并行搜；Pi Roam：把 Pi 搬出终端，变成一起造软件的地方；RHE：看到失败先写行为准则，再让 harness 自己进化
+58. 2026-12-22 评测与安全：给 AI 自我改进限速：14 天等待期试点
 
 ## 岛屿与条目
 
@@ -208,9 +208,16 @@
 - 见解（有把握，2026-12-17）：薄 harness 加单 agent 的路线又多一个实例：Manus 从第一版就不用固定流程，换更强的模型就能直接变强；数字来自讲者自述。
 - 见解（有把握，2026-12-18）：薄 harness 的具体形状越来越清楚：少量原子工具加一个能跑代码的 runtime，常驻上下文只放目录和索引，详情按需取，压缩放到后台。同一模型换这样的 harness，主要省的是成本和交接次数。
 - 见解（试探，2026-12-22）：harness 可以自己进化：把失败先写成与实现无关的行为准则，再由准则驱动工具、中间件、prompt 或记忆的改动，比直接从失败跳到改代码更稳，也更容易迁移到别的环境；目前收益都来自作者自测。
+- 见解（有把握，2026-12-22）：多智能体的适用面更清楚了：Anthropic 的研究系统说明，真正并行、能拆成独立方向、信息超出一个上下文的问题才值得拆，收益主要来自多花 token（约 15 倍成本）；共享上下文多的任务（比如写代码）仍然更适合单 agent。
 - [RHE：看到失败先写行为准则，再让 harness 自己进化](https://arxiv.org/abs/2612.33053) — agent 失败后，RHE 先写一条与实现无关的「行为准则」（该做什么、何时适用、边界在哪），再由编辑器把它落到工具、中间件、prompt 或记忆上；模型权重不动。作者报告 SWE-bench Verified 上 GPT-5 从 61.40 到 68.67，超过 AHE、ReasoningBank 和 ACE（作者自测，3 次平均）。（阅读 · 论文 · arXiv 2612.33053 · Fang 等（浙大、西湖大学、美团） · 分享于 2026-12-22） #entry-2026-12-22-rhe-behavioral-rubrics
   - 收获：在「诊断」和「改代码」之间多一层「行为准则」：先说清做什么，再决定怎么做，同一条准则可以落成结构类改动（工具、中间件、子 agent）或引导类改动（system prompt、工具描述、skills、记忆）；一条准则有四个字段：行为、情境、边界、证据；边界防止准则泛化过头，比如只截断长输出，短输出不动；经验记忆分三层互相链接：执行证据 E、行为准则 R、历史实现 H；新诊断按准则检索 Top-K，再顺着链接取证据和旧实现；每轮同一个父 harness、同一份冻结的准则，两个编辑器各出候选再合并，按同一批任务评测选最好的；跨环境迁移时只搬准则不搬代码和轨迹
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-22-rhe-behavioral-rubrics/
+- [Pi Roam：把 Pi 搬出终端，变成一起造软件的地方](https://pi.dev/roam) — Pi Roam 把 Pi CLI 搬出终端，做成一个共享空间：一句话让 agent 现做一个应用，大家按角色一起用，agent 自己也是 Editor；它跑在桌面或常开的服务器上，任何浏览器都能打开。页面把多人 agent 应用的三件难事归为 harness、共享状态和权限，并把它们做成现成的基础组件。（阅读 · 链接 · Earendil · pi.dev 产品页（无作者和日期） · 分享于 2026-12-22） #entry-2026-12-22-pi-roam
+  - 收获：应用是对话的产物：在 Home 里说一句需求，Pi 现做出邮件、日历、字形编辑器或小游戏，大家在里面评论、批准、提下一个要求，软件不再一次写完；agent 和人在同一张角色表上：Admin、Editor、Participant、Viewer，Pi 也只是 Editor，每个人看到按自己角色定制的视图；多人 agent 应用的三件难事是 harness、共享状态和权限；Pi Roam 把这三样做成平台的基础组件，让每个应用不用自己再写；一台机器、处处接着用：应用跑在自己的桌面或服务器上，通过自建隧道或付费的 Radius 从任何浏览器接着上次继续；目前是 Alpha，开源；页面没说的：Pi 当 Editor 能否替人发邮件、共享状态怎么同步和解决冲突、用哪些模型、常开服务器暴露在公网的安全
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-22-pi-roam/
+- [Anthropic 怎么搭多智能体研究系统：一个主 agent 拆题，一群子 agent 并行搜](https://www.anthropic.com/research/multi-agent-research-system) — Claude 的 Research 功能用编排者-工作者结构：主 agent 拆题并派活，子 agent 在各自独立的上下文里并行搜索，只把要点交回，最后由引用 agent 标出处。Anthropic 自己的评测里多智能体比单 agent 高 90.2%，但 token 用量能解释约 80% 的表现差异，成本约是聊天的 15 倍；这些数字都是内部评测，没有和同等预算的单 agent 比。（阅读 · 博客 · Anthropic Engineering · 2025-06-13 · 分享于 2026-12-22） #entry-2026-12-22-anthropic-multi-agent-research
+  - 收获：多智能体的收益主要是「多花 token」：并行子 agent 让总上下文变大，所以只适合价值高、能拆成多个独立方向、信息超出一个上下文窗口的问题；共享上下文多、彼此依赖强的任务（比如大部分写代码）暂时不适合多智能体，子 agent 之间很难实时协调；委派要写清四件事：目标、输出格式、工具和来源、任务边界；写得太短会让几个子 agent 重复查同一件事；按问题难度配投入：简单事实 1 个 agent 3–10 次调用，复杂研究 10 个以上子 agent；工具描述也能让 agent 自己改，完成时间降约 40%；生产难点是有状态的长任务：出错要能从断点恢复，部署用彩虹发布，评测先从约 20 个真实问题起步，用 LLM 评委按事实、引用、完整、来源、工具效率打分
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-22-anthropic-multi-agent-research/
 - [从 CLI 回到 MCP：今天我们该如何为 Agent 设计工具](https://x.com/yan5xu/status/2134976432480944478) — yan5xu 认为 CLI 和 MCP 不是二选一：早期 MCP 难用，是因为把裸接口和原始 JSON 直接丢给模型，少了一层 App。好的 Agent 工具做三件事：做（按意图打包的动作，结果尾部带 hint）、存（保真底账，分层给状态）、推（状态翻转时才叫醒 Agent）；Harness 做薄，沙盒按需挂载。文中数字是作者转述，未核对。（阅读 · X 帖子 · @yan5xu on X · 分享于 2026-12-21） #entry-2026-12-21-yan5xu-cli-to-mcp-tools
   - 收获：早期 MCP 的两难：中途增删工具会让 KV 缓存失效，为保缓存又把几十上百个 schema 全塞进开头，吃掉上下文、分散注意力；做：工具按意图打包动作，返回值尾部带动态 hint，踩到边界才出现，比写在系统提示里的规则更贴近当前决策；存：Record System 分三层给状态，HEAD 是现在能做什么，目录和摘要在中间，原始底账按需下钻；推：工具内部静默记账，只在越界或恢复的那一刻推一次自带因果的事件给 Agent，常态不花 token
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-yan5xu-cli-to-mcp-tools/

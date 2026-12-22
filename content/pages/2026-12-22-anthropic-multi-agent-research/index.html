@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 Anthropic 多智能体研究系统</title>
+<meta name="claude:search" content="一张长图概括 Anthropic 2025 年 6 月 13 日工程文章《How we built our multi-agent research system》：Claude Research 功能的编排者-工作者架构，主 agent 拆题、并行派子 agent 搜索、CitationAgent 加引用；多智能体比单 agent 高 90.2%；token 用量解释 80% 表现差异；多智能体约 15 倍 token；什么任务适合多智能体；按复杂度配投入；委派四要素；工具描述和自我改进；先宽后窄；并行调用缩短 90% 时间；小样本评测、LLM 评委、人工测试；有状态、错误累积、断点恢复、追踪、彩虹部署、同步瓶颈；附录终态评测、长对话管理、文件系统传引用；Miko 自己的理解：多智能体买的是 token 和独立上下文，对 agent 平台的启发与存疑点。点图上每一块跳到下方细节和原图。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>Anthropic 是怎么搭出多智能体研究系统的</h1>
+  <p>Anthropic · Engineering · 2025-06-13 · <a href="https://www.anthropic.com/research/multi-agent-research-system">英文原文</a> · 全文翻译</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="11352" alt="一图读懂：Anthropic 多智能体研究系统。依次是：一句话结论和三个数字；关键数字；什么任务适合、什么不适合；高层架构图；完整流程；按复杂度配投入；八条提示词原则；委派要写清的四件事；工具描述的自我改进循环；评测怎么做和 LLM 评委的五个维度；生产环境的问题和对策；同步与异步；用户用 Research 做什么和附录三招；Miko 解读：多智能体买的是 token 和独立上下文；对 agent 平台的启发和存疑点；最后是怎么用这篇。">
+  <a href="#core" style="left:5.56%;top:6.03%;width:88.89%;height:5.70%"><span>core</span></a>
+  <a href="#numbers" style="left:5.56%;top:12.36%;width:88.89%;height:5.99%"><span>numbers</span></a>
+  <a href="#fit" style="left:5.56%;top:18.99%;width:43.52%;height:4.26%"><span>fit</span></a>
+  <a href="#nofit" style="left:50.93%;top:18.99%;width:43.52%;height:4.26%"><span>nofit</span></a>
+  <a href="#arch" style="left:5.56%;top:23.89%;width:88.89%;height:10.69%"><span>arch</span></a>
+  <a href="#process" style="left:5.56%;top:35.21%;width:88.89%;height:6.44%"><span>process</span></a>
+  <a href="#effort" style="left:5.56%;top:42.28%;width:88.89%;height:5.53%"><span>effort</span></a>
+  <a href="#prompts-a" style="left:5.56%;top:48.44%;width:43.52%;height:4.26%"><span>prompts-a</span></a>
+  <a href="#prompts-b" style="left:50.93%;top:48.44%;width:43.52%;height:4.26%"><span>prompts-b</span></a>
+  <a href="#delegate" style="left:5.56%;top:53.34%;width:88.89%;height:4.29%"><span>delegate</span></a>
+  <a href="#selfimprove" style="left:5.56%;top:58.27%;width:88.89%;height:4.54%"><span>selfimprove</span></a>
+  <a href="#eval" style="left:5.56%;top:63.44%;width:43.52%;height:5.81%"><span>eval</span></a>
+  <a href="#judge" style="left:50.93%;top:63.44%;width:43.52%;height:5.81%"><span>judge</span></a>
+  <a href="#prod" style="left:5.56%;top:69.89%;width:43.52%;height:6.87%"><span>prod</span></a>
+  <a href="#sync" style="left:50.93%;top:69.89%;width:43.52%;height:6.87%"><span>sync</span></a>
+  <a href="#usage" style="left:5.56%;top:77.39%;width:43.52%;height:5.81%"><span>usage</span></a>
+  <a href="#appendix" style="left:50.93%;top:77.39%;width:43.52%;height:5.81%"><span>appendix</span></a>
+  <a href="#mine-budget" style="left:5.56%;top:83.84%;width:88.89%;height:4.80%"><span>mine-budget</span></a>
+  <a href="#mine-infra" style="left:5.56%;top:89.28%;width:43.52%;height:4.88%"><span>mine-infra</span></a>
+  <a href="#doubts" style="left:50.93%;top:89.28%;width:43.52%;height:4.88%"><span>doubts</span></a>
+  <a href="#howto" style="left:5.56%;top:94.79%;width:88.89%;height:2.82%"><span>howto</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#numbers">2 数字</a><a href="#fit">3 适合</a><a href="#nofit">4 不适合</a><a href="#arch">5 架构</a><a href="#process">6 流程</a><a href="#effort">7 投入</a><a href="#prompts-a">8 提示词上</a><a href="#prompts-b">9 提示词下</a><a href="#delegate">10 委派</a><a href="#selfimprove">11 自我改进</a><a href="#eval">12 评测</a><a href="#judge">13 LLM 评委</a><a href="#prod">14 生产</a><a href="#sync">15 同步异步</a><a href="#usage">16 用途</a><a href="#appendix">17 附录</a><a href="#mine-budget">18 Miko 解读</a><a href="#mine-infra">19 平台启发</a><a href="#doubts">20 存疑</a><a href="#howto">怎么用</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>一句话：拆题、并行、压缩</h2>
+  <p>Claude 的 Research 功能背后是一个多智能体系统：<b>一个主 agent 根据问题规划研究，再用工具创建多个并行的子 agent 同时搜索</b>。这篇文章是 Anthropic 工程团队对它从原型到生产的复盘，重点讲架构、工具设计、提示词、评测和生产可靠性。</p><p>为什么研究适合 agent：研究是开放问题，步骤没法提前写死，要根据中间发现不断改方向，线性的一次性流水线做不了。为什么适合<b>多个</b> agent：作者说「搜索的本质是压缩」，子 agent 各自带着独立的上下文窗口并行探索不同方面，再把最重要的 token 浓缩后交给主 agent；每个子 agent 有自己的工具、提示词和探索轨迹，减少了路径依赖。</p><div class="quote">The essence of search is compression: distilling insights from a vast corpus.</div><p>作者还用人类社会打了个比方：个体变聪明有限，社会的能力在信息时代是靠集体智能和协作指数级增长的；即使是通用智能的 agent，一个也有极限。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="numbers">
+  <h2><span class="n">2</span>关键数字</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>数字</th><th>说的是什么</th><th>备注</th></tr></thead><tbody><tr><td><b>90.2%</b></td><td>Opus 4 主 agent + Sonnet 4 子 agent，比单 agent Opus 4 在内部研究评测上高出的幅度</td><td>内部评测，未公开题目</td></tr><tr><td><b>95% / 80%</b></td><td>BrowseComp 上三个因素解释 95% 的表现差异；token 用量单独解释 80%，另两个是工具调用次数和模型选择</td><td>BrowseComp 是 OpenAI 发布的浏览型 agent 评测</td></tr><tr><td><b>≈4× / ≈15×</b></td><td>agent 比聊天多用约 4 倍 token，多智能体约 15 倍</td><td>Anthropic 自己的数据</td></tr><tr><td><b>升级模型 &gt; 翻倍预算</b></td><td>从 Sonnet 3.7 升到 Sonnet 4 的提升，比在 3.7 上把 token 预算翻倍还大</td><td>模型是 token 效率的倍增器</td></tr><tr><td><b>−90%</b></td><td>主 agent 并行派 3–5 个子 agent、子 agent 并行用 3 个以上工具后，复杂查询的研究时间最多缩短</td><td>「最多」</td></tr><tr><td><b>−40%</b></td><td>测试工具的 agent 重写工具描述后，后来 agent 的任务完成时间下降</td><td></td></tr><tr><td><b>200K</b></td><td>上下文超过 200,000 token 会被截断，所以主 agent 先把计划存进 Memory</td><td></td></tr></tbody></table></div><div class="mine"><b>Miko 解读：</b>这一块最值得记的是「token 用量单独解释 80%」。它说明多智能体的收益主要来自<b>能花掉更多 token</b>，而不是 agent 之间有什么神奇的协作。代价同样直接：多智能体比聊天贵约 15 倍。<svg viewBox="0 0 680 300" role="img" aria-label="Miko 示意：token 用量倍数。聊天 1 倍，单 agent 约 4 倍，多智能体约 15 倍；BrowseComp 表现差异里 token 用量解释 80%，工具调用次数和模型选择再解释 15%，其余 5% 没被这三个因素解释" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif"><defs><marker id="tka" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="tkc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><text x="20" y="28" text-anchor="start" font-size="14" font-weight="700" fill="var(--ink)">每次交互的 token（相对聊天）</text><text x="20" y="66" text-anchor="start" font-size="14" font-weight="normal" fill="var(--ink)">聊天</text><rect x="110" y="50" width="32.0" height="24" rx="6" fill="var(--line)" stroke="none" opacity="1"/><text x="150.0" y="68" text-anchor="start" font-size="14" font-weight="700" fill="var(--mut)">1×</text><text x="20" y="106" text-anchor="start" font-size="14" font-weight="normal" fill="var(--ink)">单 agent</text><rect x="110" y="90" width="128.0" height="24" rx="6" fill="var(--line)" stroke="none" opacity="1"/><text x="246.0" y="108" text-anchor="start" font-size="14" font-weight="700" fill="var(--mut)">≈4×</text><text x="20" y="146" text-anchor="start" font-size="14" font-weight="normal" fill="var(--ink)">多智能体</text><rect x="110" y="130" width="480.0" height="24" rx="6" fill="var(--clay)" stroke="none" opacity="1"/><text x="598.0" y="148" text-anchor="start" font-size="14" font-weight="700" fill="var(--clay)">≈15×</text><text x="20" y="196" text-anchor="start" font-size="14" font-weight="700" fill="var(--ink)">BrowseComp 表现差异由什么解释（Anthropic 的分析）</text><rect x="20" y="210" width="512.0" height="34" rx="4" fill="var(--clay)" stroke="none" opacity="1"/><text x="276.0" y="232" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">token 用量 80%</text><rect x="532.0" y="210" width="96.0" height="34" rx="4" fill="var(--ink)" stroke="none" opacity="1"/><text x="580.0" y="232" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">15%</text><rect x="628.0" y="210" width="32.0" height="34" rx="4" fill="var(--line)" stroke="none" opacity="1"/><text x="20" y="272" text-anchor="start" font-size="13" font-weight="normal" fill="var(--mut)">深色 15% = 工具调用次数和模型选择；最右 5% 不由这三个因素解释。</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="fit">
+  <h2><span class="n">3</span>适合多智能体的任务</h2>
+  <p>作者给的判断标准：<b>价值高、能大量并行、信息超出单个上下文窗口、要对接很多复杂工具</b>。典型例子是「找出标普 500 信息技术板块所有公司的董事会成员」：多智能体把它拆给子 agent 找到了答案，单 agent 顺序搜索又慢又没找到。</p><p>文章说多智能体尤其擅长<b>广度优先</b>的查询，也就是要同时追多个独立方向的问题。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="nofit">
+  <h2><span class="n">4</span>暂时不适合的任务</h2>
+  <p>两类不适合：要求所有 agent <b>共享同一份上下文</b>的，以及 agent 之间<b>依赖很多</b>的。作者点名「大多数编码任务」：真正能并行的子任务比研究少，而且 LLM agent 还不太擅长实时地协调和委派给别的 agent。</p><div class="mine"><b>Miko 解读：</b>把「能拆成多少独立方向」和「要共享多少上下文」画成两个轴，就能很快判断一个任务该用几个 agent：<svg viewBox="0 0 680 380" role="img" aria-label="Miko 示意：什么时候用多智能体。横轴是能拆成多少独立方向，纵轴是 agent 之间要共享多少上下文。右下角能并行、少共享，是多智能体的甜区；左上角强依赖、要共享，单 agent 更好；右上角又能并行又要共享，需要实时协调，目前还难；左下角简单问题，一个 agent 就够" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif"><defs><marker id="fta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="ftc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><rect x="80" y="30" width="560" height="300" rx="0" fill="none" stroke="var(--line)" opacity="1"/><line x1="360" y1="30" x2="360" y2="330" stroke="var(--line)" stroke-width="1.5"/><line x1="80" y1="180" x2="640" y2="180" stroke="var(--line)" stroke-width="1.5"/><rect x="380" y="196" width="244" height="118" rx="12" fill="var(--soft)" stroke="var(--line)"/><text x="502.0" y="253.0" text-anchor="middle" font-size="16" font-weight="700" fill="var(--clay)">多智能体甜区</text><text x="502.0" y="272.0" text-anchor="middle" font-size="13" fill="var(--mut)">研究、广度查询、大批量筛选</text><rect x="96" y="46" width="248" height="118" rx="12" fill="var(--pale)" stroke="var(--line)"/><text x="220.0" y="103.0" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">单 agent 更好</text><text x="220.0" y="122.0" text-anchor="middle" font-size="13" fill="var(--mut)">多数编码、步骤强依赖</text><rect x="380" y="46" width="244" height="118" rx="12" fill="#fff" stroke="var(--line)"/><text x="502.0" y="103.0" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">目前还难</text><text x="502.0" y="122.0" text-anchor="middle" font-size="13" fill="var(--mut)">要实时协调和委派</text><rect x="96" y="196" width="248" height="118" rx="12" fill="#fff" stroke="var(--line)"/><text x="220.0" y="253.0" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">一个 agent 就够</text><text x="220.0" y="272.0" text-anchor="middle" font-size="13" fill="var(--mut)">简单事实，3–10 次调用</text><line x1="80" y1="350" x2="640" y2="350" stroke="var(--mut)" stroke-width="2" marker-end="url(#fta)"/><text x="360" y="372" text-anchor="middle" font-size="12" font-weight="normal" fill="var(--mut)">能拆成的独立方向 →</text><text x="30" y="180" font-size="12" fill="var(--mut)" text-anchor="middle" transform="rotate(-90 30 180)">需要共享的上下文 →</text><line x1="50" y1="330" x2="50" y2="34" stroke="var(--mut)" stroke-width="2" marker-end="url(#fta)"/></svg>这和本月 14 日读的 Erwin 那篇（多智能体为什么常常不如单 agent）是同一个结论的两面：默认单 agent，只在读多写少、能真正并行的地方拆开。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="arch">
+  <h2><span class="n">5</span>架构：编排者-工作者</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>用户提交查询后，主 agent 分析问题、定策略，同时派出多个子 agent 探索不同方面。子 agent 像<b>智能过滤器</b>：反复用搜索工具收集信息，把（这个例子里的）公司列表交回主 agent，由它汇总答案。</p><p>和传统 RAG 的区别：RAG 是<b>静态检索</b>，取最相似的一批文本块就生成；这里是<b>多步搜索</b>，动态找信息、根据新发现调整、分析结果后再作答。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="process">
+  <h2><span class="n">6</span>完整流程</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><ol><li><b>想清方法，存计划。</b>上下文超过 200K 会被截断，所以计划先写进 Memory。</li><li><b>派子 agent。</b>图里画了两个，实际可以任意多个，每个承担一个具体方面。</li><li><b>子 agent 独立搜索。</b>搜完用交错思考（interleaved thinking）评估结果，再决定下一次搜什么。</li><li><b>主 agent 综合，决定要不要继续。</b>需要就再派子 agent 或改策略。</li><li><b>CitationAgent 加引用。</b>找出每个论断在来源里的具体位置。</li><li><b>返回带引用的结果。</b></li></ol>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="effort">
+  <h2><span class="n">7</span>按问题难度配投入</h2>
+  <p>早期 agent 犯过的错：简单查询派出 <b>50 个</b>子 agent；没完没了地找根本不存在的来源；用过多的更新互相干扰。agent 很难自己判断该花多大力气，所以 Anthropic 把伸缩规则直接写进提示词：</p><ul><li>简单事实查找：1 个 agent，3–10 次工具调用。</li><li>直接比较：2–4 个子 agent，每个 10–15 次调用。</li><li>复杂研究：10 个以上子 agent，职责划分清楚。</li></ul><div class="mine"><b>Miko 解读：</b>这是把「预算」做成显式参数。平台层面可以更进一步：让主 agent 在派活前输出一个复杂度判断和预算，作为可追踪的字段，事后对照实际用量调规则。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="prompts-a">
+  <h2><span class="n">8</span>提示词原则（上）</h2>
+  <ul><li><b>像你的 agent 一样思考。</b>用 Console 搭一模一样的提示词和工具，看 agent 一步步跑。立刻看出：结果够了还继续搜、搜索词太啰嗦、选错工具。</li><li><b>教主 agent 委派。</b>见第 10 块。</li><li><b>按复杂度配投入。</b>见第 7 块。</li><li><b>工具设计和选择最关键。</b>agent 和工具的接口跟人机界面一样重要。去网上搜只存在于 Slack 里的东西，注定失败。接了 MCP 后更严重：agent 会遇到没见过、描述质量参差的工具。给 agent 的规则：先看全部可用工具；工具用法匹配用户意图；网页搜索用于广泛探索；专用工具优先于通用工具。每个工具要有独特用途和清晰描述。</li></ul><div class="quote">Agent-tool interfaces are as critical as human-computer interfaces.</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="prompts-b">
+  <h2><span class="n">9</span>提示词原则（下）</h2>
+  <ul><li><b>让 agent 改进自己。</b>给 Claude 4 一个提示词和一种失败模式，它能诊断原因并提改进。见第 11 块。</li><li><b>先宽后窄。</b>agent 默认爱用又长又具体的查询，结果很少。提示它先用短而宽的查询看全局，再逐步收窄。</li><li><b>引导思考。</b>扩展思考当草稿本：主 agent 用来判断该用哪些工具、问题多复杂、派几个子 agent、各自什么角色；子 agent 先规划，拿到工具结果后用交错思考评估质量、找缺口、改下一次查询。</li><li><b>并行工具调用。</b>两种并行：主 agent 同时派 3–5 个子 agent；子 agent 同时用 3 个以上工具。复杂查询耗时最多减少 90%。</li></ul><p>总的策略：<b>灌输好的启发式，而不是死规则</b>。把熟练研究者的做法写进提示词（拆题、评估来源、按新信息调整、判断求深还是求广），再加明确的护栏防止失控，配上可观测性和测试用例快速迭代。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="delegate">
+  <h2><span class="n">10</span>委派要写清四件事</h2>
+  <p>主 agent 把问题拆成子任务描述给子 agent。每个子 agent 需要：<b>一个目标、一个输出格式、该用哪些工具和来源的指引、清楚的任务边界</b>。少了这些，agent 会重复工作、留下空白，或找不到该找的信息。</p><p>反面例子：主 agent 只写「研究一下半导体短缺」。结果一个子 agent 查了 2021 年汽车芯片危机，另外两个都在查 2025 年的供应链，分工失效。</p><div class="mine"><b>Miko 解读：</b>这四件事本质上是一份<b>任务契约</b>。在平台里把它做成结构化字段（而不是一段自由文本），主 agent 漏写哪一项可以直接被检查出来，子 agent 的产出也能按输出格式自动校验。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="selfimprove">
+  <h2><span class="n">11</span>工具描述的自我改进</h2>
+  <p>Anthropic 做了一个专门测试工具的 agent：给它一个有缺陷的 MCP 工具，它会试着用，然后重写工具描述来避开失败。测几十次后，它找出了关键的细节和 bug。之后的 agent 用新描述，任务完成时间下降了 <b>40%</b>。</p><div class="mine"><b>Miko 解读：</b>工具描述是给模型读的「接口文档」，可以像代码一样被测试和迭代。一个工具注册中心如果记录每个工具的调用失败率和常见错误，就能自动挑出该重写描述的工具，交给这样一个 agent 去改。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="eval">
+  <h2><span class="n">12</span>评测怎么做</h2>
+  <p>难点：同样的起点，agent 可能走完全不同但都合理的路径（查 3 个来源或 10 个，用不同工具找到同一答案）。所以不能只检查它是否按预设步骤走，要<b>同时看结果对不对、过程是否合理</b>。</p><ul><li><b>马上用小样本开始。</b>早期改一次提示词就可能从 30% 提到 80%，效应这么大，几个用例就看得出。他们开始只用了约 20 个代表真实使用的查询。别等「几百个用例的大评测」。</li><li><b>人工测试抓自动化漏掉的。</b>人工测试者发现早期 agent 总选 SEO 内容农场，而不是排名靠后但更权威的学术 PDF、个人博客。在提示词里加来源质量规则后解决。</li><li><b>涌现行为。</b>改主 agent 的一点点，子 agent 的行为可能不可预测地变。最好的提示词是<b>协作框架</b>：分工、解决方法、投入预算。示例提示词在 Anthropic Cookbook 里开源。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="judge">
+  <h2><span class="n">13</span>LLM 评委的 5 个维度</h2>
+  <p>研究产出是自由文本，很少有唯一答案，适合用 LLM 打分。评分细则的五个维度：事实准确、引用准确、完整、来源质量（一手优先）、工具效率。</p><p>他们试过多个评委分别评各维度，最后发现<b>一次调用、一个提示词，输出 0.0–1.0 分数加通过/不通过</b>最一致，也最接近人类判断。用例有明确答案时尤其好用（例如：有没有正确列出研发预算最高的 3 家药企）。这样能规模化地评几百份产出。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="prod">
+  <h2><span class="n">14</span>生产：难在哪、怎么办</h2>
+  <p>传统软件里 bug 弄坏一个功能；agent 系统里，小改动会层层放大成大的行为变化。</p><ul><li><b>有状态，错误累积。</b>agent 长时间运行、跨很多次工具调用维持状态，不能出错就从头来（贵，也让用户沮丧）。做法：从出错时的位置恢复；告诉 agent 某个工具坏了让它自己调整（效果「出奇地好」）；再配上确定性的重试和定期检查点。</li><li><b>调试需要新方法。</b>用户说「找不到明显的信息」，原因可能是搜索词差、来源差或工具故障。加了完整的生产追踪才能系统地查。他们监控 agent 的决策模式和交互结构，<b>但不看单个对话内容</b>，以保护隐私。</li><li><b>部署要协调。</b>部署时 agent 可能在流程任何位置，不能一刀切。用<b>彩虹部署</b>：新旧版本同时运行，逐步把流量切到新版。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="sync">
+  <h2><span class="n">15</span>同步 vs 异步</h2>
+  <p>文章写作时，主 agent 是<b>同步</b>执行子 agent 的：等一批全部完成再继续。好处是协调简单；代价是主 agent 没法中途引导子 agent，子 agent 之间也没法协调，整个系统可能被一个慢的子 agent 卡住。</p><p><b>异步</b>能更并行：agent 同时工作，需要时再派新的。但要解决结果协调、状态一致和子 agent 间错误传播。作者预计，随着模型能处理更长更复杂的任务，收益会值得这份复杂度。</p><div class="mine"><b>Miko 解读：</b><svg viewBox="0 0 680 330" role="img" aria-label="Miko 示意：同步和异步执行。同步时，主 agent 派出一批三个子 agent，必须等最慢的那个结束才能进入下一轮，快的子 agent 结束后空等；异步时，主 agent 可以中途引导，有子 agent 结束就立刻派新的，但要处理结果协调、状态一致和错误传播" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif"><defs><marker id="saa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="sac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><text x="20" y="26" text-anchor="start" font-size="14" font-weight="700" fill="var(--ink)">同步（文章里现在的做法）</text><rect x="120" y="42" width="200" height="18" rx="6" fill="var(--line)" stroke="none" opacity="1"/><rect x="320" y="42" width="140" height="18" rx="6" fill="var(--pale)" stroke="var(--line)" opacity="1"/><text x="20" y="56" text-anchor="start" font-size="13" font-weight="normal" fill="var(--mut)">子 agent 1</text><rect x="120" y="70" width="340" height="18" rx="6" fill="var(--line)" stroke="none" opacity="1"/><text x="20" y="84" text-anchor="start" font-size="13" font-weight="normal" fill="var(--mut)">子 agent 2</text><rect x="120" y="98" width="160" height="18" rx="6" fill="var(--line)" stroke="none" opacity="1"/><rect x="280" y="98" width="180" height="18" rx="6" fill="var(--pale)" stroke="var(--line)" opacity="1"/><text x="20" y="112" text-anchor="start" font-size="13" font-weight="normal" fill="var(--mut)">子 agent 3</text><line x1="460" y1="36" x2="460" y2="130" stroke="var(--clay)" stroke-width="2" stroke-dasharray="5 4"/><text x="470" y="74" text-anchor="start" font-size="13" font-weight="normal" fill="var(--clay)">等最慢的那个</text><text x="470" y="94" text-anchor="start" font-size="13" font-weight="normal" fill="var(--mut)">浅色 = 空等</text><text x="20" y="176" text-anchor="start" font-size="14" font-weight="700" fill="var(--ink)">异步（文章说的下一步）</text><text x="20" y="206" text-anchor="start" font-size="13" font-weight="normal" fill="var(--mut)">槽位 1</text><rect x="120" y="192" width="200" height="18" rx="6" fill="var(--line)" stroke="var(--line)" opacity="1"/><rect x="330" y="192" width="140" height="18" rx="6" fill="var(--soft)" stroke="var(--line)" opacity="1"/><text x="20" y="234" text-anchor="start" font-size="13" font-weight="normal" fill="var(--mut)">槽位 2</text><rect x="120" y="220" width="340" height="18" rx="6" fill="var(--line)" stroke="var(--line)" opacity="1"/><text x="20" y="262" text-anchor="start" font-size="13" font-weight="normal" fill="var(--mut)">槽位 3</text><rect x="120" y="248" width="160" height="18" rx="6" fill="var(--line)" stroke="var(--line)" opacity="1"/><rect x="290" y="248" width="120" height="18" rx="6" fill="var(--soft)" stroke="var(--line)" opacity="1"/><rect x="420" y="248" width="60" height="18" rx="6" fill="var(--soft)" stroke="var(--line)" opacity="1"/><text x="500" y="214" text-anchor="start" font-size="13" font-weight="normal" fill="var(--clay)">结束一个，立刻派新的</text><text x="500" y="234" text-anchor="start" font-size="13" font-weight="normal" fill="var(--mut)">主 agent 可中途引导</text><text x="20" y="300" text-anchor="start" font-size="13" font-weight="normal" fill="var(--ink)">代价：结果怎么合并、状态怎么保持一致、一个出错会不会传给别人。</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="usage">
+  <h2><span class="n">16</span>用户用 Research 做什么</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>结论部分的主旨：<b>最后一公里常常是大半路程</b>。开发机上能跑的代码要变成可靠的生产系统，需要大量工程；agent 里错误会累积，一步失败就可能走上完全不同的轨迹，原型和生产之间的差距比预想的大。用户反馈 Research 帮他们发现没想到的商业机会、理清复杂的医疗选择、解决棘手的 bug，省下多达几天的工作。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="appendix">
+  <h2><span class="n">17</span>附录三招</h2>
+  <ul><li><b>对改状态的 agent 做终态评测。</b>每个动作都会改变后续环境，逐轮评很难。评它<b>是否达到了正确的最终状态</b>；复杂流程拆成几个检查点，检查该发生的状态变化。</li><li><b>长程对话管理。</b>上百轮的对话，窗口不够用。agent 在进入新阶段前总结已完成的工作、把关键信息存进外部记忆；快满时派上下文干净的新子 agent，通过交接保持连续；需要时从记忆取回计划。</li><li><b>子 agent 输出到文件系统，减少「传话游戏」。</b>子 agent 用工具把产物存到外部系统，只把轻量引用交回主 agent。保真、省 token，特别适合代码、报告、数据可视化。</li></ul><div class="mine"><b>Miko 解读：</b><svg viewBox="0 0 680 300" role="img" aria-label="Miko 示意：传话游戏和文件系统。上面一条：子 agent 把全部结果经主 agent 转述，再写进最终报告，每过一手就丢一些信息、多花一份 token；下面一条：子 agent 把产物直接写进文件系统，只把轻量引用交给主 agent，最终报告直接读产物" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif"><defs><marker id="tpa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="tpc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><text x="20" y="26" text-anchor="start" font-size="14" font-weight="700" fill="var(--ink)">传话：所有内容都经过主 agent</text><rect x="20" y="42" width="160" height="60" rx="12" fill="var(--pale)" stroke="var(--line)"/><text x="100.0" y="70.0" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">子 agent</text><text x="100.0" y="89.0" text-anchor="middle" font-size="13" fill="var(--mut)">写出完整结果</text><rect x="260" y="42" width="160" height="60" rx="12" fill="var(--pale)" stroke="var(--line)"/><text x="340.0" y="70.0" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">主 agent</text><text x="340.0" y="89.0" text-anchor="middle" font-size="13" fill="var(--mut)">转述、压缩</text><rect x="500" y="42" width="160" height="60" rx="12" fill="#fff" stroke="var(--line)"/><text x="580.0" y="70.0" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">最终产出</text><text x="580.0" y="89.0" text-anchor="middle" font-size="13" fill="var(--mut)">信息已经变形</text><line x1="180" y1="72" x2="258" y2="72" stroke="var(--mut)" stroke-width="2" marker-end="url(#tpa)"/><text x="219.0" y="66.0" text-anchor="middle" font-size="12" font-weight="normal" fill="var(--mut)">大段 token</text><line x1="420" y1="72" x2="498" y2="72" stroke="var(--mut)" stroke-width="2" marker-end="url(#tpa)"/><text x="459.0" y="66.0" text-anchor="middle" font-size="12" font-weight="normal" fill="var(--mut)">再传一手</text><text x="20" y="156" text-anchor="start" font-size="14" font-weight="700" fill="var(--ink)">文件系统：内容落地，只传引用</text><rect x="20" y="172" width="160" height="60" rx="12" fill="var(--pale)" stroke="var(--line)"/><text x="100.0" y="200.0" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">子 agent</text><text x="100.0" y="219.0" text-anchor="middle" font-size="13" fill="var(--mut)">写入产物</text><rect x="260" y="172" width="160" height="60" rx="12" fill="var(--soft)" stroke="var(--line)"/><text x="340.0" y="200.0" text-anchor="middle" font-size="16" font-weight="700" fill="var(--clay)">文件系统</text><text x="340.0" y="219.0" text-anchor="middle" font-size="13" fill="var(--mut)">代码 · 报告 · 图表</text><rect x="500" y="172" width="160" height="60" rx="12" fill="var(--ink)" stroke="var(--line)"/><text x="580.0" y="200.0" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">主 agent</text><text x="580.0" y="219.0" text-anchor="middle" font-size="13" fill="#ddd">只拿到引用</text><line x1="180" y1="202" x2="258" y2="202" stroke="var(--clay)" stroke-width="2" marker-end="url(#tpc)"/><text x="219.0" y="196.0" text-anchor="middle" font-size="12" font-weight="normal" fill="var(--clay)">写入</text><line x1="420" y1="202" x2="498" y2="202" stroke="var(--clay)" stroke-width="2" marker-end="url(#tpc)"/><text x="459.0" y="196.0" text-anchor="middle" font-size="12" font-weight="normal" fill="var(--clay)">路径/ID</text><text x="20" y="276" text-anchor="start" font-size="13" font-weight="normal" fill="var(--ink)">好处：保真、省 token。适合代码、报告、数据可视化这类结构化产出。</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mine-budget">
+  <h2><span class="n">18</span>Miko 解读：多智能体买的是 token 和独立上下文</h2>
+  <div class="mine"><b>Miko 解读：</b>把整篇读下来，多智能体在这里的价值可以归成两件事：<b>能花更多 token</b>（80% 的表现差异由 token 量解释），以及<b>每个方向一个干净的上下文窗口</b>（不被别的方向的搜索结果污染，最后只交回压缩后的要点）。协作本身反而是成本来源：分工不清会重复、同步会卡住、传话会失真。<svg viewBox="0 0 680 300" role="img" aria-label="Miko 示意：多智能体到底买到了什么。左边单 agent 只有一个 200K 上下文窗口，顺序搜索很快塞满；右边主 agent 加四个子 agent，每个都有自己的窗口，各自烧 token 搜索，只把压缩后的要点交回主 agent" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif"><defs><marker id="bga" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="bgc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><text x="20" y="26" text-anchor="start" font-size="14" font-weight="700" fill="var(--ink)">单 agent：一个窗口装所有</text><rect x="20" y="42" width="200" height="210" rx="10" fill="var(--pale)" stroke="var(--line)" opacity="1"/><rect x="30" y="52" width="180" height="16" rx="4" fill="var(--line)" stroke="none" opacity="1"/><rect x="30" y="74" width="180" height="16" rx="4" fill="var(--line)" stroke="none" opacity="1"/><rect x="30" y="96" width="180" height="16" rx="4" fill="var(--line)" stroke="none" opacity="1"/><rect x="30" y="118" width="180" height="16" rx="4" fill="var(--line)" stroke="none" opacity="1"/><rect x="30" y="140" width="180" height="16" rx="4" fill="var(--line)" stroke="none" opacity="1"/><rect x="30" y="162" width="180" height="16" rx="4" fill="var(--line)" stroke="none" opacity="1"/><rect x="30" y="184" width="180" height="16" rx="4" fill="var(--line)" stroke="none" opacity="1"/><rect x="30" y="206" width="180" height="16" rx="4" fill="var(--line)" stroke="none" opacity="1"/><rect x="30" y="228" width="180" height="16" rx="4" fill="var(--line)" stroke="none" opacity="1"/><text x="120" y="274" text-anchor="middle" font-size="13" font-weight="normal" fill="var(--mut)">200K 上限，满了就截断</text><text x="270" y="26" text-anchor="start" font-size="14" font-weight="700" fill="var(--ink)">多智能体：每个子 agent 一个窗口</text><rect x="400" y="42" width="150" height="54" rx="12" fill="var(--ink)" stroke="var(--line)"/><text x="475.0" y="67.0" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">主 agent</text><text x="475.0" y="86.0" text-anchor="middle" font-size="13" fill="#ddd">只收要点</text><rect x="270" y="150" width="84" height="100" rx="10" fill="var(--pale)" stroke="var(--line)" opacity="1"/><rect x="278" y="160" width="68" height="14" rx="4" fill="var(--line)" stroke="none" opacity="1"/><rect x="278" y="180" width="68" height="14" rx="4" fill="var(--line)" stroke="none" opacity="1"/><rect x="278" y="200" width="68" height="14" rx="4" fill="var(--line)" stroke="none" opacity="1"/><rect x="278" y="220" width="68" height="14" rx="4" fill="var(--line)" stroke="none" opacity="1"/><text x="312" y="274" text-anchor="middle" font-size="12" font-weight="normal" fill="var(--mut)">子 agent 1</text><line x1="312" y1="148" x2="475" y2="98" stroke="var(--clay)" stroke-width="2" marker-end="url(#bgc)"/><rect x="370" y="150" width="84" height="100" rx="10" fill="var(--pale)" stroke="var(--line)" opacity="1"/><rect x="378" y="160" width="68" height="14" rx="4" fill="var(--line)" stroke="none" opacity="1"/><rect x="378" y="180" width="68" height="14" rx="4" fill="var(--line)" stroke="none" opacity="1"/><rect x="378" y="200" width="68" height="14" rx="4" fill="var(--line)" stroke="none" opacity="1"/><rect x="378" y="220" width="68" height="14" rx="4" fill="var(--line)" stroke="none" opacity="1"/><text x="412" y="274" text-anchor="middle" font-size="12" font-weight="normal" fill="var(--mut)">子 agent 2</text><line x1="412" y1="148" x2="475" y2="98" stroke="var(--clay)" stroke-width="2" marker-end="url(#bgc)"/><rect x="470" y="150" width="84" height="100" rx="10" fill="var(--pale)" stroke="var(--line)" opacity="1"/><rect x="478" y="160" width="68" height="14" rx="4" fill="var(--line)" stroke="none" opacity="1"/><rect x="478" y="180" width="68" height="14" rx="4" fill="var(--line)" stroke="none" opacity="1"/><rect x="478" y="200" width="68" height="14" rx="4" fill="var(--line)" stroke="none" opacity="1"/><rect x="478" y="220" width="68" height="14" rx="4" fill="var(--line)" stroke="none" opacity="1"/><text x="512" y="274" text-anchor="middle" font-size="12" font-weight="normal" fill="var(--mut)">子 agent 3</text><line x1="512" y1="148" x2="475" y2="98" stroke="var(--clay)" stroke-width="2" marker-end="url(#bgc)"/><rect x="570" y="150" width="84" height="100" rx="10" fill="var(--pale)" stroke="var(--line)" opacity="1"/><rect x="578" y="160" width="68" height="14" rx="4" fill="var(--line)" stroke="none" opacity="1"/><rect x="578" y="180" width="68" height="14" rx="4" fill="var(--line)" stroke="none" opacity="1"/><rect x="578" y="200" width="68" height="14" rx="4" fill="var(--line)" stroke="none" opacity="1"/><rect x="578" y="220" width="68" height="14" rx="4" fill="var(--line)" stroke="none" opacity="1"/><text x="612" y="274" text-anchor="middle" font-size="12" font-weight="normal" fill="var(--mut)">子 agent 4</text><line x1="612" y1="148" x2="475" y2="98" stroke="var(--clay)" stroke-width="2" marker-end="url(#bgc)"/><text x="650" y="132" text-anchor="end" font-size="12" font-weight="normal" fill="var(--clay)">压缩后交回</text></svg>所以设计时先问的不是「要几个 agent」，而是：<b>这个问题能不能拆成彼此独立的方向？值不值得花 15 倍的 token？</b>两个都是「是」，再谈编排。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mine-infra">
+  <h2><span class="n">19</span>Miko：对 agent 平台的启发</h2>
+  <div class="mine"><b>Miko 解读：</b>文章里的每条经验，几乎都能落成平台的一块能力：<svg viewBox="0 0 680 352" role="img" aria-label="Miko 示意：文章里的做法分别对应 agent 平台的哪块能力。委派四要素对应任务契约；工具描述对应工具注册与发现；计划存记忆和断点恢复对应会话存储；派干净子 agent 对应上下文管理；产物落地对应产物存储；追踪和彩虹部署对应可观测性和版本路由" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif"><defs><marker id="ifa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="ifc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><text x="20" y="24" text-anchor="start" font-size="14" font-weight="700" fill="var(--ink)">文章里的做法</text><text x="380" y="24" text-anchor="start" font-size="14" font-weight="700" fill="var(--clay)">对应的平台能力</text><rect x="20" y="36" width="280" height="42" rx="12" fill="var(--pale)" stroke="var(--line)"/><text x="160.0" y="61.9" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">委派写清四件事</text><rect x="380" y="36" width="280" height="42" rx="12" fill="#fff" stroke="var(--line)"/><text x="520.0" y="61.5" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">任务契约：目标 · 输出格式 · 工具 · 边界</text><line x1="302" y1="57" x2="376" y2="57" stroke="var(--mut)" stroke-width="2" marker-end="url(#ifa)"/><rect x="20" y="88" width="280" height="42" rx="12" fill="var(--pale)" stroke="var(--line)"/><text x="160.0" y="113.9" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">工具描述决定成败</text><rect x="380" y="88" width="280" height="42" rx="12" fill="var(--soft)" stroke="var(--line)"/><text x="520.0" y="113.5" text-anchor="middle" font-size="13" font-weight="700" fill="var(--clay)">工具注册与发现：描述质量可测、可改</text><line x1="302" y1="109" x2="376" y2="109" stroke="var(--clay)" stroke-width="2" marker-end="url(#ifc)"/><rect x="20" y="140" width="280" height="42" rx="12" fill="var(--pale)" stroke="var(--line)"/><text x="160.0" y="165.9" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">计划存 Memory、断点恢复</text><rect x="380" y="140" width="280" height="42" rx="12" fill="var(--soft)" stroke="var(--line)"/><text x="520.0" y="165.6" text-anchor="middle" font-size="13" font-weight="700" fill="var(--clay)">会话存储：计划、检查点、可续跑</text><line x1="302" y1="161" x2="376" y2="161" stroke="var(--clay)" stroke-width="2" marker-end="url(#ifc)"/><rect x="20" y="192" width="280" height="42" rx="12" fill="var(--pale)" stroke="var(--line)"/><text x="160.0" y="217.9" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">满了就派干净的新子 agent</text><rect x="380" y="192" width="280" height="42" rx="12" fill="var(--soft)" stroke="var(--line)"/><text x="520.0" y="217.6" text-anchor="middle" font-size="13" font-weight="700" fill="var(--clay)">上下文管理：摘要 + 交接，不丢计划</text><line x1="302" y1="213" x2="376" y2="213" stroke="var(--clay)" stroke-width="2" marker-end="url(#ifc)"/><rect x="20" y="244" width="280" height="42" rx="12" fill="var(--pale)" stroke="var(--line)"/><text x="160.0" y="269.9" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">产物落地，只传引用</text><rect x="380" y="244" width="280" height="42" rx="12" fill="#fff" stroke="var(--line)"/><text x="520.0" y="269.6" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">产物存储：引用代替复制</text><line x1="302" y1="265" x2="376" y2="265" stroke="var(--mut)" stroke-width="2" marker-end="url(#ifa)"/><rect x="20" y="296" width="280" height="42" rx="12" fill="var(--pale)" stroke="var(--line)"/><text x="160.0" y="321.9" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">追踪决策模式、彩虹部署</text><rect x="380" y="296" width="280" height="42" rx="12" fill="#fff" stroke="var(--line)"/><text x="520.0" y="321.6" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">可观测性 + 版本路由：运行中的不打断</text><line x1="302" y1="317" x2="376" y2="317" stroke="var(--mut)" stroke-width="2" marker-end="url(#ifa)"/></svg><ul><li><b>任务契约：</b>委派四要素做成结构化字段，漏项可检查、产出可校验。</li><li><b>工具注册与发现：</b>描述质量直接决定 agent 走不走错路；记录调用失败，自动挑出该重写的描述。</li><li><b>会话存储：</b>计划、阶段摘要、检查点都要持久化，出错能从断点续跑，窗口满了能交接。</li><li><b>产物存储：</b>大产出落地，消息里只传引用。</li><li><b>可观测性与版本路由：</b>看决策模式而不看内容；运行中的 agent 钉在旧版本上跑完。</li></ul></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="doubts">
+  <h2><span class="n">20</span>存疑点</h2>
+  <div class="mine"><b>Miko 解读：</b><ul><li><b>数字都是 Anthropic 自己的内部评测。</b>90.2%、80%、40%、90% 都没有公开评测集，也没有外部复现，只能当作他们的说法。</li><li><b>90.2% 的对照组是「单 agent Opus 4」，不是「同样 token 预算的单 agent」。</b>既然 token 量解释了 80% 的差异，多智能体有多少优势来自架构、多少来自多花的 token，文章没拆开。</li><li><b>成本。</b>约 15 倍的 token 是硬成本，文章只说「任务价值要够高」，没给出怎么判断值不值。</li><li><b>时间。</b>文章发表于 2025 年 6 月，用的是 Claude 4 代模型，同步执行的瓶颈当时还没解决。后来的模型和产品可能已经变了，读的时候要把具体数字看成那个时间点的快照，原则部分更耐用。</li></ul></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="howto">
+  <h2>怎么用这篇</h2>
+  <ol><li><b>先判断要不要多智能体：</b>能不能拆成独立方向？值不值多花约 15 倍 token？</li><li><b>写清委派：</b>每个子任务都给目标、输出格式、工具和来源、边界。</li><li><b>把投入规则写进提示词：</b>简单 1 个 agent，比较 2–4 个，复杂 10 个以上。</li><li><b>先做小评测：</b>20 个真实查询 + 一个 LLM 评委 + 人工抽查。</li><li><b>上生产前准备好：</b>断点恢复、全链路追踪、彩虹部署；大产出落地传引用。</li></ol>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://www.anthropic.com/research/multi-agent-research-system">How we built our multi-agent research system</a>，Anthropic Engineering，2025-06-13。逐段中文全译见 全文翻译页。长图为 Miko 精读重绘；文中 3 张原图来自原文，版权归 Anthropic。标着「Miko 解读」的内容是我们自己的理解。</p>
+</footer>
+</div>
+</body>
+</html>
