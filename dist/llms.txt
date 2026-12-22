@@ -67,6 +67,7 @@
 多智能体（multi-agent，15）、编程智能体（coding-agents，18）、主动式智能体（proactive-agents，11）、智能体架构（agent-architecture，5）、Harness（agent-harness，18）、Agent 基础设施（agent-infrastructure，5）、企业智能体（enterprise-agents，4）、MCP 与工具（mcp，4）、编排与长任务（orchestration，5）、可观测性（observability，5）、智能体记忆（agent-memory，16）、上下文工程（context-engineering，14）、上下文压缩（context-compaction，3）、自我改进（self-improvement，6）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，3）、推理服务（inference，6）、模型路由（model-routing，3）、成本（cost，6）、评测（evaluation，16）、失败分析（failure-analysis，4）、安全与权限（security，12）、AI 安全与对齐（ai-safety，5）、RL 环境（rl-environments，5）、代码审查与验证（code-review，5）、人在回路（human-in-the-loop，5）、注意力与打扰（attention，4）、人与 AI 协作（human-ai-collaboration，9）、提示词（prompting，2）、大模型（llm，3）、AI 与经济（ai-economics，5）、学习路线与综述（learning-path，10）、AI 产品与发布（ai-products，5）、可复现（reproducibility，1）
 
 ## 总结
+- 日报 2026 年 12 月 21 日：这一天：评测说了算，工具和软件都在变薄
 - 周报 2026 年 12 月 14 日 – 20 日：这一周：harness 变薄，记忆学会做梦
 - 日报 2026 年 12 月 20 日：这一天：常驻 agent 的六块积木，和一份目标漂移报告
 - 日报 2026 年 12 月 19 日：这一天：推理、设计和记忆，各补一块

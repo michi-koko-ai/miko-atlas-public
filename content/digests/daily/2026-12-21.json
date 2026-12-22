@@ -1,0 +1,38 @@
+{
+  "id": "2026-12-21",
+  "date": "2026-12-21",
+  "period": "2026 年 12 月 21 日",
+  "title": "这一天：评测说了算，工具和软件都在变薄",
+  "summary": [
+    "今天加了 10 条记录，对应 8 篇阅读（Harbor 和 CS329Z 两边各记了一份）：评测与安全岛 3 条，AI Agents 岛 5 条，人机交互岛和 AI 推理岛各 1 条。",
+    "评测这条线最集中：Google 用 Harbor 在沙箱里同时评最终状态和过程，Anthropic 公开了对齐怎么训、怎么测，结论是分数好不等于没问题；斯坦福 CS329Z 把评估设计成请求、环境、停止条件、评分器四件事。",
+    "工具和工程这边，Addy 讲给 Opus 5.6 写 prompt 要给整个问题和检查办法，yan5xu 讲给 Agent 补上一层 App（做、存、推），Boris 认为软件奇点是造软件比计划还快。推理岛多了一篇讲温度为零时答案为什么还会变。"
+  ],
+  "entries": [
+    "2026-12-21-google-harbor-sandbox-evals",
+    "2026-12-21-harbor-agent-evaluation",
+    "2026-12-21-anthropic-aligning-claude",
+    "2026-12-21-stanford-cs329z-agents",
+    "2026-12-21-stanford-cs329z",
+    "2026-12-21-addyosmani-opus-5-6-prompting",
+    "2026-12-21-yan5xu-cli-to-mcp-tools",
+    "2026-12-21-rsi-infrastructure-yang",
+    "2026-12-21-bcherny-software-singularity",
+    "2026-12-21-thinking-machines-inference-nondeterminism"
+  ],
+  "insights": [
+    {
+      "island": "eval",
+      "text": "评测分数是单向证据：分数差说明有问题，分数好不足以证明没问题；会改环境的 agent 要同时查最终状态和过程。"
+    },
+    {
+      "island": "agents",
+      "text": "给 agent 的工具要像给人的 App：按意图打包动作、分层给状态、只在状态翻转时推送，harness 保持薄。"
+    },
+    {
+      "island": "hci",
+      "text": "写代码交给模型以后，瓶颈上移到把要做什么说清楚、审查和协调。"
+    }
+  ],
+  "by": "claude"
+}
