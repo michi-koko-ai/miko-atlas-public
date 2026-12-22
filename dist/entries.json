@@ -2863,6 +2863,68 @@
      "https://cs329z.stanford.edu/"
     ]
    ]
+  },
+  {
+   "id": "2026-12-21-thinking-machines-inference-nondeterminism",
+   "section": "inference",
+   "act": "read",
+   "type": "blog",
+   "title": "温度为零，答案为什么还会变？",
+   "url": "https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/",
+   "source": "Horace He 等／Thinking Machines Lab",
+   "summary": "动态批次能改变浮点归约路径，最高分在近似平局时可能交换。批次不变性解决一个变量，不等于整个 Agent 可重放。",
+   "insights": [
+    "固定采样规则并没有固定上游 logits。",
+    "同一 Qwen3-235B 提示词：1,000 次 80 种输出变为 1 种。另一组 Qwen3-8B 性能实验是 26 与 42 秒，二者不能混读。",
+    "对同一请求分别检验并发、缓存和批内位置；独立重放工具并验收产物。"
+   ],
+   "tags": [
+    "inference",
+    "reproducibility",
+    "attention"
+   ],
+   "keywords": [
+    "RMSNorm",
+    "Split-K",
+    "KV Cache",
+    "greedy decoding"
+   ],
+   "sharedAt": "2026-12-21",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-thinking-machines-inference-nondeterminism/"
+  },
+  {
+   "id": "2026-12-21-yan5xu-cli-to-mcp-tools",
+   "section": "agents",
+   "act": "read",
+   "type": "x",
+   "title": "从 CLI 回到 MCP：今天我们该如何为 Agent 设计工具",
+   "url": "https://x.com/yan5xu/status/2134976432480944478",
+   "source": "@yan5xu on X",
+   "topic": "Agent 工具设计",
+   "summary": "yan5xu 认为 CLI 和 MCP 不是二选一：早期 MCP 难用，是因为把裸接口和原始 JSON 直接丢给模型，少了一层 App。好的 Agent 工具做三件事：做（按意图打包的动作，结果尾部带 hint）、存（保真底账，分层给状态）、推（状态翻转时才叫醒 Agent）；Harness 做薄，沙盒按需挂载。文中数字是作者转述，未核对。",
+   "insights": [
+    "早期 MCP 的两难：中途增删工具会让 KV 缓存失效，为保缓存又把几十上百个 schema 全塞进开头，吃掉上下文、分散注意力",
+    "做：工具按意图打包动作，返回值尾部带动态 hint，踩到边界才出现，比写在系统提示里的规则更贴近当前决策",
+    "存：Record System 分三层给状态，HEAD 是现在能做什么，目录和摘要在中间，原始底账按需下钻",
+    "推：工具内部静默记账，只在越界或恢复的那一刻推一次自带因果的事件给 Agent，常态不花 token"
+   ],
+   "tags": [
+    "mcp",
+    "agent-harness",
+    "context-engineering",
+    "proactive-agents"
+   ],
+   "keywords": [
+    "tool-design",
+    "cli",
+    "kv-cache",
+    "hint",
+    "record-system",
+    "edge-triggered-events",
+    "app-layer"
+   ],
+   "sharedAt": "2026-12-21",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-yan5xu-cli-to-mcp-tools/"
   }
  ],
  "tags": [
@@ -3189,6 +3251,16 @@
    "island": "ai",
    "aliases": [
     "product-launch"
+   ]
+  },
+  {
+   "id": "reproducibility",
+   "zh": "可复现",
+   "island": "inference",
+   "aliases": [
+    "batch-invariance",
+    "determinism",
+    "nondeterminism"
    ]
   }
  ],

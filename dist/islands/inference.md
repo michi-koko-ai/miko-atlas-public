@@ -23,9 +23,12 @@
 - 路由放在请求开始，还是边做边换？
 
 ## 标签
-推理服务（4）、学习路线与综述（2）、提示缓存（2）、编排与长任务（2）、Harness（1）、KV 缓存（1）、模型路由（1）、成本（1）
+推理服务（5）、学习路线与综述（2）、提示缓存（2）、编排与长任务（2）、可复现（1）、注意力与打扰（1）、Harness（1）、KV 缓存（1）、模型路由（1）、成本（1）
 
-## 条目（5）
+## 条目（6）
+- [温度为零，答案为什么还会变？](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/) — 动态批次能改变浮点归约路径，最高分在近似平局时可能交换。批次不变性解决一个变量，不等于整个 Agent 可重放。（博客 · 2026-12-21）
+  - 收获：固定采样规则并没有固定上游 logits。；同一 Qwen3-235B 提示词：1,000 次 80 种输出变为 1 种。另一组 Qwen3-8B 性能实验是 26 与 42 秒，二者不能混读。；对同一请求分别检验并发、缓存和批内位置；独立重放工具并验收产物。
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-thinking-machines-inference-nondeterminism/
 - [Speculative Decoding: 0 to 1 LLM Inference](https://x.com/heman10x/status/2133880647605244113) — decode 时 GPU 大部分时间在搬权重，所以先让小草稿器猜几个词，大模型读一次权重并行检查；修正拒绝采样让输出分布和大模型单独跑完全一样。草稿器从独立小模型演进到 EAGLE、EAGLE-3、DSpark 和 Saguaro。（X 帖子 · 2026-12-18）
   - 收获：加速取决于接受率 α、草稿成本 c、一次猜几个 γ 和 batch：代码比开放文字接受率高，batch 打满后算力不再空闲，收益趋近 1 倍；接受规则 min(1, p/q)，被拒就从 max(0, p−q) 重新抽，所以是无损的：不改大模型的任何输出概率；EAGLE 读大模型的隐藏状态做 1 层草稿头，EAGLE-3 融合早中晚三层并用 Training-Time Test 训练；文中速度数字来自各论文自报；选型：先看 batch 和显存，有空闲 GPU 可考虑异步的 Saguaro；上线前把代码和开放文字分开测，并和 KV 压缩一起用
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-18-heman10x-speculative-decoding/

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂：温度为零，答案为什么还会变？</title>
+<meta name="claude:search" content="从浮点归约、动态拼批到推理可复现性，八步读懂 temperature=0 为什么仍会分叉。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#F8F5FC;--ink:#362A56;--mut:#5D537C;--sl:#5D537C;--clay:#776497;--pale:#F0E6F6;--soft:#E8EFFA;--line:#D7CBE7}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂 · LLM INFERENCE</small>
+  <h1>温度为零，答案为什么还会变？</h1>
+  <p>Horace He 等 · Thinking Machines Lab · 2025-09-10 · <a href="https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/">原文与原图</a> · <a href="https://github.com/thinking-machines-lab/batch-invariant-ops">开源示例</a> · <a href="https://docs.vllm.ai/en/stable/usage/reproducibility/">vLLM 指南</a></p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="5654" alt="八节解释贪心与分数、浮点舍入、动态拼批、三类算子、KV 边界、复现实验、强化学习和 Agent 回归验证。">
+  <a href="#thesis" style="left:5.56%;top:12.10%;width:88.89%;height:10.18%"><span>thesis</span></a>
+  <a href="#rounding" style="left:5.56%;top:23.55%;width:88.89%;height:8.62%"><span>rounding</span></a>
+  <a href="#chain" style="left:5.56%;top:33.45%;width:88.89%;height:15.74%"><span>chain</span></a>
+  <a href="#kernels" style="left:5.56%;top:50.47%;width:88.89%;height:11.11%"><span>kernels</span></a>
+  <a href="#cache" style="left:5.56%;top:62.85%;width:88.89%;height:8.62%"><span>cache</span></a>
+  <a href="#evidence" style="left:5.56%;top:72.74%;width:88.89%;height:6.93%"><span>evidence</span></a>
+  <a href="#rl" style="left:5.56%;top:80.95%;width:43.52%;height:7.32%"><span>rl</span></a>
+  <a href="#limits" style="left:50.93%;top:80.95%;width:43.52%;height:7.32%"><span>limits</span></a>
+  <a href="#apply" style="left:5.56%;top:89.54%;width:88.89%;height:5.66%"><span>apply</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#thesis">贪心固定的是规则</a><a href="#rounding">把浮点舍入从头算一遍</a><a href="#chain">从负载到输出分叉</a><a href="#kernels">固定的是归约，不是并行度</a><a href="#cache">缓存边界就是归约边界</a><a href="#evidence">80 → 1 与 26 → 42 是两组实验</a><a href="#rl">确定性有助于真正的同策略强化学习</a><a href="#limits">一致不等于正确，也不等于跨版本</a><a href="#apply">Agent 回归验证：两层不能混</a></nav>
+
+<section id="thesis">
+  <h2><span class="n">1</span>贪心固定的是规则</h2>
+  <p>Greedy decoding（贪心解码）对同一组 logits（未归一化分数）取最高项。分数是上游浮点运算的输出。如果两个候选差得不多，舍入扰动可能改变排序。固定 seed（随机种子）不能固定不同的浮点路径。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="rounding">
+  <h2><span class="n">2</span>把浮点舍入从头算一遍</h2>
+  <p>在 IEEE 64 位浮点中，10¹⁶ 附近相邻可表示数相差 2。先算 10¹⁶−10¹⁶ 得到 0，最后再加 1；先算 −10¹⁶+1 时，1 在此处舍入丢失，再加 10¹⁶ 就得到 0。</p><p class='mine'>教学例：把这两种结果当作候选 A 的分数，B 恒为 0.5，则胜者分别为 A、B。真实模型分数差通常远小于这个玩具。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="chain">
+  <h2><span class="n">3</span>从负载到输出分叉</h2>
+  <p>动态拼批改变输入张量形状。一些数学等价的 GPU 内核路径，在固定形状时各自可重复；换一个形状，累加顺序不同，结果却未必逐位相同。本文强调的是这种依赖，而不是其他用户内容泄漏，也不是任何变化都能归咎于原子加法。</p><p><a href='https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/#batch-invariance-and-determinism'>查看作者的批次图 ↗</a></p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="kernels">
+  <h2><span class="n">4</span>固定的是归约，不是并行度</h2>
+  <p>RMSNorm（均方根归一化）稳定单行的平方和；Matmul（矩阵乘法）保持 tile（分块）和 K 维点积累加一致；Attention（注意力）还要处理序列轴、前缀缓存和分块预填充。每个相关运算都要满足请求级不变性。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="cache">
+  <h2><span class="n">5</span>缓存边界就是归约边界</h2>
+  <p>32 为块长：把 80 个旧位置与 48 个新位置分开计算，分别需要 3 块和 2 块。先更新 KV cache（键值缓存）与 page table（页表），统一分页的 128 个位置只需 4 块。分块数只是机制例，不是速度结论。</p><p><a href='https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/#batch-invariant-attention'>查看作者的 Attention 配图 ↗</a></p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="evidence">
+  <h2><span class="n">6</span>80 → 1 与 26 → 42 是两组实验</h2>
+  <p>一致性：Qwen3-235B，1 个提示词、每组 1,000 次、每次 1,000 tokens、temperature=0；默认 80 种，批次不变 1 种。速度：单 GPU 的 Qwen3-8B，1,000 条约 90–110 输出 tokens 的序列，26 秒默认、55 秒未优化、42 秒改良注意力。42/26−1≈62%，表示这组总耗时增加。</p><p><a href='https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/#experiments'>核对作者实验和图 ↗</a></p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="rl">
+  <h2><span class="n">7</span>确定性有助于真正的同策略强化学习</h2>
+  <p>采样器与训练器如果对同一序列算出不同 log-probabilities（对数概率），采样实际使用的策略可能与训练假设不同。作者的 BigMath RLVR 实验中，数值逐位对齐组的 KL 散度为 0，重要性加权校正组也能继续训练；这是该设置下的证据，不证明其他任务都有同一收益。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="limits">
+  <h2><span class="n">8</span>一致不等于正确，也不等于跨版本</h2>
+  <p>同题产生 80 种文本不代表有 80 个错误。完全一样的文本也可能一样地错。vLLM 的复现约束包括相同硬件和版本；支持矩阵与代价要用部署环境实测。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="apply">
+  <h2><span class="n">9</span>Agent 回归验证：两层不能混</h2>
+  <p class='mine'>推理层：固定模型、tokenizer 与引擎版本；改变负载、位置或缓存命中，记录首个差异 token、top-2 分差与性能。工作流层：固定工具、时间与检索快照来重放，再在真实环境独立核对产物与副作用。优先把确定性用在定位回归和训练采样，不先给所有线上流量加成本。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>中文独立解读，非全文翻译。原图由 <a href='https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/'>Thinking Machines Lab 原文</a> 提供，本页只链接原图，不复制。</p>
+</footer>
+</div>
+</body>
+</html>

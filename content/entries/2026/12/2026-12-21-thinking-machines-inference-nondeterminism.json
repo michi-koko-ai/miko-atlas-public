@@ -1,0 +1,29 @@
+{
+  "id": "2026-12-21-thinking-machines-inference-nondeterminism",
+  "section": "inference",
+  "act": "read",
+  "type": "blog",
+  "title": "温度为零，答案为什么还会变？",
+  "url": "https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/",
+  "source": "Horace He 等／Thinking Machines Lab",
+  "summary": "动态批次能改变浮点归约路径，最高分在近似平局时可能交换。批次不变性解决一个变量，不等于整个 Agent 可重放。",
+  "insights": [
+    "固定采样规则并没有固定上游 logits。",
+    "同一 Qwen3-235B 提示词：1,000 次 80 种输出变为 1 种。另一组 Qwen3-8B 性能实验是 26 与 42 秒，二者不能混读。",
+    "对同一请求分别检验并发、缓存和批内位置；独立重放工具并验收产物。"
+  ],
+  "tags": [
+    "inference",
+    "batch-invariance",
+    "reproducibility",
+    "attention"
+  ],
+  "keywords": [
+    "RMSNorm",
+    "Split-K",
+    "KV Cache",
+    "greedy decoding"
+  ],
+  "sharedAt": "2026-12-21",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-thinking-machines-inference-nondeterminism/"
+}

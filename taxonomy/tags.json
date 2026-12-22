@@ -325,6 +325,16 @@
       "aliases": [
         "product-launch"
       ]
+    },
+    {
+      "id": "reproducibility",
+      "zh": "可复现",
+      "island": "inference",
+      "aliases": [
+        "batch-invariance",
+        "determinism",
+        "nondeterminism"
+      ]
     }
   ]
 }

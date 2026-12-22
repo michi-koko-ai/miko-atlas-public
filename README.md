@@ -7,7 +7,7 @@ Miko 的知识之海：一张由知识岛组成的个人航海图，也是一个
 <!-- MAP:START -->
 ## 总览图
 
-84 条记录，6 座岛，更新于 2026-12-21。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
+86 条记录，6 座岛，更新于 2026-12-21。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
 **一图** 是一图读懂长图，**页面** 是精读页面，**记录** 是条目数据。标题链接到原文。
 
 > 网站：https://michi-koko-ai.github.io/miko-atlas-public/ 。**页面** 是 GitHub Pages 上的精读页面，**源文件** 是这个仓库里的同一个文件。原文配图和中文全译不在公开版里，请看原文链接。
@@ -15,8 +15,8 @@ Miko 的知识之海：一张由知识岛组成的个人航海图，也是一个
 ```mermaid
 flowchart LR
   ai["AI<br/>AI 星空岛 · 6 条"]
-  inference["AI 推理<br/>推理齿轮工坊 · 5 条"]
-  agents["AI Agents<br/>智能体浮空岛 · 36 条"]
+  inference["AI 推理<br/>推理齿轮工坊 · 6 条"]
+  agents["AI Agents<br/>智能体浮空岛 · 37 条"]
   memory["记忆与上下文<br/>记忆书林 · 11 条"]
   eval["评测与安全<br/>评测灯塔 · 16 条"]
   hci["人机交互<br/>人机集市 · 10 条"]
@@ -45,10 +45,11 @@ flowchart LR
 - 01-01 [2025: The year in LLMs](https://simonwillison.net/2025/Dec/31/the-year-in-llms/) · [记录](content/entries/2026/01/2026-01-01-simon-year-in-llms.json)
 
 <a id="inference-岛"></a>
-### AI 推理 · 推理齿轮工坊（5 条）
+### AI 推理 · 推理齿轮工坊（6 条）
 
 模型怎么跑得又快又省：服务、批处理、缓存、量化和硬件。
 
+- 12-21 [温度为零，答案为什么还会变？](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/) · [一图](content/pages/2026-12-21-thinking-machines-inference-nondeterminism/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-thinking-machines-inference-nondeterminism/) · [源文件](content/pages/2026-12-21-thinking-machines-inference-nondeterminism/index.html) · [记录](content/entries/2026/12/2026-12-21-thinking-machines-inference-nondeterminism.json)
 - 12-18 [Speculative Decoding: 0 to 1 LLM Inference](https://x.com/heman10x/status/2133880647605244113) · [一图](content/pages/2026-12-18-heman10x-speculative-decoding/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-18-heman10x-speculative-decoding/) · [源文件](content/pages/2026-12-18-heman10x-speculative-decoding/index.html) · [记录](content/entries/2026/12/2026-12-18-heman10x-speculative-decoding.json)
 - 12-17 [大致谈谈我对 persistent 模式的理解](https://x.com/chengyongru/status/2133555702631391364) · [一图](content/pages/2026-12-17-chengyongru-persistent-mode/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-17-chengyongru-persistent-mode/) · [源文件](content/pages/2026-12-17-chengyongru-persistent-mode/index.html) · [记录](content/entries/2026/12/2026-12-17-chengyongru-persistent-mode.json)
 - 12-15 [Directionless to Inference (Part 1)](https://x.com/say_lee_x/status/2131669364231258492) · [一图](content/pages/2026-12-15-directionless-to-inference/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-15-directionless-to-inference/) · [源文件](content/pages/2026-12-15-directionless-to-inference/index.html) · [记录](content/entries/2026/12/2026-12-15-directionless-to-inference.json)
@@ -56,10 +57,11 @@ flowchart LR
 - 12-12 [Persistent reasoning（OpenAI API 指南）](https://developers.openai.com/api/docs/guides/persistent-reasoning) · [记录](content/entries/2026/12/2026-12-12-openai-persistent-reasoning.json)
 
 <a id="agents-岛"></a>
-### AI Agents · 智能体浮空岛（36 条）
+### AI Agents · 智能体浮空岛（37 条）
 
 智能体的架构、主动性、工具和多智能体协作。
 
+- 12-21 [从 CLI 回到 MCP：今天我们该如何为 Agent 设计工具](https://x.com/yan5xu/status/2134976432480944478) · [一图](content/pages/2026-12-21-yan5xu-cli-to-mcp-tools/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-yan5xu-cli-to-mcp-tools/) · [源文件](content/pages/2026-12-21-yan5xu-cli-to-mcp-tools/index.html) · [记录](content/entries/2026/12/2026-12-21-yan5xu-cli-to-mcp-tools.json)
 - 12-21 [斯坦福 CS329Z：Engineering AI Agents](https://x.com/diyi_yang/status/2134724432212209736) · [一图](content/pages/2026-12-21-stanford-cs329z-agents/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-stanford-cs329z-agents/) · [源文件](content/pages/2026-12-21-stanford-cs329z-agents/index.html) · [记录](content/entries/2026/12/2026-12-21-stanford-cs329z-agents.json)
 - 12-21 [Stanford CS329Z：Engineering AI Agents](https://x.com/Diyi_Yang/status/2134724432212209736) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-stanford-cs329z/) · [源文件](content/pages/2026-12-21-stanford-cs329z/index.html) · [记录](content/entries/2026/12/2026-12-21-stanford-cs329z.json)
 - 12-21 [RSI 为什么应当被视作基础建设？](https://wanshuiyin.github.io/ARIS-in-AI-Offer/blogs/rsi_as_infrastructure.html) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-rsi-infrastructure-yang/) · [源文件](content/pages/2026-12-21-rsi-infrastructure-yang/index.html) · [记录](content/entries/2026/12/2026-12-21-rsi-infrastructure-yang.json)

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 从 CLI 回到 MCP</title>
+<meta name="claude:search" content="一张长图概括 yan5xu 的 X 长文《从 CLI 回到 MCP：今天我们该如何为 Agent 设计工具》：CLI 热潮与 MCP 年底回潮、KV-Cache 前缀规则下早期 MCP 的两难、少了 App 层的五件脏活、做存推三大支柱、薄 Harness 与沙盒只是工具、hint、Record System 与 LOD、边沿翻转事件、五模块外壳、五把自检尺子，以及 Miko 的理解。点图上每一块跳到下方细节和原图。类似信息图、一页纸总结、cheat sheet。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>从 CLI 回到 MCP：今天我们该如何为 Agent 设计工具</h1>
+  <p>yan5xu · X Article · 2026-12-21 · <a href="https://x.com/yan5xu/status/2134976432480944478">X 原帖</a> · 原文全文</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="9018" alt="一图读懂：从 CLI 回到 MCP。依次是：一句话结论和做存推三件事；MCP 年底的数字；从 Function Call 到新版 MCP 的历史；早期 MCP 的两难和 CLI 接不住的四件事；少了 App 层被甩给模型的五件事和做存推对照；薄 Harness 与独立工具层的结构；Record System 三层披露；hint 和因果自包含事件的例子；五模块外壳；Miko 的对照和存疑；理想的一个回合；最后是五把自检尺子。">
+  <a href="#core" style="left:5.56%;top:7.58%;width:88.89%;height:7.76%"><span>core</span></a>
+  <a href="#nums" style="left:5.56%;top:16.14%;width:88.89%;height:7.54%"><span>nums</span></a>
+  <a href="#history" style="left:5.56%;top:24.48%;width:88.89%;height:6.55%"><span>history</span></a>
+  <a href="#kvcache" style="left:5.56%;top:31.83%;width:43.52%;height:6.14%"><span>kvcache</span></a>
+  <a href="#cli" style="left:50.93%;top:31.83%;width:43.52%;height:6.14%"><span>cli</span></a>
+  <a href="#applayer" style="left:5.56%;top:38.77%;width:43.52%;height:7.32%"><span>applayer</span></a>
+  <a href="#pillars" style="left:50.93%;top:38.77%;width:43.52%;height:7.32%"><span>pillars</span></a>
+  <a href="#harness" style="left:5.56%;top:46.89%;width:88.89%;height:9.87%"><span>harness</span></a>
+  <a href="#lod" style="left:5.56%;top:57.55%;width:88.89%;height:6.96%"><span>lod</span></a>
+  <a href="#hint" style="left:5.56%;top:65.32%;width:43.52%;height:7.05%"><span>hint</span></a>
+  <a href="#events" style="left:50.93%;top:65.32%;width:43.52%;height:7.05%"><span>events</span></a>
+  <a href="#modules" style="left:5.56%;top:73.17%;width:88.89%;height:5.41%"><span>modules</span></a>
+  <a href="#mine" style="left:5.56%;top:79.37%;width:43.52%;height:6.25%"><span>mine</span></a>
+  <a href="#check" style="left:50.93%;top:79.37%;width:43.52%;height:6.25%"><span>check</span></a>
+  <a href="#round" style="left:5.56%;top:86.42%;width:88.89%;height:6.22%"><span>round</span></a>
+  <a href="#rulers" style="left:5.56%;top:93.44%;width:88.89%;height:3.55%"><span>rulers</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#nums">2 数字</a><a href="#history">3 历史</a><a href="#kvcache">4 早期困境</a><a href="#cli">5 CLI 局限</a><a href="#applayer">6 App 层</a><a href="#pillars">7 做存推</a><a href="#harness">8 薄 Harness</a><a href="#lod">9 Record System</a><a href="#hint">10 做与 hint</a><a href="#events">11 Events</a><a href="#modules">12 五模块</a><a href="#mine">13 Miko 对照</a><a href="#check">14 存疑</a><a href="#round">15 理想回合</a><a href="#rulers">尺子</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>不是路线之争，是工具设计</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>2026 年初，OpenClaw 创始人 Peter Steinberger 在播客里说「Every MCP would be better as a CLI」，两周后 Karpathy 发帖说 CLI 是 Agent 最顺手的工具界面，《MCP is dead. Long live the CLI》冲上 Hacker News。作者自己 3 月也写过《CLI is All Agents Need》。一整年里，微软、Cloudflare、钉钉、企业微信、腾讯会议、知乎都推了面向 Agent 的官方 CLI。</p><p>但到年底，MCP 并没有消失，Atlassian、Google Workspace、Salesforce 反而在加码。作者的结论是：这不是二选一。真正要回答的是<b>今天该怎么给 Agent 设计工具</b>。</p><div class="quote">一个设计合格的 Agent 工具，其实只干三件彼此正交的事：做、存、推。</div><p>文章后半提出的方法作者特别强调<b>独立于协议</b>：结合新版 MCP 来讲，是因为它的 Tools、Tasks、Elicitation、Events 刚好能承载这套方法；走自研 RPC 或混合 CLI，做对这几件事效果一样成立。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="nums">
+  <h2><span class="n">2</span>年底的几组数字</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>数字</th><th>含义（作者转述）</th></tr></thead><tbody><tr><td>1,500 万+ / 次每工作日</td><td>Atlassian 10 月底按任务重构的 Jira MCP v2：月活近 200 万，3 月以来涨了 8 倍</td></tr><tr><td>5 个工具 / 28,000+ 接口</td><td>Salesforce 12 月初发布的 MCP Server，只暴露 5 个工具</td></tr><tr><td>~1,000 Token（vs 117 万）</td><td>Cloudflare 2 月的 Code Mode MCP，2,500 多个端点只暴露 search() 和 execute()</td></tr><tr><td>6 + 46；0.20 → 0.09；最多省 25%</td><td>Jira MCP v2：6 个常驻核心工具 + 46 个按需发现工具；每次运行失败工具调用数下降；同等任务省 Token（官方内部评测）</td></tr><tr><td>39,809 轮，97%+</td><td>Holon 10 月公开的生产流水线统计：超过 97% 的执行轮次由 Webhook 或续跑驱动，不是人发消息</td></tr><tr><td>1,300+ PR / 周</td><td>Stripe Minions 无人值守 PR，隔离开发机做成 10 秒热启动的可替换工具</td></tr></tbody></table></div><div class="mine"><b>Miko 解读：</b>这些数字都是作者在文中转述的厂商或团队公开数据，原帖没有附逐条出处，我们没有逐条核对。它们共同指向一件事：大厂的 MCP 越做越好，靠的是<b>收敛工具数量、按任务设计</b>，而不是把接口铺得更全。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="history">
+  <h2><span class="n">3</span>从 Function Call 到新版 MCP</h2>
+  <ul><li><b>Function Call / Tool Use：</b>开发者给模型一张工具清单，模型吐出「调 get_weather，城市填北京」，外层程序真正去调，再把结果贴回对话。</li><li><b>MCP：</b>Anthropic 定了一套共同协议，把「逐个硬集成」变成「插拔式生态」，像电脑统一用上 USB。</li><li><b>早期困境：</b>KV-Cache 前缀规则 + 粗糙的 MCP，见第 4 块。</li><li><b>CLI + 沙盒：</b>Manus 2025 年 3 月上线时没用 MCP，把能力建在沙盒里。沙盒继承人类几十年的工具生态，还能直接写 Python 调 API，「沙盒加 bash-use 成了 MCP 的超集」。模型预训练吃过海量命令行数据，终端也容易搭 RL 训练场。</li><li><b>新版 MCP（2026-07-28）：</b>全面转向无状态架构，把异步长任务（Tasks）、多轮人机交互（Elicitation）和独立事件推送（Events）收进官方标准扩展。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="kvcache">
+  <h2><span class="n">4</span>早期 MCP 为什么苦</h2>
+  <p>tool schema 摆在请求最头部。按 KV-Cache 前缀一致的规则，会话中途改、加、删任何一个工具，后面整段缓存全部失效，成本飙升、响应变慢。由此逼出两个问题：不能动态加载；第一次请求就得把所有可能用到的工具全摆上。</p><p>再叠加早期很多 MCP 只是把服务端所有接口一条条罗列进 schema，结果是冗余定义常驻头部吃掉上下文，几十上百个工具分散模型注意力，选工具和填参数反而更差。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="quote">大家真正「苦」的其实不是 MCP 这个协议本身，而是当时大模型推理 API 里使用工具的方式不对，再加上早期粗糙的 MCP 把问题放大了。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="cli">
+  <h2><span class="n">5</span>CLI 的天花板</h2>
+  <p>CLI 本质是 request-response：发一次命令，返回一个结果。真实业务里的 Agent 需要：</p><ul><li><b>异步任务：</b>几分钟甚至几小时，不可能立刻响应。</li><li><b>多步任务：</b>一个业务动作横跨多步状态流转。</li><li><b>人机交互：</b>执行到一半要人确认、补信息、审批。</li><li><b>反向触发：</b>工具方在有事发生时主动通知 Agent。</li></ul><p>作者还留了两个问题，后文给出答案：沙盒真的等于 Agent 吗（第 8 块）？早期 MCP 的毛病是协议不行，还是用法不对（第 6 块）？</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="applayer">
+  <h2><span class="n">6</span>砍掉的那层 App</h2>
+  <div class="quote">现实中从来没有哪个人类用户，会直接对着后端几十个裸 REST API 办公。</div><p>LLM 没有魔法：它和人脑一样，注意力带宽有限、工作记忆有限。人用飞书、美团时，App 替人做了未读聚焦、表单防呆、主动通知。过去两年大多数 MCP 拿着 OpenAPI 把几十上百个 CRUD 接口 1:1 转成工具，等于把这层 App 直接砍掉。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>App 层砍掉后，五类本该由确定性代码完成的事被甩给了模型：</p><ul><li><b>探路：</b>不知道系统现在有什么，只能连调四五个列表接口。</li><li><b>扫读：</b>整篇文档、整页 HTML、几千行日志原样倒进上下文。</li><li><b>拼装与防呆：</b>一个动作拆成五六个原子接口，中途出错留下建到一半的草稿、卡在中间态的工单、没关掉的实例。</li><li><b>状态判断与纠偏：</b>只回状态码或原始报错，模型只能盲猜重试。</li><li><b>轮询盯防：</b>没有事件通知，只能 sleep 再查。</li></ul><div class="box"><b>作者的判断标准：</b>探路、扫读、拼装防呆、状态校验和轮询盯防这些确定性工作，是在工具代码里跑，还是在模型的注意力里跑？</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="pillars">
+  <h2><span class="n">7</span>做、存、推，对齐人类 App</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>支柱</th><th>人类 App 里的角色</th><th>在 Agent 工具里的职责</th></tr></thead><tbody><tr><td>做（Tools / Tasks / Elicitation + hint）</td><td>按钮、表单防呆、进度条、权限弹窗、界面引导</td><td>意图级事务动作、托管长任务、执行边界原位挂起审批、返回里附带就地纠偏提示</td></tr><tr><td>存（Record System）</td><td>首页看板、目录、历史记录、详情页</td><td>守住 100% 原始底账，作为跨 Agent 共享的领域记忆，按 LOD 给快照、目录和切片</td></tr><tr><td>推（Events）</td><td>通知中心、红点、消息订阅</td><td>源头过滤噪音，只在关键状态跃迁时推自包含事件</td></tr></tbody></table></div><p>作者说最容易被忽略的是「存」：对话窗口有限又临时，会截断、压缩、重开，不能拿聊天记录当数据库。</p><div class="mine"><b>Miko 解读：</b>把作者的类比画成一张对照图：给人的界面是像素和按钮，给 Agent 的界面是结构化快照、意图动作、就地引导和领域事件。产品经理和前端原来干的活没有消失，只是对象从人换成了 Agent。<svg viewBox="0 0 660 300" role="img" aria-label="Miko 示意：人用的 App 三层对应 Agent 工具的做、存、推" style="width:100%;height:auto;display:block;margin:10px 0">
+<text x="150" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">给人用：App 层</text>
+<text x="510" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="var(--clay)">给 Agent 用：工具层</text>
+<g font-size="15">
+<rect x="30" y="44" width="240" height="66" rx="12" fill="var(--pale)" stroke="var(--line)"/><text x="150" y="72" text-anchor="middle" fill="var(--ink)">按钮 · 表单防呆 · 进度条</text><text x="150" y="94" text-anchor="middle" fill="var(--mut)" font-size="13">权限弹窗 · 界面提示</text>
+<rect x="30" y="128" width="240" height="66" rx="12" fill="var(--pale)" stroke="var(--line)"/><text x="150" y="156" text-anchor="middle" fill="var(--ink)">首页看板 · 目录 · 历史</text><text x="150" y="178" text-anchor="middle" fill="var(--mut)" font-size="13">文档详情页</text>
+<rect x="30" y="212" width="240" height="66" rx="12" fill="var(--pale)" stroke="var(--line)"/><text x="150" y="240" text-anchor="middle" fill="var(--ink)">通知中心 · 红点</text><text x="150" y="262" text-anchor="middle" fill="var(--mut)" font-size="13">消息订阅</text>
+<rect x="390" y="44" width="240" height="66" rx="12" fill="var(--soft)" stroke="var(--clay)"/><text x="510" y="72" text-anchor="middle" fill="var(--ink)" font-weight="700">做</text><text x="510" y="94" text-anchor="middle" fill="var(--sl)" font-size="13">意图动作 · Tasks · Elicitation · hint</text>
+<rect x="390" y="128" width="240" height="66" rx="12" fill="var(--soft)" stroke="var(--clay)"/><text x="510" y="156" text-anchor="middle" fill="var(--ink)" font-weight="700">存</text><text x="510" y="178" text-anchor="middle" fill="var(--sl)" font-size="13">Record System · HEAD · LOD</text>
+<rect x="390" y="212" width="240" height="66" rx="12" fill="var(--soft)" stroke="var(--clay)"/><text x="510" y="240" text-anchor="middle" fill="var(--ink)" font-weight="700">推</text><text x="510" y="262" text-anchor="middle" fill="var(--sl)" font-size="13">Events · 边沿翻转 · 游标</text>
+</g>
+<g stroke="var(--clay)" stroke-width="2.5" fill="none"><path d="M278 77 H382"/><path d="M278 161 H382"/><path d="M278 245 H382"/></g>
+<g fill="var(--clay)"><path d="M382 71 l10 6 -10 6z"/><path d="M382 155 l10 6 -10 6z"/><path d="M382 239 l10 6 -10 6z"/></g>
+</svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="harness">
+  <h2><span class="n">8</span>Harness 退回薄层，沙盒只是工具</h2>
+  <p>很多团队的 Harness 越堆越重：接工单系统就往 System Prompt 里注入上下文，接 CI 就写轮询脚本，接审批流就在主循环里塞状态机，最后变成一个庞大的 if / else Prompt 拼接器。同时模型几个月一代，给弱模型兜底的硬编排很快变成累赘。</p><div class="quote">根因只有一个：定制化放错了位置。</div><p>和具体业务域绑定的东西（当前状态、防踩坑规矩、哪个动作要异步、什么变化要叫醒 Agent）天生属于工具本身。外移之后：主框架回归稳定、扩展靠工具组合（插上即生效、拔掉无残留）、改动锁在单个工具里、模型每次升级都能直接变成能力提升。同一套工具还能给前台对话 Agent、后台定时 Agent 和不同宿主复用。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>作者引的旁证：Anthropic 工程师 William Hu 在《Building always-on agents》里把事件收件箱、定时器、记忆目录、权限与延迟调用、发件箱都放在模型循环之外；一位 Bot 团队成员说规则要写进 MCP 工具层而不是靠记忆；Anthropic 的 Claude Managed Agents 把沙盒、记忆、权限做成独立托管资源。</p><div class="quote">Agent Loop 就是 Agent Loop，沙盒只是 Agent Loop 上的一个工具。</div><div class="mine"><b>Miko 解读：</b>落到选型上，可以先问一个问题：这件事要不要跑代码？<svg viewBox="0 0 660 230" role="img" aria-label="Miko 示意：先看要不要执行代码，再看是不是有状态的业务对象，选沙盒加 CLI，或做存推的工具" style="width:100%;height:auto;display:block;margin:10px 0">
+<g font-size="14" text-anchor="middle">
+<rect x="230" y="14" width="200" height="50" rx="12" fill="var(--ink)"/><text x="330" y="44" fill="var(--bg)" font-weight="700">这件事要不要跑代码？</text>
+<rect x="30" y="120" width="240" height="70" rx="12" fill="var(--pale)" stroke="var(--line)"/><text x="150" y="148" fill="var(--ink)" font-weight="700">要：挂沙盒 + CLI</text><text x="150" y="170" fill="var(--mut)" font-size="12">PDF、音视频、写脚本、跑测试</text>
+<rect x="390" y="120" width="240" height="70" rx="12" fill="var(--soft)" stroke="var(--clay)"/><text x="510" y="148" fill="var(--ink)" font-weight="700">不要：业务对象工具</text><text x="510" y="170" fill="var(--mut)" font-size="12">工单、审批、文档、日程 → 做·存·推</text>
+</g>
+<g stroke="var(--clay)" stroke-width="2.5" fill="none"><path d="M290 66 L170 112"/><path d="M370 66 L490 112"/></g>
+<g fill="var(--clay)"><path d="M166 104 l-6 12 12 -1z"/><path d="M494 104 l6 12 -12 -1z"/></g>
+<text x="330" y="222" text-anchor="middle" font-size="13" fill="var(--mut)">两边都挂在同一个薄 Harness 上，沙盒不是本体</text>
+</svg>常驻型、个人型 Agent 尤其需要这样拆，因为场景开放、长期在线，不可能在主框架里穷举业务分支。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="lod">
+  <h2><span class="n">9</span>Record System：记录本身就是智能</h2>
+  <p>真实工具背后几乎都是有生命周期的状态对象（Git 仓库、电商订单、工单、客户档案）。只看此刻的切片不够，还要知道状态是怎么演变来的。用数据工程的话说：底层是 100% 保真的数据湖（流水和版本历史），HEAD、目录、规矩和 Note 是它在不同精细度下的投影，总结失真时可以钻回去读一手事实。</p><p>它还是多 Agent 共享的世界状态中枢。作者的例子：前线接待 Agent 把客户需求、顾虑、报障随手记进客户的 Record System；几周后写续约方案的 Agent 看到完整的三个月记录；季末复盘 Agent 批量扫一遍就能总结丢单根因。</p><div class="quote">业务记忆不该拴在单个 Agent 的私有会话里，Record System 本质上就是共享的工具层 Memory。</div><div class="mine"><b>Miko 解读：</b>三层披露画出来就是一座塔：越往下越细、越少进上下文。<svg viewBox="0 0 660 260" role="img" aria-label="Miko 示意：同一份底账的三层披露，越往下越详细、越少进上下文" style="width:100%;height:auto;display:block;margin:10px 0">
+<polygon points="250,20 410,20 450,90 210,90" fill="var(--clay)"/><text x="330" y="52" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">LOD 0 · HEAD</text><text x="330" y="74" text-anchor="middle" font-size="13" fill="#fff">几百字 · 开局注入</text>
+<polygon points="205,98 455,98 500,168 160,168" fill="var(--soft)" stroke="var(--clay)"/><text x="330" y="130" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">LOD 1 · 目录 + 摘要</text><text x="330" y="152" text-anchor="middle" font-size="13" fill="var(--sl)">ID · 标题 · 版本 · 一句话</text>
+<polygon points="155,176 505,176 550,246 110,246" fill="var(--pale)" stroke="var(--line)"/><text x="330" y="208" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">LOD 2 · 原始底账</text><text x="330" y="230" text-anchor="middle" font-size="13" fill="var(--sl)">全量流水 · 源码 · 日志（按需下钻）</text>
+<g font-size="13" fill="var(--mut)"><text x="560" y="58">常驻上下文</text><text x="560" y="136">看目录再定去向</text><text x="566" y="214">平时不进上下文</text></g>
+<path d="M60 30 V236" stroke="var(--mut)" stroke-width="2"/><path d="M54 228 l6 12 6 -12z" fill="var(--mut)"/><text x="50" y="140" font-size="13" fill="var(--mut)" text-anchor="end" transform="rotate(-90 50 140)">越来越细</text>
+</svg></div><p><b>HEAD 谁来更新？</b>程序统计只知 What（12 个实例、3 个在跑），不知 Why。在工具里塞大模型又慢又不可控。作者的做法：工具用 readOnlyHint 这类标记区分读写，某轮调了写工具，宿主在回合收尾钩子里提醒调用方 Agent 顺手更新 HEAD（这是宿主层约定，不属于 MCP 协议）。</p><p><b>下钻 LOD 2 时工具要包掉的机械活：</b>grep 命中标题或函数签名时直接展开整节；读超长文档时自动给带行号的大纲；读文档时顺带返回双向链接，查报错时推荐最相似的 3 条已解决记录。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="hint">
+  <h2><span class="n">10</span>做：意图动作、执行边界、hint</h2>
+  <p><b>按任务意图设计动作。</b>三个典型：浏览器的 mouse_move → click → sleep → get_html → screenshot 五个回合合成 act(steps, look: true)；工单里的 create_row、insert_member、bind_subscription 打包成要么全成功要么干净回滚的事务；改长文用锚点编辑（old / new、old_end、edits）加 base_version 校验，锚点对不上就整次放弃并弹回真实原文。</p><p><b>把异步和审批接进执行边界。</b>ext-tasks（SEP-2663）是 Server-directed：模型照常调用，跑得快就同步返回，慢就转后台、先给任务 ID、完成后推通知。Elicitation 让工具在执行边界原位挂起，返回 input_required，人确认后原地续跑。凭据走 mode: "url" 的外部链接或凭据代理，模型只传逻辑名，绝不进上下文。</p><p><b>用动态 hint 替代厚说明书。</b>写在 System Prompt 头部的规矩随对话拉长越来越远；工具返回落在上下文最尾部，紧贴 next token。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>三条规矩：</p><ul><li><b>四段式：</b>现状（带编号和数字）。触发条件的话预期动作：可直接执行的命令。除安全红线外不硬拦、只提示。</li><li><b>节流：</b>同一条 hint 不要每次都刷，比如只在落后 10 / 20 / 30 条时各提醒一次，单次最多 3 条。</li><li><b>分轨：</b>主数据保持纯 JSON 可以直接 parse，hint 放独立块，也和外部抓回的不可信正文隔开，防注入。</li></ul><pre><code>{ "status": "ok", "file": "src/auth.go", "version": 14, "changed_lines": 6 }
+&lt;hint&gt;
+当前沙盒 repo-api 已有 3 次本地提交、距上次推送已超过 15 分钟。确认本轮改动测试通过的话，请及时推送到远端分支：run("git push origin feat/auth-fix")
+&lt;/hint&gt;</code></pre><p>原文的例子，长图上为排版缩写过。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="events">
+  <h2><span class="n">11</span>推：翻转驱动方向，源头降噪</h2>
+  <p>人发消息是一种 Event，Timer 到点也是一种 Event。把人、时间和外部系统的信号统一成事件流，主循环就很干净。但事件能唤醒昂贵的模型，无差别广播会引发风暴。作者举了一个多 Bot 群聊的例子：每条消息所有 Bot 都要读一遍，额度消耗极快。</p><div class="quote">事件设计的核心不是「多发」，而是「源头降噪」。</div><p>编译进度、心跳、常规物流中转都在 Record System 里静默记账；只在<b>边沿翻转</b>时推：长任务完成或失败、外部入站信号、健康度越过阈值（翻转时推一次，恢复时再推一次）、共享核心资产发新版。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>消费方式收敛成<b>二元消费</b>：定时读 HEAD 做报告；平时休眠，异常唤醒后按需拉取。宿主侧还能分级：固定套路交给脚本，低优变更追加进快照，真要判断才叫醒大模型。</p><p>三条硬底线：订阅要支持细粒度筛选（ext-events / SEP-3415，Webhook、Push、Poll 三种投递）；事件是带 eventId、cursor 的因果自包含卡片，断线按游标续传、按 eventId 去重；临时订阅绑定任务生命周期，任务关闭时同一事务里退订，避免僵尸订阅。</p><pre><code>Bad：{"event": "resource.updated", "uri": "ci://repo-a/runs"}
+
+Good：{ "eventId": "evt-8921", "cursor": "c-44102", "name": "ci.run_failed",
+  "data": { "repo": "acme/api", "pr": 412, "from": "running", "to": "failed",
+    "failed_step": "unit-test",
+    "error_excerpt": "TestAuthTokenRefresh: expected 200, got 401 (auth_test.go:88)" } }</code></pre>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="modules">
+  <h2><span class="n">12</span>五模块范式：把外部系统装进来</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>模块</th><th>支柱</th><th>核心职责</th></tr></thead><tbody><tr><td>01 视图与记忆入口</td><td>存</td><td>HEAD 概貌、目录索引、领域规矩；写后由调用方刷新意图</td></tr><tr><td>02 动作与安全边界</td><td>做</td><td>意图级事务、异步托管、高危原位审批、凭据代理隔离</td></tr><tr><td>03 动态引导轨</td><td>做</td><td>纯 JSON 数据区 + 尾部四段式 hint 与节流</td></tr><tr><td>04 记录与读取层</td><td>存</td><td>原始底账（或影子账本与差量游标）、结构感知检索、大纲降级</td></tr><tr><td>05 事件与异常感知层</td><td>推</td><td>流水内部消化、源头筛选、边沿翻转推送、游标续传与自动退订</td></tr></tbody></table></div><p>源码改不动的外部系统要补两处：给无状态裸接口补<b>影子账本</b>（记下操作流水、上次游标和已处理指纹）；给不支持推送的服务补<b>合成事件探针</b>（定时器 + 差量脚本，没变化时零 Token 退出，难判断的文本再单次调轻量模型分级）。</p><p>两档演进：<b>轻装外挂</b>先在宿主侧用常驻状态文档当虚拟 HEAD、脚本 + 键值存储包住动作和 hint、定时器当探针；<b>原生内聚</b>等规则跑稳、需要跨团队复用时，再做成原生 MCP Server。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mine">
+  <h2><span class="n">13</span>Miko 解读：拿来对照自己的 agent</h2>
+  <div class="mine"><b>Miko 解读：</b>这篇最有用的不是 MCP 和 CLI 的比较，而是一张审视清单。下面几条是我们自己的理解，不是原文结论：<ul><li><b>把一大批 API 转成 MCP 时：</b>作者点名 1:1 转换是反例。先按任务意图收敛成少量常驻工具，其余按需发现，Jira v2 和 Cloudflare 都是这个思路。</li><li><b>Memory 放在哪：</b>对话存储解决的是「聊过什么」，Record System 解决的是「业务对象现在什么样、怎么变过来的」。两者互补，后者应归业务对象和工具层，多个 Agent 共享。</li><li><b>常驻 Agent 的主循环：</b>把人消息、Timer、Webhook 都当 Event，主循环只做一件事：被叫醒、读 HEAD、动手、留痕、再睡。</li><li><b>Harness 的边界：</b>拦截乱码、超大输出落盘、不吞 stderr、附带耗时这类通用安检留在薄 Harness；凡是知道某个业务状态的逻辑，都该往工具里搬。</li></ul></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="check">
+  <h2><span class="n">14</span>Miko 解读：还要验证的地方</h2>
+  <div class="mine"><b>Miko 解读：</b><ul><li><b>数字和事件：</b>文中的调用量、Token 数、Holon 统计等都是作者转述，原帖没有逐条附来源，引用前最好找到一手出处。</li><li><b>新规范的落地：</b>MCP 2026-07-28 的 Tasks、Elicitation、Events 是官方扩展，宿主是否支持要逐个看，作者的设计默认宿主「声明支持」。</li><li><b>作者自留的未解题：</b>动态载入下的工具发现召回率。工具从几个涨到上百个时，语义检索换个说法就搜不到，常驻摘要又会重新膨胀。「前缀极简」和「高召回」之间的平衡还没有好答案。</li><li><b>HEAD 交给调用方更新</b>依赖调用方 Agent 自觉写得准，写错了下一个 Agent 也会被带偏；需要有办法回到 LOD 2 核对。</li></ul></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="round">
+  <h2><span class="n">15</span>Miko 解读：一个理想回合</h2>
+  <div class="mine"><b>Miko 解读：</b>把做、存、推串起来，一个常驻 Agent 的理想回合大概是这样，中间没有一次轮询：<svg viewBox="0 0 660 250" role="img" aria-label="Miko 示意：一个常驻 Agent 的理想回合，被事件叫醒，读 HEAD，调意图动作，看 hint，写完更新 HEAD，再休眠" style="width:100%;height:auto;display:block;margin:10px 0">
+<g font-size="14" text-anchor="middle">
+<rect x="20" y="40" width="110" height="58" rx="12" fill="var(--ink)"/><text x="75" y="66" fill="var(--bg)" font-weight="700">事件</text><text x="75" y="86" fill="var(--bg)" font-size="12">人 · Timer · Webhook</text>
+<rect x="160" y="40" width="110" height="58" rx="12" fill="var(--pale)" stroke="var(--line)"/><text x="215" y="66" fill="var(--ink)" font-weight="700">读 HEAD</text><text x="215" y="86" fill="var(--mut)" font-size="12">不再探路</text>
+<rect x="300" y="40" width="110" height="58" rx="12" fill="var(--pale)" stroke="var(--line)"/><text x="355" y="66" fill="var(--ink)" font-weight="700">意图动作</text><text x="355" y="86" fill="var(--mut)" font-size="12">事务 · 可挂起</text>
+<rect x="440" y="40" width="110" height="58" rx="12" fill="var(--soft)" stroke="var(--clay)"/><text x="495" y="66" fill="var(--ink)" font-weight="700">读 hint</text><text x="495" y="86" fill="var(--mut)" font-size="12">就地纠偏</text>
+<rect x="440" y="160" width="110" height="58" rx="12" fill="var(--pale)" stroke="var(--line)"/><text x="495" y="186" fill="var(--ink)" font-weight="700">更新 HEAD</text><text x="495" y="206" fill="var(--mut)" font-size="12">留下 Why</text>
+<rect x="160" y="160" width="250" height="58" rx="12" fill="var(--pale)" stroke="var(--line)" stroke-dasharray="6 5"/><text x="285" y="186" fill="var(--ink)" font-weight="700">休眠：0 Token</text><text x="285" y="206" fill="var(--mut)" font-size="12">工具在内部静默记账，越界才推</text>
+</g>
+<g stroke="var(--clay)" stroke-width="2.5" fill="none"><path d="M132 69 H154"/><path d="M272 69 H294"/><path d="M412 69 H434"/><path d="M495 100 V154"/><path d="M438 189 H416"/><path d="M158 189 H75 V104"/></g>
+<g fill="var(--clay)"><path d="M154 63 l10 6 -10 6z"/><path d="M294 63 l10 6 -10 6z"/><path d="M434 63 l10 6 -10 6z"/><path d="M489 154 l6 10 6 -10z"/><path d="M416 183 l-10 6 10 6z"/><path d="M69 104 l6 -10 6 10z"/></g>
+</svg>关键在两头：醒来不用探路（HEAD 已经在了），睡前把 Why 留在对象上（下一个 Agent 不用重新问）。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="rulers">
+  <h2>五把自检尺子</h2>
+  <p>作者给的收尾：下次设计或评审任何给 Agent 用的工具（不管底下是 MCP、CLI 还是自研接口），挨条过一遍：</p><ul><li><b>底账保真吗：</b>有没有守住原始事实，让模型不用靠聊天窗口硬背状态？</li><li><b>开局还要探路吗：</b>醒来能看到 HEAD 和目录摘要吗？写完后业务意图会留在对象上吗？</li><li><b>动作顺手且安全吗：</b>是意图原语加尾部 hint，还是碎接口加厚说明书？异步和凭据在执行边界接住了吗？</li><li><b>靠推送还是靠轮询：</b>日常流水内部消化了吗？有细粒度筛选、只在越界或跃迁时推、带游标和自动退订吗？</li><li><b>外部系统装进外壳了吗：</b>是把裸接口丢给模型，还是先轻装外挂跑通、规则稳了再做原生 MCP Server？</li></ul><p>作者预告后面还会单独写 Record System、Agent 与沙盒的关系、人机交互与审批流，以及薄 Harness 内部怎么切分执行体和事件路由。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://x.com/yan5xu/status/2134976432480944478">从 CLI 回到 MCP：今天我们该如何为 Agent 设计工具</a>，yan5xu，X Article，2026-12-21。原文为中文，全文见 原文全文页。长图为 Miko 精读重绘，不是原文图；细节里的配图来自原文，版权归作者。标着「Miko 解读」的内容是我们自己的理解。</p>
+</footer>
+</div>
+</body>
+</html>

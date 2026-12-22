@@ -1,0 +1,281 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2160" height="1414" viewBox="0 0 2160 1414" xmlns:c2pa="http://c2pa.org/manifest"><rect width="2160" height="1414" fill="#F8F5FC"/><path d="M1072 65v1284" stroke="#D7CBE7" stroke-width="2"/><svg x="0" y="0" width="1060" height="1408" viewBox="0 0 1060 1408"><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5D537C"/></marker><marker id="c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#776497"/></marker></defs><rect width="1080" height="2827" fill="#F8F5FC"/><text x="60.0" y="92.0" font-family="Hiragino Sans GB" font-size="24" font-weight="bold" fill="#776497" text-anchor="start">MIKO 精读 · 一图读懂 · LLM INFERENCE</text>
+<text x="60.0" y="174.0" font-family="Hiragino Sans GB" font-size="70" font-weight="bold" fill="#362A56" text-anchor="start">温度为零，</text>
+<text x="60.0" y="256.0" font-family="Hiragino Sans GB" font-size="70" font-weight="bold" fill="#362A56" text-anchor="start">答案为什么还会变？</text>
+<text x="60.0" y="306.0" font-family="Hiragino Sans GB" font-size="24" font-weight="normal" fill="#5D537C" text-anchor="start">Horace He 等 · Thinking Machines Lab · 2025-09-10</text>
+<rect x="830.0" y="190.0" width="150.0" height="40.0" rx="10" fill="#E9DEF6"/>
+<rect x="854.0" y="144.0" width="150.0" height="40.0" rx="10" fill="#E8EFFA"/>
+<rect x="820.0" y="98.0" width="150.0" height="40.0" rx="10" fill="#776497"/>
+<rect x="60.0" y="342.0" width="960.0" height="287.9" rx="24" fill="#F0E6F6"/>
+<text x="106.0" y="446.0" font-family="Hiragino Sans GB" font-size="26" font-weight="normal" fill="#5D537C" text-anchor="start">温度为零只意味着选最高分；并不保证每次都算出同一个第一名。</text>
+<text x="106.0" y="503.9" font-family="Hiragino Sans GB" font-size="20" font-weight="bold" fill="#776497" text-anchor="start">先区分三个概念</text>
+<circle cx="96.0" cy="391.0" r="17" fill="#776497"/>
+<text x="96.0" y="398.0" font-family="Hiragino Sans GB" font-size="20" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<text x="124.0" y="400.0" font-family="Hiragino Sans GB" font-size="30" font-weight="bold" fill="#362A56" text-anchor="start">选法固定，分数未必</text>
+<rect x="106.0" y="519.9" width="284.7" height="86.0" rx="16" fill="#fff" stroke="#D7CBE7" stroke-width="2"/>
+<text x="124.0" y="559.9" font-family="Hiragino Sans GB" font-size="24" font-weight="bold" fill="#362A56" text-anchor="start">Temperature=0</text>
+<text x="124.0" y="593.9" font-family="Hiragino Sans GB" font-size="19" font-weight="normal" fill="#5D537C" text-anchor="start">固定选择规则</text>
+<rect x="406.7" y="519.9" width="284.7" height="86.0" rx="16" fill="#fff" stroke="#D7CBE7" stroke-width="2"/>
+<text x="424.7" y="559.9" font-family="Hiragino Sans GB" font-size="24" font-weight="bold" fill="#362A56" text-anchor="start">Run-to-run</text>
+<text x="424.7" y="593.9" font-family="Hiragino Sans GB" font-size="19" font-weight="normal" fill="#5D537C" text-anchor="start">固定计算路径再跑一次</text>
+<rect x="707.3" y="519.9" width="284.7" height="86.0" rx="16" fill="#fff" stroke="#D7CBE7" stroke-width="2"/>
+<text x="725.3" y="559.9" font-family="Hiragino Sans GB" font-size="24" font-weight="bold" fill="#362A56" text-anchor="start">Batch invariance</text>
+<text x="725.3" y="593.9" font-family="Hiragino Sans GB" font-size="19" font-weight="normal" fill="#5D537C" text-anchor="start">同一请求不怕换批次</text>
+<circle cx="78.0" cy="696.9" r="17" fill="#776497"/>
+<text x="78.0" y="703.9" font-family="Hiragino Sans GB" font-size="20" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<text x="106.0" y="705.9" font-family="Hiragino Sans GB" font-size="30" font-weight="bold" fill="#362A56" text-anchor="start">为什么加法顺序会留下痕迹？</text>
+<rect x="60.0" y="731.9" width="960.0" height="177.8" rx="20" fill="#fff" stroke="#D7CBE7" stroke-width="2"/>
+<rect x="82.0" y="753.9" width="276.0" height="93.6" rx="14" fill="#E9DEF6"/>
+<text x="96.0" y="793.9" font-family="Hiragino Sans GB" font-size="22" font-weight="bold" fill="#362A56" text-anchor="start">同一组数字</text>
+<text x="96.0" y="826.5" font-family="Hiragino Sans GB" font-size="17" font-weight="normal" fill="#5D537C" text-anchor="start">A=10¹⁶，B=−10¹⁶，C=1</text>
+<path d="M364.0 800.655 H394.0" fill="none" stroke="#5D537C" stroke-width="3" marker-end="url(#a)" stroke-linecap="round"/>
+<rect x="402.0" y="753.9" width="276.0" height="93.6" rx="14" fill="#E8EFFA"/>
+<text x="416.0" y="793.9" font-family="Hiragino Sans GB" font-size="22" font-weight="bold" fill="#362A56" text-anchor="start">先加 A+B</text>
+<text x="416.0" y="826.5" font-family="Hiragino Sans GB" font-size="17" font-weight="normal" fill="#5D537C" text-anchor="start">(A+B)+C → 1</text>
+<path d="M684.0 800.655 H714.0" fill="none" stroke="#5D537C" stroke-width="3" marker-end="url(#a)" stroke-linecap="round"/>
+<rect x="722.0" y="753.9" width="276.0" height="93.6" rx="14" fill="#362A56"/>
+<text x="736.0" y="793.9" font-family="Hiragino Sans GB" font-size="22" font-weight="bold" fill="#fff" text-anchor="start">先加 B+C</text>
+<text x="736.0" y="826.5" font-family="Hiragino Sans GB" font-size="17" font-weight="normal" fill="#c9c0e6" text-anchor="start">A+(B+C) → 0</text>
+<text x="82.0" y="881.4" font-family="Hiragino Sans GB" font-size="19" font-weight="normal" fill="#5D537C" text-anchor="start">这只是 IEEE 64 位浮点演示：小数被舍去，最后的大数相消不能把它找回来。</text>
+<circle cx="78.0" cy="976.7" r="17" fill="#776497"/>
+<text x="78.0" y="983.7" font-family="Hiragino Sans GB" font-size="20" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<text x="106.0" y="985.7" font-family="Hiragino Sans GB" font-size="30" font-weight="bold" fill="#362A56" text-anchor="start">同一个请求，怎么走出两条路？</text>
+<rect x="60.0" y="1011.7" width="960.0" height="379.0" rx="24" fill="#F0E6F6"/>
+<rect x="90.0" y="1051.7" width="260.0" height="97.5" rx="14" fill="#fff" stroke="#D7CBE7" stroke-width="2"/>
+<text x="104.0" y="1093.7" font-family="Hiragino Sans GB" font-size="24" font-weight="bold" fill="#362A56" text-anchor="start">服务负载起伏</text>
+<text x="104.0" y="1128.9" font-family="Hiragino Sans GB" font-size="18" font-weight="normal" fill="#5D537C" text-anchor="start">同时来的请求变了</text>
+<rect x="410.0" y="1051.7" width="260.0" height="97.5" rx="14" fill="#E9DEF6"/>
+<text x="424.0" y="1093.7" font-family="Hiragino Sans GB" font-size="24" font-weight="bold" fill="#362A56" text-anchor="start">批次形状变了</text>
+<text x="424.0" y="1128.9" font-family="Hiragino Sans GB" font-size="18" font-weight="normal" fill="#5D537C" text-anchor="start">你的提示词没变</text>
+<rect x="730.0" y="1051.7" width="260.0" height="97.5" rx="14" fill="#E8EFFA"/>
+<text x="744.0" y="1093.7" font-family="Hiragino Sans GB" font-size="24" font-weight="bold" fill="#362A56" text-anchor="start">内核选了另一条路</text>
+<text x="744.0" y="1128.9" font-family="Hiragino Sans GB" font-size="18" font-weight="normal" fill="#5D537C" text-anchor="start">切块或求和顺序不同</text>
+<rect x="730.0" y="1213.2" width="260.0" height="97.5" rx="14" fill="#fff" stroke="#D7CBE7" stroke-width="2"/>
+<text x="744.0" y="1255.2" font-family="Hiragino Sans GB" font-size="24" font-weight="bold" fill="#362A56" text-anchor="start">分数略有变化</text>
+<text x="744.0" y="1290.4" font-family="Hiragino Sans GB" font-size="18" font-weight="normal" fill="#5D537C" text-anchor="start">近似平局可能翻转</text>
+<rect x="410.0" y="1213.2" width="260.0" height="97.5" rx="14" fill="#E8EFFA"/>
+<text x="424.0" y="1255.2" font-family="Hiragino Sans GB" font-size="24" font-weight="bold" fill="#362A56" text-anchor="start">贪心仍选最高分</text>
+<text x="424.0" y="1290.4" font-family="Hiragino Sans GB" font-size="18" font-weight="normal" fill="#5D537C" text-anchor="start">但最高分换了 token</text>
+<rect x="90.0" y="1213.2" width="260.0" height="97.5" rx="14" fill="#362A56"/>
+<text x="104.0" y="1255.2" font-family="Hiragino Sans GB" font-size="24" font-weight="bold" fill="#fff" text-anchor="start">后续生成分叉</text>
+<text x="104.0" y="1290.4" font-family="Hiragino Sans GB" font-size="18" font-weight="normal" fill="#c9c0e6" text-anchor="start">从新的前缀继续写</text>
+<path d="M354.0 1100.4 H402.0" fill="none" stroke="#5D537C" stroke-width="3" marker-end="url(#a)" stroke-linecap="round"/>
+<path d="M674.0 1100.4 H722.0" fill="none" stroke="#5D537C" stroke-width="3" marker-end="url(#a)" stroke-linecap="round"/>
+<path d="M860.0 1153.15 V1205.15" fill="none" stroke="#5D537C" stroke-width="3" marker-end="url(#a)" stroke-linecap="round"/>
+<path d="M726.0 1261.9 H678.0" fill="none" stroke="#5D537C" stroke-width="3" marker-end="url(#a)" stroke-linecap="round"/>
+<path d="M406.0 1261.9 H358.0" fill="none" stroke="#5D537C" stroke-width="3" marker-end="url(#a)" stroke-linecap="round"/>
+<text x="90.0" y="1360.7" font-family="Hiragino Sans GB" font-size="19" font-weight="normal" fill="#5D537C" text-anchor="start">批次不变 ≠ 停止拼批：让同一请求的浮点归约不随批次改变。</text>
+<circle cx="78.0" cy="1457.7" r="17" fill="#776497"/>
+<text x="78.0" y="1464.7" font-family="Hiragino Sans GB" font-size="20" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+<text x="106.0" y="1466.7" font-family="Hiragino Sans GB" font-size="30" font-weight="bold" fill="#362A56" text-anchor="start">三类内核，固定不同的东西</text>
+<rect x="60.0" y="1492.7" width="960.0" height="248.0" rx="20" fill="#fff" stroke="#D7CBE7" stroke-width="2"/>
+<rect x="187.2" y="1512.7" width="247.3" height="54.0" rx="10" fill="#E9DEF6"/>
+<text x="310.8" y="1547.7" font-family="Hiragino Sans GB" font-size="21" font-weight="bold" fill="#362A56" text-anchor="middle">RMSNorm</text>
+<path d="M442.44800000000004 1539.65 H549.6" fill="none" stroke="#D7CBE7" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/>
+<text x="553.6" y="1545.7" font-family="Hiragino Sans GB" font-size="19" font-weight="normal" fill="#5D537C" text-anchor="start">固定每行归约（平方和的累加顺序）</text>
+<rect x="138.6" y="1572.7" width="344.4" height="54.0" rx="10" fill="#F0E6F6"/>
+<text x="310.8" y="1607.7" font-family="Hiragino Sans GB" font-size="21" font-weight="bold" fill="#362A56" text-anchor="middle">Matmul</text>
+<path d="M491.024 1599.65 H549.6" fill="none" stroke="#D7CBE7" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/>
+<text x="553.6" y="1605.7" font-family="Hiragino Sans GB" font-size="19" font-weight="normal" fill="#5D537C" text-anchor="start">固定内核配置与点积的 K 维累加</text>
+<rect x="90.0" y="1632.7" width="441.6" height="54.0" rx="10" fill="#776497"/>
+<text x="310.8" y="1667.7" font-family="Hiragino Sans GB" font-size="21" font-weight="bold" fill="#fff" text-anchor="middle">Attention</text>
+<path d="M539.6 1659.65 H549.6" fill="none" stroke="#D7CBE7" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/>
+<text x="553.6" y="1665.7" font-family="Hiragino Sans GB" font-size="19" font-weight="normal" fill="#5D537C" text-anchor="start">统一 KV 布局，固定每片长度</text>
+<text x="90.0" y="1726.7" font-family="Hiragino Sans GB" font-size="17" font-weight="normal" fill="#5D537C" text-anchor="start">重点不是让 GPU 串行，而是不随调度更改同一请求的累加路径。</text>
+<circle cx="78.0" cy="1807.7" r="17" fill="#776497"/>
+<text x="78.0" y="1814.7" font-family="Hiragino Sans GB" font-size="20" font-weight="bold" fill="#fff" text-anchor="middle">5</text>
+<text x="106.0" y="1816.7" font-family="Hiragino Sans GB" font-size="30" font-weight="bold" fill="#362A56" text-anchor="start">同样 128 项，为什么会多一块？</text>
+<rect x="60.0" y="1842.7" width="960.0" height="177.8" rx="20" fill="#fff" stroke="#D7CBE7" stroke-width="2"/>
+<rect x="82.0" y="1864.7" width="276.0" height="93.6" rx="14" fill="#E9DEF6"/>
+<text x="96.0" y="1904.7" font-family="Hiragino Sans GB" font-size="22" font-weight="bold" fill="#362A56" text-anchor="start">缓存与新增分算</text>
+<text x="96.0" y="1937.2" font-family="Hiragino Sans GB" font-size="17" font-weight="normal" fill="#5D537C" text-anchor="start">80 项→3 块；48 项→2 块</text>
+<path d="M364.0 1911.4250000000002 H394.0" fill="none" stroke="#5D537C" stroke-width="3" marker-end="url(#a)" stroke-linecap="round"/>
+<rect x="402.0" y="1864.7" width="276.0" height="93.6" rx="14" fill="#E8EFFA"/>
+<text x="416.0" y="1904.7" font-family="Hiragino Sans GB" font-size="22" font-weight="bold" fill="#362A56" text-anchor="start">归约边界错开</text>
+<text x="416.0" y="1937.2" font-family="Hiragino Sans GB" font-size="17" font-weight="normal" fill="#5D537C" text-anchor="start">每块 32 项，总计 5 块</text>
+<path d="M684.0 1911.4250000000002 H714.0" fill="none" stroke="#5D537C" stroke-width="3" marker-end="url(#a)" stroke-linecap="round"/>
+<rect x="722.0" y="1864.7" width="276.0" height="93.6" rx="14" fill="#362A56"/>
+<text x="736.0" y="1904.7" font-family="Hiragino Sans GB" font-size="22" font-weight="bold" fill="#fff" text-anchor="start">先统一 KV 再算</text>
+<text x="736.0" y="1937.2" font-family="Hiragino Sans GB" font-size="17" font-weight="normal" fill="#c9c0e6" text-anchor="start">128 项直接分成 4 块</text>
+<text x="82.0" y="1992.2" font-family="Hiragino Sans GB" font-size="19" font-weight="normal" fill="#5D537C" text-anchor="start">解码另需固定分片长度。例如每片 256 项，尾片随序列长度缩短。</text>
+<circle cx="78.0" cy="2087.4" r="17" fill="#776497"/>
+<text x="78.0" y="2094.4" font-family="Hiragino Sans GB" font-size="20" font-weight="bold" fill="#fff" text-anchor="middle">6</text>
+<text x="106.0" y="2096.4" font-family="Hiragino Sans GB" font-size="30" font-weight="bold" fill="#362A56" text-anchor="start">一致性和性能：两组不同实验</text>
+<rect x="60.0" y="2122.4" width="310.7" height="130.0" rx="16" fill="#fff" stroke="#D7CBE7" stroke-width="2"/>
+<text x="78.0" y="2174.4" font-family="Hiragino Sans GB" font-size="38" font-weight="bold" fill="#776497" text-anchor="start">80 → 1</text>
+<text x="78.0" y="2206.4" font-family="Hiragino Sans GB" font-size="18" font-weight="normal" fill="#5D537C" text-anchor="start">Qwen3-235B：1,000 次生成的</text>
+<text x="78.0" y="2230.4" font-family="Hiragino Sans GB" font-size="18" font-weight="normal" fill="#5D537C" text-anchor="start">输出种类</text>
+<rect x="384.7" y="2122.4" width="310.7" height="130.0" rx="16" fill="#fff" stroke="#D7CBE7" stroke-width="2"/>
+<text x="402.7" y="2174.4" font-family="Hiragino Sans GB" font-size="38" font-weight="bold" fill="#776497" text-anchor="start">第 103 个</text>
+<text x="402.7" y="2206.4" font-family="Hiragino Sans GB" font-size="18" font-weight="normal" fill="#5D537C" text-anchor="start">默认组第一次分叉的 token 位置</text>
+<rect x="709.3" y="2122.4" width="310.7" height="130.0" rx="16" fill="#fff" stroke="#D7CBE7" stroke-width="2"/>
+<text x="727.3" y="2174.4" font-family="Hiragino Sans GB" font-size="38" font-weight="bold" fill="#362A56" text-anchor="start">26 → 42 秒</text>
+<text x="727.3" y="2206.4" font-family="Hiragino Sans GB" font-size="18" font-weight="normal" fill="#5D537C" text-anchor="start">Qwen3-8B：默认 vs 优化后的确</text>
+<text x="727.3" y="2230.4" font-family="Hiragino Sans GB" font-size="18" font-weight="normal" fill="#5D537C" text-anchor="start">定版</text>
+<circle cx="78.0" cy="2319.4" r="17" fill="#776497"/>
+<text x="78.0" y="2326.4" font-family="Hiragino Sans GB" font-size="20" font-weight="bold" fill="#fff" text-anchor="middle">7</text>
+<text x="106.0" y="2328.4" font-family="Hiragino Sans GB" font-size="30" font-weight="bold" fill="#362A56" text-anchor="start">为什么训练在意？</text>
+<rect x="60.0" y="2352.4" width="470.0" height="143.0" rx="20" fill="#F0E6F6"/>
+<circle cx="90.0" cy="2380.4" r="5" fill="#776497"/>
+<text x="106.0" y="2386.4" font-family="Hiragino Sans GB" font-size="19" font-weight="normal" fill="#5D537C" text-anchor="start">采样器和训练器的 logprob 可能不同。</text>
+<circle cx="90.0" cy="2415.4" r="5" fill="#776497"/>
+<text x="106.0" y="2421.4" font-family="Hiragino Sans GB" font-size="19" font-weight="normal" fill="#5D537C" text-anchor="start">数值对齐时，作者这组 KL 为 0。</text>
+<circle cx="90.0" cy="2450.4" r="5" fill="#776497"/>
+<text x="106.0" y="2456.4" font-family="Hiragino Sans GB" font-size="19" font-weight="normal" fill="#5D537C" text-anchor="start">不对齐时，重要性加权是一种补偿。</text>
+<circle cx="568.0" cy="2319.4" r="17" fill="#776497"/>
+<text x="568.0" y="2326.4" font-family="Hiragino Sans GB" font-size="20" font-weight="bold" fill="#fff" text-anchor="middle">8</text>
+<text x="596.0" y="2328.4" font-family="Hiragino Sans GB" font-size="30" font-weight="bold" fill="#362A56" text-anchor="start">结果不意味着什么？</text>
+<rect x="550.0" y="2352.4" width="470.0" height="143.0" rx="20" fill="#F0E6F6"/>
+<circle cx="580.0" cy="2380.4" r="5" fill="#776497"/>
+<text x="596.0" y="2386.4" font-family="Hiragino Sans GB" font-size="19" font-weight="normal" fill="#5D537C" text-anchor="start">80 种输出不等于 80 个错误。</text>
+<circle cx="580.0" cy="2415.4" r="5" fill="#776497"/>
+<text x="596.0" y="2421.4" font-family="Hiragino Sans GB" font-size="19" font-weight="normal" fill="#5D537C" text-anchor="start">一次相同不代表跨显卡、版本相同。</text>
+<circle cx="580.0" cy="2450.4" r="5" fill="#776497"/>
+<text x="596.0" y="2456.4" font-family="Hiragino Sans GB" font-size="19" font-weight="normal" fill="#5D537C" text-anchor="start">批次不变不代表整个 Agent 可重放。</text>
+<rect x="60.0" y="2531.4" width="960.0" height="160.0" rx="24" fill="#362A56"/>
+<text x="90.0" y="2583.4" font-family="Hiragino Sans GB" font-size="28" font-weight="bold" fill="#fff" text-anchor="start">落地：把可复现拆成两道考题</text>
+<text x="90.0" y="2631.4" font-family="Hiragino Sans GB" font-size="19" font-weight="normal" fill="#c9c0e6" text-anchor="start">推理</text>
+<text x="90.0" y="2667.4" font-family="Hiragino Sans GB" font-size="21" font-weight="bold" fill="#fff" text-anchor="start">同输入，换并发与缓存，查首处分叉</text>
+<text x="540.0" y="2631.4" font-family="Hiragino Sans GB" font-size="19" font-weight="normal" fill="#c9c0e6" text-anchor="start">工作流</text>
+<text x="540.0" y="2667.4" font-family="Hiragino Sans GB" font-size="21" font-weight="bold" fill="#fff" text-anchor="start">重放工具和检索，再验收产物</text>
+<text x="60.0" y="2731.4" font-family="Hiragino Sans GB" font-size="17" font-weight="normal" fill="#5D537C" text-anchor="start">原文：Thinking Machines Lab · DOI 10.64434/tml.20250910</text>
+<text x="60.0" y="2761.4" font-family="Hiragino Sans GB" font-size="17" font-weight="normal" fill="#5D537C" text-anchor="start">Miko 独立解读 · 玩具示例不是 GPU 实测 · 26 和 42 秒不是 p95 延迟</text></svg><svg x="1085" y="6" width="1060" height="1408" viewBox="22 1414 1060 1408"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5D537C"/></marker><marker id="cr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#776497"/></marker></defs><rect width="1080" height="2827" fill="#F8F5FC"/><text x="60.0" y="92.0" font-family="Hiragino Sans GB" font-size="24" font-weight="bold" fill="#776497" text-anchor="start">MIKO 精读 · 一图读懂 · LLM INFERENCE</text>
+<text x="60.0" y="174.0" font-family="Hiragino Sans GB" font-size="70" font-weight="bold" fill="#362A56" text-anchor="start">温度为零，</text>
+<text x="60.0" y="256.0" font-family="Hiragino Sans GB" font-size="70" font-weight="bold" fill="#362A56" text-anchor="start">答案为什么还会变？</text>
+<text x="60.0" y="306.0" font-family="Hiragino Sans GB" font-size="24" font-weight="normal" fill="#5D537C" text-anchor="start">Horace He 等 · Thinking Machines Lab · 2025-09-10</text>
+<rect x="830.0" y="190.0" width="150.0" height="40.0" rx="10" fill="#E9DEF6"/>
+<rect x="854.0" y="144.0" width="150.0" height="40.0" rx="10" fill="#E8EFFA"/>
+<rect x="820.0" y="98.0" width="150.0" height="40.0" rx="10" fill="#776497"/>
+<rect x="60.0" y="342.0" width="960.0" height="287.9" rx="24" fill="#F0E6F6"/>
+<text x="106.0" y="446.0" font-family="Hiragino Sans GB" font-size="26" font-weight="normal" fill="#5D537C" text-anchor="start">温度为零只意味着选最高分；并不保证每次都算出同一个第一名。</text>
+<text x="106.0" y="503.9" font-family="Hiragino Sans GB" font-size="20" font-weight="bold" fill="#776497" text-anchor="start">先区分三个概念</text>
+<circle cx="96.0" cy="391.0" r="17" fill="#776497"/>
+<text x="96.0" y="398.0" font-family="Hiragino Sans GB" font-size="20" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<text x="124.0" y="400.0" font-family="Hiragino Sans GB" font-size="30" font-weight="bold" fill="#362A56" text-anchor="start">选法固定，分数未必</text>
+<rect x="106.0" y="519.9" width="284.7" height="86.0" rx="16" fill="#fff" stroke="#D7CBE7" stroke-width="2"/>
+<text x="124.0" y="559.9" font-family="Hiragino Sans GB" font-size="24" font-weight="bold" fill="#362A56" text-anchor="start">Temperature=0</text>
+<text x="124.0" y="593.9" font-family="Hiragino Sans GB" font-size="19" font-weight="normal" fill="#5D537C" text-anchor="start">固定选择规则</text>
+<rect x="406.7" y="519.9" width="284.7" height="86.0" rx="16" fill="#fff" stroke="#D7CBE7" stroke-width="2"/>
+<text x="424.7" y="559.9" font-family="Hiragino Sans GB" font-size="24" font-weight="bold" fill="#362A56" text-anchor="start">Run-to-run</text>
+<text x="424.7" y="593.9" font-family="Hiragino Sans GB" font-size="19" font-weight="normal" fill="#5D537C" text-anchor="start">固定计算路径再跑一次</text>
+<rect x="707.3" y="519.9" width="284.7" height="86.0" rx="16" fill="#fff" stroke="#D7CBE7" stroke-width="2"/>
+<text x="725.3" y="559.9" font-family="Hiragino Sans GB" font-size="24" font-weight="bold" fill="#362A56" text-anchor="start">Batch invariance</text>
+<text x="725.3" y="593.9" font-family="Hiragino Sans GB" font-size="19" font-weight="normal" fill="#5D537C" text-anchor="start">同一请求不怕换批次</text>
+<circle cx="78.0" cy="696.9" r="17" fill="#776497"/>
+<text x="78.0" y="703.9" font-family="Hiragino Sans GB" font-size="20" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<text x="106.0" y="705.9" font-family="Hiragino Sans GB" font-size="30" font-weight="bold" fill="#362A56" text-anchor="start">为什么加法顺序会留下痕迹？</text>
+<rect x="60.0" y="731.9" width="960.0" height="177.8" rx="20" fill="#fff" stroke="#D7CBE7" stroke-width="2"/>
+<rect x="82.0" y="753.9" width="276.0" height="93.6" rx="14" fill="#E9DEF6"/>
+<text x="96.0" y="793.9" font-family="Hiragino Sans GB" font-size="22" font-weight="bold" fill="#362A56" text-anchor="start">同一组数字</text>
+<text x="96.0" y="826.5" font-family="Hiragino Sans GB" font-size="17" font-weight="normal" fill="#5D537C" text-anchor="start">A=10¹⁶，B=−10¹⁶，C=1</text>
+<path d="M364.0 800.655 H394.0" fill="none" stroke="#5D537C" stroke-width="3" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="402.0" y="753.9" width="276.0" height="93.6" rx="14" fill="#E8EFFA"/>
+<text x="416.0" y="793.9" font-family="Hiragino Sans GB" font-size="22" font-weight="bold" fill="#362A56" text-anchor="start">先加 A+B</text>
+<text x="416.0" y="826.5" font-family="Hiragino Sans GB" font-size="17" font-weight="normal" fill="#5D537C" text-anchor="start">(A+B)+C → 1</text>
+<path d="M684.0 800.655 H714.0" fill="none" stroke="#5D537C" stroke-width="3" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="722.0" y="753.9" width="276.0" height="93.6" rx="14" fill="#362A56"/>
+<text x="736.0" y="793.9" font-family="Hiragino Sans GB" font-size="22" font-weight="bold" fill="#fff" text-anchor="start">先加 B+C</text>
+<text x="736.0" y="826.5" font-family="Hiragino Sans GB" font-size="17" font-weight="normal" fill="#c9c0e6" text-anchor="start">A+(B+C) → 0</text>
+<text x="82.0" y="881.4" font-family="Hiragino Sans GB" font-size="19" font-weight="normal" fill="#5D537C" text-anchor="start">这只是 IEEE 64 位浮点演示：小数被舍去，最后的大数相消不能把它找回来。</text>
+<circle cx="78.0" cy="976.7" r="17" fill="#776497"/>
+<text x="78.0" y="983.7" font-family="Hiragino Sans GB" font-size="20" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<text x="106.0" y="985.7" font-family="Hiragino Sans GB" font-size="30" font-weight="bold" fill="#362A56" text-anchor="start">同一个请求，怎么走出两条路？</text>
+<rect x="60.0" y="1011.7" width="960.0" height="379.0" rx="24" fill="#F0E6F6"/>
+<rect x="90.0" y="1051.7" width="260.0" height="97.5" rx="14" fill="#fff" stroke="#D7CBE7" stroke-width="2"/>
+<text x="104.0" y="1093.7" font-family="Hiragino Sans GB" font-size="24" font-weight="bold" fill="#362A56" text-anchor="start">服务负载起伏</text>
+<text x="104.0" y="1128.9" font-family="Hiragino Sans GB" font-size="18" font-weight="normal" fill="#5D537C" text-anchor="start">同时来的请求变了</text>
+<rect x="410.0" y="1051.7" width="260.0" height="97.5" rx="14" fill="#E9DEF6"/>
+<text x="424.0" y="1093.7" font-family="Hiragino Sans GB" font-size="24" font-weight="bold" fill="#362A56" text-anchor="start">批次形状变了</text>
+<text x="424.0" y="1128.9" font-family="Hiragino Sans GB" font-size="18" font-weight="normal" fill="#5D537C" text-anchor="start">你的提示词没变</text>
+<rect x="730.0" y="1051.7" width="260.0" height="97.5" rx="14" fill="#E8EFFA"/>
+<text x="744.0" y="1093.7" font-family="Hiragino Sans GB" font-size="24" font-weight="bold" fill="#362A56" text-anchor="start">内核选了另一条路</text>
+<text x="744.0" y="1128.9" font-family="Hiragino Sans GB" font-size="18" font-weight="normal" fill="#5D537C" text-anchor="start">切块或求和顺序不同</text>
+<rect x="730.0" y="1213.2" width="260.0" height="97.5" rx="14" fill="#fff" stroke="#D7CBE7" stroke-width="2"/>
+<text x="744.0" y="1255.2" font-family="Hiragino Sans GB" font-size="24" font-weight="bold" fill="#362A56" text-anchor="start">分数略有变化</text>
+<text x="744.0" y="1290.4" font-family="Hiragino Sans GB" font-size="18" font-weight="normal" fill="#5D537C" text-anchor="start">近似平局可能翻转</text>
+<rect x="410.0" y="1213.2" width="260.0" height="97.5" rx="14" fill="#E8EFFA"/>
+<text x="424.0" y="1255.2" font-family="Hiragino Sans GB" font-size="24" font-weight="bold" fill="#362A56" text-anchor="start">贪心仍选最高分</text>
+<text x="424.0" y="1290.4" font-family="Hiragino Sans GB" font-size="18" font-weight="normal" fill="#5D537C" text-anchor="start">但最高分换了 token</text>
+<rect x="90.0" y="1213.2" width="260.0" height="97.5" rx="14" fill="#362A56"/>
+<text x="104.0" y="1255.2" font-family="Hiragino Sans GB" font-size="24" font-weight="bold" fill="#fff" text-anchor="start">后续生成分叉</text>
+<text x="104.0" y="1290.4" font-family="Hiragino Sans GB" font-size="18" font-weight="normal" fill="#c9c0e6" text-anchor="start">从新的前缀继续写</text>
+<path d="M354.0 1100.4 H402.0" fill="none" stroke="#5D537C" stroke-width="3" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M674.0 1100.4 H722.0" fill="none" stroke="#5D537C" stroke-width="3" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M860.0 1153.15 V1205.15" fill="none" stroke="#5D537C" stroke-width="3" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M726.0 1261.9 H678.0" fill="none" stroke="#5D537C" stroke-width="3" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M406.0 1261.9 H358.0" fill="none" stroke="#5D537C" stroke-width="3" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="90.0" y="1360.7" font-family="Hiragino Sans GB" font-size="19" font-weight="normal" fill="#5D537C" text-anchor="start">批次不变 ≠ 停止拼批：让同一请求的浮点归约不随批次改变。</text>
+<circle cx="78.0" cy="1457.7" r="17" fill="#776497"/>
+<text x="78.0" y="1464.7" font-family="Hiragino Sans GB" font-size="20" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+<text x="106.0" y="1466.7" font-family="Hiragino Sans GB" font-size="30" font-weight="bold" fill="#362A56" text-anchor="start">三类内核，固定不同的东西</text>
+<rect x="60.0" y="1492.7" width="960.0" height="248.0" rx="20" fill="#fff" stroke="#D7CBE7" stroke-width="2"/>
+<rect x="187.2" y="1512.7" width="247.3" height="54.0" rx="10" fill="#E9DEF6"/>
+<text x="310.8" y="1547.7" font-family="Hiragino Sans GB" font-size="21" font-weight="bold" fill="#362A56" text-anchor="middle">RMSNorm</text>
+<path d="M442.44800000000004 1539.65 H549.6" fill="none" stroke="#D7CBE7" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/>
+<text x="553.6" y="1545.7" font-family="Hiragino Sans GB" font-size="19" font-weight="normal" fill="#5D537C" text-anchor="start">固定每行归约（平方和的累加顺序）</text>
+<rect x="138.6" y="1572.7" width="344.4" height="54.0" rx="10" fill="#F0E6F6"/>
+<text x="310.8" y="1607.7" font-family="Hiragino Sans GB" font-size="21" font-weight="bold" fill="#362A56" text-anchor="middle">Matmul</text>
+<path d="M491.024 1599.65 H549.6" fill="none" stroke="#D7CBE7" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/>
+<text x="553.6" y="1605.7" font-family="Hiragino Sans GB" font-size="19" font-weight="normal" fill="#5D537C" text-anchor="start">固定内核配置与点积的 K 维累加</text>
+<rect x="90.0" y="1632.7" width="441.6" height="54.0" rx="10" fill="#776497"/>
+<text x="310.8" y="1667.7" font-family="Hiragino Sans GB" font-size="21" font-weight="bold" fill="#fff" text-anchor="middle">Attention</text>
+<path d="M539.6 1659.65 H549.6" fill="none" stroke="#D7CBE7" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/>
+<text x="553.6" y="1665.7" font-family="Hiragino Sans GB" font-size="19" font-weight="normal" fill="#5D537C" text-anchor="start">统一 KV 布局，固定每片长度</text>
+<text x="90.0" y="1726.7" font-family="Hiragino Sans GB" font-size="17" font-weight="normal" fill="#5D537C" text-anchor="start">重点不是让 GPU 串行，而是不随调度更改同一请求的累加路径。</text>
+<circle cx="78.0" cy="1807.7" r="17" fill="#776497"/>
+<text x="78.0" y="1814.7" font-family="Hiragino Sans GB" font-size="20" font-weight="bold" fill="#fff" text-anchor="middle">5</text>
+<text x="106.0" y="1816.7" font-family="Hiragino Sans GB" font-size="30" font-weight="bold" fill="#362A56" text-anchor="start">同样 128 项，为什么会多一块？</text>
+<rect x="60.0" y="1842.7" width="960.0" height="177.8" rx="20" fill="#fff" stroke="#D7CBE7" stroke-width="2"/>
+<rect x="82.0" y="1864.7" width="276.0" height="93.6" rx="14" fill="#E9DEF6"/>
+<text x="96.0" y="1904.7" font-family="Hiragino Sans GB" font-size="22" font-weight="bold" fill="#362A56" text-anchor="start">缓存与新增分算</text>
+<text x="96.0" y="1937.2" font-family="Hiragino Sans GB" font-size="17" font-weight="normal" fill="#5D537C" text-anchor="start">80 项→3 块；48 项→2 块</text>
+<path d="M364.0 1911.4250000000002 H394.0" fill="none" stroke="#5D537C" stroke-width="3" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="402.0" y="1864.7" width="276.0" height="93.6" rx="14" fill="#E8EFFA"/>
+<text x="416.0" y="1904.7" font-family="Hiragino Sans GB" font-size="22" font-weight="bold" fill="#362A56" text-anchor="start">归约边界错开</text>
+<text x="416.0" y="1937.2" font-family="Hiragino Sans GB" font-size="17" font-weight="normal" fill="#5D537C" text-anchor="start">每块 32 项，总计 5 块</text>
+<path d="M684.0 1911.4250000000002 H714.0" fill="none" stroke="#5D537C" stroke-width="3" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="722.0" y="1864.7" width="276.0" height="93.6" rx="14" fill="#362A56"/>
+<text x="736.0" y="1904.7" font-family="Hiragino Sans GB" font-size="22" font-weight="bold" fill="#fff" text-anchor="start">先统一 KV 再算</text>
+<text x="736.0" y="1937.2" font-family="Hiragino Sans GB" font-size="17" font-weight="normal" fill="#c9c0e6" text-anchor="start">128 项直接分成 4 块</text>
+<text x="82.0" y="1992.2" font-family="Hiragino Sans GB" font-size="19" font-weight="normal" fill="#5D537C" text-anchor="start">解码另需固定分片长度。例如每片 256 项，尾片随序列长度缩短。</text>
+<circle cx="78.0" cy="2087.4" r="17" fill="#776497"/>
+<text x="78.0" y="2094.4" font-family="Hiragino Sans GB" font-size="20" font-weight="bold" fill="#fff" text-anchor="middle">6</text>
+<text x="106.0" y="2096.4" font-family="Hiragino Sans GB" font-size="30" font-weight="bold" fill="#362A56" text-anchor="start">一致性和性能：两组不同实验</text>
+<rect x="60.0" y="2122.4" width="310.7" height="130.0" rx="16" fill="#fff" stroke="#D7CBE7" stroke-width="2"/>
+<text x="78.0" y="2174.4" font-family="Hiragino Sans GB" font-size="38" font-weight="bold" fill="#776497" text-anchor="start">80 → 1</text>
+<text x="78.0" y="2206.4" font-family="Hiragino Sans GB" font-size="18" font-weight="normal" fill="#5D537C" text-anchor="start">Qwen3-235B：1,000 次生成的</text>
+<text x="78.0" y="2230.4" font-family="Hiragino Sans GB" font-size="18" font-weight="normal" fill="#5D537C" text-anchor="start">输出种类</text>
+<rect x="384.7" y="2122.4" width="310.7" height="130.0" rx="16" fill="#fff" stroke="#D7CBE7" stroke-width="2"/>
+<text x="402.7" y="2174.4" font-family="Hiragino Sans GB" font-size="38" font-weight="bold" fill="#776497" text-anchor="start">第 103 个</text>
+<text x="402.7" y="2206.4" font-family="Hiragino Sans GB" font-size="18" font-weight="normal" fill="#5D537C" text-anchor="start">默认组第一次分叉的 token 位置</text>
+<rect x="709.3" y="2122.4" width="310.7" height="130.0" rx="16" fill="#fff" stroke="#D7CBE7" stroke-width="2"/>
+<text x="727.3" y="2174.4" font-family="Hiragino Sans GB" font-size="38" font-weight="bold" fill="#362A56" text-anchor="start">26 → 42 秒</text>
+<text x="727.3" y="2206.4" font-family="Hiragino Sans GB" font-size="18" font-weight="normal" fill="#5D537C" text-anchor="start">Qwen3-8B：默认 vs 优化后的确</text>
+<text x="727.3" y="2230.4" font-family="Hiragino Sans GB" font-size="18" font-weight="normal" fill="#5D537C" text-anchor="start">定版</text>
+<circle cx="78.0" cy="2319.4" r="17" fill="#776497"/>
+<text x="78.0" y="2326.4" font-family="Hiragino Sans GB" font-size="20" font-weight="bold" fill="#fff" text-anchor="middle">7</text>
+<text x="106.0" y="2328.4" font-family="Hiragino Sans GB" font-size="30" font-weight="bold" fill="#362A56" text-anchor="start">为什么训练在意？</text>
+<rect x="60.0" y="2352.4" width="470.0" height="143.0" rx="20" fill="#F0E6F6"/>
+<circle cx="90.0" cy="2380.4" r="5" fill="#776497"/>
+<text x="106.0" y="2386.4" font-family="Hiragino Sans GB" font-size="19" font-weight="normal" fill="#5D537C" text-anchor="start">采样器和训练器的 logprob 可能不同。</text>
+<circle cx="90.0" cy="2415.4" r="5" fill="#776497"/>
+<text x="106.0" y="2421.4" font-family="Hiragino Sans GB" font-size="19" font-weight="normal" fill="#5D537C" text-anchor="start">数值对齐时，作者这组 KL 为 0。</text>
+<circle cx="90.0" cy="2450.4" r="5" fill="#776497"/>
+<text x="106.0" y="2456.4" font-family="Hiragino Sans GB" font-size="19" font-weight="normal" fill="#5D537C" text-anchor="start">不对齐时，重要性加权是一种补偿。</text>
+<circle cx="568.0" cy="2319.4" r="17" fill="#776497"/>
+<text x="568.0" y="2326.4" font-family="Hiragino Sans GB" font-size="20" font-weight="bold" fill="#fff" text-anchor="middle">8</text>
+<text x="596.0" y="2328.4" font-family="Hiragino Sans GB" font-size="30" font-weight="bold" fill="#362A56" text-anchor="start">结果不意味着什么？</text>
+<rect x="550.0" y="2352.4" width="470.0" height="143.0" rx="20" fill="#F0E6F6"/>
+<circle cx="580.0" cy="2380.4" r="5" fill="#776497"/>
+<text x="596.0" y="2386.4" font-family="Hiragino Sans GB" font-size="19" font-weight="normal" fill="#5D537C" text-anchor="start">80 种输出不等于 80 个错误。</text>
+<circle cx="580.0" cy="2415.4" r="5" fill="#776497"/>
+<text x="596.0" y="2421.4" font-family="Hiragino Sans GB" font-size="19" font-weight="normal" fill="#5D537C" text-anchor="start">一次相同不代表跨显卡、版本相同。</text>
+<circle cx="580.0" cy="2450.4" r="5" fill="#776497"/>
+<text x="596.0" y="2456.4" font-family="Hiragino Sans GB" font-size="19" font-weight="normal" fill="#5D537C" text-anchor="start">批次不变不代表整个 Agent 可重放。</text>
+<rect x="60.0" y="2531.4" width="960.0" height="160.0" rx="24" fill="#362A56"/>
+<text x="90.0" y="2583.4" font-family="Hiragino Sans GB" font-size="28" font-weight="bold" fill="#fff" text-anchor="start">落地：把可复现拆成两道考题</text>
+<text x="90.0" y="2631.4" font-family="Hiragino Sans GB" font-size="19" font-weight="normal" fill="#c9c0e6" text-anchor="start">推理</text>
+<text x="90.0" y="2667.4" font-family="Hiragino Sans GB" font-size="21" font-weight="bold" fill="#fff" text-anchor="start">同输入，换并发与缓存，查首处分叉</text>
+<text x="540.0" y="2631.4" font-family="Hiragino Sans GB" font-size="19" font-weight="normal" fill="#c9c0e6" text-anchor="start">工作流</text>
+<text x="540.0" y="2667.4" font-family="Hiragino Sans GB" font-size="21" font-weight="bold" fill="#fff" text-anchor="start">重放工具和检索，再验收产物</text>
+<text x="60.0" y="2731.4" font-family="Hiragino Sans GB" font-size="17" font-weight="normal" fill="#5D537C" text-anchor="start">原文：Thinking Machines Lab · DOI 10.64434/tml.20250910</text>
+<text x="60.0" y="2761.4" font-family="Hiragino Sans GB" font-size="17" font-weight="normal" fill="#5D537C" text-anchor="start">Miko 独立解读 · 玩具示例不是 GPU 实测 · 26 和 42 秒不是 p95 延迟</text></svg><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo2ZTMxODMwOC0wMDE5LTRlYWEtOTZlNi0yMDNhYzExOTVlYjIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaOkYXNMUIC8aKA/LrRlM1iIAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmMTUzNzExMC1lNWQxLTQ0MjQtYTQzMy0zMjllODIzNDJkYjRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoYpfEhL1mjWpi1nM6GX7+5gAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggB1UD1HQXRNvKRV1KSJFUSSvPJch+ygekE6Kaa9DbZT2kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaLhO869wg6GSHtQLz1EOyA0AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIGRvfMOK4lyXa9pfLjXRt5GA7tumNwmr7O7tupj7BcNkZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GZauZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjZlMzE4MzA4LTAwMTktNGVhYS05NmU2LTIwM2FjMTE5NWViMi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmMzYmJkNjk2LWRjMDctNDNlYS1iY2Y4LTYzMzY2Njk1OWFmOXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAHVQPUdBdE28pFXUpIkVRJK88lyH7KB6QToppr0NtlPaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggkY/IyIqipssown71tOrpXl3maBrNM1XtDHpUWyPcg6iiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg68d2sr2IhH5oR6JQu1v3L5ZvNNlPFFASvynKTBfZF8V0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQDMgJTM7ApmPJRBUM4LQAwSBmt8LYEtWAr8o4DTJM/c2vBVNwbLoZo2z/f7RJ1OPhVvReaQUd16/lzoDstycxPs=</c2pa:manifest></metadata></svg>
