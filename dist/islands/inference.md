@@ -23,9 +23,9 @@
 - 路由放在请求开始，还是边做边换？
 
 ## 标签
-推理服务（5）、学习路线与综述（2）、提示缓存（2）、编排与长任务（2）、可复现（1）、注意力与打扰（1）、Harness（1）、KV 缓存（1）、模型路由（1）、成本（1）
+推理服务（7）、学习路线与综述（2）、提示缓存（2）、编排与长任务（2）、可复现（1）、注意力与打扰（1）、Harness（1）、KV 缓存（1）、模型路由（1）、成本（1）、AI 与经济（1）
 
-## 条目（6）
+## 条目（9）
 - [温度为零，答案为什么还会变？](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/) — 动态批次能改变浮点归约路径，最高分在近似平局时可能交换。批次不变性解决一个变量，不等于整个 Agent 可重放。（博客 · 2026-12-21）
   - 收获：固定采样规则并没有固定上游 logits。；同一 Qwen3-235B 提示词：1,000 次 80 种输出变为 1 种。另一组 Qwen3-8B 性能实验是 26 与 42 秒，二者不能混读。；对同一请求分别检验并发、缓存和批内位置；独立重放工具并验收产物。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-thinking-machines-inference-nondeterminism/
@@ -43,3 +43,13 @@
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-15-claude-auto-model-router/
 - [Persistent reasoning（OpenAI API 指南）](https://developers.openai.com/api/docs/guides/persistent-reasoning) — Responses API 的测试版功能：给模型一个长期目标，让它在多次工具调用之间持续推理，单个任务最长可以做 24 小时。（链接 · 2026-12-12）
   - 收获：打开方式是设 24 小时截止时间并带上内置的 clock 工具，不能同时设固定的推理强度；截止时间只在新一轮用户输入或显式的配置更新时续期，上下文压缩不会延长；用量和成本可能明显变高，文档建议和固定推理强度对比后再用；暂不支持 Conversations API、truncation 参数和多智能体
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-12-openai-persistent-reasoning.html
+- [首字慢，还是后面的字慢？](https://x.com/vineerpasam/status/2129770243958690226) — 首个词元的等待时间和后续生成速度反映不同阶段。优化前先把排队、预填充和解码分开计时。（笔记 · 2026-12-08）
+  - 收获：Prefill（预填充）读取输入，Decode（解码）逐步产生输出。负载和缓存状态会改变两个阶段各自的瓶颈。
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-08-inference-request.html
+- [推理为什么是一门长期生意？](https://www.youtube.com/watch?v=-ftHjVzRPho) — 训练产出能力，每次在线请求都要重新支付推理成本。交付能力还取决于队列、批处理和负载变化。（笔记 · 2026-12-08）
+  - 收获：地理距离影响网络耗时，排队与缓存影响实际完成时间。供应商访谈能解释经营假设，无法代替独立负载测试。
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-08-inference-business.html
+- [词元用量增长，硬件需求也同步吗？](https://x.com/fi56622380/status/2112705527545499955) — 把模型采用率、每项任务的词元消耗和每个设备的有效吞吐分开，才看得出不同假设怎样影响硬件需求。（笔记 · 2026-10-22）
+  - 收获：推理变便宜可能带来更多请求；批处理、缓存和量化又会改变每台设备的产出。单看一个价格无法推断总需求。
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/read/2026-10-22-tokens-and-chips.html
