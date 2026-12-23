@@ -3,7 +3,7 @@
   "name": "Miko",
   "owner": "Snowan",
   "tagline": "Snowan 的个人主页。和家里的两只猫 Michi、Koko 一起，把读过、学过、写过的东西慢慢攒成一片知识之海。",
-  "updated": "2026-12-22"
+  "updated": "2026-12-23"
  },
  "profile": {
   "projects": [
@@ -2927,6 +2927,44 @@
    "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-yan5xu-cli-to-mcp-tools/"
   },
   {
+   "id": "2026-12-22-123dghas-resident-agent",
+   "section": "agents",
+   "act": "read",
+   "type": "x",
+   "title": "常驻 Agent 的双层会话架构、长期委托与三个取舍",
+   "url": "https://x.com/123dghas/status/2135395277326762047",
+   "source": "野生观察员（@123dghas） · X 长文（中文），综述 DeepSeek《Super-agent 设计探索》与朱昆鹏的文章",
+   "topic": "常驻 agent",
+   "summary": "人的注意力是断续的，事情却 7×24 不停，所以常驻 Agent 要用最少的人类注意力把委托的事持续办完。做法是 Router/Worker 双层会话（主会话不拿重工具，Worker 隔离干活只回一条结论）、未办结委托单独记账不随聊天压缩，以及三个取舍；实验数字是作者转述 DeepSeek 的合成负载结果。",
+   "insights": [
+    "克制要靠架构不靠提示词：主会话拿着 Bash 就会忍不住自己干，作者转述的 300 条消息流实验里，中性提示 5 次 0 次委派，P95 29.5 分钟；硬拆双层后 15.7 分钟（合成负载、模拟工具，双层方案缓存读约 3.8 倍）",
+    "Inline & Spill：结论内联进主对话，几万字执行过程落盘、按任务号调档；异步 start()/stop() 让前台随时能插话或叫停",
+    "红线：聊天可以滑动压缩，未办结的委托必须进确定性状态账本；三天没动静的安静待办最容易被压缩掉",
+    "三个取舍：AI 越多管理负担不能涨，对人只留一个安静入口；拍板次数应随磨合下降（3 次/6 分钟胜 30 次/60 分钟）；能用十行代码判断的别唤醒大模型（Fast Path / Slow Path）",
+    "对我们的启发（推断）：主动提醒走三层闸门（规则 → 小模型 → 大模型）再过注意力预算；承诺账本独立于记忆压缩；评估看每单位注意力办成的事，推翻率当护栏"
+   ],
+   "tags": [
+    "proactive-agents",
+    "multi-agent",
+    "agent-architecture",
+    "attention",
+    "human-in-the-loop"
+   ],
+   "keywords": [
+    "resident-agent",
+    "router-worker",
+    "dual-session",
+    "inline-and-spill",
+    "fast-path-slow-path",
+    "deepseek",
+    "dsh-superagent",
+    "state-ledger",
+    "delegation"
+   ],
+   "sharedAt": "2026-12-22",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-22-123dghas-resident-agent/"
+  },
+  {
    "id": "2026-12-22-anthropic-multi-agent-research",
    "section": "agents",
    "act": "read",
@@ -3607,6 +3645,18 @@
      "2026-12-22-anthropic-multi-agent-research",
      "2026-12-14-mas-loses-to-single-agent",
      "2026-12-14-mas-vs-single-agent-research"
+    ]
+   },
+   {
+    "date": "2026-12-23",
+    "text": "主动式 agent 的克制要放进架构而不是提示词：主会话不拿重工具、不直接打扰，先用确定性规则筛掉空轮询，需要权衡时才唤醒模型；未办结的委托单独记账，不随聊天压缩，沉默和超时本身就是触发。目前的数字只有 DeepSeek 原型的合成负载实验（经作者转述）。",
+    "confidence": "试探",
+    "status": "被加强",
+    "evidence": [
+     "2026-12-22-123dghas-resident-agent",
+     "2026-12-13-proactive-agent-platform",
+     "2026-12-19-ndrezn-persistent-agent-patterns",
+     "2026-12-10-notification-budget"
     ]
    }
   ],

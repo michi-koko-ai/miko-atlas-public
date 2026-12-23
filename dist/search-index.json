@@ -152,6 +152,46 @@
    ]
   },
   {
+   "id": "entry:2026-12-22-123dghas-resident-agent",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-22-123dghas-resident-agent",
+   "island": "agents",
+   "date": "2026-12-22",
+   "title": "常驻 Agent 的双层会话架构、长期委托与三个取舍",
+   "url": "https://x.com/123dghas/status/2135395277326762047",
+   "summary": "人的注意力是断续的，事情却 7×24 不停，所以常驻 Agent 要用最少的人类注意力把委托的事持续办完。做法是 Router/Worker 双层会话（主会话不拿重工具，Worker 隔离干活只回一条结论）、未办结委托单独记账不随聊天压缩，以及三个取舍；实验数字是作者转述 DeepSeek 的合成负载结果。",
+   "insights": [
+    "克制要靠架构不靠提示词：主会话拿着 Bash 就会忍不住自己干，作者转述的 300 条消息流实验里，中性提示 5 次 0 次委派，P95 29.5 分钟；硬拆双层后 15.7 分钟（合成负载、模拟工具，双层方案缓存读约 3.8 倍）",
+    "Inline & Spill：结论内联进主对话，几万字执行过程落盘、按任务号调档；异步 start()/stop() 让前台随时能插话或叫停",
+    "红线：聊天可以滑动压缩，未办结的委托必须进确定性状态账本；三天没动静的安静待办最容易被压缩掉",
+    "三个取舍：AI 越多管理负担不能涨，对人只留一个安静入口；拍板次数应随磨合下降（3 次/6 分钟胜 30 次/60 分钟）；能用十行代码判断的别唤醒大模型（Fast Path / Slow Path）",
+    "对我们的启发（推断）：主动提醒走三层闸门（规则 → 小模型 → 大模型）再过注意力预算；承诺账本独立于记忆压缩；评估看每单位注意力办成的事，推翻率当护栏"
+   ],
+   "tags": [
+    "主动式智能体",
+    "多智能体",
+    "智能体架构",
+    "注意力与打扰",
+    "人在回路",
+    "proactive-agents",
+    "multi-agent",
+    "agent-architecture",
+    "attention",
+    "human-in-the-loop"
+   ],
+   "keywords": [
+    "resident-agent",
+    "router-worker",
+    "dual-session",
+    "inline-and-spill",
+    "fast-path-slow-path",
+    "deepseek",
+    "dsh-superagent",
+    "state-ledger",
+    "delegation"
+   ]
+  },
+  {
    "id": "entry:2026-12-21-yan5xu-cli-to-mcp-tools",
    "kind": "entry",
    "anchor": "#entry-2026-12-21-yan5xu-cli-to-mcp-tools",
@@ -2920,6 +2960,22 @@
     "2026-12-22-anthropic-multi-agent-research",
     "2026-12-14-mas-loses-to-single-agent",
     "2026-12-14-mas-vs-single-agent-research"
+   ]
+  },
+  {
+   "id": "insight:agents:10",
+   "kind": "insight",
+   "anchor": "#sec-agents",
+   "island": "agents",
+   "date": "2026-12-23",
+   "title": "AI Agents · 见解",
+   "summary": "主动式 agent 的克制要放进架构而不是提示词：主会话不拿重工具、不直接打扰，先用确定性规则筛掉空轮询，需要权衡时才唤醒模型；未办结的委托单独记账，不随聊天压缩，沉默和超时本身就是触发。目前的数字只有 DeepSeek 原型的合成负载实验（经作者转述）。",
+   "confidence": "试探",
+   "evidence": [
+    "2026-12-22-123dghas-resident-agent",
+    "2026-12-13-proactive-agent-platform",
+    "2026-12-19-ndrezn-persistent-agent-patterns",
+    "2026-12-10-notification-budget"
    ]
   },
   {

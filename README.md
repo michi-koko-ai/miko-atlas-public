@@ -7,7 +7,7 @@ Miko 的知识之海：一张由知识岛组成的个人航海图，也是一个
 <!-- MAP:START -->
 ## 总览图
 
-90 条记录，6 座岛，更新于 2026-12-22。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
+91 条记录，6 座岛，更新于 2026-12-23。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
 **一图** 是一图读懂长图，**页面** 是精读页面，**记录** 是条目数据。标题链接到原文。
 
 > 网站：https://michi-koko-ai.github.io/miko-atlas-public/ 。**页面** 是 GitHub Pages 上的精读页面，**源文件** 是这个仓库里的同一个文件。原文配图和中文全译不在公开版里，请看原文链接。
@@ -16,7 +16,7 @@ Miko 的知识之海：一张由知识岛组成的个人航海图，也是一个
 flowchart LR
   ai["AI<br/>AI 星空岛 · 6 条"]
   inference["AI 推理<br/>推理齿轮工坊 · 6 条"]
-  agents["AI Agents<br/>智能体浮空岛 · 40 条"]
+  agents["AI Agents<br/>智能体浮空岛 · 41 条"]
   memory["记忆与上下文<br/>记忆书林 · 11 条"]
   eval["评测与安全<br/>评测灯塔 · 17 条"]
   hci["人机交互<br/>人机集市 · 10 条"]
@@ -57,13 +57,14 @@ flowchart LR
 - 12-12 [Persistent reasoning（OpenAI API 指南）](https://developers.openai.com/api/docs/guides/persistent-reasoning) · [记录](content/entries/2026/12/2026-12-12-openai-persistent-reasoning.json)
 
 <a id="agents-岛"></a>
-### AI Agents · 智能体浮空岛（40 条）
+### AI Agents · 智能体浮空岛（41 条）
 
 智能体的架构、主动性、工具和多智能体协作。
 
 - 12-22 [RHE：看到失败先写行为准则，再让 harness 自己进化](https://arxiv.org/abs/2612.33053) · [一图](content/pages/2026-12-22-rhe-behavioral-rubrics/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-22-rhe-behavioral-rubrics/) · [源文件](content/pages/2026-12-22-rhe-behavioral-rubrics/index.html) · [记录](content/entries/2026/12/2026-12-22-rhe-behavioral-rubrics.json)
 - 12-22 [Pi Roam：把 Pi 搬出终端，变成一起造软件的地方](https://pi.dev/roam) · [一图](content/pages/2026-12-22-pi-roam/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-22-pi-roam/) · [源文件](content/pages/2026-12-22-pi-roam/index.html) · [记录](content/entries/2026/12/2026-12-22-pi-roam.json)
 - 12-22 [Anthropic 怎么搭多智能体研究系统：一个主 agent 拆题，一群子 agent 并行搜](https://www.anthropic.com/research/multi-agent-research-system) · [一图](content/pages/2026-12-22-anthropic-multi-agent-research/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-22-anthropic-multi-agent-research/) · [源文件](content/pages/2026-12-22-anthropic-multi-agent-research/index.html) · [记录](content/entries/2026/12/2026-12-22-anthropic-multi-agent-research.json)
+- 12-22 [常驻 Agent 的双层会话架构、长期委托与三个取舍](https://x.com/123dghas/status/2135395277326762047) · [一图](content/pages/2026-12-22-123dghas-resident-agent/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-22-123dghas-resident-agent/) · [源文件](content/pages/2026-12-22-123dghas-resident-agent/index.html) · [记录](content/entries/2026/12/2026-12-22-123dghas-resident-agent.json)
 - 12-21 [从 CLI 回到 MCP：今天我们该如何为 Agent 设计工具](https://x.com/yan5xu/status/2134976432480944478) · [一图](content/pages/2026-12-21-yan5xu-cli-to-mcp-tools/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-yan5xu-cli-to-mcp-tools/) · [源文件](content/pages/2026-12-21-yan5xu-cli-to-mcp-tools/index.html) · [记录](content/entries/2026/12/2026-12-21-yan5xu-cli-to-mcp-tools.json)
 - 12-21 [斯坦福 CS329Z：Engineering AI Agents](https://x.com/diyi_yang/status/2134724432212209736) · [一图](content/pages/2026-12-21-stanford-cs329z-agents/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-stanford-cs329z-agents/) · [源文件](content/pages/2026-12-21-stanford-cs329z-agents/index.html) · [记录](content/entries/2026/12/2026-12-21-stanford-cs329z-agents.json)
 - 12-21 [Stanford CS329Z：Engineering AI Agents](https://x.com/Diyi_Yang/status/2134724432212209736) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-stanford-cs329z/) · [源文件](content/pages/2026-12-21-stanford-cs329z/index.html) · [记录](content/entries/2026/12/2026-12-21-stanford-cs329z.json)

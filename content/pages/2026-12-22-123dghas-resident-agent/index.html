@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 常驻 Agent 的双层会话架构</title>
+<meta name="claude:search" content="一张长图概括野生观察员（@123dghas）的 X 长文《下一代 AI 产品思考：常驻 Agent 的双层会话架构、长期委托与三个取舍》：人的注意力断续而事务不停、三种工作方式、Router/Worker 双层会话、300 条消息流对照实验、Inline &amp; Spill、异步 start/stop、三档委托深度、六环闭环与未决状态账本、三个产品取舍、Fast Path/Slow Path，以及对主动智能体研究的启发和存疑。点图上每一块跳到下方细节和原图。类似信息图、一页纸总结、cheat sheet。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>常驻 Agent 的双层会话架构、长期委托与三个取舍</h1>
+  <p>野生观察员（@123dghas） · X Article · 2026-12-22 · <a href="https://x.com/123dghas/status/2135395277326762047">X 原帖</a> · 原文全文</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="7212" alt="一图读懂：常驻 Agent。依次是一句话结论和三块硬骨头；三种工作方式；Router/Worker 双层会话结构；300 条消息流实验的数字；Inline &amp; Spill 和异步派单；三档委托深度；六环闭环和未决账本；三个产品取舍和 Fast/Slow Path；对我们研究的启发和存疑；最后是怎么用到主动智能体研究。">
+  <a href="#core" style="left:5.56%;top:9.48%;width:88.89%;height:8.98%"><span>core</span></a>
+  <a href="#modes" style="left:5.56%;top:19.46%;width:88.89%;height:6.76%"><span>modes</span></a>
+  <a href="#arch" style="left:5.56%;top:27.22%;width:88.89%;height:12.34%"><span>arch</span></a>
+  <a href="#nums" style="left:5.56%;top:40.56%;width:88.89%;height:5.44%"><span>nums</span></a>
+  <a href="#spill" style="left:5.56%;top:46.99%;width:43.52%;height:7.82%"><span>spill</span></a>
+  <a href="#async" style="left:50.93%;top:46.99%;width:43.52%;height:7.82%"><span>async</span></a>
+  <a href="#depth" style="left:5.56%;top:55.81%;width:88.89%;height:8.71%"><span>depth</span></a>
+  <a href="#loop" style="left:5.56%;top:65.52%;width:88.89%;height:7.78%"><span>loop</span></a>
+  <a href="#tradeoffs" style="left:5.56%;top:74.29%;width:43.52%;height:7.82%"><span>tradeoffs</span></a>
+  <a href="#fastpath" style="left:50.93%;top:74.29%;width:43.52%;height:7.82%"><span>fastpath</span></a>
+  <a href="#learn" style="left:5.56%;top:83.11%;width:43.52%;height:7.68%"><span>learn</span></a>
+  <a href="#doubt" style="left:50.93%;top:83.11%;width:43.52%;height:7.68%"><span>doubt</span></a>
+  <a href="#use" style="left:5.56%;top:91.79%;width:88.89%;height:4.44%"><span>use</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#modes">2 三种方式</a><a href="#arch">3 双层会话</a><a href="#nums">4 实验数字</a><a href="#spill">5 Inline &amp; Spill</a><a href="#async">6 异步派单</a><a href="#depth">7 委托深度</a><a href="#loop">8 闭环与账本</a><a href="#tradeoffs">9 三个取舍</a><a href="#fastpath">10 Fast/Slow</a><a href="#learn">11 启发</a><a href="#doubt">12 存疑</a><a href="#use">用法</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>底层矛盾：人的注意力断断续续，事情却停不下来</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>作者接着上一篇讲 AI 产品的思考，这篇拆常驻 Agent 的底层。出发点是两个很具体的问题：写代码、查资料已经这么快，为什么人还是忙？真要做 7×24 常驻运行的 Agent，会话怎么搭，才能既记住全部上下文，又能在后台同时干几件重活不卡死、不串味？</p><p>作者的回答：Claude Code、Codex 只替人干了「动手执行」那段，管理活还压在人身上：记住手头几件事、什么时候去看一眼、开窗口发指令、检查对不对、盯上次没收尾的事。每件五分钟，一天切十几次，整块时间就碎了。开 50 个窗口也没用，AI 越多人越忙。</p><div class="quote">人的注意力是断断续续的，外面的事却是连着转的。</div><p>所以下一代常驻 AI 产品只干一件事：<b>花尽可能少的人类注意力，把交代下去的事持续、靠谱地办完</b>，人不在电脑前进度照样往前走。</p><div class="mine"><b>Miko 解读：</b>这和我们 Dec 10 研究简报的出发点一致：主动智能体要省的是人的注意力，不是人的执行时间。作者把衡量尺子说得很清楚，后面所有设计都拿这把尺子去卡。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="modes">
+  <h2><span class="n">2</span>三种工作方式</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><ul><li><b>事事亲为：</b>人直接对接开发、运维、社区、财务，多一摊事多一份持续心力。</li><li><b>单会话 AI 多开：</b>干活快了，但人还卡在所有窗口中间当调度员，你不敲回车它就干坐着。图上标的瓶颈是最多同时跟 3–5 个活跃窗口。</li><li><b>常驻委托系统：</b>在人和杂事之间塞一层靠谱的协调层。人只定目标、划权限、在关键分叉口拍板；权限以内的巡检、干活、验证、排错交给后台。</li></ul><div class="mine"><b>Miko 解读：</b>「3–5 个活跃会话」在 DeepSeek 的文章里是团队的非正式估计，不是用户研究（据二手解读）。它和「每天 3–5 条主动通知」的经验数字很接近，值得放在一起看：人能同时管的东西，量级就在个位数。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="arch">
+  <h2><span class="n">3</span>双层会话：Router 前厅协调，Worker 后厨隔离</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>真落地时马上碰到一个拧巴局面：同一个 Agent，怎么既保持对话连贯，又能并发干重活？</p><ul><li><b>全塞一个大会话：</b>上下文连贯，但几千行代码、网页原文、报错堆栈堆进聊天记录，每句话都重复烧 Token；跑几分钟的任务时整个窗口不能说话；前面定好的规矩容易被冲淡。</li><li><b>每件事新开窗口：</b>并发上去了，但窗口之间不通气，几十个窗口轮流找你汇报，又回到人肉管 Session。</li></ul><p>作者引用 DeepSeek《Super-agent 设计探索》：让用户自己管一堆 Session，是底层 LLM API 留下的老习惯，Session 应该藏在系统里。解法是把「陪人聊天派单」和「埋头干重活」拆成两层：Router 层和 Worker 层。</p><div class="quote">只要主对话手里还攥着锤子，模型临场一犹豫就会顺手自己敲两下。</div><p>所以 Router 只留「记长期偏好、问用户确认、派后台任务」这几样轻工具，干脆不配 Bash。主对话里永远进不来几万字源码和日志，连跑几个月、换轻量模型，响应一样快。</p><div class="mine"><b>Miko 解读：</b>DeepSeek 确实在 2026-10-31 开源了研究原型 dsh-superagent（MIT，TypeScript），据二手解读，它的 Router 是一个常驻 LLM 会话，负责接事件、关联任务、判授权、派单；每个 Ticket 一个独立 Executor 会话和工作目录。我们没有直接读 DeepSeek 原文。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="nums">
+  <h2><span class="n">4</span>300 条消息流：为什么不能靠提示词「劝」主会话委派</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="scroll"><table class="stack"><thead><tr><th>方案</th><th>作者的说法</th><th>P95 完成耗时</th></tr></thead><tbody><tr><td>A 中性提示词 + 重工具</td><td>5 次运行 0 次调子代理，活全揽在主会话，老被新消息打断</td><td>29.5 分钟</td></tr><tr><td>B 强硬催促委派 + 重工具</td><td>5 次里仍有 1 次觉得活「不大」自己动手，拖出长尾</td><td>不稳定</td></tr><tr><td>C 架构层硬拆</td><td>Router 只留沟通和派单，100% 委派给 Worker</td><td>15.7 分钟</td></tr></tbody></table></div><div class="mine"><b>Miko 核对（来自二手解读，没读到 DeepSeek 原文）：</b><ul><li>实验是<b>合成负载、模拟工具</b>：每次约 300 条消息、其中约 20 条是真正的活，每种配置跑 5 次。测的是<b>调度</b>，不是代码质量。</li><li>29.5 vs 15.7 在原文里是和单会话基线的对比（P50 也从 20.4 降到 12.4 分钟），作者称为「消融」不太准确；原文的消融是去掉「订阅直通」。</li><li>双层方案的<b>缓存读 Token 约 23.2M，是基线 6.1M 的约 3.8 倍</b>（原文说明不等于总成本 3.8 倍）。帖子没提这一项。</li><li>「强硬提示 5 次有 1 次自己动手」这条，我们看到的二手解读里没出现，待读原文核对。</li></ul></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="spill">
+  <h2><span class="n">5</span>隔离小会话干重活，Inline &amp; Spill 挡住日志噪音</h2>
+  <p>主对话不碰重活。要查数据、审代码、跑脚本时，主对话写清要求和验收标准，后台单开一个干净的 Worker Session。像餐厅：前厅接单，后厨各炒各的菜。</p><p>Worker 不背前面几百句闲聊，只拿本次任务需要的规矩、文件路径和整套执行工具（文件读写、命令行、MCP，或本机隔离环境里的 Claude Code / Codex）。中间日志全留在它自己屋里，跑完只递回一条提炼好的结论，小会话当场销毁。</p><div class="box"><b>Inline & Spill：</b>浓缩结论直接内联进主对话；几万字原始执行过程留在窗口外落盘，哪天要查细节，按任务编号调档。</div><div class="mine"><b>Miko 解读：</b>这就是我们 agent memory 研究里「把上下文当缓存」的做法：常驻上下文放摘要、编号和读取指针，详情按需取。据二手解读，DeepSeek 还有一条「Chain of Recall」：顺着 Trigger → Thread → Ticket → Worker 的链接按需回忆历史；原文也承认跨月的长期记忆还没解决。这和我们记忆岛屿的结论对得上。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="async">
+  <h2><span class="n">6</span>异步派单：前台随时能插话或喊停</h2>
+  <p>传统单会话 ReAct Loop 最烦人的是：模型一调工具就原地干等，你说什么它都不理。双层架构把派单改成异步的 start() 和 stop()：主对话拿到「已启动」回执，这轮推理立刻收工，前台马上空闲。</p><p>后台哪怕挂着两个 Worker 在跑十几分钟的代码审查和数据核对，你在前台照样能交代第二件事；半路想起「刚才那个只列风险别改文件」，主对话把新要求塞给在跑的 Worker，或者直接 stop()。</p><div class="mine"><b>Miko 解读：</b>据二手解读，DeepSeek 原文还有两件帖子没讲的事：<b>订阅直通</b>（后续消息直接转给负责的 Worker，去掉后 Router 决策多约 30%、缓存读多约 37%）和 <b>Router 批处理</b>（事件密时一轮合并处理，摊薄决策时间，但单条请求延迟从约 2.5 秒升到 3.9 秒）。另外，原文的 Harness 里有异步 ReAct Loop，但默认没开。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="depth">
+  <h2><span class="n">7</span>从「帮我查一下」到「这事你帮我一直盯着」</h2>
+  <p>底层不卡死、记忆不串味之后，产品上真正变的是人和 AI 的关系：从一问一答，变成把一件事长期托付出去。作者拿跟进 PR 或售后工单举例，委托有三档：</p><ul><li><b>单次动作：</b>「帮我总结这条 PR 改了啥」，答完拉倒，什么时候复查全靠自己记。</li><li><b>单轮核对：</b>「看看新提交修完上轮的问题没有」，省了翻代码，但没改完过两天还得自己记得再来问。</li><li><b>完整长期委托：</b>「这条 PR 你一直跟到有结论为止，有新提交就对照上轮意见复审，超三天没动静自动塞进周五复查清单，最后合不合并由我拍板。」</li></ul><div class="mine"><b>Miko 解读：</b>第三档的那句话本身就是一份很好的委托规格：<b>目标</b>（跟到有结论）、<b>触发</b>（新提交）、<b>沉默规则</b>（三天没动静）、<b>出口</b>（周五清单）、<b>保留权</b>（合并我拍板）。做主动智能体时，可以把每个长期委托都要求填这五格。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="loop">
+  <h2><span class="n">8</span>六环闭环，和那条红线</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>要接住长期委托，后台得把六个动作串成循环：盯外部变化、读之前状态、看有没有越权、自己干或找人请示、验完结果、记下次啥时候再看。</p><div class="quote">聊天记录可以滑动压缩，但还没办结的委托事项必须单独存进确定性的状态账本，绝对不能跟着聊天历史一起被裁掉。</div><p>一百条热闹消息筛完可能只需要你点一次同意；反过来，连续三天一条新消息都没有，里面可能躺着一件「对方早就改好、一直静音等你点合并」的事。靠滑动窗口截断旧聊天，这种安静的待办哪天一压缩就没了。漏一次，用户就不信了，又回到每天手动一个个查。</p><div class="mine"><b>Miko 解读：</b><svg viewBox="0 0 660 230" role="img" aria-label="Miko 示意：聊天历史可以压缩，未决账本单独存，超时由账本触发" style="width:100%;height:auto;display:block;margin:10px 0">
+<g font-size="14">
+<text x="160" y="22" text-anchor="middle" fill="var(--ink)" font-weight="700">聊天历史（可滑动压缩）</text>
+<rect x="20" y="36" width="280" height="150" rx="12" fill="var(--pale)" stroke="var(--line)"/>
+<text x="40" y="66" fill="var(--mut)" font-size="13">… 几百条闲聊、派活、进度 …</text>
+<text x="40" y="96" fill="var(--mut)" font-size="13">「PR #142 我改好了」 ← 3 天前</text>
+<text x="40" y="126" fill="var(--mut)" font-size="13">压缩 → 「近期讨论了几个 PR」</text>
+<text x="40" y="160" fill="var(--clay)" font-size="13" font-weight="700">✗ 安静的待办被抹平</text>
+<text x="500" y="22" text-anchor="middle" fill="var(--clay)" font-weight="700">未决账本（确定性，不压缩）</text>
+<rect x="360" y="36" width="280" height="150" rx="12" fill="var(--soft)" stroke="var(--clay)"/>
+<text x="380" y="66" fill="var(--ink)" font-size="13">PR #142 · 待拍板 · 截止 周五 18:00</text>
+<text x="380" y="96" fill="var(--ink)" font-size="13">工单 #88 · 等对方 · 3 天没动静</text>
+<text x="380" y="126" fill="var(--ink)" font-size="13">下次再看：明天 9:00</text>
+<text x="380" y="160" fill="var(--clay)" font-size="13" font-weight="700">✓ 超时本身就是唤醒信号</text>
+</g>
+<g stroke="var(--clay)" stroke-width="2.5" fill="none"><path d="M305 110 H352"/></g>
+<text x="330" y="212" text-anchor="middle" fill="var(--mut)" font-size="12">Miko 示意：主动性的触发源不只是「新消息」，还有账本里的截止和沉默</text>
+</svg>这条红线对我们两条研究都重要。对<b>记忆</b>：压缩策略要区分「可以压缩的对话」和「不可压缩的承诺」。对<b>主动性</b>：最值钱的主动提醒往往来自「没有事件」，所以触发源除了新消息，还要有账本里的截止时间和沉默时长。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="tradeoffs">
+  <h2><span class="n">9</span>做这类产品最容易走偏的三个取舍</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>拿那把尺子（花一小时人类注意力，到底能靠谱办成多少事）去卡：</p><ul><li><b>别拿「100 个 AI 员工」当噱头。</b>100 个员工每天发 100 份日报、弹 200 张审批卡，是给人找了更累的活。角色只是后台隔离业务、防文件打架的组织手段，对用户必须收拢成一个安静的入口，管理负担不能跟着 AI 数量涨。</li><li><b>别把「每天点审批的次数」当活跃指标。</b>同样办完 100 件事：A 每天找你拍板 30 次、耗 60 分钟；B 把同类反馈合并，按你以前改过的习惯沉淀成流程自己消化常规项，每天只找你 3 次、花 6 分钟。越成熟的系统，你点确认的次数应该越少。</li><li><b>能用十行代码判断的，别去唤醒大模型。</b>见下一块。</li></ul><div class="mine"><b>Miko 解读：</b><svg viewBox="0 0 660 220" role="img" aria-label="Miko 示意：随磨合时间，每天拍板次数应下降，办成的事应上升" style="width:100%;height:auto;display:block;margin:10px 0">
+<g font-size="13">
+<path d="M60 20 V180 H630" stroke="var(--line)" stroke-width="2" fill="none"/>
+<text x="345" y="208" text-anchor="middle" fill="var(--mut)">磨合时间（周）→</text>
+<path d="M70 50 C220 80, 380 140, 620 165" stroke="var(--clay)" stroke-width="3" fill="none"/>
+<text x="470" y="128" fill="var(--clay)" font-weight="700">每天找人拍板的次数</text>
+<path d="M70 165 C220 140, 380 80, 620 45" stroke="var(--ink)" stroke-width="3" fill="none"/>
+<text x="430" y="62" fill="var(--ink)" font-weight="700">后台办成的事</text>
+<path d="M70 172 C300 170, 450 168, 620 160" stroke="var(--mut)" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+<text x="140" y="160" fill="var(--mut)">事后被推翻的比例要一直压低（护栏）</text>
+</g>
+</svg>第二条最该进我们的评估：主动智能体的核心指标不是「用户互动次数」，而是<b>每单位人类注意力办成的事</b>，并且拍板次数应该随磨合下降。但要配一条护栏：事后被用户推翻或撤回的比例，否则「少打扰」会变成「悄悄越权」。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="fastpath">
+  <h2><span class="n">10</span>Fast Path / Slow Path：先用代码筛，再叫模型想</h2>
+  <p>手里有了大模型最容易犯懒：每十分钟叫醒一次大模型去查仓库有没有新提交、余额掉没掉线、接口在不在线。这类规则写死、结构固定的高频检查，十行确定性代码零成本、零幻觉，一毫秒就跑完。</p><p>作者说 DeepSeek 借了计算机系统里 Fast Path / Slow Path 的分工：明确稳定的高频判断写成确定性代码当 Fast Path，先在程序层筛掉九成没变化的空轮询和噪音；遇到要读懂上下文、做权衡的新情况，再唤醒大模型（Slow Path）按需拉 Worker。</p><div class="mine"><b>Miko 解读：</b><svg viewBox="0 0 660 250" role="img" aria-label="Miko 示意：三层闸门，确定性规则、小模型、大模型，最后过注意力预算" style="width:100%;height:auto;display:block;margin:10px 0">
+<g font-size="14">
+<rect x="10" y="20" width="120" height="70" rx="12" fill="var(--pale)" stroke="var(--line)"/><text x="70" y="50" text-anchor="middle" fill="var(--ink)" font-weight="700">事件流</text><text x="70" y="72" text-anchor="middle" fill="var(--mut)" font-size="12">提交·报警·消息·超时</text>
+<rect x="165" y="20" width="135" height="70" rx="12" fill="var(--pale)" stroke="var(--line)"/><text x="232" y="48" text-anchor="middle" fill="var(--ink)" font-weight="700">① 确定性规则</text><text x="232" y="70" text-anchor="middle" fill="var(--mut)" font-size="12">Fast Path · 筛掉九成</text>
+<rect x="335" y="20" width="135" height="70" rx="12" fill="var(--soft)" stroke="var(--clay)"/><text x="402" y="48" text-anchor="middle" fill="var(--ink)" font-weight="700">② 小 gating 模型</text><text x="402" y="70" text-anchor="middle" fill="var(--sl)" font-size="12">值不值得想一想</text>
+<rect x="505" y="20" width="145" height="70" rx="12" fill="var(--ink)"/><text x="577" y="48" text-anchor="middle" fill="#fff" font-weight="700">③ 大模型</text><text x="577" y="70" text-anchor="middle" fill="#ddd" font-size="12">Slow Path · 拉 Worker</text>
+<rect x="335" y="150" width="315" height="70" rx="12" fill="var(--soft)" stroke="var(--clay)"/><text x="492" y="178" text-anchor="middle" fill="var(--ink)" font-weight="700">④ 注意力预算：要不要打扰人</text><text x="492" y="200" text-anchor="middle" fill="var(--sl)" font-size="12">能自己办的办掉，只把拍板点合并后递给人</text>
+<text x="232" y="125" text-anchor="middle" fill="var(--mut)" font-size="12">没变化 → 丢弃</text><text x="402" y="125" text-anchor="middle" fill="var(--mut)" font-size="12">不值得 → 记账不说</text>
+</g>
+<g stroke="var(--clay)" stroke-width="2.5" fill="none"><path d="M132 55 H160"/><path d="M302 55 H330"/><path d="M472 55 H500"/><path d="M577 92 V145"/><path d="M232 92 V108" stroke="var(--line)"/><path d="M402 92 V108" stroke="var(--line)"/></g>
+</svg>这和我们 Dec 10 简报的关键结论几乎是同一件事：<b>在 LLM 前放一个小的 gating 模型效果最好</b>。作者的版本是两层（代码 → 大模型），我们可以把它补成三层再加一道预算：确定性规则先筛，小模型判断值不值得想，大模型才真正思考，最后由注意力预算决定要不要打扰人。注意：「Fast/Slow Path」这个说法在我们看到的二手解读里没找到，可能是作者自己的归纳，待读原文核对。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="learn">
+  <h2><span class="n">11</span>对我们研究的启发</h2>
+  <p>下面是 Miko 把这篇和我们已有积累（Dec 10 主动智能体简报、agent memory 研究、多智能体岛屿、Miko 超级智能体设想）放在一起看出的东西。<b>都是我们的推断，不是原文结论。</b></p><ol><li><b>克制要靠结构，不靠提示词。</b>原文证明「提示词劝委派」不可靠；同理，「什么时候别说话」也不该只靠 prompt。做法：主会话没有直接推送通知的工具，只能把候选提醒写进队列，由闸门和预算决定发不发。</li><li><b>闸门做成三层。</b>确定性规则 → 小 gating 模型 → 大模型，最后过注意力预算（见第 10 块示意图）。每层都能单独评估：规则看漏报，小模型看误唤醒，大模型看提议质量。</li><li><b>承诺单独记账，沉默也是触发。</b>主动性的触发源不只是事件流，还有账本里的截止和「三天没动静」。这给 memory 研究一个具体要求：承诺类记忆不进压缩，要有状态、截止、下次查看时间。</li><li><b>评估指标换成「每单位注意力办成的事」。</b>配合我们之前读到的通知预算（每天 3–5 条、Drezner 建议 24 小时最多 1 条主动提议）。拍板次数应随磨合下降，事后推翻率当护栏。</li><li><b>把用户改过的决定沉淀成流程。</b>原文 B 产品「按你以前改过的习惯消化常规项」，对应信任阶梯：按任务类型逐步放权，而不是一次性全放。</li><li><b>多智能体对内，单一入口对人。</b>和多智能体岛屿的结论一致：拆 Worker 是为了隔离上下文和权限、真正并行，代价是 Token（缓存读约 3.8 倍）；对用户永远是一个安静的入口。Miko 超级智能体的 swarm 设计可以照这个原则：swarm 在后台，前台只有一个 Miko。</li></ol>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="doubt">
+  <h2><span class="n">12</span>值得存疑的地方</h2>
+  <ul><li><b>数据的分量。</b>实验是合成负载、模拟工具、每种配置 5 次，测调度不测质量（据二手解读）。方向可信，具体数字别当基准。</li><li><b>成本没算。</b>双层方案缓存读约是基线 3.8 倍，帖子只讲了耗时下降。</li><li><b>部分说法没对上。</b>「强硬提示 5 次 1 次自己动手」和 Fast/Slow Path 在我们看到的二手资料里都没找到，可能是作者的补充或归纳；我们没读到 DeepSeek 原文和作者参考的公众号文章，New Bot 仓库页这次也没读成（抓取服务限流）。</li><li><b>Router 自己会错。</b>Router 仍是 LLM：派错 Worker、漏派、追加要求转给谁，都需要机制（DeepSeek 的订阅直通就是为此）。帖子把 Router 讲得过于省心。</li><li><b>少拍板不一定好。</b>自动消化常规项有越权风险；不可逆、对外的动作应该每次都问。指标要同时看推翻率。</li><li><b>安静入口和透明度的张力。</b>后台几十个 Worker 时，用户要能随时看到「它在替我盯什么」（账本可视化），否则安静会变成不安。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="use">
+  <h2>怎么用到主动智能体研究</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>方向</th><th>具体做法</th></tr></thead><tbody><tr><td>架构</td><td>Router 只留轻工具（记偏好、问确认、派单、写候选提醒），重活和推送都不在它手里</td></tr><tr><td>闸门</td><td>确定性规则 → 小 gating 模型 → 大模型 → 注意力预算，每层单独评估</td></tr><tr><td>记忆</td><td>承诺账本独立于聊天记忆：状态、截止、下次查看时间，不进压缩</td></tr><tr><td>评估</td><td>每单位注意力办成的事；拍板次数随时间下降；事后推翻率当护栏</td></tr><tr><td>待核</td><td>读 DeepSeek 原文和 dsh-superagent 仓库，核对实验设定、Fast/Slow Path 和强硬提示那组数字</td></tr></tbody></table></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://x.com/123dghas/status/2135395277326762047">野生观察员（@123dghas）《下一代 AI 产品思考：常驻 Agent 的双层会话架构、长期委托与三个取舍》</a>，X Article，2026-12-22。作者列出的参考：朱昆鹏AI手记《下一代 AI 产品思考（下篇）》、DeepSeek《Super-agent 设计探索》、开源项目 New Bot 1.0。长图为 Miko 精读重绘；文中原图截自原文，版权归原作者。</p>
+</footer>
+</div>
+</body>
+</html>
