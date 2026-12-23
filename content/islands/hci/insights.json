@@ -34,5 +34,16 @@
     "evidence": [
       "2025-10-11-mind-your-tone"
     ]
+  },
+  {
+    "date": "2026-12-23",
+    "text": "人和 agent 协作时，能交出去的品味只有说得出理由的那部分：把好例子、规则和检查写下来并带上为什么，交付后再把奏效的回写，过时的定期清掉，否则 agent 只会重复上次满意时的判断。",
+    "confidence": "试探",
+    "status": "新提出",
+    "evidence": [
+      "2026-12-23-kazdenc-taste-is-a-system",
+      "2026-12-18-hewarsaber-unslop-design",
+      "2026-12-20-lain-engineering-judgment"
+    ]
   }
 ]

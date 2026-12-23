@@ -1,0 +1,35 @@
+{
+  "id": "2026-12-23-kazdenc-taste-is-a-system",
+  "section": "hci",
+  "act": "read",
+  "type": "x",
+  "title": "品味是一个系统：水箱、阀门和回流",
+  "url": "https://x.com/kazdenc/status/2135403074046878065",
+  "source": "@kazdenc on X（Kazden，Shopify 设计）",
+  "topic": "品味与判断",
+  "summary": "Kazden 把品味画成一个水箱：曝光、练习、信念经过注意力、次数、诚实三个阀门注水，选择和制作把它用出去，漂移是唯一的漏，交付后的反馈再流回来。同一张图套到 agent 上：agent 只能用到你写得出「为什么好」的那部分品味。",
+  "insights": [
+    "工具让谁都能做，稀缺的是知道什么是好的；水箱的水位决定做决定有多快，而且品味是局部的，换领域要重新装水",
+    "三个输入各有一个阀门：曝光要靠注意力留下，练习要靠次数，信念要靠诚实；看得多做得少、做得多看得少、作品像所有人，各对应一个卡住的阀门",
+    "唯一的漏是漂移：品味不用就硬化成习惯，还在做上次满意时的判断；交付后的世界回应是校准品味最好的回流",
+    "给 agent 装品味：参考例子要写为什么好，规则带理由和日期，检查器先于生成，交付后回写奏效的规则，定期清理过时规则"
+  ],
+  "tags": [
+    "human-ai-collaboration",
+    "prompting",
+    "context-engineering",
+    "agent-memory"
+  ],
+  "keywords": [
+    "taste",
+    "judgment",
+    "design",
+    "feedback-loop",
+    "drift",
+    "rules",
+    "kazdenc",
+    "shopify"
+  ],
+  "sharedAt": "2026-12-23",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-23-kazdenc-taste-is-a-system/"
+}

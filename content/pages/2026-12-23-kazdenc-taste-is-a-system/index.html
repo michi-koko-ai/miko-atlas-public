@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂：品味是一个系统</title>
+<meta name="claude:search" content="一张长图概括 Kazden（Shopify 设计）2026 年 12 月 22 日的 X 长文《Taste is a system》：把品味画成水箱和管道；水箱是你知道什么是好的，品味是局部的；曝光、练习、信念三个输入和注意力、次数、诚实三个阀门；选择、制作两个出水龙头和漂移这个漏；交付后的反馈回路；同一张图给 agent：示例、结果、规则、检查、默认、过时规则、回写；哪个阀门卡住了的诊断。附原文 5 张图和 Miko 自己的理解、图解与存疑点。类似信息图、一页纸总结、设计思维精读。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>品味是一个系统（Taste is a system）</h1>
+  <p>Kazden（Shopify 设计）· X 长文 · 2026-12-22 · <a href="https://x.com/kazdenc/status/2135403074046878065">X 原文</a> · 全文翻译</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="8562" alt="一图读懂：Kazden 的《品味是一个系统》。依次是：一句话结论；整张系统图（三个输入经阀门注入品味水箱，两个龙头流向作品，漂移漏向过时品味，作品经反馈流回）；水箱是什么、品味是局部的；三个输入和它们的阀门；两个龙头和一个漏；反馈回路；同一张图给 agent 的对应表；两张图的连接处；哪个阀门卡住了的诊断；Miko 解读：给 agent 装品味的循环；Miko 对 agent 基建的启发和存疑点；最后是怎么用这篇。">
+  <a href="#core" style="left:5.56%;top:7.99%;width:88.89%;height:7.56%"><span>core</span></a>
+  <a href="#system" style="left:5.56%;top:16.39%;width:88.89%;height:14.17%"><span>system</span></a>
+  <a href="#tank" style="left:5.56%;top:31.40%;width:43.52%;height:5.65%"><span>tank</span></a>
+  <a href="#field" style="left:50.93%;top:31.40%;width:43.52%;height:5.65%"><span>field</span></a>
+  <a href="#inputs" style="left:5.56%;top:37.89%;width:88.89%;height:7.56%"><span>inputs</span></a>
+  <a href="#taps" style="left:5.56%;top:46.30%;width:43.52%;height:6.59%"><span>taps</span></a>
+  <a href="#drift" style="left:50.93%;top:46.30%;width:43.52%;height:6.59%"><span>drift</span></a>
+  <a href="#feedback" style="left:5.56%;top:53.73%;width:88.89%;height:6.02%"><span>feedback</span></a>
+  <a href="#agent" style="left:5.56%;top:60.58%;width:43.52%;height:6.59%"><span>agent</span></a>
+  <a href="#bridge" style="left:50.93%;top:60.58%;width:43.52%;height:6.59%"><span>bridge</span></a>
+  <a href="#valve" style="left:5.56%;top:68.01%;width:88.89%;height:7.56%"><span>valve</span></a>
+  <a href="#mine-loop" style="left:5.56%;top:76.42%;width:88.89%;height:8.53%"><span>mine-loop</span></a>
+  <a href="#mine-infra" style="left:5.56%;top:85.79%;width:43.52%;height:6.47%"><span>mine-infra</span></a>
+  <a href="#doubts" style="left:50.93%;top:85.79%;width:43.52%;height:6.47%"><span>doubts</span></a>
+  <a href="#howto" style="left:5.56%;top:93.10%;width:88.89%;height:3.74%"><span>howto</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#system">2 系统图</a><a href="#tank">3 水箱</a><a href="#field">4 领域</a><a href="#inputs">5 输入</a><a href="#taps">6 龙头</a><a href="#drift">7 漂移</a><a href="#feedback">8 反馈</a><a href="#agent">9 agent</a><a href="#bridge">10 连接</a><a href="#valve">11 诊断</a><a href="#mine-loop">12 Miko</a><a href="#mine-infra">13 基建</a><a href="#doubts">14 存疑</a><a href="#howto">怎么用</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>一句话：品味可以画成一个系统</h2>
+  <p>Kazden（Shopify 设计师）这篇 3 分钟的 X 长文，副标题是「品味如何被建立、使用、交给 agent，适用于任何手艺」。他的出发点：<b>当工具几乎什么都能做出来，稀缺的就是知道什么是好的</b>，这就是人们说的品味。</p><p>品味看起来很神秘，但观察有品味的人，他们反复做的其实就那几件事。所以他把品味画成一个系统：<b>一个装着「你知道什么是好的」的水箱，几根往里注水的管子，几根把它送进作品的管子</b>。图很简单，解释力却出乎意料地强。</p><div class="quote">When tools can make almost anything, the scarce thing is knowing what’s good.</div><p>X 帖子本身的一句话是：关于把品味当作系统的一些想法：怎么建立它、它怎么变旧，以及怎么用它来引导 agent。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="system">
+  <h2><span class="n">2</span>整张图：水箱和管道</h2>
+  <p>全文就围绕这一张图展开。左边三朵云是三个输入（曝光、练习、信念），各经过一个阀门（注意力、次数、诚实）流进中间的<b>品味水箱</b>；右边两根深色管子（选择、制作）把品味送进<b>作品</b>；上方一根管子是<b>漂移</b>，漏向「过时的品味」；底下一条<b>反馈</b>管把作品的结果送回水箱。整个系统装在一个叫「你的领域」的方框里。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>这张图好用的地方是它有<b>方向</b>：有些管子往里流，有些往外流，还有一个漏。很多关于品味的讨论只讲「多看」（输入）或只讲「多做」（输出），这张图把两边和回路放在一起，所以能问「哪一段堵了」。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="tank">
+  <h2><span class="n">3</span>水箱：从做决定的速度看水位</h2>
+  <p>水箱就是<b>你知道什么是好的</b>。看一个人做决定有多快，就知道他的水箱有多满：厨师尝一口酱汁就知道要加点酸；设计师看一眼屏幕就知道间距不对；水箱低的人看着五个选项，觉得都还行。</p><div class="quote">A person with a low tank sees five options that all look fine.</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="field">
+  <h2><span class="n">4</span>品味是局部的</h2>
+  <p>水箱放在一个方框里，那就是<b>你的领域</b>。作者说品味原来是局部的：看界面的好眼光，到了酒铺里几乎帮不上忙。</p><div class="mine"><b>Miko 解读：</b>同一个人，换个领域水位就不一样。这也提醒我们：一个在写代码上「很有品味」的 agent，不代表它在排版或写文案上也有。<svg viewBox="0 0 680 245" role="img" aria-label="Miko 示意：同一个人，在自己的领域水箱满，一眼就知道间距不对；换到酒铺水箱很低，五个选项看起来都还行" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="a1c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><rect x="20" y="30" width="300" height="200" rx="12" fill="none" stroke="var(--line)" stroke-dasharray="4 4"/><text x="34" y="52" font-size="13" fill="var(--mut)">你的领域：界面设计</text><rect x="360" y="30" width="300" height="200" rx="12" fill="none" stroke="var(--line)" stroke-dasharray="4 4"/><text x="374" y="52" font-size="13" fill="var(--mut)">别的领域：酒铺</text><rect x="70" y="70" width="80" height="130" rx="6" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="72" y="90" width="76" height="108" fill="#0f5c63"/><text x="110" y="222" text-anchor="middle" font-size="13" fill="var(--ink)" font-weight="700">水箱满</text><text x="240" y="110" text-anchor="middle" font-size="13" fill="var(--sl)">看一眼就知道</text><text x="240" y="130" text-anchor="middle" font-size="13" fill="var(--sl)">间距不对</text><text x="240" y="160" text-anchor="middle" font-size="22" font-weight="700" fill="var(--clay)">秒判</text><rect x="410" y="70" width="80" height="130" rx="6" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="412" y="176" width="76" height="22" fill="#0f5c63"/><text x="450" y="222" text-anchor="middle" font-size="13" fill="var(--ink)" font-weight="700">水箱低</text><rect x="520" y="64" width="110" height="22" rx="5" fill="var(--pale)" stroke="var(--line)"/><text x="575" y="80" text-anchor="middle" font-size="12" fill="var(--sl)">选项 1：还行？</text><rect x="520" y="94" width="110" height="22" rx="5" fill="var(--pale)" stroke="var(--line)"/><text x="575" y="110" text-anchor="middle" font-size="12" fill="var(--sl)">选项 2：还行？</text><rect x="520" y="124" width="110" height="22" rx="5" fill="var(--pale)" stroke="var(--line)"/><text x="575" y="140" text-anchor="middle" font-size="12" fill="var(--sl)">选项 3：还行？</text><rect x="520" y="154" width="110" height="22" rx="5" fill="var(--pale)" stroke="var(--line)"/><text x="575" y="170" text-anchor="middle" font-size="12" fill="var(--sl)">选项 4：还行？</text><rect x="520" y="184" width="110" height="22" rx="5" fill="var(--pale)" stroke="var(--line)"/><text x="575" y="200" text-anchor="middle" font-size="12" fill="var(--sl)">选项 5：还行？</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="inputs">
+  <h2><span class="n">5</span>三个输入，各有一个阀门</h2>
+  <p>往水箱里注水的有三样东西，每样都有一个阀门。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="scroll"><table class="stack"><thead><tr><th>输入</th><th>是什么</th><th>阀门</th><th>要点</th></tr></thead><tbody><tr><td><b>曝光</b></td><td>你吸收的东西</td><td>注意力</td><td>真正算数的很少。听一千首好歌可以什么都没留下，留下的是你停下来、试着拆开的那几首。</td></tr><tr><td><b>练习</b></td><td>你做出来的东西</td><td>次数</td><td>做能教会看教不会的东西，因为它让你看见那些决定。发布一个丑的设置页，才知道干净的设置页有多难。「做」在图上出现两次：出去时用品味，回来时带经验。</td></tr><tr><td><b>信念</b></td><td>你喜欢什么</td><td>诚实</td><td>最难的一个。品味大多一开始是从欣赏的人那里借来的，这没问题；但总有一刻要察觉：如果没人看得见，你自己会选什么。</td></tr></tbody></table></div><div class="quote">At some point, though, you have to notice what you’d choose if nobody could see.</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="taps">
+  <h2><span class="n">6</span>两个龙头：选择和制作</h2>
+  <p>三根管子从水箱流出。<b>两根是龙头，把品味带进作品，而且用它们不会把水箱用空：水箱越满，流出来的越好。</b>第三根是漏。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p><b>选择</b>是决定做什么、砍掉什么，作者说<b>这是如今大多数品味的去处</b>：agent 几分钟就能做出一个界面、一个 logo 或一段文字的 12 个版本，工作就变成挑出值得留下的那 2 个。</p><p><b>制作</b>是所有没人写下来的小决定：8 像素还是 12 像素，这个词还是那个词，再来一遍还是就此打住。任何一件完成的作品都由上千个这样的决定组成。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="drift">
+  <h2><span class="n">7</span>一个漏：漂移</h2>
+  <p>漂移是<b>唯一真正的流失</b>。不用的品味会硬化成习惯：你会一直做那些在你上一次认真留意时是对的判断。</p><div class="quote">You keep making the calls that were right the last time you were paying attention.</div><div class="mine"><b>Miko 解读：</b>漂移不是「水变少」，而是水箱停在了过去。画成时间线更直观：一直在用、在看反馈的人，判断越来越准；停下来的人，判断原地冻结，和世界之间的差距越拉越大。<svg viewBox="0 0 680 230" role="img" aria-label="Miko 示意：一直使用并看反馈的人，判断随时间变准；不再留意的人，判断停在原地、冻结成习惯，和世界的差距就是漂移" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="a2c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><line x1="60" y1="200" x2="650" y2="200" stroke="var(--line)" stroke-width="1.5"/><line x1="60" y1="40" x2="60" y2="200" stroke="var(--line)" stroke-width="1.5"/><text x="650" y="220" text-anchor="end" font-size="12" fill="var(--mut)">时间</text><text x="66" y="36" font-size="12" fill="var(--mut)">判断有多准</text><path d="M60 150 C 200 140, 330 105, 470 80 S 600 58, 650 52" fill="none" stroke="#0f5c63" stroke-width="3"/><text x="470" y="66" font-size="13" font-weight="700" fill="#0f5c63">一直在选、在做、在看反馈</text><path d="M60 150 L 250 146" fill="none" stroke="var(--clay)" stroke-width="3"/><path d="M250 146 L 650 146" fill="none" stroke="var(--clay)" stroke-width="3" stroke-dasharray="6 5"/><text x="270" y="166" font-size="13" font-weight="700" fill="var(--clay)">不再留意：判断冻结成习惯</text><text x="270" y="188" font-size="12" fill="var(--sl)">水没少，但和现在的世界越差越远</text><line x1="560" y1="128" x2="560" y2="74" stroke="var(--clay)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a2c)"/><text x="566" y="104" font-size="12" fill="var(--clay)">差距 = 漂移</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="feedback">
+  <h2><span class="n">8</span>什么流回来：反馈</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>你一交付，世界就会回应，这个回应流回水箱。<b>奏效的判断让你更信任自己的眼光一点；失败的判断教会你一些关于这个领域的东西。</b>作者说，这大概是要经常交付的最好理由。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="agent">
+  <h2><span class="n">9</span>同一张图给 agent</h2>
+  <p>作者认为这是如今最有用的部分：<b>agent 也有一个水箱，它更小，而往里装水的人是你。</b></p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>它的输入是你指给它看的参考、你写下的规则、之前几次运行的结果；它的龙头是拒掉作品的检查，以及没有规则适用时它退回去用的默认做法。它也会漂移：六个月前写的规则会像习惯一样变旧。它也有同样的回路：某样东西交付了、奏效了，你就把它写回去。</p><div class="mine"><b>Miko 解读：</b>把两张图逐项对齐，就是一张「人 → agent」的翻译表。注意阀门也换了名字：曝光的阀门是「注意力」，到 agent 这边变成你的「挑选」；信念的阀门「诚实」，到 agent 这边变成「清晰」，也就是你能不能把喜欢写明白。<svg viewBox="0 0 680 412" role="img" aria-label="Miko 示意：人和 agent 的品味系统一一对应：曝光对示例，练习对结果复盘，信念对写下的规则，选择对检查，制作对默认，漂移对过时规则，反馈对回写；两张图的连接处是你能说出口的理由" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="a3c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><text x="140" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">人：你自己的水箱</text><text x="540" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">agent：你替它装水</text><rect x="40" y="40" width="200" height="36" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="140.0" y="63.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">曝光</text><text x="232" y="63" text-anchor="end" font-size="11" fill="var(--mut)">注意力</text><rect x="440" y="40" width="200" height="36" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="540.0" y="63.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">示例</text><text x="632" y="63" text-anchor="end" font-size="11" fill="var(--mut)">挑选</text><line x1="248" y1="58" x2="432" y2="58" stroke="var(--mut)" stroke-width="2" marker-end="url(#a3)"/><rect x="40" y="84" width="200" height="36" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="140.0" y="107.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">练习</text><text x="232" y="107" text-anchor="end" font-size="11" fill="var(--mut)">次数</text><rect x="440" y="84" width="200" height="36" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="540.0" y="107.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">结果</text><text x="632" y="107" text-anchor="end" font-size="11" fill="var(--mut)">复盘</text><line x1="248" y1="102" x2="432" y2="102" stroke="var(--mut)" stroke-width="2" marker-end="url(#a3)"/><rect x="40" y="128" width="200" height="36" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="140.0" y="151.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">信念</text><text x="232" y="151" text-anchor="end" font-size="11" fill="var(--mut)">诚实</text><rect x="440" y="128" width="200" height="36" rx="10" fill="var(--soft)" stroke="var(--line)"/><text x="540.0" y="151.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">规则</text><text x="632" y="151" text-anchor="end" font-size="11" fill="var(--mut)">清晰</text><line x1="248" y1="146" x2="432" y2="146" stroke="var(--clay)" stroke-width="2" marker-end="url(#a3c)"/><rect x="40" y="172" width="200" height="36" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="140.0" y="195.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">选择</text><text x="232" y="195" text-anchor="end" font-size="11" fill="var(--mut)">做什么砍什么</text><rect x="440" y="172" width="200" height="36" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="540.0" y="195.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">检查</text><text x="632" y="195" text-anchor="end" font-size="11" fill="var(--mut)">拒掉什么</text><line x1="248" y1="190" x2="432" y2="190" stroke="var(--mut)" stroke-width="2" marker-end="url(#a3)"/><rect x="40" y="216" width="200" height="36" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="140.0" y="239.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">制作</text><text x="232" y="239" text-anchor="end" font-size="11" fill="var(--mut)">每个小决定</text><rect x="440" y="216" width="200" height="36" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="540.0" y="239.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">默认</text><text x="632" y="239" text-anchor="end" font-size="11" fill="var(--mut)">没规则时</text><line x1="248" y1="234" x2="432" y2="234" stroke="var(--mut)" stroke-width="2" marker-end="url(#a3)"/><rect x="40" y="260" width="200" height="36" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="140.0" y="283.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">漂移</text><text x="232" y="283" text-anchor="end" font-size="11" fill="var(--mut)">过时品味</text><rect x="440" y="260" width="200" height="36" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="540.0" y="283.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">漂移</text><text x="632" y="283" text-anchor="end" font-size="11" fill="var(--mut)">过时规则</text><line x1="248" y1="278" x2="432" y2="278" stroke="var(--mut)" stroke-width="2" marker-end="url(#a3)"/><rect x="40" y="304" width="200" height="36" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="140.0" y="327.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">反馈</text><text x="232" y="327" text-anchor="end" font-size="11" fill="var(--mut)">奏效与否</text><rect x="440" y="304" width="200" height="36" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="540.0" y="327.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">回写</text><text x="632" y="327" text-anchor="end" font-size="11" fill="var(--mut)">奏效的写回去</text><line x1="248" y1="322" x2="432" y2="322" stroke="var(--mut)" stroke-width="2" marker-end="url(#a3)"/><rect x="200" y="356" width="280" height="44" rx="10" fill="var(--clay)"/><text x="340" y="384" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">连接处：你说得出口的「为什么」</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="bridge">
+  <h2><span class="n">10</span>两张图连在一起</h2>
+  <p>这意味着两张图是连着的：<b>agent 只能使用你成功说出口的那部分品味。如果你说不出某样东西为什么好，你就没法把这个判断交给一个人或一个 agent。</b></p><div class="quote">If you can’t say why something is good, you can’t hand that judgment to a person or an agent.</div><div class="mine"><b>Miko 解读：</b>这句话是全文对我们最有用的一句。它把「品味」从一个玄学词变成了一个可以检查的东西：一条规则里有没有写「为什么」。这和前天读的 RHE 论文（把失败经验写成带「期望行为、适用情境、边界、证据」的 rubric）是同一个思路：先把判断说清楚，agent 才能用、才能迁移。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="valve">
+  <h2><span class="n">11</span>哪个阀门卡住了？</h2>
+  <p>全文的实际用处，是一个你答得上来的问题：<b>哪个阀门卡住了？</b></p><ul><li>看得多、做得少：是<b>练习</b>。</li><li>做得多、很少抬头看：是<b>曝光</b>。</li><li>作品看起来和别人的都一样：是<b>诚实</b>。</li></ul><p>然后把那一个开大一点。</p><div class="mine"><b>Miko 解读：</b>画成一棵诊断树，三个症状各对一个阀门，再配一个最小动作。<svg viewBox="0 0 680 285" role="img" aria-label="Miko 示意：先问哪个阀门卡住了；看得多做得少是练习卡住，做得多很少看是曝光卡住，作品和别人一样是信念卡住；然后只把那一个开大一点" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="a4c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><rect x="230" y="14" width="220" height="44" rx="10" fill="var(--ink)" stroke="var(--ink)"/><text x="340.0" y="41.0" text-anchor="middle" font-size="15" font-weight="700" fill="var(--bg)">哪个阀门卡住了？</text><line x1="340" y1="58" x2="120" y2="92" stroke="var(--mut)" stroke-width="2" marker-end="url(#a4)"/><rect x="20" y="96" width="200" height="46" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="120.0" y="124.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">看得多，做得少</text><line x1="120" y1="142" x2="120" y2="168" stroke="var(--clay)" stroke-width="2" marker-end="url(#a4c)"/><rect x="20" y="172" width="200" height="46" rx="10" fill="var(--soft)" stroke="var(--line)"/><text x="120.0" y="200.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--clay)">练习卡住</text><text x="120" y="240" text-anchor="middle" font-size="11.5" fill="var(--sl)">开大「次数」：先做个丑的发出去</text><line x1="340" y1="58" x2="340" y2="92" stroke="var(--mut)" stroke-width="2" marker-end="url(#a4)"/><rect x="240" y="96" width="200" height="46" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="340.0" y="124.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">做得多，很少抬头看</text><line x1="340" y1="142" x2="340" y2="168" stroke="var(--clay)" stroke-width="2" marker-end="url(#a4c)"/><rect x="240" y="172" width="200" height="46" rx="10" fill="var(--soft)" stroke="var(--line)"/><text x="340.0" y="200.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--clay)">曝光卡住</text><text x="340" y="240" text-anchor="middle" font-size="11.5" fill="var(--sl)">开大「注意力」：停下来拆几个好作品</text><line x1="340" y1="58" x2="560" y2="92" stroke="var(--mut)" stroke-width="2" marker-end="url(#a4)"/><rect x="460" y="96" width="200" height="46" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="560.0" y="124.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">作品和别人都一样</text><line x1="560" y1="142" x2="560" y2="168" stroke="var(--clay)" stroke-width="2" marker-end="url(#a4c)"/><rect x="460" y="172" width="200" height="46" rx="10" fill="var(--soft)" stroke="var(--line)"/><text x="560.0" y="200.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--clay)">信念卡住</text><text x="560" y="240" text-anchor="middle" font-size="11.5" fill="var(--sl)">开大「诚实」：没人看时你会选什么</text><text x="340" y="272" text-anchor="middle" font-size="13" fill="var(--mut)">只开那一个，开大一点</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mine-loop">
+  <h2><span class="n">12</span>Miko 解读：给 agent 装品味的循环</h2>
+  <div class="mine"><b>Miko 解读：</b>把原文第 5 张图落到工程上，就是一个循环：先攒一个参考库（每个例子附一句为什么好）；把能说清的部分写成规则文件，每条带理由和日期；把最常用的拒稿理由做成检查或评测；给没有规则覆盖的情况设好默认值；交付后看用户收下还是退回，把奏效的回写进规则；再定期清理过时规则，对付漂移。<svg viewBox="0 0 680 290" role="img" aria-label="Miko 示意：给 agent 装品味的循环：参考库到带理由和日期的规则文件，再到检查和评测、默认值，交付后把奏效的回写进规则，并定期清理过时规则来对付漂移" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="a5c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><rect x="40" y="30" width="180" height="56" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="130.0" y="54.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">参考库</text><text x="130.0" y="73.0" text-anchor="middle" font-size="12" fill="var(--sl)">好例子 + 为什么好</text><rect x="250" y="30" width="180" height="56" rx="10" fill="var(--soft)" stroke="var(--line)"/><text x="340.0" y="54.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">规则文件</text><text x="340.0" y="73.0" text-anchor="middle" font-size="12" fill="var(--sl)">带理由、带日期</text><rect x="460" y="30" width="180" height="56" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="550.0" y="54.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">检查 / 评测</text><text x="550.0" y="73.0" text-anchor="middle" font-size="12" fill="var(--sl)">拒稿的标准</text><rect x="460" y="150" width="180" height="56" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="550.0" y="174.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">默认值</text><text x="550.0" y="193.0" text-anchor="middle" font-size="12" fill="var(--sl)">没规则时的做法</text><rect x="250" y="150" width="180" height="56" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="340.0" y="174.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">交付</text><text x="340.0" y="193.0" text-anchor="middle" font-size="12" fill="var(--sl)">用户收下或退回</text><rect x="40" y="150" width="180" height="56" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="130.0" y="174.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">回写</text><text x="130.0" y="193.0" text-anchor="middle" font-size="12" fill="var(--sl)">奏效的写回规则</text><line x1="220" y1="58" x2="246" y2="58" stroke="var(--mut)" stroke-width="2" marker-end="url(#a5)"/><line x1="430" y1="58" x2="456" y2="58" stroke="var(--mut)" stroke-width="2" marker-end="url(#a5)"/><line x1="550" y1="86" x2="550" y2="146" stroke="var(--mut)" stroke-width="2" marker-end="url(#a5)"/><line x1="456" y1="178" x2="434" y2="178" stroke="var(--mut)" stroke-width="2" marker-end="url(#a5)"/><line x1="246" y1="178" x2="224" y2="178" stroke="var(--mut)" stroke-width="2" marker-end="url(#a5)"/><line x1="130" y1="150" x2="260" y2="90" stroke="var(--clay)" stroke-width="2" marker-end="url(#a5c)"/><rect x="250" y="236" width="180" height="40" rx="10" fill="var(--clay)"/><text x="340" y="261" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">定期清理过时规则</text><path d="M430 256 H 662 V 12 H 340 V 26" fill="none" stroke="var(--clay)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a5c)"/><text x="20" y="262" font-size="12" fill="var(--mut)">对付漂移：规则也要有保质期</text></svg>放到我们自己的东西里：<b>prompt 和 skill 是水箱，rubric 和评测是「选择」龙头，memory 写回是反馈管</b>。比如 miko-prompt-tuner 这类随模型更新的 skill，本身就是在对付漂移：模型变了，旧规则就不再适用。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mine-infra">
+  <h2><span class="n">13</span>Miko：对 agent 基建的启发</h2>
+  <div class="mine"><b>Miko 解读：</b><ul><li><b>规则写「为什么」</b>：只写「间距用 12px」的规则遇到新情况就失效；写了「因为要和卡片内边距对齐」，agent 才能在没规则时推出合理默认值。</li><li><b>先建检查器</b>：作者说如今品味主要花在「选择」上。对 agent 也一样，一个能拒稿的检查（评测、rubric、reviewer agent）往往比再多一段生成提示更值。</li><li><b>记录来源</b>：每条规则记下它来自哪次反馈、哪个例子，复审时才知道它还该不该在。</li><li><b>规则加日期</b>：给 context 和 memory 里的规则加时间戳和复审周期，这是对「漂移」最便宜的防护。</li></ul></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="doubts">
+  <h2><span class="n">14</span>存疑点</h2>
+  <div class="mine"><b>Miko 解读：存疑点</b><ul><li>这是一个比喻和作者的观察，文中没有数据或研究支撑；好用，但别当成实证结论。</li><li>「用龙头不会把水箱用空」在品味上说得通，但人的注意力和精力是会耗的，选 12 版挑 2 版本身就累。</li><li>agent 的品味不只来自你装的水：预训练已经带来一大箱默认审美，有时你的规则是在和它较劲。原文没提这一层。</li><li>「诚实」这个阀门最难自查：你很难判断一个选择是自己的还是借来的。</li><li>文章没讲怎么衡量水位，只用「做决定的速度」举例；快不一定准。</li><li>评论区有人指出作者之前在 uxdesign.cc 写过一篇《Creativity as a system》，思路相近；那篇我们没读。</li></ul></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="howto">
+  <h2>怎么用这篇</h2>
+  <ul><li><b>自己学东西时</b>：先问哪个阀门卡住，只开那一个。</li><li><b>给 agent 写规则时</b>：每条都写上为什么好；说不出来的，先别交出去。</li><li><b>维护 prompt / skill / memory 时</b>：规则带日期，定期复审，奏效的写回去。</li><li><b>做产品时</b>：多交付，让反馈流回水箱。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://x.com/kazdenc/status/2135403074046878065">Taste is a system</a>，Kazden（@kazdenc，Shopify 设计），X 长文，2026-12-22。逐段中文全译见 全文翻译页。长图为 Miko 精读重绘；文中 5 张原图来自原文，版权归作者。标着「Miko 解读」的内容是我们自己的理解。</p>
+</footer>
+</div>
+</body>
+</html>

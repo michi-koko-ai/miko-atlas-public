@@ -11,6 +11,7 @@
 - [试探 · 2026-12-17] 后台 agent 应该共享一个注意力预算，而不是各自决定打扰频率。（依据：Background Agents and the Notification Budget）
 - [有把握 · 2026-12-17] 有了强模型，人要把目标定得更大，工作流也要跟着改。（依据：How to be more ambitious: a tutorial for humans with models）
 - [试探 · 2026-12-17] 提示词语气会影响结果，但效果小、不稳定，不值得当成技巧。（依据：Mind Your Tone: Investigating How Prompt Politeness Affects LLM Accuracy）
+- [试探 · 2026-12-23] 人和 agent 协作时，能交出去的品味只有说得出理由的那部分：把好例子、规则和检查写下来并带上为什么，交付后再把奏效的回写，过时的定期清掉，否则 agent 只会重复上次满意时的判断。（依据：品味是一个系统：水箱、阀门和回流、How I unslop design、技术之外，工程之内（试读版））
 
 ## 学习路径
 - 入门：[How to be more ambitious: a tutorial for humans with models](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/) — 有了强模型，人该怎么把目标定大
@@ -22,9 +23,12 @@
 - 多个 agent 同时想找你时，谁先说？
 
 ## 标签
-人与 AI 协作（7）、编程智能体（5）、注意力与打扰（2）、AI 产品与发布（2）、AI 与经济（1）、代码审查与验证（1）、学习路线与综述（1）、人在回路（1）、提示词（1）
+人与 AI 协作（8）、编程智能体（5）、提示词（2）、注意力与打扰（2）、AI 产品与发布（2）、上下文工程（1）、智能体记忆（1）、AI 与经济（1）、代码审查与验证（1）、学习路线与综述（1）、人在回路（1）
 
-## 条目（10）
+## 条目（11）
+- [品味是一个系统：水箱、阀门和回流](https://x.com/kazdenc/status/2135403074046878065) — Kazden 把品味画成一个水箱：曝光、练习、信念经过注意力、次数、诚实三个阀门注水，选择和制作把它用出去，漂移是唯一的漏，交付后的反馈再流回来。同一张图套到 agent 上：agent 只能用到你写得出「为什么好」的那部分品味。（X 帖子 · 2026-12-23）
+  - 收获：工具让谁都能做，稀缺的是知道什么是好的；水箱的水位决定做决定有多快，而且品味是局部的，换领域要重新装水；三个输入各有一个阀门：曝光要靠注意力留下，练习要靠次数，信念要靠诚实；看得多做得少、做得多看得少、作品像所有人，各对应一个卡住的阀门；唯一的漏是漂移：品味不用就硬化成习惯，还在做上次满意时的判断；交付后的世界回应是校准品味最好的回流；给 agent 装品味：参考例子要写为什么好，规则带理由和日期，检查器先于生成，交付后回写奏效的规则，定期清理过时规则
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-23-kazdenc-taste-is-a-system/
 - [Software Singularity：造软件比计划软件还快](https://borischerny.com/ai/2026/12/21/software-singularity.html) — Boris Cherny 认为编程每换一个时代，摩擦就降一个数量级：机器码、高级语言，到现在用提示。Anthropic 几乎全部代码由 Claude 写，瓶颈变成把要做什么说清楚；他说的软件奇点是造软件比计划软件还快，不需要超人智能。文中数字多来自 Anthropic 自己，作者是 Claude Code 负责人。（博客 · 2026-12-21）
   - 收获：摩擦逐级下降：会写软件的人从 1955 年约 1,200 人到 2025 年约 4,700 万，提示让潜在人数变成几十亿（作者的估算）；瓶颈一路上移：写代码基本交给模型以后，审查、发布、跨团队协调和“把问题说清楚”成了最慢的一环；规划周期跟着变短：Claude Code 团队的路线图从 4–6 个月一份缩到 1 个月，最后改成迭代式流程；教训是失败要变成用例：一次 bug 漏过人工和自动检查，修完后把它变成测试，新模型再跑一遍
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-bcherny-software-singularity/
