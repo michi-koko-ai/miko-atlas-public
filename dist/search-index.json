@@ -3268,6 +3268,14 @@
    ]
   },
   {
+   "id": "digest:2026-12-22",
+   "kind": "digest",
+   "anchor": "#digest-2026-12-22",
+   "date": "2026-12-22",
+   "title": "这一天：先停一下、先写准则、先拆题",
+   "summary": "今天加了 4 篇：AI Agents 岛 3 篇，评测与安全岛 1 篇。四篇都在讲 agent 系统怎么在变快的同时留出检查和协作的位置。 Anthropic 试行 14 天等待期：新前沿模型训练完先只做安全工作，能力研究要等；RHE 论文让 harness 在失败后先写一条行为准则，再按准则改工具、中间件、prompt 或记忆。两篇的数字都来自作者自己的估算和测试。 Anthropic 的多智能体研究系统说明，拆给并行子 agent 的收益主要来自多花 token，约是聊天的 15 倍成本；Pi Roam 把 agent 搬进多人共享空间，agent 和人在同一张角色表上，难点是 harness、共享状态和权限。"
+  },
+  {
    "id": "digest:2026-12-21",
    "kind": "digest",
    "anchor": "#digest-2026-12-21",
