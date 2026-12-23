@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 让 Claude 像真正的设计工作室那样做设计</title>
+<meta name="claude:search" content="一张长图概括 Tobi（@tobiadonadon_）2026 年 11 月的 X 文章《How to Make Claude Design Like a Real Studio》：AI 落地页千篇一律的原因（每个选择停在默认值）；Construct Design 设计库和它的 MCP（search_designs、design_guide、get_design）；三条设计方法：认出四种默认长相、选一个招牌动作、换 logo 测试；小心矫枉过正；Miko 自己的理解：对 agent 基建的启发和存疑点。点图上每一块跳到下方细节和原图。类似信息图、一页纸总结、设计方法笔记。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>让 Claude 像真正的设计工作室那样做设计</h1>
+  <p>Tobi（@tobiadonadon_）· X 文章 · 2026-11-21 · <a href="https://x.com/tobiadonadon_/status/2124269680122638822">X 原文</a> · 全文翻译</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="8638" alt="一图读懂：让 Claude 像真正的设计工作室那样做设计。依次是：一句话结论和四个数字；slop 的因果链；Construct Design 设计库的数量；Claude 通过一个 MCP 三步使用它；终端里的一次运行和每个设计附带的东西；方法一认出四种默认长相和判定规则；方法二招牌动作和方法三换 logo 测试；小心矫枉过正；Miko 解读：先想法后参照再自检的循环；映射到 agent 基础设施；拿来改自己的页和存疑点；最后是怎么用这篇。">
+  <a href="#core" style="left:5.56%;top:7.92%;width:88.89%;height:7.50%"><span>core</span></a>
+  <a href="#slop" style="left:5.56%;top:16.25%;width:88.89%;height:5.64%"><span>slop</span></a>
+  <a href="#library" style="left:5.56%;top:22.73%;width:88.89%;height:4.54%"><span>library</span></a>
+  <a href="#mcp" style="left:5.56%;top:28.10%;width:88.89%;height:6.71%"><span>mcp</span></a>
+  <a href="#run" style="left:5.56%;top:35.64%;width:43.52%;height:8.20%"><span>run</span></a>
+  <a href="#ships" style="left:50.93%;top:35.64%;width:43.52%;height:8.20%"><span>ships</span></a>
+  <a href="#looks" style="left:5.56%;top:44.67%;width:43.52%;height:6.53%"><span>looks</span></a>
+  <a href="#test" style="left:50.93%;top:44.67%;width:43.52%;height:6.53%"><span>test</span></a>
+  <a href="#signature" style="left:5.56%;top:52.03%;width:43.52%;height:5.60%"><span>signature</span></a>
+  <a href="#swap" style="left:50.93%;top:52.03%;width:43.52%;height:5.60%"><span>swap</span></a>
+  <a href="#overcorrect" style="left:5.56%;top:58.47%;width:88.89%;height:4.94%"><span>overcorrect</span></a>
+  <a href="#mine-loop" style="left:5.56%;top:64.25%;width:88.89%;height:5.96%"><span>mine-loop</span></a>
+  <a href="#mine-infra" style="left:5.56%;top:71.04%;width:88.89%;height:14.04%"><span>mine-infra</span></a>
+  <a href="#mine-use" style="left:5.56%;top:85.92%;width:43.52%;height:6.41%"><span>mine-use</span></a>
+  <a href="#doubts" style="left:50.93%;top:85.92%;width:43.52%;height:6.41%"><span>doubts</span></a>
+  <a href="#howto" style="left:5.56%;top:93.17%;width:88.89%;height:3.70%"><span>howto</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#slop">2 slop</a><a href="#library">3 设计库</a><a href="#mcp">4 MCP</a><a href="#run">5 运行</a><a href="#ships">6 附带</a><a href="#looks">7 默认长相</a><a href="#test">8 判定</a><a href="#signature">9 招牌动作</a><a href="#swap">10 换 logo</a><a href="#overcorrect">11 矫枉过正</a><a href="#mine-loop">12 Miko 闭环</a><a href="#mine-infra">13 agent 基建</a><a href="#mine-use">14 Miko 用法</a><a href="#doubts">15 存疑</a><a href="#howto">怎么用</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>一句话：给模型点东西看</h2>
+  <p>Tobi（@tobiadonadon_）的这篇 X 长文只有两分钟的量，论点很集中：<b>Claude 现在几乎什么页面都能一分钟做出来，但每次做出来的都是同一张页</b>。原因不是模型不会设计，而是它没东西可看，于是每个选择都落在最保险的默认值上。</p><p>作者的办法分两层：一是给它看手做的参照（他社区里的 Construct Design 设计库，通过 MCP 接进 Claude）；二是给它一份边做边读的设计方法。他自己说：<b>设计库省时间，方法才真正改变 Claude 的设计方式</b>。后者里有三条「就算不用这个库也值得拿走」的方法，这是本篇最有用的部分（第 7–11 块）。</p><div class="quote">slop usually isn't ugly. it's just every choice left on the default.</div><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="box">这是一篇推广文：Construct Design 是作者自己社区里的产品，图里能看到「Join free / Get Pro」和「Get the code with Pro」按钮，评论区也有人说「不免费」。下面把产品介绍和可迁移的方法分开讲。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="slop">
+  <h2><span class="n">2</span>slop 是怎么来的</h2>
+  <p>作者给了一个很具体的「默认长相」：同样的衬线大标题；同样有一个词是斜体、橙色；同样顶部一排小号等宽标签写着「now booking」；同样角落一行「lisbon / new york」。下面这张图是他当晚用纯 Claude Code、提示词「给一家品牌工作室做个落地页，做得好看点」得到的结果。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>他的判断：<b>slop 通常并不丑，它只是每个选择都停在默认值上</b>。模型没东西可看时，就会挑最保险的字体、最保险的布局、最保险的颜色。所以他「给了它点东西看」。</p><div class="mine"><b>Miko 解读：</b>这条因果链的关键在第一环：问题不是生成能力，而是「没有参照」时模型只能回到训练里最常见的那一类页面。<svg viewBox="0 0 680 150" role="img" aria-label="Miko 示意：slop 的因果链。模型没有参照，于是每个选择都取最保险的默认值，所有模型收敛到同一张页面；给它参照和方法，就能把链条从第一环切断" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><rect x="10" y="30" width="150" height="64" rx="12" fill="var(--pale)" stroke="var(--line)"/><text x="85.0" y="58.0" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">没有参照</text><text x="85.0" y="79.0" text-anchor="middle" font-size="13" fill="var(--mut)">只能靠先验</text><line x1="160" y1="62" x2="180" y2="62" stroke="var(--mut)" stroke-width="2" marker-end="url(#ah)"/><rect x="180" y="30" width="150" height="64" rx="12" fill="#fff" stroke="var(--line)"/><text x="255.0" y="58.0" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">取最保险默认</text><text x="255.0" y="79.0" text-anchor="middle" font-size="13" fill="var(--mut)">字体·布局·颜色</text><line x1="330" y1="62" x2="350" y2="62" stroke="var(--mut)" stroke-width="2" marker-end="url(#ah)"/><rect x="350" y="30" width="150" height="64" rx="12" fill="#fff" stroke="var(--line)"/><text x="425.0" y="58.0" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">收敛到同一页</text><text x="425.0" y="79.0" text-anchor="middle" font-size="13" fill="var(--mut)">人人都一样</text><line x1="500" y1="62" x2="520" y2="62" stroke="var(--mut)" stroke-width="2" marker-end="url(#ah)"/><rect x="520" y="30" width="150" height="64" rx="12" fill="var(--ink)" stroke="var(--line)"/><text x="595.0" y="58.0" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">slop</text><text x="595.0" y="79.0" text-anchor="middle" font-size="13" fill="#ddd">不丑，但平均</text><path d="M85 94 Q85 132 140 132" fill="none" stroke="var(--clay)" stroke-width="2" marker-end="url(#ahc)"/><text x="150" y="137" text-anchor="start" font-size="13" font-weight="700" fill="var(--clay)">解法：在第一环给它「东西看」：参照 + 方法</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="library">
+  <h2><span class="n">3</span>Construct Design 设计库</h2>
+  <p>按作者的说法，Construct Design 是他社区里的一个设计库，<b>223 个设计，全部在线可用，全部手做</b>，「所以看起来不像 AI 做的」：36 个网站首屏 hero、37 个 iPhone app 界面、150 个组件（按钮、卡片、滑块、小组件等）。组件是从那些 iPhone 界面里拆出来的，所以风格一致。</p><p>他强调每个设计都<b>从一个想法出发，而不是从模板出发</b>，举了三个例子：一家品牌工作室，一束光在黑色剪影里照出藏着的彩色照片；一个手机助理，玻璃球在第二声铃响前就接起电话；一个作品集，做得像笔记本里的一页，拍立得照片可以拿起来。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="box">数字（223 / 36 / 37 / 150）来自作者本人，我们没有打开设计库核实。另外，图 2 顶部的分类计数显示网站是 36，和正文一致。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mcp">
+  <h2><span class="n">4</span>Claude 怎么用：一个 MCP 三步</h2>
+  <p>设计库带一个 MCP，连一次就行（命令形如 <code>claude mcp add --transport http construct-design "…?key=YOUR_KEY"</code>，地址需要你自己的 key）。之后照平常那样提需求，比如「给我的工作室做 hero，用 construct design」。背后做三件事：</p><ul><li><b>search_designs</b>：找到「想法」最契合你需求的设计。作者特别说明，它读的是描述，不只是名字。</li><li><b>design_guide</b>：读这类东西该怎么设计：流程、字体、颜色、布局、动效、评审。</li><li><b>get_design</b>：拉取真实代码，Claude 把文件写进你的项目。</li></ul><p>作者称它在 Claude Code、Claude、Cursor、Codex 和 VS Code 里都能用。</p><div class="mine"><b>Miko 解读：</b>三个工具的分工很像 agent 工具设计里的「渐进披露」：先给目录，再给说明书，最后才给实物，上下文按需一层层加。<svg viewBox="0 0 680 250" role="img" aria-label="Miko 示意：三个 MCP 工具像一层层的渐进披露。search_designs 只读描述，最便宜；design_guide 读这一类东西的方法；get_design 才拉整份代码，最贵。上下文按需逐层加进来" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><rect x="20" y="20" width="200" height="62" rx="12" fill="var(--pale)" stroke="var(--line)"/><text x="120.0" y="47.0" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">search_designs</text><text x="120.0" y="68.0" text-anchor="middle" font-size="13" fill="var(--mut)">读描述，选一个</text><line x1="220" y1="51" x2="250" y2="51" stroke="var(--mut)" stroke-width="2" marker-end="url(#ah)"/><rect x="250" y="20" width="200" height="62" rx="12" fill="var(--soft)" stroke="var(--line)"/><text x="350.0" y="47.0" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">design_guide</text><text x="350.0" y="68.0" text-anchor="middle" font-size="13" fill="var(--sl)">读这类东西的做法</text><line x1="450" y1="51" x2="480" y2="51" stroke="var(--mut)" stroke-width="2" marker-end="url(#ah)"/><rect x="480" y="20" width="180" height="62" rx="12" fill="var(--ink)" stroke="var(--line)"/><text x="570.0" y="47.0" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">get_design</text><text x="570.0" y="68.0" text-anchor="middle" font-size="13" fill="#ddd">拉整份真实代码</text><rect x="20" y="120" width="70" height="22" rx="6" fill="var(--pale)"/><rect x="250" y="112" width="140" height="30" rx="6" fill="var(--soft)"/><rect x="480" y="100" width="180" height="42" rx="6" fill="var(--ink)"/><text x="340" y="172" text-anchor="middle" font-size="13" font-weight="400" fill="var(--mut)">上下文占用（示意，非实测）：越往右越重，但只在需要时才加载</text><text x="340" y="210" text-anchor="middle" font-size="14" font-weight="700" fill="var(--clay)">= agent 工具设计里的「渐进披露」：先目录，再说明书，最后才是实物</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="run">
+  <h2><span class="n">5</span>终端里的一次运行</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>注意这次运行里只出现了 search_designs 和 get_design，没有 design_guide。按正文的说法，指南是在设计一整类东西（比如首屏）时读的；一个按钮组件可能直接拉代码就够了。这是我们的推断，原文没说明。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="ships">
+  <h2><span class="n">6</span>每个设计附带什么</h2>
+  <p>作者说每个设计都<b>附带代码和能重建它的 prompt</b>，拿走之前还能改颜色、改那个词、改光。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="box">图里的按钮说明拿代码需要 Pro；免费层能拿到什么，原文没写。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="looks">
+  <h2><span class="n">7</span>方法 1：认出四种默认长相</h2>
+  <p>作者说指南来自他的两个设计 skill（app designer pro 和 web designer pro），删减到模型能边做边读的长度。第一条：<b>生成的页面几乎总落在四种默认长相之一</b>：</p><ul><li><b>纸刊版</b>：衬线大标题，其中一个词斜体加强调色，到处是等宽小标签（就是图 1 那张）。</li><li><b>发布页</b>：黑底、紫色辉光、倾斜的截图。</li><li><b>仪表盘</b>：四张带迷你折线图的 KPI 卡片。</li><li><b>暗色开发者工具</b>。</li></ul><div class="mine"><b>Miko 解读：</b>画成线框更好记：<svg viewBox="0 0 680 170" role="img" aria-label="Miko 示意：四种默认长相的缩略线框。纸刊版：衬线大标题，一个词斜体加强调色，角落小号标签；发布页：黑底紫光，倾斜截图；仪表盘：四张带迷你折线的 KPI 卡片；暗色开发者工具：黑底代码行" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><rect x="10" y="10" width="150" height="104" rx="10" fill="#fff" stroke="var(--line)"/><rect x="20" y="20" width="40" height="5" fill="var(--mut)"/><rect x="110" y="20" width="40" height="5" fill="var(--mut)"/><text x="22" y="58" font-size="20" font-family="serif" fill="var(--ink)">Your</text><text x="70" y="58" font-size="20" font-style="italic" font-family="serif" fill="var(--clay)">vision</text><text x="22" y="84" font-size="20" font-family="serif" fill="var(--ink)">looks</text><text x="85" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">纸刊版</text><rect x="180" y="10" width="150" height="104" rx="10" fill="var(--ink)" stroke="var(--line)"/><circle cx="255" cy="70" r="40" fill="#7b5cff" opacity=".35"/><rect x="220" y="50" width="70" height="44" rx="4" fill="#cfc6ff" transform="rotate(-10 255 72)"/><rect x="215" y="24" width="80" height="7" rx="3" fill="#fff"/><text x="255" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">发布页</text><rect x="350" y="10" width="150" height="104" rx="10" fill="#fff" stroke="var(--line)"/><rect x="358" y="50" width="30" height="40" rx="4" fill="var(--pale)" stroke="var(--line)"/><path d="M362 82 l6 -6 l6 3 l6 -9 l5 4" fill="none" stroke="var(--clay)" stroke-width="1.5"/><rect x="393" y="50" width="30" height="40" rx="4" fill="var(--pale)" stroke="var(--line)"/><path d="M397 82 l6 -6 l6 3 l6 -9 l5 4" fill="none" stroke="var(--clay)" stroke-width="1.5"/><rect x="428" y="50" width="30" height="40" rx="4" fill="var(--pale)" stroke="var(--line)"/><path d="M432 82 l6 -6 l6 3 l6 -9 l5 4" fill="none" stroke="var(--clay)" stroke-width="1.5"/><rect x="463" y="50" width="30" height="40" rx="4" fill="var(--pale)" stroke="var(--line)"/><path d="M467 82 l6 -6 l6 3 l6 -9 l5 4" fill="none" stroke="var(--clay)" stroke-width="1.5"/><rect x="358" y="24" width="60" height="8" rx="3" fill="var(--mut)"/><text x="425" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">仪表盘</text><rect x="520" y="10" width="150" height="104" rx="10" fill="var(--ink)" stroke="var(--line)"/><rect x="530" y="24" width="130" height="10" rx="3" fill="#333"/><rect x="536" y="46" width="90" height="6" rx="2" fill="#666"/><rect x="536" y="60" width="70" height="6" rx="2" fill="#7ee0a0"/><rect x="536" y="74" width="110" height="6" rx="2" fill="#666"/><rect x="536" y="88" width="60" height="6" rx="2" fill="#666"/><text x="595" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">暗色开发工具</text></svg>这四种长相本身没错，错在「没有理由地」落进去。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="test">
+  <h2><span class="n">8</span>怎么判、怎么改</h2>
+  <p>判定规则很简单：<b>如果你的页面和其中一种共享三个特征，就回到想法上去</b>。不是微调颜色，而是回到「这页的想法是什么」。</p><div class="mine"><b>Miko 解读：</b>把三条方法连起来，就是一个生成后的自检门：<svg viewBox="0 0 680 250" role="img" aria-label="Miko 示意：把三条方法写成生成后的三道自检。页面先过「和某种默认长相共享 3 个特征吗」，是就回到想法；再过「有没有一个招牌动作」，没有就回去；再过换 logo 测试，毫无违和就回去；三道都过才交付" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><rect x="10" y="60" width="100" height="60" rx="12" fill="var(--pale)" stroke="var(--line)"/><text x="60.0" y="96.0" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">生成页面</text><line x1="110" y1="90" x2="135" y2="90" stroke="var(--mut)" stroke-width="2" marker-end="url(#ah)"/><polygon points="205,56 275,90 205,124 135,90" fill="var(--soft)" stroke="var(--line)"/><text x="205" y="95" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">像默认长相？</text><line x1="275" y1="90" x2="300" y2="90" stroke="var(--mut)" stroke-width="2" marker-end="url(#ah)"/><polygon points="370,56 440,90 370,124 300,90" fill="var(--soft)" stroke="var(--line)"/><text x="370" y="95" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">有招牌动作？</text><line x1="440" y1="90" x2="465" y2="90" stroke="var(--mut)" stroke-width="2" marker-end="url(#ah)"/><polygon points="535,56 605,90 535,124 465,90" fill="var(--soft)" stroke="var(--line)"/><text x="535" y="95" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">换 logo 违和？</text><line x1="605" y1="90" x2="625" y2="90" stroke="var(--mut)" stroke-width="2" marker-end="url(#ah)"/><rect x="625" y="66" width="50" height="48" rx="10" fill="var(--ink)"/><text x="650" y="95" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">交付</text><path d="M205 124 L205 200 L60 200 L60 122" fill="none" stroke="var(--clay)" stroke-width="2" marker-end="url(#ahc)"/><path d="M370 124 L370 200 L205 200 M535 124 L535 200 L370 200" fill="none" stroke="var(--clay)" stroke-width="2" stroke-dasharray="6 5"/><text x="213" y="165" text-anchor="start" font-size="12" font-weight="400" fill="var(--clay)">是（≥3 个特征）</text><text x="378" y="165" text-anchor="start" font-size="12" font-weight="400" fill="var(--clay)">没有</text><text x="543" y="165" text-anchor="start" font-size="12" font-weight="400" fill="var(--clay)">毫无违和</text><text x="130" y="222" text-anchor="middle" font-size="13" font-weight="700" fill="var(--clay)">回到想法</text><text x="287" y="80" text-anchor="middle" font-size="12" font-weight="400" fill="var(--mut)">否</text><text x="452" y="80" text-anchor="middle" font-size="12" font-weight="400" fill="var(--mut)">有</text><text x="612" y="70" text-anchor="middle" font-size="12" font-weight="400" fill="var(--mut)">违和</text></svg>三道门里只有第一道有明确阈值（3 个特征），后两道靠人或模型判断。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="signature">
+  <h2><span class="n">9</span>方法 2：选一个招牌动作</h2>
+  <p>第二条：<b>选一个招牌动作</b>，也就是一个别人真的会讲给朋友听的交互。滚动时淡入不算，悬停上浮也不算。</p><p>库里的例子就是这种东西：图 5 的 Limelight，指针是一支手电，光照到黑色剪影上才露出彩色照片，按下还有「工作室闪光」。</p><div class="mine"><b>Miko 解读：</b>判断标准是「能不能用一句话讲给朋友听」。这和我们写一图读懂时「一块一个想法」是同一个道理：能被复述的东西才会被记住。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="swap">
+  <h2><span class="n">10</span>方法 3：换 logo 测试</h2>
+  <p>第三条：<b>把竞争对手的 logo 放到你的页面上</b>。如果毫无违和感，说明你的想法从来没上到页面上。</p><div class="mine"><b>Miko 解读：</b><svg viewBox="0 0 680 180" role="img" aria-label="Miko 示意：换 logo 测试。同一张页面把自家 logo 换成竞争对手的 logo；左边毫无违和，说明页面没有你的想法；右边一眼就不对，说明想法已经在页面上" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><rect x="20" y="20" width="290" height="130" rx="12" fill="#fff" stroke="var(--line)"/><rect x="34" y="32" width="60" height="14" rx="4" fill="var(--clay)"/><text x="64" y="43" text-anchor="middle" font-size="11" font-weight="400" fill="#fff">对手</text><rect x="40" y="66" width="200" height="14" rx="4" fill="var(--pale)"/><rect x="40" y="90" width="160" height="14" rx="4" fill="var(--pale)"/><rect x="40" y="114" width="90" height="20" rx="10" fill="var(--ink)"/><text x="165" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="var(--clay)">毫无违和 → 想法没上页面</text><rect x="370" y="20" width="290" height="130" rx="12" fill="#f7b500" stroke="var(--line)"/><rect x="384" y="32" width="60" height="14" rx="4" fill="var(--clay)"/><text x="414" y="43" text-anchor="middle" font-size="11" font-weight="400" fill="#fff">对手</text><circle cx="515" cy="95" r="40" fill="#111"/><circle cx="530" cy="85" r="16" fill="#ffd27a" opacity=".9"/><text x="600" y="120" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">SPOTTED</text><text x="515" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">一眼不对 → 想法就是页面</text></svg>这个测试好用在于它把「好不好看」换成了「是不是你的」，后者容易判断得多。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="overcorrect">
+  <h2><span class="n">11</span>小心矫枉过正</h2>
+  <p>作者也提醒了反方向：跟模型说「别太普通」，你会得到<b>工作室作品集</b>：米白底、巨大标题、带编号的等宽标签、页眉里一个时钟。<b>目标是具体，极简只是到达那里的一种方式。</b></p><div class="mine"><b>Miko 解读：</b><svg viewBox="0 0 680 230" role="img" aria-label="Miko 示意：默认、矫枉过正和具体三者的关系。左下是默认的纸刊版，右下是被告诫别太普通后得到的工作室作品集，两者其实是同一条横轴的两端；目标在上方：从想法出发的具体页面，极简只是到达那里的一种方式" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><line x1="40" y1="170" x2="640" y2="170" stroke="var(--line)" stroke-width="3"/><rect x="30" y="140" width="200" height="60" rx="12" fill="#fff" stroke="var(--line)"/><text x="130.0" y="166.0" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">默认：纸刊版</text><text x="130.0" y="187.0" text-anchor="middle" font-size="13" fill="var(--mut)">没东西可看</text><rect x="450" y="140" width="200" height="60" rx="12" fill="#fff" stroke="var(--line)"/><text x="550.0" y="166.0" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">矫枉过正</text><text x="550.0" y="187.0" text-anchor="middle" font-size="13" fill="var(--mut)">工作室作品集</text><rect x="240" y="20" width="200" height="64" rx="12" fill="var(--ink)" stroke="var(--line)"/><text x="340.0" y="48.0" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">具体</text><text x="340.0" y="69.0" text-anchor="middle" font-size="13" fill="#ddd">从你的想法出发</text><line x1="130" y1="140" x2="260" y2="86" stroke="var(--clay)" stroke-width="2" marker-end="url(#ahc)"/><line x1="550" y1="140" x2="420" y2="86" stroke="var(--clay)" stroke-width="2" marker-end="url(#ahc)"/><text x="340" y="158" text-anchor="middle" font-size="13" font-weight="400" fill="var(--mut)">「别太普通」只是在横轴上换边</text><text x="160" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="var(--clay)">加参照</text><text x="520" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="var(--clay)">加想法</text><text x="340" y="222" text-anchor="middle" font-size="13" font-weight="400" fill="var(--sl)">极简只是去「具体」的一条路，不是目标本身</text></svg>只给反面要求，模型只会换到另一个默认值。给正面的想法和参照，才能离开那条横轴。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mine-loop">
+  <h2><span class="n">12</span>Miko 解读：先想法，后参照，再自检</h2>
+  <div class="mine"><b>Miko 解读：</b>把全文压成一个循环：先写下一句能讲给朋友的想法，再按想法检索参照，读方法生成，最后过三道自检；不过检就回到想法，而不是换一个模板。作者的设计库只是循环里「检索参照」那一步的一个实现，换成自己的参照库也成立。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mine-infra">
+  <h2><span class="n">13</span>Miko 解读：这其实是 agent 基建</h2>
+  <div class="mine"><b>Miko 解读：</b>从做 agent 基础设施的角度看，这篇的结构比内容更有意思：<svg viewBox="0 0 680 270" role="img" aria-label="Miko 示意：把 Construct Design 的三个工具映射到 agent 基础设施。按描述找设计对应按能力描述发现 agent；边做边读的设计指南对应上下文管理，只注入当下需要的方法；拉取真实代码对应按需加载技能或工具；三道自检对应评测和守门" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><text x="140" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="var(--mut)">Construct Design</text><text x="520" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="var(--mut)">agent 基础设施</text><rect x="20" y="36" width="240" height="46" rx="12" fill="var(--pale)" stroke="var(--line)"/><text x="140.0" y="65.0" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">search_designs 读描述</text><line x1="260" y1="59" x2="400" y2="59" stroke="var(--mut)" stroke-width="2" marker-end="url(#ah)"/><rect x="400" y="36" width="260" height="46" rx="12" fill="#fff" stroke="var(--line)"/><text x="530.0" y="65.0" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">Registry：按能力描述发现</text><rect x="20" y="96" width="240" height="46" rx="12" fill="var(--pale)" stroke="var(--line)"/><text x="140.0" y="125.0" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">design_guide 边做边读</text><line x1="260" y1="119" x2="400" y2="119" stroke="var(--mut)" stroke-width="2" marker-end="url(#ah)"/><rect x="400" y="96" width="260" height="46" rx="12" fill="#fff" stroke="var(--line)"/><text x="530.0" y="125.0" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">上下文管理：只注入当下的方法</text><rect x="20" y="156" width="240" height="46" rx="12" fill="var(--pale)" stroke="var(--line)"/><text x="140.0" y="185.0" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">get_design 拉真代码</text><line x1="260" y1="179" x2="400" y2="179" stroke="var(--mut)" stroke-width="2" marker-end="url(#ah)"/><rect x="400" y="156" width="260" height="46" rx="12" fill="#fff" stroke="var(--line)"/><text x="530.0" y="185.0" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">技能/工具按需加载</text><rect x="20" y="216" width="240" height="46" rx="12" fill="var(--soft)" stroke="var(--line)"/><text x="140.0" y="245.0" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">三道自检</text><line x1="260" y1="239" x2="400" y2="239" stroke="var(--clay)" stroke-width="2" marker-end="url(#ahc)"/><rect x="400" y="216" width="260" height="46" rx="12" fill="var(--ink)" stroke="var(--line)"/><text x="530.0" y="245.0" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">评测与守门：生成后先过检</text></svg><ul><li><b>按描述检索</b>：search_designs 读描述而不是名字，和 agent registry 按能力描述做发现是同一个问题；描述写得好坏决定召回。</li><li><b>边做边读的方法</b>：作者把两个 skill 删减成模型能在生成过程中读的长度，这就是上下文管理：只注入当下需要的那段方法。</li><li><b>方法比素材值钱</b>：作者自己承认设计省时间、指南才改变行为。对 agent 也一样，给工具不如给「什么时候用、怎么判断用得好」。</li><li><b>自检可以写成规则</b>：四种默认长相加阈值，本质是一个可执行的 eval。</li></ul></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mine-use">
+  <h2><span class="n">14</span>Miko：拿来改自己的页</h2>
+  <div class="mine"><b>Miko 解读：</b>对我们自己的 Miko 页面也成立：<ul><li>一图读懂本身也有「默认长相」（米白底、衬线标题、编号卡片）。用换 logo 测试问一句：把作者名换掉，这张图还像是在讲这一篇吗？</li><li>可以把三道自检写进 miko-one-image 或 miko-prompt-tuner 的检查清单。</li><li>每张页留一个招牌动作，比如现在的「点图上的块跳到细节」。</li><li>如果以后做 Miko 自己的页面库，检索应该按「想法描述」而不是标题。</li></ul>这些是建议，还没动任何 skill。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="doubts">
+  <h2><span class="n">15</span>存疑点</h2>
+  <ul><li><b>推广文</b>：Construct Design 是作者自己社区的产品；文章没有利益声明，但内容一看就是产品介绍。</li><li><b>付费</b>：图 2 有「Get Pro」，图 5 有「Get the code with Pro」，评论里有人说不免费；免费层能拿什么不清楚。</li><li><b>没有量化</b>：效果只有一张「纯 Claude Code」的对照图，没有前后对比或评测。</li><li><b>数字未核实</b>：223 / 36 / 37 / 150、支持哪些客户端，都是作者自述；我们没打开设计库。</li><li><b>依赖描述质量</b>：「读描述找设计」的效果取决于每个设计的描述写得多好。</li></ul><p>即便如此，三条方法（默认长相、招牌动作、换 logo）不依赖这个产品，单独拿出来也成立。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="howto">
+  <h2>怎么用这篇</h2>
+  <ol><li><b>先写想法</b>：一句话说清这页和别人哪里不同，再动手。</li><li><b>认默认长相</b>：做完对照纸刊版、发布页、仪表盘、暗色开发工具，共享 3 个特征就回到想法。</li><li><b>一个招牌动作</b>：能讲给朋友听的那一个交互，滚动淡入和悬停上浮不算。</li><li><b>换 logo 测试</b>：放上对手的 logo，毫无违和就说明想法没上页面。</li><li><b>别只说「别普通」</b>：给正面的想法和参照，否则只会换到另一个默认。</li></ol>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://x.com/tobiadonadon_/status/2124269680122638822">How to Make Claude Design Like a Real Studio</a>，Tobi（@tobiadonadon_），X 文章，2026-11-21。中文全译见 全文翻译页。长图为 Miko 精读重绘；文中 6 张原图来自原文，版权归作者。标着「Miko 解读」的内容是我们自己的理解。</p>
+</footer>
+</div>
+</body>
+</html>
