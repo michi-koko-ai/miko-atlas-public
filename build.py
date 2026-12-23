@@ -32,6 +32,8 @@ data["entries"] = []
 for f in files("content/entries/**/*.json"):
     e = json.load(open(f, encoding="utf-8"))
     if os.path.basename(f) != e.get("id", "") + ".json": errors.append(f"{f}: file name must be <id>.json")
+    if re.fullmatch(r"[a-z0-9-]+",e.get("id","")) and os.path.isfile(os.path.join(HERE,"read",e["id"]+".html")):
+        e["onepage"] = os.environ.get("MIKO_PAGES_URL","https://michi-koko-ai.github.io/miko-atlas-public").rstrip("/") + "/read/" + e["id"] + ".html"
     data["entries"].append(e)
 taxo = J("taxonomy", "tags.json")["tags"]
 tag_by = {t["id"]: t for t in taxo}
@@ -262,10 +264,11 @@ def card(e, s):
     ins = "".join(f"<li>{E(i)}</li>" for i in e.get("insights", []))
     take = f'<blockquote class="take">{E(e["take"])}</blockquote>' if e.get("take") else ""
     links = ([f'<a href="{E(e["onepage"])}" rel="noopener">一图读懂 →</a>'] if e.get("onepage") else []) + ([f'<a href="{E(e["doc"])}" rel="noopener">我的精读笔记 →</a>'] if e.get("doc") and e.get("doc") != e.get("onepage") else []) + [f'<a href="{E(u)}" rel="noopener">{E(l)} →</a>' for l, u in e.get("links", [])]
+    if e.get("onepage") and e["url"] != e["onepage"]: links.append(f'<a href="{E(e["url"])}" rel="noopener">来源 ↗</a>')
     take += f'<p class="doc">{" · ".join(links)}</p>' if links else ""
     tags = "".join(f'<a href="#/tag/{E(t)}">#{E(tag_by[t]["zh"])}</a>' for t in e.get("tags", []))
     return (f'<article class="entry" id="entry-{E(e["id"])}" data-section="{s["id"]}" data-type="{E(e["type"])}" style="--c:{E(s["color"])}">'
-            f'<div class="meta">{"".join(meta)}</div><h4><a href="{E(e["url"])}" rel="noopener">{E(e["title"])}</a></h4>'
+            f'<div class="meta">{"".join(meta)}</div><h4><a href="{E(e.get("onepage") or e["url"])}" rel="noopener">{E(e["title"])}</a></h4>'
             f'<p>{E(e["summary"])}</p>' + (f'<ul class="ins" aria-label="收获">{ins}</ul>' if ins else "") + take +
             (f'<p class="tags">{tags}</p>' if tags else "") + "</article>")
 
@@ -555,7 +558,7 @@ def readme_map():
     L = ["<!-- MAP:START -->", "## 总览图", "",
          f"{total} 条记录，{len(secs)} 座岛，更新于 {site['updated']}。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：",
          "**一图** 是一图读懂长图，**页面** 是精读页面，**记录** 是条目数据。标题链接到原文。", "",
-         ("> 网站：" + PAGES + "/ 。**页面** 是 GitHub Pages 上的精读页面，**源文件** 是这个仓库里的同一个文件。原文配图和中文全译不在公开版里，请看原文链接。" if PUBLIC else "> **页面** 指向公开版的 GitHub Pages（" + PAGES + "/），那里只有我们自己画的图和要点；完整存档（原文配图等）在这个私有仓库，请点 **源文件**。页面里出现的 claude.ai/artifact 链接是私有的，只有 Snowan 自己能打开。"), "",
+         ("> 网站：" + PAGES + "/ 。**页面** 是 GitHub Pages 上的精读页面，**源文件** 是这个仓库里的同一个文件。原文配图和中文全译不在公开版里，请看原文链接。" if PUBLIC else "> **页面** 指向公开版的 GitHub Pages（" + PAGES + "/），那里只有我们自己画的图和要点；完整存档（原文配图等）在这个私有仓库，请点 **源文件**。页面里出现的 外部资料 链接是私有的，只有 Snowan 自己能打开。"), "",
          "```mermaid", "flowchart LR"]
     for x in secs:
         L.append(f'  {x["id"]}["{x["name"]}<br/>{x["world"]} · {len(by_sec[x["id"]])} 条"]')
@@ -572,6 +575,7 @@ def readme_map():
             parts = []
             img = rel("content", "pages", e["id"], "img", "one-pager.webp")
             page = rel("content", "pages", e["id"], "index.html")
+            if not page and rel("read",e["id"]+".html"): parts.append(f"[图解笔记]({e['onepage']})")
             if img: parts.append(f"[一图]({img})")
             if page: parts.append(f"[页面]({PAGES}/content/pages/{e['id']}/) · [源文件]({page})")
             if e["id"] in epath: parts.append(f"[记录]({epath[e['id']]})")
