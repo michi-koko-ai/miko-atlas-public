@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂：中国风险投资坏掉的奖励函数</title>
+<meta name="claude:search" content="一张长图概括 angel（@angel_flowstate）2026 年 12 月 21 日的 X 长文《The Broken Reward Function of Chinese Venture Capital》：中国美元和双币 VC 的五个特征：初级拿不到 carry 的奖励函数、共识承销而不是押 alpha、FA 守门和制造信息差、LP 募资两头受挤（美国对外投资限制、COINS 法案、国资引导基金返投）、退出窄且看监管（Manus 交易被叫停、回购条款变成个人债务）。附原文 3 张图和 Miko 自己的理解：把它读成奖励设计和 reward hacking 问题。类似信息图、一页纸总结、中国创投精读。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>中国风险投资坏掉的奖励函数（The Broken Reward Function of Chinese Venture Capital）</h1>
+  <p>angel（@angel_flowstate）· X 长文 · 2026-12-21 · <a href="https://x.com/angel_flowstate/status/2134848255586713673">X 原文</a> · 全文翻译</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="9630" alt="一图读懂：angel 的《中国风险投资坏掉的奖励函数》。依次是：一句话结论和五个特征；原文的五步循环；机构里权力集中在顶端；初级和中层的处境；共识承销是怎么发生的；合伙人只问的三个问题；FA 的打法；募资的几个数字；美元和人民币两侧的挤压；退出路径和回购条款；Miko 解读：这是一个奖励设计问题；Miko 对创始人和观察者的启发与存疑点；最后是怎么用这篇。">
+  <a href="#core" style="left:5.56%;top:7.10%;width:88.89%;height:7.26%"><span>core</span></a>
+  <a href="#loop" style="left:5.56%;top:15.11%;width:88.89%;height:5.83%"><span>loop</span></a>
+  <a href="#org" style="left:5.56%;top:21.69%;width:88.89%;height:6.52%"><span>org</span></a>
+  <a href="#junior" style="left:5.56%;top:28.96%;width:43.52%;height:5.03%"><span>junior</span></a>
+  <a href="#mid" style="left:50.93%;top:28.96%;width:43.52%;height:5.03%"><span>mid</span></a>
+  <a href="#consensus" style="left:5.56%;top:34.73%;width:88.89%;height:7.59%"><span>consensus</span></a>
+  <a href="#three" style="left:5.56%;top:43.07%;width:88.89%;height:6.72%"><span>three</span></a>
+  <a href="#fa" style="left:5.56%;top:50.54%;width:88.89%;height:7.59%"><span>fa</span></a>
+  <a href="#numbers" style="left:5.56%;top:58.87%;width:88.89%;height:6.06%"><span>numbers</span></a>
+  <a href="#usd" style="left:5.56%;top:65.68%;width:43.52%;height:6.85%"><span>usd</span></a>
+  <a href="#rmb" style="left:50.93%;top:65.68%;width:43.52%;height:6.85%"><span>rmb</span></a>
+  <a href="#exit" style="left:5.56%;top:73.28%;width:43.52%;height:5.86%"><span>exit</span></a>
+  <a href="#buyback" style="left:50.93%;top:73.28%;width:43.52%;height:5.86%"><span>buyback</span></a>
+  <a href="#mine-reward" style="left:5.56%;top:79.89%;width:88.89%;height:6.72%"><span>mine-reward</span></a>
+  <a href="#mine-take" style="left:5.56%;top:87.36%;width:43.52%;height:5.75%"><span>mine-take</span></a>
+  <a href="#doubts" style="left:50.93%;top:87.36%;width:43.52%;height:5.75%"><span>doubts</span></a>
+  <a href="#howto" style="left:5.56%;top:93.86%;width:88.89%;height:3.32%"><span>howto</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#loop">2 循环</a><a href="#org">3 组织</a><a href="#junior">4 初级</a><a href="#mid">5 中层</a><a href="#consensus">6 共识</a><a href="#three">7 三问</a><a href="#fa">8 FA</a><a href="#numbers">9 数字</a><a href="#usd">10 美元</a><a href="#rmb">11 人民币</a><a href="#exit">12 退出</a><a href="#buyback">13 回购</a><a href="#mine-reward">14 Miko</a><a href="#mine-take">15 启发</a><a href="#doubts">16 存疑</a><a href="#howto">怎么用</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>一句话：信用现在拿，现金也许永远不来</h2>
+  <p>作者 angel 15 岁起在美国读书、工作，一年前回到中国。这一年她跟本地投资人和创始人待在一起，想从内部弄懂中国 VC 到底怎么运作，于是写了这篇 13 分钟的 X 长文。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>开头是一个具体的场景：<b>2024 年，一家中国早期基金给实习生和初级投资人布置任务：查出红杉中国和高瓴在见哪些创始人，抢在种子轮之前把这些创始人带到自家合伙人面前。</b>一家风投为什么要让最年轻的员工去还原对手的日程表？</p><p>作者说，要回答这个问题，得从办公室内部看起：24 岁投资经理的工位、两个人组成的投委会、项目被八卦和打包交易的微信群。前三部分讲市场化的美元和双币基金的内部机制，后两部分再把国资人民币资本和跨境监管拉进来。她把今天中国 VC 归纳成五个特征。</p><div class="quote">Credit now. Cash later, if ever.</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="loop">
+  <h2><span class="n">2</span>原文的五步循环</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>这张图把全文串成一个闭环：每一步都在为下一步提供理由，最后又回到第一步。后面五个部分就是逐一展开这五步。</p><div class="mine"><b>Miko 解读：</b>这张图的关键词是「信用」和「现金」的错位：系统里每个人现在就能拿到的是信用（项目上会、组局、账面加价、媒体曝光），而现金要等很多年、而且不一定来。只要奖励在时间上错开，人就会去追能马上拿到的那一种。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="org">
+  <h2><span class="n">3</span>机构里：权力集中在顶端</h2>
+  <p>在硅谷，对有野心的年轻投资人一直是这套说法：找到一个没人相信的异类，替他争取，积累业绩，拿到可观的 carry，然后升合伙人或出去自立门户。<b>作者说，在中国基金里，这套奖励函数基本是坏的。</b></p><p>最顶层是极端的权力集中。真正做决定的只有坐在投委会（IC）里的合伙人。<b>除了红杉中国、高瓴、IDG 这几家超大基金，中国几乎所有美元基金只有两到三个决策人；有些基金，比如礼来资本（Monolith），投资决定最终只落在一个人身上。</b></p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="junior">
+  <h2><span class="n">4</span>初级：有判断没好处，看错有代价</h2>
+  <p>很多初级投资经理本科学金融，大学时就在 VC 实习，毕业直接进 VC。他们会看财报，但缺行业经验，没亲身经历过公司从 0 到 1 或从 1 到 100，对真实产业的理解很浅，也很少真正能和创始人共情。讽刺的是，决定谁能见到合伙人的「魔法棒」恰恰握在他们手里。</p><p>钱和权的分配也跟着这个招聘方式走：<b>超过 90% 的初级投资人从来拿不到一分钱 carry</b>，大多数基金根本不给投资经理 carry。他们的主要工作变成 sourcing：摸清上级的胃口，把那个赛道里的项目都搬上去。</p><div class="quote">Having their own judgment brings almost no tangible benefit, whereas getting a call wrong brings real consequences.</div><div class="mine"><b>Miko 解读：</b>画成收益矩阵就很清楚：独自押冷门时，成了功劳归合伙人，黄了自己背锅；跟共识时，成了是轻松的胜利，黄了大家一起亏。理性的初级只会往「跟共识」那一行走。<svg viewBox="0 0 680 260" role="img" aria-label="Miko 示意：初级投资人的收益矩阵。跟共识投，成了是轻松的胜利，黄了是大家一起亏、可以怪宏观；独自押冷门，成了功劳归合伙人、自己没 carry，黄了一个人背锅、可能毁掉职业。所以理性选择是永远跟共识。" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="b1c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><text x="250" y="26" text-anchor="middle" font-size="13" fill="var(--ink)" font-weight="700">项目成了</text><text x="500" y="26" text-anchor="middle" font-size="13" fill="var(--ink)" font-weight="700">项目黄了</text><text x="60" y="90" text-anchor="middle" font-size="13" fill="var(--ink)" font-weight="700">跟着共识投</text><text x="60" y="108" text-anchor="middle" font-size="11" fill="var(--mut)">（大家都投）</text><text x="60" y="190" text-anchor="middle" font-size="13" fill="var(--ink)" font-weight="700">自己押冷门</text><text x="60" y="208" text-anchor="middle" font-size="11" fill="var(--mut)">（独自下注）</text><rect x="130" y="40" width="240" height="80" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="250.0" y="76.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">轻松的胜利</text><text x="250.0" y="95.0" text-anchor="middle" font-size="12" fill="var(--sl)">能向上汇报，但多半没 carry</text><rect x="380" y="40" width="240" height="80" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="500.0" y="76.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">一起亏，怪宏观</text><text x="500.0" y="95.0" text-anchor="middle" font-size="12" fill="var(--sl)">「你看，大家都亏了」</text><rect x="130" y="140" width="240" height="80" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="250.0" y="176.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">功劳归合伙人</text><text x="250.0" y="195.0" text-anchor="middle" font-size="12" fill="var(--sl)">初级仍然拿不到 carry</text><rect x="380" y="140" width="240" height="80" rx="10" fill="#f6e1da" stroke="var(--clay)"/><text x="500.0" y="176.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--clay)">一个人背锅</text><text x="500.0" y="195.0" text-anchor="middle" font-size="12" fill="var(--sl)">可能毁掉整个职业</text><text x="375" y="246" text-anchor="middle" font-size="12" fill="var(--clay)" font-weight="700">上面一行都安全，下面一行收益小、风险大：理性的初级只会选上面一行</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mid">
+  <h2><span class="n">5</span>中层：升合伙人太难，转而经营曝光</h2>
+  <p>VP、总监、Principal 这些没有最终决策权的中层，基本卡在往上爬的路上。升合伙人同时取决于太多变量：有没有合伙人退休空出位子、能不能带来新 LP、有没有领投过有真实现金回报的明星项目。</p><p>因为这条路太不确定，中层花大量时间经营自己的曝光和影响力：他们往往是你在媒体、采访和活动上最常见到的人，目的是换一条路跳：</p><ul><li>去独角兽创业公司当 CFO</li><li>去大厂当高管</li><li>结识足够多的高净值人士，自己募一支基金</li></ul><p>真去自立门户的也不轻松：管着 3000 万到 5000 万美元，要从零建品牌，还要给创始人一个选他们而不是老牌机构的理由。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="consensus">
+  <h2><span class="n">6</span>共识承销，而不是押 alpha</h2>
+  <p>这张组织结构图机械地产出了第二个特征：<b>投资人承销共识，而不是押 alpha</b>。最直接的原因很简单：<b>非共识的项目从一开始就到不了决策人面前。</b>初级出头没好处，真正的 KPI 就变成「覆盖对手顶级基金在追的东西」；监督他们的中层又急着在大型组局里露脸。</p><p>当每家的项目来源都调到同一个共识雷达上，投资就变成 party round 和跟投团。和明星机构一起投热门公司，对每个人的职业风险都低：两年后公司倒了，大家一起亏，可以怪宏观周期，或者说「你看，这是和我们一起亏的名单」。一个人押注就没有这种借口，独自在一个没背景的创始人身上亏钱可能毁掉整个职业。</p><p>国内没有强共识可追时，所有人就看硅谷：美国一出现定义新品类的公司、宣布融资，中国投资人就冲去找国内任何可能沾边的项目。作者举的例子是：10 月，个人 AI 助理创业公司 Today AI 宣布融资超过 2 亿美元，投资人是看到 Instinct 在美国爆发之后入场的，IDG、腾讯、五源、红杉中国都在里面。</p><p>共识下注也偏爱创始人的「出身信号」：清华或斯坦福毕业（辍学更好）；字节、华为的前高管或中高层；Google Scholar 引用数很高的年轻研究员。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="three">
+  <h2><span class="n">7</span>合伙人层面的冷冰冰的算术</h2>
+  <p>到了合伙人层面，共识下注背后还有一层结构性的逻辑：<b>一笔投资到底赚没赚钱，真正的现金退出要七到十年</b>，中间留下了巨大的「面子工程」空间。假如你发现并投了一家真正强的非共识公司，但没有下游基金愿意领投下一轮：没有后续轮就没有加价，没有加价，你怎么向管理合伙人或 LP 证明你选对了？</p><p>反过来，投一个蓝筹出身的超级共识创始人，公司可以在 18 个月里连续叠两三轮，制造快速的账面加价和估值上涨的声势。初级和中层有了向上汇报的轻松胜利，合伙人在 LP 年会上有了干净的幻灯片。</p><div class="quote">Does this deal have follow-on momentum? Who's leading the next round? Is there a quick markup?</div><p>作者也承认：后期资金稀缺时，投「融得到钱」的创始人确实降低了融资风险。问题在于为了快速加价付高价，哪怕入场价已经把真实回报算没了。相比之下，美国 VC，尤其早期，一般不太在乎其他基金带来的短期加价。</p><p>最厉害的合伙人也适应了这套算术。最成功的单人 GP 基金如礼来资本，早早投了月之暗面（Kimi），又参与了 DeepSeek 后来的一轮。把资本集中在这种旗舰底座公司上，可以撑起整只基金的回报。在一个小退出几乎不存在的市场里，撒胡椒面投小众应用很难把基金赚回来。于是有些基金形成了一套打法：<b>把红杉中国当成自己的 FA，让有足够闲钱的超大基金先做早期筛选，然后在紧接着的下一轮扑进去，哪怕估值翻倍，也要抢到一两个同时带来上行和市场声量的赢家。</b></p><div class="mine"><b>Miko 解读：</b>这就是文章标题里的「奖励函数」。真正的目标（现金回报 DPI）太晚才揭晓，系统就拿账面加价当代理奖励。初级、中层、合伙人和 FA 各有各的目标，但最后都落到同一个代理指标上。<svg viewBox="0 0 680 320" role="img" aria-label="Miko 示意：把文章标题当真，读成一个奖励设计问题。真正的目标是现金回报 DPI，但要 7 到 10 年才揭晓；于是初级、中层、合伙人和 FA 都去优化账面加价这个代理奖励，没有人对真正的目标负责。" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="b2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="b2c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><rect x="20" y="30" width="180" height="64" rx="10" fill="#1f2a44" stroke="#1f2a44"/><text x="110.0" y="58.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">真正的目标</text><text x="110.0" y="77.0" text-anchor="middle" font-size="12" fill="#d8dbe6">现金回报 DPI</text><rect x="20" y="160" width="180" height="64" rx="10" fill="#f6e1da" stroke="var(--clay)"/><text x="110.0" y="188.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--clay)">代理奖励</text><text x="110.0" y="207.0" text-anchor="middle" font-size="12" fill="var(--sl)">账面加价 markup</text><line x1="110" y1="98" x2="110" y2="154" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#b2)"/><text x="180" y="130" text-anchor="middle" font-size="12" fill="var(--mut)">7–10 年才揭晓</text><rect x="260" y="30" width="190" height="64" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="355.0" y="58.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">初级</text><text x="355.0" y="77.0" text-anchor="middle" font-size="12" fill="var(--sl)">目标：别背锅</text><rect x="260" y="110" width="190" height="64" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="355.0" y="138.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">中层</text><text x="355.0" y="157.0" text-anchor="middle" font-size="12" fill="var(--sl)">目标：曝光和跳板</text><rect x="260" y="190" width="190" height="64" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="355.0" y="218.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">合伙人</text><text x="355.0" y="237.0" text-anchor="middle" font-size="12" fill="var(--sl)">目标：给 LP 的幻灯片</text><rect x="20" y="250" width="180" height="56" rx="10" fill="#e9e1d3" stroke="var(--line)"/><text x="110.0" y="274.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">FA</text><text x="110.0" y="293.0" text-anchor="middle" font-size="12" fill="var(--sl)">抽成 1%–5%</text><line x1="256" y1="62" x2="206" y2="176" stroke="var(--clay)" stroke-width="2" marker-end="url(#b2c)"/><line x1="256" y1="142" x2="206" y2="192" stroke="var(--clay)" stroke-width="2" marker-end="url(#b2c)"/><line x1="256" y1="222" x2="206" y2="208" stroke="var(--clay)" stroke-width="2" marker-end="url(#b2c)"/><line x1="110" y1="248" x2="110" y2="230" stroke="var(--clay)" stroke-width="2" marker-end="url(#b2c)"/><text x="440" y="286" text-anchor="middle" font-size="13" fill="var(--clay)" font-weight="700">所有人都在优化同一个代理指标，没有人对真正的目标负责</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="fa">
+  <h2><span class="n">8</span>守门和 FA 的角色</h2>
+  <p>对很多硅谷投资人来说，中国 VC 最让人困惑的是 FA（财务顾问）的核心地位。在美国没有真正的对应物：创始人要靠中间人来见投资人，美国投资人多半会觉得是个危险信号；而且美国投资人会主动联系创始人，这道门槛通常不存在。</p><p>在中国，FA 是 VC 和创始人之间的中介，从光源、华兴、泰合这样的专业机构，到几百个独立的个人掮客。他们清楚每个投资人对哪个赛道感兴趣、过去的全部投资组合、每家基金内部的汇报链、权力关系、同行竞争和八卦，靠这些内部信息帮创始人完成融资，<b>通常收取融资总额的 1% 到 5%</b>。作者说这是中国 VC 机构封闭的副产品：很多合伙人和中层不在一线见早期创业者，坐等初级和外部掮客喂项目，所以冷启动的联系很少能成。</p><p>三件事让 FA 一直处在中心：</p><ul><li><b>第一</b>，很多中国创始人，尤其技术背景的，从没练过演讲和路演，不太懂怎么展示自己和想法，也不懂资本市场怎么运作。</li><li><b>第二</b>，FA 在紧密的关系链里负责干净地分账：VC 孵化的公司进下一轮、引入下游基金时，需要有人中立地协调份额、结算推荐功劳、分配费用。这也延伸到桌下回扣：<b>合伙人以下的大多数投资人拿不到 carry，FA 费的一部分很难拒绝，有人会专门把项目推上投委会就为了分这一份。</b></li><li><b>第三</b>，FA 和 VC 在交易节奏上互为同谋：VC 希望 FA 制造共识、推高估值，因为快速加价能向上一路证明之前的投资。</li></ul><p>FA 的招牌动作是<b>刻意制造信息不对称</b>：第 N 轮不广泛推，而是让大多数基金不知情，私下只带给一家明星领投；锁定之后掐准时机放风，激起 FOMO；对手听说顶级机构刚投、冲过来要份额，被告知这轮已经满了，只能下一轮以更高价进。</p><div class="quote">Gatekeeping directly manufactures the rapid markups the market runs on.</div><p>没有精英出身、没有 VC 孵化关系、没有顶级 FA 背书的外来创始人，碰到的是一扇关着的门。按融资额拿提成的 FA 有明确动机把单子做大，公司能不能长到那个估值，是下一个投资人的问题。结果是过度包装的故事和撑大的估值，最后在退出时反噬所有人。</p><div class="mine"><b>Miko 解读：</b>把 FA 的打法画成时间线，就能看出加价是怎么「造」出来的：本轮被挡在门外的钱，变成了下一轮的估值。<svg viewBox="0 0 680 275" role="img" aria-label="Miko 示意：FA 的典型打法时间线。FA 只私下把公司带给一家明星机构，第 N 轮锁定后掐准时机放风，其他基金 FOMO 涌入，被告知本轮已满，只能下一轮以更高价进入，于是早期投资人拿到账面加价。" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="b3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="b3c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><text x="16" y="55" text-anchor="start" font-size="13" fill="var(--ink)" font-weight="700">FA</text><line x1="100" y1="50" x2="660" y2="50" stroke="var(--line)" stroke-dasharray="3 4"/><text x="16" y="125" text-anchor="start" font-size="13" fill="var(--ink)" font-weight="700">明星领投</text><line x1="100" y1="120" x2="660" y2="120" stroke="var(--line)" stroke-dasharray="3 4"/><text x="16" y="195" text-anchor="start" font-size="13" fill="var(--ink)" font-weight="700">其他基金</text><line x1="100" y1="190" x2="660" y2="190" stroke="var(--line)" stroke-dasharray="3 4"/><rect x="110" y="32" width="120" height="36" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="170.0" y="55.0" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">只私下找一家</text><line x1="170" y1="70" x2="170" y2="106" stroke="var(--mut)" stroke-width="2" marker-end="url(#b3)"/><rect x="110" y="102" width="120" height="36" rx="10" fill="#1f2a44" stroke="#1f2a44"/><text x="170.0" y="125.0" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">第 N 轮锁定</text><rect x="260" y="32" width="120" height="36" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="320.0" y="55.0" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">掐准时机放风</text><line x1="320" y1="70" x2="320" y2="176" stroke="var(--clay)" stroke-width="2" marker-end="url(#b3c)"/><rect x="270" y="172" width="110" height="36" rx="10" fill="#f6e1da" stroke="var(--clay)"/><text x="325.0" y="195.0" text-anchor="middle" font-size="12" font-weight="700" fill="var(--clay)">FOMO 涌入</text><rect x="410" y="172" width="110" height="36" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="465.0" y="195.0" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">「这轮满了」</text><rect x="545" y="172" width="120" height="36" rx="10" fill="#f6e1da" stroke="var(--clay)"/><text x="605.0" y="195.0" text-anchor="middle" font-size="12" font-weight="700" fill="var(--clay)">下一轮更高价</text><line x1="384" y1="190" x2="406" y2="190" stroke="var(--mut)" stroke-width="2" marker-end="url(#b3)"/><line x1="524" y1="190" x2="541" y2="190" stroke="var(--mut)" stroke-width="2" marker-end="url(#b3)"/><rect x="545" y="102" width="120" height="36" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="605.0" y="125.0" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">账面加价到手</text><line x1="605" y1="168" x2="605" y2="142" stroke="var(--clay)" stroke-width="2" marker-end="url(#b3c)"/><text x="340" y="240" text-anchor="middle" font-size="12" fill="var(--mut)">时间 →</text><text x="340" y="262" text-anchor="middle" font-size="12" fill="var(--clay)" font-weight="700">信息差本身制造了加价：本轮被挡在门外的钱，变成下一轮的估值</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="numbers">
+  <h2><span class="n">9</span>募资：美元掉了 92%（美元计）</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>几个关键数字（都来自原文和原文图表）：</p><div class="scroll"><table class="stack"><thead><tr><th>数字</th><th>是什么</th></tr></thead><tbody><tr><td><b>175 → 29 → 14 亿美元</b></td><td>美元基金募资，2022 / 2023 / 2024（GPCA 样本，不含政府基金）</td></tr><tr><td><b>-92%</b></td><td>美元募资 2022 到 2024 的降幅</td></tr><tr><td><b>77 / 66 / 76 亿美元</b></td><td>同期人民币基金募资，基本持平</td></tr><tr><td><b>31% → 84%</b></td><td>人民币基金占比</td></tr><tr><td><b>1.2–2 倍</b></td><td>地方引导基金要求的本地返投比例</td></tr><tr><td><b>20%–40%</b></td><td>国资 LP 在一只基金里的份额上限</td></tr><tr><td><b>1%–5%</b></td><td>FA 收费，按融资总额</td></tr><tr><td><b>>90%</b></td><td>拿不到 carry 的初级投资人（作者的说法）</td></tr></tbody></table></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="usd">
+  <h2><span class="n">10</span>美元侧：西方 LP 先撤，政策随后收紧</h2>
+  <p>在中国募 LP 的钱，现在被太平洋两边一起挤。美元这边，地缘政治和中美 AI 竞赛的叙事，在任何新法规生效之前就已经让西方 LP 冷了下来。对美国大学捐赠基金的 CIO 或州养老金受托人来说，投一只中国科技基金过不了「头版测试」：没人想为了不确定的 DPI，换来一次国会质询或一条「资助中国 AI 竞赛」的《华尔街日报》标题。连欧洲和加拿大的养老金也转向「亚洲（不含中国）」的授权。</p><p>美国对外投资规则 2025 年 1 月生效时，美元撤退早已在进行。当年 12 月，国会在年度国防法案里通过两党支持的 COINS 法案，把这些规则锁进一个到 2032 年 12 月的七年法定框架。<b>作者写到，2026 年 10 月财政部更进一步，拟议规则走向彻底禁止美国投资人投资做 AI 应用、agent 和机器人的受覆盖中国公司</b>，同时覆盖生物技术和超级计算。</p><p>她的判断是：把 AI 划出去，几乎拿走了美国投资人投中国科技的主要理由。大多数人直接离场，中国的美元基金只能争抢一小池中东主权基金和亚洲家族办公室的钱。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="rmb">
+  <h2><span class="n">11</span>人民币侧：国资接盘，但带着条件</h2>
+  <p>国内人民币这边，国资已经接管。外资 LP 退场后，政府引导基金和国企成了市场的压舱石，但钱带着很重的附加条件：</p><ul><li><b>返投要求</b>：地方引导基金通常要求 GP 把承诺额的 1.2 到 2 倍投进注册或运营在本市的公司。地方政府要工厂、人头和地方税收，资金因此偏离精干的软件团队。</li><li><b>配资陷阱</b>：国资 LP 往往把份额限制在一只基金的 20% 到 40%，要求有几乎不存在的私人配资，逼着 GP 把好几个地方政府拼在一起，而它们的返投要求彼此冲突。</li></ul><p>对想出海的创业公司，<b>两头挤压撞在一起</b>。想在海外做业务就需要境外实体，但把人民币基金的钱投进境外实体非常难；国务院第 837 号令（2026 年 7 月 1 日生效）和国家发改委第 49 号令（2026 年 12 月 1 日生效）对多层境外结构做实质重于形式的审查，进一步加固了壁垒。同时，给境外实体募美元又会碰上 COINS 法案扩大的「受覆盖外国人」框架：根据所有权、业务和控制权测试，新加坡或开曼控股外壳也可能被追溯到中国。结果中国创始人两头都断了资金。</p><div class="mine"><b>Miko 解读：</b>两头挤压画在一起：<svg viewBox="0 0 680 255" role="img" aria-label="Miko 示意：想出海的中国创业公司被两头挤压。人民币基金的钱出境受国务院 837 号令和发改委 49 号令限制；美元基金的钱受 COINS 法案扩大的受覆盖外国人框架限制，开曼或新加坡外壳也可能被追溯到中国。结果境外实体两头都拿不到钱。" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="b4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="b4c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><rect x="240" y="90" width="200" height="74" rx="10" fill="#1f2a44" stroke="#1f2a44"/><text x="340.0" y="123.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">创始人的境外实体</text><text x="340.0" y="142.0" text-anchor="middle" font-size="12" fill="#d8dbe6">开曼 / 新加坡控股</text><rect x="20" y="20" width="190" height="64" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="115.0" y="48.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">人民币基金</text><text x="115.0" y="67.0" text-anchor="middle" font-size="12" fill="var(--sl)">国资 LP 撑盘</text><rect x="470" y="20" width="190" height="64" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="565.0" y="48.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">美元基金</text><text x="565.0" y="67.0" text-anchor="middle" font-size="12" fill="var(--sl)">西方 LP 已撤</text><line x1="210" y1="70" x2="262" y2="102" stroke="var(--clay)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#b4c)"/><line x1="470" y1="70" x2="418" y2="102" stroke="var(--clay)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#b4c)"/><text x="30" y="110" text-anchor="start" font-size="12" fill="var(--clay)" font-weight="700">资本出境受限</text><text x="30" y="128" text-anchor="start" font-size="11" fill="var(--sl)">837 号令、NDRC 49 号令</text><text x="30" y="144" text-anchor="start" font-size="11" fill="var(--sl)">实质重于形式审查</text><text x="480" y="110" text-anchor="start" font-size="12" fill="var(--clay)" font-weight="700">COINS 法案</text><text x="480" y="128" text-anchor="start" font-size="11" fill="var(--sl)">「受覆盖外国人」扩大</text><text x="480" y="144" text-anchor="start" font-size="11" fill="var(--sl)">外壳也可能被追溯到中国</text><rect x="200" y="196" width="280" height="48" rx="10" fill="#f6e1da" stroke="var(--clay)"/><text x="340.0" y="225.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--clay)">两头都断：钱进不去</text><line x1="340" y1="168" x2="340" y2="192" stroke="var(--mut)" stroke-width="2" marker-end="url(#b4)"/></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="exit">
+  <h2><span class="n">12</span>退出：窄，而且高度依赖监管</h2>
+  <p>在美国，退出主要看公开市场投资人要不要你的股票、或大科技公司要不要你的业务。在中国，并购和 IPO 都没那么直接，政策几乎罩在每一条退出路上。</p><p>国内并购很少，因为中国大厂倾向于在内部把整个业务复制一遍，而不是收购外部团队或公司。过去有全球业务的创业公司还能指望外国战略收购，或者通过开曼 VIE 结构在美国上市。<b>作者说，2026 年这条路被中国政府自己关上了，起因是 Manus 案：</b>这家在中国创立的爆款 AI agent 公司 2025 年年中把总部和核心工程师搬到新加坡，Meta 12 月宣布以约 20 亿美元收购；2026 年 4 月，中国外商投资安全审查办公室责令双方解除交易，Meta 8 月完成剥离。搬到新加坡并没有让交易逃出北京的管辖。所以阶跃星辰和月之暗面（Kimi）在为可能的港股上市做准备时，开始拆除境外控股结构。</p><p>上市也不是轻松的退出：</p><ul><li><b>A 股</b>：上市极难。监管严格控制 IPO 审批，偏向半导体和硬科技等国家战略方向，非战略科技几乎没有清晰的上市路径。</li><li><b>港股</b>：即便有 18C 这样的特专科技通道，也要排很长的队。上去的公司多半流动性差、股价表现弱，相比后期私募估值大幅打折，上市仍不保证给 LP 带来现金回报。</li></ul><p>因为 IPO 窗口由政策控制，监管信号几乎一夜之间就打到一级市场。作者举今年的具身智能：经历 2025 年到 2026 年上半年的融资热潮后，监管关闭了具身智能上市的绿色通道，宣布严格审查想上市的公司的经常性收入质量、订单真实性和循环关联交易。在对监管极度敏感的投资环境里，几乎所有 VC 立刻停看具身智能项目。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="buyback">
+  <h2><span class="n">13</span>回购条款：风险股权变成个人债务</h2>
+  <p>并购和 IPO 都消化不了存量时，投资人转向大幅折价的老股转让、地方国资接盘，以及针对创始人的回购诉讼。</p><p>在硅谷，公司失败了，股权归零，创始人继续往前走。在中国，融资文件里常规地写着回购条款（huigou）：没赶上 IPO 截止日就强制回购，而且往往由创始人个人承担责任。这种事发生过，投资人也确实会触发这些条款，<b>把风险股权变成个人债务</b>。</p><p>于是形成连锁反应：流动性卡死让 DPI 枯竭，carry 预期落空，LP 更远离，初级 VC 又被锁回故事开头那个坏掉的奖励函数里。</p><div class="mine"><b>Miko 解读：</b>文章的结尾正好接回开头，是一个闭环：<svg viewBox="0 0 680 275" role="img" aria-label="Miko 示意：文章结尾的连锁反应是一个闭环。退出路径窄，DPI 被卡住，carry 没指望，LP 更远离，初级更没奖励，又回到文章开头坏掉的奖励函数；中间的回购条款把股权变成创始人的个人债务。" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="b5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="b5c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><rect x="250" y="12" width="180" height="56" rx="10" fill="#1f2a44" stroke="#1f2a44"/><text x="340.0" y="36.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">退出路径窄</text><text x="340.0" y="55.0" text-anchor="middle" font-size="12" fill="#d8dbe6">并购少 · IPO 看政策</text><rect x="470" y="92" width="180" height="56" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="560.0" y="116.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">DPI 被卡住</text><text x="560.0" y="135.0" text-anchor="middle" font-size="12" fill="var(--sl)">现金回不来</text><rect x="390" y="202" width="180" height="56" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="480.0" y="226.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">carry 没指望</text><text x="480.0" y="245.0" text-anchor="middle" font-size="12" fill="var(--sl)">合伙人也难兑现</text><rect x="110" y="202" width="180" height="56" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="200.0" y="226.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">LP 更远离</text><text x="200.0" y="245.0" text-anchor="middle" font-size="12" fill="var(--sl)">募资更难</text><rect x="30" y="92" width="180" height="56" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="120.0" y="116.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">初级更没奖励</text><text x="120.0" y="135.0" text-anchor="middle" font-size="12" fill="var(--sl)">回到坏掉的奖励函数</text><line x1="432" y1="52" x2="520" y2="90" stroke="var(--clay)" stroke-width="2" marker-end="url(#b5c)"/><line x1="560" y1="150" x2="530" y2="200" stroke="var(--clay)" stroke-width="2" marker-end="url(#b5c)"/><line x1="388" y1="232" x2="292" y2="232" stroke="var(--clay)" stroke-width="2" marker-end="url(#b5c)"/><line x1="150" y1="222" x2="125" y2="150" stroke="var(--clay)" stroke-width="2" marker-end="url(#b5c)"/><line x1="160" y1="92" x2="248" y2="52" stroke="var(--clay)" stroke-width="2" marker-end="url(#b5c)"/><text x="340" y="125" text-anchor="middle" font-size="13" fill="var(--clay)" font-weight="700">回购条款</text><text x="340" y="145" text-anchor="middle" font-size="11" fill="var(--sl)">把股权变成创始人的个人债务</text><text x="340" y="162" text-anchor="middle" font-size="11" fill="var(--mut)">（退出卡住时的最后手段）</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mine-reward">
+  <h2><span class="n">14</span>Miko 解读：这是一个奖励设计问题</h2>
+  <div class="mine"><b>Miko 解读：</b>作者用的标题词是 reward function，这在我们熟悉的 RL 和 agent 语境里也完全成立：<ul><li><b>稀疏、延迟的奖励</b>：真正的回报（DPI）要 7 到 10 年才出现，中间几乎没有信号。</li><li><b>代理奖励</b>：系统于是用「下一轮有没有人领投、有没有加价」当中间奖励，就像训练时用一个容易算的分数代替难测的目标。</li><li><b>信用分配断裂</b>：真正做出「投谁」判断的初级拿不到 carry，判断和回报之间没有梯度，他们自然不再练判断，只练「覆盖对手」。</li><li><b>奖励被钻空子（reward hacking）</b>：FA 的信息差打法直接制造加价，等于有人能改写奖励信号本身。</li><li><b>外部约束改变环境</b>：监管和地缘政治可以一夜之间关掉某条退出路径，相当于环境的转移函数随时被改写。</li></ul>这和我们关注的 agent 评测问题是同一类：当中间指标比真实目标容易拿到，系统就会学会追中间指标（古德哈特定律）。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mine-take">
+  <h2><span class="n">15</span>Miko：读懂这篇有什么用</h2>
+  <div class="mine"><b>Miko 解读：</b><ul><li><b>读估值和跟投名单时</b>：先按本地激励理解，作者自己也说不要直接拿美国创业公司当可比。一个「顶级机构都在」的轮次，可能只是共识组局，不代表回报好。</li><li><b>对非共识创始人</b>：作者在结尾提到，异类越来越多地在机器之外出现：母公司出钱（像 DeepSeek 早期）、和国家方向对齐的硬科技项目，或者精干团队干脆不上传统融资跑步机。</li><li><b>拿钱之前</b>：读懂 FA 的激励（按融资额提成）和回购条款（可能变成个人债务）。</li><li><b>设计任何激励系统时</b>：让做判断的人分享结果，别让一个容易算的中间指标替代真正的目标。</li></ul></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="doubts">
+  <h2><span class="n">16</span>存疑点</h2>
+  <div class="mine"><b>Miko 解读：存疑点</b><ul><li>这是作者一年的观察和访谈，不是系统研究；「超过 90% 没有 carry」这类数字没有给出来源。</li><li>文中 2026 年的事件（Manus 交易被叫停、财政部 10 月拟议规则、837 号令和 49 号令、具身智能绿色通道关闭、Today AI 融资）都是作者的说法，我们没有逐条核实。</li><li>文章主要讲市场化的美元和双币基金，国资人民币基金内部怎么运作没展开。</li><li>「把红杉当 FA」「桌下回扣」这类说法是行业观察，程度因机构而异。</li><li>评论区一位在中国做了十多年的投资人说「过去 3–5 年确实如此，更早之前不会这么极端」，2018 年贸易战后、硬科技和国资转型需求让一切变得极端化。也有评论质疑作者回国时间短。</li></ul></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="howto">
+  <h2>怎么用这篇</h2>
+  <ul><li><b>看一笔中国融资新闻时</b>：先问谁在追这次加价，领投是谁带来的。</li><li><b>如果你在中国融资</b>：读懂 FA 的收费方式和回购条款，再拿第一张支票。</li><li><b>看大局时</b>：美元在撤，国资在进，两边的钱都很难进出海实体。</li><li><b>设计团队或 agent 的激励时</b>：别让代理指标替代真正的目标，让做判断的人分享结果。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://x.com/angel_flowstate/status/2134848255586713673">The Broken Reward Function of Chinese Venture Capital</a>，angel（@angel_flowstate），X 长文，2026-12-21。逐段中文全译见 全文翻译页。长图为 Miko 精读重绘；文中 3 张原图来自原文，版权归作者。标着「Miko 解读」的内容是我们自己的理解。文中的事件、数字和 2026 年的政策动向都是作者的说法，我们没有逐条核实。</p>
+</footer>
+</div>
+</body>
+</html>

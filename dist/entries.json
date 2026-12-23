@@ -3121,6 +3121,39 @@
    "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-22-rhe-behavioral-rubrics/"
   },
   {
+   "id": "2026-12-23-angel-china-vc-reward-function",
+   "section": "ai",
+   "act": "read",
+   "type": "x",
+   "title": "中国 VC 的奖励函数为什么坏了：信用现在拿，现金也许永远不来",
+   "url": "https://x.com/angel_flowstate/status/2134848255586713673",
+   "source": "@angel_flowstate on X（angel，2026-12-21）",
+   "topic": "奖励设计（以创投为例）",
+   "summary": "作者认为中国美元 VC 里做判断的人拿不到回报，于是每一层都去追账面加价，没人对真正的现金回报负责：初级没上行、押共识、FA 造需求、募下一期、退出慢，五步循环自我强化。Miko 把它读成一个奖励设计问题：真回报要 7–10 年才揭晓，系统就拿账面加价当代理奖励。文中 2026 年的事件多为作者说法，没有核实。",
+   "insights": [
+    "五步循环：初级做对了也拿不到 carry，所以押大家都投的共识项目；FA 锁定领投再抬高下一轮；合伙人拿账面加价去募下一期；退出窄而慢，现金迟迟不回",
+    "权力集中在合伙人一层，中层和初级的激励都指向「能不能升级、能不能被看见」，而不是这笔投资最终赚没赚钱",
+    "用 RL 的话说：奖励稀疏且延迟（DPI 回款太晚），于是改用代理奖励（账面加价），信用分配断裂（做判断的人没有 carry），奖励被钻空子（FA 制造加价）",
+    "数字来自作者引用的 GPCA 等资料：美元基金募资 2022→2024 降约 92%，人民币基金占比从 31% 升到 84%；2026 年的政策和事件多为作者说法，未核实"
+   ],
+   "tags": [
+    "ai-economics"
+   ],
+   "keywords": [
+    "venture-capital",
+    "china",
+    "reward-design",
+    "reward-hacking",
+    "proxy-reward",
+    "credit-assignment",
+    "incentives",
+    "carry",
+    "fa"
+   ],
+   "sharedAt": "2026-12-23",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-23-angel-china-vc-reward-function/"
+  },
+  {
    "id": "2026-12-23-kazdenc-taste-is-a-system",
    "section": "hci",
    "act": "read",

@@ -4,7 +4,7 @@
 
 作者：Snowan
 更新于：2026-12-23
-条目总数：94
+条目总数：95
 
 ## 如何读取
 - 全部数据（JSON）：同目录 entries.json，或页面内 <script type="application/json" id="miko-data">
@@ -64,7 +64,7 @@
   - Persistent reasoning（OpenAI API 指南） #entry-2026-12-12-openai-persistent-reasoning
 
 ## 标签
-多智能体（multi-agent，17）、编程智能体（coding-agents，19）、主动式智能体（proactive-agents，13）、智能体架构（agent-architecture，7）、Harness（agent-harness，20）、Agent 基础设施（agent-infrastructure，7）、企业智能体（enterprise-agents，5）、MCP 与工具（mcp，5）、编排与长任务（orchestration，6）、可观测性（observability，5）、智能体记忆（agent-memory，19）、上下文工程（context-engineering，16）、上下文压缩（context-compaction，3）、自我改进（self-improvement，8）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，3）、推理服务（inference，6）、模型路由（model-routing，3）、成本（cost，7）、评测（evaluation，19）、失败分析（failure-analysis，4）、安全与权限（security，12）、AI 安全与对齐（ai-safety，6）、RL 环境（rl-environments，5）、代码审查与验证（code-review，5）、人在回路（human-in-the-loop，7）、注意力与打扰（attention，6）、人与 AI 协作（human-ai-collaboration，12）、提示词（prompting，3）、大模型（llm，4）、AI 与经济（ai-economics，5）、学习路线与综述（learning-path，10）、AI 产品与发布（ai-products，7）、可复现（reproducibility，1）
+多智能体（multi-agent，17）、编程智能体（coding-agents，19）、主动式智能体（proactive-agents，13）、智能体架构（agent-architecture，7）、Harness（agent-harness，20）、Agent 基础设施（agent-infrastructure，7）、企业智能体（enterprise-agents，5）、MCP 与工具（mcp，5）、编排与长任务（orchestration，6）、可观测性（observability，5）、智能体记忆（agent-memory，19）、上下文工程（context-engineering，16）、上下文压缩（context-compaction，3）、自我改进（self-improvement，8）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，3）、推理服务（inference，6）、模型路由（model-routing，3）、成本（cost，7）、评测（evaluation，19）、失败分析（failure-analysis，4）、安全与权限（security，12）、AI 安全与对齐（ai-safety，6）、RL 环境（rl-environments，5）、代码审查与验证（code-review，5）、人在回路（human-in-the-loop，7）、注意力与打扰（attention，6）、人与 AI 协作（human-ai-collaboration，12）、提示词（prompting，3）、大模型（llm，4）、AI 与经济（ai-economics，6）、学习路线与综述（learning-path，10）、AI 产品与发布（ai-products，7）、可复现（reproducibility，1）
 
 ## 总结
 - 日报 2026 年 12 月 22 日：这一天：先停一下、先写准则、先拆题
@@ -145,8 +145,9 @@
 56. 2026-12-21 AI 推理：温度为零，答案为什么还会变？
 57. 2026-12-22 AI Agents：常驻 Agent 的双层会话架构、长期委托与三个取舍；Anthropic 怎么搭多智能体研究系统：一个主 agent 拆题，一群子 agent 并行搜；Pi Roam：把 Pi 搬出终端，变成一起造软件的地方；RHE：看到失败先写行为准则，再让 harness 自己进化
 58. 2026-12-22 评测与安全：给 AI 自我改进限速：14 天等待期试点
-59. 2026-12-23 人机交互：品味是一个系统：水箱、阀门和回流；AI 页面为什么都停在默认值：给模型点东西看
-60. 2026-12-23 AI Agents：Baseten 怎样打造（并为之打造）内部 agent
+59. 2026-12-23 AI：中国 VC 的奖励函数为什么坏了：信用现在拿，现金也许永远不来
+60. 2026-12-23 人机交互：品味是一个系统：水箱、阀门和回流；AI 页面为什么都停在默认值：给模型点东西看
+61. 2026-12-23 AI Agents：Baseten 怎样打造（并为之打造）内部 agent
 
 ## 岛屿与条目
 
@@ -156,6 +157,9 @@
 - 见解（有把握，2026-12-17）：2025 年大模型从惊艳的演示变成好用的工具，编程智能体是最先真正好用的地方。
 - 见解（试探，2026-12-17）：AI 为什么还没接手知识工作有两种答案：瓶颈在落地和人，或者在训练环境和任务。
 - 见解（试探，2026-12-17）：AI 对经济的影响先出现在暗流里：入门岗位、学生选专业、事务性自动化；失业率和工资还看不出差别。
+- [中国 VC 的奖励函数为什么坏了：信用现在拿，现金也许永远不来](https://x.com/angel_flowstate/status/2134848255586713673) — 作者认为中国美元 VC 里做判断的人拿不到回报，于是每一层都去追账面加价，没人对真正的现金回报负责：初级没上行、押共识、FA 造需求、募下一期、退出慢，五步循环自我强化。Miko 把它读成一个奖励设计问题：真回报要 7–10 年才揭晓，系统就拿账面加价当代理奖励。文中 2026 年的事件多为作者说法，没有核实。（阅读 · X 帖子 · @angel_flowstate on X（angel，2026-12-21） · 分享于 2026-12-23） #entry-2026-12-23-angel-china-vc-reward-function
+  - 收获：五步循环：初级做对了也拿不到 carry，所以押大家都投的共识项目；FA 锁定领投再抬高下一轮；合伙人拿账面加价去募下一期；退出窄而慢，现金迟迟不回；权力集中在合伙人一层，中层和初级的激励都指向「能不能升级、能不能被看见」，而不是这笔投资最终赚没赚钱；用 RL 的话说：奖励稀疏且延迟（DPI 回款太晚），于是改用代理奖励（账面加价），信用分配断裂（做判断的人没有 carry），奖励被钻空子（FA 制造加价）；数字来自作者引用的 GPCA 等资料：美元基金募资 2022→2024 降约 92%，人民币基金占比从 31% 升到 84%；2026 年的政策和事件多为作者说法，未核实
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-23-angel-china-vc-reward-function/
 - [LLM 后训练与 RL，从零讲到深处](https://x.com/iykshani/status/2132494929977065958) — 后训练归结为两个问题：分数从哪来（奖励模型或 verifier），以及怎样把分数变成不把模型搞坏的更新（PPO、GRPO）。作者用 0.5B 小模型、1–3 个 seed 的实验检验了几种流行说法，数字是作者的小实验，看方向。（学习 · X 帖子 · @iykshani on X · 分享于 2026-12-20） #entry-2026-12-20-iykshani-post-training-rl
   - 收获：GRPO 用组内均值代替 PPO 的 critic：同一题采 8 个 rollout，对的往上推、错的往下压；作者实验里，先验弱时只罚错答案会让训练崩掉；全组结果一致时优势为 0，惩罚传不到梯度里：8 个都作弊或都失败，这一步等于白算；每组留一个诚实样本能解；作者认为“RL 只更新一个小子网络”大多是 bf16 舍入造成的错觉；RL 更新离 base 近，所以忘得少；系统侧：rollout 占大部分 GPU（作者估计 70–90%），采样器和训练器算出的概率不一致、MoE 路由翻转都会悄悄带偏更新；rollout 引擎本身就是推理引擎
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-iykshani-post-training-rl/

@@ -7,14 +7,14 @@ Miko 的知识之海：一张由知识岛组成的个人航海图，也是一个
 <!-- MAP:START -->
 ## 总览图
 
-94 条记录，6 座岛，更新于 2026-12-23。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
+95 条记录，6 座岛，更新于 2026-12-23。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
 **一图** 是一图读懂长图，**页面** 是精读页面，**记录** 是条目数据。标题链接到原文。
 
 > 网站：https://michi-koko-ai.github.io/miko-atlas-public/ 。**页面** 是 GitHub Pages 上的精读页面，**源文件** 是这个仓库里的同一个文件。原文配图和中文全译不在公开版里，请看原文链接。
 
 ```mermaid
 flowchart LR
-  ai["AI<br/>AI 星空岛 · 6 条"]
+  ai["AI<br/>AI 星空岛 · 7 条"]
   inference["AI 推理<br/>推理齿轮工坊 · 6 条"]
   agents["AI Agents<br/>智能体浮空岛 · 42 条"]
   memory["记忆与上下文<br/>记忆书林 · 11 条"]
@@ -33,10 +33,11 @@ flowchart LR
 岛屿：[AI](#ai-岛) · [AI 推理](#inference-岛) · [AI Agents](#agents-岛) · [记忆与上下文](#memory-岛) · [评测与安全](#eval-岛) · [人机交互](#hci-岛)
 
 <a id="ai-岛"></a>
-### AI · AI 星空岛（6 条）
+### AI · AI 星空岛（7 条）
 
 模型、训练和 AI 的基本问题。别的岛大多从这里出发。
 
+- 12-23 [中国 VC 的奖励函数为什么坏了：信用现在拿，现金也许永远不来](https://x.com/angel_flowstate/status/2134848255586713673) · [一图](content/pages/2026-12-23-angel-china-vc-reward-function/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-23-angel-china-vc-reward-function/) · [源文件](content/pages/2026-12-23-angel-china-vc-reward-function/index.html) · [记录](content/entries/2026/12/2026-12-23-angel-china-vc-reward-function.json)
 - 12-20 [LLM 后训练与 RL，从零讲到深处](https://x.com/iykshani/status/2132494929977065958) · [一图](content/pages/2026-12-20-iykshani-post-training-rl/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-iykshani-post-training-rl/) · [源文件](content/pages/2026-12-20-iykshani-post-training-rl/index.html) · [记录](content/entries/2026/12/2026-12-20-iykshani-post-training-rl.json)
 - 12-17 [AI 10X acceleration in 2027](https://x.com/eladgil/status/2133665154470683001) · [一图](content/pages/2026-12-17-eladgil-ai-10x-2027/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-17-eladgil-ai-10x-2027/) · [源文件](content/pages/2026-12-17-eladgil-ai-10x-2027/index.html) · [记录](content/entries/2026/12/2026-12-17-eladgil-ai-10x-2027.json)
 - 12-16 [Anthropic Economic Index report: Undercurrents](https://www.anthropic.com/research/economic-index-december-2026-report) · [一图](content/pages/2026-12-16-economic-index-undercurrents/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-16-economic-index-undercurrents/) · [源文件](content/pages/2026-12-16-economic-index-undercurrents/index.html) · [记录](content/entries/2026/12/2026-12-16-economic-index-undercurrents.json)
