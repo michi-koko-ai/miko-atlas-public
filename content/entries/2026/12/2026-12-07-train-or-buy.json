@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-07-train-or-buy",
+  "section": "ai",
+  "act": "read",
+  "type": "note",
+  "title": "什么时候值得自己训模型？",
+  "url": "https://www.youtube.com/watch?v=78uR65ljtUU",
+  "source": "Igor Babuschkin · Lightcone",
+  "summary": "先用现成模型建立基线。只有反复出现、可稳定评分且有数据支撑的差距，才值得进一步投入训练。",
+  "insights": [
+    "开放权重、托管 API 和定制训练可以并存。训练一次的价格无法概括后续评估、部署和版本维护。"
+  ],
+  "tags": [
+    "llm"
+  ],
+  "sharedAt": "2026-12-07",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-07-train-or-buy.html"
+}

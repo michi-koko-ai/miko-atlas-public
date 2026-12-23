@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-06-creative-taste",
+  "section": "hci",
+  "act": "read",
+  "type": "note",
+  "title": "AI 创作的审美从哪里来？",
+  "url": "https://x.com/ElevenCreative/status/2129269239810814156",
+  "source": "ElevenCreative",
+  "summary": "先决定观众该看见什么，再选构图和动作。固定评价标准，才知道多生成十次有没有帮助。",
+  "insights": [
+    "生成会增加候选数量，筛选决定哪一个值得保留。把喜欢的参考拆成视线、光线和节奏，反馈会更具体。"
+  ],
+  "tags": [
+    "human-ai-collaboration"
+  ],
+  "sharedAt": "2026-12-06",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-06-creative-taste.html"
+}

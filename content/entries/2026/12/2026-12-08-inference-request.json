@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-08-inference-request",
+  "section": "inference",
+  "act": "read",
+  "type": "note",
+  "title": "首字慢，还是后面的字慢？",
+  "url": "https://x.com/vineerpasam/status/2129770243958690226",
+  "source": "Vineer Pasam",
+  "summary": "首个词元的等待时间和后续生成速度反映不同阶段。优化前先把排队、预填充和解码分开计时。",
+  "insights": [
+    "Prefill（预填充）读取输入，Decode（解码）逐步产生输出。负载和缓存状态会改变两个阶段各自的瓶颈。"
+  ],
+  "tags": [
+    "inference"
+  ],
+  "sharedAt": "2026-12-08",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-08-inference-request.html"
+}

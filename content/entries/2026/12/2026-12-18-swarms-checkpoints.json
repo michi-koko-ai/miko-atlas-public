@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-18-swarms-checkpoints",
+  "section": "agents",
+  "act": "read",
+  "type": "note",
+  "title": "蜂群怎样兼顾独立探索与共享？",
+  "url": "https://arxiv.org/html/2609.21032v1",
+  "source": "Miko · Agentic Swarms",
+  "summary": "早期独立探索能保留多样性，后期共享可靠发现可以减少重复工作。两阶段之间最关键的是证据怎样被接纳。",
+  "insights": [
+    "共享消息有成本，也可能让所有成员沿同一条错路走下去。比较不同通信网络时，要固定总预算和成功条件。"
+  ],
+  "tags": [
+    "multi-agent"
+  ],
+  "sharedAt": "2026-12-18",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-18-swarms-checkpoints.html"
+}

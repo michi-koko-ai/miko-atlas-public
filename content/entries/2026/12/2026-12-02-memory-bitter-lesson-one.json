@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-02-memory-bitter-lesson-one",
+  "section": "memory",
+  "act": "read",
+  "type": "note",
+  "title": "先保留证据，再决定记什么",
+  "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+  "source": "Hatchery · Part I",
+  "summary": "写入阶段未必知道将来要问什么。原始记录保留了重新解释的可能，索引和摘要可以随问题变化而重建。",
+  "insights": [
+    "保留细节有隐私与成本边界。索引命中也不等于结论可靠，还要核对时间、上下文和当前访问权限。"
+  ],
+  "tags": [
+    "agent-memory"
+  ],
+  "sharedAt": "2026-12-02",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-02-memory-bitter-lesson-one.html"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-08-inference-business",
+  "section": "inference",
+  "act": "read",
+  "type": "note",
+  "title": "推理为什么是一门长期生意？",
+  "url": "https://www.youtube.com/watch?v=-ftHjVzRPho",
+  "source": "Baseten · 访谈",
+  "summary": "训练产出能力，每次在线请求都要重新支付推理成本。交付能力还取决于队列、批处理和负载变化。",
+  "insights": [
+    "地理距离影响网络耗时，排队与缓存影响实际完成时间。供应商访谈能解释经营假设，无法代替独立负载测试。"
+  ],
+  "tags": [
+    "inference"
+  ],
+  "sharedAt": "2026-12-08",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-08-inference-business.html"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-02-addy-ambition",
+  "section": "agents",
+  "act": "read",
+  "type": "note",
+  "title": "把目标放大，把验证做实",
+  "url": "https://x.com/addyosmani/status/2128026328871952420",
+  "source": "Addy Osmani",
+  "summary": "生成代码变快后，团队的约束可能移到评审和验收。扩大目标之前要先明确什么结果能被客观确认。",
+  "insights": [
+    "真正交给模型的可以是一段可验证的结果。把验证工具和失败证据一并提供，下一轮才有机会自行修正。"
+  ],
+  "tags": [
+    "coding-agents"
+  ],
+  "sharedAt": "2026-12-02",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-02-addy-ambition.html"
+}

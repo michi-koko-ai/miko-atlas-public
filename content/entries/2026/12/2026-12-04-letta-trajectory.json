@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-04-letta-trajectory",
+  "section": "memory",
+  "act": "read",
+  "type": "note",
+  "title": "只搜旧轨迹，算学会了吗？",
+  "url": "https://x.com/Letta_AI/status/2128933257479930298",
+  "source": "Letta",
+  "summary": "检索能找到上次的答案。要让下一次任务少走弯路，还要把适用条件和失败教训放在决策发生之前。",
+  "insights": [
+    "离线提炼有固定成本，重复任务越多，越容易回收这笔成本。过期规则则会把一次错误带到更多任务。"
+  ],
+  "tags": [
+    "agent-memory"
+  ],
+  "sharedAt": "2026-12-04",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-04-letta-trajectory.html"
+}

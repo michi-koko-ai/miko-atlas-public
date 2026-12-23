@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-08-learning-by-doing",
+  "section": "hci",
+  "act": "read",
+  "type": "note",
+  "title": "让 AI 边做边教",
+  "url": "https://haowenji.com/articles/x-2129796770049773568",
+  "source": "梭哈.AI · 协作笔记",
+  "summary": "把一次问答改成三次检查。先理解预期，再预测会出什么错，最后用可重复的动作验收。",
+  "insights": [
+    "学会一个概念的证据，是条件变化后还能判断结果。让模型指出错因，比背下它给的提示词更有用。"
+  ],
+  "tags": [
+    "human-ai-collaboration"
+  ],
+  "sharedAt": "2026-12-08",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-08-learning-by-doing.html"
+}

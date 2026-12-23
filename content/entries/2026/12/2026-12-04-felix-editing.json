@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-04-felix-editing",
+  "section": "hci",
+  "act": "read",
+  "type": "note",
+  "title": "让 AI 当编辑，保留自己的判断",
+  "url": "https://x.com/felixrieseberg/status/2128930123604959707",
+  "source": "Felix Rieseberg",
+  "summary": "作者先写下亲历的事实、主张和取舍。模型最有用的第一步，是告诉作者它读懂了什么。",
+  "insights": [
+    "流畅的改写可能掩盖论证空缺。先让读者指出两种可能的理解，再决定该改哪个词。"
+  ],
+  "tags": [
+    "human-ai-collaboration"
+  ],
+  "sharedAt": "2026-12-04",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-04-felix-editing.html"
+}
