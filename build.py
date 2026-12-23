@@ -437,13 +437,100 @@ ld = {"@context": "https://schema.org", "@graph": [
     {"@type": "ItemList", "name": "Miko 全部条目", "numberOfItems": total, "itemListOrder": "https://schema.org/ItemListOrderDescending",
      "itemListElement": items_ld}]}
 
+# ---- direction A (user, Dec 23: "两个都用 A"): a chart that grows contour rings, latest leg only, weekly colour band ----
+import math, datetime as _dt
+ISL_COL = {"agents": "#7fb7b0", "eval": "#e2a48f", "memory": "#9cc59a", "hci": "#e7b3c3", "ai": "#a9b6e6", "inference": "#e9c784"}
+ISL_POS = {"agents": (470, 205), "eval": (805, 345), "memory": (205, 360), "hci": (455, 455), "ai": (150, 150), "inference": (735, 120)}
+A_SLOTS = [(905, 150), (640, 470), (110, 480), (320, 110), (900, 470)]
+RING_EVERY = 5
+def icol(i): return ISL_COL.get(i, "#b9c8c6")
+apos = {}
+for x in secs:
+    if x["id"] in ISL_POS: apos[x["id"]] = ISL_POS[x["id"]]
+for x in secs:
+    if x["id"] in apos: continue
+    free = [sl for sl in A_SLOTS if all((sl[0]-a)**2 + (sl[1]-b)**2 > 170**2 for a, b in apos.values())]
+    if not free: sys.exit(f"no free chart spot for island {x['id']}: add it to ISL_POS in build.py")
+    apos[x["id"]] = free[0]
+def arad(i): return 26 + 9 * math.sqrt(max(1, len(by_sec[i])))
+def blob(cx, cy, r, seed):
+    pts = []
+    for j in range(15):
+        a = j / 14 * 2 * math.pi
+        w = r * (1 + .08 * math.sin(a * 3 + seed) + .05 * math.cos(a * 5 + seed * 2))
+        pts.append(f"{cx + math.cos(a) * w:.1f} {cy + math.sin(a) * w * .62:.1f}")
+    return "M" + "L".join(pts) + "Z"
+newest = stops[-1]["items"][-1] if stops else None  # the read the boat just brought back (same order as the voyage)
+a_isles = []
+for k, x in enumerate(secs):
+    i = x["id"]; cx, cy = apos[i]; r = arad(i); n = len(by_sec[i]); rings = max(1, math.ceil(n / RING_EVERY))
+    g = [f'<ellipse cx="{cx}" cy="{cy + 9}" rx="{r * 1.12:.0f}" ry="{r * .7:.0f}" class="shoal"/>',
+         f'<path class="coast" d="{blob(cx, cy, r, k)}"/>']
+    for j in range(1, rings + 1):
+        rr = r * (1 - j / (rings + 1.6)); last = (j == rings and newest and newest["section"] == i and n % RING_EVERY == 1)
+        g.append(f'<path class="ring{" grow" if last else ""}" d="{blob(cx, cy - j * 1.6, rr, k + j * .3)}" style="fill:{icol(i)};fill-opacity:{.35 + .5 * j / rings:.2f}"/>')
+    ly = cy + r * .62 + 26
+    g.append(f'<text class="iname" x="{cx}" y="{ly:.0f}" text-anchor="middle">{E(x["name"])}</text>')
+    g.append(f'<text class="icount" x="{cx}" y="{ly + 20:.0f}" text-anchor="middle">{n} 篇 · {rings} 圈</text>')
+    a_isles.append(f'<a class="isle" id="isl-{i}" href="#/island/{i}" aria-label="{E(x["name"])}（{E(x["world"])}），{n} 篇，{rings} 圈等高线">{"".join(g)}</a>')
+def dockA(i):
+    cx, cy = apos[i]; r = arad(i); return (cx + r * .95, cy + r * .28)
+def legA(p, q):
+    (x1, y1), (x2, y2) = p, q
+    return f"M{x1:.0f} {y1:.0f}Q{(x1 + x2) / 2:.0f} {min(y1, y2) - 70:.0f} {x2:.0f} {y2:.0f}"
+recent = [o["island"] for o in stops][-5:]
+hops = [(a, b) for a, b in zip(recent, recent[1:]) if a != b]
+trail = ""
+for n_, (a, b) in enumerate(hops[:-1][-3:]):
+    op = (.18, .28, .4)[3 - len(hops[:-1][-3:]) + n_]
+    trail += f'<path class="wake" d="{legA(dockA(a), dockA(b))}" style="opacity:{op}"/>'
+if hops: trail += f'<path class="lastleg" d="{legA(dockA(hops[-1][0]), dockA(hops[-1][1]))}"/>'
+bx, by = dockA(stops[-1]["island"]) if stops else (500, 280)
+boatA = (f'<g class="boat" transform="translate({bx + 30:.0f} {by - 6:.0f}) scale(.36)">'
+         '<ellipse cx="0" cy="30" rx="150" ry="14" fill="#fff" opacity=".45"/>'
+         '<path d="M58-16V-150" stroke="#8a5a3a" stroke-width="5"/><path d="M62-146V-26L130-26Z" fill="#fffdf5"/><path d="M62-146L130-26H96Z" fill="#e6e1d4"/>'
+         '<image href="img/michi-sticker.webp" x="-124" y="-116" width="104" height="113"/>'
+         '<image href="img/koko-sticker.webp" x="-30" y="-80" width="114" height="72.5"/>'
+         '<path d="M-130-14H140L104 26H-96Z" fill="#fffdf5" stroke="#223C50" stroke-width="3" stroke-linejoin="round"/><path d="M-118 2H128L104 26H-96Z" fill="#e6e1d4"/></g>')
+flag = ""
+if newest:
+    t = f'新的一篇 · {md(newest["sharedAt"])}'; w = textw(t) * .82 + 26
+    fx = min(bx + 20, 1000 - w - 8); fy = min(by + 58, 520)  # under the boat, clear of the island to the upper right
+    flag = (f'<a class="newflag" href="#entry-{E(newest["id"])}" aria-label="新的一篇：{E(newest["title"])}">'
+            f'<rect x="{fx:.0f}" y="{fy - 20:.0f}" width="{w:.0f}" height="30" rx="10"/><text x="{fx + 13:.0f}" y="{fy:.0f}">{E(t)}</text></a>')
+waves = "".join(f'<path d="M0 {y} Q 250 {y - 6} 500 {y} T 1000 {y}"/>' for y in range(40, 560, 36))
+mapA = (f'<svg class="chart" viewBox="0 0 1000 560" role="group" aria-labelledby="map-t" aria-describedby="map-d">'
+        f'<title id="map-t">知识之海海图</title><desc id="map-d">{E(map_desc)} 每读 {RING_EVERY} 篇，岛就多长一圈等高线；船只画最近一程，前三程是越来越淡的尾迹。</desc>'
+        f'<rect width="1000" height="560" class="sky"/><g class="waves">{waves}</g>{trail}{"".join(a_isles)}{boatA}{flag}'
+        f'<text class="legend" x="24" y="540">实线是最近一程，点线是前三程的尾迹，越早越淡；每读 {RING_EVERY} 篇多长一圈</text></svg>')
+
+def wk_start(d): d = _dt.date.fromisoformat(d); return d - _dt.timedelta(days=d.weekday())
+weeks = {}
+for e in sorted(entries, key=lambda e: (e["sharedAt"], e["id"])):
+    weeks.setdefault(wk_start(e["sharedAt"]), []).append(e)
+keys = sorted(weeks, reverse=True)
+rows, older = [], {}
+for i, k in enumerate(keys):
+    if i < 8: rows.append((k, weeks[k]))
+    else: older.setdefault((k.year, k.month), []).extend(weeks[k])
+def sq(e):
+    x = sec_by[e["section"]]
+    return f'<a href="#entry-{E(e["id"])}" style="background:{icol(e["section"])}" title="{E(x["name"])} · {E(e["title"])}" aria-label="{E(x["name"])}：{E(e["title"])}"></a>'
+def wlabel(k):
+    end = k + _dt.timedelta(days=6)
+    return f'{k.month} 月 {k.day}–{end.day} 日' if end.month == k.month else f'{k.month} 月 {k.day} 日–{end.month} 月 {end.day} 日'
+band = "".join(f'<li><span class="wl">{wlabel(k)}</span><span class="sqs">{"".join(sq(e) for e in es)}</span><b>{len(es)}</b></li>' for k, es in rows)
+band += "".join(f'<li class="old"><span class="wl">{y} 年 {m} 月</span><span class="sqs">{"".join(sq(e) for e in es)}</span><b>{len(es)}</b></li>' for (y, m), es in sorted(older.items(), reverse=True))
+key = "".join(f'<span><i style="background:{icol(x["id"])}"></i>{E(x["name"])} {len(by_sec[x["id"]])}</span>' for x in sorted(secs, key=lambda x: -len(by_sec[x["id"]])))
+weeksA = f'<ol class="weeks" aria-label="按周的阅读，一格是一篇，颜色是它所在的岛">{band}</ol><p class="wkey">{key}</p>'
+
 def js(o): return json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
 rep = {
     "DEFAULT_SKIN": default_skin, "SKIN_IDS": js([t["id"] for t in themes]), "DESC": E(site["tagline"]), "OWNER": E(site["owner"]),
     "JSONLD": js(ld), "NAV": nav, "SKIN_BUTTONS": skin_buttons, "TAGLINE": E(site["tagline"]),
     "STATS": stats, "TOC": toc, "MAP_DESC": E(map_desc), "STARS": stars, "BANK": bank, "SPARKS": sparks, "ISLES": "".join(isles),
-    "CHIPS": chips, "LANES": links_svg, "LEGS": legs, "WAYPTS": waypts, "BOAT_T": boat_t, "BOAT_FLIP": boat_flip, "LOGBOOK": E(logbook), "NSTOPS": str(len(stops)), "VOYAGE": voyage, "NEXTISLES": nextisles, "LOGN": str(len(latest)), "LOG": log, "LOGNOTE": lognote, "PROJECTS": projects, "SECTIONS": "".join(sections), "LLMS": E(llms), "TOTAL": str(total), "UPDATED": E(site["updated"]),
+    "CHIPS": chips, "LANES": links_svg, "LEGS": legs, "WAYPTS": waypts, "BOAT_T": boat_t, "BOAT_FLIP": boat_flip, "LOGBOOK": E(logbook), "NSTOPS": str(len(stops)), "VOYAGE": voyage, "MAPA": mapA, "WEEKS": weeksA, "NEXTISLES": nextisles, "LOGN": str(len(latest)), "LOG": log, "LOGNOTE": lognote, "PROJECTS": projects, "SECTIONS": "".join(sections), "LLMS": E(llms), "TOTAL": str(total), "UPDATED": E(site["updated"]),
     "DATA": js(data), "DOORS": doors, "START": start_html, "TAGSPAGE": tags_html, "DIGESTS": digests_html,
     "MINISEARCH": open(os.path.join(HERE, "vendor", "minisearch.js"), encoding="utf-8").read(),
 }

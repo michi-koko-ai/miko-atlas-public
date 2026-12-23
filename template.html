@@ -21,10 +21,11 @@
    LAYOUT: sky header and title, full-bleed map, sea band for the log, white chapters per island, sea band for agents. Data layer is the same for every skin. */
 :root{color-scheme:light dark}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-html[data-skin=sea]{--bg:light-dark(#fffaf3,#0d1828);--ink:light-dark(#3d2f2a,#f1ebe4);--muted:light-dark(#76625a,#b9aea6);--line:light-dark(#efdfd2,#2c3a50);--panel:light-dark(#fff,#16243a);--accent:light-dark(#c4564a,#ff8f80);
- --sky-a:light-dark(#9fd4f2,#0f1d3d);--sky-b:light-dark(#fde8d8,#3a4f7a);--sea-a:light-dark(#a6e0e3,#1d5f80);--sea-b:light-dark(#5fadcc,#0d3552);--deep:light-dark(#2e6b8f,#081f35);--on-deep:#f2f8ff;
- --cloud:light-dark(#fff,#c4d2e8);--cloud-sh:light-dark(#f7dfe4,#7b8fb0);--top-bg:light-dark(#fbf1e6,#0f1d3d);--top-ink:light-dark(#4a3530,#f1ebe4);--hero-bg:light-dark(#fbf1e6,#0f1d3d);--hero-ink:light-dark(#3d2f2a,#f1ebe4);
- --fh:"Noto Sans SC",system-ui,sans-serif;--fb:"Noto Sans SC",system-ui,sans-serif;--logo:"Mochiy Pop One","Noto Sans SC",sans-serif;--r:18px;--hw:900}
+html[data-skin=sea]{--bg:light-dark(#EEF8FA,#0f2230);--ink:light-dark(#223C50,#e9f2f2);--muted:light-dark(#405C70,#a9c0c8);--line:light-dark(#C8DBD8,#2b4a56);--panel:light-dark(#FFFDF5,#152c3c);--accent:light-dark(#58878A,#8fc3c4);
+ --tint:light-dark(#D5E9E3,#1c3a44);--hl:light-dark(#FAE8BE,#5c4a1c);--sand:light-dark(#f6ecd2,#3b3826);--sea:light-dark(#cfe9ef,#12303f);
+ --sky-a:var(--bg);--sky-b:var(--sea);--sea-a:var(--sea);--sea-b:var(--sea);--deep:light-dark(#D5E9E3,#152c3c);--on-deep:var(--ink);
+ --cloud:var(--panel);--cloud-sh:var(--line);--top-bg:var(--panel);--top-ink:var(--ink);--hero-bg:var(--bg);--hero-ink:var(--ink);
+ --fh:"Noto Sans SC",system-ui,sans-serif;--fb:"Noto Sans SC",system-ui,sans-serif;--logo:"Mochiy Pop One","Noto Sans SC",sans-serif;--r:16px;--hw:900}
 html[data-skin=mini]{--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#111,#ece8e2);--muted:light-dark(#57524c,#a8a199);--line:light-dark(#111,#4a453f);--panel:light-dark(#fff,#211e1b);--accent:light-dark(#c8371e,#e5553a);
  --deep:var(--bg);--on-deep:var(--ink);--top-bg:var(--bg);--top-ink:var(--ink);--hero-bg:var(--bg);--hero-ink:var(--ink);
  --fh:"Schibsted Grotesk","Noto Sans SC",system-ui,sans-serif;--fb:"Schibsted Grotesk","Noto Sans SC",system-ui,sans-serif;--logo:var(--fh);--r:2px;--hw:800}
@@ -100,6 +101,37 @@ html[data-skin=mini] .stats b{font-weight:800}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .night{display:inline}:root:not([data-theme=light]) .day{display:none}
  :root:not([data-theme=light]) .map .lift,:root:not([data-theme=light]) .emb,:root:not([data-theme=light]) .boat{filter:brightness(.82) saturate(.9)}}
 
+/* direction A: chart that grows contour rings, latest leg, weekly band */
+html[data-skin=sea] h1{font-size:clamp(48px,7vw,88px);color:var(--ink);text-shadow:0 4px 0 var(--hl)}
+html[data-skin=sea] .intro{grid-template-columns:minmax(0,1fr);padding-block:16px 20px}
+html[data-skin=sea] .mapwrap{background:var(--sea)}
+.chart{display:block;width:100%;min-width:720px;max-width:1240px;height:auto;margin:0 auto}
+.chart .sky{fill:var(--sea)}
+.chart .waves path{fill:none;stroke:var(--line);stroke-width:1;opacity:.55}
+.chart .shoal{fill:var(--bg);opacity:.7}
+.chart .coast{fill:var(--sand);stroke:var(--line);stroke-width:1.5}
+.chart .ring{stroke:var(--panel);stroke-width:1}
+.chart .iname{font:700 17px var(--fh);fill:var(--ink)}
+.chart .icount{font:400 13px var(--fb);fill:var(--muted)}
+.chart .isle{cursor:pointer}.chart .isle:focus{outline:none}
+.chart .isle:hover .coast,.chart .isle:focus-visible .coast{stroke:var(--ink);stroke-width:3}
+.chart .wake{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-dasharray:2 8;stroke-linecap:round}
+.chart .lastleg{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round}
+.chart .newflag rect{fill:var(--hl)}.chart .newflag text{font:700 14px var(--fb);fill:var(--ink)}
+.chart .legend{font:400 13px var(--fb);fill:var(--muted)}
+.chart .grow{transform-box:fill-box;transform-origin:center;animation:grow 1.6s ease-out .3s both}
+@keyframes grow{from{transform:scale(.4);opacity:0}}
+@media(prefers-reduced-motion:reduce){.chart .grow{animation:none}}
+.weeks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.weeks li{display:grid;grid-template-columns:9.5em minmax(0,1fr) 2.5em;gap:12px;align-items:center;font-size:14px}
+.weeks .sqs{display:flex;flex-wrap:wrap;gap:4px}
+.weeks .sqs a{display:block;width:16px;height:16px;border-radius:4px}
+.weeks .sqs a:hover,.weeks .sqs a:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.weeks b{text-align:right;font-weight:700}
+.weeks .old .wl{color:var(--muted)}
+.wkey{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:13px;color:var(--muted)}
+.wkey i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+html[data-skin=sea] .seaband{background:var(--panel);color:var(--ink)}
 /* knowledge lanes, voyage trail, logbook */
 .map .lane{fill:none;stroke:#fff;stroke-opacity:.75;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:2 11}
 .map .leg{fill:none;stroke:#fff3c4;stroke-width:5;stroke-linecap:round;stroke-opacity:.95;stroke-dasharray:14 9}
@@ -425,64 +457,22 @@ html[data-skin=mini] footer .wrap{border-top:2px solid var(--ink)}
   <div>
    <h1 id="h-title">Miko<span class="dot mini-only">.</span><span class="sub sea-only">知识之海</span></h1>
    <p class="tagline">{{TAGLINE}}</p>
-   <ul class="stats">{{STATS}}</ul>
+   <ul class="stats mini-only">{{STATS}}</ul>
    <div class="herogo"><a href="#/start">10 分钟导览</a><a href="#/questions">按问题找</a><a href="#/tags">按标签</a>
     <label class="search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input class="qin" type="search" placeholder="搜索：中文、英文都行，拼错也能找到" aria-label="搜索全部内容" autocomplete="off"></label></div>
   </div>
-  <div class="guidesay sea-only" aria-hidden="true">
-   <p class="bubble">每座岛是一类知识，航线把相关的岛连起来。今天去哪座？</p>
-   <img src="img/koko-sticker.webp" width="360" height="229" alt="">
-  </div>
   <div class="mini-only"><table class="toc"><thead><tr><th>知识岛</th><th class="num">条数</th><th>相连</th></tr></thead><tbody>{{TOC}}</tbody></table></div>
  </div>
- <div class="mapwrap sea-only" id="mapwrap">
-  <svg class="map" viewBox="0 0 1200 720" role="group" aria-labelledby="map-t" aria-describedby="map-d">
-   <title id="map-t">知识之海地图</title>
-   <desc id="map-d">{{MAP_DESC}}</desc>
-   <defs>
-    <linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky-a)"/><stop offset="1" style="stop-color:var(--sky-b)"/></linearGradient>
-    <linearGradient id="gsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sea-a)"/><stop offset="1" style="stop-color:var(--sea-b)"/></linearGradient>
-    <mask id="moon"><circle r="40" fill="#fff"/><circle cx="16" cy="-12" r="36" fill="#000"/></mask>
-   </defs>
-   <rect width="1200" height="431" fill="url(#gsky)"/>
-   <g class="day"><circle cx="985" cy="140" r="165" fill="#fff" opacity=".12"/><circle cx="985" cy="140" r="96" fill="#fff" opacity=".22"/><circle cx="985" cy="140" r="52" fill="#fff8dc"/></g>
-   <g class="night">{{STARS}}<g transform="translate(985 140)"><circle r="40" fill="#f4f1de" mask="url(#moon)"/></g></g>
-   <g class="drift"><use href="#cloud" x="-40" y="34" width="380" height="177"/><use href="#cloud" x="190" y="168" width="170" height="80"/></g>
-   <use href="#cloud" x="800" y="196" width="320" height="150"/>
-   <use href="#cloud" x="400" y="276" width="290" height="135"/>
-   {{BANK}}
-   <rect y="430" width="1200" height="290" fill="url(#gsea)"/>
-   <rect y="429" width="1200" height="3" fill="#fff" opacity=".55"/>
-   <g class="day" fill="#fff" opacity=".35"><rect x="966" y="440" width="38" height="4" rx="2"/><rect x="950" y="456" width="70" height="4" rx="2"/><rect x="972" y="474" width="26" height="4" rx="2"/><rect x="940" y="494" width="90" height="4" rx="2"/></g>
-   {{SPARKS}}
-   <g class="lanes">{{LANES}}</g>
-   <g class="legs">{{LEGS}}</g>
-   {{ISLES}}
-   <g class="wps">{{WAYPTS}}</g>
-   <g class="boat" id="boat" transform="{{BOAT_T}}"><g id="boatflip" transform="{{BOAT_FLIP}}">
-    <ellipse cx="0" cy="30" rx="150" ry="14" fill="#fff" opacity=".35"/>
-    <path d="M58-16V-150" stroke="#8a5a3a" stroke-width="5"/><path d="M62-146V-26L130-26Z" fill="#fffdf8"/><path d="M62-146L130-26H96Z" fill="#e6e1d4"/>
-    <path d="M58-150L82-142L58-134Z" fill="#e8493a"/>
-    <image href="img/michi-sticker.webp" x="-124" y="-116" width="104" height="113"/>
-    <image href="img/koko-sticker.webp" x="-30" y="-80" width="114" height="72.5"/>
-    <path d="M-130-14H140L104 26H-96Z" fill="#fffdf8" stroke="#6b4a3a" stroke-width="2.4" stroke-linejoin="round"/><path d="M-118 2H128L104 26H-96Z" fill="#e6e1d4"/>
-    <path d="M-60-14L-40 26M40-14L20 26" stroke="#d8d1c0" stroke-width="2"/>
-   </g></g>
-   <g class="logbook" transform="translate(24 24)"><rect width="300" height="66" rx="12"/><text x="18" y="27" class="lb1">航海日志 · 共 {{NSTOPS}} 站</text><text x="18" y="52" class="lb2" id="lbnow">现在：{{LOGBOOK}}</text></g>
-  </svg>
- </div>
+ <div class="mapwrap sea-only" id="mapwrap">{{MAPA}}</div>
 </section>
 
 <section class="seaband" id="log" aria-labelledby="h-log"><div class="wrap">
  <p class="hint sea-only">地图可以左右滑动。</p>
- <ul class="chips sea-only" aria-label="岛屿">{{CHIPS}}</ul>
  <div class="band" style="padding-bottom:clamp(40px,5vw,64px)">
   <div class="sea-only voyage">
-   <div class="loghead"><h2 id="h-log">航海日志</h2>
-    <div class="vctl"><button type="button" id="vprev">上一站</button><button type="button" id="vplay">从头航行</button><button type="button" id="vnext">下一站</button></div></div>
-   <p class="note" style="margin:0 0 16px">按分享的时间排：每天登上的每座岛算一站。新的分享会让船继续往前开。</p>
-   <ol class="stops" id="stops">{{VOYAGE}}</ol>
-   {{NEXTISLES}}
+   <div class="loghead"><h2 id="h-log">航海日志</h2></div>
+   <p class="note" style="margin:0 0 14px">一格是一篇，颜色是它所在的岛。最近 8 周一周一行，更早的按月合并。</p>
+   {{WEEKS}}
   </div>
   <div class="loghead" style="margin-top:clamp(28px,4vw,48px)"><h2><span class="sea-only">最近带回的东西</span><span class="mini-only" id="h-log-mini">最近更新</span></h2><p class="small" style="opacity:.85">最新加入的 {{LOGN}} 条</p></div>
   <ol class="log">{{LOG}}</ol>
@@ -650,48 +640,6 @@ cb.addEventListener('click',async()=>{
  catch(e){cb.textContent='复制没成功，可以手动选中'}
  setTimeout(()=>{cb.textContent='复制 llms.txt'},2200);
 });
-// voyage: the boat sails the trail stop by stop
-const legs=[...document.querySelectorAll('.map .leg')],wps=[...document.querySelectorAll('.map .wp')];
-const boat=document.getElementById('boat'),flipG=document.getElementById('boatflip'),lb=document.getElementById('lbnow');
-const stopEls=[...document.querySelectorAll('#stops .stop')];
-const bP=document.getElementById('vprev'),bN=document.getElementById('vnext'),bPlay=document.getElementById('vplay');
-const N=legs.length,still=matchMedia('(prefers-reduced-motion: reduce)');
-let cur=N,busy=false,run=0;
-function nameOf(i){const li=stopEls[i];if(!li)return'';const h=li.querySelector('h3');const a=h.querySelector('a');return a?a.textContent:h.textContent}
-function place(x,y,dx){boat.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`);if(dx)flipG.setAttribute('transform',dx<0?'scale(-.62 .62)':'scale(.62)');follow(x)}
-function follow(x){if(wrap&&wrap.scrollWidth>wrap.clientWidth){const r=wrap.scrollWidth/1200;wrap.scrollLeft=Math.max(0,x*r-wrap.clientWidth/2)}}
-function setNow(i){cur=i;
- legs.forEach((l,k)=>l.classList.toggle('ahead',k>=i));
- wps.forEach((w,k)=>w.classList.toggle('now',k===i));
- stopEls.forEach((s,k)=>{s.classList.toggle('now',k===i);if(k===i)s.setAttribute('aria-current','step');else s.removeAttribute('aria-current')});
- lb.textContent='现在：'+(i?`第 ${i} 站 · ${nameOf(i)}`:nameOf(0));
- bP.disabled=i<=0;bN.disabled=i>=N;
-}
-function jump(i){const w=wps[i];place(+w.dataset.x,+w.dataset.y,i?(+w.dataset.x-+wps[i-1].dataset.x):0);setNow(i)}
-function sailLeg(k,back,token){return new Promise(res=>{
- const path=legs[k],len=path.getTotalLength(),t0=performance.now(),dur=Math.min(2200,700+len*2.2);
- let px=null;
- if(back)path.classList.add('ahead');else path.classList.remove('ahead');
- function step(now){if(token!==run)return res(false);
-  let t=Math.min(1,(now-t0)/dur);const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
-  const p=path.getPointAtLength((back?1-e:e)*len);
-  place(p.x,p.y+Math.sin(now/180)*1.5,px===null?0:p.x-px);px=p.x;
-  if(t<1)requestAnimationFrame(step);else res(true)}
- requestAnimationFrame(step)})}
-async function sail(to){
- if(to<0||to>N||to===cur)return;
- const token=++run;
- if(still.matches){jump(to);return}
- while(cur!==to){const back=to<cur,k=back?cur-1:cur;
-  const ok=await sailLeg(k,back,token);if(!ok)return;setNow(back?cur-1:cur+1)}
- jump(to);
-}
-if(N>=0&&wps.length){jump(N);
- bP.addEventListener('click',()=>sail(cur-1));bN.addEventListener('click',()=>sail(cur+1));
- bPlay.addEventListener('click',async()=>{const token=++run;jump(0);await new Promise(r=>setTimeout(r,400));if(token===run){run--;await sail(N)}});
- document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{
-  (wrap||document.body).scrollIntoView({behavior:still.matches?'auto':'smooth',block:'start'});sail(+b.dataset.go)}));
-}
 }
 </script>
 </body>
