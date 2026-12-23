@@ -7,7 +7,7 @@ Miko 的知识之海：一张由知识岛组成的个人航海图，也是一个
 <!-- MAP:START -->
 ## 总览图
 
-95 条记录，6 座岛，更新于 2026-12-23。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
+96 条记录，6 座岛，更新于 2026-12-23。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
 **一图** 是一图读懂长图，**页面** 是精读页面，**记录** 是条目数据。标题链接到原文。
 
 > 网站：https://michi-koko-ai.github.io/miko-atlas-public/ 。**页面** 是 GitHub Pages 上的精读页面，**源文件** 是这个仓库里的同一个文件。原文配图和中文全译不在公开版里，请看原文链接。
@@ -17,7 +17,7 @@ flowchart LR
   ai["AI<br/>AI 星空岛 · 7 条"]
   inference["AI 推理<br/>推理齿轮工坊 · 6 条"]
   agents["AI Agents<br/>智能体浮空岛 · 42 条"]
-  memory["记忆与上下文<br/>记忆书林 · 11 条"]
+  memory["记忆与上下文<br/>记忆书林 · 12 条"]
   eval["评测与安全<br/>评测灯塔 · 17 条"]
   hci["人机交互<br/>人机集市 · 12 条"]
   inference --- ai
@@ -106,10 +106,11 @@ flowchart LR
 - 09-29 [LLM Multi-Agent Systems: Challenges and Open Problems](https://arxiv.org/pdf/2402.03578) · [记录](content/entries/2025/09/2025-09-29-mas-challenges.json)
 
 <a id="memory-岛"></a>
-### 记忆与上下文 · 记忆书林（11 条）
+### 记忆与上下文 · 记忆书林（12 条）
 
 智能体怎么记住事情：对话存储、上下文的选择、压缩和传递。
 
+- 12-23 [Agent Memory 精读：智能体该先整理记忆，还是等问题来了再查？](https://hatchery.build/blog/generating-retrieval-algorithms-at-test-time) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-23-agent-memory-bitter-lesson/) · [源文件](content/pages/2026-12-23-agent-memory-bitter-lesson/index.html) · [记录](content/entries/2026/12/2026-12-23-agent-memory-bitter-lesson.json)
 - 12-19 [Agent 记忆深度解读：从对话缓冲到“做梦”](https://claude.ai/artifact/99u8MooAzPnCmUt7ReZje5) · [记录](content/entries/2026/12/2026-12-19-agent-memory-deep-research.json)
 - 12-18 [Agent Memory：从记住，到学会](https://www.anthropic.com/research/components-of-agent-memory) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-18-agent-memory-field-guide/) · [源文件](content/pages/2026-12-18-agent-memory-field-guide/index.html) · [记录](content/entries/2026/12/2026-12-18-agent-memory-field-guide.json)
 - 12-16 [ok,这是我关于上下文压缩所知道的一切](https://x.com/chengyongru/status/2133118826011357482) · [一图](content/pages/2026-12-16-context-compaction/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-16-context-compaction/) · [源文件](content/pages/2026-12-16-context-compaction/index.html) · [记录](content/entries/2026/12/2026-12-16-context-compaction.json)
