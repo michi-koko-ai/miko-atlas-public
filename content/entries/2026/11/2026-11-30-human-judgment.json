@@ -1,0 +1,18 @@
+{
+  "id": "2026-11-30-human-judgment",
+  "section": "hci",
+  "act": "read",
+  "type": "note",
+  "title": "Agent 做事，人怎么把关？",
+  "url": "https://x.com/addyosmani/status/2117512471930167377",
+  "source": "Addy Osmani",
+  "summary": "把操作交给智能体之后，人仍要知道哪些证据足以支持结论，哪些决定必须保留给有责任的人。",
+  "insights": [
+    "一份自洽的解释容易让人忽略替代方案。把会改变决定的反例写在验收标准里，可以让复核更具体。"
+  ],
+  "tags": [
+    "human-in-the-loop"
+  ],
+  "sharedAt": "2026-11-30",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-11-30-human-judgment.html"
+}

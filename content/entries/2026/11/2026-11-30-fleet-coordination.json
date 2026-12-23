@@ -1,0 +1,18 @@
+{
+  "id": "2026-11-30-fleet-coordination",
+  "section": "agents",
+  "act": "read",
+  "type": "note",
+  "title": "千个 Agent 怎样协作又不失控？",
+  "url": "https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/",
+  "source": "Anthropic · Fable 5.2",
+  "summary": "规模化协作需要拆开执行、共享状态和验收。复现已有数学证明的结果，也要和发现新证明区分开。",
+  "insights": [
+    "集中派工让全局优先级清晰，主动领取更适合任务耗时不均的队列。两种方式都要处理重复劳动和过期结果。"
+  ],
+  "tags": [
+    "multi-agent"
+  ],
+  "sharedAt": "2026-11-30",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-11-30-fleet-coordination.html"
+}

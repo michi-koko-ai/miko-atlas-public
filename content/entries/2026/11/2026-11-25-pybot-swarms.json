@@ -1,0 +1,18 @@
+{
+  "id": "2026-11-25-pybot-swarms",
+  "section": "agents",
+  "act": "read",
+  "type": "note",
+  "title": "千个工作者怎样共享进度？",
+  "url": "https://huggingface.co/spaces/HuggingFaceSwarms/scaling-swarms",
+  "source": "Hugging Face · PyBot",
+  "summary": "长任务需要一种能让后来者接手的进度表示。共享产物、检查点和评价标准，比把全部聊天广播给所有人更容易复查。",
+  "insights": [
+    "检查点可以减少重复探索，也可能把错误带给后续工作者。接受新状态前要检查它是否真的优于当前版本。"
+  ],
+  "tags": [
+    "multi-agent"
+  ],
+  "sharedAt": "2026-11-25",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-11-25-pybot-swarms.html"
+}

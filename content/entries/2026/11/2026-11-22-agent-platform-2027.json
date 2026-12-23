@@ -1,0 +1,18 @@
+{
+  "id": "2026-11-22-agent-platform-2027",
+  "section": "agents",
+  "act": "read",
+  "type": "note",
+  "title": "2027 年的 Agent 平台会长什么样？",
+  "url": "https://x.com/john_ssuh/status/2124336124172935336",
+  "source": "John Suh",
+  "summary": "这是一组产品预测。若任务能跨会话持续存在，运行环境、权限、收件箱和工作流就需要共同指向同一份任务状态。",
+  "insights": [
+    "聊天擅长澄清意图，收件箱便于集中处理待决事项。平台是否有用，要看跨入口切换后能否保持一致。"
+  ],
+  "tags": [
+    "agent-architecture"
+  ],
+  "sharedAt": "2026-11-22",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-11-22-agent-platform-2027.html"
+}
