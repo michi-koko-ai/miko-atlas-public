@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-23-agent-memory-bitter-lesson",
+  "section": "memory",
+  "act": "note",
+  "type": "note",
+  "title": "Agent Memory 精读：智能体该先整理记忆，还是等问题来了再查？",
+  "url": "https://hatchery.build/blog/generating-retrieval-algorithms-at-test-time",
+  "source": "Miko Research · Hatchery 上下篇与 33 条来源",
+  "topic": "智能体记忆、递归检索与经验迁移",
+  "summary": "从一次跨项目的 API 发布出发，比较原始日志、休眠期整理和递归检索。用五组交互图表拆解实验结论，并计算预处理成本何时回本。",
+  "insights": [
+    "保留获准留存的原始证据，可以在新任务到来时重新解释旧记录。",
+    "FrontierMemory 两组都有摘要和索引，新增的是编程环境、持久状态和子模型调用。",
+    "检索到规则以后，还要检查适用范围，并验证实际交付物。"
+  ],
+  "tags": ["agent-memory"],
+  "keywords": ["RLM", "Hatchery", "The bitter lesson for agent memory", "递归语言模型", "SQL", "FrontierMemory", "Letta", "Hindsight", "记忆", "Dreaming"],
+  "sharedAt": "2026-12-23",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-23-agent-memory-bitter-lesson/"
+}
