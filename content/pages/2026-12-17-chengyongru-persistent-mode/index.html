@@ -55,7 +55,11 @@ footer a{color:var(--ink)}
 @media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-</head>
+<style>
+section,section p,section li,section a,section code,footer,header{overflow-wrap:anywhere}
+section pre{box-sizing:border-box;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;overflow-x:auto;font-size:clamp(13px,2.8vw,15px);line-height:1.65;tab-size:2;background:var(--pale,#f5f3ee);border-radius:12px;padding:14px}
+@media(max-width:640px){nav.toc{flex-wrap:wrap}section code{white-space:pre-wrap}section table{max-width:100%}}
+</style></head>
 <body>
 <div class="wrap">
 <header id="top">
