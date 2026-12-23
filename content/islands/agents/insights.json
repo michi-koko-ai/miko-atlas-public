@@ -119,5 +119,17 @@
       "2026-12-19-ndrezn-persistent-agent-patterns",
       "2026-12-10-notification-budget"
     ]
+  },
+  {
+    "date": "2026-12-23",
+    "text": "主动 agent 在企业里的落地形态更清楚了：先把 Slack 等原始信号 ETL 进自己的仓库，由离线 agent 压成每个客户一条带溯源的事件时间线，下游的评估和报告 agent 只读这层，给人的只有最少的待办；主动程度随信任从聊天、定时到事件驱动逐级放开。目前只有 Baseten 的自家实践描述，没有效果数字。",
+    "confidence": "试探",
+    "status": "被加强",
+    "evidence": [
+      "2026-12-23-thealexker-baseten-internal-agents",
+      "2026-12-22-123dghas-resident-agent",
+      "2026-12-13-proactive-agent-platform",
+      "2026-12-10-notification-budget"
+    ]
   }
 ]

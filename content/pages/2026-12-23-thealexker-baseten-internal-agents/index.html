@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 Baseten 怎样打造内部 agent</title>
+<meta name="claude:search" content="一张长图概括 Alex Ker（@thealexker，Baseten）的 X 长文《How we build (and build for) internal agents at Baseten》：token 节食与注意力瓶颈、信任越高越主动（聊天、定时、事件驱动）、自建数据管道和 BigQuery 事实源、Data Agents 把 Slack 和 incident.io 压成客户事件时间线、报告 agent 和评估 agent、倒金字塔和溯源、共用 API 而人和 agent 分开界面、最少可执行待办、最小权限和 MCP 网关、把提示词和评测当产品（黄金样例、二值评测、回归测试），以及对主动智能体、agent 记忆和多智能体研究的启发和存疑。点图上每一块跳到下方细节和原图。类似信息图、一页纸总结、cheat sheet。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>我们如何在 Baseten 打造（并为之打造）内部 agent</h1>
+  <p>Alex Ker（@thealexker，Baseten） · X 长文 · 2026-12-22 · <a href="https://x.com/thealexker/status/2135443180569158139">X 原文</a> · 中文全文翻译</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="7932" alt="一图读懂：Baseten 的内部 agent。依次是一句话结论和三条经验；信任越高越主动的三级台阶；从数据源到报告的管道；几个关键数字；倒金字塔和溯源；共用 API、人和 agent 分开界面；呈现要少、权限要小；提示词和评测的闭环；对我们研究的启发和存疑；最后是怎么用到主动智能体研究。">
+  <a href="#core" style="left:5.56%;top:8.62%;width:88.89%;height:8.16%"><span>core</span></a>
+  <a href="#trust" style="left:5.56%;top:17.69%;width:88.89%;height:7.92%"><span>trust</span></a>
+  <a href="#pipe" style="left:5.56%;top:26.52%;width:88.89%;height:10.37%"><span>pipe</span></a>
+  <a href="#nums" style="left:5.56%;top:37.80%;width:88.89%;height:4.94%"><span>nums</span></a>
+  <a href="#pyramid" style="left:5.56%;top:43.65%;width:88.89%;height:7.92%"><span>pyramid</span></a>
+  <a href="#api" style="left:5.56%;top:52.47%;width:88.89%;height:15.29%"><span>api</span></a>
+  <a href="#less" style="left:5.56%;top:68.67%;width:43.52%;height:7.11%"><span>less</span></a>
+  <a href="#sec" style="left:50.93%;top:68.67%;width:43.52%;height:7.11%"><span>sec</span></a>
+  <a href="#evals" style="left:5.56%;top:76.69%;width:88.89%;height:7.07%"><span>evals</span></a>
+  <a href="#learn" style="left:5.56%;top:84.67%;width:43.52%;height:6.98%"><span>learn</span></a>
+  <a href="#doubt" style="left:50.93%;top:84.67%;width:43.52%;height:6.98%"><span>doubt</span></a>
+  <a href="#use" style="left:5.56%;top:92.56%;width:88.89%;height:4.03%"><span>use</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#trust">2 信任阶梯</a><a href="#pipe">3 数据管道</a><a href="#nums">4 为什么自建仓库</a><a href="#pyramid">5 倒金字塔</a><a href="#api">6 共用 API</a><a href="#less">7 少即是多</a><a href="#sec">8 权限</a><a href="#evals">9 提示词与评测</a><a href="#learn">10 启发</a><a href="#doubt">11 存疑</a><a href="#use">用法</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>一句话：给人的是信息密度，不是 token</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><ul><li><b>token 节食：</b>用 agent 时，人的注意力被大量不适合人处理的 token 淹没。写代码这件事已经先遇到了：瓶颈从「生成代码」变成「验证代码」，所以大家在搭 agent 编排系统。</li><li><b>depot：</b>作者之前提过的「集散站」，一个给提醒降噪、把注意力引到最需要处的界面。文中还引了 Thariq 的话：软件工厂是暂时问题，更有意思的是怎样造一个人和 agent 能协作的工作空间。</li><li><b>非工程岗位也要 agent 工厂：</b>Baseten 给销售和前线部署工程（FDE）团队做了一个内部产品，<b>既使用 agent，也被设计成给 agent 使用</b>，用来跟进项目、呈现遥测、界定新功能。目标是「事件驱动、主动、信息密度最高」。</li></ul><div class="mine"><b>Miko 解读：</b>这是一篇公司实践分享（作者在 Baseten），系列的第一篇。它的价值不在新概念，而在把「主动 agent」落成了一条可照抄的工程路径：数据仓库 → 时间线 → 下游 agent → 最少待办。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="trust">
+  <h2><span class="n">2</span>信任越高，越主动</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>这张图把「主动程度」画成了信任的函数，而不是能力的函数。对产品设计很实用：同一个 agent 可以先以定时报告的形式上线，等用户习惯并信任它的判断后，再开放事件驱动的打扰权。注意正文其实主要讲的是第二级（定时 agent + 时间线），第三级怎么触发、怎么控噪没有展开，作者说会在后续文章里讲。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="pipe">
+  <h2><span class="n">3</span>经验 1：先自建数据管道，自己掌握事实来源</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><ul><li><b>问题：</b>AE、解决方案架构师、FDE 要跟进客户账户里的一切，在 Slack、Notion 里读一整天，只挖出几条可行动信息，还得自己排优先级，困在被动模式里。</li><li><b>做法：</b>先用传统数据管道把信息导进 BigQuery；第一类 agent 叫 <b>Data Agents</b>，把 Slack 和 incident.io 的非结构化信息提炼成<b>每个客户一条结构化的有意义事件时间线</b>。</li><li><b>通用规律：</b>非结构化数据总需要一个上游 agent 充实信息、存进中间层，供下游 agent 用。作者把它对应到 LangChain 说的 Knowledge Factory，以及 Mintlify Elo 的事件驱动做法。</li></ul><div class="mine"><b>Miko 解读：</b>这就是「先整理，再行动」的两段式。和我们读过的 sleep-time compute、agent memory dreaming 是同一个思路：把昂贵的理解工作挪到离线、做一次，让在线的 agent 只读整理好的结果。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="nums">
+  <h2><span class="n">4</span>为什么不直接调 MCP：仓库的三个理由</h2>
+  <ul><li><b>可靠性：</b>MCP 背后的 API 会故障、会限流。Slack API 多数方法每分钟 20 或 50 次，agent 拉一个繁忙频道的完整历史就会撞线。你受制于别人定的约束。答案是老办法：ETL 进自己的仓库，掌握事实来源。</li><li><b>检索：</b>agent 不再受限于某个 API 开放的方法，可以用精确 SQL 和 embedding 语义搜索，按你定义的形式取数。维护好数据源之间的映射后，agent 能直接参照现成 schema 组合新产物，不用运行时现推。</li><li><b>经济：</b>原始数据足以撑爆上下文很多次；就算窗口变大，在成千上万次运行里重复同样的分析也不划算。共享时间线让 Data Agents 一次性做掉大部分工作，后续查询直接复用。</li></ul><div class="mine"><b>Miko 解读：</b>「每分钟 20–50 次」是文中唯一的硬数字，来自 Slack 官方限流档位；其余都是定性判断，没有给出省了多少成本或时间。「1 次」和「N 倍窗口」是我们对原文论点的归纳，不是原文数字。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="pyramid">
+  <h2><span class="n">5</span>倒金字塔：一层层浓缩，每层可溯源</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><ul><li><b>两类下游 agent：</b>Reporting Agents 定期给没空看细节的利益相关方发高层报告；Evaluation Agents 给账户打分，通知 AE 和 FDE 哪些具体事项要关注。</li><li><b>构建和使用方向相反：</b>智能是沿漏斗往下一层层压出来的，但使用时是从顶上的结论往下深挖。作者发现，给人的上下文窗口和给 agent 的上下文窗口，好内容的形态很像：先有高层理解，再按需看细节。</li><li><b>溯源是信任的前提：</b>人用 agent 给的信息时，必须能追回原始消息或事件。没有依据，长推理链里出错就找不到，用户就不再信 agent。追踪记录也用来改 harness，比如往系统提示词里补指导。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="api">
+  <h2><span class="n">6</span>经验 2：一套 API，人和 agent 各用各的界面</h2>
+  <ul><li><b>统一 API：</b>为了让下游 agent 从仓库精确可靠地取数，<b>每一次调用都走 API</b>，保证标准化和一致性。agent 从 API 一致性里得到的好处，和人类开发者一样。</li><li><b>两种界面：</b>有人喜欢图形化的 Web 应用看数据；有人想自己掌控，用自己的 agent 和 harness（文中点名 Pi、Deep Agents）直接查数据源、生成自己的产物。两种都支持：CLI 或预设的 Web 界面。</li><li><b>身份与权限：</b>每个 agent 要有独立身份和明确的最小权限。除了安全，MCP 和工具本身也会推高成本和延迟，所以始终只给最小的一组，需要时再加。他们用 MCP 网关 Runlayer 做按团队的管控。</li></ul><div class="mine"><b>Miko 解读：</b>图里 ①–⑤ 是我们按文意画的数据流（MCP 网关在原文里管的是工具和权限，这里画成 agent 通往工具的一道门），⑥ 溯源是文中强调的回路。「按需加工具」这一句原文链接到 Baseten 的一篇 deferred tool loading 博客（我们没读），和动态加载 MCP 工具是同一个方向。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="less">
+  <h2><span class="n">7</span>呈现：越少越好</h2>
+  <div class="quote">It turns out to be remarkably easy to build a system that saves someone hours of work but hands them an hour of reading to make sense of what happened.</div><ul><li>token 生成和渲染都便宜，所以很容易做出好几页的报告。作者主张只给<b>最少的一组可执行待办和指标</b>，告诉团队时间该花在哪。</li><li>统一的内部 Agents 看板减少了在应用间切换上下文和收集信息的时间。经验法则：朝<b>对你的团队而言</b>信噪比最高的界面去做。</li><li>怎么找到它：仔细观察日常工作，或者推选团队里最积极用 agent 的人，让他们先搭能变成简单 agent 的工作流。</li></ul><div class="mine"><b>Miko 解读：</b>这句引文是全文最值得记的一句，和我们研究简报的结论一致：主动 agent 难的不是发现，而是克制。可以把「省下的时间 − 让人读的时间」直接当成评估主动 agent 的指标（这是我们的推断，原文没这么量化）。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="sec">
+  <h2><span class="n">8</span>身份与权限</h2>
+  <div class="box">原文要点：给 agent <b>独立身份</b>和<b>明确的最小权限</b>；工具越少越安全，也越省钱、越快；默认最小集合，需要时再加；用 MCP 网关（Runlayer）维持按团队的控制。</div><div class="mine"><b>Miko 解读：</b>文中没讲身份怎么发、权限怎么审计、出了越权怎么发现。和我们读过的 bwrap 沙箱、workload identity 那几篇放在一起看，这里只给了原则，没给机制。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="evals">
+  <h2><span class="n">9</span>经验 3：把提示词和评测当作产品</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><ul><li><b>盘点所有下指令的地方：</b>系统和用户提示词、skill 文件、工具描述，甚至结构化输出里每个字段的描述。</li><li><b>逐字审：</b>写普通软件时我们靠测试、类型检查、自动审查，不用读每一行；但负责重要业务的 agent，面向 agent 的文本编码了公司独有的判断，没有系统能替你验证，所以<b>每次改动的每个字都要亲自读</b>。</li><li><b>先亲手做 agent 的活：</b>写 5–10 个「黄金样例」，或从历史里挑处理得特别好的案例，用它们倒推 agent 需要的上下文、工具和判断。</li><li><b>评测是最大杠杆：</b>持续增长的用例集来自真实使用、边界情况和团队反馈；把复杂行为拆成<b>答案二值</b>的简单用例，用程序或 LLM 评判；更新时跑回归，确保改了想改的、保住已依赖的。作者说后续会专门写一篇。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="learn">
+  <h2><span class="n">10</span>对我们研究的启发（推断）</h2>
+  <div class="tn">以下是 Miko 的推断，不是原文结论。</div><ul><li><b>主动智能体：主动权分级解锁。</b>把图 1 的三级（聊天 → 定时 → 事件驱动）当成产品状态机：同一类提醒先以定时摘要上线，用采纳率和推翻率决定什么时候升级成事件驱动的即时打扰。</li><li><b>agent 记忆：事件时间线是共享记忆层。</b>Data Agents 产出的「每个客户一条事件时间线」，本质是写一次、读多次的离线整合记忆；关键设计是每条事件带溯源指针，下游 agent 和人都能回到原始消息。这和我们研究的记忆整合（dreaming、sleep-time compute）对得上，而且给了一个企业里能落地的形态：放进数据仓库，而不是 agent 自己的上下文。</li><li><b>多智能体架构：层间通信靠结构化存储。</b>Data → Evaluation / Reporting 是分层流水线，层与层之间通过仓库和统一 API 交接，而不是 agent 之间互相聊天传上下文。这和我们读到的「多智能体收益来自并行和隔离，共享上下文多就别拆」一致。</li><li><b>呈现的指标：</b>「省下的时间 − 要读的时间」可以直接做主动 agent 的北极星指标，配合「只给最少待办」的输出约束。</li><li><b>评测：</b>「该不该提醒、提醒什么」这类判断适合拆成二值用例，用真实历史里处理得好的案例做黄金样例。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="doubt">
+  <h2><span class="n">11</span>值得存疑</h2>
+  <ul><li><b>没有效果数字。</b>全文没给省了多少时间、看板采纳率、评估 agent 的准确率，只有方法论。</li><li><b>最高一级没展开。</b>图 1 的「事件驱动（主动）」是标题里的主动 agent，但正文讲的主要是定时 agent 和时间线；事件怎么触发、怎么控噪、怎么避免打扰过多，留到了后续文章。</li><li><b>延迟。</b>图 3 标的是 Data Agents 每小时异步跑；对需要分钟级响应的主动提醒，仓库这一跳可能太慢，需要和实时事件流并存。</li><li><b>压缩的代价。</b>时间线只保留 agent 认为「有意义」的事件，没被抽出来的信号下游就看不到；溯源只能回查已抽出的事件。</li><li><b>人工逐字审的成本。</b>agent 多了以后，提示词、skill、字段描述的改动量会很大，逐字审能撑多久没讨论。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="use">
+  <h2>怎么用到主动智能体研究</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>方面</th><th>做法</th></tr></thead><tbody><tr><td>分级</td><td>聊天 → 定时 → 事件驱动，按信任和采纳率逐级解锁打扰权</td></tr><tr><td>记忆</td><td>离线 agent 把原始信号整理成带溯源的事件时间线，下游只读它</td></tr><tr><td>呈现</td><td>只给最少的可执行待办，衡量「省下的时间 − 要读的时间」</td></tr><tr><td>评估</td><td>黄金样例 + 二值用例 + 回归测试，覆盖「该不该提醒」</td></tr></tbody></table></div><p>这些是 Miko 的归纳，不是原文的清单。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://x.com/thealexker/status/2135443180569158139">Alex Ker（@thealexker）《How we build (and build for) internal agents at Baseten》</a>，X 长文，2026-12-22（2026-12-23 读取）。长图为 Miko 精读重绘；文中原图截自原文，版权归作者和 Baseten。逐段中文翻译见 中文全文翻译页。</p>
+</footer>
+</div>
+</body>
+</html>

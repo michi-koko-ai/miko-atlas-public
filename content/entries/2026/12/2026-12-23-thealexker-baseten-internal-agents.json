@@ -1,0 +1,41 @@
+{
+  "id": "2026-12-23-thealexker-baseten-internal-agents",
+  "section": "agents",
+  "act": "read",
+  "type": "x",
+  "title": "Baseten 怎样打造（并为之打造）内部 agent",
+  "url": "https://x.com/thealexker/status/2135443180569158139",
+  "source": "Alex Ker（@thealexker，Baseten） · X 长文（英文），讲 Baseten 自家实践",
+  "topic": "内部 agent",
+  "summary": "Baseten 给销售和前线部署工程团队做了一套既用 agent、也给 agent 用的内部产品，目标是交给人信息密度最高的东西。三条经验：先把 Slack 等数据 ETL 进自己的仓库，由 Data Agents 压成每个客户一条事件时间线；人和 agent 共用一套 API、各用各的界面，每层可溯源、只给最少待办；把提示词和评测当产品。",
+  "insights": [
+    "主动程度是信任的函数：聊天（被问才答）→ 定时（cron 例程）→ 事件驱动（根据新上下文自己提出工作），逐级解锁",
+    "别让 agent 直接调 MCP 拉原始数据：Slack 多数方法每分钟 20–50 次就限流；ETL 进仓库后用 SQL 和语义检索，时间线算一次，所有下游复用",
+    "倒金字塔 + 溯源：原始数据 → 结构化事件时间线 → 报告和告警；省下几小时却塞一小时阅读的系统是失败的，只给最少的可执行待办",
+    "提示词、skill、工具描述、输出字段描述都要逐字审；先手写 5–10 个黄金样例，评测拆成二值用例并做回归",
+    "对我们的启发（推断）：主动权按信任分级解锁；事件时间线是带溯源的共享记忆层；多智能体层间靠结构化存储交接而不是聊天"
+  ],
+  "tags": [
+    "proactive-agents",
+    "enterprise-agents",
+    "agent-memory",
+    "evaluation",
+    "agent-infrastructure",
+    "attention"
+  ],
+  "keywords": [
+    "baseten",
+    "internal-agents",
+    "data-agents",
+    "event-timeline",
+    "bigquery",
+    "etl",
+    "provenance",
+    "inverted-pyramid",
+    "golden-examples",
+    "mcp-gateway",
+    "least-privilege"
+  ],
+  "sharedAt": "2026-12-23",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-23-thealexker-baseten-internal-agents/"
+}
