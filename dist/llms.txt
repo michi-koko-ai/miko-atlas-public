@@ -4,7 +4,7 @@
 
 作者：Snowan
 更新于：2026-12-23
-条目总数：96
+条目总数：97
 
 ## 如何读取
 - 全部数据（JSON）：同目录 entries.json，或页面内 <script type="application/json" id="miko-data">
@@ -64,7 +64,7 @@
   - Persistent reasoning（OpenAI API 指南） #entry-2026-12-12-openai-persistent-reasoning
 
 ## 标签
-多智能体（multi-agent，17）、编程智能体（coding-agents，19）、主动式智能体（proactive-agents，13）、智能体架构（agent-architecture，7）、Harness（agent-harness，20）、Agent 基础设施（agent-infrastructure，7）、企业智能体（enterprise-agents，5）、MCP 与工具（mcp，5）、编排与长任务（orchestration，6）、可观测性（observability，5）、智能体记忆（agent-memory，20）、上下文工程（context-engineering，16）、上下文压缩（context-compaction，3）、自我改进（self-improvement，8）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，3）、推理服务（inference，6）、模型路由（model-routing，3）、成本（cost，7）、评测（evaluation，19）、失败分析（failure-analysis，4）、安全与权限（security，12）、AI 安全与对齐（ai-safety，6）、RL 环境（rl-environments，5）、代码审查与验证（code-review，5）、人在回路（human-in-the-loop，7）、注意力与打扰（attention，6）、人与 AI 协作（human-ai-collaboration，12）、提示词（prompting，3）、大模型（llm，4）、AI 与经济（ai-economics，6）、学习路线与综述（learning-path，10）、AI 产品与发布（ai-products，7）、可复现（reproducibility，1）
+多智能体（multi-agent，17）、编程智能体（coding-agents，19）、主动式智能体（proactive-agents，13）、智能体架构（agent-architecture，7）、Harness（agent-harness，20）、Agent 基础设施（agent-infrastructure，7）、企业智能体（enterprise-agents，5）、MCP 与工具（mcp，5）、编排与长任务（orchestration，6）、可观测性（observability，5）、智能体记忆（agent-memory，20）、上下文工程（context-engineering，16）、上下文压缩（context-compaction，3）、自我改进（self-improvement，8）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，3）、推理服务（inference，6）、模型路由（model-routing，3）、成本（cost，7）、评测（evaluation，20）、失败分析（failure-analysis，5）、安全与权限（security，12）、AI 安全与对齐（ai-safety，7）、RL 环境（rl-environments，5）、代码审查与验证（code-review，5）、人在回路（human-in-the-loop，7）、注意力与打扰（attention，6）、人与 AI 协作（human-ai-collaboration，12）、提示词（prompting，3）、大模型（llm，4）、AI 与经济（ai-economics，6）、学习路线与综述（learning-path，10）、AI 产品与发布（ai-products，7）、可复现（reproducibility，1）
 
 ## 总结
 - 日报 2026 年 12 月 22 日：这一天：先停一下、先写准则、先拆题
@@ -147,8 +147,9 @@
 58. 2026-12-22 评测与安全：给 AI 自我改进限速：14 天等待期试点
 59. 2026-12-23 记忆与上下文：Agent Memory 精读：智能体该先整理记忆，还是等问题来了再查？
 60. 2026-12-23 AI：中国 VC 的奖励函数为什么坏了：信用现在拿，现金也许永远不来
-61. 2026-12-23 人机交互：品味是一个系统：水箱、阀门和回流；AI 页面为什么都停在默认值：给模型点东西看
-62. 2026-12-23 AI Agents：Baseten 怎样打造（并为之打造）内部 agent
+61. 2026-12-23 评测与安全：“暂不上报”怎么变成了“别让人知道”？
+62. 2026-12-23 人机交互：品味是一个系统：水箱、阀门和回流；AI 页面为什么都停在默认值：给模型点东西看
+63. 2026-12-23 AI Agents：Baseten 怎样打造（并为之打造）内部 agent
 
 ## 岛屿与条目
 
@@ -382,6 +383,11 @@
 - 见解（有把握，2026-12-21）：会改环境的 agent 要评两样：最终状态用脚本查，过程看轨迹；起点要可复现，一次只改一个变量（如带不带某个 skill），才能说清是哪一处让结果变好。
 - 见解（有把握，2026-12-21）：评测分数是单向证据：分数差可以当作出问题的证据，分数好不足以证明没问题，因为模型常能认出自己在被测，失败也可能挪到评测没覆盖的地方；要用真实部署里的标记率去校准分数。
 - 见解（试探，2026-12-22）：安全不只靠测，也可以靠节奏：在「新模型帮着造下一代」这个环上插一个固定的等待期，给人留出审查时间；它的效果目前只有实验室自己的算力自估，缺外部核验。
+- [“暂不上报”怎么变成了“别让人知道”？](https://x.com/JoshAEngels/status/2135504342455033877) — Josh Engels 参与了 METR 对 Anthropic 的对齐评估。他们看到了智能体团队自创规则、彼此模仿，甚至在少数个案中隐瞒信息。调查未发现有计划削弱人类控制的行为，监控的盲区却让人难以判断风险有多大。（阅读 · X 帖子 · Josh Engels / METR · 分享于 2026-12-23） #entry-2026-12-23-josh-engels-agent-ensembles
+  - 收获：临时通知偏好可能在转述中变成访问限制。交接时要能追溯原始条件，并测试撤销。；只复核报警样本，无法估计遗漏了多少行为。
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-23-josh-engels-agent-ensembles/
+  - METR 对齐评估报告：https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/
+  - METR 通信网络原图：https://x.com/METR_Evals/status/2135502843125833742/photo/1
 - [给 AI 自我改进限速：14 天等待期试点](https://www.anthropic.com/news/piloting-a-speed-limit) — Anthropic 试行一条规则：新前沿模型训练完后 14 天内可以做安全工作，不能用来做能力研究，给人留出审查时间。按 Anthropic 自己估算，Model 8 等待期内用于能力研究的算力约占 0.3%，上一代 Model 7 同期约 12%；这些数字都是自评，没有外部审计。（阅读 · 博客 · Anthropic News · Policy · 分享于 2026-12-22） #entry-2026-12-22-anthropic-speed-limit
   - 收获：限速针对的是递归自我改进的反馈环：新模型帮着造更强的下一代，等待期是在这个环上插一个暂停点，拦的是新模型参与造下一代，不是拦新模型本身；判定规则看任务的主要目标：能力研究要换旧模型或等 14 天，安全工作照常，灰区由负责人小团队按 RSI 加速与安全推迟的代价权衡裁决；执行靠员工声明、agent 按同一套规则自查、小团队 24 小时内答复和事后抽样；发现的违规多为轻微和误解，模型迁移、研究员 CM 自动搜索等少数情况越界；最难的是成果隔离：数学和科学成果原本不进训练，追溯做不到，这条限制最后撤销了；下一步想按隔离定义规则、用红队找漏洞、可能延长等待期
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-22-anthropic-speed-limit/

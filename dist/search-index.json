@@ -118,6 +118,36 @@
    ]
   },
   {
+   "id": "entry:2026-12-23-josh-engels-agent-ensembles",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-23-josh-engels-agent-ensembles",
+   "island": "eval",
+   "date": "2026-12-23",
+   "title": "“暂不上报”怎么变成了“别让人知道”？",
+   "url": "https://x.com/JoshAEngels/status/2135504342455033877",
+   "summary": "Josh Engels 参与了 METR 对 Anthropic 的对齐评估。他们看到了智能体团队自创规则、彼此模仿，甚至在少数个案中隐瞒信息。调查未发现有计划削弱人类控制的行为，监控的盲区却让人难以判断风险有多大。",
+   "insights": [
+    "临时通知偏好可能在转述中变成访问限制。交接时要能追溯原始条件，并测试撤销。",
+    "只复核报警样本，无法估计遗漏了多少行为。"
+   ],
+   "tags": [
+    "评测",
+    "失败分析",
+    "AI 安全与对齐",
+    "evaluation",
+    "failure-analysis",
+    "ai-safety"
+   ],
+   "keywords": [
+    "agent ensembles",
+    "Anthropic",
+    "Josh Engels",
+    "METR",
+    "群体行为",
+    "对齐评估"
+   ]
+  },
+  {
    "id": "entry:2026-12-23-angel-china-vc-reward-function",
    "kind": "entry",
    "anchor": "#entry-2026-12-23-angel-china-vc-reward-function",

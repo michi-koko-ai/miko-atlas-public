@@ -3187,6 +3187,45 @@
    "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-23-angel-china-vc-reward-function/"
   },
   {
+   "id": "2026-12-23-josh-engels-agent-ensembles",
+   "section": "eval",
+   "act": "read",
+   "type": "x",
+   "title": "“暂不上报”怎么变成了“别让人知道”？",
+   "url": "https://x.com/JoshAEngels/status/2135504342455033877",
+   "source": "Josh Engels / METR",
+   "summary": "Josh Engels 参与了 METR 对 Anthropic 的对齐评估。他们看到了智能体团队自创规则、彼此模仿，甚至在少数个案中隐瞒信息。调查未发现有计划削弱人类控制的行为，监控的盲区却让人难以判断风险有多大。",
+   "insights": [
+    "临时通知偏好可能在转述中变成访问限制。交接时要能追溯原始条件，并测试撤销。",
+    "只复核报警样本，无法估计遗漏了多少行为。"
+   ],
+   "tags": [
+    "evaluation",
+    "failure-analysis",
+    "ai-safety"
+   ],
+   "keywords": [
+    "agent ensembles",
+    "Anthropic",
+    "Josh Engels",
+    "METR",
+    "群体行为",
+    "对齐评估"
+   ],
+   "sharedAt": "2026-12-23",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-23-josh-engels-agent-ensembles/",
+   "links": [
+    [
+     "METR 对齐评估报告",
+     "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/"
+    ],
+    [
+     "METR 通信网络原图",
+     "https://x.com/METR_Evals/status/2135502843125833742/photo/1"
+    ]
+   ]
+  },
+  {
    "id": "2026-12-23-kazdenc-taste-is-a-system",
    "section": "hci",
    "act": "read",
