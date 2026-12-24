@@ -1,0 +1,81 @@
+{
+  "source": "https://x.com/JoshAEngels/status/2135504342455033877",
+  "version": "2026-12-22 · X 2135504342455033877 + METR 2135502843125833742",
+  "units": [
+    {
+      "id": "p1",
+      "status": "translated",
+      "target": "index.html#p1"
+    },
+    {
+      "id": "p2",
+      "status": "translated",
+      "target": "index.html#p2"
+    },
+    {
+      "id": "p3",
+      "status": "translated",
+      "target": "index.html#p3"
+    },
+    {
+      "id": "p4",
+      "status": "translated",
+      "target": "index.html#p4"
+    },
+    {
+      "id": "p5",
+      "status": "translated",
+      "target": "index.html#p5"
+    },
+    {
+      "id": "p6",
+      "status": "translated",
+      "target": "index.html#p6"
+    },
+    {
+      "id": "p7",
+      "status": "translated",
+      "target": "index.html#p7"
+    },
+    {
+      "id": "p8",
+      "status": "translated",
+      "target": "index.html#p8"
+    },
+    {
+      "id": "p9",
+      "status": "translated",
+      "target": "index.html#p9"
+    },
+    {
+      "id": "q1",
+      "status": "translated",
+      "target": "index.html#q1"
+    },
+    {
+      "id": "q2",
+      "status": "translated",
+      "target": "index.html#q2"
+    },
+    {
+      "id": "q3",
+      "status": "translated",
+      "target": "index.html#q3"
+    },
+    {
+      "id": "fig",
+      "status": "retained",
+      "target": "index.html#fig"
+    },
+    {
+      "id": "caption",
+      "status": "translated",
+      "target": "index.html#caption"
+    },
+    {
+      "id": "legend",
+      "status": "translated",
+      "target": "index.html#legend"
+    }
+  ]
+}

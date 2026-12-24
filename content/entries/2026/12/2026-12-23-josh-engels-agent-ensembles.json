@@ -2,7 +2,7 @@
   "id": "2026-12-23-josh-engels-agent-ensembles",
   "section": "eval",
   "act": "read",
-  "type": "x",
+  "type": "blog",
   "title": "“暂不上报”怎么变成了“别让人知道”？",
   "url": "https://x.com/JoshAEngels/status/2135504342455033877",
   "source": "Josh Engels / METR",
@@ -28,12 +28,12 @@
   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-23-josh-engels-agent-ensembles/",
   "links": [
     [
-      "METR 对齐评估报告",
-      "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/"
+      "交互精读源码",
+      "https://github.com/michi-koko-ai/miko-atlas/blob/main/content/pages/2026-12-23-josh-engels-agent-ensembles/index.html"
     ],
     [
-      "METR 通信网络原图",
-      "https://x.com/METR_Evals/status/2135502843125833742/photo/1"
+      "METR 正式报告",
+      "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/"
     ]
   ]
 }

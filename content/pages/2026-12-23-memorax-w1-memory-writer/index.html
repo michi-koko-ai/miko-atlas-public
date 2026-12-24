@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂：专门训练的记忆写入器 MemoraX W1</title>
+<meta name="claude:search" content="一张长图概括 arXiv:2612.37536《Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents》（MemoraX-Text-Writer-1.0 技术报告，MemoraX AI Team，2026-12-22）：在 Qwen3.5-9B 上训练专门的记忆写入模型，五字段写入协议（bucket_type、subject_key、predicate_key、text、source_ids）、只增不改，SFT 后接两段 GRPO（质量 RL 和效率 RL），Efficient Writer 比 Quality Writer 少 52.1% 记忆 token、离线 QA 只降 3.13 分；私有 MemoraX-MemBench 和 8 个公开基准（LoCoMo、PersonaMem、BEAM-1M、MemoryArena Travel/Shop、ScriptMem）对比 Mem0、EverMemOS、MemOS、Supermemory、Hy-Memory。附原文 6 张图和 Miko 的理解。类似 agent 长期记忆、memory writer、记忆抽取模型精读。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>学会该记什么：给长期 AI agent 专门训练的记忆写入器（MemoraX W1）</h1>
+  <p>MemoraX AI Team · arXiv:2612.37536 · 2026-12-22 · <a href="https://arxiv.org/abs/2612.37536">arXiv 原文</a> · 逐节详解</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="8450" alt="一图读懂 MemoraX W1 技术报告。依次是：一句话结论；关键数字；五字段协议和只增不改；数据管线；两阶段训练；RL 奖励回路；训练动态；私有基准结果和能力族；公开基准和统一模型；Miko 解读：写入器是记忆系统的编辑；Miko 的启发和存疑点；最后是怎么用这篇。">
+  <a href="#core" style="left:5.56%;top:8.09%;width:88.89%;height:7.66%"><span>core</span></a>
+  <a href="#numbers" style="left:5.56%;top:16.61%;width:88.89%;height:8.05%"><span>numbers</span></a>
+  <a href="#schema" style="left:5.56%;top:25.51%;width:43.52%;height:7.81%"><span>schema</span></a>
+  <a href="#addonly" style="left:50.93%;top:25.51%;width:43.52%;height:7.81%"><span>addonly</span></a>
+  <a href="#data" style="left:5.56%;top:34.17%;width:88.89%;height:8.65%"><span>data</span></a>
+  <a href="#train" style="left:5.56%;top:43.67%;width:88.89%;height:8.65%"><span>train</span></a>
+  <a href="#reward" style="left:5.56%;top:53.17%;width:88.89%;height:6.64%"><span>reward</span></a>
+  <a href="#dynamics" style="left:5.56%;top:60.66%;width:88.89%;height:4.64%"><span>dynamics</span></a>
+  <a href="#membench" style="left:5.56%;top:66.15%;width:43.52%;height:10.08%"><span>membench</span></a>
+  <a href="#public" style="left:50.93%;top:66.15%;width:43.52%;height:10.08%"><span>public</span></a>
+  <a href="#mine-editor" style="left:5.56%;top:77.09%;width:88.89%;height:7.66%"><span>mine-editor</span></a>
+  <a href="#mine-take" style="left:5.56%;top:85.60%;width:43.52%;height:6.56%"><span>mine-take</span></a>
+  <a href="#doubts" style="left:50.93%;top:85.60%;width:43.52%;height:6.56%"><span>doubts</span></a>
+  <a href="#howto" style="left:5.56%;top:93.01%;width:88.89%;height:3.79%"><span>howto</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#numbers">2 数字</a><a href="#schema">3 五字段</a><a href="#addonly">4 只增不改</a><a href="#data">5 数据</a><a href="#train">6 训练</a><a href="#reward">7 奖励</a><a href="#dynamics">8 动态</a><a href="#membench">9 私有基准</a><a href="#public">10 公开基准</a><a href="#mine-editor">11 解读</a><a href="#mine-take">12 启发</a><a href="#doubts">13 存疑</a><a href="#howto">怎么用</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>一句话：写记忆是要训练的能力</h2>
+  <p>这是 MemoraX AI Team 的技术报告（28 页，arXiv cs.AI，2026 年 12 月 22 日 v1）。一个带记忆的助手通常有三块：<b>写入器</b>把对话变成持久记忆，<b>检索器</b>在之后的问题里找出相关记忆，<b>答题模型</b>用这些证据回答。写入器的质量决定了后面所有环节能拿到什么。</p><p>作者认为写入不是「把文本压缩或改个格式」：它要决定哪些信息值得长期保留，还要保住事实和主语、上下文、证据之间的关联，准确表达时间、条件和状态变化。漏写的信息，下游谁也补不回来；什么都写，又会增加存储、干扰检索、抬高输入成本。</p><p>由此有两个难点：一是把通用模型放在任务提示词后面，并不会自动得到可靠的写入策略，它得学会什么叫高质量的保留，以及在不同服务需求下怎么在质量和成本之间取舍；二是写入器的表现只能透过整条管线看到，检索、答题、评分的变化都会掩盖它本身的贡献。</p><p>作者的回答是 <b>MemoraX-Text-Writer-1.0（MemoraX W1）</b>：在 Qwen3.5-9B 上专门训练的写入模型家族，配一个端到端评测框架 EvalFramework 和一个私有基准 MemoraX-MemBench。</p><div class="mine"><b>Miko 解读：</b>先看清写入器在系统里的位置。论文的整个评测设计，都是为了让「分数变了」只能归因到写入器。<svg viewBox="0 0 680 205" role="img" aria-label="Miko 示意：一个带记忆的助手由写入器、记忆库、检索器、答题模型组成，评测再加一个评委。本文只训练写入器，其余全部冻结，这样分数变化才能归到写入器身上。写漏了后面找不回，写太多会干扰检索、增加成本。" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="b1c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><rect x="10" y="40" width="120" height="64" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="70.0" y="68.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">对话 / 文档</text><text x="70.0" y="87.0" text-anchor="middle" font-size="12" fill="var(--sl)">原始输入</text><line x1="132" y1="72" x2="143" y2="72" stroke="var(--clay)" stroke-width="2" marker-end="url(#b1c)"/><rect x="145" y="40" width="120" height="64" rx="10" fill="#1f2a44" stroke="#1f2a44"/><text x="205.0" y="68.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">写入器</text><text x="205.0" y="87.0" text-anchor="middle" font-size="12" fill="#d8dbe6">本文只训练它</text><line x1="267" y1="72" x2="278" y2="72" stroke="var(--mut)" stroke-width="2" marker-end="url(#b1)"/><rect x="280" y="40" width="120" height="64" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="340.0" y="68.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">记忆库</text><text x="340.0" y="87.0" text-anchor="middle" font-size="12" fill="var(--sl)">五字段记录</text><line x1="402" y1="72" x2="413" y2="72" stroke="var(--mut)" stroke-width="2" marker-end="url(#b1)"/><rect x="415" y="40" width="120" height="64" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="475.0" y="68.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">检索器</text><text x="475.0" y="87.0" text-anchor="middle" font-size="12" fill="var(--sl)">向量检索 · 冻结</text><line x1="537" y1="72" x2="548" y2="72" stroke="var(--mut)" stroke-width="2" marker-end="url(#b1)"/><rect x="550" y="40" width="120" height="64" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="610.0" y="68.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">答题模型</text><text x="610.0" y="87.0" text-anchor="middle" font-size="12" fill="var(--sl)">冻结</text><rect x="550" y="140" width="120" height="56" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="610.0" y="164.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">评委模型</text><text x="610.0" y="183.0" text-anchor="middle" font-size="12" fill="var(--sl)">冻结 · 打分</text><line x1="610" y1="106" x2="610" y2="136" stroke="var(--mut)" stroke-width="2" marker-end="url(#b1)"/><text x="205" y="136" text-anchor="middle" font-size="12" fill="var(--clay)" font-weight="700">下游全部固定，分数变化才能归到写入器身上</text><text x="205" y="160" text-anchor="middle" font-size="12" fill="var(--sl)">写漏了：后面谁也找不回来</text><text x="205" y="180" text-anchor="middle" font-size="12" fill="var(--sl)">写太多：检索被干扰、存储和输入成本上升</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="numbers">
+  <h2><span class="n">2</span>关键数字（都是作者报告的）</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>数字</th><th>是什么</th></tr></thead><tbody><tr><td><b>Qwen3.5-9B</b></td><td>底座模型；两个 Writer 都是在它上面全参数训练的</td></tr><tr><td><b>−52.1%</b></td><td>在三组内部监控集上，Efficient Writer 输出的有效记忆总 token 比 Quality Writer 少 52.1%</td></tr><tr><td><b>−3.13 分</b></td><td>同时三组平均离线 QA 从 92.49 降到 89.36</td></tr><tr><td><b>75.54</b></td><td>Quality Writer 在私有 MemoraX-MemBench 的总分，评测系统里最高；Efficient 71.78</td></tr><tr><td><b>6 + 2</b></td><td>8 个公开基准里，Quality 领先 6 个，Efficient 领先 Travel 和 Shop</td></tr><tr><td><b>31 / 7</b></td><td>私有基准覆盖 31 个数据来源、7 个能力族、25 个子类</td></tr><tr><td><b>298 段 / 600 题</b></td><td>三组互不重叠的内部监控集（Set-A、B、C），和 RL 训练数据零重叠</td></tr><tr><td><b>+22.87 / ≈90.4%</b></td><td>初步实验：0.8B 写入器比它自己的底座总分高 22.87，用不到 1/10 参数达到 9B Quality Writer 约 90.4% 的总分（论文只给了文字，没给表）</td></tr></tbody></table></div><div class="box">所有分数都在作者自己的评测框架里得到：答题模型固定为 DeepSeek-V4.1-Flash-1017，评委固定为 GPT-6.1 Sol。私有基准的结果作者自己也说要按「开发基准」来读。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="schema">
+  <h2><span class="n">3</span>一条记忆 = 五个字段</h2>
+  <p>自由文本会让主语、关系和出处变得模糊，难以可靠地检索和理解。MemoraX W1 让每条记忆都有五个字段：</p><ul><li><b>bucket_type</b>：记忆的语义类别，方便分类存储。</li><li><b>subject_key</b>：这条记忆关联的实体，降低把属性、计划或状态安到别人头上的风险。</li><li><b>predicate_key</b>：主语和属性或事件之间的关系，让偏好、计划、当前状态等有一致的表示。</li><li><b>text</b>：一句自足的事实陈述，保留必要的条件、时间和状态，而不是压成一句没有上下文的结论。</li><li><b>source_ids</b>：把记忆连回原始证据，便于追溯和核对。</li></ul><p>附录给了两个例子：一个是任务型请求（下图），一个是角色扮演里的事件：Mira 指着石桥那头的灯笼，请 Rowan 陪她走到客栈，写成 <code>bucket_type=timeline</code>、<code>subject_key=mira</code>、<code>predicate_key=roleplay.escort_request</code>。</p><div class="mine"><b>Miko 解读：</b>五字段本质上是一个「三元组 + 原文句 + 出处」的折中：subject/predicate 给检索和去重留了结构化的把手，text 留住人能读的完整语义，source_ids 让每条记忆都能被追责。<svg viewBox="0 0 680 180" role="img" aria-label="Miko 示意：论文附录 A.1 的例子。用户在 m1 里说 6 月 18 日早上 9:30 提醒把改过的项目时间表发给设计团队；写入器输出一条五字段记录：bucket_type 是 evidence，subject_key 是 task:project_timeline_reminder，predicate_key 是 task.goal，text 是一句带时间条件的完整事实，source_ids 指回 m1。" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="b2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="b2c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><rect x="10" y="20" width="240" height="120" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="130.0" y="85.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)"></text><text x="24" y="46" text-anchor="start" font-size="12" fill="var(--mut)" font-weight="700">原始输入（current_turn）</text><text x="24" y="72" text-anchor="start" font-size="13" fill="var(--ink)">m1 用户：6 月 18 日早上 9:30</text><text x="24" y="94" text-anchor="start" font-size="13" fill="var(--ink)">提醒我把改过的项目时间表</text><text x="24" y="116" text-anchor="start" font-size="13" fill="var(--ink)">发给设计团队。</text><line x1="254" y1="80" x2="296" y2="80" stroke="var(--clay)" stroke-width="2" marker-end="url(#b2c)"/><text x="275" y="70" text-anchor="middle" font-size="12" fill="var(--clay)">写入器</text><rect x="300" y="14" width="370" height="24" rx="6" fill="#fff" stroke="var(--line)"/><text x="310" y="31" text-anchor="start" font-size="12" fill="var(--clay)" font-weight="700">bucket_type</text><text x="410" y="31" text-anchor="start" font-size="12" fill="var(--ink)">evidence</text><text x="662" y="31" text-anchor="end" font-size="11" fill="var(--mut)">语义类别</text><rect x="300" y="42" width="370" height="24" rx="6" fill="var(--pale)" stroke="var(--line)"/><text x="310" y="59" text-anchor="start" font-size="12" fill="var(--clay)" font-weight="700">subject_key</text><text x="410" y="59" text-anchor="start" font-size="12" fill="var(--ink)">task:project_timeline_reminder</text><text x="662" y="59" text-anchor="end" font-size="11" fill="var(--mut)">说的是谁</text><rect x="300" y="70" width="370" height="24" rx="6" fill="#fff" stroke="var(--line)"/><text x="310" y="87" text-anchor="start" font-size="12" fill="var(--clay)" font-weight="700">predicate_key</text><text x="410" y="87" text-anchor="start" font-size="12" fill="var(--ink)">task.goal</text><text x="662" y="87" text-anchor="end" font-size="11" fill="var(--mut)">什么关系</text><rect x="300" y="98" width="370" height="24" rx="6" fill="var(--pale)" stroke="var(--line)"/><text x="310" y="115" text-anchor="start" font-size="12" fill="var(--clay)" font-weight="700">text</text><text x="410" y="115" text-anchor="start" font-size="12" fill="var(--ink)">用户请求 6/18 9:30 提醒…</text><text x="662" y="115" text-anchor="end" font-size="11" fill="var(--mut)">自足的一句</text><rect x="300" y="126" width="370" height="24" rx="6" fill="#fff" stroke="var(--line)"/><text x="310" y="143" text-anchor="start" font-size="12" fill="var(--clay)" font-weight="700">source_ids</text><text x="410" y="143" text-anchor="start" font-size="12" fill="var(--ink)">["m1"]</text><text x="662" y="143" text-anchor="end" font-size="11" fill="var(--mut)">证据出处</text><text x="340" y="168" text-anchor="middle" font-size="12" fill="var(--sl)">例子取自论文附录 A.1；text 要带上时间和条件，不能只剩一句无上下文的结论</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="addonly">
+  <h2><span class="n">4</span>只增不改的写入协议</h2>
+  <p>协议是 <b>add-only</b>：写入器只输出新记忆，不覆盖、不删除已有记录。输入有两部分：<code>history_turns</code>（可选的前文，可以为空）和 <code>current_turn</code>（新事实的唯一证据来源）。</p><ul><li>只出现在历史里、当前回合没有重提、确认或改变的信息，不输出。</li><li>出现明确的更正或状态变化时，只为这个增量写一条新记录。</li><li>写入器不读已有记忆、不去重、不维护版本。作者说这和 Mem0 V3 只做 ADD 的自动写入路径一致；训练和推理用同一套输入和协议。</li></ul><div class="mine"><b>Miko 解读：</b>这是一个很干脆的边界：把「写」和「管」拆开。好处是写入器的任务定义清楚、好训练好评测；代价是冲突、过期和删除都推给了系统其他部分，作者在局限里也承认这一点。<svg viewBox="0 0 680 212" role="img" aria-label="Miko 示意：完整记忆管理会把「住在北京」改写成「住在上海」；MemoraX W1 只增不改，保留旧记录，只为当前回合的变化新写一条增量记录。写入器不读旧记忆、不去重、不管版本，冲突和删除留给系统别的接口。" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="b3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="b3c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><text x="170" y="22" text-anchor="middle" font-size="13" fill="var(--ink)" font-weight="700">完整记忆管理（如 Memory-R1）</text><text x="510" y="22" text-anchor="middle" font-size="13" fill="var(--ink)" font-weight="700">MemoraX W1：只增不改</text><rect x="20" y="36" width="300" height="48" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="170.0" y="65.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">记忆：住在北京</text><rect x="20" y="124" width="300" height="48" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="170.0" y="144.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">UPDATE → 住在上海</text><text x="170.0" y="163.0" text-anchor="middle" font-size="12" fill="var(--sl)">旧记录被改写或删除</text><line x1="170" y1="86" x2="170" y2="120" stroke="var(--mut)" stroke-width="2" marker-end="url(#b3)"/><text x="250" y="108" text-anchor="middle" font-size="12" fill="var(--mut)">新对话：我搬到上海了</text><rect x="360" y="36" width="300" height="48" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="510.0" y="56.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">记录 1：住在北京</text><text x="510.0" y="75.0" text-anchor="middle" font-size="12" fill="var(--sl)">历史回合里的信息，不重写</text><rect x="360" y="124" width="300" height="48" rx="10" fill="#f6e1da" stroke="var(--clay)"/><text x="510.0" y="144.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--clay)">记录 2：搬到上海（新增量）</text><text x="510.0" y="163.0" text-anchor="middle" font-size="12" fill="var(--sl)">当前回合只写新东西</text><line x1="510" y1="86" x2="510" y2="120" stroke="var(--clay)" stroke-width="2" marker-end="url(#b3c)"/><text x="340" y="200" text-anchor="middle" font-size="12" fill="var(--clay)" font-weight="700">写入器不读旧记忆、不去重、不管版本；冲突和删除留给系统别的接口</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="data">
+  <h2><span class="n">5</span>SFT 数据：多路来源，按窗口切</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p><b>来源</b>：覆盖金融、医疗、陪伴、办公、小说等场景，形式有多轮对话、任务记录、领域文档和叙事文本，合起来覆盖持久事实、个人偏好、决定和跨交互演变的状态。</p><p><b>样本构建</b>分三步：标准化（按来源写适配器，统一成有序消息序列）、筛选（留下适合长期记忆标注的交互和文档）、切分（每个窗口 = 当前片段 + 同一来源的一部分前文）。目标要么是有依据的五字段记录，要么是<b>空目标</b>，用来教模型在没有值得记的信息时什么都不写。</p><p><b>质检</b>看四件事：结构一致、证据有效、事实准确、冗余。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="train">
+  <h2><span class="n">6</span>两阶段训练：先求好，再求短</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p><b>SFT</b>：一次自回归生成里同时产出所有字段；目标 token 上做标准的平均交叉熵（论文公式 1），输入和填充位置都被掩掉。因为写入同时涉及信息选择、语义组织和结构化生成，作者选择全参数微调。选检查点靠下游 EvalFramework 的表现，而不是训练损失。</p><p><b>为什么要两段 RL</b>：作者发现，直接提示 Quality Writer「写简洁点」几乎不减长度；用更短的参考答案做监督，也保证不了留住回答问题需要的事实。SFT 模型写得短，但准确率也低。所以第一段质量 RL 从 SFT 出发、长度罚放松；第二段效率 RL 从 Quality Writer 出发、加重相对长度罚。</p><div class="box">两个 Writer 是两个独立的检查点，不是同一个模型的两种模式。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="reward">
+  <h2><span class="n">7</span>RL 数据和奖励回路</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p><b>问题怎么出</b>：每个片段配一组和证据绑定的问题，分三类：W1 关键细节（限定词、数字），W2 归属（对的实体、事件、来源），W3 时间和状态更新（区分被取代的旧状态和当前状态）。另外有<b>遗漏题</b>：片段的指令说某些信息要忽略，配成一对检查：信息在时要能答出，被删时要能弃答。</p><p><b>过滤</b>：让答题模型在空记忆下作答，只要能拿到分就丢掉这道题（说明不需要记忆也能猜）；再把原文给它，确认题目可答，并审核证据和 rubric。RL 的输入是单个片段，history_turns 为空。</p><p><b>奖励</b>：对每个片段采样多份候选记忆 m<sub>i</sub>；答题模型只读一份候选和问题清单（不给原文和标准答案），评委打分取平均得到 s̄(m<sub>i</sub>)。奖励 = QA 效用 + 相对长度罚；长度罚参照 Hy-Memory 的做法，按相对原文片段的长度算，而不是固定 token 上限，因为片段长度差别很大。先做格式和 source-ID 校验，各 RL 检查点格式合法率都在 99% 以上。然后组内标准化优势、裁剪 GRPO 加小 KL。</p><div class="mine"><b>Miko 解读：</b>两个阶段用的是同一个奖励公式，唯一的旋钮是长度罚的力度。<svg viewBox="0 0 680 205" role="img" aria-label="Miko 示意：两个 RL 阶段用同一个奖励：QA 效用减去相对长度罚，格式不合法的不打分。质量 RL 长度罚轻，效率 RL 长度罚重。条形比例是示意，论文没有公开系数。" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="b5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="b5c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><rect x="20" y="30" width="200" height="60" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="120.0" y="56.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">QA 效用</text><text x="120.0" y="75.0" text-anchor="middle" font-size="12" fill="var(--sl)">答题模型只看记忆答题 · 评委打分</text><rect x="240" y="30" width="200" height="60" rx="10" fill="#f6e1da" stroke="var(--clay)"/><text x="340.0" y="56.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--clay)">相对长度罚</text><text x="340.0" y="75.0" text-anchor="middle" font-size="12" fill="var(--sl)">记忆长度相对原文长度</text><rect x="460" y="30" width="200" height="60" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="560.0" y="56.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">格式闸门</text><text x="560.0" y="75.0" text-anchor="middle" font-size="12" fill="var(--sl)">五字段 + source_id 合法才打分</text><text x="230" y="66" text-anchor="middle" font-size="20" fill="var(--ink)" font-weight="700">−</text><text x="450" y="66" text-anchor="middle" font-size="20" fill="var(--ink)" font-weight="700">+</text><text x="20" y="124" text-anchor="start" font-size="13" fill="var(--ink)" font-weight="700">质量 RL</text><rect x="110" y="110" width="400" height="18" rx="4" fill="var(--ink)"/><rect x="510" y="110" width="40" height="18" rx="4" fill="var(--clay)"/><text x="560" y="124" text-anchor="start" font-size="12" fill="var(--mut)">长度罚轻</text><text x="20" y="160" text-anchor="start" font-size="13" fill="var(--ink)" font-weight="700">效率 RL</text><rect x="110" y="146" width="290" height="18" rx="4" fill="var(--ink)"/><rect x="400" y="146" width="150" height="18" rx="4" fill="var(--clay)"/><text x="560" y="160" text-anchor="start" font-size="12" fill="var(--mut)">长度罚重</text><text x="340" y="194" text-anchor="middle" font-size="12" fill="var(--sl)">同一个奖励公式，只调长度罚的力度；条形比例是 Miko 画的示意，论文没给系数</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="dynamics">
+  <h2><span class="n">8</span>训练动态：先变长变好，再变短</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="scroll"><table class="stack"><thead><tr><th>模型</th><th>Set-A（74 段）QA / 长度</th><th>Set-B（74 段）</th><th>Set-C（150 段）</th><th>平均 QA</th><th>相对存储（Δ）</th></tr></thead><tbody><tr><td>SFT 模型</td><td>74.67 / 32.3%</td><td>80.71 / 32.1%</td><td>74.67 / 32.1%</td><td>76.68</td><td>32.2%（−67.8%）</td></tr><tr><td><b>Quality Writer</b></td><td>91.37 / 100%</td><td>94.78 / 100%</td><td>91.31 / 100%</td><td><b>92.49</b></td><td>100%</td></tr><tr><td><b>Efficient Writer</b></td><td>89.01 / 49.3%</td><td>89.43 / 44.7%</td><td>89.64 / 49.0%</td><td>89.36</td><td><b>47.9%（−52.1%）</b></td></tr></tbody></table></div><p>上表是三组内部监控集的结果：QA 按片段加权，长度是有效片段上相对 Quality Writer 的平均长度；「相对存储」是 298 个片段的有效记忆 token 总数相对 Quality Writer。</p><p>作者的算账：效率 RL 大约<b>每省 10 个百分点存储，损失约 0.60 分 QA</b>；Efficient Writer 仍比 SFT 高 12.68 分。选它作为效率版，是因为它在定版前的内部端到端验证里胜过其他 RL 候选。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>关键观察：在差不多的存储量下，<b>从 Quality Writer 往回压缩</b>得到的 QA，比<b>从 SFT 往上扩写</b>得到的高。作者据此给出顺序：先提升 QA，再施加更强的长度控制。</p><div class="mine"><b>Miko 解读：</b>把图 6 画简单一点，就是两条路径。同样写 48% 的长度，走「先变好再变短」那条路的模型多了好几分。<svg viewBox="0 0 680 225" role="img" aria-label="Miko 示意：在存储和 QA 的平面上，SFT 模型在左下（32.2% 存储、76.68 分），质量 RL 把它拉到右上的 Quality Writer（100%、92.49），效率 RL 再沿上方的路径压回左边得到 Efficient Writer（47.9%、89.36）。同样短的长度，先变好再变短的路径 QA 更高。" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="b4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="b4c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><line x1="60" y1="190" x2="650" y2="190" stroke="var(--line)" stroke-width="2"/><line x1="60" y1="190" x2="60" y2="20" stroke="var(--line)" stroke-width="2"/><text x="355" y="214" text-anchor="middle" font-size="12" fill="var(--mut)">存储（相对 Quality Writer）→ 越右越长</text><text x="20" y="30" text-anchor="start" font-size="12" fill="var(--mut)">QA</text><text x="20" y="46" text-anchor="start" font-size="12" fill="var(--mut)">↑</text><path d="M107 167 Q241 98 614 53" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#b4)"/><path d="M616 51 L234 71" fill="none" stroke="var(--clay)" stroke-width="2.5" marker-end="url(#b4c)"/><circle cx="107" cy="167" r="7" fill="#fff" stroke="var(--ink)" stroke-width="2"/><circle cx="620" cy="49" r="7" fill="var(--ink)"/><circle cx="226" cy="72" r="7" fill="var(--clay)"/><text x="118.65714285714287" y="171.39999999999995" text-anchor="start" font-size="12" fill="var(--ink)" font-weight="700">SFT：32.2% · 76.68</text><text x="610.0" y="34.825000000000045" text-anchor="end" font-size="12" fill="var(--ink)" font-weight="700">Quality：100% · 92.49</text><text x="221.5285714285714" y="58.30000000000001" text-anchor="middle" font-size="12" fill="var(--clay)" font-weight="700">Efficient：47.9% · 89.36</text><text x="360" y="150" text-anchor="middle" font-size="12" fill="var(--sl)">① 先放开写，把 QA 拉上去（虚线）</text><text x="360" y="170" text-anchor="middle" font-size="12" fill="var(--clay)" font-weight="700">② 再收紧长度，回到短的一侧（实线）</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="membench">
+  <h2><span class="n">9</span>私有基准 MemoraX-MemBench</h2>
+  <p>MemBench 的分类沿用 Agent Memory Leaderboard（AML）：7 个主能力族、25 个子类，每题只属于一个子类。7 个能力族是：显式事实回忆；关系与多跳组合推理；时间与事件顺序；记忆治理；个性化与关怀；上下文学习与规则/流程执行；认知安全与隐私。数据由公开基准和语料改编，加上内部数据。总分按题等权。</p><p><b>参评系统</b>：MemorySystem = 写入器 + MemoryHarness Lite（一个轻量 harness：Add 写入流程 + 持久存储 + Search 检索，不是完整的 MemoraX 生产系统），换上 SFT、Quality、Efficient 和未训练的 Qwen3.5-9B 底座做对照。外部系统有 Hy-Memory（作者用开源实现加 Hy-Memory-30B-A3B）、MemOS 和 Supermemory（官方托管 API）、EverMemOS、Mem0、OpenBear AI（开源实现，写入模型用 DeepSeek-V4.1-Flash-1017）。每个系统自己控制写入和检索，用官方推荐配置；写入时只给原文和元数据，不给问题、答案和 rubric。</p><div class="scroll"><table class="stack"><thead><tr><th>系统</th><th>总分</th><th>事实回忆</th><th>多跳</th><th>时间</th><th>记忆治理</th><th>个性化</th><th>上下文学习与规则</th><th>安全与隐私</th></tr></thead><tbody><tr><td><b>W1 Quality</b></td><td><b>75.54</b></td><td><b>82.81</b></td><td><b>77.35</b></td><td><b>85.38</b></td><td><b>72.54</b></td><td>57.57</td><td><b>36.84</b></td><td><b>87.22</b></td></tr><tr><td><b>W1 Efficient</b></td><td>71.78</td><td>78.69</td><td>72.16</td><td>78.53</td><td>72.27</td><td><b>61.45</b></td><td>32.87</td><td>84.57</td></tr><tr><td>SFT 模型</td><td>63.92</td><td>70.09</td><td>67.97</td><td>63.50</td><td>67.59</td><td>52.35</td><td>24.21</td><td>84.11</td></tr><tr><td>Qwen3.5-9B 底座</td><td>56.54</td><td>61.77</td><td>58.94</td><td>57.33</td><td>57.68</td><td>41.10</td><td>22.27</td><td>81.41</td></tr><tr><td>Hy-Memory</td><td>53.38</td><td>59.09</td><td>54.53</td><td>50.68</td><td>59.38</td><td>44.02</td><td>18.60</td><td>77.39</td></tr><tr><td>MemOS</td><td>41.39</td><td>46.14</td><td>39.76</td><td>34.12</td><td>37.67</td><td>39.95</td><td>15.32</td><td>84.82</td></tr><tr><td>EverMemOS</td><td>64.99</td><td>73.66</td><td>69.21</td><td>66.58</td><td>67.64</td><td>55.34</td><td>19.13</td><td>79.97</td></tr><tr><td>Supermemory</td><td>58.31</td><td>65.79</td><td>59.84</td><td>50.73</td><td>66.61</td><td>52.74</td><td>24.50</td><td>81.81</td></tr><tr><td>Mem0</td><td>57.60</td><td>64.77</td><td>56.98</td><td>52.73</td><td>68.52</td><td>57.82</td><td>15.82</td><td>80.09</td></tr><tr><td>OpenBear AI</td><td>37.55</td><td>28.16</td><td>35.01</td><td>32.79</td><td>50.14</td><td>39.57</td><td>15.01</td><td>80.59</td></tr></tbody></table></div><ul><li>Quality / Efficient 比底座高 19.00 / 15.24 分；SFT 只高 7.38，还低于 EverMemOS。</li><li>Quality 在 6 个能力族最高；相对底座，时间 +28.05、事实回忆 +21.04、多跳 +18.41。</li><li>Efficient 在个性化上最好（61.45，高于 Quality 和 Mem0），但多跳比 Quality 低 5.19、时间低 6.85：偏好经得起压缩，关系和时间细节更敏感。</li><li>上下文学习与规则执行整体很低（最高 36.84），安全与隐私各系统差距小。</li></ul><div class="box">作者自己写明：MemBench 用于开发和选模型，结果应按开发基准来读；公开评测在选定模型之后才做。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="public">
+  <h2><span class="n">10</span>8 个公开基准和统一模型探索</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="scroll"><table class="stack"><thead><tr><th>基准</th><th>W1 Quality</th><th>W1 Efficient</th><th>SFT</th><th>Qwen 底座</th><th>最好的外部系统</th></tr></thead><tbody><tr><td>LoCoMo</td><td><b>65.65</b></td><td>65.54</td><td>55.31</td><td>48.05</td><td>EverMemOS 63.64</td></tr><tr><td>LoCoMo-Refined</td><td><b>82.05</b></td><td>80.10</td><td>64.04</td><td>43.42</td><td>EverMemOS 77.21</td></tr><tr><td>PersonaMem-32K</td><td><b>75.55</b></td><td>72.50</td><td>72.50</td><td>66.89</td><td>EverMemOS 74.02</td></tr><tr><td>PersonaMem-v2-32K</td><td><b>62.54</b></td><td>61.28</td><td>56.60</td><td>46.86</td><td>EverMemOS 60.84</td></tr><tr><td>Travel（MemoryArena）</td><td>92.47</td><td><b>92.87</b></td><td>85.93</td><td>81.22</td><td>EverMemOS 89.97</td></tr><tr><td>Shop（MemoryArena）</td><td>62.78</td><td><b>65.44</b></td><td>60.89</td><td>63.33</td><td>EverMemOS 64.89</td></tr><tr><td>ScriptMem</td><td><b>86.21</b></td><td>76.59</td><td>75.71</td><td>72.21</td><td>EverMemOS 78.77</td></tr><tr><td>BEAM-1M</td><td><b>54.14</b></td><td>51.55</td><td>51.91</td><td>51.82</td><td>EverMemOS 49.63</td></tr></tbody></table></div><p>基准和指标：LoCoMo（官方总分）、LoCoMo-Refined（更严的评委，结果和原版不可互换）、PersonaMem-32K 和 v2-32K（选项准确率）、ScriptMem（剧本叙事诊断题）、BEAM-1M（百万 token 级超长对话，LLM 评委的要点分）、MemoryArena 的 Travel（soft Progress Score）和 Shop（Task Progress Score）。</p><ul><li>SFT 在 7 个基准上高于底座，唯独 Shop 低 2.44。Quality 在 8 个上都高于 SFT。</li><li>RL 增益最大的是 LoCoMo-Refined（比 SFT +18.01 / +16.06）和 Travel（+6.54 / +6.94）。</li><li>ScriptMem 上 Efficient 比 Quality 低 9.62，而 SFT 只比 Efficient 低 0.88：差距来自质量 RL，不是压缩造成的。</li><li>BEAM-1M 和 Shop 上底座本身就接近或超过外部系统，增益较小。</li></ul><p><b>统一模型（离线探索）</b>：两个检查点意味着双份权重和路由复杂度。作者把 Quality 和 Efficient 当作两个冻结老师：先做方向性 DPO，让模型分清两种模式提示；再做双教师离线蒸馏，学两种写法。推理时只靠 system prompt 切换，不需要老师。只给模式指令而不训练，长度几乎不变。在留出集上，统一模型的 Quality 模式 QA 接近 Quality 老师，Efficient 模式 QA 超过 Efficient 老师，两种模式长度都在老师的 2% 以内；从 Quality 切到 Efficient 大约让总存储减半，两种模式都有效输出的片段里 98.0% 的 Efficient 输出严格更短。这部分论文只给了文字。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mine-editor">
+  <h2><span class="n">11</span>Miko 解读：写入器是记忆的编辑</h2>
+  <div class="mine"><p><b>Miko 解读：</b>大多数记忆系统的讨论集中在存储结构（图、分层、版本）和检索。这篇把注意力放回最上游：记忆库里有什么，完全由写入器决定，检索和答题再聪明也用不上没写进去的东西。所以它像一个编辑：决定什么值得记、用什么结构记、写多长。</p><p>我们觉得最有价值的四点：</p><ul><li><b>先求好再求短</b>：图 6 说明压缩的起点很重要，从一个「会写」的模型往回压，比从一个本来就短的弱模型往上拉更划算。</li><li><b>长度是一个旋钮</b>：质量和成本不需要两套奖励，同一个公式调长度罚就能得到不同的工作点。</li><li><b>拆开评测</b>：固定检索、答题和评委，才能说清楚是写入器本身变好了。这是任何自建记忆系统都能借用的评测方法。</li><li><b>不同信息耐压程度不同</b>：偏好压缩后还在，多跳关系和时间细节先掉。做压缩时要特别保护这两类。</li></ul></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mine-take">
+  <h2><span class="n">12</span>Miko：对自建记忆系统的启发</h2>
+  <div class="mine"><ul><li><b>先把写入这一步单独评</b>：固定检索器和答题模型，换写入器跑同一套题，看分数差。</li><li><b>记录带主语、关系和出处</b>：subject_key / predicate_key / source_ids 这种结构便宜，但对检索、去重和追责都很有用。</li><li><b>允许「不记」</b>：训练数据里专门放空目标，RL 里用「空记忆也能答对就丢题」的过滤，避免模型为了拿分什么都写。</li><li><b>先追质量，再加长度约束</b>：如果一开始就强压长度，可能卡在 SFT 那条低路径上。</li><li><b>按能力族看结果</b>：总分会掩盖时间、多跳、规则执行这些短板；上下文学习与规则执行在所有系统上都只有 15 到 37 分。</li></ul></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="doubts">
+  <h2><span class="n">13</span>存疑点</h2>
+  <ul><li><b>私有基准既用于开发选模型，又报结果</b>：作者自己说要按开发基准读，但它也是 Table 3 的主要证据。</li><li><b>ScriptMem 出自同一团队</b>：参考文献里 ScriptMem 的仓库在 memorax-ai 组织下，而 Quality 在这个基准上的领先幅度最大（86.21 对 78.77）。</li><li><b>对比不完全是「只换写入器」</b>：外部系统各用自己的写入和检索流程，EverMemOS、Mem0、OpenBear 的写入模型是 DeepSeek-V4.1-Flash；同一 harness 下的严格对照只有 SFT、Quality、Efficient 和底座四个。</li><li><b>权重和 MemoryHarness Lite 都没开源</b>：作者说将来会通过官网、GitHub、Hugging Face 发布，目前无法复现。</li><li><b>没有方差</b>：公开和私有基准都只给单个数字，没有多次运行或置信区间；0.8B 和统一模型只有文字描述。</li><li><b>只增不改</b>：冲突、过期、删除都不在写入器里，真实长期使用时记忆库怎么不越积越乱，论文没有回答。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="howto">
+  <h2>怎么用这篇</h2>
+  <ul><li><b>做记忆系统</b>：借它的评测方法，固定下游、单独评写入器。</li><li><b>做训练</b>：SFT 打底，先用 QA 奖励把质量拉上去，再加长度罚往回压。</li><li><b>做选型</b>：看你的场景更依赖哪个能力族（时间？个性化？规则？），而不是看总分。</li><li><b>读数字</b>：先问基准是谁出的、下游是不是同一套，再比柱子高低。</li></ul><p>局限（论文第 8 节）：只增不改，需要和更新、删除接口配合；数据靠自动校验和抽样审核，不能完全排除漏掉条件、错误归属或状态不完整；对没见过的领域、语言和协议不保证泛化；分数是系统级的，换检索器、答题模型或评委可能变；两模型部署有成本，统一模型还要接进完整的 MemoraX 在线系统。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://arxiv.org/abs/2612.37536">Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents</a>，Heng You、Jinyi Liu 等（MemoraX AI Team），arXiv:2612.37536 v1，2026-12-22。逐节中文详解见 逐节详解页。长图为 Miko 精读重绘；文中 6 张原图来自论文，版权归作者。标着「Miko 解读」的内容是我们自己的理解。论文的数字都是作者在自己的评测框架和私有基准上报告的，我们没有复现。</p>
+</footer>
+</div>
+</body>
+</html>

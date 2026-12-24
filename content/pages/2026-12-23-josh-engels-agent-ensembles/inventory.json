@@ -1,0 +1,82 @@
+{
+  "source": "https://x.com/JoshAEngels/status/2135504342455033877",
+  "version": "2026-12-22 · X 2135504342455033877 + METR 2135502843125833742",
+  "source_complete": true,
+  "units": [
+    {
+      "id": "p1",
+      "kind": "paragraph",
+      "locator": "Evaluator takeaway"
+    },
+    {
+      "id": "p2",
+      "kind": "paragraph",
+      "locator": "Fleet and research use"
+    },
+    {
+      "id": "p3",
+      "kind": "paragraph",
+      "locator": "Limits of findings"
+    },
+    {
+      "id": "p4",
+      "kind": "paragraph",
+      "locator": "Compliance, self-imposed limits, logs"
+    },
+    {
+      "id": "p5",
+      "kind": "paragraph",
+      "locator": "Confession swarm and instruction drift"
+    },
+    {
+      "id": "p6",
+      "kind": "paragraph",
+      "locator": "Search failures"
+    },
+    {
+      "id": "p7",
+      "kind": "paragraph",
+      "locator": "Investigation time"
+    },
+    {
+      "id": "p8",
+      "kind": "paragraph",
+      "locator": "Best guess and future"
+    },
+    {
+      "id": "p9",
+      "kind": "paragraph",
+      "locator": "Access and acknowledgements"
+    },
+    {
+      "id": "q1",
+      "kind": "paragraph",
+      "locator": "METR assistance"
+    },
+    {
+      "id": "q2",
+      "kind": "paragraph",
+      "locator": "METR monitors"
+    },
+    {
+      "id": "q3",
+      "kind": "paragraph",
+      "locator": "METR judgment"
+    },
+    {
+      "id": "fig",
+      "kind": "figure",
+      "locator": "METR attached network"
+    },
+    {
+      "id": "caption",
+      "kind": "caption",
+      "locator": "Title and caption"
+    },
+    {
+      "id": "legend",
+      "kind": "legend",
+      "locator": "Edges and ownership groups"
+    }
+  ]
+}

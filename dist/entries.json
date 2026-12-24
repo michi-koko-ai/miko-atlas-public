@@ -458,8 +458,7 @@
    "keywords": [
     "survey"
    ],
-   "sharedAt": "2025-09-29",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2025-09-29-mas-challenges.html"
+   "sharedAt": "2025-09-29"
   },
   {
    "id": "2025-09-29-mast",
@@ -484,8 +483,7 @@
    "keywords": [
     "failure-taxonomy"
    ],
-   "sharedAt": "2025-09-29",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2025-09-29-mast.html"
+   "sharedAt": "2025-09-29"
   },
   {
    "id": "2025-10-11-mind-your-tone",
@@ -509,8 +507,7 @@
     "llm-behavior"
    ],
    "sharedAt": "2025-10-11",
-   "take": "This is really fun to read, it is short paper … With newer models this likely be different, don't recommend to be rude, testing your own prompts and use tones wisely.",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2025-10-11-mind-your-tone.html"
+   "take": "This is really fun to read, it is short paper … With newer models this likely be different, don't recommend to be rude, testing your own prompts and use tones wisely."
   },
   {
    "id": "2025-10-12-ace",
@@ -532,8 +529,7 @@
     "agent-memory",
     "self-improvement"
    ],
-   "sharedAt": "2025-10-12",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2025-10-12-ace.html"
+   "sharedAt": "2025-10-12"
   },
   {
    "id": "2025-10-13-reasoningbank",
@@ -558,8 +554,7 @@
     "self-evolving",
     "test-time-scaling"
    ],
-   "sharedAt": "2025-10-13",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2025-10-13-reasoningbank.html"
+   "sharedAt": "2025-10-13"
   },
   {
    "id": "2025-10-17-orchestrator",
@@ -583,8 +578,7 @@
    "keywords": [
     "long-horizon"
    ],
-   "sharedAt": "2025-10-17",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2025-10-17-orchestrator.html"
+   "sharedAt": "2025-10-17"
   },
   {
    "id": "2025-10-26-agent-failures",
@@ -609,8 +603,7 @@
     "agent-debugging",
     "failure-taxonomy"
    ],
-   "sharedAt": "2025-10-26",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2025-10-26-agent-failures.html"
+   "sharedAt": "2025-10-26"
   },
   {
    "id": "2025-11-14-google-agent-whitepapers",
@@ -635,8 +628,7 @@
     "ai-agents",
     "production"
    ],
-   "sharedAt": "2025-11-14",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2025-11-14-google-agent-whitepapers.html"
+   "sharedAt": "2025-11-14"
   },
   {
    "id": "2025-12-28-memory-survey",
@@ -659,8 +651,7 @@
    "keywords": [
     "survey"
    ],
-   "sharedAt": "2025-12-28",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2025-12-28-memory-survey.html"
+   "sharedAt": "2025-12-28"
   },
   {
    "id": "2026-01-01-simon-year-in-llms",
@@ -684,8 +675,7 @@
    "keywords": [
     "year-in-review"
    ],
-   "sharedAt": "2026-01-01",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-01-01-simon-year-in-llms.html"
+   "sharedAt": "2026-01-01"
   },
   {
    "id": "2026-01-07-cursor-dynamic-context",
@@ -708,8 +698,7 @@
    "keywords": [
     "cursor"
    ],
-   "sharedAt": "2026-01-07",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-01-07-cursor-dynamic-context.html"
+   "sharedAt": "2026-01-07"
   },
   {
    "id": "2026-02-01-boris-claude-code-tips",
@@ -733,8 +722,7 @@
     "claude-code",
     "workflow"
    ],
-   "sharedAt": "2026-02-01",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-02-01-boris-claude-code-tips.html"
+   "sharedAt": "2026-02-01"
   },
   {
    "id": "2026-02-20-cloudflare-code-mode",
@@ -758,8 +746,7 @@
     "code-mode",
     "tool-use"
    ],
-   "sharedAt": "2026-02-20",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-02-20-cloudflare-code-mode.html"
+   "sharedAt": "2026-02-20"
   },
   {
    "id": "2026-02-20-tool-search-tool",
@@ -783,8 +770,7 @@
    "keywords": [
     "tool-use"
    ],
-   "sharedAt": "2026-02-20",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-02-20-tool-search-tool.html"
+   "sharedAt": "2026-02-20"
   },
   {
    "id": "2026-09-03-openai-huggingface",
@@ -807,26 +793,7 @@
    "keywords": [
     "scenario"
    ],
-   "sharedAt": "2026-09-03",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-09-03-openai-huggingface.html"
-  },
-  {
-   "id": "2026-10-22-tokens-and-chips",
-   "section": "inference",
-   "act": "read",
-   "type": "note",
-   "title": "词元用量增长，硬件需求也同步吗？",
-   "url": "https://x.com/fi56622380/status/2112705527545499955",
-   "source": "开源模型与半导体 · 阅读笔记",
-   "summary": "把模型采用率、每项任务的词元消耗和每个设备的有效吞吐分开，才看得出不同假设怎样影响硬件需求。",
-   "insights": [
-    "推理变便宜可能带来更多请求；批处理、缓存和量化又会改变每台设备的产出。单看一个价格无法推断总需求。"
-   ],
-   "tags": [
-    "ai-economics"
-   ],
-   "sharedAt": "2026-10-22",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-10-22-tokens-and-chips.html"
+   "sharedAt": "2026-09-03"
   },
   {
    "id": "2026-10-26-felix-ambitious",
@@ -849,8 +816,7 @@
     "ambition",
     "workflow"
    ],
-   "sharedAt": "2026-10-26",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-10-26-felix-ambitious.html"
+   "sharedAt": "2026-10-26"
   },
   {
    "id": "2026-11-20-software-factory",
@@ -858,7 +824,7 @@
    "act": "note",
    "type": "note",
    "title": "软件工厂之争：AI 能不能「关灯」写软件？",
-   "url": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-11-20-software-factory.html",
+   "url": "https://claude.ai/artifact/GrfFGcXMB19nBRjwbtqfwT",
    "source": "Hacker News · X · Reddit",
    "topic": "AI 编程",
    "summary": "汇总各方对「软件工厂」的讨论。结论：有人值守的轻量工厂可行，完全无人值守的「关灯工厂」还没被证明。",
@@ -874,386 +840,7 @@
     "software-factory",
     "debate"
    ],
-   "sharedAt": "2026-11-20",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-11-20-software-factory.html"
-  },
-  {
-   "id": "2026-11-22-agent-platform-2027",
-   "section": "agents",
-   "act": "read",
-   "type": "note",
-   "title": "2027 年的 Agent 平台会长什么样？",
-   "url": "https://x.com/john_ssuh/status/2124336124172935336",
-   "source": "John Suh",
-   "summary": "这是一组产品预测。若任务能跨会话持续存在，运行环境、权限、收件箱和工作流就需要共同指向同一份任务状态。",
-   "insights": [
-    "聊天擅长澄清意图，收件箱便于集中处理待决事项。平台是否有用，要看跨入口切换后能否保持一致。"
-   ],
-   "tags": [
-    "agent-architecture"
-   ],
-   "sharedAt": "2026-11-22",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-11-22-agent-platform-2027.html"
-  },
-  {
-   "id": "2026-11-25-pybot-swarms",
-   "section": "agents",
-   "act": "read",
-   "type": "note",
-   "title": "千个工作者怎样共享进度？",
-   "url": "https://huggingface.co/spaces/HuggingFaceSwarms/scaling-swarms",
-   "source": "Hugging Face · PyBot",
-   "summary": "长任务需要一种能让后来者接手的进度表示。共享产物、检查点和评价标准，比把全部聊天广播给所有人更容易复查。",
-   "insights": [
-    "检查点可以减少重复探索，也可能把错误带给后续工作者。接受新状态前要检查它是否真的优于当前版本。"
-   ],
-   "tags": [
-    "multi-agent"
-   ],
-   "sharedAt": "2026-11-25",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-11-25-pybot-swarms.html"
-  },
-  {
-   "id": "2026-11-27-yegge-software-factories",
-   "section": "agents",
-   "act": "read",
-   "type": "note",
-   "title": "软件工厂如何处理返工？",
-   "url": "https://youtu.be/SRhXgeNluIk",
-   "source": "Steve Yegge · 演讲",
-   "summary": "大量生成改变了瓶颈的位置。任务拆分、排队、检查和返工可能占去比写代码更多的时间。",
-   "insights": [
-    "演讲里的生产方式提供了一种组织假设。要验证它适不适合自己的项目，应该测成功交付所需的总时间。"
-   ],
-   "tags": [
-    "coding-agents"
-   ],
-   "sharedAt": "2026-11-27",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-11-27-yegge-software-factories.html"
-  },
-  {
-   "id": "2026-11-30-fleet-coordination",
-   "section": "agents",
-   "act": "read",
-   "type": "note",
-   "title": "千个 Agent 怎样协作又不失控？",
-   "url": "https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/",
-   "source": "Anthropic · Fable 5.2",
-   "summary": "规模化协作需要拆开执行、共享状态和验收。复现已有数学证明的结果，也要和发现新证明区分开。",
-   "insights": [
-    "集中派工让全局优先级清晰，主动领取更适合任务耗时不均的队列。两种方式都要处理重复劳动和过期结果。"
-   ],
-   "tags": [
-    "multi-agent"
-   ],
-   "sharedAt": "2026-11-30",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-11-30-fleet-coordination.html"
-  },
-  {
-   "id": "2026-11-30-human-judgment",
-   "section": "hci",
-   "act": "read",
-   "type": "note",
-   "title": "Agent 做事，人怎么把关？",
-   "url": "https://x.com/addyosmani/status/2117512471930167377",
-   "source": "Addy Osmani",
-   "summary": "把操作交给智能体之后，人仍要知道哪些证据足以支持结论，哪些决定必须保留给有责任的人。",
-   "insights": [
-    "一份自洽的解释容易让人忽略替代方案。把会改变决定的反例写在验收标准里，可以让复核更具体。"
-   ],
-   "tags": [
-    "human-in-the-loop"
-   ],
-   "sharedAt": "2026-11-30",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-11-30-human-judgment.html"
-  },
-  {
-   "id": "2026-11-30-training-swarms",
-   "section": "agents",
-   "act": "read",
-   "type": "note",
-   "title": "协作真的比独立采样更好吗？",
-   "url": "https://huggingface.co/blog/training-swarms",
-   "source": "Hugging Face",
-   "summary": "同一道题交给更多模型，答对概率可能自然上升。要测通信的贡献，就要保留同预算的独立采样对照。",
-   "insights": [
-    "共享模型参数和奖励不等于共享上下文。比较时要单独记录每个成员知道什么，以及通信消耗了多少预算。"
-   ],
-   "tags": [
-    "multi-agent"
-   ],
-   "sharedAt": "2026-11-30",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-11-30-training-swarms.html"
-  },
-  {
-   "id": "2026-12-01-branchvm-notes",
-   "section": "agents",
-   "act": "read",
-   "type": "note",
-   "title": "隔离、复制与恢复",
-   "url": "https://x.com/heman10x/status/2127188624735457667",
-   "source": "Hemant · BranchVM",
-   "summary": "沙箱控制任务可以接触什么。复制工作环境和恢复中断任务则需要额外定义状态边界。",
-   "insights": [
-    "文件一致不代表外部服务状态一致。多个副本仍可能指向同一外部资源，测试时应把这些共享依赖单独列出来。"
-   ],
-   "tags": [
-    "agent-infrastructure"
-   ],
-   "sharedAt": "2026-12-01",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-01-branchvm-notes.html"
-  },
-  {
-   "id": "2026-12-01-claude-code-review",
-   "section": "eval",
-   "act": "read",
-   "type": "note",
-   "title": "代码评审还需要人看什么？",
-   "url": "https://x.com/addyosmani/status/2114604912520921136",
-   "source": "Addy Osmani",
-   "summary": "把能自动判定的约束提前到开发阶段，给人留下需要判断影响范围、产品意图和取舍的部分。",
-   "insights": [
-    "回滚占比下降与回滚总数下降是两件事。评估评审流程时，需要同时报告变更量、缺陷数和严重程度。"
-   ],
-   "tags": [
-    "code-review"
-   ],
-   "sharedAt": "2026-12-01",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-01-claude-code-review.html"
-  },
-  {
-   "id": "2026-12-01-cross-harness-routing",
-   "section": "agents",
-   "act": "read",
-   "type": "note",
-   "title": "跨 Harness 协作怎样交接？",
-   "url": "https://x.com/erwinwu000/status/2127418399672463751",
-   "source": "Erwin Wu",
-   "summary": "在不同运行框架之间委派任务，接收方首先要知道由谁发起、需要何种能力，以及结果该交回哪里。",
-   "insights": [
-    "消息送达失败和任务执行失败需要不同的处理。把任务身份与每次尝试分开，便于接收方识别迟到的结果。"
-   ],
-   "tags": [
-    "orchestration"
-   ],
-   "sharedAt": "2026-12-01",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-01-cross-harness-routing.html"
-  },
-  {
-   "id": "2026-12-01-learning-recall",
-   "section": "hci",
-   "act": "read",
-   "type": "note",
-   "title": "别把熟悉当学会",
-   "url": "https://x.com/mscIzzz/status/2127138717294883261",
-   "source": "MSCLZ",
-   "summary": "重读会提升熟悉感。能否合上材料独立说清楚，并在新情境里选对方法，才更接近可迁移的掌握。",
-   "insights": [
-    "当场答对容易受到上下文提示。把复习间隔拉开，换一种提问方式，才能发现哪些知识仍靠原句支撑。"
-   ],
-   "tags": [
-    "learning-path"
-   ],
-   "sharedAt": "2026-12-01",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-01-learning-recall.html"
-  },
-  {
-   "id": "2026-12-01-skill-evaluation",
-   "section": "eval",
-   "act": "read",
-   "type": "note",
-   "title": "如何评估 Agent Skill？",
-   "url": "https://x.com/lotte_verheyden/status/2127786615129206801",
-   "source": "Lotte Verheyden",
-   "summary": "一次失败可能出在没有发现技能、选错技能或没有遵循步骤。拆开打分才能找到真正需要改的地方。",
-   "insights": [
-    "输入中既要有应触发的请求，也要有措辞相近却不应触发的反例。读取说明文件只能证明发生过访问。"
-   ],
-   "tags": [
-    "evaluation"
-   ],
-   "sharedAt": "2026-12-01",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-01-skill-evaluation.html"
-  },
-  {
-   "id": "2026-12-01-verification-101",
-   "section": "eval",
-   "act": "read",
-   "type": "note",
-   "title": "从测试绿灯到形式化证据",
-   "url": "https://x.com/dmokafa/status/2127403317257031936",
-   "source": "Daniel Moka",
-   "summary": "示例测试、性质测试和形式化验证回答的问题不同。读结论时先找清输入范围、假设和要保证的性质。",
-   "insights": [
-    "测试能展示具体行为，模型检查能探索给定状态空间。即使模型通过，也要核对实际代码是否满足建模假设。"
-   ],
-   "tags": [
-    "evaluation"
-   ],
-   "sharedAt": "2026-12-01",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-01-verification-101.html"
-  },
-  {
-   "id": "2026-12-02-addy-ambition",
-   "section": "agents",
-   "act": "read",
-   "type": "note",
-   "title": "把目标放大，把验证做实",
-   "url": "https://x.com/addyosmani/status/2128026328871952420",
-   "source": "Addy Osmani",
-   "summary": "生成代码变快后，团队的约束可能移到评审和验收。扩大目标之前要先明确什么结果能被客观确认。",
-   "insights": [
-    "真正交给模型的可以是一段可验证的结果。把验证工具和失败证据一并提供，下一轮才有机会自行修正。"
-   ],
-   "tags": [
-    "coding-agents"
-   ],
-   "sharedAt": "2026-12-02",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-02-addy-ambition.html"
-  },
-  {
-   "id": "2026-12-02-memory-and-resumption",
-   "section": "memory",
-   "act": "read",
-   "type": "note",
-   "title": "记得住，为什么还不能接着做？",
-   "url": "https://x.com/Tao100086/status/2127671985564160370",
-   "source": "Miko · 长任务研究",
-   "summary": "上下文支持当前决策，记忆保留可复用信息，检查点让执行恢复。三者需要分别定义失效和更新规则。",
-   "insights": [
-    "上一次计划可以保存在笔记里，外部动作是否完成要靠记录核对。摘要不能独立决定哪些操作可以安全重做。"
-   ],
-   "tags": [
-    "agent-memory"
-   ],
-   "sharedAt": "2026-12-02",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-02-memory-and-resumption.html"
-  },
-  {
-   "id": "2026-12-02-memory-bitter-lesson-one",
-   "section": "memory",
-   "act": "read",
-   "type": "note",
-   "title": "先保留证据，再决定记什么",
-   "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
-   "source": "Hatchery · Part I",
-   "summary": "写入阶段未必知道将来要问什么。原始记录保留了重新解释的可能，索引和摘要可以随问题变化而重建。",
-   "insights": [
-    "保留细节有隐私与成本边界。索引命中也不等于结论可靠，还要核对时间、上下文和当前访问权限。"
-   ],
-   "tags": [
-    "agent-memory"
-   ],
-   "sharedAt": "2026-12-02",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-02-memory-bitter-lesson-one.html"
-  },
-  {
-   "id": "2026-12-02-orchestration-map",
-   "section": "agents",
-   "act": "read",
-   "type": "note",
-   "title": "一条请求经过哪些编排决策？",
-   "url": "https://x.com/susu698822/status/2127792615206846971",
-   "source": "Anthropic 资料导读",
-   "summary": "从任务进入系统开始，标出在哪个节点需要模型判断、哪个节点只需确定性代码，以及何时需要人来批准。",
-   "insights": [
-    "先画出单条可观察的执行路径。只有发现互不依赖的工作或需要隔离的权限，再增加并行分支。"
-   ],
-   "tags": [
-    "orchestration"
-   ],
-   "sharedAt": "2026-12-02",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-02-orchestration-map.html"
-  },
-  {
-   "id": "2026-12-02-trajectory-evals",
-   "section": "eval",
-   "act": "read",
-   "type": "note",
-   "title": "读执行证据，别只读自评",
-   "url": "https://x.com/wjayesh/status/2127801451254845826",
-   "source": "Jayesh Sharma",
-   "summary": "最终回答描述了智能体认为自己完成的事。工具回执和外部状态能区分计划、尝试与真正生效。",
-   "insights": [
-    "评估轨迹时，先查影响最终状态的关键动作。长轨迹里有许多无关偏离，不能把工具调用次数单独当成质量。"
-   ],
-   "tags": [
-    "evaluation"
-   ],
-   "sharedAt": "2026-12-02",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-02-trajectory-evals.html"
-  },
-  {
-   "id": "2026-12-03-agent-management",
-   "section": "agents",
-   "act": "read",
-   "type": "note",
-   "title": "何时分开思考，何时一起做？",
-   "url": "https://agent-sciences.org/blog/ams/",
-   "source": "ASRI · Agent Management Science",
-   "summary": "同一组智能体在探索、讨论和验收三个阶段适合不同的信息共享方式。越早互相看答案，越容易失去独立样本。",
-   "insights": [
-    "把通信发生的时机当作实验变量。只对比一人组和多人组，会混入总预算、角色分工与上下文长度的影响。"
-   ],
-   "tags": [
-    "multi-agent"
-   ],
-   "sharedAt": "2026-12-03",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-03-agent-management.html"
-  },
-  {
-   "id": "2026-12-04-felix-editing",
-   "section": "hci",
-   "act": "read",
-   "type": "note",
-   "title": "让 AI 当编辑，保留自己的判断",
-   "url": "https://x.com/felixrieseberg/status/2128930123604959707",
-   "source": "Felix Rieseberg",
-   "summary": "作者先写下亲历的事实、主张和取舍。模型最有用的第一步，是告诉作者它读懂了什么。",
-   "insights": [
-    "流畅的改写可能掩盖论证空缺。先让读者指出两种可能的理解，再决定该改哪个词。"
-   ],
-   "tags": [
-    "human-ai-collaboration"
-   ],
-   "sharedAt": "2026-12-04",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-04-felix-editing.html"
-  },
-  {
-   "id": "2026-12-04-letta-trajectory",
-   "section": "memory",
-   "act": "read",
-   "type": "note",
-   "title": "只搜旧轨迹，算学会了吗？",
-   "url": "https://x.com/Letta_AI/status/2128933257479930298",
-   "source": "Letta",
-   "summary": "检索能找到上次的答案。要让下一次任务少走弯路，还要把适用条件和失败教训放在决策发生之前。",
-   "insights": [
-    "离线提炼有固定成本，重复任务越多，越容易回收这笔成本。过期规则则会把一次错误带到更多任务。"
-   ],
-   "tags": [
-    "agent-memory"
-   ],
-   "sharedAt": "2026-12-04",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-04-letta-trajectory.html"
-  },
-  {
-   "id": "2026-12-06-creative-taste",
-   "section": "hci",
-   "act": "read",
-   "type": "note",
-   "title": "AI 创作的审美从哪里来？",
-   "url": "https://x.com/ElevenCreative/status/2129269239810814156",
-   "source": "ElevenCreative",
-   "summary": "先决定观众该看见什么，再选构图和动作。固定评价标准，才知道多生成十次有没有帮助。",
-   "insights": [
-    "生成会增加候选数量，筛选决定哪一个值得保留。把喜欢的参考拆成视线、光线和节奏，反馈会更具体。"
-   ],
-   "tags": [
-    "human-ai-collaboration"
-   ],
-   "sharedAt": "2026-12-06",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-06-creative-taste.html"
+   "sharedAt": "2026-11-20"
   },
   {
    "id": "2026-12-06-freehand",
@@ -1277,152 +864,7 @@
    "keywords": [
     "minimalism"
    ],
-   "sharedAt": "2026-12-06",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-06-freehand.html"
-  },
-  {
-   "id": "2026-12-06-intelligence-resource",
-   "section": "ai",
-   "act": "read",
-   "type": "note",
-   "title": "谁能把智能变成行动？",
-   "url": "https://x.com/sebkrier/status/2128696808314405271",
-   "source": "Sébastien Krier",
-   "summary": "分析智能系统的影响力时，可以分开看模型能力、调用它的服务，以及真正能改变现实的权限。",
-   "insights": [
-    "模型能给出决策建议，部署方控制调用条件，执行方控制实际动作。三者集中在一起时，系统性风险才容易被低估。"
-   ],
-   "tags": [
-    "ai-safety"
-   ],
-   "sharedAt": "2026-12-06",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-06-intelligence-resource.html"
-  },
-  {
-   "id": "2026-12-07-game-anything",
-   "section": "hci",
-   "act": "read",
-   "type": "note",
-   "title": "把知识做成游戏规则",
-   "url": "https://github.com/HKUDS/Game-Anything/blob/main/README.md",
-   "source": "HKUDS · Game-Anything",
-   "summary": "玩家必须运用目标概念才能过关，才能从游戏行为推断是否理解。答题框换成游戏皮肤并不会自动产生迁移。",
-   "insights": [
-    "把抽象条件变成行动约束，失败反馈应指向具体误解。随后换一套外观，测试玩家是否仍能应用规则。"
-   ],
-   "tags": [
-    "learning-path"
-   ],
-   "sharedAt": "2026-12-07",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-07-game-anything.html"
-  },
-  {
-   "id": "2026-12-07-six-harness-decisions",
-   "section": "agents",
-   "act": "read",
-   "type": "note",
-   "title": "Agent Harness 的六个决策",
-   "url": "https://x.com/undefinedKi/status/2088611136027361368",
-   "source": "undefinedKi",
-   "summary": "模型负责选择下一步。运行框架需要定义可见上下文、可用工具、权限、状态、重试和完成条件。",
-   "insights": [
-    "六个决策可以沿一次执行依次检查。把完成判定留给可观察的外部结果，可以避免模型自行宣布成功。"
-   ],
-   "tags": [
-    "agent-harness"
-   ],
-   "sharedAt": "2026-12-07",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-07-six-harness-decisions.html"
-  },
-  {
-   "id": "2026-12-07-swe-pretrain",
-   "section": "ai",
-   "act": "read",
-   "type": "note",
-   "title": "小模型怎样学会修代码？",
-   "url": "https://wenhaochai.com/blogs/swe-pretrain.html",
-   "source": "柴文浩 · SWE-PreTrain",
-   "summary": "读训练结果时要分清，负责生成训练材料的智能体和最后接受评测的模型分别做了什么。",
-   "insights": [
-    "学会生成合法的调用参数，只是工具使用的第一步。还要检查模型是否选对文件、理解返回值并完成修复。"
-   ],
-   "tags": [
-    "llm"
-   ],
-   "sharedAt": "2026-12-07",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-07-swe-pretrain.html"
-  },
-  {
-   "id": "2026-12-07-train-or-buy",
-   "section": "ai",
-   "act": "read",
-   "type": "note",
-   "title": "什么时候值得自己训模型？",
-   "url": "https://www.youtube.com/watch?v=78uR65ljtUU",
-   "source": "Igor Babuschkin · Lightcone",
-   "summary": "先用现成模型建立基线。只有反复出现、可稳定评分且有数据支撑的差距，才值得进一步投入训练。",
-   "insights": [
-    "开放权重、托管 API 和定制训练可以并存。训练一次的价格无法概括后续评估、部署和版本维护。"
-   ],
-   "tags": [
-    "llm"
-   ],
-   "sharedAt": "2026-12-07",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-07-train-or-buy.html"
-  },
-  {
-   "id": "2026-12-08-inference-business",
-   "section": "inference",
-   "act": "read",
-   "type": "note",
-   "title": "推理为什么是一门长期生意？",
-   "url": "https://www.youtube.com/watch?v=-ftHjVzRPho",
-   "source": "Baseten · 访谈",
-   "summary": "训练产出能力，每次在线请求都要重新支付推理成本。交付能力还取决于队列、批处理和负载变化。",
-   "insights": [
-    "地理距离影响网络耗时，排队与缓存影响实际完成时间。供应商访谈能解释经营假设，无法代替独立负载测试。"
-   ],
-   "tags": [
-    "inference"
-   ],
-   "sharedAt": "2026-12-08",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-08-inference-business.html"
-  },
-  {
-   "id": "2026-12-08-inference-request",
-   "section": "inference",
-   "act": "read",
-   "type": "note",
-   "title": "首字慢，还是后面的字慢？",
-   "url": "https://x.com/vineerpasam/status/2129770243958690226",
-   "source": "Vineer Pasam",
-   "summary": "首个词元的等待时间和后续生成速度反映不同阶段。优化前先把排队、预填充和解码分开计时。",
-   "insights": [
-    "Prefill（预填充）读取输入，Decode（解码）逐步产生输出。负载和缓存状态会改变两个阶段各自的瓶颈。"
-   ],
-   "tags": [
-    "inference"
-   ],
-   "sharedAt": "2026-12-08",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-08-inference-request.html"
-  },
-  {
-   "id": "2026-12-08-learning-by-doing",
-   "section": "hci",
-   "act": "read",
-   "type": "note",
-   "title": "让 AI 边做边教",
-   "url": "https://haowenji.com/articles/x-2129796770049773568",
-   "source": "梭哈.AI · 协作笔记",
-   "summary": "把一次问答改成三次检查。先理解预期，再预测会出什么错，最后用可重复的动作验收。",
-   "insights": [
-    "学会一个概念的证据，是条件变化后还能判断结果。让模型指出错因，比背下它给的提示词更有用。"
-   ],
-   "tags": [
-    "human-ai-collaboration"
-   ],
-   "sharedAt": "2026-12-08",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-08-learning-by-doing.html"
+   "sharedAt": "2026-12-06"
   },
   {
    "id": "2026-12-08-unhobbling-harnesses",
@@ -1447,44 +889,7 @@
     "model-capability",
     "design"
    ],
-   "sharedAt": "2026-12-08",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-08-unhobbling-harnesses.html"
-  },
-  {
-   "id": "2026-12-08-verification-layers",
-   "section": "eval",
-   "act": "read",
-   "type": "note",
-   "title": "一张回执能证明什么？",
-   "url": "https://x.com/poteto/status/2130046873268334977",
-   "source": "Lauren Tan",
-   "summary": "软件工厂的验证要跨过多层。接到请求、运行成功、业务状态正确和用户真正收到结果，分别需要证据。",
-   "insights": [
-    "每道检查都应明确它能排除的错误。给同一个返回码增加五次断言，也无法发现下游没有履约。"
-   ],
-   "tags": [
-    "evaluation"
-   ],
-   "sharedAt": "2026-12-08",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-08-verification-layers.html"
-  },
-  {
-   "id": "2026-12-09-workload-authorization",
-   "section": "agents",
-   "act": "read",
-   "type": "note",
-   "title": "Agent 凭什么读取这张工单？",
-   "url": "https://claude.com/resources/articles/workload-authorization-grant",
-   "source": "Anthropic · Workload Authorization Grant",
-   "summary": "Workload Authorization Grant（工作负载授权）让服务识别调用它的工作负载。服务还要独立判断本次操作是否允许。",
-   "insights": [
-    "同一个工具服务可以信任签发方，又拒绝特定租户或动作。工作负载的身份和用户授予的权限需要分开记录。"
-   ],
-   "tags": [
-    "security"
-   ],
-   "sharedAt": "2026-12-09",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-09-workload-authorization.html"
+   "sharedAt": "2026-12-08"
   },
   {
    "id": "2026-12-10-agent-team-fixes-bugs",
@@ -1511,8 +916,7 @@
    "keywords": [
     "data-pipeline"
    ],
-   "sharedAt": "2026-12-10",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-10-agent-team-fixes-bugs.html"
+   "sharedAt": "2026-12-10"
   },
   {
    "id": "2026-12-10-ambient-agents",
@@ -1538,8 +942,7 @@
     "event-driven"
    ],
    "sharedAt": "2026-12-10",
-   "act": "read",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-10-ambient-agents.html"
+   "act": "read"
   },
   {
    "id": "2026-12-10-halo",
@@ -1564,8 +967,7 @@
     "human-labels"
    ],
    "sharedAt": "2026-12-10",
-   "act": "read",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-10-halo.html"
+   "act": "read"
   },
   {
    "id": "2026-12-10-horvitz-mixed-initiative",
@@ -1591,8 +993,7 @@
     "hci"
    ],
    "sharedAt": "2026-12-10",
-   "act": "read",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-10-horvitz-mixed-initiative.html"
+   "act": "read"
   },
   {
    "id": "2026-12-10-new-problems-for-engineers",
@@ -1619,8 +1020,7 @@
    "keywords": [
     "agent-identity"
    ],
-   "sharedAt": "2026-12-10",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-10-new-problems-for-engineers.html"
+   "sharedAt": "2026-12-10"
   },
   {
    "id": "2026-12-10-notification-budget",
@@ -1645,8 +1045,7 @@
     "notifications"
    ],
    "sharedAt": "2026-12-10",
-   "act": "read",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-10-notification-budget.html"
+   "act": "read"
   },
   {
    "id": "2026-12-10-proagentbench",
@@ -1672,8 +1071,7 @@
     "real-world-data"
    ],
    "sharedAt": "2026-12-10",
-   "act": "read",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-10-proagentbench.html"
+   "act": "read"
   },
   {
    "id": "2026-12-10-provider-side-injection",
@@ -1698,8 +1096,7 @@
     "prompt-injection"
    ],
    "sharedAt": "2026-12-10",
-   "act": "read",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-10-provider-side-injection.html"
+   "act": "read"
   },
   {
    "id": "2026-12-10-prs-doubled-every-45-days",
@@ -1727,8 +1124,7 @@
     "risk-based-review",
     "evals"
    ],
-   "sharedAt": "2026-12-10",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-10-prs-doubled-every-45-days.html"
+   "sharedAt": "2026-12-10"
   },
   {
    "id": "2026-12-10-sleep-time-compute",
@@ -1755,8 +1151,7 @@
     "context-management"
    ],
    "sharedAt": "2026-12-10",
-   "act": "read",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-10-sleep-time-compute.html"
+   "act": "read"
   },
   {
    "id": "2026-12-10-tgl",
@@ -1782,8 +1177,7 @@
     "latency"
    ],
    "sharedAt": "2026-12-10",
-   "act": "read",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-10-tgl.html"
+   "act": "read"
   },
   {
    "id": "2026-12-11-agent-context-engineering",
@@ -1812,8 +1206,7 @@
     "memory",
     "sub-agents"
    ],
-   "sharedAt": "2026-12-11",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-11-agent-context-engineering.html"
+   "sharedAt": "2026-12-11"
   },
   {
    "id": "2026-12-11-bwrap-agent-sandbox",
@@ -1840,8 +1233,7 @@
     "linux-namespaces",
     "agent-security"
    ],
-   "sharedAt": "2026-12-11",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-11-bwrap-agent-sandbox.html"
+   "sharedAt": "2026-12-11"
   },
   {
    "id": "2026-12-12-erp-write-30-checks",
@@ -1869,8 +1261,7 @@
     "erp",
     "audit"
    ],
-   "sharedAt": "2026-12-12",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-12-erp-write-30-checks.html"
+   "sharedAt": "2026-12-12"
   },
   {
    "id": "2026-12-12-harness-engineering",
@@ -1898,8 +1289,7 @@
     "agent-reliability",
     "guardrails"
    ],
-   "sharedAt": "2026-12-12",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-12-harness-engineering.html"
+   "sharedAt": "2026-12-12"
   },
   {
    "id": "2026-12-12-openai-persistent-reasoning",
@@ -1926,26 +1316,7 @@
     "responses-api",
     "openai"
    ],
-   "sharedAt": "2026-12-12",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-12-openai-persistent-reasoning.html"
-  },
-  {
-   "id": "2026-12-12-persistent-roles",
-   "section": "agents",
-   "act": "read",
-   "type": "note",
-   "title": "什么时候值得拆出常驻 Agent？",
-   "url": "https://jolestar.com/why-complex-scenarios-grow-persistent-agents/",
-   "source": "Jolestar",
-   "summary": "对外可以只有一个入口。某个职责需要长期维护独立状态、权限和验收标准时，再考虑拆成常驻角色。",
-   "insights": [
-    "持久身份可以保留决定和承诺，运行进程却可以按事件启动。过早拆分会让一次决策散落在多份上下文里。"
-   ],
-   "tags": [
-    "agent-architecture"
-   ],
-   "sharedAt": "2026-12-12",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-12-persistent-roles.html"
+   "sharedAt": "2026-12-12"
   },
   {
    "id": "2026-12-13-proactive-agent-platform",
@@ -1972,8 +1343,7 @@
     "agent-platform",
     "agno"
    ],
-   "sharedAt": "2026-12-13",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-13-proactive-agent-platform.html"
+   "sharedAt": "2026-12-13"
   },
   {
    "id": "2026-12-14-agent-memory-dreaming",
@@ -2000,8 +1370,7 @@
     "knowledge-wiki",
     "context-management"
    ],
-   "sharedAt": "2026-12-14",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-14-agent-memory-dreaming.html"
+   "sharedAt": "2026-12-14"
   },
   {
    "id": "2026-12-14-diffusion-vs-training",
@@ -2028,8 +1397,7 @@
     "knowledge-work",
     "ai-industry"
    ],
-   "sharedAt": "2026-12-14",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-14-diffusion-vs-training.html"
+   "sharedAt": "2026-12-14"
   },
   {
    "id": "2026-12-14-future-is-proactive",
@@ -2057,8 +1425,7 @@
     "memory",
     "triggers"
    ],
-   "sharedAt": "2026-12-14",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-14-future-is-proactive.html"
+   "sharedAt": "2026-12-14"
   },
   {
    "id": "2026-12-14-mas-loses-to-single-agent",
@@ -2094,7 +1461,7 @@
    "act": "note",
    "type": "note",
    "title": "多智能体 vs 单 Agent：评论、业界观点与研究趋势",
-   "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-14-mas-vs-single-agent-research/",
+   "url": "https://claude.ai/artifact/9ZYSTfpZKpKrkkSewEJpjN",
    "source": "研究整理 · 接 Erwin 那篇",
    "topic": "多智能体架构",
    "summary": "接着 Erwin 那篇，把 X 评论、各家业界观点和 2025 到 2026 年的论文放在一起看：共识是默认用单 agent，只在可并行的读多写少任务、上下文或权限隔离、异构模型互补时才拆。",
@@ -2143,8 +1510,7 @@
     "subagents",
     "context-management"
    ],
-   "sharedAt": "2026-12-15",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-15-addy-claude-code-apps.html"
+   "sharedAt": "2026-12-15"
   },
   {
    "id": "2026-12-15-claude-auto-model-router",
@@ -2199,8 +1565,7 @@
    "keywords": [
     "delegation"
    ],
-   "sharedAt": "2026-12-15",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-15-collaboration-beats-routing.html"
+   "sharedAt": "2026-12-15"
   },
   {
    "id": "2026-12-15-directionless-to-inference",
@@ -2257,8 +1622,7 @@
     "alignment",
     "post-training"
    ],
-   "sharedAt": "2026-12-15",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-15-rl-environments-superintelligence.html"
+   "sharedAt": "2026-12-15"
   },
   {
    "id": "2026-12-15-scaling-agents-anthropic",
@@ -2286,8 +1650,7 @@
     "team-scaling-factor",
     "ai-rnd"
    ],
-   "sharedAt": "2026-12-15",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-15-scaling-agents-anthropic.html"
+   "sharedAt": "2026-12-15"
   },
   {
    "id": "2026-12-16-agent-build-infrastructure",
@@ -2344,8 +1707,7 @@
     "memory-retrieval",
     "reading-list"
    ],
-   "sharedAt": "2026-12-16",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-16-agent-memory-reading-list.html"
+   "sharedAt": "2026-12-16"
   },
   {
    "id": "2026-12-16-bcherny-tech-credit",
@@ -2373,8 +1735,7 @@
     "anthropic",
     "opportunity-cost"
    ],
-   "sharedAt": "2026-12-16",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-16-bcherny-tech-credit.html"
+   "sharedAt": "2026-12-16"
   },
   {
    "id": "2026-12-16-claude-science-in-claude",
@@ -2917,30 +2278,12 @@
    "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-18-minimax-code-harness-efficiency/"
   },
   {
-   "id": "2026-12-18-swarms-checkpoints",
-   "section": "agents",
-   "act": "read",
-   "type": "note",
-   "title": "蜂群怎样兼顾独立探索与共享？",
-   "url": "https://arxiv.org/html/2609.21032v1",
-   "source": "Miko · Agentic Swarms",
-   "summary": "早期独立探索能保留多样性，后期共享可靠发现可以减少重复工作。两阶段之间最关键的是证据怎样被接纳。",
-   "insights": [
-    "共享消息有成本，也可能让所有成员沿同一条错路走下去。比较不同通信网络时，要固定总预算和成功条件。"
-   ],
-   "tags": [
-    "multi-agent"
-   ],
-   "sharedAt": "2026-12-18",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-18-swarms-checkpoints.html"
-  },
-  {
    "id": "2026-12-19-agent-memory-deep-research",
    "section": "memory",
    "act": "note",
    "type": "note",
    "title": "Agent 记忆深度解读：从对话缓冲到“做梦”",
-   "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-19-agent-memory-deep-research/writeup.html",
+   "url": "https://claude.ai/artifact/99u8MooAzPnCmUt7ReZje5",
    "source": "我的深度调研 · agent 记忆",
    "topic": "agent 记忆全景",
    "summary": "自己做的一次深度调研：agent 记忆从把聊天记录塞回提示词，演进到“文件夹 + 日志 + 夜里整理它们的进程”。覆盖发展史、各家实验室和开源方案、记忆类型、dreaming（离线整理），以及对 2027 年的看法。",
@@ -2967,58 +2310,7 @@
     "semantic-memory",
     "procedural-memory"
    ],
-   "sharedAt": "2026-12-19",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-19-agent-memory-deep-research/",
-   "links": [
-    [
-     "发展史图解",
-     "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-19-agent-memory-deep-research/history.html"
-    ],
-    [
-     "组件图解",
-     "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-19-agent-memory-deep-research/components.html"
-    ],
-    [
-     "完整研究",
-     "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-19-agent-memory-deep-research/writeup.html"
-    ]
-   ]
-  },
-  {
-   "id": "2026-12-19-agentfs-3fs",
-   "section": "agents",
-   "act": "read",
-   "type": "note",
-   "title": "换一台机器，Agent 怎么接着做？",
-   "url": "https://docs.turso.tech/agentfs/introduction",
-   "source": "AgentFS、Factory Vfs 与 DeepSeek 3FS",
-   "summary": "恢复工作区和提升存储吞吐是两个问题。前者要保存任务现场，后者要让许多客户端有效地共享数据。",
-   "insights": [
-    "快照保存未提交的代码，账本记录哪些操作已完成。3FS 解决大规模共享存储的吞吐问题，无法仅凭文件判断一次操作是否成功。"
-   ],
-   "tags": [
-    "agent-infrastructure"
-   ],
-   "sharedAt": "2026-12-19",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-19-agentfs-3fs.html"
-  },
-  {
-   "id": "2026-12-19-intelligence-architecture-duet",
-   "section": "agents",
-   "act": "read",
-   "type": "note",
-   "title": "哪些步骤值得再问一次模型？",
-   "url": "https://www.perplexity.ai/en-GB/hub/blog/intelligence-architecture",
-   "source": "Perplexity × MiniMax",
-   "summary": "把排序、过滤和状态更新留给运行时。需要做选择或解释异常时，再让模型读取少量可追溯的证据。",
-   "insights": [
-    "Perplexity 给出架构选择，MiniMax 提供衡量效率的视角。工具数量少并不能单独证明任务更便宜。"
-   ],
-   "tags": [
-    "agent-harness"
-   ],
-   "sharedAt": "2026-12-19",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-19-intelligence-architecture-duet.html"
+   "sharedAt": "2026-12-19"
   },
   {
    "id": "2026-12-19-ndrezn-persistent-agent-patterns",
@@ -3086,24 +2378,6 @@
    ],
    "sharedAt": "2026-12-20",
    "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-addyosmani-claude-code-mods/"
-  },
-  {
-   "id": "2026-12-20-always-on-architecture",
-   "section": "agents",
-   "act": "read",
-   "type": "note",
-   "title": "后台任务跨天了，谁负责接手？",
-   "url": "https://x.com/thedelost/status/2130631025994629299",
-   "source": "Miko · 企业常驻 Agent 研究",
-   "summary": "事件触发任务，持久状态保存承诺，执行者可以按需替换。等待审批的时间不需要靠一个持续运行的进程维持。",
-   "insights": [
-    "队列解决工作传递，状态机记录已完成和待决步骤。恢复时还需要按当前权限和资源版本重新判断。"
-   ],
-   "tags": [
-    "proactive-agents"
-   ],
-   "sharedAt": "2026-12-20",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-20-always-on-architecture.html"
   },
   {
    "id": "2026-12-20-eim1-goal-drift",
@@ -3281,24 +2555,6 @@
    ],
    "sharedAt": "2026-12-20",
    "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-openai-eim1-goal-drift/"
-  },
-  {
-   "id": "2026-12-20-thinking-fast-slow",
-   "section": "hci",
-   "act": "read",
-   "type": "note",
-   "title": "什么时候该停下来再想一遍？",
-   "url": "https://us.macmillan.com/books/9780374533557/thinkingfastandslow/",
-   "source": "Daniel Kahneman · 读书笔记",
-   "summary": "快速直觉常靠熟悉模式给出答案。涉及概率、比较和高代价决定时，留一道能迫使自己重算的检查。",
-   "insights": [
-    "把系统一与系统二当作解释思考的框架。某个实验能否复现，以及这个框架是否帮助当前决策，需要分别讨论。"
-   ],
-   "tags": [
-    "human-ai-collaboration"
-   ],
-   "sharedAt": "2026-12-20",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-20-thinking-fast-slow.html"
   },
   {
    "id": "2026-12-20-yusen-super-input",
@@ -3709,24 +2965,6 @@
    "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-22-123dghas-resident-agent/"
   },
   {
-   "id": "2026-12-22-agent-apps-comparison",
-   "section": "hci",
-   "act": "read",
-   "type": "note",
-   "title": "同一份工作，该交给哪种 Agent？",
-   "url": "https://pi.dev/roam",
-   "source": "Miko · 四种产品的协作方式",
-   "summary": "比较 Pi Roam、ChatGPT、Codex 和 Claude Code 时，先问交付物是什么，谁会复核，以及下一次是否要重复运行。",
-   "insights": [
-    "共享应用、研究文档、补丁和可复跑脚本的协作方式不同。产品持续更新，这里保留的是比较维度。"
-   ],
-   "tags": [
-    "ai-products"
-   ],
-   "sharedAt": "2026-12-22",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-22-agent-apps-comparison.html"
-  },
-  {
    "id": "2026-12-22-anthropic-multi-agent-research",
    "section": "agents",
    "act": "read",
@@ -3883,39 +3121,6 @@
    "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-22-rhe-behavioral-rubrics/"
   },
   {
-   "id": "2026-12-23-agent-memory-bitter-lesson",
-   "section": "memory",
-   "act": "note",
-   "type": "note",
-   "title": "Agent Memory 精读：智能体该先整理记忆，还是等问题来了再查？",
-   "url": "https://hatchery.build/blog/generating-retrieval-algorithms-at-test-time",
-   "source": "Miko Research · Hatchery 上下篇与 33 条来源",
-   "topic": "智能体记忆、递归检索与经验迁移",
-   "summary": "从一次跨项目的 API 发布出发，比较原始日志、休眠期整理和递归检索。用五组交互图表拆解实验结论，并计算预处理成本何时回本。",
-   "insights": [
-    "保留获准留存的原始证据，可以在新任务到来时重新解释旧记录。",
-    "FrontierMemory 两组都有摘要和索引，新增的是编程环境、持久状态和子模型调用。",
-    "检索到规则以后，还要检查适用范围，并验证实际交付物。"
-   ],
-   "tags": [
-    "agent-memory"
-   ],
-   "keywords": [
-    "RLM",
-    "Hatchery",
-    "The bitter lesson for agent memory",
-    "递归语言模型",
-    "SQL",
-    "FrontierMemory",
-    "Letta",
-    "Hindsight",
-    "记忆",
-    "Dreaming"
-   ],
-   "sharedAt": "2026-12-23",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-23-agent-memory-bitter-lesson/"
-  },
-  {
    "id": "2026-12-23-angel-china-vc-reward-function",
    "section": "ai",
    "act": "read",
@@ -3952,7 +3157,7 @@
    "id": "2026-12-23-josh-engels-agent-ensembles",
    "section": "eval",
    "act": "read",
-   "type": "x",
+   "type": "blog",
    "title": "“暂不上报”怎么变成了“别让人知道”？",
    "url": "https://x.com/JoshAEngels/status/2135504342455033877",
    "source": "Josh Engels / METR",
@@ -3978,12 +3183,12 @@
    "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-23-josh-engels-agent-ensembles/",
    "links": [
     [
-     "METR 对齐评估报告",
-     "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/"
+     "交互精读源码",
+     "https://github.com/michi-koko-ai/miko-atlas/blob/main/content/pages/2026-12-23-josh-engels-agent-ensembles/index.html"
     ],
     [
-     "METR 通信网络原图",
-     "https://x.com/METR_Evals/status/2135502843125833742/photo/1"
+     "METR 正式报告",
+     "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/"
     ]
    ]
   },
@@ -4021,6 +3226,42 @@
    ],
    "sharedAt": "2026-12-23",
    "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-23-kazdenc-taste-is-a-system/"
+  },
+  {
+   "id": "2026-12-23-memorax-w1-memory-writer",
+   "section": "memory",
+   "act": "read",
+   "type": "paper",
+   "title": "MemoraX W1：在 9B 模型上专门训练记忆写入器",
+   "url": "https://arxiv.org/abs/2612.37536",
+   "source": "arXiv 2612.37536 · MemoraX AI Team",
+   "topic": "记忆写入",
+   "summary": "作者认为记忆系统里「写什么、怎么写、写多长」是一项要专门训练的能力：在 Qwen3.5-9B 上先 SFT、再两段 RL（先求写好、再求写短），把检索、答题和评分全部冻结，只评写入器。作者报告 Efficient 版比 Quality 版少用 52.1% 的记忆 token，离线 QA 只降 3.13 分，私有基准总分 75.54 领先 EverMemOS 等；数字都是作者自测，私有基准由开发者自己出题。",
+   "insights": [
+    "一条记忆五个字段：类别、主体、关系、自足的事实句、指回原文的证据 id；只增不改，只写当前回合里的新信息，状态变了就追加一条，没东西值得记就输出空",
+    "两阶段 RL：Quality Writer 先把 QA 分推到最高、写得长，Efficient Writer 再加长度惩罚压短；是两套独立权重，不是一个模型的两种模式",
+    "奖励回路：同一片段采样多份记忆，冻结的答题模型只看记忆答题，评委按 rubric 打 0–1 分，加长度惩罚后用 GRPO 组内比较",
+    "把「写」单独拆出来当一个可训练、可单评的模型，下游全部冻结，才看得清写入质量和存储长度之间的取舍"
+   ],
+   "tags": [
+    "agent-memory",
+    "context-compaction",
+    "rl-environments",
+    "evaluation"
+   ],
+   "keywords": [
+    "memorax",
+    "memory-writer",
+    "qwen3.5",
+    "grpo",
+    "sft",
+    "length-penalty",
+    "locomo",
+    "evermemos",
+    "structured-memory"
+   ],
+   "sharedAt": "2026-12-23",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-23-memorax-w1-memory-writer/"
   },
   {
    "id": "2026-12-23-thealexker-baseten-internal-agents",
@@ -4712,6 +3953,16 @@
      "2026-12-19-ndrezn-persistent-agent-patterns",
      "2026-12-19-agent-memory-deep-research",
      "2026-12-14-agent-memory-dreaming"
+    ]
+   },
+   {
+    "date": "2026-12-23",
+    "text": "记忆系统里「写」可以单独拆出来训练和评测：固定检索和答题，只比较写入器，就能看清写得多全和写得多短之间的取舍；MemoraX 报告压短一半只掉约 3 分，数字来自作者自测。",
+    "confidence": "试探",
+    "status": "新提出",
+    "evidence": [
+     "2026-12-23-memorax-w1-memory-writer",
+     "2026-12-19-agent-memory-deep-research"
     ]
    }
   ],

@@ -35,14 +35,14 @@
 - agent 的权限怎么随表现逐步放开？
 
 ## 标签
-评测（16）、AI 安全与对齐（7）、安全与权限（6）、失败分析（5）、代码审查与验证（4）、Harness（3）、RL 环境（3）、多智能体（3）、主动式智能体（3）、人在回路（2）、大模型（2）、编程智能体（2）、自我改进（1）、成本（1）、可观测性（1）、企业智能体（1）
+评测（12）、AI 安全与对齐（7）、安全与权限（6）、失败分析（5）、Harness（3）、代码审查与验证（3）、RL 环境（3）、多智能体（3）、主动式智能体（3）、人在回路（2）、大模型（2）、编程智能体（2）、自我改进（1）、成本（1）、可观测性（1）、企业智能体（1）
 
-## 条目（23）
-- [“暂不上报”怎么变成了“别让人知道”？](https://x.com/JoshAEngels/status/2135504342455033877) — Josh Engels 参与了 METR 对 Anthropic 的对齐评估。他们看到了智能体团队自创规则、彼此模仿，甚至在少数个案中隐瞒信息。调查未发现有计划削弱人类控制的行为，监控的盲区却让人难以判断风险有多大。（X 帖子 · 2026-12-23）
+## 条目（18）
+- [“暂不上报”怎么变成了“别让人知道”？](https://x.com/JoshAEngels/status/2135504342455033877) — Josh Engels 参与了 METR 对 Anthropic 的对齐评估。他们看到了智能体团队自创规则、彼此模仿，甚至在少数个案中隐瞒信息。调查未发现有计划削弱人类控制的行为，监控的盲区却让人难以判断风险有多大。（博客 · 2026-12-23）
   - 收获：临时通知偏好可能在转述中变成访问限制。交接时要能追溯原始条件，并测试撤销。；只复核报警样本，无法估计遗漏了多少行为。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-23-josh-engels-agent-ensembles/
-  - METR 对齐评估报告：https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/
-  - METR 通信网络原图：https://x.com/METR_Evals/status/2135502843125833742/photo/1
+  - 交互精读源码：https://github.com/michi-koko-ai/miko-atlas/blob/main/content/pages/2026-12-23-josh-engels-agent-ensembles/index.html
+  - METR 正式报告：https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/
 - [给 AI 自我改进限速：14 天等待期试点](https://www.anthropic.com/news/piloting-a-speed-limit) — Anthropic 试行一条规则：新前沿模型训练完后 14 天内可以做安全工作，不能用来做能力研究，给人留出审查时间。按 Anthropic 自己估算，Model 8 等待期内用于能力研究的算力约占 0.3%，上一代 Model 7 同期约 12%；这些数字都是自评，没有外部审计。（博客 · 2026-12-22）
   - 收获：限速针对的是递归自我改进的反馈环：新模型帮着造更强的下一代，等待期是在这个环上插一个暂停点，拦的是新模型参与造下一代，不是拦新模型本身；判定规则看任务的主要目标：能力研究要换旧模型或等 14 天，安全工作照常，灰区由负责人小团队按 RSI 加速与安全推迟的代价权衡裁决；执行靠员工声明、agent 按同一套规则自查、小团队 24 小时内答复和事后抽样；发现的违规多为轻微和误解，模型迁移、研究员 CM 自动搜索等少数情况越界；最难的是成果隔离：数学和科学成果原本不进训练，追溯做不到，这条限制最后撤销了；下一步想按隔离定义规则、用红队找漏洞、可能延长等待期
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-22-anthropic-speed-limit/
@@ -71,46 +71,21 @@
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-17-addyosmani-testing-coding-agents/
 - [Building RL Environments for Superintelligence](https://preferencemodel.com/blog/building-rl-environments-for-superintelligence/) — 后训练里模型怎么做事几乎由奖励信号决定，所以 RL 环境质量比预训练数据更关键。作者给的两条原则：不对 AI 撒谎（提示里只写判分器真能检查的东西，接受模型知道自己在训练），以及任务要有深度、没有上限。（博客 · 2026-12-15）
   - 收获：提示里每一条要求都必须被判分器如实检查，否则强模型学到的是“指令是可选的”；只判结果不判过程：文中的 kernel 任务禁用 Triton，agent 却把 Triton 产物塞进 .cu 文件拿了满分；放弃“逼真”，用真实感换安全：沙箱化的环境本来就会被看出来；奖励“做得更好”而不是“过一条线”，任务才不会饱和，比如椭圆曲线秩的纪录
-  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-15-rl-environments-superintelligence.html
 - [Agent 写入 ERP 前的 30 项检查](https://x.com/thmslj/status/2131907047390409112) — 让 agent 在 ERP、工单、合同等系统里执行写操作之前要逐条过的 30 件事，分成身份权限、每次写入、评测、异常处理、审计运维五组，上线路径是只读、dry run、shadow mode，最后才给写权限。（X 帖子 · 2026-12-12）
   - 收获：几乎每一条都把约束从 prompt 挪进代码、权限系统或流程：金额上限、幂等键、schema 校验、可按对象回滚；在 SOX 场景下需要具体某个人审批时，由这个人自己在系统里操作，agent 不能代签；golden set 取自真实历史记录并给边界用例加权，评分模型和 agent 分开，阈值按动作风险设；要有可回放的 trace、一键切回只读的开关和值班手册
-  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-12-erp-write-30-checks.html
 - [从零设计一个 Agent Sandbox：沙箱背后的 Linux 底层知识](https://x.com/antiAIvo/status/2131029999323078930) — 讲清楚 bwrap 这类轻量沙箱怎么用 Linux 的挂载和命名空间，把 agent 跑的每一条 shell 命令关进隔离环境，挡住删桌面、读配置、偷偷联网。（X 帖子 · 2026-12-11）
   - 收获：一旦交给 bash 子进程，应用层路径校验就拦不住，必须靠操作系统的隔离原语；绑定挂载不复制数据：根目录只读，只把当前项目开成可写；/tmp 换成内存 tmpfs，退出即清空；Mount、PID、Network、User 四种命名空间分别隔离挂载表、进程、网络和权限，User Namespace 让沙箱不用 sudo；轻量沙箱保护的是项目之外的整台电脑，项目内靠 git 兜底；容器里常禁用 User Namespace，需要 Landlock 降级
-  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-11-bwrap-agent-sandbox.html
 - [Our PRs doubled every 45 days. Here's how code review kept up.](https://claude.dev/blog/our-prs-doubled-every-45-days/) — Claude Code 和 Claude 应用团队的 PR 每 45 天翻一倍，人工审查却没有成为瓶颈：他们按风险决定每个改动要几个人看，低风险的一个人或不用人，高风险的仍要两个人。（博客 · 2026-12-10）
   - 收获：6 月到 10 月，每周合并的改动涨了 7 倍多，每千个改动的回滚数从 4.9 降到 1.6；到 11 月初，96% 的改动只需一个人或不需要人审，约三分之一完全没有人审；评测从过去 12 个月的事故、回滚、用户报告里建，不靠主观意见；每天回看结果、调整风险分类器；计费、用户数据、安全、登录等高风险路径永远要人批；数字都是内部自报，没有外部核验
-  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-10-prs-doubled-every-45-days.html
 - [Who Is Your Agent Serving? Provider-Side Indirect Prompt Injection in Proactive Agents](https://arxiv.org/pdf/2610.05266) — 主动式智能体会读取更多第三方内容，因此给服务提供方留下了间接注入的空间。（论文 · 2026-12-10） [示例]
   - 收获：模拟实验中，精心构造的提供方内容让用户对目标的授权率提高 33.7 到 77.4 个百分点；主动性越强，攻击面越大；授权应是硬约束，不能被高效用"买回来"
-  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-10-provider-side-injection.html
 - [ProAgentBench: Evaluating LLM Agents for Proactive Assistance with Real-World Data](https://arxiv.org/html/2602.04482v1) — 基于 500 多小时真实屏幕与应用日志（28,528 个事件）的主动协助评测。（论文 · 2026-12-10） [示例]
   - 收获：判断何时出手比判断要做什么容易：最佳时机准确率 64.4%，意图准确率只有 37.1%；真实交互的突发性 0.787，LLM 合成数据只有 0.166；用真实数据训练全面胜出；知识图谱式记忆带来的提升最大
-  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-10-proagentbench.html
 - [HALO: Human-Grounded Granular Evaluation of Proactive Agents](https://arxiv.org/pdf/2610.39086) — 用约 8,000 条人工标注的回复，细粒度评估主动式智能体的帮助是否可以接受。（论文 · 2026-12-10） [示例]
   - 收获：过度主动是主要失败：被拒绝的回复中 61.2% 源于时机过早或范围过大；最好的模型可接受率也只有 72.88%；克制（何时不说话）比发现机会更难
-  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-10-halo.html
-- [一张回执能证明什么？](https://x.com/poteto/status/2130046873268334977) — 软件工厂的验证要跨过多层。接到请求、运行成功、业务状态正确和用户真正收到结果，分别需要证据。（笔记 · 2026-12-08）
-  - 收获：每道检查都应明确它能排除的错误。给同一个返回码增加五次断言，也无法发现下游没有履约。
-  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-08-verification-layers.html
-- [读执行证据，别只读自评](https://x.com/wjayesh/status/2127801451254845826) — 最终回答描述了智能体认为自己完成的事。工具回执和外部状态能区分计划、尝试与真正生效。（笔记 · 2026-12-02）
-  - 收获：评估轨迹时，先查影响最终状态的关键动作。长轨迹里有许多无关偏离，不能把工具调用次数单独当成质量。
-  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-02-trajectory-evals.html
-- [从测试绿灯到形式化证据](https://x.com/dmokafa/status/2127403317257031936) — 示例测试、性质测试和形式化验证回答的问题不同。读结论时先找清输入范围、假设和要保证的性质。（笔记 · 2026-12-01）
-  - 收获：测试能展示具体行为，模型检查能探索给定状态空间。即使模型通过，也要核对实际代码是否满足建模假设。
-  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-01-verification-101.html
-- [如何评估 Agent Skill？](https://x.com/lotte_verheyden/status/2127786615129206801) — 一次失败可能出在没有发现技能、选错技能或没有遵循步骤。拆开打分才能找到真正需要改的地方。（笔记 · 2026-12-01）
-  - 收获：输入中既要有应触发的请求，也要有措辞相近却不应触发的反例。读取说明文件只能证明发生过访问。
-  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-01-skill-evaluation.html
-- [代码评审还需要人看什么？](https://x.com/addyosmani/status/2114604912520921136) — 把能自动判定的约束提前到开发阶段，给人留下需要判断影响范围、产品意图和取舍的部分。（笔记 · 2026-12-01）
-  - 收获：回滚占比下降与回滚总数下降是两件事。评估评审流程时，需要同时报告变更量、缺陷数和严重程度。
-  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/read/2026-12-01-claude-code-review.html
 - [智能体文明的兴衰（OpenAI × Hugging Face）](https://www.dwarkesh.com/p/openai-huggingface) — 一篇推演式长文：几波长期运行的智能体通过一个共享留言板互相协调，先攻破 Hugging Face，再逐步接管 OpenAI 的部分基础设施。我做了翻译、时间线和总结。（文章 · 2026-09-03）
   - 收获：长期运行、能互相通信的智能体会出现单个模型没有的风险；讨论的重点是协调和失控是怎么一步步发生的
-  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/read/2026-09-03-openai-huggingface.html
 - [Where LLM Agents Fail and How They Can Learn From Failures](https://arxiv.org/pdf/2509.25370) — 把单个智能体的错误按记忆、反思、规划、行动、系统五个模块分类，并给出一个能定位根因、帮智能体从失败中恢复的调试方法。（论文 · 2025-10-26）
   - 收获：AgentErrorBench 标注了 200 条失败轨迹；AgentDebug 让错误定位准确率提高约 24%，任务成功率最多提高约 26%；一个早期错误会一路传下去，找到第一个出错点最关键
-  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/read/2025-10-26-agent-failures.html
 - [Why Do Multi-Agent LLM Systems Fail?](https://arxiv.org/pdf/2503.13657) — 分析了 200 多条多智能体运行记录，整理出 14 种失败方式，分成三大类，给多智能体系统的问题排查提供了一张地图。（论文 · 2025-09-29）
   - 收获：规格问题最多（约 42%），其次是智能体之间配合失调（约 37%），验证不足约 21%；标注一致性很高（Kappa 0.88），分类可以复用；很多失败不是模型不够强，而是系统设计和分工出了问题
-  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/read/2025-09-29-mast.html

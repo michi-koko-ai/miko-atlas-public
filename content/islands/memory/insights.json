@@ -61,5 +61,15 @@
       "2026-12-19-agent-memory-deep-research",
       "2026-12-14-agent-memory-dreaming"
     ]
+  },
+  {
+    "date": "2026-12-23",
+    "text": "记忆系统里「写」可以单独拆出来训练和评测：固定检索和答题，只比较写入器，就能看清写得多全和写得多短之间的取舍；MemoraX 报告压短一半只掉约 3 分，数字来自作者自测。",
+    "confidence": "试探",
+    "status": "新提出",
+    "evidence": [
+      "2026-12-23-memorax-w1-memory-writer",
+      "2026-12-19-agent-memory-deep-research"
+    ]
   }
 ]

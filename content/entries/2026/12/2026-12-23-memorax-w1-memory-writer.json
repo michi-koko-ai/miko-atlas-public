@@ -1,0 +1,36 @@
+{
+  "id": "2026-12-23-memorax-w1-memory-writer",
+  "section": "memory",
+  "act": "read",
+  "type": "paper",
+  "title": "MemoraX W1：在 9B 模型上专门训练记忆写入器",
+  "url": "https://arxiv.org/abs/2612.37536",
+  "source": "arXiv 2612.37536 · MemoraX AI Team",
+  "topic": "记忆写入",
+  "summary": "作者认为记忆系统里「写什么、怎么写、写多长」是一项要专门训练的能力：在 Qwen3.5-9B 上先 SFT、再两段 RL（先求写好、再求写短），把检索、答题和评分全部冻结，只评写入器。作者报告 Efficient 版比 Quality 版少用 52.1% 的记忆 token，离线 QA 只降 3.13 分，私有基准总分 75.54 领先 EverMemOS 等；数字都是作者自测，私有基准由开发者自己出题。",
+  "insights": [
+    "一条记忆五个字段：类别、主体、关系、自足的事实句、指回原文的证据 id；只增不改，只写当前回合里的新信息，状态变了就追加一条，没东西值得记就输出空",
+    "两阶段 RL：Quality Writer 先把 QA 分推到最高、写得长，Efficient Writer 再加长度惩罚压短；是两套独立权重，不是一个模型的两种模式",
+    "奖励回路：同一片段采样多份记忆，冻结的答题模型只看记忆答题，评委按 rubric 打 0–1 分，加长度惩罚后用 GRPO 组内比较",
+    "把「写」单独拆出来当一个可训练、可单评的模型，下游全部冻结，才看得清写入质量和存储长度之间的取舍"
+  ],
+  "tags": [
+    "agent-memory",
+    "context-compaction",
+    "rl-environments",
+    "evaluation"
+  ],
+  "keywords": [
+    "memorax",
+    "memory-writer",
+    "qwen3.5",
+    "grpo",
+    "sft",
+    "length-penalty",
+    "locomo",
+    "evermemos",
+    "structured-memory"
+  ],
+  "sharedAt": "2026-12-23",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-23-memorax-w1-memory-writer/"
+}

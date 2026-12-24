@@ -4,7 +4,7 @@
   "act": "note",
   "type": "note",
   "title": "软件工厂之争：AI 能不能「关灯」写软件？",
-  "url": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-11-20-software-factory.html",
+  "url": "https://claude.ai/artifact/GrfFGcXMB19nBRjwbtqfwT",
   "source": "Hacker News · X · Reddit",
   "topic": "AI 编程",
   "summary": "汇总各方对「软件工厂」的讨论。结论：有人值守的轻量工厂可行，完全无人值守的「关灯工厂」还没被证明。",
@@ -20,6 +20,5 @@
     "software-factory",
     "debate"
   ],
-  "sharedAt": "2026-11-20",
-  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/read/2026-11-20-software-factory.html"
+  "sharedAt": "2026-11-20"
 }

@@ -4,7 +4,7 @@
   "act": "note",
   "type": "note",
   "title": "Agent 记忆深度解读：从对话缓冲到“做梦”",
-  "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-19-agent-memory-deep-research/writeup.html",
+  "url": "https://claude.ai/artifact/99u8MooAzPnCmUt7ReZje5",
   "source": "我的深度调研 · agent 记忆",
   "topic": "agent 记忆全景",
   "summary": "自己做的一次深度调研：agent 记忆从把聊天记录塞回提示词，演进到“文件夹 + 日志 + 夜里整理它们的进程”。覆盖发展史、各家实验室和开源方案、记忆类型、dreaming（离线整理），以及对 2027 年的看法。",
@@ -31,20 +31,5 @@
     "semantic-memory",
     "procedural-memory"
   ],
-  "sharedAt": "2026-12-19",
-  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-19-agent-memory-deep-research/",
-  "links": [
-    [
-      "发展史图解",
-      "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-19-agent-memory-deep-research/history.html"
-    ],
-    [
-      "组件图解",
-      "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-19-agent-memory-deep-research/components.html"
-    ],
-    [
-      "完整研究",
-      "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-19-agent-memory-deep-research/writeup.html"
-    ]
-  ]
+  "sharedAt": "2026-12-19"
 }
