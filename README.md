@@ -92,7 +92,7 @@ flowchart LR
 - 12-13 [The Proactive Agent Platform](https://x.com/ashpreetbedi/status/2131797572226351178) · [记录](content/entries/2026/12/2026-12-13-proactive-agent-platform.json)
 - 12-12 [Harness Engineering: How to Build AI Agents That Don't Fall Apart](https://x.com/0xwhrrari/status/2093685107534000560) · [记录](content/entries/2026/12/2026-12-12-harness-engineering.json)
 - 12-10 [Do Proactive Agents Need an LLM to Decide When to Act? (TGL)](https://arxiv.org/pdf/2605.30152) · [记录](content/entries/2026/12/2026-12-10-tgl.json)
-- 12-10 [The new set of problems for engineers to solve](https://x.com/katelyn_lesse/status/2114542280535318557) · [记录](content/entries/2026/12/2026-12-10-new-problems-for-engineers.json)
+- 12-10 [The new set of problems for engineers to solve](https://x.com/katelyn_lesse/status/2114542280535318557) · [一图](content/pages/2026-12-10-new-problems-for-engineers/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-10-new-problems-for-engineers/) · [源文件](content/pages/2026-12-10-new-problems-for-engineers/index.html) · [记录](content/entries/2026/12/2026-12-10-new-problems-for-engineers.json)
 - 12-10 [Introducing ambient agents](https://www.langchain.com/blog/introducing-ambient-agents) · [记录](content/entries/2026/12/2026-12-10-ambient-agents.json)
 - 12-10 [How to Build a Team of AI Agents That Fixes Bugs for You (Full Guide)](https://x.com/undefinedKi/status/2130677359804113002) · [记录](content/entries/2026/12/2026-12-10-agent-team-fixes-bugs.json)
 - 12-08 [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) · [记录](content/entries/2026/12/2026-12-08-unhobbling-harnesses.json)

@@ -1002,7 +1002,7 @@
    "type": "x",
    "title": "The new set of problems for engineers to solve",
    "url": "https://x.com/katelyn_lesse/status/2114542280535318557",
-   "source": "Katelyn Lesse · X 长文",
+   "source": "Katelyn Lesse（X 简介：Anthropic 平台负责人）· X 长文 · 2026-10-26",
    "topic": "多智能体基础设施",
    "summary": "Anthropic 平台负责人写给感到身份危机的工程师：想让成千上万个长期运行的智能体可靠地解决难题，工程师得先解决四类新问题。",
    "insights": [
@@ -1020,7 +1020,8 @@
    "keywords": [
     "agent-identity"
    ],
-   "sharedAt": "2026-12-10"
+   "sharedAt": "2026-12-10",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-10-new-problems-for-engineers/"
   },
   {
    "id": "2026-12-10-notification-budget",

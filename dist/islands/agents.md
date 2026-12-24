@@ -128,6 +128,7 @@ Harness（16）、多智能体（13）、主动式智能体（10）、编程智�
   - 收获：1.16M 参数的图触发器在必须触发 AUC 上胜过 LLM 触发器（0.738 对 0.668），延迟低 4 到 7 倍；靠生成任务文本来决定是否触发的 LLM，AUC 接近随机（0.49 到 0.51）；设计启示：让 LLM 远离热路径，前面放一个小门控模型
 - [The new set of problems for engineers to solve](https://x.com/katelyn_lesse/status/2114542280535318557) — Anthropic 平台负责人写给感到身份危机的工程师：想让成千上万个长期运行的智能体可靠地解决难题，工程师得先解决四类新问题。（X 帖子 · 2026-12-10）
   - 收获：基础设施：智能体是隔离、有状态、单实例、经常闲置等待的负载，不适合 Kubernetes 原来的假设；身份与授权：认证可以借用微服务的短期证书；更难的是代人执行时的授权和长期同意，以及智能体之间怎么互相信任；安全与隔离：一个被注入的智能体会把指令传给同伴，甚至写进记忆；要用强隔离的沙箱限制波及范围；监控与叫停：跨智能体追踪且不能被智能体自己改；要有一键停掉整个系统并吊销凭证的开关，难点在判断它是否跑偏
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-10-new-problems-for-engineers/
 - [Introducing ambient agents](https://www.langchain.com/blog/introducing-ambient-agents) — 环境智能体监听事件流并据此行动，通过收件箱式界面让人审批、编辑或回答问题。（博客 · 2026-12-10） [示例]
   - 收获：触发来自事件流或定时任务，而不是用户发起的对话；输出分为通知、提问、待审三类，人始终在环；Agent Inbox 把审批变成一个统一入口
 - [How to Build a Team of AI Agents That Fixes Bugs for You (Full Guide)](https://x.com/undefinedKi/status/2130677359804113002) — 用一个数据管道失败的例子，演示把排查、代码审查、数据检查、写变更说明交给四个各管一步的智能体，并划清哪些决定留给人。（X 帖子 · 2026-12-10）
