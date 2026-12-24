@@ -121,5 +121,15 @@
     "evidence": [
       "2026-12-22-anthropic-speed-limit"
     ]
+  },
+  {
+    "date": "2026-12-24",
+    "text": "agent 能放出去做多少事，取决于验证成本而不只是能力：按单步动作即时发凭证、实时核查、做完收回，把业务、财务和安全规则合到执行边界上一起查；这是投资人的论点，数字多为举例。",
+    "confidence": "试探",
+    "status": "新提出",
+    "evidence": [
+      "2026-12-24-jayagup10-cyber-new-compute",
+      "2026-12-10-new-problems-for-engineers"
+    ]
   }
 ]

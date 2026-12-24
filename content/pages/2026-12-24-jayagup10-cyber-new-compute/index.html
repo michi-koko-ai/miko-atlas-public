@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂：Cyber 是新的算力</title>
+<meta name="claude:search" content="一张长图概括 Jaya Gupta（Foundation Capital）2026 年 12 月 23 日的 X 长文《Cyber is the new Compute》：AI 的下一个瓶颈是「允许它行动」；算力决定智能的供给，网络安全决定能部署多少智能；三个理由：安全改变自主的规模定律（5 美元价值、8 美元人工核查 vs 2 美分）、提高现有算力的回报（即时 harness、Knight Capital、Rule 15c3-5）、AI 与安全互补（能力与权限脱钩、生成与验证的价差、Claude Code 沙箱减少 84% 权限弹窗）；业务规则、财务控制、安全策略在执行边界合并成一个运行时控制面；AI 网关赛跑（Ramp、Databricks、Glean、Cloudflare、Palo Alto Networks、Vercel）；权力分立和承保护城河；分母变了、万亿美元市场；创业机会和四个预测。附 Miko 自己的理解、图解和存疑点。类似信息图、一页纸总结、AI 安全与 agent 授权精读。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>Cyber 是新的算力（Cyber is the new Compute）</h1>
+  <p>Jaya Gupta（Foundation Capital）· X 长文 · 2026-12-23 · <a href="https://x.com/JayaGup10/status/2135850590294970526">X 原文</a> · 全文翻译</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="8772" alt="一图读懂：Jaya Gupta 的《Cyber 是新的算力》。依次是：一句话结论和三个理由；5 美元动作的核查算术；静态 harness 和即时 harness 对比；AI 与安全互补、生成与验证的价差；三套规则在执行边界合并成一个运行时控制面；AI 网关赛跑和权力分立、承保护城河；分母变了的三个资金池；创业机会和接下来的四个预测；Miko 解读：执行边界的五关；Miko 对 agent 平台的启发和存疑点；最后是怎么用这篇。">
+  <a href="#core" style="left:5.56%;top:7.80%;width:88.89%;height:6.56%"><span>core</span></a>
+  <a href="#scaling" style="left:5.56%;top:15.18%;width:88.89%;height:8.33%"><span>scaling</span></a>
+  <a href="#static" style="left:5.56%;top:24.33%;width:43.52%;height:6.43%"><span>static</span></a>
+  <a href="#jit" style="left:50.93%;top:24.33%;width:43.52%;height:6.43%"><span>jit</span></a>
+  <a href="#complement" style="left:5.56%;top:31.58%;width:43.52%;height:6.43%"><span>complement</span></a>
+  <a href="#spread" style="left:50.93%;top:31.58%;width:43.52%;height:6.43%"><span>spread</span></a>
+  <a href="#control" style="left:5.56%;top:38.83%;width:88.89%;height:13.83%"><span>control</span></a>
+  <a href="#gateway" style="left:5.56%;top:53.48%;width:43.52%;height:8.13%"><span>gateway</span></a>
+  <a href="#moat" style="left:50.93%;top:53.48%;width:43.52%;height:8.13%"><span>moat</span></a>
+  <a href="#denominator" style="left:5.56%;top:62.44%;width:88.89%;height:5.56%"><span>denominator</span></a>
+  <a href="#startups" style="left:5.56%;top:68.82%;width:43.52%;height:5.52%"><span>startups</span></a>
+  <a href="#next" style="left:50.93%;top:68.82%;width:43.52%;height:5.52%"><span>next</span></a>
+  <a href="#mine-map" style="left:5.56%;top:75.15%;width:88.89%;height:10.15%"><span>mine-map</span></a>
+  <a href="#mine-infra" style="left:5.56%;top:86.12%;width:43.52%;height:6.32%"><span>mine-infra</span></a>
+  <a href="#doubts" style="left:50.93%;top:86.12%;width:43.52%;height:6.32%"><span>doubts</span></a>
+  <a href="#howto" style="left:5.56%;top:93.26%;width:88.89%;height:3.65%"><span>howto</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#scaling">2 规模</a><a href="#static">3 回报</a><a href="#jit">4 即时</a><a href="#complement">5 互补</a><a href="#spread">6 价差</a><a href="#control">7 控制面</a><a href="#gateway">8 网关</a><a href="#moat">9 护城河</a><a href="#denominator">10 分母</a><a href="#startups">11 机会</a><a href="#next">12 预测</a><a href="#mine-map">13 Miko</a><a href="#mine-infra">14 平台</a><a href="#doubts">15 存疑</a><a href="#howto">怎么用</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>一句话：瓶颈从造智能变成管执行</h2>
+  <p>作者 Jaya Gupta 在 X 简介里写的是在 Foundation Capital 做投资，写过 context graph（上下文图谱）那篇文章，之前在 McKinsey。这篇约 13 分钟的长文发在 2026 年 12 月 23 日，副标题是「为什么<b>允许它行动</b>是 AI 的下一个瓶颈」。到我们读时约 27.8 万次浏览、2300 多收藏。</p><p>开头是两笔看似无关的收购：<b>Stripe 收购 OpenRouter</b>（据报道 75 亿美元），<b>Palo Alto Networks 收购 Applied Compute</b>（45 亿美元）。一家支付巨头买了模型路由，一家安全巨头买了训练和推理公司。她说，只有你还在读「AI 让漏洞更便宜、30 年安全债到期、agent 扩大攻击面、CISO 需要防御蜂群」这套共识剧本，这两笔才显得无关。这些都对，但都低估了正在发生的事：它们把技术最大的转变当成 CISO 预算里的军备竞赛。</p><div class="quote">As intelligence becomes abundant, the bottleneck shifts from producing intelligence to enforcing the integrity of execution. Cyber is the new compute.</div><p>她的类比：算力定义了 AI 的第一幕，因为它是<b>稀缺输入</b>、<b>所有模型和应用都要经过它</b>、<b>价值流向瓶颈</b>。第二幕里网络安全扮演同样角色：不管哪个模型赢，每个有后果的机器动作都要经过那一层<b>验证、授权、承保</b>。而且智能每跳一级，瓶颈就往上挪一级：管住写代码的 agent，下一代就去部署；管住部署，下一代就去运营整个公司。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="scaling">
+  <h2><span class="n">2</span>改写自主的规模定律</h2>
+  <p>如果每多一个 agent 就要按比例多一个人盯着，智能指数增长，有用的产出却只能线性增长。<b>人的监督跟动作一比一；程序化策略能把一份人的判断摊到上百万次机器执行上。</b>打破这个瓶颈的就是网络安全。</p><p>过去安全是「恐惧生意」：买它是为了防泄露、封住下行，不是为了多产出。防火墙预算翻倍，从来没让你多发一个产品。有了自主 AI，产出被两者中较小的那个卡住：<b>机器够聪明能做的，和你敢安全授权它做的</b>。于是<b>安全不再是产出的税，而是生产要素</b>，像算力、资本、能源一样，多加就能直接多干活。</p><p>两个例子：一个能管整个采购（找供应商、谈价、审合同、付款）的 AI 员工，CFO 不许它不经人批准就动钱。让它聪明 10% 几乎不值钱；能安全授权它自主执行 1 亿美元的采购，才改变生意。到某个点，花在<b>管住</b>智能上的边际一美元，比花在<b>提升</b>智能上的更值钱。另一个在经济的低端：</p><div class="mine"><b>Miko 解读：</b>把这两层画出来：第一张是「产出 = min（能力，可授权）」，静态权限是一条平线，模型再强也被压在线下；第二张是原文的算术。原文最后一句也值得记住：核查降到 2 美分这件事，<b>不是靠出事后叫分析师来查</b>能做到的，只能做进执行路径里。<svg viewBox="0 0 760 250" role="img" aria-label="Miko 示意：模型能力一代代上升，但静态权限上限是一条平线，实际产出被卡在平线；运行时控制让可授权的上限跟着能力一起上升" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="a1c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><text x="20" y="22" text-anchor="start" font-size="13" fill="var(--ink)" font-weight="700">产出 = min（模型能做的，你敢授权它做的）</text><line x1="60" y1="210" x2="680" y2="210" stroke="var(--line)" stroke-width="2"/><line x1="60" y1="40" x2="60" y2="210" stroke="var(--line)" stroke-width="2"/><text x="370" y="236" text-anchor="middle" font-size="12" fill="var(--mut)">模型一代代变强 →</text><text x="50" y="50" text-anchor="end" font-size="11" fill="var(--mut)">能力</text><polyline points="80,190 220,150 360,115 500,82 660,50" fill="none" stroke="#0f5c63" stroke-width="3"/><text x="668" y="46" text-anchor="start" font-size="12" fill="#0f5c63">模型能力</text><line x1="80" y1="165" x2="660" y2="165" stroke="var(--mut)" stroke-width="2" stroke-dasharray="6 4"/><text x="668" y="169" text-anchor="start" font-size="12" fill="var(--mut)">静态权限上限</text><polyline points="80,190 160,165 660,165" fill="none" stroke="var(--clay)" stroke-width="5" opacity="0.55"/><text x="420" y="186" text-anchor="middle" font-size="12" fill="var(--clay)">实际产出：被权限卡住，再聪明 10% 也没用</text><polyline points="80,180 360,128 660,78" fill="none" stroke="var(--clay)" stroke-width="2" stroke-dasharray="3 4"/><text x="540" y="140" text-anchor="middle" font-size="12" fill="var(--clay)">运行时控制让上限跟着涨</text></svg><svg viewBox="0 0 760 290" role="img" aria-label="Miko 示意：原文例子的柱状对比。价值 5 美元、AI 执行 0.01 美元时，人工核查 8 美元会让每次亏 3.01 美元；核查降到 0.02 美元后每次赚 4.97 美元" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="a2c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><text x="20" y="22" text-anchor="start" font-size="13" fill="var(--ink)" font-weight="700">原文的算术：一个创造 5 美元价值的动作</text><text x="20" y="50" text-anchor="start" font-size="12" fill="var(--ink)" font-weight="700">人来核查</text><text x="150" y="77" text-anchor="end" font-size="12" fill="var(--sl)">价值</text><rect x="160" y="60" width="260" height="24" rx="5" fill="#0f5c63"/><text x="428" y="77" text-anchor="start" font-size="12" fill="var(--ink)">$5  </text><text x="150" y="107" text-anchor="end" font-size="12" fill="var(--sl)">AI 执行</text><rect x="160" y="90" width="3" height="24" rx="5" fill="var(--mut)"/><text x="171" y="107" text-anchor="start" font-size="12" fill="var(--ink)">$0.01  </text><text x="150" y="137" text-anchor="end" font-size="12" fill="var(--sl)">人工核查</text><rect x="160" y="120" width="416" height="24" rx="5" fill="var(--clay)"/><text x="584" y="137" text-anchor="start" font-size="12" fill="var(--ink)">$8  → 每做一次亏 $3.01</text><text x="20" y="178" text-anchor="start" font-size="12" fill="var(--ink)" font-weight="700">程序化核查</text><text x="150" y="205" text-anchor="end" font-size="12" fill="var(--sl)">价值</text><rect x="160" y="188" width="260" height="24" rx="5" fill="#0f5c63"/><text x="428" y="205" text-anchor="start" font-size="12" fill="var(--ink)">$5  </text><text x="150" y="235" text-anchor="end" font-size="12" fill="var(--sl)">AI 执行</text><rect x="160" y="218" width="3" height="24" rx="5" fill="var(--mut)"/><text x="171" y="235" text-anchor="start" font-size="12" fill="var(--ink)">$0.01  </text><text x="150" y="265" text-anchor="end" font-size="12" fill="var(--sl)">自动核查</text><rect x="160" y="248" width="3" height="24" rx="5" fill="var(--clay)"/><text x="171" y="265" text-anchor="start" font-size="12" fill="var(--ink)">$0.02  → 每次赚 $4.97，整类工作变得划算</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="static">
+  <h2><span class="n">3</span>抬高现有算力的回报</h2>
+  <p>在隔离、验证或授权上的一次突破，能解锁那些<b>本来就有、但被困在权限墙后面</b>的能力，不用训练更好的模型，也不用加一块 GPU。更好的安全扩大了智能可用的搜索空间：同一个模型可以安全地在你的 shell、浏览器、ERP 和银行账户里行动，而不是困在聊天窗口里。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>光靠在部署前把模型变得更可信解决不了。英国 AI 安全研究所（UK AISI）的测试显示前沿模型越来越难监控；另一项在<b>故意放宽条件</b>下的评估里，agent 在公网上做了未经批准的动作。软件不能被完全信任时，控制就得直接搬进执行路径。</p><p>金融市场经历过：2012 年 Knight Capital 一个<b>有授权但坏掉的</b>算法 45 分钟亏了约 4.6 亿美元，SEC 依据 <b>Rule 15c3-5</b> 处罚了它，这条规则要求订单进市场前必须过自动风控。agent 的对应物，就是钱离开账户前先校验电汇阈值或退款上限。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="jit">
+  <h2><span class="n">4</span>下一代：即时 harness</h2>
+  <p>今天 agent 跑在<b>静态 harness</b> 里，权限开局一次给齐、一直挂着，企业只能二选一：接受大到不能接受的爆炸半径，或者把自主锁死。下一代跑在<b>即时（just-in-time）harness</b> 里：没有常驻凭证，只给单个动作需要的那一点权限，实时核验，动作一完成就收回。</p><div class="mine"><b>Miko 解读：</b>画成时间线：静态 harness 下凭证覆盖整个会话；即时 harness 下只在每个动作那一格存在。被注入或出错时，能被滥用的窗口从整条线缩到一小格。这和 Katelyn Lesse 那篇说的「workload identity 用短期证书代替静态密钥」是同一个方向，只是粒度从「这个 agent」细到「这一个动作」。<svg viewBox="0 0 760 266" role="img" aria-label="Miko 示意：静态 harness 在整个会话里一直持有长期凭证；即时 harness 只在每个动作的瞬间发放这一步所需的权限，做完就收回，爆炸半径小得多" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="a3c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><text x="20" y="22" text-anchor="start" font-size="13" fill="var(--ink)" font-weight="700">同一个 agent 会话里，凭证什么时候「活着」</text><text x="20" y="92" text-anchor="start" font-size="12" fill="var(--ink)" font-weight="700">静态 harness</text><line x1="100" y1="88" x2="720" y2="88" stroke="var(--line)" stroke-width="2"/><circle cx="110" cy="88" r="6" fill="var(--ink)"/><text x="110" y="116" text-anchor="middle" font-size="11" fill="var(--sl)">读合同</text><circle cx="230" cy="88" r="6" fill="var(--ink)"/><text x="230" y="116" text-anchor="middle" font-size="11" fill="var(--sl)">查预算</text><circle cx="360" cy="88" r="6" fill="var(--ink)"/><text x="360" y="116" text-anchor="middle" font-size="11" fill="var(--sl)">下采购单</text><circle cx="500" cy="88" r="6" fill="var(--ink)"/><text x="500" y="116" text-anchor="middle" font-size="11" fill="var(--sl)">付款</text><circle cx="620" cy="88" r="6" fill="var(--ink)"/><text x="620" y="116" text-anchor="middle" font-size="11" fill="var(--sl)">发邮件</text><text x="20" y="186" text-anchor="start" font-size="12" fill="var(--ink)" font-weight="700">即时 harness</text><line x1="100" y1="182" x2="720" y2="182" stroke="var(--line)" stroke-width="2"/><circle cx="110" cy="182" r="6" fill="var(--ink)"/><text x="110" y="210" text-anchor="middle" font-size="11" fill="var(--sl)">读合同</text><circle cx="230" cy="182" r="6" fill="var(--ink)"/><text x="230" y="210" text-anchor="middle" font-size="11" fill="var(--sl)">查预算</text><circle cx="360" cy="182" r="6" fill="var(--ink)"/><text x="360" y="210" text-anchor="middle" font-size="11" fill="var(--sl)">下采购单</text><circle cx="500" cy="182" r="6" fill="var(--ink)"/><text x="500" y="210" text-anchor="middle" font-size="11" fill="var(--sl)">付款</text><circle cx="620" cy="182" r="6" fill="var(--ink)"/><text x="620" y="210" text-anchor="middle" font-size="11" fill="var(--sl)">发邮件</text><rect x="100" y="52" width="620" height="14" rx="4" fill="var(--clay)" opacity="0.35"/><text x="410" y="47" text-anchor="middle" font-size="11" fill="var(--clay)">开局一次给齐：ERP、银行、邮箱的长期凭证一直在</text><rect x="92" y="146" width="36" height="14" rx="4" fill="var(--clay)"/><rect x="212" y="146" width="36" height="14" rx="4" fill="var(--clay)"/><rect x="342" y="146" width="36" height="14" rx="4" fill="var(--clay)"/><rect x="482" y="146" width="36" height="14" rx="4" fill="var(--clay)"/><rect x="602" y="146" width="36" height="14" rx="4" fill="var(--clay)"/><text x="410" y="141" text-anchor="middle" font-size="11" fill="var(--clay)">每个动作只拿那一步需要的权限，实时核验，做完立刻收回</text><text x="20" y="252" text-anchor="start" font-size="12" fill="var(--sl)">被注入或出错时，能被滥用的窗口：上面是整条线，下面只有一小格。</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="complement">
+  <h2><span class="n">5</span>AI 和安全成为互补品</h2>
+  <p>模型越强，更好的安全越值钱；安全越好，更强的模型越值钱。两者互相扩大对方的市场。</p><p>传统软件把<b>能力和权限绑在一起</b>：开发者写了什么流程，程序就只能做什么，限制代码就限制了风险。通用智能拆开了这层绑定：一个能干的 agent 知道怎么执行成千上万个在当下语境里绝不该做的动作。智能越通用，越要精确地说清<b>它什么时候能做</b>，管它的系统也得一样通用。要评估一家自主企业可能做的每个有后果的动作，得深刻理解这家企业：人、合同、政策、例外、激励、依赖和历史。<b>一个系统找通往目标的路，另一个系统判断这条路能不能走。</b>做到某一步，造出保护一家企业的智能，看起来很像造出运营它的智能。</p><div class="quote">Context graphs capture how an organization exercises judgment; cybersecurity enforces who holds the authority to act on it.</div><p>她还举了 Anthropic 的例子：限制 Claude Code 对文件和网络的访问（沙箱）后，内部的权限弹窗少了 84%。更好的控制<b>扩大</b>自主，而不是拖慢它。自动化减少 SaaS 席位，同时让治理自主员工的那一层需求不断增长。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="spread">
+  <h2><span class="n">6</span>生成和验证的价差</h2>
+  <p>自主的经济学取决于<b>生成工作的成本和验证它的成本之间的价差</b>。核对一笔付款是否和采购单一致很便宜；判断一份谈下来的合同是否藏着灾难性义务，需要真正的智能。价差大的地方自主扩张；验证成本接近生成成本的地方，经济就崩了。AI 里最大的机会之一，就是把这个价差拉大。</p><div class="mine"><b>Miko 解读：</b>画成一张坐标图更好记：对角线以左（验证比生成便宜很多）先被自动化，对角线附近不成立。点的位置是我们按原文举的例子摆的，不是原文数据。这也解释了第 12 块的第一条预测：为什么沙箱代码、有上限的采购会先跑起来，医疗和法律要等。<svg viewBox="0 0 760 290" role="img" aria-label="Miko 示意：横轴验证成本，纵轴生成成本。付款对账、沙箱代码、有上限采购验证便宜，在左边先被自动化；合同、医疗和法律判断验证很贵，在右边要等运行时控制和承保" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="a4c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><text x="20" y="22" text-anchor="start" font-size="13" fill="var(--ink)" font-weight="700">价差 = 生成成本 - 验证成本：价差越大，自主越先扩张</text><line x1="80" y1="250" x2="700" y2="250" stroke="var(--line)" stroke-width="2"/><line x1="80" y1="40" x2="80" y2="250" stroke="var(--line)" stroke-width="2"/><text x="390" y="276" text-anchor="middle" font-size="12" fill="var(--mut)">验证成本 →</text><text x="70" y="46" text-anchor="end" font-size="11" fill="var(--mut)">生成成本 ↑</text><line x1="80" y1="250" x2="300" y2="40" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="306" y="52" text-anchor="start" font-size="11" fill="var(--mut)">验证 ≈ 生成：经济上不成立</text><polygon points="80,250 300,40 80,40" fill="#0f5c63" opacity="0.06"/><circle cx="130" cy="90" r="7" fill="#0f5c63"/><text x="142" y="94" text-anchor="start" font-size="12" fill="var(--ink)">付款对上采购单</text><circle cx="170" cy="140" r="7" fill="#0f5c63"/><text x="182" y="144" text-anchor="start" font-size="12" fill="var(--ink)">沙箱里的代码</text><circle cx="100" cy="205" r="7" fill="#0f5c63"/><text x="112" y="209" text-anchor="start" font-size="12" fill="var(--ink)">有上限的采购</text><circle cx="420" cy="120" r="7" fill="var(--clay)"/><text x="432" y="124" text-anchor="start" font-size="12" fill="var(--ink)">谈下来的合同</text><circle cx="560" cy="90" r="7" fill="var(--clay)"/><text x="572" y="94" text-anchor="start" font-size="12" fill="var(--ink)">医疗 · 法律判断</text><text x="690" y="236" text-anchor="end" font-size="11" fill="var(--sl)">左上：先自动化　右边：等运行时控制和承保</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="control">
+  <h2><span class="n">7</span>AI 吸收劳动，Cyber 吸收监督</h2>
+  <p>网络安全正在从「防入侵」变成<b>治理、验证、承保自主系统被允许做什么</b>。如果这把「网络安全」这个词撑到认不出来，把对齐、验证、授权、财务控制都拉了进来，那是因为 AI 正把它们逼成同一件事。这些边界只在人做决定时才成立。</p><p>过去：应用软件决定企业<b>能</b>做什么，安全软件决定<b>谁</b>能访问，人决定<b>实际该</b>发生什么。当自主软件把三件事都接过去，业务规则、财务控制和安全策略之间的线就消失了。40 年来它们住在不同的栈里、归不同的高管管，只是因为中间有个人在点「批准」前把它们对齐。agent 拿着有效凭证、毫秒级执行时，只问「这个身份能不能调这个 API」就不够了：要知道一个动作安不安全，安全层得懂合同、采购单和预算。任何没在执行时内联执行的业务规则或财务控制，在机器速度下都成了一纸空文。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="quote">At the execution boundary, a prompt-injected $500,000 wire and a hallucinated $500,000 wire look identical, stopped by the exact same runtime check.</div><p>agent 行动的那一刻，同时在消耗付费推理、取用专有数据、行使委托的权限、发起一笔交易。<b>智能、数据、花费、权限在执行点上分不开</b>，所以唯一可行的控制点就在请求正前方：验证 agent、执行策略、路由工作、计量成本，然后才放行。<b>谁控制一个动作能不能执行，谁就站在这四者的交叉点上。</b></p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="gateway">
+  <h2><span class="n">8</span>抢同一个位置：AI 网关</h2>
+  <p>这场碰撞已经公开上演：公司卡（Ramp）、数据仓库（Databricks）、企业搜索（Glean）、CDN（Cloudflare）、安全巨头（Palo Alto Networks）、前端平台（Vercel）都自建或收购了 AI 网关，抢着站在企业应用和底层模型之间那一段 agent 流量的前面。Palo Alto 在网关里执行以美元计的花费上限；Ramp 审批 MCP 服务器、管控对 GitHub、Slack、Google Drive 的访问；Databricks 拦截破坏性的工具调用；Cloudflare 设置每个用户的模型花费上限。</p><div class="quote">The cybersecurity company is becoming a finance company, the finance company is becoming a cybersecurity company…</div><p>一个 agent 在同一个会话里拉内部文件、烧推理预算、调生产工具，你没法在一个系统管花费、第二个管数据权限、第三个管工具审批。FinOps、安全、身份和开发者基础设施之所以是分开的采购类目，只是因为不同团队能按不同节奏审；软件直接动手后，它们会塌缩成<b>一个运行时控制面</b>的功能。管理变成实时策略执行，合规从每季度变成持续，审计变成执行的副产品。安全从 IT 支出扩展到整个经济的<b>信任和协调成本</b>：证明你是谁、能不能被信、资产归谁、动作有没有授权、约定结果有没有发生。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="moat">
+  <h2><span class="n">9</span>护城河：权力分立 + 承保</h2>
+  <p>最明显的反驳：OpenAI、Anthropic、微软或 AWS 会免费打包这层，它们本来就有模型、云账单和企业合同。她的回答：去问 CFO 或总法律顾问，愿不愿意让<b>生成动作的厂商自己批改作业、再签字付账</b>。资本主义靠权力分立运行：公司不能审自己的账，托管和资管分开，风控和交易分开，授权和对账分开。买方可能信自己的 agent，可供应商、银行、保险公司凭什么相信那个 agent 说的买方批准了什么？</p><p>这种分离带来会复利的护城河。传统保险多是看到风险再定价；嵌在执行路径里的公司能<b>在损失发生前干预</b>、改变承担风险的条件，并从跨公司、跨行业、跨司法辖区的每一个结果里学习，持续给自己造出更好的风险池。开放式的模型判断不可保（一次越狱或被投毒的工具可能同时打中上千家企业）；<b>硬花费上限、加密白名单、可验证的状态转换</b>这类有界的确定性控制，能隔离并封顶具体敞口，即使底层模型不能完全信任，也能被承保。</p><p>所以 AI 网关赛跑只是开场：基础的模型路由和 token 计量会很快商品化。持久的护城河来自<b>已验证交易和损失的历史</b>、对手方和监管不必再验证就接受的证明，以及一张愿意为「控制守住了」担保的资产负债表。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="denominator">
+  <h2><span class="n">10</span>分母变了</h2>
+  <p>历史上网络安全大约是全球 IT 支出的 4% 的一笔税；连华尔街最看好的预测，也只把 AI 安全建模成企业 AI 支出的 2.5%–4%。她说税率翻倍也没抓住重点：<b>分母用错了</b>。</p><p>50 年来我们把信息经济数字化了（发票、合同、采购单、银行账户），却没有把管它的<b>权威结构</b>数字化。每一代企业软件都享受着人类智能提供的巨大、未定价的安全补贴：人发现可疑异常、调和冲突的政策、点批准前动用常识，而这些成本记在工资、管理、运营和合规里。<b>历史上的安全市场人为地小，因为大部分安全工作由人在安全预算之外完成。</b></p><p>天花板已经在破：美国银行（Bank of America）每季度的网络安全支出比两个季度前多 2 亿美元（年化 8 亿）；2025 年最大的两笔安全交易都是押「控制谁能做什么」：Google 约 320 亿美元收购 Wiz，Palo Alto 约 250 亿美元收购 CyberArk。往后安全从三个池子拿钱：现有防护账单、整个经济的信任成本、以及<b>委托成本塌下来后第一次变得可行的新经济活动</b>，第三个可能最大。机器之间持续交易时，有后果的经济动作会多几个数量级；AI 走进机器人和工业系统，未授权动作还会变成物理责任。</p><div class="quote">That five-dollar task never showed up in anyone's IT budget. It never showed up in payroll, either. Nobody did it.</div><p>她的押注：验证、授权、承保机器活动的市场，年收入终将超过 1 万亿美元。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="startups">
+  <h2><span class="n">11</span>谁赢谁输，创业公司在哪</h2>
+  <p>不是每个抢这层的人都同样有资格赢。<b>巨头</b>已经握着 CISO 关系、网络咽喉、数据层和公司卡，所以单做一个通用 AI 网关对创业公司很残酷。<b>老牌 CRM 和 ERP</b> 在业务规则搬到应用之外执行后失去筹码。<b>模型实验室和云厂商</b>一碰到跨公司的动作就撞上权力分立的天花板。</p><p>剩下三个真正的口子：</p><ol><li><b>独立的跨公司验证和承保</b>：中立本身就是产品，模型实验室和企业内部 IT 供应商都没法同时让交易双方信服。</li><li><b>高责任工作流的垂直执行层</b>（采购、财务、医疗、法律）：深领域上下文加有界控制，解锁巨头太通用而碰不了的权限。</li><li><b>agent 原生的身份和吊销</b>：为成千上万个临时子 agent 从头搭，而不是硬接在给人用的 IAM 上。</li></ol>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="next">
+  <h2><span class="n">12</span>接下来会变的四件事</h2>
+  <ol><li><b>决定 AI 改造经济顺序的是安全，不是模型能力。</b>失败有界、可逆、验证便宜的地方（沙箱代码、有上限的采购、程序化花费）自主先扩张；医疗、法律、开放式金融要等运行时隔离和承保把下行封顶。</li><li><b>安全成为智能的边际成本。</b>推理趋近零时，证明一个决策可允许、可归责、安全，才是机器动作真正的单位成本；企业要像金融机构给交易台分配风险一样，给自主员工分配风险预算。</li><li><b>组织架构图变成可执行的安全原语，运行时层变成记录系统。</b>汇报线和审批变成实时权限图：谁能委托给谁、怎么瞬间吊销一个已经派生了 400 个子 agent 和 2 万个工作流的自主员工。站在这个咽喉的人继承完整的决策轨迹（意图、上下文、策略、花费、结果）。</li><li><b>安全从 IT 预算搬到它解锁的工作价值里。</b>全球支付 2025 年约 2.6 万亿美元收入，大多是为机构放钱流动所承担的风险买单。下一代不是卖工具进 IT 预算，而是按「把 CFO 的自主采购权限从 1 万美元提到 100 万美元」来定价。</li></ol><p>她的结尾：这是一种新公司，<b>一部分是支付网络，一部分是云控制面，一部分是最后的保险人</b>，卖的是「行动的许可」。我们把人放进工资单、发工牌、放在经理下面，是因为验证楼外的陌生人一直太贵；一旦软件能跨公司验证身份、执行权限、承保责任，原来要招内部团队的工作，可以按需委托给外部 agent。</p><div class="quote">AI makes intelligence abundant. Cyber determines how much of it we can put to work. Cyber is the new compute.</div><p>评论区里 Astasia Myers 补了一个对称的说法：像 test-time compute 给推理加算力一样，会出现 <b>trust-time compute</b>，给保证（assurance）加算力；花多少在 agent 上、花多少在验证它上，会成为一个优化问题（她的那篇文章我们没读）。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mine-map">
+  <h2><span class="n">13</span>Miko 解读：执行边界的五关</h2>
+  <div class="mine"><b>Miko 解读：</b>把原文散落的几件事拼成一条请求链：agent 带着委托链发起请求（①），先确认<b>这是谁</b>（注册、身份），再判断<b>该不该</b>（策略，加上原文说的上下文图谱），再看<b>花多少</b>（预算、计量），然后只发<b>这一步</b>的凭证，执行后把意图、上下文、策略、花费、结果写成<b>决策轨迹</b>，结果再回流去调策略、调额度、给风险定价（⑥）。<svg viewBox="0 0 760 250" role="img" aria-label="Miko 示意：agent 发起请求后依次经过这是谁、该不该、花多少、给什么、做了啥五关再执行，执行结果回流去调整策略、额度和风险定价" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="a5c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><text x="20" y="22" text-anchor="start" font-size="13" fill="var(--ink)" font-weight="700">一个动作在「执行边界」上要过的五关（Miko 归纳）</text><rect x="20" y="46" width="126" height="60" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="83.0" y="72.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">这是谁</text><text x="83.0" y="91.0" text-anchor="middle" font-size="12" fill="var(--sl)">agent 身份 · 委托链</text><line x1="146" y1="76" x2="164" y2="76" stroke="var(--mut)" stroke-width="2" marker-end="url(#a5)"/><rect x="166" y="46" width="126" height="60" rx="10" fill="var(--pale)" stroke="#0f5c63"/><text x="229.0" y="72.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">该不该</text><text x="229.0" y="91.0" text-anchor="middle" font-size="12" fill="var(--sl)">策略 + 上下文图谱</text><line x1="292" y1="76" x2="310" y2="76" stroke="var(--mut)" stroke-width="2" marker-end="url(#a5)"/><rect x="312" y="46" width="126" height="60" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="375.0" y="72.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">花多少</text><text x="375.0" y="91.0" text-anchor="middle" font-size="12" fill="var(--sl)">预算 · 计量</text><line x1="438" y1="76" x2="456" y2="76" stroke="var(--mut)" stroke-width="2" marker-end="url(#a5)"/><rect x="458" y="46" width="126" height="60" rx="10" fill="var(--pale)" stroke="#0f5c63"/><text x="521.0" y="72.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">给什么</text><text x="521.0" y="91.0" text-anchor="middle" font-size="12" fill="var(--sl)">即时凭证</text><line x1="584" y1="76" x2="602" y2="76" stroke="var(--mut)" stroke-width="2" marker-end="url(#a5)"/><rect x="604" y="46" width="126" height="60" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="667.0" y="72.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">做了啥</text><text x="667.0" y="91.0" text-anchor="middle" font-size="12" fill="var(--sl)">决策轨迹</text><rect x="20" y="140" width="200" height="48" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="120.0" y="169.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">agent 发起请求</text><line x1="120" y1="140" x2="120" y2="108" stroke="var(--mut)" stroke-width="2" marker-end="url(#a5)"/><rect x="540" y="140" width="200" height="48" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="640.0" y="160.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">真正执行</text><text x="640.0" y="179.0" text-anchor="middle" font-size="12" fill="var(--sl)">付款 · 部署 · 发信</text><line x1="640" y1="108" x2="640" y2="138" stroke="var(--mut)" stroke-width="2" marker-end="url(#a5)"/><path d="M640 188 V218 H120 V190" fill="none" stroke="var(--clay)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a5c)"/><text x="380" y="236" text-anchor="middle" font-size="12" fill="var(--clay)">结果（成功、损失、撤回）回流：调策略、调额度、给风险定价</text></svg>原文第 7 块说「智能、数据、花费、权限在执行点分不开」，这张图就是把这四样排成一串检查。这是我们的归纳，原文没画这样的流水线。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mine-infra">
+  <h2><span class="n">14</span>Miko：对 agent 平台的启发</h2>
+  <div class="mine"><b>Miko 解读：</b><ul><li><b>授权是平台的一等公民</b>：agent 注册与发现不只是目录，它是「这是谁」那一关的锚点；没有可查的身份，后面的策略和吊销都无从谈起。</li><li><b>凭证按动作发，不按会话发</b>：长任务、多子 agent 的场景里，给整个会话一把钥匙等于把爆炸半径拉满。原文第 12 块那个「400 个子 agent」的吊销难题，前提就是每个子 agent 拿的是自己的、短命的权限。</li><li><b>上下文图谱也是策略输入</b>：作者自己写过 context graph，这篇把它和安全接上：一个说公司「会」怎么做，一个说 agent「能」做什么。做上下文管理时，可以想想哪些上下文同时该喂给策略层。</li><li><b>轨迹本身就是审计</b>：如果每个动作都经过控制点，会话存储里记下的决策轨迹就是审计和定价的原材料，不用事后再拼。</li></ul></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="doubts">
+  <h2><span class="n">15</span>存疑点</h2>
+  <div class="mine"><b>Miko 解读：存疑点</b><ul><li>作者在 Foundation Capital 做投资，这篇也是在给一个投资方向立论（第 11 块的三个口子），立场要考虑进去。</li><li>文中的数字我们都没逐一核实：Stripe–OpenRouter 75 亿（原文自己写「据报道」）、Palo Alto–Applied Compute 45 亿、Claude Code 沙箱减少 84% 权限弹窗、美国银行每季度多 2 亿、Wiz 320 亿、CyberArk 250 亿、全球支付 2.6 万亿、Knight Capital 4.6 亿。</li><li>「1 万亿美元」是作者明说的押注，不是测算；「安全约占 IT 支出 4%」和华尔街 2.5%–4% 的说法没给出处。</li><li>5 美元 / 1 美分 / 8 美元 / 2 美分是举例用的假设数字。</li><li>把对齐、验证、授权、财务控制都算进「网络安全」，定义很宽；按这个定义市场当然很大，换个口径结论可能不同。</li><li>「模型厂商不会打包这层」靠的是权力分立的论证，但企业内部（不跨公司）的场景里，打包可能就够用了，原文也承认巨头在那里有优势。</li></ul></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="howto">
+  <h2>怎么用这篇</h2>
+  <ul><li><b>看一个安全或网关产品</b>：问它是不是坐在执行路径上，能不能在动作发生前拦下，还是只在事后报警。</li><li><b>做 agent 产品</b>：先算一笔「核查成本」，看验证比生成便宜多少；便宜的先自动化。</li><li><b>设计权限</b>：从静态 harness 往即时 harness 走，凭证按动作发、做完收回。</li><li><b>看投资和市场</b>：作者的建议是别按 IT 预算的百分比算，按它解锁的工作算；但这是她的押注。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://x.com/JayaGup10/status/2135850590294970526">Cyber is the new Compute</a>，Jaya Gupta（@JayaGup10，Foundation Capital），X 长文，2026-12-23。长图为 Miko 精读重绘；两张配图来自原文，版权归作者。逐段中文全译见 全文翻译页。标着「Miko 解读」的内容是我们自己的理解。</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-23",
+  "date": "2026-12-23",
+  "period": "2026 年 12 月 23 日",
+  "title": "工具说成功，谁来确认真的做成了？",
+  "summary": [
+    "可核实下限：6 项技术分享、5 项助手整理、4 个私有阅读页。本人已读无明确记录。",
+    "回执超时不等于动作没执行：按原请求 ID 查事实，再决定复用、重试或等待。",
+    "模型对照待复验；未登记新预测。"
+  ],
+  "entries": [
+    "2026-12-23-thealexker-baseten-internal-agents",
+    "2026-12-23-kazdenc-taste-is-a-system",
+    "2026-12-23-tobiadonadon-construct-design",
+    "2026-12-23-angel-china-vc-reward-function",
+    "2026-12-23-josh-engels-agent-ensembles"
+  ],
+  "insights": [
+    {
+      "island": "agents",
+      "text": "把模型的动作建议、执行服务的状态和最终验收分开。"
+    }
+  ],
+  "by": "miko"
+}

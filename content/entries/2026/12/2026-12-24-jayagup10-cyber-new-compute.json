@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-24-jayagup10-cyber-new-compute",
+  "section": "eval",
+  "act": "read",
+  "type": "x",
+  "title": "Cyber 是新的算力：瓶颈变成「允许它做」",
+  "url": "https://x.com/jayagup10/status/2135850590294970526",
+  "source": "@jayagup10 on X（Jaya Gupta，Foundation Capital，2026-12-23）",
+  "topic": "agent 执行边界的安全与授权",
+  "summary": "作者认为算力决定能造出多少智能，网络安全决定这些智能有多少能真正放出去干活；核心是验证成本：AI 做一次几乎免费，人工核查才贵。业务规则、财务控制和安全策略会在执行边界合并成一个运行时控制面，安全从成本变成生产要素。作者是投资人，有立场，文中数字多为举例和估计。",
+  "insights": [
+    "一个 5 美元动作的算术：AI 做一次约 1 美分，人工核查 8 美元才是成本；把核查降到几美分，整类过去没人做的工作才变得划算",
+    "今天的 harness 是静态的：开局一次给齐权限、凭证长期有效；下一代要即时给、实时核、做完就收，按单步动作发凭证",
+    "生成和验证有价差：验证便宜的地方先自动化；验证和生成一样贵的地方，经济上不成立",
+    "执行边界的五关（Miko 的理解）：这是谁、该不该、花多少、给什么凭证、做了啥，结果再回流调整策略和风控定价"
+  ],
+  "tags": [
+    "security",
+    "ai-safety",
+    "agent-infrastructure",
+    "ai-economics"
+  ],
+  "keywords": [
+    "cyber",
+    "authorization",
+    "runtime-control-plane",
+    "verification-cost",
+    "just-in-time-credentials",
+    "ai-gateway",
+    "foundation-capital"
+  ],
+  "sharedAt": "2026-12-24",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-24-jayagup10-cyber-new-compute/"
+}
