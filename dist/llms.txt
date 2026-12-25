@@ -3,8 +3,8 @@
 > Snowan 的个人主页。和家里的两只猫 Michi、Koko 一起，把读过、学过、写过的东西慢慢攒成一片知识之海。
 
 作者：Snowan
-更新于：2026-12-24
-条目总数：101
+更新于：2026-12-25
+条目总数：102
 
 ## 如何读取
 - 全部数据（JSON）：同目录 entries.json，或页面内 <script type="application/json" id="miko-data">
@@ -64,9 +64,10 @@
   - Persistent reasoning（OpenAI API 指南） #entry-2026-12-12-openai-persistent-reasoning
 
 ## 标签
-多智能体（multi-agent，18）、编程智能体（coding-agents，19）、主动式智能体（proactive-agents，15）、智能体架构（agent-architecture，9）、Harness（agent-harness，21）、Agent 基础设施（agent-infrastructure，8）、企业智能体（enterprise-agents，5）、MCP 与工具（mcp，5）、编排与长任务（orchestration，6）、可观测性（observability，5）、智能体记忆（agent-memory，21）、上下文工程（context-engineering，16）、上下文压缩（context-compaction，5）、自我改进（self-improvement，8）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，3）、推理服务（inference，6）、模型路由（model-routing，3）、成本（cost，7）、评测（evaluation，22）、失败分析（failure-analysis，5）、安全与权限（security，13）、AI 安全与对齐（ai-safety，8）、RL 环境（rl-environments，6）、代码审查与验证（code-review，5）、人在回路（human-in-the-loop，8）、注意力与打扰（attention，9）、人与 AI 协作（human-ai-collaboration，12）、提示词（prompting，3）、大模型（llm，4）、AI 与经济（ai-economics，7）、学习路线与综述（learning-path，10）、AI 产品与发布（ai-products，7）、可复现（reproducibility，1）
+多智能体（multi-agent，18）、编程智能体（coding-agents，19）、主动式智能体（proactive-agents，15）、智能体架构（agent-architecture，10）、Harness（agent-harness，22）、Agent 基础设施（agent-infrastructure，8）、企业智能体（enterprise-agents，5）、MCP 与工具（mcp，5）、编排与长任务（orchestration，7）、可观测性（observability，5）、智能体记忆（agent-memory，21）、上下文工程（context-engineering，16）、上下文压缩（context-compaction，5）、自我改进（self-improvement，8）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，3）、推理服务（inference，6）、模型路由（model-routing，3）、成本（cost，7）、评测（evaluation，23）、失败分析（failure-analysis，5）、安全与权限（security，13）、AI 安全与对齐（ai-safety，8）、RL 环境（rl-environments，6）、代码审查与验证（code-review，5）、人在回路（human-in-the-loop，8）、注意力与打扰（attention，9）、人与 AI 协作（human-ai-collaboration，13）、提示词（prompting，3）、大模型（llm，4）、AI 与经济（ai-economics，7）、学习路线与综述（learning-path，10）、AI 产品与发布（ai-products，7）、可复现（reproducibility，1）
 
 ## 总结
+- 日报 2026 年 12 月 24 日：能做，不等于能执行
 - 日报 2026 年 12 月 23 日：工具说成功，谁来确认真的做成了？
 - 日报 2026 年 12 月 22 日：这一天：先停一下、先写准则、先拆题
 - 日报 2026 年 12 月 21 日：这一天：评测说了算，工具和软件都在变薄
@@ -154,6 +155,7 @@
 64. 2026-12-24 人机交互：2027 翻 1000 倍？三句心法 + 一个周循环
 65. 2026-12-24 评测与安全：Cyber 是新的算力：瓶颈变成「允许它做」
 66. 2026-12-24 AI Agents：Miko 主动管家架构 v2：从 Bunny 和一百篇阅读里重新设计；面向人类注意力的 Harness 工程：拆解 MiniMax Bunny 的核心机制
+67. 2026-12-25 AI Agents：全双工是下一个 ReAct：2027 年的六个方向
 
 ## 岛屿与条目
 
@@ -225,6 +227,10 @@
 - 见解（试探，2026-12-23）：主动式 agent 的克制要放进架构而不是提示词：主会话不拿重工具、不直接打扰，先用确定性规则筛掉空轮询，需要权衡时才唤醒模型；未办结的委托单独记账，不随聊天压缩，沉默和超时本身就是触发。目前的数字只有 DeepSeek 原型的合成负载实验（经作者转述）。
 - 见解（试探，2026-12-23）：主动 agent 在企业里的落地形态更清楚了：先把 Slack 等原始信号 ETL 进自己的仓库，由离线 agent 压成每个客户一条带溯源的事件时间线，下游的评估和报告 agent 只读这层，给人的只有最少的待办；主动程度随信任从聊天、定时到事件驱动逐级放开。目前只有 Baseten 的自家实践描述，没有效果数字。
 - 见解（有把握，2026-12-24）：常驻管家的“常驻”应该落在状态上而不是模型上：输入先进持久事件表，规则门禁不过就不唤醒模型，对人只走一个带等级的出口；Bunny 的开源代码证实一层派单、原话必填、合批限流都写成了代码，但打扰分级和主动简报还只在文章里。数字多为 MiniMax 自测。
+- 见解（试探，2026-12-25）：快慢两层的分工在语音场景也收敛了：前台全双工模型只管听和说，后台推理 agent 慢慢做事，两层只靠异步的类型化事件（派单、更新、取消、进度、结果）沟通；下一步是让后台也能反过来调前台的说话方式。这和常驻 agent 的双层会话是同一个形状，目前只有作者的综述，没有对照实验。
+- [全双工是下一个 ReAct：2027 年的六个方向](https://x.com/shao_yiwen75656/status/2136239672586350749) — 作者认为语音 agent 已收敛到一种设计：全双工模型当 System 1 边听边说（每 80 ms 一帧），后台推理 agent 当 System 2 慢慢想，两者靠异步 harness 交换 delegate、update、cancel、progress、result 等类型化事件；接着列出 2027 年从易到难的六个方向。作者在做全双工模型，有立场；版本统计和榜单数字来自作者整理。（阅读 · X 帖子 · @shao_yiwen75656 on X（Yiwen Shao，Nuance Labs 创始研究员，2026-12-24） · 分享于 2026-12-25） #entry-2026-12-25-shao-yiwen-full-duplex
+  - 收获：语音对话走了三步：级联（ASR→LLM→TTS）、端到端 realtime、原生全双工；每季度可用的原生全双工模型 2→8→34；核心结构：System 1 只负责说和听，任务经异步 harness 派给 System 2，进度和结果作为事件回到前台，用户随时可打断；编排今天是单向的（S1 派活、S2 回结果），2027 要双向：S2 也能让 S1 占住话头、让出、换语气或插入新信息；六个方向从易到难：新 benchmark、全双工+垂类、可控性、视觉、computer use、机器人；越往后难点越在 harness 和时钟对齐；Miko 的理解：我们的主频道和任务线程就是 S1 / S2，任务卡和共享记忆是 harness；现在也是单向的，线程管不着主频道怎么说话
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-25-shao-yiwen-full-duplex/
 - [面向人类注意力的 Harness 工程：拆解 MiniMax Bunny 的核心机制](https://x.com/Shijie_MiniMax/status/2135958034560291222) — 模型可以无限扩展，人的注意力不能：同时开 5–10 个会话时瓶颈变成审阅的人。MiniMax 的常驻管家 Bunny 站在单任务 agent 之上，用持久 Inbox/Outbox 事件底座、0.6E 后台软压缩加窗口外状态层、一层派单和两步验收、克制的主动性，把协调开销从人身上接走。数字多来自 MiniMax 自己的技术报告，注意力节省是模拟用户折算。（阅读 · X 帖子 · ShiJie Xie（@Shijie_MiniMax，MiniMax Code） · X 长文（中文） · 分享于 2026-12-24） #entry-2026-12-24-shijie-minimax-bunny
   - 收获：Always-On 指状态和账本常驻，不是模型常驻：没事件时 0 token，所有输入先进 Inbox、过零模型门禁才唤醒，对人只走 Outbox 一个口（L0 静默 / L1 知悉 / L2 打断）；早压缩不掉分：从 60% 拖到 95% 分数几乎不变却多花钱；关掉原文检索才掉分（0.65 → 0.47），跨段不能丢的东西进七节事项简报和工作状态账本；硬规则写成代码：只派一层、用户原话一字不改带给任务、交卷先机检再对照原话验实物，判断才交给只占约 10% token 的旗舰模型；代码核对（开源仓库 @83d6ef8）：一层派单、原话必填、2 秒合批、0.6E 换段都在代码里；打扰分级、主动简报、额度熔断、技能沉淀在开源仓库里找不到，独立复核默认关
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-24-shijie-minimax-bunny/

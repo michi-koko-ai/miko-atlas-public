@@ -142,5 +142,16 @@
       "2026-12-22-123dghas-resident-agent",
       "2026-12-24-miko-proactive-architecture-v2"
     ]
+  },
+  {
+    "date": "2026-12-25",
+    "text": "快慢两层的分工在语音场景也收敛了：前台全双工模型只管听和说，后台推理 agent 慢慢做事，两层只靠异步的类型化事件（派单、更新、取消、进度、结果）沟通；下一步是让后台也能反过来调前台的说话方式。这和常驻 agent 的双层会话是同一个形状，目前只有作者的综述，没有对照实验。",
+    "confidence": "试探",
+    "status": "被加强",
+    "evidence": [
+      "2026-12-25-shao-yiwen-full-duplex",
+      "2026-12-22-123dghas-resident-agent",
+      "2026-12-24-shijie-minimax-bunny"
+    ]
   }
 ]

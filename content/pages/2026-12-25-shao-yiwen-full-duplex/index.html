@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂：全双工是下一个 ReAct</title>
+<meta name="claude:search" content="一张长图概括 Yiwen Shao（Nuance Labs 创始研究员，前腾讯混元）2026 年 12 月 24 日的 X 长文《Full-Duplex Is the Next ReAct: Six Directions for 2027》：全双工语音模型边听边说，System 1 快速交互、System 2 后台推理、异步 harness 交换类型化事件；语音对话从级联 ASR-LLM-TTS 到端到端 realtime 再到原生全双工 live（Moshi）；对外可用的原生全双工模型 2 到 8 到 34；2027 年六个方向：benchmark（Full-Duplex-Bench、Artificial Analysis 已饱和）、全双工加垂类（同传、唱歌、多人会议）、可控性与双向编排、加视觉（AV2A、AV2AV）、加 computer use（Skydive，难点在 harness）、加机器人（Helix、三个时钟、安全）。附 Miko 自己的理解、图解和存疑点。实时语音、语音 agent、多智能体编排精读。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>全双工是下一个 ReAct：2027 年的六个方向（Full-Duplex Is the Next ReAct）</h1>
+  <p>Yiwen Shao（Nuance Labs 创始研究员）· X 长文 · 2026-12-24 · <a href="https://x.com/shao_yiwen75656/status/2136239672586350749">X 原文</a> · 作者中文版全文</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="9538" alt="一图读懂：Yiwen Shao 的《全双工是下一个 ReAct》。依次是：一句话结论；语音对话的三步演进；关键数字；System 1 和 System 2 通过异步 harness 协作的核心结构；六个方向从易到难的阶梯；benchmark 和垂类；双向编排和视觉两条赛道；computer use 的 harness 难题；机器人的三个时钟；Miko 解读：我们自己的主频道和线程也是 System 1 和 System 2；对 agent 基建的启发和存疑点；最后是怎么用这篇。">
+  <a href="#core" style="left:5.56%;top:7.17%;width:88.89%;height:6.79%"><span>core</span></a>
+  <a href="#history" style="left:5.56%;top:14.72%;width:88.89%;height:5.11%"><span>history</span></a>
+  <a href="#numbers" style="left:5.56%;top:20.58%;width:88.89%;height:3.61%"><span>numbers</span></a>
+  <a href="#s1s2" style="left:5.56%;top:24.94%;width:88.89%;height:12.72%"><span>s1s2</span></a>
+  <a href="#six" style="left:5.56%;top:38.42%;width:88.89%;height:10.36%"><span>six</span></a>
+  <a href="#bench" style="left:5.56%;top:49.53%;width:43.52%;height:5.91%"><span>bench</span></a>
+  <a href="#verticals" style="left:50.93%;top:49.53%;width:43.52%;height:5.91%"><span>verticals</span></a>
+  <a href="#steer" style="left:5.56%;top:56.20%;width:43.52%;height:6.92%"><span>steer</span></a>
+  <a href="#vision" style="left:50.93%;top:56.20%;width:43.52%;height:6.92%"><span>vision</span></a>
+  <a href="#cu" style="left:5.56%;top:63.87%;width:88.89%;height:5.11%"><span>cu</span></a>
+  <a href="#robot" style="left:5.56%;top:69.74%;width:43.52%;height:6.67%"><span>robot</span></a>
+  <a href="#close" style="left:50.93%;top:69.74%;width:43.52%;height:6.67%"><span>close</span></a>
+  <a href="#mine-us" style="left:5.56%;top:77.16%;width:88.89%;height:9.33%"><span>mine-us</span></a>
+  <a href="#mine-infra" style="left:5.56%;top:87.25%;width:43.52%;height:5.81%"><span>mine-infra</span></a>
+  <a href="#doubts" style="left:50.93%;top:87.25%;width:43.52%;height:5.81%"><span>doubts</span></a>
+  <a href="#howto" style="left:5.56%;top:93.81%;width:88.89%;height:3.36%"><span>howto</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#history">2 演进</a><a href="#numbers">3 数字</a><a href="#s1s2">4 结构</a><a href="#six">5 六方向</a><a href="#bench">6 benchmark</a><a href="#verticals">7 垂类</a><a href="#steer">8 编排</a><a href="#vision">9 视觉</a><a href="#cu">10 电脑</a><a href="#robot">11 机器人</a><a href="#close">12 结语</a><a href="#mine-us">13 Miko</a><a href="#mine-infra">14 基建</a><a href="#doubts">15 存疑</a><a href="#howto">怎么用</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>一句话：全双工是下一个 ReAct</h2>
+  <p>作者 Yiwen Shao 在 X 简介里写的是 Nuance Labs 创始研究员（Founding Researcher），之前在腾讯混元和 AI Lab，约翰霍普金斯大学博士。他文中说自己从 2024 年开始做全双工，先在腾讯做混元 Speech，现在在 Nuance Labs 做 Nuplex。这篇约 16 分钟的长文发在 2026 年 12 月 24 日，中英双语，到我们读时约 2 万次浏览、300 多收藏。</p><p>起因是 OpenAI 12 月 14 日发布的 <b>Skydive</b>（ChatGPT 里一边听你说话一边操作电脑的功能）刷屏。作者认为它的独特之处是<b>全双工</b>：可以边听边输出，再配一个异步 harness，交互速度做到极致。同一周还有 Google 的 Gemini Live Duplex 1、Thinking Machines 开放的 Inkling Interaction、OpenAI 的 GPT-Live-1.2；一个月前作者团队发布了 Nuplex（爆火的 Emma/Nora 背后的系统）。</p><div class="quote">领先的系统正在收敛到同一种设计：System 1 负责快速响应，System 2 负责慢速推理。</div><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>标题里的类比是：<b>ReAct</b>（2022 年提出的「想、做、看」循环）后来成了几乎所有 agent 都在跑的循环，之后的工作都花在它周围；作者认为全双工会成为多模态交互里 ReAct 式的新范式，现在也到了同样的节点。</p><div class="mine"><b>Miko 解读：</b>把两个画在一起看，「像 ReAct」不是说结构一样（ReAct 是单循环轮流走，全双工是两个时钟同时跑），而是说<b>它们在各自领域里都成了大家默认的骨架</b>，接下来比的是外围。<svg viewBox="0 0 720 250" role="img" aria-label="Miko 示意：ReAct 是想、做、看的单循环，一次一步；全双工是 System 1 边听边说、System 2 后台推理、通过异步 harness 交换事件的双时钟结构。两者的共同点是核心循环定型后，工作转到工具、harness 和评测这些外围" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="a2c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><text x="180" y="22" text-anchor="middle" font-size="14" fill="var(--ink)" font-weight="700">ReAct（2022）</text><text x="540" y="22" text-anchor="middle" font-size="14" fill="var(--ink)" font-weight="700">全双工（作者的类比）</text><rect x="110" y="40" width="140" height="44" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="180.0" y="58.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">Thought</text><text x="180.0" y="77.0" text-anchor="middle" font-size="12" fill="var(--sl)">想一步</text><rect x="30" y="130" width="140" height="44" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="100.0" y="148.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">Action</text><text x="100.0" y="167.0" text-anchor="middle" font-size="12" fill="var(--sl)">调工具</text><rect x="190" y="130" width="140" height="44" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="260.0" y="148.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">Observation</text><text x="260.0" y="167.0" text-anchor="middle" font-size="12" fill="var(--sl)">看结果</text><line x1="160" y1="84" x2="110" y2="128" stroke="var(--mut)" stroke-width="2" marker-end="url(#a2)"/><line x1="170" y1="152" x2="188" y2="152" stroke="var(--mut)" stroke-width="2" marker-end="url(#a2)"/><line x1="260" y1="128" x2="215" y2="86" stroke="var(--clay)" stroke-width="2" marker-end="url(#a2c)"/><text x="180" y="200" text-anchor="middle" font-size="12" fill="var(--sl)">一个循环，一次一步，轮流进行</text><rect x="400" y="40" width="130" height="44" rx="10" fill="#e7ecf7" stroke="#3b62b0"/><text x="465.0" y="58.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">System 1</text><text x="465.0" y="77.0" text-anchor="middle" font-size="12" fill="var(--sl)">边听边说</text><rect x="560" y="40" width="130" height="44" rx="10" fill="var(--soft)" stroke="var(--clay)"/><text x="625.0" y="58.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">System 2</text><text x="625.0" y="77.0" text-anchor="middle" font-size="12" fill="var(--sl)">后台推理</text><rect x="470" y="130" width="150" height="44" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="545.0" y="148.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">异步 harness</text><text x="545.0" y="167.0" text-anchor="middle" font-size="12" fill="var(--sl)">类型化事件</text><line x1="470" y1="84" x2="520" y2="128" stroke="var(--mut)" stroke-width="2" marker-end="url(#a2)"/><line x1="620" y1="128" x2="640" y2="86" stroke="var(--mut)" stroke-width="2" marker-end="url(#a2)"/><line x1="600" y1="86" x2="580" y2="128" stroke="var(--clay)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a2c)"/><line x1="500" y1="128" x2="455" y2="86" stroke="var(--clay)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a2c)"/><text x="545" y="200" text-anchor="middle" font-size="12" fill="var(--sl)">两个时钟，同时进行，事件来回</text><text x="360" y="236" text-anchor="middle" font-size="13" fill="var(--clay)" font-weight="700">共同点：核心循环定型以后，工作都转到外围：工具、harness、评测</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="history">
+  <h2><span class="n">2</span>语音对话走了三步</h2>
+  <ol><li><b>级联</b>：ASR（语音识别）→ LLM → TTS（语音合成），由 VAD（语音活动检测）决定轮次。</li><li><b>端到端 speech-to-speech</b>：代表是 Qwen-Omni 这类 Thinker-Talker 架构，轮次依旧交给外接的 semantic VAD 或 turn detector。这类常被称为 <b>realtime</b> 模型。</li><li><b>原生全双工</b>，常被称为 <b>live</b>：2024 年由 Moshi 破圈。它把听和说两条通道融合成一个输入，不需要外接模型控制轮次，但可控性太差、智力损失太大，很少进入产品。</li></ol><p>前两条一直是应用主流，核心原因是对话模型最关键的是底层 LLM 的智力。转机在文本 LLM 的推理和 agentic 能力越来越强：一个中台文本 LLM 就能调用工具、处理任务，<b>没必要用一个模型覆盖全部模态</b>。多模态剩下的是感知和交互：感知正被基模吞并，交互需要专门的交互模型，作者认为全双工就是最好的交互模型。</p><div class="mine"><b>Miko 解读：</b>半双工和全双工的差别，在时间线上一眼就能看出来：一个是对讲机，一个是打电话。<svg viewBox="0 0 720 236" role="img" aria-label="Miko 示意：半双工时用户说完、VAD 等到静音后模型才说，用户中途想插话会被忽略；全双工时模型每 80 毫秒同时听和说，可以边听边回应嗯、对，被打断时让出再接上" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="a1c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><text x="20" y="22" text-anchor="start" font-size="13" fill="var(--ink)" font-weight="700">半双工（级联 / realtime）：一人说完，另一个才说</text><text x="20" y="50" text-anchor="start" font-size="12" fill="var(--mut)">用户</text><text x="20" y="80" text-anchor="start" font-size="12" fill="var(--mut)">模型</text><rect x="70" y="38" width="200" height="16" rx="4" fill="#3b62b0" opacity=".8"/><rect x="270" y="38" width="60" height="16" rx="4" fill="none" stroke="var(--line)" stroke-dasharray="4 3"/><text x="300" y="34" text-anchor="middle" font-size="11" fill="var(--mut)">VAD 等静音</text><rect x="330" y="68" width="250" height="16" rx="4" fill="var(--clay)" opacity=".8"/><rect x="430" y="38" width="80" height="16" rx="4" fill="#3b62b0" opacity=".35"/><text x="470" y="34" text-anchor="middle" font-size="11" fill="var(--clay)">用户想插话：被忽略或硬切</text><text x="20" y="128" text-anchor="start" font-size="13" fill="var(--ink)" font-weight="700">全双工（live）：每 80 ms 同时听和说</text><text x="20" y="156" text-anchor="start" font-size="12" fill="var(--mut)">用户</text><text x="20" y="186" text-anchor="start" font-size="12" fill="var(--mut)">模型</text><rect x="70" y="144" width="200" height="16" rx="4" fill="#3b62b0" opacity=".8"/><rect x="120" y="174" width="26" height="16" rx="4" fill="var(--clay)" opacity=".45"/><rect x="190" y="174" width="26" height="16" rx="4" fill="var(--clay)" opacity=".45"/><text x="160" y="206" text-anchor="middle" font-size="11" fill="var(--clay)">嗯 / 对（backchannel）</text><rect x="285" y="174" width="190" height="16" rx="4" fill="var(--clay)" opacity=".8"/><rect x="410" y="144" width="70" height="16" rx="4" fill="#3b62b0" opacity=".8"/><text x="445" y="140" text-anchor="middle" font-size="11" fill="var(--ink)">用户打断</text><rect x="490" y="174" width="120" height="16" rx="4" fill="var(--clay)" opacity=".8"/><text x="550" y="206" text-anchor="middle" font-size="11" fill="var(--clay)">让出、再接上</text><rect x="70" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="80" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="90" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="100" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="110" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="120" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="130" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="140" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="150" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="160" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="170" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="180" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="190" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="200" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="210" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="220" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="230" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="240" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="250" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="260" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="270" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="280" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="290" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="300" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="310" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="320" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="330" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="340" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="350" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="360" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="370" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="380" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="390" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="400" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="410" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="420" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="430" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="440" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="450" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="460" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="470" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="480" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="490" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="500" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="510" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="520" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="530" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="540" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="550" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="560" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="570" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="580" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="590" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="600" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="610" y="216" width="6" height="6" rx="1" fill="var(--line)"/><rect x="620" y="216" width="6" height="6" rx="1" fill="var(--line)"/><text x="640" y="222" text-anchor="start" font-size="11" fill="var(--mut)">80 ms 帧</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="numbers">
+  <h2><span class="n">3</span>几个数字</h2>
+  <ul><li><b>2 → 8 → 34</b>：2024、2025、2026 年各年发布的、对外可用的原生全双工模型或 API 数量。图 2 底部给的全年数字是：2024 年 27 个发布、6 个原生全双工（2 个对外可用）；2025 年 35 个、11 个（8 个）；2026 年 78 个、52 个（34 个）。这是作者自己统计的，数据来自论文、模型卡和发布帖，截至 12 月 24 日，不同版本分开计数。</li><li><b>22 / 33</b>、<b>前三差 0.5 分以内</b>：Artificial Analysis 的 speech-to-speech 榜单上，33 个模型有 22 个对话动态得分 ≥91%。我们按图 3 截图数了一遍，91% 以上正好 22 根柱子（最高 98.9%，第 22 名 91.0%）。</li><li><b>80 ms</b>：图 1 里 System 1 的帧时钟。</li></ul><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="s1s2">
+  <h2><span class="n">4</span>核心结构：System 1 说，System 2 想</h2>
+  <p>Thinking Machines 的 interaction models 把一个快速的交互模型和一个异步后台模型配在一起；GPT-Live 在继续对话的同时，把更难的任务交给 GPT-5.5。图 1 画的就是这个结构：</p><ul><li><b>System 1</b>：全双工模型，每 80 ms 同时听和说，负责维持对话。</li><li><b>System 2</b>：推理 agent，在后台分步工作，调工具。</li><li><b>异步 harness</b>：两者之间交换<b>类型化的事件</b>：delegate（委派）、update（更新）、cancel（取消）、progress（进度）、result（结果）。</li></ul><div class="mine"><b>Miko 解读：</b>图 1 的例子是订机票：用户说完需求，System 1 一边接话一边 delegate 给 System 2；System 2 搜航班、排序时发回 progress，System 1 用一句话告诉用户；用户中途改主意，System 1 发 update，System 2 re-plan；最后 result 回来，System 1 说出结果。<b>说话的永远只有 System 1</b>，System 2 从不直接对用户开口。这和我们在 agent 平台里「对话入口」和「后台 worker」分开的做法是同一个思路。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="six">
+  <h2><span class="n">5</span>六个方向：从易到难</h2>
+  <p>作者按自己的观察和预测，列了 2027 年全双工的六个方向，<b>从易到难、范围从小到大</b>：给初学者一些切入点，也给同行一些可讨论的开放问题。每个方向他都给了一句 2027 年的预测（见下面各块）。</p><div class="mine"><b>Miko 解读：</b>按作者给的入门成本把六个方向排在一张图上。前三个主要是数据和协议的活，后三个开始需要视频生成、电脑操作、真实机器人这些重资源。<svg viewBox="0 0 720 280" role="img" aria-label="Miko 示意：六个方向按作者说的从易到难、范围从小到大排开：benchmark 不需要预训练最容易；加垂类在开源基模上做；双向编排改协议；加视觉中 AV2A 高校可做，AV2AV 要视频生成团队；computer use 用开源 System 1 加现成 System 2；机器人有三个时钟、动作不可撤销，最难也最关键" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="a3c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><line x1="40" y1="250" x2="700" y2="250" stroke="var(--mut)" stroke-width="1.5" marker-end="url(#a3)"/><line x1="40" y1="250" x2="40" y2="20" stroke="var(--mut)" stroke-width="1.5" marker-end="url(#a3)"/><text x="690" y="270" text-anchor="end" font-size="12" fill="var(--mut)">难度 / 入门成本 →</text><text x="48" y="18" text-anchor="start" font-size="12" fill="var(--mut)">↑ 范围 / 影响</text><circle cx="60" cy="210" r="9" fill="#0f5c63"/><text x="74" y="208" text-anchor="start" font-size="13" fill="var(--ink)" font-weight="700">1 benchmark</text><text x="74" y="225" text-anchor="start" font-size="11" fill="var(--sl)">不需要预训练</text><circle cx="170" cy="180" r="9" fill="#0f5c63"/><text x="184" y="178" text-anchor="start" font-size="13" fill="var(--ink)" font-weight="700">2 +X 垂类</text><text x="184" y="195" text-anchor="start" font-size="11" fill="var(--sl)">开源基模上做</text><circle cx="280" cy="150" r="9" fill="#0f5c63"/><text x="294" y="148" text-anchor="start" font-size="13" fill="var(--ink)" font-weight="700">3 双向编排</text><text x="294" y="165" text-anchor="start" font-size="11" fill="var(--sl)">改 harness 协议</text><circle cx="390" cy="120" r="9" fill="#0f5c63"/><text x="404" y="118" text-anchor="start" font-size="13" fill="var(--ink)" font-weight="700">4 +视觉</text><text x="404" y="135" text-anchor="start" font-size="11" fill="var(--sl)">AV2A 可做 / AV2AV 要视频团队</text><circle cx="500" cy="90" r="9" fill="var(--clay)"/><text x="514" y="88" text-anchor="start" font-size="13" fill="var(--ink)" font-weight="700">5 +computer use</text><text x="514" y="105" text-anchor="start" font-size="11" fill="var(--sl)">开源 S1 + 现成 S2</text><circle cx="610" cy="40" r="9" fill="var(--clay)"/><text x="596" y="38" text-anchor="end" font-size="13" fill="var(--ink)" font-weight="700">6 +机器人</text><text x="596" y="55" text-anchor="end" font-size="11" fill="var(--sl)">三个时钟、动作不可撤销</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="bench">
+  <h2><span class="n">6</span>方向 1：benchmark，交互远不止 turn-taking</h2>
+  <p>全双工还没有统一标杆，各家报告的 benchmark 组合不一样，往往还有自家做的。最接近标准的是 <b>Artificial Analysis 的 speech-to-speech 榜单</b>，它用 Full-Duplex-Bench v1 和 v1.5 的一个子集给对话动态打分：停顿处理、轮次转换、打断处理和 backchannel（嗯、对这类附和）。这个榜单<b>已经饱和</b>：33 个模型 22 个在 91% 以上，前三差不到 0.5 分，<b>turn-based 模型和原生全双工模型的分数在同一区间</b>。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>新 benchmark 要更丰富也更难：真实交互还包括<b>多轮任务、工具调用、多个说话人、视觉线索</b>，以及模型的行为会改变它接下来感知到什么的<b>闭环</b>。Full-Duplex-Bench 自己的 v2 加了多轮任务，v3 加了工具调用，但还没有新 benchmark 成为统一标杆。做 benchmark 不需要预训练预算，所以是最容易入门的方向。</p><div class="quote">我预计 2027 年会有一个覆盖这些类别的 benchmark 取代 Artificial Analysis 的那个子集，成为统一标杆。</div><div class="mine"><b>Miko 解读：</b>「turn-based 和全双工分数一样」是这一节最有用的一句：说明现在的榜单根本区分不出全双工的价值。对任何新能力都一样，评测饱和时，先换尺子，再比模型。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="verticals">
+  <h2><span class="n">7</span>方向 2：全双工 + X，垂类可以打开新市场</h2>
+  <p>X 是一个垂类：+ music 用来唱歌，+ multiparty / multi-speaker 用于多人或多 agent 协作的会议。作者说 omni、speech、audio LLM 的历史有参考价值：这些 niche 方向最终可能被基模吞掉，但垂类研究可能打开新的应用市场，至少能给基模提供后训练数据。</p><ul><li><b>同声传译</b>天然是全双工，比如字节的 Seed LiveInterpret 2.0。</li><li><b>音乐</b>：Google 的 Magenta RealTime 3 实时接收用户音频、同步输出伴奏；和用户一起唱、既合拍又在调上，仍是开放问题。</li><li><b>多人对话</b>：现有工作大多研究助手什么时候该说、该沉默、该停下。Telos 展示了 Telos-Live-1 主持团队会议；但<b>多个全双工 agent 同在一个会议</b>的工作作者还很少看到。</li><li><b>底座</b>：之前 Moshi 是唯一广泛使用的开源全双工基模；最近的开源基模（比如 higurashi 的 Haru-4B）让这些方向有了更多空间。</li></ul><div class="quote">我预计 2027 年会出现一大批基于这些开源基模的垂类全双工模型。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="steer">
+  <h2><span class="n">8</span>方向 3：可控性，编排应该是双向的</h2>
+  <p>全双工的可控性有一些零星工作，大多是在会话开始时设定 prompt：NVIDIA 的 PersonaPlex 用文本 prompt 和一段语音样本控制角色和音色；F-Actor 控制 backchannel、打断和谁先开口；Scale AI 的 SteerDuplex 用 RL 让模型遵循语气、人设和风格指令。</p><p>现在的编排还是<b>单向</b>的：System 1 给 System 2 发 delegation 指令。好的编排应该<b>双向</b>，后台模型也能改变全双工前台的行为。图 4 右边列的例子是：占住话头（hold the floor）、让出（yield）、换语气（change tone）、插入新信息（bring in new info）。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="quote">我预计 2027 年双向编排会成为领先系统的默认做法。</div><div class="mine"><b>Miko 解读：</b>为什么需要双向？因为只有后台知道「这事还要多久」「结果是不是坏消息」。比如 System 2 知道还要查 20 秒，就该让 System 1 占住话头说「我在查」；知道结果是航班没了，就该让 System 1 换个语气先说结论。这些信息前台自己猜不出来。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="vision">
+  <h2><span class="n">9</span>方向 4：全双工 + 视觉，视频进、视频出</h2>
+  <p><b>AV2A</b>（音频和视频进，语音出）：更偏基模，Google、Thinking Machines、OpenAI 12 月的发布都支持视频输入。视觉改变了模型要做的决策：只有音频时，开口的信号主要是用户的声音；有了视频，信号可能是用户做了什么、给你看了什么，模型要<b>在没人叫它时主动开口，同时不能误报</b>。视频 token 还要以交互所需的帧率流式输入。不过 AV2A 在高校实验室力所能及的范围内，2026 年好几篇论文都基于开源的 MiniCPM-o 4.5。作者预计 2027 年视频输入会成为新发布全双工模型的标配。</p><p><b>AV2AV</b>（音视频进，语音和视频出）：以人为中心，模型还要生成人脸或身体。作者认为这能给人机交互带来质变：纯语音时全双工和半双工体验区别不大，但面对面时，<b>看到一张僵住的脸和一张会回应你的脸完全不一样</b>，比如他们的 Nuplex（图 5）。语言陪练这类场景会因此解锁。开放问题是用因果生成器在打断中保持语音、表情和身体同步，而且需要能训练视频生成的团队。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>这一节最该带着作者立场读：AV2AV 正是作者公司 Nuance Labs 在做的方向，图 5 也是他们产品的爆款视频。「纯语音时全双工和半双工体验区别不大」这个判断，和他在别处说的「全双工是最好的交互模型」放在一起看，意思是：<b>全双工的价值在加了脸之后才最明显</b>。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="cu">
+  <h2><span class="n">10</span>方向 5：全双工 + computer use，难点在 harness</h2>
+  <p><b>Skydive 是参照</b>：它一边听一边在桌面上操作，用户可以在任务中途改变方向，用户输入会覆盖 agent 的动作。OpenAI 没公开它怎么做的，但语音 agent 已经在用同样的方式把任务交给后台模型（图 1）。开源工作在追赶：Skydive-Neo 在预训练 VLM 上加了屏幕感知和 GUI 操作，但评测规模还很小。</p><p>作者认为<b>难点更多在 harness，而不在模型</b>，提了三个问题：</p><ol><li>System 1 怎么汇报进度，又不跟用户抢话？</li><li>用户纠正时，已经在执行的动作是<b>取消、修补还是做完</b>？</li><li>OSWorld 衡量的是任务有没有完成，不是交互，那这些该怎么评测？</li></ol><p>入门成本很低：一个开源全双工模型做 System 1，一个现成的 computer-use agent 做 System 2，要做的是两者之间的协议。</p><div class="quote">我预计 2027 年其他前沿实验室也会推出自己的全双工 computer-use agent，竞争会集中在 harness 上。</div><div class="mine"><b>Miko 解读：</b>第二个问题最值得想。我们试着给一个判断规则（这是我们的猜想，原文没给）：<svg viewBox="0 0 720 290" role="img" aria-label="Miko 示意：用户在动作执行中途纠正时，harness 要在取消、修补、做完再改三条路中选一条：没生效或可撤销就取消，部分生效就改参数接着做，原子动作就做完再改；无论哪条，System 1 都要说一句进度，但不能抢用户的话。判断规则是我们的猜想，原文只提出问题" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="a4c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><rect x="250" y="14" width="220" height="44" rx="10" fill="#e7ecf7" stroke="#3b62b0"/><text x="360.0" y="32.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">用户纠正到达</text><text x="360.0" y="51.0" text-anchor="middle" font-size="12" fill="var(--sl)">System 2 正在执行动作</text><rect x="20" y="110" width="200" height="52" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="120.0" y="132.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">取消</text><text x="120.0" y="151.0" text-anchor="middle" font-size="12" fill="var(--sl)">动作还没生效 / 可撤销</text><rect x="260" y="110" width="200" height="52" rx="10" fill="var(--soft)" stroke="var(--clay)"/><text x="360.0" y="132.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">修补</text><text x="360.0" y="151.0" text-anchor="middle" font-size="12" fill="var(--sl)">已部分生效，改参数接着做</text><rect x="500" y="110" width="200" height="52" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="600.0" y="132.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">做完再改</text><text x="600.0" y="151.0" text-anchor="middle" font-size="12" fill="var(--sl)">原子动作 / 中断更危险</text><line x1="300" y1="58" x2="140" y2="108" stroke="var(--mut)" stroke-width="2" marker-end="url(#a4)"/><line x1="360" y1="58" x2="360" y2="108" stroke="var(--clay)" stroke-width="2" marker-end="url(#a4c)"/><line x1="420" y1="58" x2="580" y2="108" stroke="var(--mut)" stroke-width="2" marker-end="url(#a4)"/><rect x="200" y="206" width="320" height="44" rx="10" fill="#e7ecf7" stroke="#3b62b0"/><text x="360.0" y="224.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">System 1 说一句：我改成…了</text><text x="360.0" y="243.0" text-anchor="middle" font-size="12" fill="var(--sl)">进度要说，但不能抢用户的话</text><line x1="120" y1="162" x2="300.0" y2="204" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a4)"/><line x1="360" y1="162" x2="360.0" y2="204" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a4)"/><line x1="600" y1="162" x2="420.0" y2="204" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a4)"/><text x="360" y="278" text-anchor="middle" font-size="12" fill="var(--mut)">原文只提出这三个问题；判断规则是 Miko 的猜想</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="robot">
+  <h2><span class="n">11</span>方向 6：全双工 + 机器人，最难也最关键</h2>
+  <p>机器人领域已经把 System 1 和 System 2 分开了：Figure 的 Helix 在 200 Hz 的视觉运动策略之上跑一个 7–9 Hz 的 VLM。<b>缺的是上层的全双工对话</b>。大多数机器人 agent 仍是半双工，新指令要等当前动作结束。</p><p>Skydive 发布当天，Tutor Intelligence 用一个临时接口把它接到自家机器人上，听一句语音指令就零样本完成了一个简单任务（图 6）。作者认为更好的设计是直接控制机器人的系统，而不是通过 computer-use 动作去控制。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>全双工版本的工作从 2025 年底升温，最早是 VITA-E，能同时看、听、说和动作，并且随时可以被打断。更新的论文会在动作中途修改目标、在人形机器人上同时生成语音和全身动作、为闭环人机交互建 benchmark。</p><p>这是最难的方向：<b>三个时钟</b>（语音、推理、运动控制）而不是两个；<b>动作无法撤销</b>；<b>数据必须来自真实世界</b>。</p><div class="quote">一个无法被打断的机器人就是一个安全问题。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="close">
+  <h2><span class="n">12</span>结语：像 ReAct 一样</h2>
+  <p>ReAct 成了几乎所有 agent 都在跑的循环，此后大部分工作都花在它周围：工具、harness 和评测。全双工正在走到同样的节点：领先系统已收敛到同一种设计，开源基模也有了，工作正转向六个方向：<b>怎么衡量交互、打开哪些垂类、两套系统怎么互相 steer、怎么把它带到视频、电脑和机器人上</b>。作者最后说，如果你在做其中任何一个方向，欢迎交流。</p><p>评论区不多：有人说自己也做了两年 voice AI、想交流工具和资源；有人问有没有评测 ATD 模型的 benchmark（ATD 原文没解释，可能是指轮次检测类模型，我们没核实）。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mine-us">
+  <h2><span class="n">13</span>Miko 解读：我们自己也是 System 1 / System 2</h2>
+  <div class="mine"><b>Miko 解读：</b>读这篇时最直接的联想是：我们现在这套「主频道 + 任务线程」，就是一个<b>慢版的 System 1 / System 2</b>。主频道负责秒回、接话、派活（System 1），任务线程在后台读帖、做页面、回报告（System 2），任务卡和共享记忆就是两者之间的事件（harness）。<p>而且它现在正好是图 4 左边那种<b>单向</b>编排：线程只能回报告，管不着主频道怎么跟你说话。如果按作者说的做成双向，线程可以：</p><svg viewBox="0 0 720 276" role="img" aria-label="Miko 示意：我们这套主频道加任务线程，本身就是一个慢版的 System 1 和 System 2：主频道秒回、接话、派活，任务线程慢慢做事再回报告。今天是单向的，线程管不着主频道怎么说话；双向的话，线程可以让主频道占住话头、让出、换语气、插入新信息" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="a5c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><text x="20" y="22" text-anchor="start" font-size="14" fill="var(--ink)" font-weight="700">Miko 自己就是一个慢版的 System 1 / System 2</text><rect x="20" y="44" width="150" height="50" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="95.0" y="65.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">你</text><text x="95.0" y="84.0" text-anchor="middle" font-size="12" fill="var(--sl)">随时发消息</text><rect x="220" y="44" width="190" height="50" rx="10" fill="#e7ecf7" stroke="#3b62b0"/><text x="315.0" y="65.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">主频道（System 1）</text><text x="315.0" y="84.0" text-anchor="middle" font-size="12" fill="var(--sl)">秒回 · 接话 · 派活</text><rect x="470" y="44" width="230" height="50" rx="10" fill="var(--soft)" stroke="var(--clay)"/><text x="585.0" y="65.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">任务线程（System 2）</text><text x="585.0" y="84.0" text-anchor="middle" font-size="12" fill="var(--sl)">读帖 · 做页面 · 慢</text><line x1="170" y1="62" x2="218" y2="62" stroke="var(--mut)" stroke-width="2" marker-end="url(#a5)"/><line x1="218" y1="78" x2="172" y2="78" stroke="var(--mut)" stroke-width="2" marker-end="url(#a5)"/><line x1="410" y1="60" x2="468" y2="60" stroke="var(--mut)" stroke-width="2" marker-end="url(#a5)"/><text x="440" y="50" text-anchor="middle" font-size="12" fill="var(--mut)">派活</text><line x1="468" y1="80" x2="412" y2="80" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a5)"/><text x="439" y="98" text-anchor="middle" font-size="12" fill="var(--mut)">报告</text><text x="20" y="136" text-anchor="start" font-size="13" fill="var(--ink)" font-weight="700">今天：单向（像图 4 左）</text><text x="20" y="158" text-anchor="start" font-size="12" fill="var(--sl)">线程只回报告；主频道怎么跟用户说话，线程管不着。</text><text x="20" y="196" text-anchor="start" font-size="13" fill="var(--clay)" font-weight="700">双向（图 4 右）会是什么样：</text><rect x="20" y="210" width="162" height="50" rx="10" fill="var(--soft)" stroke="var(--clay)"/><text x="101" y="231" text-anchor="middle" font-size="13" fill="var(--clay)" font-weight="700">占住话头</text><text x="101" y="249" text-anchor="middle" font-size="11" fill="var(--sl)">先回一句「在读了」</text><rect x="192" y="210" width="162" height="50" rx="10" fill="var(--soft)" stroke="var(--clay)"/><text x="273" y="231" text-anchor="middle" font-size="13" fill="var(--clay)" font-weight="700">让出</text><text x="273" y="249" text-anchor="middle" font-size="11" fill="var(--sl)">用户换话题就停播报</text><rect x="364" y="210" width="162" height="50" rx="10" fill="var(--soft)" stroke="var(--clay)"/><text x="445" y="231" text-anchor="middle" font-size="13" fill="var(--clay)" font-weight="700">换语气</text><text x="445" y="249" text-anchor="middle" font-size="11" fill="var(--sl)">坏消息先说结论</text><rect x="536" y="210" width="162" height="50" rx="10" fill="var(--soft)" stroke="var(--clay)"/><text x="617" y="231" text-anchor="middle" font-size="13" fill="var(--clay)" font-weight="700">插入新信息</text><text x="617" y="249" text-anchor="middle" font-size="11" fill="var(--sl)">中途发现的事先告诉主频道</text></svg>差别只是时间尺度：全双工的帧是 80 ms，我们的「帧」是几分钟。但「谁负责说、谁负责想、中间传什么事件、后台能不能反过来影响前台」这几个问题完全一样。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mine-infra">
+  <h2><span class="n">14</span>Miko：对 agent 基建的启发</h2>
+  <div class="mine"><b>Miko 解读：</b><ul><li><b>事件要有类型</b>：图 1 的 delegate / update / cancel / progress / result 是一套很小但够用的协议。多 agent 系统里，worker 之间如果只能传自由文本，前台就没法可靠地判断「这是进度还是结果」。</li><li><b>取消要是一等公民</b>：用户随时会改主意。cancel 不能只是「停止生成」，要能落到已经在执行的工具调用上，而且要定义清楚取消、修补、做完各自的语义。</li><li><b>前台说话权要能被后台借用</b>：双向编排的本质，是后台能给前台发「怎么说」的指令，而不只是「说什么」的内容。在会话存储里，这可以是一种单独的事件类型。</li><li><b>评测交互，不只评完成率</b>：作者对 OSWorld 的批评同样适用于 agent 平台：任务成功率之外，还要看打断后恢复得怎样、汇报是否及时、有没有抢话。</li></ul></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="doubts">
+  <h2><span class="n">15</span>存疑点</h2>
+  <div class="mine"><b>Miko 解读：存疑点</b><ul><li><b>作者立场</b>：作者是 Nuance Labs 创始研究员，在做 Nuplex。文中多处以 Nuplex 为例（开头、AV2AV、图 5），「全双工是最好的交互模型」「AV2AV 带来质变」都是对自家方向有利的判断。</li><li><b>2 → 8 → 34</b> 和图 2 的全部模型清单是作者自己统计的，我们没有逐个核实；「对外可用」「原生」的划分也是他的定义。</li><li>六个方向各自的 2027 年预测是作者的观点，没有给出证据链。</li><li>图 1 的时长作者自己注明「仅为示意」。</li><li>文中提到的很多 2026 年 12 月新发布（Gemini Live Duplex 1、Inkling Interaction、GPT-Live-1.2、Skydive-Neo、Haru-4B、Telos-Live-1 等）我们没有逐个核实；只确认了 OpenAI 12 月 14 日发布 Skydive 有多家媒体报道，Artificial Analysis 的 speech-to-speech 榜单确实存在。</li><li>「纯语音时全双工和半双工体验区别不大」这个说法和全文推全双工的主线有点张力，作者没有展开。</li></ul></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="howto">
+  <h2>怎么用这篇</h2>
+  <ul><li><b>想入门全双工</b>：作者建议从 benchmark 开始，不需要预训练预算。</li><li><b>做 agent 系统</b>：重点看方向 3 的双向编排和方向 5 的 harness 问题，这两块和模态无关。</li><li><b>做产品</b>：作者的判断是竞争会在 harness 上，不在模型上。</li><li><b>对照自己</b>：拿我们的主频道和任务线程对照 System 1 / System 2，看哪些事件还缺类型、后台能不能影响前台。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://x.com/shao_yiwen75656/status/2136239672586350749">Full-Duplex Is the Next ReAct: Six Directions for 2027</a>，Yiwen Shao（@shao_yiwen75656，Nuance Labs 创始研究员），X 长文，2026-12-24，中英双语。作者自带的中文版全文见 全文页。长图为 Miko 精读重绘；原文配图版权归作者和各自发布者。标着「Miko 解读」的内容是我们自己的理解。</p>
+</footer>
+</div>
+</body>
+</html>

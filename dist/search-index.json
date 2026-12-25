@@ -2,6 +2,46 @@
  "note": "Miko 的扁平搜索文档：条目、岛屿、见解、总结。anchor 是 index.html 里的锚点。",
  "docs": [
   {
+   "id": "entry:2026-12-25-shao-yiwen-full-duplex",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-25-shao-yiwen-full-duplex",
+   "island": "agents",
+   "date": "2026-12-25",
+   "title": "全双工是下一个 ReAct：2027 年的六个方向",
+   "url": "https://x.com/shao_yiwen75656/status/2136239672586350749",
+   "summary": "作者认为语音 agent 已收敛到一种设计：全双工模型当 System 1 边听边说（每 80 ms 一帧），后台推理 agent 当 System 2 慢慢想，两者靠异步 harness 交换 delegate、update、cancel、progress、result 等类型化事件；接着列出 2027 年从易到难的六个方向。作者在做全双工模型，有立场；版本统计和榜单数字来自作者整理。",
+   "insights": [
+    "语音对话走了三步：级联（ASR→LLM→TTS）、端到端 realtime、原生全双工；每季度可用的原生全双工模型 2→8→34",
+    "核心结构：System 1 只负责说和听，任务经异步 harness 派给 System 2，进度和结果作为事件回到前台，用户随时可打断",
+    "编排今天是单向的（S1 派活、S2 回结果），2027 要双向：S2 也能让 S1 占住话头、让出、换语气或插入新信息",
+    "六个方向从易到难：新 benchmark、全双工+垂类、可控性、视觉、computer use、机器人；越往后难点越在 harness 和时钟对齐",
+    "Miko 的理解：我们的主频道和任务线程就是 S1 / S2，任务卡和共享记忆是 harness；现在也是单向的，线程管不着主频道怎么说话"
+   ],
+   "tags": [
+    "智能体架构",
+    "Harness",
+    "编排与长任务",
+    "人与 AI 协作",
+    "评测",
+    "agent-architecture",
+    "agent-harness",
+    "orchestration",
+    "human-ai-collaboration",
+    "evaluation"
+   ],
+   "keywords": [
+    "full-duplex",
+    "voice-agent",
+    "system-1-system-2",
+    "async-harness",
+    "turn-taking",
+    "realtime",
+    "computer-use",
+    "robotics",
+    "nuance-labs"
+   ]
+  },
+  {
    "id": "entry:2026-12-24-shijie-minimax-bunny",
    "kind": "entry",
    "anchor": "#entry-2026-12-24-shijie-minimax-bunny",
@@ -3375,6 +3415,21 @@
    ]
   },
   {
+   "id": "insight:agents:13",
+   "kind": "insight",
+   "anchor": "#sec-agents",
+   "island": "agents",
+   "date": "2026-12-25",
+   "title": "AI Agents · 见解",
+   "summary": "快慢两层的分工在语音场景也收敛了：前台全双工模型只管听和说，后台推理 agent 慢慢做事，两层只靠异步的类型化事件（派单、更新、取消、进度、结果）沟通；下一步是让后台也能反过来调前台的说话方式。这和常驻 agent 的双层会话是同一个形状，目前只有作者的综述，没有对照实验。",
+   "confidence": "试探",
+   "evidence": [
+    "2026-12-25-shao-yiwen-full-duplex",
+    "2026-12-22-123dghas-resident-agent",
+    "2026-12-24-shijie-minimax-bunny"
+   ]
+  },
+  {
    "id": "island:memory",
    "kind": "island",
    "anchor": "#sec-memory",
@@ -3775,6 +3830,14 @@
     "2026-12-18-hewarsaber-unslop-design",
     "2026-12-20-lain-engineering-judgment"
    ]
+  },
+  {
+   "id": "digest:2026-12-24",
+   "kind": "digest",
+   "anchor": "#digest-2026-12-24",
+   "date": "2026-12-24",
+   "title": "能做，不等于能执行",
+   "summary": "可核实下限：1 项技术分享、4 项助手整理、1 个私有阅读页；本人已读无明确记录。 身份、业务授权、执行回执是三份不同的证据；首 token 加速也不代表生成加速。 模型对照待复验；未登记新预测。"
   },
   {
    "id": "digest:2026-12-23",
