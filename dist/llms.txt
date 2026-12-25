@@ -127,7 +127,7 @@
 37. 2026-12-16 人机交互：Tech Credit：把活留给下一代模型
 38. 2026-12-16 AI：Making Claude Science easier to use and share；Anthropic Economic Index report: Undercurrents
 39. 2026-12-17 评测与安全：Testing for coding agents
-40. 2026-12-17 AI Agents：The path to an AI-native SDLC: where and how to start；北大创投课：AI时代的产品创新；Rethinking Claude Code best practices
+40. 2026-12-17 AI Agents：The path to an AI-native SDLC: where and how to start；Manus 张涛北大分享：为六个月后的模型做产品（完整版）；Rethinking Claude Code best practices
 41. 2026-12-17 AI 推理：大致谈谈我对 persistent 模式的理解
 42. 2026-12-17 人机交互：How the Claude Code team uses Artifacts
 43. 2026-12-17 AI：AI 10X acceleration in 2027
@@ -274,9 +274,11 @@
 - [Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/) — 最佳实践从写提示词转向搭环境：引导交给模型，审批交给 auto mode 分类器，说不交给 deny 规则和沙箱或云端隔离，是否完成交给 Stop hook、验收测试和 CI。（阅读 · 博客 · Claude Blog（Lydia Hallie） · 分享于 2026-12-17） #entry-2026-12-17-rethinking-claude-code-best-practices
   - 收获：约束分层、越往下越硬：提示词、分类器、deny 规则、系统沙箱、独立云端机器、CI 和分支保护，每层都写明自己挡不住什么；判断用哪层拦的标准：如果它错一次，你能撤回吗；CLAUDE.md 里强语气的指令会被过度执行；删掉过时指令、写明原因，换模型时重新审一遍；多 agent 编排里子会话不继承 deny 规则和 hooks，所以最后一道闸门是 CI
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-17-rethinking-claude-code-best-practices/
-- [北大创投课：AI时代的产品创新](https://youtu.be/mfWsUDV12IM) — Manus 的三个判断：Claude 3.5 Sonnet 的长程规划和工具调用已能做普通人的通用任务；架构上坚持单 agent、少预设结构，为半年后的模型设计；产品上让 agent 的过程看得见、放得下、传得开，并且尽早收费。（学习 · 演讲 · 张涛（Manus 联合创始人）· YouTube · 分享于 2026-12-17） #entry-2026-12-17-manus-zhangtao-pku
-  - 收获：讲者说换上 Claude 3.7、harness 一行不改，内部难题又多解决约 20% 到 30%（讲者自述，未核实）；为旧模型缺陷打的补丁会变成新模型的天花板；步骤透明和任务回放既建信任又帮传播，本质是给用户看的 trace；agent 每个日活的 token 消耗是聊天产品的几百倍，所以要早收费、做容量规划（讲者自述）
+- [Manus 张涛北大分享：为六个月后的模型做产品（完整版）](https://youtu.be/mY44BNFIxjU) — Manus 的几个判断：为六个月后的模型做产品，不给今天的模型打补丁；不做 chatbot，因为 chatbot 的上限是用户的 prompt；坚持通用 agent 和单 agent 少结构；产品上让过程看得见、放得下、传得开，并且尽早收费。完整版还有真格、蓝驰圆桌和 12 个现场问答。整理基于 Fomalhaut 的录音整理稿，未经讲者审定，数字都是讲者自述、未核实。（学习 · 演讲 · 张涛（Manus 联合创始人）· 北大 AI 创业与投资课 · 2026-11-18 · YouTube 完整版（含真格、蓝驰圆桌和 12 个现场问答） · 分享于 2026-12-17） #entry-2026-12-17-manus-zhangtao-pku
+  - 收获：讲者说换上新模型、harness 一行不改，内部难题又多解决约 20% 到 30%；为旧模型缺陷打的补丁会变成新模型的天花板（讲者自述，未核实）；不做 chatbot：chatbot 的上限是用户的 prompt，agent 的上限是模型本身；UX 撬动早期增长：透明执行建立信任，云端异步让用户可以离开，Session Replay 让分享变成增长；免费补贴是陷阱：补贴来的是免费用户，噪声需求会分散注意力；agent 每个日活的 token 消耗是聊天产品的几百倍，所以要早收费（讲者自述）；给 AI 原生创业者的三条建议：全球化视野，多实操少读自媒体，重视观察生活，因为定义问题的人会引领下一个时代
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-17-manus-zhangtao-pku/
+  - Fomalhaut 的录音整理稿（未经讲者审定）：https://fomalhaut647.com/posts/lecture-zhang-tao/
+  - 12 月 17 日看的较短版视频：https://youtu.be/mfWsUDV12IM
 - [The path to an AI-native SDLC: where and how to start](https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start) — 只加速写代码没用，活会堵在评审和发布上。先找整条流程里等得最久的那一步，让一个团队在 30 天里修好，速度指标和回滚率一起看，再去修下一个瓶颈。（阅读 · 博客 · Claude Blog · 分享于 2026-12-17） #entry-2026-12-17-ai-native-sdlc-where-to-start
   - 收获：一个速度指标配一个质量指标，比如上线天数下降、回滚率不上升；按风险分三级决定人看多少：探索、常规、关键；新 agent 先跑影子模式，只评审不动手；回滚率上升就暂停；评测集从过去的事故、回滚和漏掉的 bug 里来，规则或模型一变就重跑
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-17-ai-native-sdlc-where-to-start/

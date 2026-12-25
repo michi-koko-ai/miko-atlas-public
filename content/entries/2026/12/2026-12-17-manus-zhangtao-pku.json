@@ -3,16 +3,17 @@
   "section": "agents",
   "act": "learn",
   "type": "talk",
-  "title": "北大创投课：AI时代的产品创新",
-  "url": "https://youtu.be/mfWsUDV12IM",
-  "source": "张涛（Manus 联合创始人）· YouTube",
+  "title": "Manus 张涛北大分享：为六个月后的模型做产品（完整版）",
+  "url": "https://youtu.be/mY44BNFIxjU",
+  "source": "张涛（Manus 联合创始人）· 北大 AI 创业与投资课 · 2026-11-18 · YouTube 完整版（含真格、蓝驰圆桌和 12 个现场问答）",
   "topic": "通用 Agent 产品",
-  "summary": "Manus 的三个判断：Claude 3.5 Sonnet 的长程规划和工具调用已能做普通人的通用任务；架构上坚持单 agent、少预设结构，为半年后的模型设计；产品上让 agent 的过程看得见、放得下、传得开，并且尽早收费。",
+  "summary": "Manus 的几个判断：为六个月后的模型做产品，不给今天的模型打补丁；不做 chatbot，因为 chatbot 的上限是用户的 prompt；坚持通用 agent 和单 agent 少结构；产品上让过程看得见、放得下、传得开，并且尽早收费。完整版还有真格、蓝驰圆桌和 12 个现场问答。整理基于 Fomalhaut 的录音整理稿，未经讲者审定，数字都是讲者自述、未核实。",
   "insights": [
-    "讲者说换上 Claude 3.7、harness 一行不改，内部难题又多解决约 20% 到 30%（讲者自述，未核实）",
-    "为旧模型缺陷打的补丁会变成新模型的天花板",
-    "步骤透明和任务回放既建信任又帮传播，本质是给用户看的 trace",
-    "agent 每个日活的 token 消耗是聊天产品的几百倍，所以要早收费、做容量规划（讲者自述）"
+    "讲者说换上新模型、harness 一行不改，内部难题又多解决约 20% 到 30%；为旧模型缺陷打的补丁会变成新模型的天花板（讲者自述，未核实）",
+    "不做 chatbot：chatbot 的上限是用户的 prompt，agent 的上限是模型本身",
+    "UX 撬动早期增长：透明执行建立信任，云端异步让用户可以离开，Session Replay 让分享变成增长",
+    "免费补贴是陷阱：补贴来的是免费用户，噪声需求会分散注意力；agent 每个日活的 token 消耗是聊天产品的几百倍，所以要早收费（讲者自述）",
+    "给 AI 原生创业者的三条建议：全球化视野，多实操少读自媒体，重视观察生活，因为定义问题的人会引领下一个时代"
   ],
   "tags": [
     "agent-architecture",
@@ -21,13 +22,27 @@
     "cost"
   ],
   "keywords": [
-    "manus",
+    "bluerun",
+    "fomalhaut",
     "general-agent",
-    "single-agent",
-    "session-replay",
+    "hidecloud",
+    "manus",
     "pricing",
-    "hidecloud"
+    "roundtable",
+    "session-replay",
+    "single-agent",
+    "zhenfund"
   ],
   "sharedAt": "2026-12-17",
-  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-17-manus-zhangtao-pku/"
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-17-manus-zhangtao-pku/",
+  "links": [
+    [
+      "Fomalhaut 的录音整理稿（未经讲者审定）",
+      "https://fomalhaut647.com/posts/lecture-zhang-tao/"
+    ],
+    [
+      "12 月 17 日看的较短版视频",
+      "https://youtu.be/mfWsUDV12IM"
+    ]
+  ]
 }

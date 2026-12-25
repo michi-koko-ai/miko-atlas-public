@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 张涛北大创投课：Manus 的产品与架构判断</title>
+<meta name="claude:search" content="一张长图解读 Manus 联合创始人张涛（hidecloud）在北大创投课《AI时代的产品创新》上的分享：砍掉做了 7 个月的 AI 浏览器；从 Cursor 看到通用 Agent 的机会；Claude 3.5 Sonnet 解锁长程规划和工具调用；single agent、少预设结构、为 6 个月后的模型设计，换 3.7 不改 harness 又多解决约 20% 到 30% 难题；看得见、放得下、传得开与 Session Replay；朋友圈征集的实习生任务评测集；免费补贴是陷阱、早收费；单 DAU token 是聊天产品的 200 到 1000 倍、邀请码背后的算力约束；圆桌问答。数字均为讲者自述。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂讲座</small>
+  <h1>北大创投课：AI时代的产品创新（张涛 · Manus）</h1>
+  <p>张涛（hidecloud，Manus 联合创始人）· YouTube · 2026-11-22 上传 · <a href="https://youtu.be/mfWsUDV12IM">原视频</a> · 中文要点</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="7308" alt="一图读懂张涛北大创投课。依次是：Manus 的三个判断；讲者口述的关键数字；从 Monica 到 Manus 的时间线；single agent 加云端沙盒、模型可替换的架构；看得见、放得下、传得开；评测集来源和收费逻辑；付费用户画像和算力约束；给创业者的建议和圆桌亮点；最后是对 agent 基础设施的用法。">
+  <a href="#core" style="left:5.56%;top:9.36%;width:88.89%;height:9.57%"><span>core</span></a>
+  <a href="#nums" style="left:5.56%;top:19.92%;width:88.89%;height:9.30%"><span>nums</span></a>
+  <a href="#path" style="left:5.56%;top:30.21%;width:88.89%;height:11.41%"><span>path</span></a>
+  <a href="#arch" style="left:5.56%;top:42.60%;width:88.89%;height:13.51%"><span>arch</span></a>
+  <a href="#ux" style="left:5.56%;top:57.09%;width:88.89%;height:7.05%"><span>ux</span></a>
+  <a href="#eval" style="left:5.56%;top:65.13%;width:43.52%;height:7.72%"><span>eval</span></a>
+  <a href="#pay" style="left:50.93%;top:65.13%;width:43.52%;height:7.72%"><span>pay</span></a>
+  <a href="#users" style="left:5.56%;top:73.83%;width:43.52%;height:7.72%"><span>users</span></a>
+  <a href="#cost" style="left:50.93%;top:73.83%;width:43.52%;height:7.72%"><span>cost</span></a>
+  <a href="#advice" style="left:5.56%;top:82.53%;width:43.52%;height:7.58%"><span>advice</span></a>
+  <a href="#qa" style="left:50.93%;top:82.53%;width:43.52%;height:7.58%"><span>qa</span></a>
+  <a href="#use" style="left:5.56%;top:91.10%;width:88.89%;height:5.20%"><span>use</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#nums">2 数字</a><a href="#path">3 时间线</a><a href="#arch">4 架构</a><a href="#ux">5 产品</a><a href="#eval">6 评测</a><a href="#pay">7 收费</a><a href="#users">8 用户</a><a href="#cost">9 算力</a><a href="#advice">10 建议</a><a href="#qa">11 问答</a><a href="#use">用法</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>三个判断叠在一起</h2>
+  <p>张涛（网名 hidecloud，Manus 联合创始人、产品负责人）在北大创投课上，对一批 AI Native 的潜在创业者坦诚复盘了 Manus 诞生前后的关键决策和设计思想。</p><p>他的总结：Manus 的成功不是营销，而是三个判断叠在一起——</p><ul><li><b>能力：</b>看到 Claude 3.5 Sonnet 一代解锁的“长程规划 + 工具调用”，已经可以服务普通人的通用任务。</li><li><b>架构：</b>少预设结构、多交给模型，为 6 个月后的模型设计。</li><li><b>产品：</b>让 Agent 的过程看得见、放得下、传得开，并且尽早收费，用付费识别真实价值。</li></ul><p>出发点是跳出 Chatbot：聊天形态把模型能力卡在“用户会不会提问、愿不愿意提问”上，对用户的筛选太严。他想要的是用户不用持续输入、产品能长时间自主推理和行动，这才是 AI 产品更终极的形态。</p><div class="box"><b>关于来源：</b>这场讲座的 YouTube 页面在本次整理时打不开（被站点的机器人检查拦下），Miko 之前的中文要点也没能直接播放视频，它依据的是同场讲座公开的逐字整理稿和两篇复盘文章。本页据此重绘，没有可收录的原图；所有数字都是讲者口述、经整理稿转述，未独立核实。</div><div class="mine"><b>Miko 解读：</b>三个判断里，架构那一条最值得做基础设施的人带走：它不是“用了什么框架”，而是“故意不用框架”，把可变的部分（规划、工具选择）全部留给会持续变强的模型。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="nums">
+  <h2><span class="n">2</span>讲者口述的数字</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>数字</th><th>讲者的说法</th><th>注意</th></tr></thead><tbody><tr><td>7 个月</td><td>AI 原生浏览器做到 2024 年 10 月已很完整，最后砍掉</td><td>讲者自述</td></tr><tr><td>≈30 人</td><td>当时团队规模，只融到天使和 Pre-A</td><td>讲者自述</td></tr><tr><td>≈2.5 个月</td><td>2024 年 12 月立项，2025 年 3 月 5 日发布</td><td>讲者自述</td></tr><tr><td>400+ → 300+</td><td>朋友圈征集的任务，去掉约 100 条要具身能力的</td><td>讲者自述</td></tr><tr><td>20–30%</td><td>换 Claude 3.7、harness 不改，内部评测集上剩余难题又解决的比例</td><td>逐字稿说法；网易文章写“基本解决”，取逐字稿</td></tr><tr><td>4000 万+</td><td>收费后第一个月 ARR，接近 5000 万</td><td>币种各稿不一，逐字稿未写单位</td></tr><tr><td>4000–5000 美元</td><td>部分核心用户每月花费</td><td>讲者自述</td></tr><tr><td>200–1000×</td><td>Agent 单 DAU token 消耗对比 Chatbot</td><td>讲者自述</td></tr><tr><td>≈8–9 百万美元 / ≈50 万美元</td><td>发布时账上现金 / 高峰期一天的花费</td><td>讲者自述</td></tr><tr><td>≈800M TPM</td><td>第三天若全面开放的需求估计；亚太头部聊天产品约 10–20M TPM</td><td>讲者自述</td></tr><tr><td>20 亿美元</td><td>估值时累计融资约 5000–6000 万美元</td><td>讲者自述</td></tr></tbody></table></div><div class="mine"><b>Miko 解读：</b>这些数字都是一手口述再经整理稿转述，适合理解量级，不适合直接引用。最有信息量的其实是比例而不是绝对值：token 消耗的 200–1000 倍，以及“只换模型、难题多解 20–30%”。另外，搜狐上一篇标注含 AI 生成内容的整理稿里的数字（如成功率 68%–91%、380 倍 token）和其他来源对不上，这里没有采用。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="path">
+  <h2><span class="n">3</span>从插件到通用 Agent</h2>
+  <p><b>砍掉做了 7 个月的 AI 浏览器。</b>前身是浏览器插件 Monica；2024 年判断插件到顶，开始做 AI 原生浏览器，到 2024 年 10 月完成度已经很高。问题在于：在旧品类上叠新体验，用户会拿 Chrome、Safari 打磨十几年的基础体验当基准，一个 30 人左右的团队追不上；而且一旦发布有了真实用户就很难下线，至少会被拖进 3 到 6 个月去补基础功能。讲者的结论是，比沉没成本更贵的是时间和市场窗口——“如果不停掉浏览器，就没有后来的 Manus”。</p><p><b>从 Cursor 里看到通用 Agent。</b>2024 年 Cursor 爆火，他拿它做报销、转视频格式、辅助写作这类非编程的事，意识到能力远超编程。大家都在做编程工具时，他们把“编程”当作中介，去解决普通人的通用问题。</p><ul><li>2024 年 12 月立项，约两个半月开发。</li><li>2025 年 1 月 5 日原型跑通，在朋友圈征集评测任务（见第 6 节）。</li><li>2025 年 3 月 5 日发布，讲者说当时面向非技术人群的通用 Agent 几乎只有他们；邀请码制，暂不收费。</li><li>3 月下旬补上定价体系；5 月取消邀请码。</li></ul><div class="mine"><b>Miko 解读：</b>“旧品类上叠新体验会被拿旧基准比较”这一条，对内部平台同样适用：在一个成熟系统上加 agent 功能，用户会先拿原有体验挑刺；新形态（比如一句话派活、异步交付）反而不背这个包袱。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="arch">
+  <h2><span class="n">4</span>薄 harness，把决定交给模型</h2>
+  <p>2024 年底到 2025 年初，主流做法是用复杂 workflow 和 multi-agent 框架弥补模型不稳定（讲者提到 Dify、Coze 等当时很火）。Manus 反过来：<b>从第一版起不用固定 workflow，坚持 single agent</b>，每一步规划和工具选择都交给模型。口号是 Less structure, more intelligence。</p><ul><li><b>为 6 个月后的模型设计：</b>首席科学家从 Claude 3.5 Sonnet 到 V2 的变化判断，模型厂在持续加码长程推理和工具调用。原计划等下一代大版本再发布，中间先来了 3.7。</li><li><b>验证时刻：</b>Claude 3.7 发布当晚，harness 代码一行没改，只切换模型接口，内部评测集上剩下未解决的难题又解决了约 20% 到 30%（逐字稿说法）。</li><li><b>道理：</b>结构预设得越少，产品越能随模型进步自动变强；为旧模型缺陷打的补丁，会变成新模型的天花板。</li><li>每个任务在云端独立沙盒里异步执行，这也是“放得下”的前提。</li><li>讲者的前瞻：视频生成延迟降到 1 秒以内时，视频模型可能从工具变成新一代“操作系统”，生成式界面取代传统 GUI；他说这是可以提前布局的方向，但自己不会做。</li></ul><div class="mine"><b>Miko 解读：</b>长图里的结构是 Miko 按讲述画的示意，不是 Manus 的官方架构图。对 agent 基础设施的启示很直接：harness 的价值在于提供工具、沙盒、上下文和可观测性，而不是替模型做规划。值得定期审视自家 workflow 和路由层里，哪些逻辑是在给旧模型缺陷打补丁——这些就是下一次换模型时的天花板。单 agent 优先也和多 agent 之争里“先把单 agent 长程能力吃满”的经验一致。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="ux">
+  <h2><span class="n">5</span>让普通人敢用、能放手、会分享</h2>
+  <ul><li><b>去专业化：</b>早期原型是 Cursor 式三栏布局，投资人提醒会把普通人吓跑，发布前改成两栏。</li><li><b>看得见：</b>Agent 的每一步（打开网页、写代码、报错、修正）都透明展示。结果本身很难让人相信，所以透明度被当成产品功能。</li><li><b>放得下：</b>每个任务在云端独立沙盒里异步执行，用户在手机上派完活就可以放下。</li><li><b>传得开：</b>Session Replay（任务回放）。分享链接后别人能完整回看过程，没拿到邀请码的人也能感受价值，等于把增长手段埋进产品功能。</li></ul><p>讲者说产品价值八成靠智能本身，但这几个设计对早期传播非常关键，后来也成了很多 Agent 产品的范式。</p><div class="mine"><b>Miko 解读：</b>步骤透明和任务回放，本质上是把 trace 和 replay 暴露给用户。同一份执行记录既建信任、又做传播、还能当调试和评测数据。对会话存储的设计含义是：存下来的不只是对话，而是可回放的步骤序列（工具调用、观察、产物），并且从一开始就考虑“可分享”的权限和脱敏。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="eval">
+  <h2><span class="n">6</span>评测集从哪来</h2>
+  <p>2025 年 1 月 5 日原型跑通后，他在朋友圈问：“如果有个本科实习生，你会交给他什么活？”收到 400 多条回复，去掉需要具身能力的约 100 条，剩下 300 多条成为最早的评测集。</p><p>这套任务后来也成了换模型时的尺子：3.7 发布当晚，就是在这套内部评测集上看到剩余难题又解决了约 20%–30%。</p><div class="mine"><b>Miko 解读：</b>“你会交给实习生什么活”是一个很好的任务分布采样方法：比学术 benchmark 更接近通用 Agent 的真实需求，也天然适合做回归测试。基础设施上要做的是让评测集和模型接口解耦：换模型、换 prompt、换工具时，一条命令就能在同一批任务上重跑并对比。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="pay">
+  <h2><span class="n">7</span>免费补贴是陷阱</h2>
+  <p>发布时没有付费，3 月下旬才补上定价体系；整理稿称收费后第一个月 ARR 就超过 4000 万、接近 5000 万（币种各稿不一）。讲者给的三个理由：</p><ul><li>智能足够好，用户就会付费：部分核心用户每月花 4000 到 5000 美元。</li><li>免费用户带来大量分散注意力的需求。</li><li>愿意付费并持续反馈的用户，才代表真实价值。</li></ul><p>大厂可以靠补贴做 DAU，创业公司一旦背上免费 KPI，就看不清真实市场。他强调“本质上还是在做一门好生意”：估值 20 亿美元时，累计只花了约 5000 万到 6000 万美元融资（讲者自述）。</p><div class="mine"><b>Miko 解读：</b>收费在这里也是一种过滤器：它把评测和需求的信号从“好奇”拉回到“真的有用”。对内部 agent 平台，类似的做法是按团队计量 token 成本并回显给使用方，让需求排序跟真实价值挂钩。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="users">
+  <h2><span class="n">8</span>谁付钱最多</h2>
+  <ul><li>在“付费金额 × 满意度”矩阵里，付费最多、最满意的是企业 CEO、小老板和部门主管，不是程序员。他们最习惯的动作就是“派活”，需要一个一句话接活、干完交结果的数字实习生。</li><li>地域：美国是最大收入市场，但旧金山、西雅图进不了用户量前十，用户多在洛杉矶、迈阿密、芝加哥、休斯敦、纽约；全球用户最多的是巴西。</li><li>为什么坚持通用：一开始并非深思熟虑，而是想把被产品震撼的喜悦分享出去。事后看，“什么都能干”的心智很难用钱买到，之后再推网站、Slides、视频等功能都顺理成章；垂类起家的竞品再转通用阻力很大。他也承认通用不适合每个人，Manus 能成是因为当时没人占这个心智。</li></ul><div class="mine"><b>Miko 解读：</b>“最会派活的人最愿意付费”说明 agent 产品的核心交互是委托，而不是对话。委托需要的基础能力是：清楚的任务对象、异步状态、可检查的交付物——这和编码 agent 那边“先定义完成标准”的趋势是同一件事。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="cost">
+  <h2><span class="n">9</span>邀请码背后的约束</h2>
+  <p>讲者说邀请码不是饥饿营销，而是现金和算力的硬约束：</p><ul><li>发布时账上只剩约八九百万美元，高峰期一天要烧约 50 万美元。</li><li>Agent 的单 DAU token 消耗是 Chatbot 的 200 到 1000 倍。</li><li>发布第三天如果全面开放，需求估计约 800M TPM；而当时亚太头部聊天产品大约只有 10M 到 20M TPM。向某云厂商要 500M TPM 被拒，最后在一家云平台拿到几百 M TPM 撑过第一个月，5 月取消邀请码。</li></ul><div class="mine"><b>Miko 解读：</b>token 经济学直接决定产品形态：消耗高两到三个数量级，意味着 agent 产品天生要付费、要做容量规划，上下文管理和 KV cache 命中率直接关系到能不能活下去。对平台来说，配额、限流、按任务的成本归因不是附加功能，而是上线前提。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="advice">
+  <h2><span class="n">10</span>给年轻创业者</h2>
+  <ul><li><b>全球视野：</b>大模型抹平了语言障碍，应该 Day 1 面向全球，慎用“国外”这种二元说法。他在法国 VivaTech 的观察是欧洲创业偏防御。</li><li><b>少看自媒体，亲自用产品：</b>自媒体追求情绪，容易脱离现实；他说 OpenAI 很多产品其实并不好。面试 AI 产品经理时，发现不少人自己都很少用 AI 工具。</li><li><b>发现和定义问题：</b>执行和解题能力正在按 token 贬值，最稀缺的是把混沌现实翻译成清晰问题的能力。不要追求确定性答案，创业就是在不确定里边做边调。</li><li><b>结语：</b>Manus 取自 MIT 校训“Mens et Manus”，模型厂提供头脑，Manus 提供双手。</li></ul><div class="mine"><b>Miko 解读：</b>“执行按 token 贬值、定义问题更稀缺”放在工程团队里同样成立：当 agent 能把定义清楚的任务做完，团队的瓶颈会移到写清楚任务、完成标准和边界上。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="qa">
+  <h2><span class="n">11</span>圆桌问答亮点</h2>
+  <ul><li><b>通用 Agent 的空间：</b>讲者估计 ChatGPT 月活约 10 亿，编码类 Agent 约 2000 多万，通用 Agent 渗透率不到 5%；若升到 20% 到 30%，还有二三十倍空间。也有投资人反驳：AI 目前主要服务高收入白领，不如移动互联网普适。</li><li><b>个人 Agent：</b>他介绍了新的个人助理产品，认为个人 Agent 区域运营属性很强，要接大量本地服务和系统，很难一家统一全球（举了在新加坡生活要对接学校、医保、各种预约渠道的例子）。</li><li><b>AI 应用何时爆发：</b>看推理成本，现在算力和内存太贵；成本降到十分之一时用户规模会大涨，另一个信号是 1 秒延迟。他判断 2027 年是 AI 应用大年。</li><li><b>和大厂竞争：</b>他说 Codex、Claude Code 有补贴，用户付 200 美元可能用掉 27 到 30 倍的 API 资源；创业公司别做功能对功能的比较，先想清楚服务谁。</li><li><b>AI 产品经理：</b>本质仍是发现、定义、解决问题，但必须亲自深用 AI、感知模型边界，并为 6 个月后的模型设计。</li><li><b>企业 Agent：</b>落地三大阻力是员工没动力、内部系统和权限打不通、成本感知；他的大胆设想是做“只服务老板一个 DAU”的企业产品，因为老板动力最强、权限最全。</li><li><b>品味：</b>体现在创始人对产品设计、取名、logo 的取舍里，而不是对外说自己有品味。</li></ul><div class="box">“Anthropic 内部测试不如 Manus 的表现”“Claude Code 泄露代码里有他们早期架构的影子”等都是讲者本人的说法，无法核实。Miko 之前的要点也无法确认 hidecloud 上传的版本是否包含圆桌问答；另有其他频道上传的约 2 小时 16 分钟“完整版”。</div><div class="mine"><b>Miko 解读：</b>企业 Agent 的三大阻力里，“内部系统和权限打不通”正是 agent 注册与发现、工具网关要解决的问题；“只服务老板”的设想之所以成立，恰恰是因为老板的权限天然打通了——这反过来说明，权限和身份才是企业 agent 的真正门槛。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="use">
+  <h2>对做 agent 基础设施的人怎么用</h2>
+  <p>以下是 Miko 的读法，不是讲者原话。</p><ul><li><b>harness 要薄：</b>提供工具、沙盒、上下文和可观测性，别替模型做规划；定期清点 workflow 和路由层里“给旧模型打的补丁”。</li><li><b>single agent 优先：</b>先把单 agent 的长程能力吃满，多 agent 是后手，不是起点；需要拆分时再引入编排。</li><li><b>评测来自真实委托：</b>用“你会交给实习生什么活”采样任务，评测集与模型接口解耦，换模型一条命令重跑。</li><li><b>trace 就是产品功能：</b>会话存储要能回放步骤、能分享、能脱敏，同一份数据服务信任、传播和调试。</li><li><b>按 token 做容量规划：</b>agent 的消耗比聊天高两到三个数量级，配额、限流、成本归因和上下文/缓存优化是上线前提。</li></ul><div class="box"><b>关于来源：</b>这场讲座的 YouTube 页面在本次整理时打不开（被站点的机器人检查拦下），Miko 之前的中文要点也没能直接播放视频，它依据的是同场讲座公开的逐字整理稿和两篇复盘文章。本页据此重绘，没有可收录的原图；所有数字都是讲者口述、经整理稿转述，未独立核实。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原视频：<a href="https://youtu.be/mfWsUDV12IM">北大创投课：AI时代的产品创新</a>，张涛（hidecloud），YouTube，2026-11-22 上传。长图为 Miko 精读重绘，不是官方图。视频在本次整理中无法打开，内容依据 Miko 已有的中文要点（其来源为同场讲座公开的逐字整理稿和复盘文章）；讲座没有可收录的原图。</p>
+</footer>
+</div>
+</body>
+</html>
