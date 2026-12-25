@@ -71,5 +71,15 @@
       "2026-12-23-memorax-w1-memory-writer",
       "2026-12-19-agent-memory-deep-research"
     ]
+  },
+  {
+    "date": "2026-12-24",
+    "text": "长对话的质量不取决于压得多晚，而取决于压完能不能查回原话：提前到 0.6 窗口在后台换段几乎不掉分还更省，关掉原文检索才明显掉分；跨段必须保住的纠正和约束放进窗口外的账本，不放进摘要。数字来自 MiniMax 技术报告自测。",
+    "confidence": "试探",
+    "status": "被加强",
+    "evidence": [
+      "2026-12-24-shijie-minimax-bunny",
+      "2026-12-16-context-compaction"
+    ]
   }
 ]

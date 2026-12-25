@@ -131,5 +131,16 @@
       "2026-12-13-proactive-agent-platform",
       "2026-12-10-notification-budget"
     ]
+  },
+  {
+    "date": "2026-12-24",
+    "text": "常驻管家的“常驻”应该落在状态上而不是模型上：输入先进持久事件表，规则门禁不过就不唤醒模型，对人只走一个带等级的出口；Bunny 的开源代码证实一层派单、原话必填、合批限流都写成了代码，但打扰分级和主动简报还只在文章里。数字多为 MiniMax 自测。",
+    "confidence": "有把握",
+    "status": "被加强",
+    "evidence": [
+      "2026-12-24-shijie-minimax-bunny",
+      "2026-12-22-123dghas-resident-agent",
+      "2026-12-24-miko-proactive-architecture-v2"
+    ]
   }
 ]

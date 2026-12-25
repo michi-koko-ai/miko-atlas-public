@@ -4,7 +4,7 @@
 
 作者：Snowan
 更新于：2026-12-24
-条目总数：99
+条目总数：101
 
 ## 如何读取
 - 全部数据（JSON）：同目录 entries.json，或页面内 <script type="application/json" id="miko-data">
@@ -64,7 +64,7 @@
   - Persistent reasoning（OpenAI API 指南） #entry-2026-12-12-openai-persistent-reasoning
 
 ## 标签
-多智能体（multi-agent，17）、编程智能体（coding-agents，19）、主动式智能体（proactive-agents，13）、智能体架构（agent-architecture，7）、Harness（agent-harness，20）、Agent 基础设施（agent-infrastructure，8）、企业智能体（enterprise-agents，5）、MCP 与工具（mcp，5）、编排与长任务（orchestration，6）、可观测性（observability，5）、智能体记忆（agent-memory，20）、上下文工程（context-engineering，16）、上下文压缩（context-compaction，4）、自我改进（self-improvement，8）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，3）、推理服务（inference，6）、模型路由（model-routing，3）、成本（cost，7）、评测（evaluation，21）、失败分析（failure-analysis，5）、安全与权限（security，13）、AI 安全与对齐（ai-safety，8）、RL 环境（rl-environments，6）、代码审查与验证（code-review，5）、人在回路（human-in-the-loop，7）、注意力与打扰（attention，7）、人与 AI 协作（human-ai-collaboration，12）、提示词（prompting，3）、大模型（llm，4）、AI 与经济（ai-economics，7）、学习路线与综述（learning-path，10）、AI 产品与发布（ai-products，7）、可复现（reproducibility，1）
+多智能体（multi-agent，18）、编程智能体（coding-agents，19）、主动式智能体（proactive-agents，15）、智能体架构（agent-architecture，9）、Harness（agent-harness，21）、Agent 基础设施（agent-infrastructure，8）、企业智能体（enterprise-agents，5）、MCP 与工具（mcp，5）、编排与长任务（orchestration，6）、可观测性（observability，5）、智能体记忆（agent-memory，21）、上下文工程（context-engineering，16）、上下文压缩（context-compaction，5）、自我改进（self-improvement，8）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，3）、推理服务（inference，6）、模型路由（model-routing，3）、成本（cost，7）、评测（evaluation，22）、失败分析（failure-analysis，5）、安全与权限（security，13）、AI 安全与对齐（ai-safety，8）、RL 环境（rl-environments，6）、代码审查与验证（code-review，5）、人在回路（human-in-the-loop，8）、注意力与打扰（attention，9）、人与 AI 协作（human-ai-collaboration，12）、提示词（prompting，3）、大模型（llm，4）、AI 与经济（ai-economics，7）、学习路线与综述（learning-path，10）、AI 产品与发布（ai-products，7）、可复现（reproducibility，1）
 
 ## 总结
 - 日报 2026 年 12 月 23 日：工具说成功，谁来确认真的做成了？
@@ -153,6 +153,7 @@
 63. 2026-12-23 AI Agents：Baseten 怎样打造（并为之打造）内部 agent
 64. 2026-12-24 人机交互：2027 翻 1000 倍？三句心法 + 一个周循环
 65. 2026-12-24 评测与安全：Cyber 是新的算力：瓶颈变成「允许它做」
+66. 2026-12-24 AI Agents：Miko 主动管家架构 v2：从 Bunny 和一百篇阅读里重新设计；面向人类注意力的 Harness 工程：拆解 MiniMax Bunny 的核心机制
 
 ## 岛屿与条目
 
@@ -223,6 +224,14 @@
 - 见解（有把握，2026-12-22）：多智能体的适用面更清楚了：Anthropic 的研究系统说明，真正并行、能拆成独立方向、信息超出一个上下文的问题才值得拆，收益主要来自多花 token（约 15 倍成本）；共享上下文多的任务（比如写代码）仍然更适合单 agent。
 - 见解（试探，2026-12-23）：主动式 agent 的克制要放进架构而不是提示词：主会话不拿重工具、不直接打扰，先用确定性规则筛掉空轮询，需要权衡时才唤醒模型；未办结的委托单独记账，不随聊天压缩，沉默和超时本身就是触发。目前的数字只有 DeepSeek 原型的合成负载实验（经作者转述）。
 - 见解（试探，2026-12-23）：主动 agent 在企业里的落地形态更清楚了：先把 Slack 等原始信号 ETL 进自己的仓库，由离线 agent 压成每个客户一条带溯源的事件时间线，下游的评估和报告 agent 只读这层，给人的只有最少的待办；主动程度随信任从聊天、定时到事件驱动逐级放开。目前只有 Baseten 的自家实践描述，没有效果数字。
+- 见解（有把握，2026-12-24）：常驻管家的“常驻”应该落在状态上而不是模型上：输入先进持久事件表，规则门禁不过就不唤醒模型，对人只走一个带等级的出口；Bunny 的开源代码证实一层派单、原话必填、合批限流都写成了代码，但打扰分级和主动简报还只在文章里。数字多为 MiniMax 自测。
+- [面向人类注意力的 Harness 工程：拆解 MiniMax Bunny 的核心机制](https://x.com/Shijie_MiniMax/status/2135958034560291222) — 模型可以无限扩展，人的注意力不能：同时开 5–10 个会话时瓶颈变成审阅的人。MiniMax 的常驻管家 Bunny 站在单任务 agent 之上，用持久 Inbox/Outbox 事件底座、0.6E 后台软压缩加窗口外状态层、一层派单和两步验收、克制的主动性，把协调开销从人身上接走。数字多来自 MiniMax 自己的技术报告，注意力节省是模拟用户折算。（阅读 · X 帖子 · ShiJie Xie（@Shijie_MiniMax，MiniMax Code） · X 长文（中文） · 分享于 2026-12-24） #entry-2026-12-24-shijie-minimax-bunny
+  - 收获：Always-On 指状态和账本常驻，不是模型常驻：没事件时 0 token，所有输入先进 Inbox、过零模型门禁才唤醒，对人只走 Outbox 一个口（L0 静默 / L1 知悉 / L2 打断）；早压缩不掉分：从 60% 拖到 95% 分数几乎不变却多花钱；关掉原文检索才掉分（0.65 → 0.47），跨段不能丢的东西进七节事项简报和工作状态账本；硬规则写成代码：只派一层、用户原话一字不改带给任务、交卷先机检再对照原话验实物，判断才交给只占约 10% token 的旗舰模型；代码核对（开源仓库 @83d6ef8）：一层派单、原话必填、2 秒合批、0.6E 换段都在代码里；打扰分级、主动简报、额度熔断、技能沉淀在开源仓库里找不到，独立复核默认关
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-24-shijie-minimax-bunny/
+  - MiniMax Code 开源仓库：https://github.com/MiniMax-AI/minimax-code
+- [Miko 主动管家架构 v2：从 Bunny 和一百篇阅读里重新设计](https://claude.ai/artifact/F9uPhMYLkgRAL7yadYipCC) — 以 Miko OS 方案和本频道的主动层参考架构为 v1，对照 MiniMax Bunny 的文章和开源代码，以及之前的阅读，重新评估并提出 v2：保留统一记忆图谱和 Sentinel，在前面加持久事件底座和单一出口，Chief 只做判断、只派一层，交卷先机检，主动性按信任逐级放开。九个提案各给两到三个选项和推荐，附总图和五阶段落地计划。（写作 · 笔记 · 我的研究 · 架构设计 · 分享于 2026-12-24） #entry-2026-12-24-miko-proactive-architecture-v2
+  - 收获：v1 想清楚了“记住你”，没想清楚“一直在线又不打扰你”：最大缺口是没有持久事件账本和带等级的统一出口；派单拓扑选“一层派单 + 任务内自治”：Chief 只认任务一层、只收一份报告，原话和完成标准由代码直达；窗口外持久状态分五类：事项简报、工作状态账本（含未办结委托）、原文归档、长期记忆图谱、技能库；验收按事实分档：机检必跑，只有重的、外发的才起独立复核；主动性靠差量、额度门禁和确认卡，评测加沉默对照组
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-24-miko-proactive-architecture-v2/
 - [Baseten 怎样打造（并为之打造）内部 agent](https://x.com/thealexker/status/2135443180569158139) — Baseten 给销售和前线部署工程团队做了一套既用 agent、也给 agent 用的内部产品，目标是交给人信息密度最高的东西。三条经验：先把 Slack 等数据 ETL 进自己的仓库，由 Data Agents 压成每个客户一条事件时间线；人和 agent 共用一套 API、各用各的界面，每层可溯源、只给最少待办；把提示词和评测当产品。（阅读 · X 帖子 · Alex Ker（@thealexker，Baseten） · X 长文（英文），讲 Baseten 自家实践 · 分享于 2026-12-23） #entry-2026-12-23-thealexker-baseten-internal-agents
   - 收获：主动程度是信任的函数：聊天（被问才答）→ 定时（cron 例程）→ 事件驱动（根据新上下文自己提出工作），逐级解锁；别让 agent 直接调 MCP 拉原始数据：Slack 多数方法每分钟 20–50 次就限流；ETL 进仓库后用 SQL 和语义检索，时间线算一次，所有下游复用；倒金字塔 + 溯源：原始数据 → 结构化事件时间线 → 报告和告警；省下几小时却塞一小时阅读的系统是失败的，只给最少的可执行待办；提示词、skill、工具描述、输出字段描述都要逐字审；先手写 5–10 个黄金样例，评测拆成二值用例并做回归；对我们的启发（推断）：主动权按信任分级解锁；事件时间线是带溯源的共享记忆层；多智能体层间靠结构化存储交接而不是聊天
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-23-thealexker-baseten-internal-agents/
@@ -347,6 +356,7 @@
 - 见解（试探，2026-12-17）：把经验提炼成可复用的策略或手册，增量更新，而不是整段重写。
 - 见解（有把握，2026-12-20）：离线整理（dreaming）正在变成常驻 agent 的标配：白天只随手记，夜里把笔记合并进长期记忆，能改行为的改动（如技能改进）先写成提案等人审。
 - 见解（试探，2026-12-23）：记忆系统里「写」可以单独拆出来训练和评测：固定检索和答题，只比较写入器，就能看清写得多全和写得多短之间的取舍；MemoraX 报告压短一半只掉约 3 分，数字来自作者自测。
+- 见解（试探，2026-12-24）：长对话的质量不取决于压得多晚，而取决于压完能不能查回原话：提前到 0.6 窗口在后台换段几乎不掉分还更省，关掉原文检索才明显掉分；跨段必须保住的纠正和约束放进窗口外的账本，不放进摘要。数字来自 MiniMax 技术报告自测。
 - [MemoraX W1：在 9B 模型上专门训练记忆写入器](https://arxiv.org/abs/2612.37536) — 作者认为记忆系统里「写什么、怎么写、写多长」是一项要专门训练的能力：在 Qwen3.5-9B 上先 SFT、再两段 RL（先求写好、再求写短），把检索、答题和评分全部冻结，只评写入器。作者报告 Efficient 版比 Quality 版少用 52.1% 的记忆 token，离线 QA 只降 3.13 分，私有基准总分 75.54 领先 EverMemOS 等；数字都是作者自测，私有基准由开发者自己出题。（阅读 · 论文 · arXiv 2612.37536 · MemoraX AI Team · 分享于 2026-12-23） #entry-2026-12-23-memorax-w1-memory-writer
   - 收获：一条记忆五个字段：类别、主体、关系、自足的事实句、指回原文的证据 id；只增不改，只写当前回合里的新信息，状态变了就追加一条，没东西值得记就输出空；两阶段 RL：Quality Writer 先把 QA 分推到最高、写得长，Efficient Writer 再加长度惩罚压短；是两套独立权重，不是一个模型的两种模式；奖励回路：同一片段采样多份记忆，冻结的答题模型只看记忆答题，评委按 rubric 打 0–1 分，加长度惩罚后用 GRPO 组内比较；把「写」单独拆出来当一个可训练、可单评的模型，下游全部冻结，才看得清写入质量和存储长度之间的取舍
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-23-memorax-w1-memory-writer/

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miko 主动管家架构 v2</title>
+<meta name="claude:search" content="Snowan 自己的研究：Miko 主动管家（数字分身、个人超级 agent）架构 v2。以 Miko OS 架构方案和 proactive-agents 频道的主动层参考架构为 v1，对照 MiniMax Bunny 文章与开源代码，以及 Miko 知识海图里一百篇阅读（123dghas 常驻 agent 双层会话、Baseten 内部 agent、Anthropic 多智能体研究系统、TGL、睡眠时计算、RHE、评测与安全岛等）重新评估。九个改进提案，每个给二到三个选项和推荐：持久事件底座 Inbox、三级门禁、单一出口 Outbox 与打扰等级、主会话软硬压缩、窗口外五类持久状态、一层派单、验收漏斗、克制的主动性、评测。v2 总图、分阶段落地和未解决的问题。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;700;900&display=swap">
+<style>/*CSS*/</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 研究 · 架构设计</small>
+  <h1>Miko 主动管家架构 v2</h1>
+  <p>我的研究 · 2026-12-25 · 起点：<a href="https://x.com/Shijie_MiniMax/status/2135958034560291222">MiniMax Bunny 文章</a>（一图读懂 · 代码解读）· v1：Miko OS 架构方案 + 主动式 agent 研究简报</p>
+  <p class="lede">v1 把"记住你"想得很清楚，却没想清楚"一直在线又不打扰你"。v2 保留统一记忆图谱和 Sentinel，在它前面加一个持久事件底座和单一出口，把 Chief 变成只做判断的协调者：只派一层任务，交卷先机检，对你说话要过等级和预算。</p>
+</header>
+
+<nav class="toc"><a href="#tldr">结论</a><a href="#v1">v1 是什么</a><a href="#assess">评估</a><a href="#learn">借鉴清单</a><a href="#proposals">九个提案</a><a href="#v2">v2 总图</a><a href="#walk">走一遍</a><a href="#plan">落地计划</a><a href="#eval">怎么评测</a><a href="#open">没解决的</a><a href="#src">来源</a></nav>
+
+<section id="tldr">
+<h2>结论</h2>
+<div class="tldr"><ul>
+<li><b>最大的缺口在"常驻"本身。</b>v1 有触发器和打扰预算，但没有持久的事件账本：重启会不会漏、两个回报同时到会不会刷屏、你正在打字时它会不会抢话，都没设计。v2 第一件事是 Inbox / Outbox 两张表和一层不花 token 的门禁。</li>
+<li><b>Chief 要更"轻"。</b>它只拿派单、问你、记账、查原文这些轻工具，超过一两步的活都派出去；派单只派一层，你的原话和完成标准由代码塞进任务的第一条消息。v1 的 Twin → Planner → 角色多层结构改成可选的"任务内自治"。</li>
+<li><b>主会话跨月延续靠两样东西：</b>0.6E 就在后台换段，换完能查回原话；跨段不能丢的东西不进摘要，进窗口外的事项简报和工作状态账本。v1 的记忆图谱保留，作为长期层。</li>
+<li><b>"跑完"不等于"合格"。</b>交卷先跑不花 token 的机检，再按文件数和风险分档：轻的 Chief 对照原话看，重的才起独立复核。v1 每次都用另一家模型复核，太贵。</li>
+<li><b>主动性要克制且可撤回。</b>简报先过差量和额度门禁；重复流程沉淀成技能草案，只随简报附一张确认卡；主动权按动作类型、按你的同意逐级放开。</li>
+</ul></div>
+<p class="src">标注约定：文中"<b>推断</b>"是我的判断；带出处的数字都是原作者自报，大多来自他们自己的实验，没有第三方复现。</p>
+</section>
+
+<section id="v1">
+<h2>1 · v1 是什么，我为什么选它</h2>
+<p>"我们的架构"有三份候选。我把前两份合起来当 v1：</p>
+<ul>
+<li><b>Miko OS 架构方案（11 月 26 日）</b>：唯一完整的系统设计，四个平面、十四个组件、记忆图谱、swarm、Sentinel、路线图。它描述的正是 Bunny 这类"站在执行 agent 之上的管家"。</li>
+<li><b>本频道的主动式 agent 研究简报（12 月 10 日）</b>：给出主动层的参考形状（便宜的门禁在前、投递策略在后、权限账本、一个投递点），之后两周的阅读又在各岛 insights 里不断加强它。</li>
+<li>没选的：<b>Miko Inbox 方案</b>（11 月 27 日，外部 agent 把点子写进 <code>inbox_items</code>）只覆盖一个入口，我把它并进了 v2 的 Inbox。</li>
+</ul>
+<figure><div class="fr">{{svg:v1-arch}}</div><figcaption>图 1 · v1 的四个平面，按 Miko OS 方案重画。红色编号对应下一节的六个薄弱点。</figcaption></figure>
+</section>
+
+<section id="assess">
+<h2>2 · 评估：v1 强在哪、弱在哪</h2>
+<p>用 Bunny 文章提出的五个维度，加上记忆、主动性、评测三项，给 v1 打分。"Bunny"一列按开源代码，不按文章。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>维度</th><th>v1</th><th>Bunny（代码）</th><th>v2 目标</th></tr></thead>
+<tbody>
+<tr><td>会话拓扑</td><td><span class="v part">部分</span> 一个入口很好；Twin → Planner → 角色多层</td><td><span class="v ok">强</span> 一条主对话，硬锁一层</td><td>一层派单，任务内可自治</td></tr>
+<tr><td>事件与防打扰 ①②</td><td><span class="v no">缺</span> 有触发器和预算，没有持久事件、没有出口等级</td><td><span class="v part">部分</span> 持久队列、合批限流、静默轮；合批只在内存</td><td>Inbox / Outbox 两张表，等级是真字段</td></tr>
+<tr><td>跨周期状态 ③⑥</td><td><span class="v part">部分</span> 记忆图谱强；主会话上下文策略空白，没有账本</td><td><span class="v ok">强</span> 0.6E 换段、七节简报、账本、原文检索</td><td>窗口内外分开，五类持久状态</td></tr>
+<tr><td>派发与目录隔离 ④</td><td><span class="v part">部分</span> 角色是配置很好；转述层多</td><td><span class="v ok">强</span> 原话必填、执行提醒、按需 worktree</td><td>派单接口必填原话和完成标准</td></tr>
+<tr><td>交付物验收 ⑤</td><td><span class="v part">部分</span> 永远换一家模型复核，贵</td><td><span class="v part">部分</span> 机检 + 分档；独立复核默认关</td><td>机检必跑，按风险分档复核</td></tr>
+<tr><td>长期记忆</td><td><span class="v ok">强</span> 双时态图谱、出处、跨 harness</td><td><span class="v part">部分</span> 文件记忆，只在 MiniMax Code 里</td><td>保留 v1</td></tr>
+<tr><td>主动性</td><td><span class="v part">部分</span> 打分 + 预算 + 接受后生效</td><td><span class="v no">缺</span> 开源仓库里基本没有</td><td>差量、熔断、候选池、逐级放权</td></tr>
+<tr><td>评测与安全</td><td><span class="v part">部分</span> Sentinel 拆 trifecta 很好；没有评测计划</td><td><span class="v part">部分</span> 写入前审核、轮次预算；评测在文章里</td><td>注意力成本评分卡 + 影子回放</td></tr>
+</tbody></table></div>
+<div class="mine"><b>推断：</b>v1 和 Bunny 是两个方向的半成品。v1 赢在"记住你、跨工具、安全"，Bunny 赢在"一直在线、不打扰、不假交卷"。v2 的工作主要是把 Bunny 的运行时底座装到 v1 的记忆和安全层上，而不是推倒重来。</div>
+</section>
+
+<section id="learn">
+<h2>3 · 借鉴清单</h2>
+<p>每一条写清从哪来、改了 v2 的哪一块。前五条来自这次的 Bunny 文章和代码，其余来自 Miko 知识海图里之前的阅读。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>借鉴</th><th>出处</th><th>改了哪里</th></tr></thead>
+<tbody>
+<tr><td>Always-On 指状态常驻，不是模型常驻；空闲 0 token</td><td>Bunny 文章 §2</td><td>提案 1</td></tr>
+<tr><td>硬规则写成代码，判断交给模型（约 10% token）</td><td>Bunny 文章；代码里 depth=1、user_words 必填</td><td>提案 1、6</td></tr>
+<tr><td>早压缩不掉分，关掉原文检索才掉分（0.65 → 0.47）</td><td>Bunny 文章 §3.3，MiniMax 自测</td><td>提案 4</td></tr>
+<tr><td>执行模型口头汇报只覆盖 9.4% 的动作</td><td>Bunny 文章引 arXiv:2609.12205</td><td>提案 7</td></tr>
+<tr><td>写入状态前先审核，防止持久注入</td><td>代码解读：v19→v20 迁移</td><td>提案 9</td></tr>
+<tr><td>克制靠结构：主会话不拿重工具；未办结委托单独记账；三层闸门</td><td>123dghas 常驻 Agent（转述 DeepSeek 合成负载实验）</td><td>提案 2、5、6</td></tr>
+<tr><td>主动程度是信任的函数：问答 → 定时 → 事件驱动；人只拿最少待办</td><td>Baseten 内部 agent</td><td>提案 8</td></tr>
+<tr><td>小模型门禁胜过 LLM 门禁（AUC 0.738 vs 0.668，快 4–7 倍）</td><td><a href="https://arxiv.org/pdf/2605.30152">TGL</a>，经研究简报</td><td>提案 2</td></tr>
+<tr><td>后台 agent 共享一个注意力预算；记录采纳 / 忽略 / 撤销</td><td><a href="https://tianpan.co/blog/2026/05/13/background-agents-notification-budget-attention-economy">Tian Pan</a>（博客观点）；研究简报</td><td>提案 3</td></tr>
+<tr><td>只有真正并行、信息超出一个上下文的事才值得拆多 agent</td><td>Anthropic 多智能体研究系统；多智能体为何输给单 agent</td><td>提案 6</td></tr>
+<tr><td>强模型当 lead，把简单子任务连同书面说明交给便宜模型</td><td>Collaboration beats routing；MiniMax 技术报告 §4.4</td><td>提案 6</td></tr>
+<tr><td>白天随手记，夜里整理；改行为的改动先写成提案等人审</td><td><a href="https://arxiv.org/abs/2504.13171">Sleep-time compute</a>；讲透 Agent Memory；我的记忆深度调研</td><td>提案 5、8</td></tr>
+<tr><td>失败先写成行为准则，再改 harness</td><td>RHE（作者自测）</td><td>提案 9</td></tr>
+<tr><td>分级放权要有退路：影子模式、回滚率上升就退回</td><td>评测与安全岛 insights（12 月 17 日）</td><td>提案 8、9</td></tr>
+<tr><td>用户批准不等于安全批准；盯任务停滞这类漂移信号</td><td>OpenAI 目标漂移报告</td><td>提案 9</td></tr>
+<tr><td>能放多少权取决于验证成本</td><td>Cyber 是新的算力（投资人观点）</td><td>提案 7</td></tr>
+<tr><td>品味只有说得出理由的部分能交出去，要回写和清理</td><td>品味是一个系统</td><td>提案 5（技能库）</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="proposals">
+<h2>4 · 九个改进提案</h2>
+<p>每个提案给 2–3 个选项，红框是推荐。</p>
+
+<h3 id="p1">提案 1 · 持久事件底座（补薄弱点 ①）</h3>
+<div class="opt">
+<div><b>A · 进程内回调</b>v1 的隐含做法。简单，但重启会丢、并发回报会反复唤醒、和你的输入抢锁。</div>
+<div class="pick"><b>B · Inbox 表 + 租约（推荐）</b>Bunny 的做法：去重键、按序租约认领、幂等派单。再补一条：合批状态也落库，不像 Bunny 那样只放内存。</div>
+<div><b>C · 外部工作流引擎</b>Temporal 或消息队列。最稳，但对一个人用的系统太重；等到上云、多设备时再考虑把 B 迁上去。</div>
+</div>
+<figure><div class="fr">{{svg:p1-event}}</div><figcaption>图 2 · 推荐方案的事件路径。门禁里的每一项都是代码判断，不花 token。</figcaption></figure>
+
+<h3 id="p2">提案 2 · 三级门禁</h3>
+<div class="opt">
+<div><b>A · 每个事件都问大模型</b>最灵活，最贵；研究简报里 LLM 当触发器 AUC 接近随机。</div>
+<div class="pick"><b>B · 规则 → 小模型 → 大模型（推荐）</b>规则先挡掉大部分（去重、忙闲、差量、额度、勿扰）；小模型只判断"要不要管、时机对不对"；大模型只处理真正需要判断的。记录每一级的分数和阈值，以后才能算"说了比不说好多少"。</div>
+<div><b>C · 只用规则</b>起步最快，但学不会"什么时候该说"。可以当 B 的第一阶段。</div>
+</div>
+<figure><div class="fr">{{svg:p2-gate}}</div><figcaption>图 3 · 门禁漏斗。第 1 级的小模型在没有标注数据之前可以先用启发式打分代替。</figcaption></figure>
+
+<h3 id="p3">提案 3 · 单一出口 Outbox（补薄弱点 ②）</h3>
+<div class="opt">
+<div><b>A · 每个 agent 自己发通知</b>v1 的 swarm 角色默认如此；每个 agent 只看得到自己的量，没法守总预算。</div>
+<div class="pick"><b>B · 中央 Outbox + 三级 + 每日预算（推荐）</b>Chief 只能写一条带等级的记录，投递由代码决定；L2 超额自动降为 L1 攒进简报。</div>
+<div><b>C · 中央 Outbox + 学出来的阈值</b>按你的采纳和撤销自适应调阈值（研究简报：自适应阈值把采纳率从 0.39 提到 0.68）。等 B 攒够反馈数据再上。</div>
+</div>
+<figure><div class="fr">{{svg:p3-outbox}}</div><figcaption>图 4 · 出口三级。Bunny 代码里只有"静默"是真机制，L1/L2 在 v2 里要做成必填字段，由代码校验。</figcaption></figure>
+
+<h3 id="p4">提案 4 · 主会话的上下文策略（补薄弱点 ③）</h3>
+<div class="opt">
+<div><b>A · 满窗再同步摘要</b>多数 harness 的默认。界面卡几十秒，单次摘要会丢大量附带约束（Bunny 引 ConPact：丢 83%）。</div>
+<div class="pick"><b>B · 0.6E 后台软线 + 0.95 硬线 + 原文检索（推荐）</b>段内前缀固定以命中缓存；换段后能按消息拉回原文。Bunny 自测：从 60% 拖到 95% 分数不变，主请求省 28%。</div>
+<div><b>C · 不压缩，只靠检索</b>窗口越来越大时诱人，但每轮重读旧历史的钱一直在涨。</div>
+</div>
+<div class="mine"><b>具体参数建议（推断，按 Bunny 代码起步）：</b>E = 窗口 − min(最大输出, 窗口/4)；S = 0.6E；重建预算 B = min(0.2S, 25k)，其中最近完整轮次和你的原话合计不低于 40%；换段 20 次后跑一次约束保持率测试再调。</div>
+
+<h3 id="p5">提案 5 · 窗口外的持久状态（补薄弱点 ⑥）</h3>
+<div class="opt">
+<div><b>A · 全部进记忆图谱</b>v1 的思路。图谱擅长"事实和关系"，不擅长"这件事现在进行到哪、你上周说过别再碰那个目录"。</div>
+<div class="pick"><b>B · 五类分开存（推荐）</b>事项简报、工作状态账本（含未办结委托）、原文归档、长期记忆图谱、技能库。每类有自己的写入规则和注入预算。</div>
+<div><b>C · 一个大笔记文件</b>最简单，几周后就会互相覆盖、串台。</div>
+</div>
+<figure><div class="fr">{{svg:p4-context}}</div><figcaption>图 5 · 提案 4 和 5 合起来：窗口里只放"现在"，窗口外存"真相"。</figcaption></figure>
+<ul>
+<li><b>账本比 Bunny 多一类"承诺"。</b>123dghas 那篇强调"三天没动静的安静待办最容易被压缩掉"，所以未办结的委托单独记，沉默和超时本身就是 Inbox 里的触发事件。</li>
+<li><b>账本按事项隔离。</b>Bunny 代码里账本基本是全局的，文章说按事项隔离；v2 采用文章的说法，防止不同项目的规矩串台（文章自测：5 件事塞进同一窗口时串台多丢 2 道题）。</li>
+<li><b>每条记忆写清出处：</b>你的原话、你确认过、还是推断。v1 已有这条原则，Bunny 的记忆也这么做，保留。</li>
+</ul>
+
+<h3 id="p6">提案 6 · 派单拓扑（补薄弱点 ④）</h3>
+<figure><div class="fr">{{svg:p5-topology}}</div><figcaption>图 6 · 三种拓扑。推荐 C。</figcaption></figure>
+<div class="mine"><b>为什么不是 A：</b>Miko 的项目（动漫、Michi &amp; Koko、Miko OS 开发）有的确实需要研究 → 方案 → 实现的多角色流水线。<b>为什么不是 B：</b>每多一层转述丢一次细节（Bunny 引 CooperBench：多跳协作成功率反降 30%），而且状态散在多层没法验收。C 的规则：Chief 只认任务这一层；任务内部怎么分工是任务自己的事，但只回一份报告，你的原话由代码直接注入每一层的第一条消息。</div>
+<ul>
+<li><b>派单接口必填：</b>标题、内容、你的原话、完成标准（可带机检）。缺一项代码直接拒绝。</li>
+<li><b>模型分工：</b>Chief 用最强模型的均衡推理档（Bunny 自测比极限档省 43.1% token、分数不掉）；执行层按任务选便宜或强的模型，由一个决策规则或小模型来选。</li>
+<li><b>目录隔离：</b>默认直连真实目录，只有两个任务要改同一模块时才开 worktree（Bunny 的线上观察：同仓同时写冲突极少）。</li>
+</ul>
+
+<h3 id="p7">提案 7 · 验收漏斗（补薄弱点 ⑤）</h3>
+<div class="opt">
+<div><b>A · 信任务的自述</b>9.4% 的覆盖率说明不行。</div>
+<div class="pick"><b>B · 机检 → 按事实分档 → 对照原话或独立复核（推荐）</b>机检和分档都是代码；只有重的、外发的、不可撤回的才起独立复核。</div>
+<div><b>C · 每单都起重型复核</b>v1 的做法。Bunny 自测吃掉全系统 41% 算力；强制"必挑一错"还会把对的改坏（8 道改坏 7 道）。</div>
+</div>
+<figure><div class="fr">{{svg:p6-accept}}</div><figcaption>图 7 · 验收漏斗。返工次数上限是建议值。</figcaption></figure>
+
+<h3 id="p8">提案 8 · 克制的主动性</h3>
+<div class="opt">
+<div><b>A · 定时弹窗</b>最容易做，也最容易被你关掉通知。</div>
+<div class="pick"><b>B · 只做一头一尾，按信任放权（推荐）</b>一头：简报先过差量和额度门禁，只进 L1；派单前问清边界。一尾：空闲时把重复流程做成技能草案，随简报附确认卡。主动权按动作类型逐级放开。</div>
+<div><b>C · 全自动执行</b>只适合你明确授权过的、可撤回的动作类型。</div>
+</div>
+<figure><div class="fr">{{svg:p7-proactive}}</div><figcaption>图 8 · 克制的主动性。Bunny 文章描述了这些，开源代码里还没有；v2 把它写成代码而不是提示词。</figcaption></figure>
+
+<h3 id="p9">提案 9 · 评测与安全</h3>
+<ul>
+<li><b>注意力成本评分卡：</b>按 Bunny 的四种成本（错误、注意力、等待、失控）记分，外加"每单位注意力办成的事"（123dghas）。每次改动在影子回放集上跑，任何一张卡退步就不合入。</li>
+<li><b>沉默对照组：</b>随机留一小部分 L2 不发，比较"说了"和"没说"的结果（研究简报的建议）。没有这个，就永远不知道主动性有没有真的帮到你。</li>
+<li><b>写入前审核：</b>任何要写进账本、简报、记忆、技能的模型文本先过审核，因为它们会被反复注入。来自外部内容的事实标为未核实，不进偏好层。</li>
+<li><b>失败先写准则：</b>回放里发现的失败先写成与实现无关的行为准则，再改代码或提示词（RHE）。</li>
+<li><b>Sentinel 保留：</b>v1 把"读不可信内容"和"能外发"拆进不同进程，比 Bunny 只写在提示词里的红线更硬，v2 原样保留。</li>
+</ul>
+</section>
+
+<section id="v2">
+<h2>5 · v2 总图</h2>
+<figure><div class="fr">{{svg:v2-arch}}</div><figcaption>图 9 · v2 总图。蓝色是持久存储，红底是代码强制的门，黑色是唯一调模型做判断的地方。</figcaption></figure>
+<div class="scroll"><table class="stack">
+<thead><tr><th>组件</th><th>从哪来</th><th>和 v1 比</th></tr></thead>
+<tbody>
+<tr><td>Inbox、三级门禁、调度器</td><td>Bunny + 研究简报 + 123dghas</td><td>新增，替换 v1 的"触发器总线"</td></tr>
+<tr><td>Chief</td><td>v1 的 Twin</td><td>拿掉重工具，加换段机制和轮次预算</td></tr>
+<tr><td>Outbox</td><td>Bunny + 研究简报</td><td>新增，吸收 v1 Proactive Engine 的预算部分</td></tr>
+<tr><td>窗口外持久状态</td><td>Bunny + v1 记忆平面</td><td>新增简报、账本、原文检索；图谱保留</td></tr>
+<tr><td>任务池</td><td>v1 的 Harness 适配</td><td>一层派单，原话直达</td></tr>
+<tr><td>验收漏斗</td><td>Bunny</td><td>替换"永远换一家模型复核"</td></tr>
+<tr><td>Dreamer、技能挖掘</td><td>v1 + Bunny 文章</td><td>加候选池和冷却</td></tr>
+<tr><td>Sentinel、模型网关</td><td>v1</td><td>不变</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="walk">
+<h2>6 · 用一个晚上走一遍</h2>
+<ol>
+<li><b>21:40</b> 你在 Discord 说"把 Michi 本周的照片剪个短视频，明天给我看"。Inbox 写一条 <code>source=user</code>，调度器立刻开轮。Chief 先回一句"好，明早给你"，然后派单：原话、完成标准（"mp4 存在、时长 30–60 秒、只有 Michi"），一层。</li>
+<li><b>23:10</b> CI 失败的 Webhook 进来。门禁第 0 级发现是你两周没碰的仓库、而且你在勿扰时段，只记日志（L0），明早简报里带一行。</li>
+<li><b>01:30</b> 剪辑任务交卷。机检：文件在、时长 48 秒；分档是"轻"，Chief 抽三帧对照原话，发现有一段是 Koko，静默退回返工。你什么都没看到。</li>
+<li><b>02:05</b> 返工后通过。按等级这是"交付"，本该 L2，但现在是夜里，投递器把它挂到早上 8 点的断点。</li>
+<li><b>03:00</b> Dreamer 整理当天记忆；技能挖掘发现"剪猫猫周记"这周已经手动做了两次，生成一份技能草案放进候选池。</li>
+<li><b>08:00</b> 晨报（L1）：视频卡片在最前；后面一行 CI 失败；最后一张确认卡"要把剪猫猫周记做成每周例程吗？"你点"暂不需要"，它进入长冷却。</li>
+</ol>
+<p class="src">这是设想场景，用来检查各组件怎么配合，不是实测。</p>
+</section>
+
+<section id="plan">
+<h2>7 · 分阶段落地</h2>
+<figure><div class="fr">{{svg:v2-roadmap}}</div><figcaption>图 10 · 五个阶段。和 v1 路线图的关系：v1 的阶段 0（跨 harness 统一记忆）可以和这里的阶段 0 并行，两者不互相依赖。</figcaption></figure>
+<ul>
+<li><b>阶段 0 先做最小的：</b>Discord 一个入口、SQLite 两张表、规则门禁、三级出口。这正好接上 Miko-chief"先从一个 Discord 指挥官开始"的决定。</li>
+<li><b>阶段 1 和 2 之间要先搭评测：</b>从你真实的 Miko-chief 会话里截 20–30 段做影子回放集，否则后面每一步都无法判断是变好还是变坏。</li>
+<li><b>阶段 4 上云</b>只迁轻的部分：事件队列和状态账本常驻云端，重活仍优先回你的 Mac，关机时才拉云沙箱（和 v1 的混合部署方案 C 一致）。</li>
+</ul>
+</section>
+
+<section id="eval">
+<h2>8 · 怎么知道 v2 比 v1 好</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>指标</th><th>怎么测</th><th>建议目标（推断）</th></tr></thead>
+<tbody>
+<tr><td>重启不丢不重</td><td>注入崩溃后重放事件</td><td>0 漏报、0 重复派单</td></tr>
+<tr><td>空闲成本</td><td>无事件时的 token 和容器占用</td><td>0</td></tr>
+<tr><td>每天被打断次数</td><td>L2 投递数</td><td>≤ 你设的上限，默认 3–5</td></tr>
+<tr><td>L2 采纳率 / 撤销率</td><td>Outbox 反馈</td><td>采纳率高于沉默对照组</td></tr>
+<tr><td>约束保持率</td><td>换段 20 次后问早期定下的规矩</td><td>不低于不压缩的基线</td></tr>
+<tr><td>假交卷拦截率</td><td>自建题集：故意交不完整的产物</td><td>九成以上</td></tr>
+<tr><td>你的拍板次数</td><td>每周需要你决定的次数</td><td>随磨合下降（123dghas 的取舍二）</td></tr>
+<tr><td>协调层 token 占比</td><td>Chief / 全链路</td><td>约 10%（Bunny 的数字，作参考）</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="open">
+<h2>9 · 还没解决的问题</h2>
+<ul>
+<li><b>门禁第 1 级的小模型从哪来？</b>没有你的标注数据之前只能用启发式。需要决定：先攒三个月 Outbox 反馈再训，还是用公开数据集（ProactiveBench 等）先起步。</li>
+<li><b>打扰预算的数字。</b>每天 3–5 条只是博客观点；你的勿扰时段和上限需要你定（v1 方案里也还开着）。</li>
+<li><b>账本该不该让压缩器写？</b>Bunny 让压缩器写账本、等交接后生效。省事，但等于让一个模型在没人看的时候改"你说过的规矩"。我倾向只允许压缩器写"待确认"，由 Chief 在下一轮转正。</li>
+<li><b>多 harness 下的原文检索。</b>Bunny 只检索自己的对话；Miko 的原文散在 Claude Code、Codex、Duet，统一检索依赖 v1 的 Session Collector 先跑通。</li>
+<li><b>任务内自治的边界。</b>任务内部能开多少子 agent、花多少钱，要不要由 Chief 给每个任务一个预算上限。</li>
+<li><b>Bunny 的数字能信多少。</b>注意力节省（0.32×–0.80×）是用模拟用户折算的，真人计时实验还在做；BEAM、LongMemEval 的分数是 MiniMax 自测。v2 采纳的是机制，不依赖这些数字。</li>
+<li><b>7×24 的成本。</b>云端常驻轻量队列很便宜，但"电脑关机时拉起云沙箱"会用 API key 而不是订阅，按月可能比现在贵，需要预算上限。</li>
+</ul>
+</section>
+
+<section id="src">
+<h2>来源</h2>
+<ul class="src">
+<li>ShiJie Xie（@Shijie_MiniMax），<a href="https://x.com/Shijie_MiniMax/status/2135958034560291222">面向人类注意力的 Harness 工程：拆解 MiniMax Bunny 的核心机制</a>，X 长文，2026-12-24</li>
+<li><a href="https://github.com/MiniMax-AI/minimax-code">MiniMax-AI/minimax-code</a> @83d6ef8（MIT）；<a href="https://arxiv.org/abs/2612.13801">MiniMax Code: Harness Engineering for Agent Efficiency</a>（arXiv:2612.13801）</li>
+<li>v1：Miko OS 架构方案（2026-11-26）；Proactive agents: research brief（2026-12-10）</li>
+<li>Miko 知识海图里的阅读：见第 3 节表格中的链接；各岛 insights 截至 2026-12-24</li>
+</ul>
+</section>
+
+<footer>本页是我自己的研究和设计，所有图都是 Miko 画的示意图。"推断"处是我的判断；引用的实验数字都是原作者自报。</footer>
+</div>
+</body>
+</html>

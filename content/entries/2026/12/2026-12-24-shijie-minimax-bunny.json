@@ -1,0 +1,45 @@
+{
+  "id": "2026-12-24-shijie-minimax-bunny",
+  "section": "agents",
+  "act": "read",
+  "type": "x",
+  "title": "面向人类注意力的 Harness 工程：拆解 MiniMax Bunny 的核心机制",
+  "url": "https://x.com/Shijie_MiniMax/status/2135958034560291222",
+  "source": "ShiJie Xie（@Shijie_MiniMax，MiniMax Code） · X 长文（中文）",
+  "topic": "常驻 agent",
+  "summary": "模型可以无限扩展，人的注意力不能：同时开 5–10 个会话时瓶颈变成审阅的人。MiniMax 的常驻管家 Bunny 站在单任务 agent 之上，用持久 Inbox/Outbox 事件底座、0.6E 后台软压缩加窗口外状态层、一层派单和两步验收、克制的主动性，把协调开销从人身上接走。数字多来自 MiniMax 自己的技术报告，注意力节省是模拟用户折算。",
+  "insights": [
+    "Always-On 指状态和账本常驻，不是模型常驻：没事件时 0 token，所有输入先进 Inbox、过零模型门禁才唤醒，对人只走 Outbox 一个口（L0 静默 / L1 知悉 / L2 打断）",
+    "早压缩不掉分：从 60% 拖到 95% 分数几乎不变却多花钱；关掉原文检索才掉分（0.65 → 0.47），跨段不能丢的东西进七节事项简报和工作状态账本",
+    "硬规则写成代码：只派一层、用户原话一字不改带给任务、交卷先机检再对照原话验实物，判断才交给只占约 10% token 的旗舰模型",
+    "代码核对（开源仓库 @83d6ef8）：一层派单、原话必填、2 秒合批、0.6E 换段都在代码里；打扰分级、主动简报、额度熔断、技能沉淀在开源仓库里找不到，独立复核默认关"
+  ],
+  "tags": [
+    "proactive-agents",
+    "agent-architecture",
+    "agent-harness",
+    "context-compaction",
+    "attention",
+    "human-in-the-loop"
+  ],
+  "keywords": [
+    "minimax",
+    "bunny",
+    "always-on",
+    "inbox-outbox",
+    "event-driven",
+    "working-state-ledger",
+    "one-layer-dispatch",
+    "two-step-verification",
+    "soft-compaction",
+    "code-reading"
+  ],
+  "sharedAt": "2026-12-24",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-24-shijie-minimax-bunny/",
+  "links": [
+    [
+      "MiniMax Code 开源仓库",
+      "https://github.com/MiniMax-AI/minimax-code"
+    ]
+  ]
+}

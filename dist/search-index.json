@@ -2,6 +2,88 @@
  "note": "Miko 的扁平搜索文档：条目、岛屿、见解、总结。anchor 是 index.html 里的锚点。",
  "docs": [
   {
+   "id": "entry:2026-12-24-shijie-minimax-bunny",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-24-shijie-minimax-bunny",
+   "island": "agents",
+   "date": "2026-12-24",
+   "title": "面向人类注意力的 Harness 工程：拆解 MiniMax Bunny 的核心机制",
+   "url": "https://x.com/Shijie_MiniMax/status/2135958034560291222",
+   "summary": "模型可以无限扩展，人的注意力不能：同时开 5–10 个会话时瓶颈变成审阅的人。MiniMax 的常驻管家 Bunny 站在单任务 agent 之上，用持久 Inbox/Outbox 事件底座、0.6E 后台软压缩加窗口外状态层、一层派单和两步验收、克制的主动性，把协调开销从人身上接走。数字多来自 MiniMax 自己的技术报告，注意力节省是模拟用户折算。",
+   "insights": [
+    "Always-On 指状态和账本常驻，不是模型常驻：没事件时 0 token，所有输入先进 Inbox、过零模型门禁才唤醒，对人只走 Outbox 一个口（L0 静默 / L1 知悉 / L2 打断）",
+    "早压缩不掉分：从 60% 拖到 95% 分数几乎不变却多花钱；关掉原文检索才掉分（0.65 → 0.47），跨段不能丢的东西进七节事项简报和工作状态账本",
+    "硬规则写成代码：只派一层、用户原话一字不改带给任务、交卷先机检再对照原话验实物，判断才交给只占约 10% token 的旗舰模型",
+    "代码核对（开源仓库 @83d6ef8）：一层派单、原话必填、2 秒合批、0.6E 换段都在代码里；打扰分级、主动简报、额度熔断、技能沉淀在开源仓库里找不到，独立复核默认关"
+   ],
+   "tags": [
+    "主动式智能体",
+    "智能体架构",
+    "Harness",
+    "上下文压缩",
+    "注意力与打扰",
+    "人在回路",
+    "proactive-agents",
+    "agent-architecture",
+    "agent-harness",
+    "context-compaction",
+    "attention",
+    "human-in-the-loop"
+   ],
+   "keywords": [
+    "minimax",
+    "bunny",
+    "always-on",
+    "inbox-outbox",
+    "event-driven",
+    "working-state-ledger",
+    "one-layer-dispatch",
+    "two-step-verification",
+    "soft-compaction",
+    "code-reading"
+   ]
+  },
+  {
+   "id": "entry:2026-12-24-miko-proactive-architecture-v2",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-24-miko-proactive-architecture-v2",
+   "island": "agents",
+   "date": "2026-12-24",
+   "title": "Miko 主动管家架构 v2：从 Bunny 和一百篇阅读里重新设计",
+   "url": "https://claude.ai/artifact/F9uPhMYLkgRAL7yadYipCC",
+   "summary": "以 Miko OS 方案和本频道的主动层参考架构为 v1，对照 MiniMax Bunny 的文章和开源代码，以及之前的阅读，重新评估并提出 v2：保留统一记忆图谱和 Sentinel，在前面加持久事件底座和单一出口，Chief 只做判断、只派一层，交卷先机检，主动性按信任逐级放开。九个提案各给两到三个选项和推荐，附总图和五阶段落地计划。",
+   "insights": [
+    "v1 想清楚了“记住你”，没想清楚“一直在线又不打扰你”：最大缺口是没有持久事件账本和带等级的统一出口",
+    "派单拓扑选“一层派单 + 任务内自治”：Chief 只认任务一层、只收一份报告，原话和完成标准由代码直达",
+    "窗口外持久状态分五类：事项简报、工作状态账本（含未办结委托）、原文归档、长期记忆图谱、技能库",
+    "验收按事实分档：机检必跑，只有重的、外发的才起独立复核；主动性靠差量、额度门禁和确认卡，评测加沉默对照组"
+   ],
+   "tags": [
+    "主动式智能体",
+    "智能体架构",
+    "多智能体",
+    "智能体记忆",
+    "注意力与打扰",
+    "评测",
+    "proactive-agents",
+    "agent-architecture",
+    "multi-agent",
+    "agent-memory",
+    "attention",
+    "evaluation"
+   ],
+   "keywords": [
+    "miko",
+    "architecture-v2",
+    "inbox-outbox",
+    "attention-budget",
+    "one-layer-dispatch",
+    "acceptance-funnel",
+    "working-state-ledger",
+    "roadmap"
+   ]
+  },
+  {
    "id": "entry:2026-12-24-jayagup10-cyber-new-compute",
    "kind": "entry",
    "anchor": "#entry-2026-12-24-jayagup10-cyber-new-compute",
@@ -3278,6 +3360,21 @@
    ]
   },
   {
+   "id": "insight:agents:12",
+   "kind": "insight",
+   "anchor": "#sec-agents",
+   "island": "agents",
+   "date": "2026-12-24",
+   "title": "AI Agents · 见解",
+   "summary": "常驻管家的“常驻”应该落在状态上而不是模型上：输入先进持久事件表，规则门禁不过就不唤醒模型，对人只走一个带等级的出口；Bunny 的开源代码证实一层派单、原话必填、合批限流都写成了代码，但打扰分级和主动简报还只在文章里。数字多为 MiniMax 自测。",
+   "confidence": "有把握",
+   "evidence": [
+    "2026-12-24-shijie-minimax-bunny",
+    "2026-12-22-123dghas-resident-agent",
+    "2026-12-24-miko-proactive-architecture-v2"
+   ]
+  },
+  {
    "id": "island:memory",
    "kind": "island",
    "anchor": "#sec-memory",
@@ -3388,6 +3485,20 @@
    "evidence": [
     "2026-12-23-memorax-w1-memory-writer",
     "2026-12-19-agent-memory-deep-research"
+   ]
+  },
+  {
+   "id": "insight:memory:7",
+   "kind": "insight",
+   "anchor": "#sec-memory",
+   "island": "memory",
+   "date": "2026-12-24",
+   "title": "记忆与上下文 · 见解",
+   "summary": "长对话的质量不取决于压得多晚，而取决于压完能不能查回原话：提前到 0.6 窗口在后台换段几乎不掉分还更省，关掉原文检索才明显掉分；跨段必须保住的纠正和约束放进窗口外的账本，不放进摘要。数字来自 MiniMax 技术报告自测。",
+   "confidence": "试探",
+   "evidence": [
+    "2026-12-24-shijie-minimax-bunny",
+    "2026-12-16-context-compaction"
    ]
   },
   {

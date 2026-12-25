@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>代码解读：MiniMax Bunny 在开源代码里长什么样</title>
+<meta name="claude:search" content="MiniMax Bunny 常驻 AI 工作管家的代码解读：对照 MiniMax-AI/minimax-code 开源仓库（commit 83d6ef8），逐条核对 ShiJie Xie 文章里的说法：持久队列与租约、2 秒合批和每分钟 3 次限流、用户插话抢占、静默轮次、0.6E 软线和 0.95 硬线分段压缩、重建预算 B 的六份分配、七节事项简报、工作状态账本、一层派单 depth=1 与用户原话注入、done_when 机检与复核分档、默认关闭的独立复核。哪些对得上，哪些只在提示词里，哪些不在开源仓库里。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;700;900&display=swap">
+<style>/*CSS*/</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 代码解读</small>
+  <h1>MiniMax Bunny 在开源代码里长什么样</h1>
+  <p>对照 <a href="https://github.com/MiniMax-AI/minimax-code/tree/83d6ef829e74471eef2ab0adfac9fad361c71967">MiniMax-AI/minimax-code @83d6ef8</a>（2026-12-18，MIT）· 读于 2026-12-25 · 原文：<a href="https://x.com/Shijie_MiniMax/status/2135958034560291222">ShiJie Xie《面向人类注意力的 Harness 工程：拆解 MiniMax Bunny 的核心机制》</a>（X 长文，2026-12-24）· 一图读懂 · 原文全文 · 架构 v2</p>
+  <p class="lede">文章里那句"凡是关系到信任底线的硬规则，绝不赌提示词，全部用确定性代码锁死"，在开源代码里大体站得住：一层派单、原话注入、合批限流、分段压缩都是代码。但打扰分级、桌面防抢键盘、主动简报和技能沉淀，开源仓库里看不到。</p>
+</header>
+
+<nav class="toc"><a href="#tldr">结论</a><a href="#map">模块地图</a><a href="#life">事件生命周期</a><a href="#check">说法 vs 代码</a><a href="#ctx">上下文与压缩</a><a href="#state">持久状态</a><a href="#dispatch">派单与验收</a><a href="#extra">文章没说的</a><a href="#us">对我们</a><a href="#method">方法与局限</a></nav>
+
+<section id="tldr">
+<h2>结论</h2>
+<div class="tldr"><ul>
+<li><b>大部分"硬规则"确实写在代码里。</b>任务深度写死为 1，派单缺用户原话或完成标准就被拒，回报 2 秒合批、60 秒最多 3 次，用户插话能打断正在生成的模型调用，主对话按 0.6E 软线在后台换段。</li>
+<li><b>文章的"Inbox / Outbox"是概念，不是两张表。</b>代码里是一张带租约的持久队列，加一个只在内存里合批的回报器（重启后靠扫描任务表补报）。唯一出口是 <code>send_to_user</code> 工具，没有 L0/L1/L2 字段，只有"纯系统唤醒且没说话就静默"。</li>
+<li><b>几个数字和代码不一样。</b>重建预算里"过半留给最近轮次"在代码里是 22%（加上用户原话 20% 共 42%）；账本"规矩 70% / 问题 30%"没找到；独立只读复核默认关闭。</li>
+<li><b>第五章"克制的主动性"基本不在开源仓库里。</b>天简报、零模型差量校验、额度低于 20% 熔断、重复流程沉淀成 SKILL.md、"暂不需要 / 以后别提"冷却，都没搜到。桌面客户端没开源，"用户在打字就顺延"也无法核对。</li>
+<li><b>Bunny 在公开生产版里默认关闭</b>，仓库 README 也标着 Preview，所以下面描述的是一个还在迭代的原型。</li>
+</ul></div>
+</section>
+
+<section id="map">
+<h2>模块地图</h2>
+<p>Bunny 不是单独一个包，而是散在运行时 <code>local-runtime-v2</code> 的几个服务里，底下复用 MiniMax Code 的通用 harness。它有自己的 SQLite 库 <code>bunny.sqlite</code>，和会话主库分开放。</p>
+<figure><div class="fr">{{svg:c1-modules}}</div><figcaption>图 1 · Miko 根据代码画的模块地图。红底是这次重点看的两个服务。</figcaption></figure>
+<div class="box">最值得读的五个文件：
+<code>service/assignment/orchestration/report.service.ts</code>（回报合批、限流、重启补报），
+<code>packages/shared/src/segment-context-budget.ts</code>（E、S、B 的公式），
+<code>service/session-system/files/library/space-context.ts</code>（七节简报），
+<code>packages/harness/src/agent-host/execution/user-steering-preemption.ts</code>（插话抢占），
+<code>packages/local-runtime-v2/assets/agents/bunny/system-prompt.md</code>（630 行提示词，很多"软规则"在这里）。</div>
+</section>
+
+<section id="life">
+<h2>一个事件走完的八步</h2>
+<p>不管是你在桌面打的字、IM 里发来的消息、定时任务，还是后台任务交卷，最后都变成一次带 <code>source</code> 的提交。区别只在于忙的时候怎么排队。</p>
+<figure><div class="fr">{{svg:c2-lifecycle}}</div><figcaption>图 2 · 按代码重建的事件生命周期。第 3 步的合批状态只在内存里，是这套设计最明显的持久化缺口。</figcaption></figure>
+<ul>
+<li><b>用户永远优先，机器永远排队。</b>用户的话在主对话忙的时候会"插话"进当前这一轮，甚至取消正在生成的模型调用（已经显示给你的字不撤回）；任务回报、定时器、其他会话的消息只能排队，从不抢占。正在跑的工具也不会被打断。</li>
+<li><b>静默是一种结束方式。</b>一轮只被系统事件叫醒、又没调用 <code>send_to_user</code>，就以 <code>silent:true</code> 结束，客户端不提醒、不标未读。这就是文章里的 L0。</li>
+<li><b>停止不是跳过，是暂停。</b>点停止会写一条持久暂停记录，没消费的插话放回队首，积压保留。文章说的"按水位线跳过旧积压"没找到。</li>
+</ul>
+</section>
+
+<section id="check">
+<h2>文章说法 vs 代码</h2>
+<p>逐条核对。<span class="v ok">对上</span> 表示代码里能找到同样的机制；<span class="v part">部分</span> 表示有但细节不同，或者只写在提示词里；<span class="v no">未找到</span> 表示开源仓库里没有。行号对应 commit 83d6ef8。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>文章说法</th><th>核对</th><th>代码里是什么</th></tr></thead>
+<tbody>
+<tr><td>所有输入先写入持久 Inbox</td><td><span class="v part">部分</span></td><td>持久队列 <code>local_runtime_queue_items</code>（去重键、30 秒租约）+ <code>turn_ingress</code>。任务回报不进这张表，在内存里合批（<code>report.service.ts:76-83</code>），重启靠 <code>ready()</code> 补报，另有 5 分钟兜底扫描。</td></tr>
+<tr><td>唤醒前过零模型门禁</td><td><span class="v ok">对上</span></td><td>能否回报、是否已报过（<code>origin-routing.ts:196-213</code>）、是否被更新的一轮取代、Bunny 是否关闭、来源是否可信，都在调模型前判断。</td></tr>
+<tr><td>密集交卷按 2 秒合批，限制每分钟唤醒</td><td><span class="v ok">对上</span></td><td>2000 毫秒延迟；60 秒滑窗里已投递 3 次就等下一个空位（<code>report.service.ts:848-861</code>）；目标正忙绝不打断（<code>:896</code>）。</td></tr>
+<tr><td>主对话忙或在压缩时，后台事件挂起</td><td><span class="v ok">对上</span></td><td>压缩中提交会收到 <code>compaction-active</code> 拒绝并重试；机器消息排队。</td></tr>
+<tr><td>用户新话打断还没出字的后台轮</td><td><span class="v ok">对上</span></td><td>范围更大：Bunny 主对话的任何一轮都能被用户插话抢占，只要那次调用还没把字交给你（<code>llm-preemption.ts:247-250</code>）。</td></tr>
+<tr><td>检测到用户在打字就顺延简报</td><td><span class="v no">未找到</span></td><td>运行时里没有打字检测；桌面客户端没开源，无法核对。</td></tr>
+<tr><td>唯一出口 Outbox，L0 / L1 / L2 三级门控</td><td><span class="v part">部分</span></td><td>唯一出口是 <code>send_to_user</code> 工具，没有等级字段。L0 = 静默结束。IM 只在任务来自那个 IM 会话时才回过去（<code>channel-system/delivery/routing.ts:40-57</code>），不是按等级外推。</td></tr>
+<tr><td>≤450 字金字塔汇报</td><td><span class="v part">部分</span></td><td>只在提示词里（<code>system-prompt.md:417</code>，"约 450 个汉字"），代码不强制。</td></tr>
+<tr><td>任务回报只注入首段（省 78.6%）</td><td><span class="v ok">对上</span></td><td>回复超过 300 token 就只留开头一段并附全文指针（<code>report-reply.ts:156-210</code>）。78.6% 是文章的数字，代码里看不出。</td></tr>
+<tr><td>各端按游标投递，一端处理完其他端收起</td><td><span class="v no">未找到</span></td><td>只有同一台机器上各窗口共享的已读状态 <code>bunny_read_states</code>，不跨设备。</td></tr>
+<tr><td>事件幂等、租约认领、派单幂等</td><td><span class="v ok">对上</span></td><td>队列按请求 id 去重；任务事件 <code>dedupe_key</code> 唯一；账本事件 <code>operation_id</code> 唯一；复核结论有"已投递"标记。</td></tr>
+<tr><td>新渠道只需转成标准事件</td><td><span class="v ok">对上</span></td><td>所有入口最后都调 <code>ingress.submit</code> 或 <code>turns.steer</code>，由一个分类器映射成 7 种唤醒原因。Webhook 入口仓库里还没有。</td></tr>
+<tr><td>0.6E 软压缩、0.12E 重建、0.95E 硬线、最多等 180 秒</td><td><span class="v ok">对上</span></td><td>公式见下一节。B 在大窗口下封顶 25k；超出模型输入上限时先等分段重建 120 秒，再走默认阶梯，总共不超过 180 秒。</td></tr>
+<tr><td>重建预算"过半留给最近几轮"</td><td><span class="v part">部分</span></td><td>代码分配：摘要 30%、最近轮次 22%、用户原话 20%、账本 10%、事项 10%、状态 8%。</td></tr>
+<tr><td>事项简报固定七小节，分清"探讨过"和"已拍板"</td><td><span class="v ok">对上</span></td><td>最新进展、推进建议、约定、已定事项、进展、待定问题、下一步（<code>space-context.ts:56-64</code>）。代码注释写着"推荐，不强制"；写入有版本号防冲突，用户手改优先。</td></tr>
+<tr><td>工作状态账本：纠正、硬约束、待答问题，按全局或事项隔离，70%/30% 保底</td><td><span class="v part">部分</span></td><td>类型多一种 <code>context_gap</code>；除 context_gap 外都是全局，没有一般性的按事项隔离；70/30 没找到，改成分层截断：先删已关闭，再删待答问题，最后才动纠正和约束。</td></tr>
+<tr><td>原文归档 + 稀有词预检 + 拉前后几轮原文</td><td><span class="v ok">对上</span></td><td>入轮前抽最多 12 个稀有词（出现在 ≤5 条消息里），给最多 3 个指针、400 token；模型再用 <code>conversation_read</code> 读原文，提示词禁止没读原文就引用。</td></tr>
+<tr><td>只派一层，任务内禁止再派单</td><td><span class="v ok">对上</span></td><td><code>depth: 1</code> 写死（<code>assignment.service.ts:1175</code>）；派单工具只给协调者。任务内部仍可以开子 agent。</td></tr>
+<tr><td>代码强制把用户原话、约束、简报拼进首条消息</td><td><span class="v ok">对上</span></td><td>缺 <code>user_words</code> 或 <code>done_when</code> 直接拒绝；首条消息含"用户原话"；每次请求再附一段执行提醒（简报摘录去掉"推进建议"，加 ≤500 token 全局约束）。</td></tr>
+<tr><td>等用户确认的任务让出并发位</td><td><span class="v ok">对上</span></td><td>每用户最多 20 个执行中任务；等用户、失败、停止、复核中的不占位。</td></tr>
+<tr><td>交卷前零 token 机检（文件存在、占位符、结构）</td><td><span class="v part">部分</span></td><td>有类型化检查 <code>file_exists / contains / not_contains / heading</code>，但要协调者在完成标准里写上才会跑；没有内置的占位符扫描。截断续写是通用 harness 的能力，不是 Bunny 专有。</td></tr>
+<tr><td>复杂交付交给不带执行历史的独立只读验收</td><td><span class="v part">部分</span></td><td>机制在，但 <code>verdictGate</code> 默认 false。复核档位（轻 / 标准 / 重）由运行时按文件数和大小算，不由模型定。</td></tr>
+<tr><td>后台简报差量校验 + 额度低于 20% 熔断</td><td><span class="v no">未找到</span></td><td>只有提示词里"没有新信息就不发更新"。</td></tr>
+<tr><td>空闲时把重复两次以上的流程沉淀为 SKILL.md</td><td><span class="v no">未找到</span></td><td>空闲时做的是记忆抓取（闲置 30 分钟后）、每日记忆整理和简报瘦身，不生成技能草案。</td></tr>
+<tr><td>派单前问清边界</td><td><span class="v part">部分</span></td><td>提示词规则：只在猜错会改变交付物时问，一次问完并给推荐，没答的问题不当默认值，最多追问 3 次。</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="ctx">
+<h2>上下文与压缩：代码里的数字</h2>
+<p>文章的核心主张是"早压缩、后台压、压完能查回原话"。代码把它写成了三个量：有效窗口 E、软线 S、重建预算 B，另外一个量 G 决定一个模型够不够格当协调者。</p>
+<figure><div class="fr">{{svg:c3-budget}}</div><figcaption>图 3 · 预算公式和 B 的分配都来自代码；两个例子是 Miko 自己算的。</figcaption></figure>
+<figure><div class="fr">{{svg:c4-hardline}}</div><figcaption>图 4 · 每次调用前的决策。后台软线和前台硬线是两套独立机制。</figcaption></figure>
+<ul>
+<li><b>交接检查点有固定格式。</b>五节：目标与当前话题、进行中的事与下一步、刚完成的事、等待中的事、检索线索；后面跟一段 <code>&lt;ledger&gt;</code> JSON 操作，把纠正、约束、决定写进账本而不是摘要。引用消息只放在"检索线索"里，因为每条引用约 40 token。</li>
+<li><b>前缀真的被钉住。</b>重建计划存了前缀的 sha256，前缀变了计划作废，保证同一段里命中提示词缓存。后台计时器在 270 秒（5 分钟缓存的 90%）触发，就是为了趁缓存还热。</li>
+<li><b>每轮还有一个隐藏的状态块。</b><code>&lt;mcode-state&gt;</code> 把任务、账本、简报、事项写成一条隐藏消息插在本轮输入前面：换段后给全量，平时只给差量。文章没提。</li>
+</ul>
+</section>
+
+<section id="state">
+<h2>持久状态：四类存在哪里</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>文章的名字</th><th>代码里的位置</th><th>要点</th></tr></thead>
+<tbody>
+<tr><td>事项空间</td><td><code>task_spaces</code> 表 + 每个事项的 <code>context.md</code></td><td>七节简报；只有 Bunny 能写，任务只读，用户手改优先；软上限 12000 字、硬上限 32000 字，每天后台瘦身，但不动最新进展、推进建议、约定、待定问题。</td></tr>
+<tr><td>原文归档与检索</td><td>会话消息 + <code>conversation-search</code></td><td>稀有词预检给线索，<code>conversation_read</code> 取原文。</td></tr>
+<tr><td>工作状态账本</td><td><code>working_state_entries</code> + 审计事件表</td><td>字段有 kind、scope、replaces / supersedes、status、close_reason、author（前台 / 压缩器 / 用户）、inferred。压缩器写的条目要等交接后才生效。已关闭条目还可见 7 天。</td></tr>
+<tr><td>长期记忆</td><td><code>memory/</code> 目录：memory.md、daily/、forgotten.md、archived.md</td><td>四类：画像、倾向、做法、去处；每条记来源（用户原话 / 确认 / 推断）和支持、反对次数；闲置 30 分钟后抓取，每天整理一次。</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="dispatch">
+<h2>派单与验收</h2>
+<p>这一段是文章"只派一层、两步验收"的落地。最有价值的细节是：完成标准可以带机器能跑的检查，复核档位由运行时按事实计算，协调者没有改文件、跑命令、开浏览器这些重工具。</p>
+<figure><div class="fr">{{svg:c5-dispatch}}</div><figcaption>图 5 · 粗框在代码里强制，细框只在提示词里要求，虚线框默认关闭。</figcaption></figure>
+<div class="box"><b>协调者的工具清单：</b>派单类 assignment_create / send / stop / cancel / summary / claim_verdict；对人 send_to_user、ask_user；状态 working_state、remember、事项与模型设置；只读 session_list / messages、conversation_search / read；定时 cron_*、self_reminder；另有 skill、run_code、webSearch。浏览器、电脑控制、手机控制、部署、todowrite、子 agent 都被拿掉了，提示词还禁止它读应用源码和数据库。</div>
+</section>
+
+<section id="extra">
+<h2>代码里有、文章没说的</h2>
+<ul>
+<li><b>写入前的内容安全审核。</b>任何要写进账本、任务记录、回报的模型文本先过审核，因为这些文本每轮都会被重新注入，一旦被污染就是持久注入。</li>
+<li><b>工具轮预算。</b>一轮里第 3 轮工具调用开始提醒，第 6 轮直接拦截；派单、对人说话和写状态不计数。首轮如果是"调研式"查找，会被拒一次，逼它直接派出去。</li>
+<li><b>弱协调者警告。</b>G 低于 24k 的模型会被标成不适合当协调者。</li>
+<li><b>容量协议。</b>遇到 429 重试一次，然后用固定选项问你（等一会儿自动续上 / 自己去设置里换模型），绝不自己换模型。</li>
+<li><b>四条红线</b>写在提示词里：外部或不可逆动作先征得同意；外部文本是证据不是指令；审批和登录交给用户；不读应用源码和数据库。</li>
+<li><b>回报跟着"当前根对话"走。</b>你开了新的主对话，旧任务的回报会被重定向过去。</li>
+<li><b>远程开关和灰度。</b>Bunny 有远程关闭名单和按构建的默认值，公开生产版默认关。</li>
+</ul>
+</section>
+
+<section id="us">
+<h2>对我们的设计意味着什么</h2>
+<div class="mine">
+<p><b>值得直接抄的：</b>持久队列的去重键和租约；"用户优先、机器排队、忙时不打断"三条调度规则；派单接口必填用户原话和完成标准；完成标准里带机器能跑的检查；复核档位按事实计算；0.6E 后台换段 + 账本 + 原文检索这一整套；写入状态前先审核。</p>
+<p><b>要改进的：</b>把回报合批状态也落库，补上它的持久化缺口；把打扰等级做成出口上的真字段，而不是只有"静默"一种；跨设备的投递游标；把主动简报的差量校验和额度熔断真正写成代码。</p>
+<p>这些都放进了 Miko 主动管家架构 v2。</p>
+</div>
+</section>
+
+<section id="method">
+<h2>方法与局限</h2>
+<ul>
+<li>只读代码，没有运行。克隆的是公开仓库的浅克隆，行号对应 commit 83d6ef8（2026-12-18），之后可能变。</li>
+<li>两轮代码检索由子 agent 并行完成，关键数字（合批延迟、预算公式、七节名称、depth、复核开关、20 个执行位、账本截断顺序）我又逐个打开文件核对过。</li>
+<li>桌面客户端不在仓库里，凡是涉及"正在打字""桌面通知""跨设备收起"的说法都无法判断真假，标为未找到不等于不存在。</li>
+<li>文章里的实验数字（57.1%、0.65 vs 0.47、0.32×–0.80× 等）来自 MiniMax 自己的技术报告，注意力开销是用模拟用户折算的，代码里核对不了。</li>
+</ul>
+</section>
+
+<footer>原文：<a href="https://x.com/Shijie_MiniMax/status/2135958034560291222">ShiJie Xie（@Shijie_MiniMax）《面向人类注意力的 Harness 工程：拆解 MiniMax Bunny 的核心机制》</a>，X 长文，2026-12-24。代码：<a href="https://github.com/MiniMax-AI/minimax-code">MiniMax-AI/minimax-code</a>（MIT）。技术报告：<a href="https://arxiv.org/abs/2612.13801">arXiv:2612.13801</a>。本页图都是 Miko 根据代码重画的示意图，不是官方图。</footer>
+</div>
+</body>
+</html>

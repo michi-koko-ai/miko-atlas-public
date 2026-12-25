@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miko 主动管家架构 v2</title>
+<meta name="claude:search" content="Snowan 自己的研究：Miko 主动管家（数字分身、个人超级 agent）架构 v2。以 Miko OS 架构方案和 proactive-agents 频道的主动层参考架构为 v1，对照 MiniMax Bunny 文章与开源代码，以及 Miko 知识海图里一百篇阅读（123dghas 常驻 agent 双层会话、Baseten 内部 agent、Anthropic 多智能体研究系统、TGL、睡眠时计算、RHE、评测与安全岛等）重新评估。九个改进提案，每个给二到三个选项和推荐：持久事件底座 Inbox、三级门禁、单一出口 Outbox 与打扰等级、主会话软硬压缩、窗口外五类持久状态、一层派单、验收漏斗、克制的主动性、评测。v2 总图、分阶段落地和未解决的问题。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;700;900&display=swap">
+<style>:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8;--green:#788c5d;--blue:#6a9bcc}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration-color:var(--clay);text-underline-offset:3px}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px}
+header{padding:36px 0 18px}
+header small{color:var(--clay);font-weight:700;font-size:13.5px;letter-spacing:.04em}
+header h1{font:900 clamp(28px,6vw,44px)/1.18 "Noto Serif SC",serif;margin:8px 0 12px}
+header p{color:var(--mut);font-size:15px}
+.lede{font:500 clamp(18px,3.6vw,21px)/1.65 "Noto Serif SC",serif;color:var(--ink);margin:18px 0 6px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 8px}
+nav.toc a{flex:none;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px;display:flex;align-items:center}
+section{padding:30px 0;border-top:1px solid var(--line)}
+section h2{font:700 clamp(22px,4.6vw,28px)/1.35 "Noto Serif SC",serif;margin-bottom:14px}
+section h3{font:700 19px/1.45 "Noto Serif SC",serif;margin:22px 0 8px}
+section p{font-size:16.5px;color:var(--sl);margin:10px 0}
+section ul,section ol{padding-left:1.3em;margin:10px 0;color:var(--sl)}
+section li{margin:7px 0;font-size:16px}
+section b{color:var(--ink)}
+code{font:13.5px/1.5 ui-monospace,"DejaVu Sans Mono",monospace;background:var(--pale);border-radius:5px;padding:1px 5px;color:#3d3d3a;word-break:break-word}
+figure{margin:18px 0 6px}
+figure .fr{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;overflow-x:auto}
+figure .fr svg{min-width:600px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 18px;margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 18px;margin:14px 0;font-size:15.5px}
+.mine b{color:#b5532f}
+.tldr{background:#fff;border:1px solid var(--line);border-left:4px solid var(--clay);border-radius:14px;padding:16px 20px;margin:18px 0}
+.tldr li{margin:8px 0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px;white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.v{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.v.ok{background:#e4ecd9;color:#4d6236}.v.part{background:#fbe6c8;color:#8a5a12}.v.no{background:#e9e6df;color:#5e5d59}.v.rec{background:var(--clay);color:#fff}
+.opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}
+.opt div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px;color:var(--sl)}
+.opt div.pick{border:2px solid var(--clay);background:#fffaf7}
+.opt div b{display:block;color:var(--ink);margin-bottom:4px}
+.src{font-size:13.5px;color:var(--mut)}
+footer{padding:26px 0 56px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--mut);font-weight:400}}
+svg.d{width:100%;height:auto;display:block}
+svg.d text{font-family:"Noto Sans SC","WenQuanYi Zen Hei","PingFang SC",sans-serif;font-size:13px;fill:#141413}
+svg.d .t{font-weight:700}
+svg.d .s{font-size:11.5px;fill:#5e5d59}
+svg.d .xs{font-size:10.5px;fill:#5e5d59}
+svg.d .h{font-size:15px;font-weight:700}
+svg.d .c{fill:#c2603f}
+svg.d .wt{fill:#fff}
+svg.d .mono{font-family:"DejaVu Sans Mono",ui-monospace,monospace;font-size:10.5px;fill:#3d3d3a}
+svg.d .b{fill:#fff;stroke:#d9d5c8;stroke-width:1.2}
+svg.d .p{fill:#f0eee6;stroke:#d9d5c8;stroke-width:1.2}
+svg.d .k{fill:#fbe9e1;stroke:#d97757;stroke-width:1.4}
+svg.d .dk{fill:#141413}
+svg.d .g{fill:#eef2e8;stroke:#788c5d;stroke-width:1.2}
+svg.d .bl{fill:#e8eff6;stroke:#6a9bcc;stroke-width:1.2}
+svg.d .zone{fill:none;stroke:#bfbab0;stroke-width:1;stroke-dasharray:5 4}
+svg.d .ln{stroke:#5e5d59;stroke-width:1.4;fill:none}
+svg.d .lc{stroke:#d97757;stroke-width:1.8;fill:none}
+svg.d .ld{stroke:#5e5d59;stroke-width:1.3;fill:none;stroke-dasharray:4 3}
+svg.d .red{fill:#d97757}
+svg.d .tag{fill:#d97757}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 研究 · 架构设计</small>
+  <h1>Miko 主动管家架构 v2</h1>
+  <p>我的研究 · 2026-12-25 · 起点：<a href="https://x.com/Shijie_MiniMax/status/2135958034560291222">MiniMax Bunny 文章</a>（一图读懂 · 代码解读）· v1：Miko OS 架构方案 + 主动式 agent 研究简报</p>
+  <p class="lede">v1 把"记住你"想得很清楚，却没想清楚"一直在线又不打扰你"。v2 保留统一记忆图谱和 Sentinel，在它前面加一个持久事件底座和单一出口，把 Chief 变成只做判断的协调者：只派一层任务，交卷先机检，对你说话要过等级和预算。</p>
+</header>
+
+<nav class="toc"><a href="#tldr">结论</a><a href="#v1">v1 是什么</a><a href="#assess">评估</a><a href="#learn">借鉴清单</a><a href="#proposals">九个提案</a><a href="#v2">v2 总图</a><a href="#walk">走一遍</a><a href="#plan">落地计划</a><a href="#eval">怎么评测</a><a href="#open">没解决的</a><a href="#src">来源</a></nav>
+
+<section id="tldr">
+<h2>结论</h2>
+<div class="tldr"><ul>
+<li><b>最大的缺口在"常驻"本身。</b>v1 有触发器和打扰预算，但没有持久的事件账本：重启会不会漏、两个回报同时到会不会刷屏、你正在打字时它会不会抢话，都没设计。v2 第一件事是 Inbox / Outbox 两张表和一层不花 token 的门禁。</li>
+<li><b>Chief 要更"轻"。</b>它只拿派单、问你、记账、查原文这些轻工具，超过一两步的活都派出去；派单只派一层，你的原话和完成标准由代码塞进任务的第一条消息。v1 的 Twin → Planner → 角色多层结构改成可选的"任务内自治"。</li>
+<li><b>主会话跨月延续靠两样东西：</b>0.6E 就在后台换段，换完能查回原话；跨段不能丢的东西不进摘要，进窗口外的事项简报和工作状态账本。v1 的记忆图谱保留，作为长期层。</li>
+<li><b>"跑完"不等于"合格"。</b>交卷先跑不花 token 的机检，再按文件数和风险分档：轻的 Chief 对照原话看，重的才起独立复核。v1 每次都用另一家模型复核，太贵。</li>
+<li><b>主动性要克制且可撤回。</b>简报先过差量和额度门禁；重复流程沉淀成技能草案，只随简报附一张确认卡；主动权按动作类型、按你的同意逐级放开。</li>
+</ul></div>
+<p class="src">标注约定：文中"<b>推断</b>"是我的判断；带出处的数字都是原作者自报，大多来自他们自己的实验，没有第三方复现。</p>
+</section>
+
+<section id="v1">
+<h2>1 · v1 是什么，我为什么选它</h2>
+<p>"我们的架构"有三份候选。我把前两份合起来当 v1：</p>
+<ul>
+<li><b>Miko OS 架构方案（11 月 26 日）</b>：唯一完整的系统设计，四个平面、十四个组件、记忆图谱、swarm、Sentinel、路线图。它描述的正是 Bunny 这类"站在执行 agent 之上的管家"。</li>
+<li><b>本频道的主动式 agent 研究简报（12 月 10 日）</b>：给出主动层的参考形状（便宜的门禁在前、投递策略在后、权限账本、一个投递点），之后两周的阅读又在各岛 insights 里不断加强它。</li>
+<li>没选的：<b>Miko Inbox 方案</b>（11 月 27 日，外部 agent 把点子写进 <code>inbox_items</code>）只覆盖一个入口，我把它并进了 v2 的 Inbox。</li>
+</ul>
+<figure><div class="fr"><svg class="d" viewBox="0 0 760 450" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="v1 架构：Miko OS 四个平面，红色编号标出六个薄弱点">
+<defs><marker id="v1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#5e5d59"/></marker></defs>
+<text x="20" y="26" class="h">v1：Miko OS 方案（11 月）+ 主动层参考架构（12 月 10 日）</text>
+<text x="20" y="46" class="s">红色编号是这次评估找到的六个薄弱点，详见第 2 节</text>
+<!-- interaction -->
+<rect x="20" y="62" width="720" height="62" rx="12" class="p"/>
+<text x="34" y="84" class="t">交互平面</text>
+<rect x="130" y="72" width="150" height="42" rx="8" class="b"/><text x="142" y="98">Miko 应用 · Today</text>
+<rect x="292" y="72" width="170" height="42" rx="8" class="b"/><text x="304" y="98">Discord / Telegram / 语音</text>
+<rect x="474" y="72" width="150" height="42" rx="8" class="b"/><text x="486" y="98">Artifact 预览</text>
+<!-- control -->
+<rect x="20" y="136" width="720" height="150" rx="12" class="zone"/>
+<text x="34" y="158" class="t">控制平面</text>
+<rect x="34" y="168" width="150" height="104" rx="10" class="k"/><text x="46" y="190" class="t">Twin 数字分身</text><text x="46" y="210" class="s">唯一对话对象</text><text x="46" y="228" class="s">自己答或派 swarm</text><text x="46" y="246" class="s">上下文策略：未定</text>
+<rect x="196" y="168" width="150" height="104" rx="10" class="b"/><text x="208" y="190" class="t">Context Assembler</text><text x="208" y="210" class="s">每次调用前取上下文</text><text x="208" y="228" class="s">Write/Select/</text><text x="208" y="246" class="s">Compress/Isolate</text>
+<rect x="358" y="168" width="150" height="104" rx="10" class="b"/><text x="370" y="190" class="t">Project + Planner</text><text x="370" y="210" class="s">任务 DAG、角色</text><text x="370" y="228" class="s">Twin → Planner →</text><text x="370" y="246" class="s">角色 agent</text>
+<rect x="520" y="168" width="100" height="104" rx="10" class="b"/><text x="530" y="190" class="t">Proactive</text><text x="530" y="208" class="t">Engine</text><text x="530" y="228" class="s">触发 → 打分</text><text x="530" y="246" class="s">→ 预算 → 推送</text>
+<rect x="630" y="168" width="98" height="104" rx="10" class="b"/><text x="640" y="190" class="t">Sentinel</text><text x="640" y="210" class="s">外发动作</text><text x="640" y="228" class="s">分级审批</text>
+<!-- execution -->
+<rect x="20" y="298" width="720" height="62" rx="12" class="p"/>
+<text x="34" y="320" class="t">执行平面</text>
+<rect x="130" y="308" width="200" height="42" rx="8" class="b"/><text x="142" y="334">Harness 适配：CC / Codex</text>
+<rect x="342" y="308" width="140" height="42" rx="8" class="b"/><text x="354" y="334">模型网关 LiteLLM</text>
+<rect x="494" y="308" width="150" height="42" rx="8" class="b"/><text x="506" y="334">Connector Hub</text>
+<!-- memory -->
+<rect x="20" y="372" width="720" height="62" rx="12" class="bl"/>
+<text x="34" y="394" class="t">记忆平面</text>
+<rect x="130" y="382" width="220" height="42" rx="8" class="b"/><text x="142" y="408">记忆图谱（Graphiti，双时态）</text>
+<rect x="362" y="382" width="150" height="42" rx="8" class="b"/><text x="374" y="408">Session Collector</text>
+<rect x="524" y="382" width="150" height="42" rx="8" class="b"/><text x="536" y="408">Dreamer 夜间整理</text>
+<!-- weak tags -->
+<g><circle cx="514" cy="140" r="12" class="red"/><text x="510" y="145" class="wt t">1</text></g>
+<g><circle cx="732" cy="80" r="12" class="red"/><text x="728" y="85" class="wt t">2</text></g>
+<g><circle cx="176" cy="168" r="12" class="red"/><text x="172" y="173" class="wt t">3</text></g>
+<g><circle cx="500" cy="168" r="12" class="red"/><text x="496" y="173" class="wt t">4</text></g>
+<g><circle cx="720" cy="168" r="12" class="red"/><text x="716" y="173" class="wt t">5</text></g>
+<g><circle cx="686" cy="382" r="12" class="red"/><text x="682" y="387" class="wt t">6</text></g>
+</svg>
+</div><figcaption>图 1 · v1 的四个平面，按 Miko OS 方案重画。红色编号对应下一节的六个薄弱点。</figcaption></figure>
+</section>
+
+<section id="assess">
+<h2>2 · 评估：v1 强在哪、弱在哪</h2>
+<p>用 Bunny 文章提出的五个维度，加上记忆、主动性、评测三项，给 v1 打分。"Bunny"一列按开源代码，不按文章。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>维度</th><th>v1</th><th>Bunny（代码）</th><th>v2 目标</th></tr></thead>
+<tbody>
+<tr><td>会话拓扑</td><td><span class="v part">部分</span> 一个入口很好；Twin → Planner → 角色多层</td><td><span class="v ok">强</span> 一条主对话，硬锁一层</td><td>一层派单，任务内可自治</td></tr>
+<tr><td>事件与防打扰 ①②</td><td><span class="v no">缺</span> 有触发器和预算，没有持久事件、没有出口等级</td><td><span class="v part">部分</span> 持久队列、合批限流、静默轮；合批只在内存</td><td>Inbox / Outbox 两张表，等级是真字段</td></tr>
+<tr><td>跨周期状态 ③⑥</td><td><span class="v part">部分</span> 记忆图谱强；主会话上下文策略空白，没有账本</td><td><span class="v ok">强</span> 0.6E 换段、七节简报、账本、原文检索</td><td>窗口内外分开，五类持久状态</td></tr>
+<tr><td>派发与目录隔离 ④</td><td><span class="v part">部分</span> 角色是配置很好；转述层多</td><td><span class="v ok">强</span> 原话必填、执行提醒、按需 worktree</td><td>派单接口必填原话和完成标准</td></tr>
+<tr><td>交付物验收 ⑤</td><td><span class="v part">部分</span> 永远换一家模型复核，贵</td><td><span class="v part">部分</span> 机检 + 分档；独立复核默认关</td><td>机检必跑，按风险分档复核</td></tr>
+<tr><td>长期记忆</td><td><span class="v ok">强</span> 双时态图谱、出处、跨 harness</td><td><span class="v part">部分</span> 文件记忆，只在 MiniMax Code 里</td><td>保留 v1</td></tr>
+<tr><td>主动性</td><td><span class="v part">部分</span> 打分 + 预算 + 接受后生效</td><td><span class="v no">缺</span> 开源仓库里基本没有</td><td>差量、熔断、候选池、逐级放权</td></tr>
+<tr><td>评测与安全</td><td><span class="v part">部分</span> Sentinel 拆 trifecta 很好；没有评测计划</td><td><span class="v part">部分</span> 写入前审核、轮次预算；评测在文章里</td><td>注意力成本评分卡 + 影子回放</td></tr>
+</tbody></table></div>
+<div class="mine"><b>推断：</b>v1 和 Bunny 是两个方向的半成品。v1 赢在"记住你、跨工具、安全"，Bunny 赢在"一直在线、不打扰、不假交卷"。v2 的工作主要是把 Bunny 的运行时底座装到 v1 的记忆和安全层上，而不是推倒重来。</div>
+</section>
+
+<section id="learn">
+<h2>3 · 借鉴清单</h2>
+<p>每一条写清从哪来、改了 v2 的哪一块。前五条来自这次的 Bunny 文章和代码，其余来自 Miko 知识海图里之前的阅读。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>借鉴</th><th>出处</th><th>改了哪里</th></tr></thead>
+<tbody>
+<tr><td>Always-On 指状态常驻，不是模型常驻；空闲 0 token</td><td>Bunny 文章 §2</td><td>提案 1</td></tr>
+<tr><td>硬规则写成代码，判断交给模型（约 10% token）</td><td>Bunny 文章；代码里 depth=1、user_words 必填</td><td>提案 1、6</td></tr>
+<tr><td>早压缩不掉分，关掉原文检索才掉分（0.65 → 0.47）</td><td>Bunny 文章 §3.3，MiniMax 自测</td><td>提案 4</td></tr>
+<tr><td>执行模型口头汇报只覆盖 9.4% 的动作</td><td>Bunny 文章引 arXiv:2609.12205</td><td>提案 7</td></tr>
+<tr><td>写入状态前先审核，防止持久注入</td><td>代码解读：v19→v20 迁移</td><td>提案 9</td></tr>
+<tr><td>克制靠结构：主会话不拿重工具；未办结委托单独记账；三层闸门</td><td>123dghas 常驻 Agent（转述 DeepSeek 合成负载实验）</td><td>提案 2、5、6</td></tr>
+<tr><td>主动程度是信任的函数：问答 → 定时 → 事件驱动；人只拿最少待办</td><td>Baseten 内部 agent</td><td>提案 8</td></tr>
+<tr><td>小模型门禁胜过 LLM 门禁（AUC 0.738 vs 0.668，快 4–7 倍）</td><td><a href="https://arxiv.org/pdf/2605.30152">TGL</a>，经研究简报</td><td>提案 2</td></tr>
+<tr><td>后台 agent 共享一个注意力预算；记录采纳 / 忽略 / 撤销</td><td><a href="https://tianpan.co/blog/2026/05/13/background-agents-notification-budget-attention-economy">Tian Pan</a>（博客观点）；研究简报</td><td>提案 3</td></tr>
+<tr><td>只有真正并行、信息超出一个上下文的事才值得拆多 agent</td><td>Anthropic 多智能体研究系统；多智能体为何输给单 agent</td><td>提案 6</td></tr>
+<tr><td>强模型当 lead，把简单子任务连同书面说明交给便宜模型</td><td>Collaboration beats routing；MiniMax 技术报告 §4.4</td><td>提案 6</td></tr>
+<tr><td>白天随手记，夜里整理；改行为的改动先写成提案等人审</td><td><a href="https://arxiv.org/abs/2504.13171">Sleep-time compute</a>；讲透 Agent Memory；我的记忆深度调研</td><td>提案 5、8</td></tr>
+<tr><td>失败先写成行为准则，再改 harness</td><td>RHE（作者自测）</td><td>提案 9</td></tr>
+<tr><td>分级放权要有退路：影子模式、回滚率上升就退回</td><td>评测与安全岛 insights（12 月 17 日）</td><td>提案 8、9</td></tr>
+<tr><td>用户批准不等于安全批准；盯任务停滞这类漂移信号</td><td>OpenAI 目标漂移报告</td><td>提案 9</td></tr>
+<tr><td>能放多少权取决于验证成本</td><td>Cyber 是新的算力（投资人观点）</td><td>提案 7</td></tr>
+<tr><td>品味只有说得出理由的部分能交出去，要回写和清理</td><td>品味是一个系统</td><td>提案 5（技能库）</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="proposals">
+<h2>4 · 九个改进提案</h2>
+<p>每个提案给 2–3 个选项，红框是推荐。</p>
+
+<h3 id="p1">提案 1 · 持久事件底座（补薄弱点 ①）</h3>
+<div class="opt">
+<div><b>A · 进程内回调</b>v1 的隐含做法。简单，但重启会丢、并发回报会反复唤醒、和你的输入抢锁。</div>
+<div class="pick"><b>B · Inbox 表 + 租约（推荐）</b>Bunny 的做法：去重键、按序租约认领、幂等派单。再补一条：合批状态也落库，不像 Bunny 那样只放内存。</div>
+<div><b>C · 外部工作流引擎</b>Temporal 或消息队列。最稳，但对一个人用的系统太重；等到上云、多设备时再考虑把 B 迁上去。</div>
+</div>
+<figure><div class="fr"><svg class="d" viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="提案 1：持久事件底座。所有来源写入 Inbox 表，零模型门禁和调度器决定何时唤醒 Chief">
+<defs><marker id="p1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#5e5d59"/></marker></defs>
+<text x="20" y="26" class="h">提案 1 · 持久事件底座（推荐 B）</text>
+<text x="20" y="46" class="s">一切先落库，再决定要不要叫醒模型；平时 0 token</text>
+<rect x="20" y="64" width="128" height="236" rx="12" class="zone"/><text x="32" y="86" class="t">来源</text>
+<text x="32" y="112" class="s">你的消息（任意端）</text><text x="32" y="136" class="s">定时 / 提醒</text><text x="32" y="160" class="s">任务回报</text><text x="32" y="184" class="s">Webhook：CI、告警</text><text x="32" y="208" class="s">邮件 / 日历变化</text><text x="32" y="232" class="s">外部 agent 的点子</text><text x="32" y="256" class="s">记忆到期事件</text><text x="32" y="280" class="xs">各自只做"转成事件"</text>
+<path d="M148 180 H170" class="ln" marker-end="url(#p1a)"/>
+<rect x="174" y="64" width="170" height="236" rx="12" class="bl"/><text x="186" y="88" class="t">Inbox 表</text>
+<text x="186" y="112" class="mono">event_id  dedupe_key</text><text x="186" y="130" class="mono">source    priority</text><text x="186" y="148" class="mono">scope     matter_id</text><text x="186" y="166" class="mono">status    lease_until</text><text x="186" y="184" class="mono">not_before batch_key</text>
+<text x="186" y="212" class="s">幂等写入、按序租约认领</text><text x="186" y="232" class="s">合批状态也落库</text><text x="186" y="252" class="s">（补 Bunny 的内存缺口）</text><text x="186" y="276" class="xs">重启重放不漏、不重派</text>
+<path d="M344 180 H366" class="ln" marker-end="url(#p1a)"/>
+<rect x="370" y="64" width="170" height="236" rx="12" class="k"/><text x="382" y="88" class="t">零模型门禁</text>
+<text x="382" y="114" class="s">· 去重、是否已报过</text><text x="382" y="136" class="s">· 主会话忙 / 在压缩 → 挂起</text><text x="382" y="158" class="s">· 有没有实质变化（差量）</text><text x="382" y="180" class="s">· 额度低于阈值 → 熔断</text><text x="382" y="202" class="s">· 勿扰时段 / 速率上限</text><text x="382" y="224" class="s">· 来源可信度</text>
+<text x="382" y="256" class="xs">不过门禁：静默丢弃或延后，</text><text x="382" y="272" class="xs">只记一条日志</text>
+<path d="M540 180 H562" class="ln" marker-end="url(#p1a)"/>
+<rect x="566" y="64" width="174" height="236" rx="12" class="b"/><text x="578" y="88" class="t">调度器</text>
+<text x="578" y="114" class="s">你的话：立即，可抢占</text><text x="578" y="136" class="s">机器事件：排队</text><text x="578" y="158" class="s">密集回报：2 秒合批</text><text x="578" y="180" class="s">每分钟唤醒上限</text><text x="578" y="202" class="s">你在打字：顺延合并</text>
+<rect x="578" y="222" width="150" height="62" rx="9" class="dk"/><text x="590" y="246" class="wt t">唤醒 Chief 一轮</text><text x="590" y="266" class="wt xs" style="fill:#d9d5c8">带唤醒原因</text>
+</svg>
+</div><figcaption>图 2 · 推荐方案的事件路径。门禁里的每一项都是代码判断，不花 token。</figcaption></figure>
+
+<h3 id="p2">提案 2 · 三级门禁</h3>
+<div class="opt">
+<div><b>A · 每个事件都问大模型</b>最灵活，最贵；研究简报里 LLM 当触发器 AUC 接近随机。</div>
+<div class="pick"><b>B · 规则 → 小模型 → 大模型（推荐）</b>规则先挡掉大部分（去重、忙闲、差量、额度、勿扰）；小模型只判断"要不要管、时机对不对"；大模型只处理真正需要判断的。记录每一级的分数和阈值，以后才能算"说了比不说好多少"。</div>
+<div><b>C · 只用规则</b>起步最快，但学不会"什么时候该说"。可以当 B 的第一阶段。</div>
+</div>
+<figure><div class="fr"><svg class="d" viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="提案 2：三级门禁漏斗，规则、小模型、大模型，最后过注意力预算">
+<defs><marker id="p2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#5e5d59"/></marker></defs>
+<text x="20" y="26" class="h">提案 2 · 三级门禁 + 注意力预算（推荐 B）</text>
+<text x="20" y="46" class="s">越往下越贵、越少；漏斗宽度只是示意，不是实测比例</text>
+<path d="M40 64 H720 L660 120 H100 Z" class="p"/>
+<text x="290" y="90" class="t">第 0 级 · 确定性规则（0 token）</text><text x="230" y="110" class="s">去重、忙闲、差量、额度、勿扰、来源可信度</text>
+<path d="M100 128 H660 L600 184 H160 Z" class="bl"/>
+<text x="268" y="154" class="t">第 1 级 · 小模型打分（毫秒级）</text><text x="230" y="174" class="s">要不要管？时机对不对？记录分数和阈值</text>
+<path d="M160 192 H600 L540 248 H220 Z" class="k"/>
+<text x="272" y="218" class="t">第 2 级 · 大模型（Chief）</text><text x="250" y="238" class="s">管什么、怎么说、派给谁</text>
+<rect x="260" y="256" width="240" height="34" rx="8" class="dk"/><text x="284" y="278" class="wt t">注意力预算 → Outbox</text>
+<text x="530" y="262" class="xs">来源：研究简报（TGL 小模型门禁）</text><text x="530" y="276" class="xs">123dghas 三层闸门</text><text x="530" y="290" class="xs">Bunny 零模型门禁</text>
+</svg>
+</div><figcaption>图 3 · 门禁漏斗。第 1 级的小模型在没有标注数据之前可以先用启发式打分代替。</figcaption></figure>
+
+<h3 id="p3">提案 3 · 单一出口 Outbox（补薄弱点 ②）</h3>
+<div class="opt">
+<div><b>A · 每个 agent 自己发通知</b>v1 的 swarm 角色默认如此；每个 agent 只看得到自己的量，没法守总预算。</div>
+<div class="pick"><b>B · 中央 Outbox + 三级 + 每日预算（推荐）</b>Chief 只能写一条带等级的记录，投递由代码决定；L2 超额自动降为 L1 攒进简报。</div>
+<div><b>C · 中央 Outbox + 学出来的阈值</b>按你的采纳和撤销自适应调阈值（研究简报：自适应阈值把采纳率从 0.39 提到 0.68）。等 B 攒够反馈数据再上。</div>
+</div>
+<figure><div class="fr"><svg class="d" viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="提案 3：单一出口 Outbox，三个打扰等级、每日预算和跨端游标">
+<defs><marker id="p3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#5e5d59"/></marker></defs>
+<text x="20" y="26" class="h">提案 3 · 单一出口 Outbox（推荐 B）</text>
+<text x="20" y="46" class="s">Chief 不能直接发消息，只能往 Outbox 写一条带等级的记录；投递由代码决定</text>
+<rect x="20" y="64" width="150" height="190" rx="12" class="dk"/><text x="34" y="90" class="wt t">Chief 写入</text><text x="34" y="114" class="wt xs" style="fill:#d9d5c8">level 字段（必填）</text><text x="34" y="134" class="wt xs" style="fill:#d9d5c8">reason 为什么现在说</text><text x="34" y="154" class="wt xs" style="fill:#d9d5c8">matter_id / 交付物</text><text x="34" y="174" class="wt xs" style="fill:#d9d5c8">expires_at</text><text x="34" y="204" class="wt xs" style="fill:#d9d5c8">代码校验：L2 必须</text><text x="34" y="222" class="wt xs" style="fill:#d9d5c8">是拍板 / 高危 / 交付</text>
+<path d="M170 159 H196" class="ln" marker-end="url(#p3a)"/>
+<rect x="200" y="64" width="250" height="56" rx="10" class="p"/><text x="212" y="86" class="t">L0 静默</text><text x="212" y="106" class="s">内部等待、返工、合批：只记日志</text>
+<rect x="200" y="130" width="250" height="56" rx="10" class="b"/><text x="212" y="152" class="t">L1 知悉</text><text x="212" y="172" class="s">进展、简报：进 Today / 晨报，不推送</text>
+<rect x="200" y="196" width="250" height="58" rx="10" class="k"/><text x="212" y="218" class="t">L2 打断</text><text x="212" y="238" class="s">要你拍板、高危审批、验收后的交付</text>
+<path d="M450 225 H476" class="ln" marker-end="url(#p3a)"/>
+<rect x="480" y="64" width="260" height="190" rx="12" class="b"/><text x="492" y="88" class="t">投递器（代码）</text>
+<text x="492" y="112" class="s">每日 L2 上限（先 3–5 条）</text><text x="492" y="132" class="s">超额降为 L1，攒进下一次简报</text><text x="492" y="152" class="s">等自然断点：会后、提交后</text><text x="492" y="172" class="s">≤450 字，结论和交付物先行</text><text x="492" y="192" class="s">记录 采纳 / 忽略 / 撤销</text>
+<text x="492" y="222" class="t">跨端游标</text><text x="492" y="242" class="s">任一端处理完，其他端自动收起</text>
+<rect x="20" y="272" width="720" height="44" rx="10" class="p"/><text x="34" y="290" class="xs">来源：Bunny 三级门控（文章）+ 代码里的静默轮；研究简报的"一个投递点"和"每天 3–5 条"（博客观点）；</text><text x="34" y="306" class="xs">人机交互岛"后台 agent 共享一个注意力预算"</text>
+</svg>
+</div><figcaption>图 4 · 出口三级。Bunny 代码里只有"静默"是真机制，L1/L2 在 v2 里要做成必填字段，由代码校验。</figcaption></figure>
+
+<h3 id="p4">提案 4 · 主会话的上下文策略（补薄弱点 ③）</h3>
+<div class="opt">
+<div><b>A · 满窗再同步摘要</b>多数 harness 的默认。界面卡几十秒，单次摘要会丢大量附带约束（Bunny 引 ConPact：丢 83%）。</div>
+<div class="pick"><b>B · 0.6E 后台软线 + 0.95 硬线 + 原文检索（推荐）</b>段内前缀固定以命中缓存；换段后能按消息拉回原文。Bunny 自测：从 60% 拖到 95% 分数不变，主请求省 28%。</div>
+<div><b>C · 不压缩，只靠检索</b>窗口越来越大时诱人，但每轮重读旧历史的钱一直在涨。</div>
+</div>
+<div class="mine"><b>具体参数建议（推断，按 Bunny 代码起步）：</b>E = 窗口 − min(最大输出, 窗口/4)；S = 0.6E；重建预算 B = min(0.2S, 25k)，其中最近完整轮次和你的原话合计不低于 40%；换段 20 次后跑一次约束保持率测试再调。</div>
+
+<h3 id="p5">提案 5 · 窗口外的持久状态（补薄弱点 ⑥）</h3>
+<div class="opt">
+<div><b>A · 全部进记忆图谱</b>v1 的思路。图谱擅长"事实和关系"，不擅长"这件事现在进行到哪、你上周说过别再碰那个目录"。</div>
+<div class="pick"><b>B · 五类分开存（推荐）</b>事项简报、工作状态账本（含未办结委托）、原文归档、长期记忆图谱、技能库。每类有自己的写入规则和注入预算。</div>
+<div><b>C · 一个大笔记文件</b>最简单，几周后就会互相覆盖、串台。</div>
+</div>
+<figure><div class="fr"><svg class="d" viewBox="0 0 760 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="提案 4 和 5：左边是 Chief 主会话窗口的四层，右边是窗口外的五类持久状态">
+<defs><marker id="p4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#5e5d59"/></marker></defs>
+<text x="20" y="26" class="h">提案 4 + 5 · 窗口内只放"现在"，窗口外存"真相"</text>
+<text x="20" y="46" class="s">主会话一条跨月延续；换段在后台做，压完仍能查回原话</text>
+<rect x="20" y="62" width="300" height="340" rx="12" class="zone"/>
+<text x="34" y="86" class="t">Chief 窗口（每段）</text>
+<rect x="34" y="98" width="272" height="56" rx="9" class="p"/><text x="46" y="120" class="t">① 系统提示 + 工具目录</text><text x="46" y="140" class="s">+ 记忆索引（只放目录，按需取）</text>
+<rect x="34" y="162" width="272" height="68" rx="9" class="k"/><text x="46" y="184" class="t">② 段首交接头（固定）</text><text x="46" y="204" class="s">检查点 + 账本 + 在办事项 + 原话</text><text x="46" y="222" class="xs">①② 段内不变 → 命中提示词缓存</text>
+<rect x="34" y="238" width="272" height="56" rx="9" class="b"/><text x="46" y="260" class="t">③ 最近完整轮次</text><text x="46" y="280" class="s">刚查到的路径、刚做的决定不丢</text>
+<rect x="34" y="302" width="272" height="44" rx="9" class="b"/><text x="46" y="329" class="t">④ 本轮输入 + 状态差量</text>
+<text x="34" y="368" class="s">0.6E 软线：后台写检查点，下一轮换段</text>
+<text x="34" y="388" class="s">0.95 硬线：照发不卡，超上限才短暂等</text>
+<path d="M320 230 H352" class="ln" marker-end="url(#p4a)"/><path d="M352 250 H320" class="ln" marker-end="url(#p4a)"/>
+<text x="326" y="222" class="xs">写</text><text x="326" y="268" class="xs">取</text>
+<rect x="356" y="62" width="384" height="340" rx="12" class="bl"/>
+<text x="370" y="86" class="t">窗口外的持久状态</text>
+<rect x="370" y="98" width="356" height="52" rx="9" class="b"/><text x="382" y="119" class="t">事项简报（每事项一页，七节）</text><text x="382" y="139" class="s">最新进展 · 推进建议 · 约定 · 已定 · 进展 · 待定 · 下一步</text>
+<rect x="370" y="158" width="356" height="52" rx="9" class="k"/><text x="382" y="179" class="t">工作状态账本</text><text x="382" y="199" class="s">纠正 · 硬约束 · 待答问题 · 未办结委托（承诺）</text>
+<rect x="370" y="218" width="356" height="52" rx="9" class="b"/><text x="382" y="239" class="t">原文归档 + 检索</text><text x="382" y="259" class="s">全部对话永久保留；稀有词预检，拉前后几轮原文</text>
+<rect x="370" y="278" width="356" height="52" rx="9" class="b"/><text x="382" y="299" class="t">长期记忆图谱（v1 保留）</text><text x="382" y="319" class="s">双时态事实，每条有出处：原话 / 确认 / 推断</text>
+<rect x="370" y="338" width="356" height="52" rx="9" class="g"/><text x="382" y="359" class="t">技能与例程库</text><text x="382" y="379" class="s">SKILL.md、定时例程；你确认后才生效</text>
+</svg>
+</div><figcaption>图 5 · 提案 4 和 5 合起来：窗口里只放"现在"，窗口外存"真相"。</figcaption></figure>
+<ul>
+<li><b>账本比 Bunny 多一类"承诺"。</b>123dghas 那篇强调"三天没动静的安静待办最容易被压缩掉"，所以未办结的委托单独记，沉默和超时本身就是 Inbox 里的触发事件。</li>
+<li><b>账本按事项隔离。</b>Bunny 代码里账本基本是全局的，文章说按事项隔离；v2 采用文章的说法，防止不同项目的规矩串台（文章自测：5 件事塞进同一窗口时串台多丢 2 道题）。</li>
+<li><b>每条记忆写清出处：</b>你的原话、你确认过、还是推断。v1 已有这条原则，Bunny 的记忆也这么做，保留。</li>
+</ul>
+
+<h3 id="p6">提案 6 · 派单拓扑（补薄弱点 ④）</h3>
+<figure><div class="fr"><svg class="d" viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="提案 6：三种派单拓扑对比，推荐 C：Chief 只派一层，任务内部可以自己开子 agent">
+<defs><marker id="p5a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#5e5d59"/></marker></defs>
+<text x="20" y="26" class="h">提案 6 · 派单拓扑</text>
+<!-- A -->
+<rect x="20" y="44" width="230" height="270" rx="12" class="b"/>
+<text x="34" y="68" class="t">A · 硬锁一层（Bunny）</text>
+<rect x="85" y="84" width="100" height="36" rx="8" class="dk"/><text x="108" y="107" class="wt t">Chief</text>
+<rect x="34" y="160" width="58" height="34" rx="7" class="p"/><text x="44" y="182" class="s">任务</text>
+<rect x="106" y="160" width="58" height="34" rx="7" class="p"/><text x="116" y="182" class="s">任务</text>
+<rect x="178" y="160" width="58" height="34" rx="7" class="p"/><text x="188" y="182" class="s">任务</text>
+<path d="M120 120 L63 156" class="ln" marker-end="url(#p5a)"/><path d="M135 120 V156" class="ln" marker-end="url(#p5a)"/><path d="M150 120 L207 156" class="ln" marker-end="url(#p5a)"/>
+<text x="34" y="224" class="s">+ 原话直达，不转述</text><text x="34" y="244" class="s">+ 简单、好审计</text><text x="34" y="264" class="s">- 大项目要靠 Chief 拆</text><text x="34" y="284" class="s">- 任务内不能再分工</text>
+<!-- B -->
+<rect x="265" y="44" width="230" height="270" rx="12" class="b"/>
+<text x="279" y="68" class="t">B · 多层（v1 的 swarm）</text>
+<rect x="330" y="84" width="100" height="36" rx="8" class="dk"/><text x="353" y="107" class="wt t">Twin</text>
+<rect x="330" y="140" width="100" height="32" rx="7" class="bl"/><text x="352" y="161" class="s">Planner</text>
+<rect x="282" y="196" width="58" height="30" rx="7" class="p"/><text x="292" y="216" class="xs">角色</text>
+<rect x="351" y="196" width="58" height="30" rx="7" class="p"/><text x="361" y="216" class="xs">角色</text>
+<rect x="420" y="196" width="58" height="30" rx="7" class="p"/><text x="430" y="216" class="xs">角色</text>
+<path d="M380 120 V136" class="ln" marker-end="url(#p5a)"/><path d="M365 172 L314 192" class="ln" marker-end="url(#p5a)"/><path d="M380 172 V192" class="ln" marker-end="url(#p5a)"/><path d="M395 172 L446 192" class="ln" marker-end="url(#p5a)"/>
+<text x="279" y="248" class="s">+ 大项目天然分工</text><text x="279" y="268" class="s">- 每多一层转述丢一次细节</text><text x="279" y="288" class="s">- 状态散在多层，难验收</text>
+<!-- C -->
+<rect x="510" y="44" width="230" height="270" rx="12" class="k" stroke-width="2.4"/>
+<text x="524" y="68" class="t">C · 一层派单 + 任务内自治</text>
+<rect x="575" y="84" width="100" height="36" rx="8" class="dk"/><text x="598" y="107" class="wt t">Chief</text>
+<rect x="526" y="150" width="96" height="76" rx="8" class="b"/><text x="536" y="170" class="s">任务（大）</text>
+<rect x="534" y="182" width="36" height="20" rx="4" class="p"/><rect x="578" y="182" width="36" height="20" rx="4" class="p"/><text x="536" y="220" class="xs">内部子 agent</text>
+<rect x="636" y="150" width="90" height="36" rx="7" class="p"/><text x="648" y="173" class="s">任务（小）</text>
+<path d="M610 120 L578 146" class="ln" marker-end="url(#p5a)"/><path d="M640 120 L676 146" class="ln" marker-end="url(#p5a)"/>
+<text x="524" y="248" class="s">+ Chief 只看一层、一份回报</text><text x="524" y="268" class="s">+ 原话和完成标准直达</text><text x="524" y="288" class="s">+ 大任务内部仍可分工</text>
+<text x="524" y="306" class="xs c">推荐。Bunny 代码里其实也是这样</text>
+</svg>
+</div><figcaption>图 6 · 三种拓扑。推荐 C。</figcaption></figure>
+<div class="mine"><b>为什么不是 A：</b>Miko 的项目（动漫、Michi &amp; Koko、Miko OS 开发）有的确实需要研究 → 方案 → 实现的多角色流水线。<b>为什么不是 B：</b>每多一层转述丢一次细节（Bunny 引 CooperBench：多跳协作成功率反降 30%），而且状态散在多层没法验收。C 的规则：Chief 只认任务这一层；任务内部怎么分工是任务自己的事，但只回一份报告，你的原话由代码直接注入每一层的第一条消息。</div>
+<ul>
+<li><b>派单接口必填：</b>标题、内容、你的原话、完成标准（可带机检）。缺一项代码直接拒绝。</li>
+<li><b>模型分工：</b>Chief 用最强模型的均衡推理档（Bunny 自测比极限档省 43.1% token、分数不掉）；执行层按任务选便宜或强的模型，由一个决策规则或小模型来选。</li>
+<li><b>目录隔离：</b>默认直连真实目录，只有两个任务要改同一模块时才开 worktree（Bunny 的线上观察：同仓同时写冲突极少）。</li>
+</ul>
+
+<h3 id="p7">提案 7 · 验收漏斗（补薄弱点 ⑤）</h3>
+<div class="opt">
+<div><b>A · 信任务的自述</b>9.4% 的覆盖率说明不行。</div>
+<div class="pick"><b>B · 机检 → 按事实分档 → 对照原话或独立复核（推荐）</b>机检和分档都是代码；只有重的、外发的、不可撤回的才起独立复核。</div>
+<div><b>C · 每单都起重型复核</b>v1 的做法。Bunny 自测吃掉全系统 41% 算力；强制"必挑一错"还会把对的改坏（8 道改坏 7 道）。</div>
+</div>
+<figure><div class="fr"><svg class="d" viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="提案 7：验收漏斗，机检、按事实分档、对照原话或独立复核，不过就静默返工">
+<defs><marker id="p6a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#5e5d59"/></marker><marker id="p6c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#d97757"/></marker></defs>
+<text x="20" y="26" class="h">提案 7 · "跑完"不等于"合格"（推荐 B）</text>
+<text x="20" y="46" class="s">执行模型口头汇报只覆盖实际动作的 9.4%（文章引的研究）；所以不信汇报，信磁盘和测试</text>
+<rect x="20" y="66" width="132" height="120" rx="10" class="dk"/><text x="32" y="90" class="wt t">任务交卷</text><text x="32" y="112" class="wt xs" style="fill:#d9d5c8">交付物清单</text><text x="32" y="130" class="wt xs" style="fill:#d9d5c8">完成标准逐条</text><text x="32" y="148" class="wt xs" style="fill:#d9d5c8">自评（只作参考）</text>
+<path d="M152 126 H170" class="ln" marker-end="url(#p6a)"/>
+<rect x="174" y="66" width="160" height="120" rx="10" class="k"/><text x="186" y="90" class="t">① 机检（0 token）</text><text x="186" y="112" class="s">文件在不在、关键词</text><text x="186" y="130" class="s">占位符 / TODO 扫描</text><text x="186" y="148" class="s">测试、lint、CI 结果</text><text x="186" y="170" class="xs">派单时就写进 done_when</text>
+<path d="M334 126 H352" class="ln" marker-end="url(#p6a)"/>
+<rect x="356" y="66" width="150" height="120" rx="10" class="b"/><text x="368" y="90" class="t">② 按事实分档</text><text x="368" y="112" class="s">文件数、字节数、</text><text x="368" y="130" class="s">是否外发、可否撤回</text><text x="368" y="152" class="xs">代码算，不让模型定</text>
+<path d="M506 100 H528" class="ln" marker-end="url(#p6a)"/><path d="M506 152 H528" class="ln" marker-end="url(#p6a)"/>
+<rect x="532" y="66" width="208" height="62" rx="10" class="b"/><text x="544" y="88" class="t">轻 / 标准：Chief 验</text><text x="544" y="108" class="s">对照你的原话看实物</text>
+<rect x="532" y="136" width="208" height="62" rx="10" class="bl"/><text x="544" y="158" class="t">重 / 外发：独立复核</text><text x="544" y="178" class="s">只读、不看过程、换一家模型</text>
+<rect x="356" y="220" width="180" height="62" rx="10" class="g"/><text x="368" y="242" class="t">通过 → L2 交付</text><text x="368" y="262" class="s">证据附在交付卡上</text>
+<rect x="560" y="220" width="180" height="62" rx="10" class="k"/><text x="572" y="242" class="t">不过 → 静默返工</text><text x="572" y="262" class="s">最多 2 次，再不过才找你</text>
+<path d="M600 198 Q560 210 470 216" class="ln" marker-end="url(#p6a)"/>
+<path d="M660 198 V216" class="lc" marker-end="url(#p6c)"/>
+<path d="M650 282 V306 H86 V190" class="lc" marker-end="url(#p6c)"/><text x="230" y="300" class="xs c">退回原任务返工，不打扰你</text>
+</svg>
+</div><figcaption>图 7 · 验收漏斗。返工次数上限是建议值。</figcaption></figure>
+
+<h3 id="p8">提案 8 · 克制的主动性</h3>
+<div class="opt">
+<div><b>A · 定时弹窗</b>最容易做，也最容易被你关掉通知。</div>
+<div class="pick"><b>B · 只做一头一尾，按信任放权（推荐）</b>一头：简报先过差量和额度门禁，只进 L1；派单前问清边界。一尾：空闲时把重复流程做成技能草案，随简报附确认卡。主动权按动作类型逐级放开。</div>
+<div><b>C · 全自动执行</b>只适合你明确授权过的、可撤回的动作类型。</div>
+</div>
+<figure><div class="fr"><svg class="d" viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="提案 8：克制的主动性。简报先过差量和额度门禁；空闲时把重复流程做成技能草案，随简报附确认卡；主动权按动作类型逐级放开">
+<defs><marker id="p7a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#5e5d59"/></marker></defs>
+<text x="20" y="26" class="h">提案 8 · 克制的主动性（推荐 B）</text>
+<text x="20" y="46" class="s">有用的主动 &gt; 不打扰 &gt;&gt;&gt; 吵闹的主动（Bunny 原文的排序）</text>
+<rect x="20" y="62" width="350" height="150" rx="12" class="b"/>
+<text x="34" y="86" class="t">一头：简报</text>
+<rect x="34" y="98" width="96" height="44" rx="8" class="p"/><text x="44" y="125" class="s">定时 / 回访</text>
+<path d="M130 120 H146" class="ln" marker-end="url(#p7a)"/>
+<rect x="150" y="98" width="96" height="44" rx="8" class="k"/><text x="160" y="117" class="s">差量校验</text><text x="160" y="134" class="xs">没进展 → 停</text>
+<path d="M246 120 H262" class="ln" marker-end="url(#p7a)"/>
+<rect x="266" y="98" width="92" height="44" rx="8" class="k"/><text x="276" y="117" class="s">额度熔断</text><text x="276" y="134" class="xs">余量低 → 停</text>
+<text x="34" y="172" class="s">过了才调模型写简报，只进 L1（Today / 晨报）</text>
+<text x="34" y="194" class="s">派单前：猜错会改变交付物时才问，一次问完</text>
+<rect x="390" y="62" width="350" height="150" rx="12" class="b"/>
+<text x="404" y="86" class="t">一尾：沉淀</text>
+<rect x="404" y="98" width="100" height="44" rx="8" class="p"/><text x="414" y="117" class="s">空闲扫描</text><text x="414" y="134" class="xs">同一流程 ≥2 次</text>
+<path d="M504 120 H520" class="ln" marker-end="url(#p7a)"/>
+<rect x="524" y="98" width="96" height="44" rx="8" class="g"/><text x="534" y="117" class="s">技能草案</text><text x="534" y="134" class="xs">进候选池</text>
+<path d="M620 120 H636" class="ln" marker-end="url(#p7a)"/>
+<rect x="640" y="98" width="88" height="44" rx="8" class="b"/><text x="650" y="117" class="s">随简报</text><text x="650" y="134" class="xs">附确认卡</text>
+<text x="404" y="172" class="s">确认 → 生效；暂不需要 → 长冷却；</text><text x="404" y="194" class="s">以后别提 → 永久屏蔽（都记在账本里）</text>
+<rect x="20" y="226" width="720" height="98" rx="12" class="p"/>
+<text x="34" y="250" class="t">主动权按动作类型、按信任逐级放开（Baseten 的三级 + 研究简报的权限账本）</text>
+<rect x="34" y="262" width="160" height="48" rx="8" class="b"/><text x="46" y="282" class="t">1 · 问了才答</text><text x="46" y="300" class="xs">新动作类型默认在这</text>
+<path d="M194 286 H216" class="ln" marker-end="url(#p7a)"/>
+<rect x="220" y="262" width="160" height="48" rx="8" class="b"/><text x="232" y="282" class="t">2 · 定时例程</text><text x="232" y="300" class="xs">你点头后开</text>
+<path d="M380 286 H402" class="ln" marker-end="url(#p7a)"/>
+<rect x="406" y="262" width="160" height="48" rx="8" class="k"/><text x="418" y="282" class="t">3 · 事件驱动</text><text x="418" y="300" class="xs">采纳率够高才升</text>
+<text x="584" y="282" class="xs">升级只能来自你的明确同意；</text><text x="584" y="298" class="xs">撤销率上升就自动降回</text>
+</svg>
+</div><figcaption>图 8 · 克制的主动性。Bunny 文章描述了这些，开源代码里还没有；v2 把它写成代码而不是提示词。</figcaption></figure>
+
+<h3 id="p9">提案 9 · 评测与安全</h3>
+<ul>
+<li><b>注意力成本评分卡：</b>按 Bunny 的四种成本（错误、注意力、等待、失控）记分，外加"每单位注意力办成的事"（123dghas）。每次改动在影子回放集上跑，任何一张卡退步就不合入。</li>
+<li><b>沉默对照组：</b>随机留一小部分 L2 不发，比较"说了"和"没说"的结果（研究简报的建议）。没有这个，就永远不知道主动性有没有真的帮到你。</li>
+<li><b>写入前审核：</b>任何要写进账本、简报、记忆、技能的模型文本先过审核，因为它们会被反复注入。来自外部内容的事实标为未核实，不进偏好层。</li>
+<li><b>失败先写准则：</b>回放里发现的失败先写成与实现无关的行为准则，再改代码或提示词（RHE）。</li>
+<li><b>Sentinel 保留：</b>v1 把"读不可信内容"和"能外发"拆进不同进程，比 Bunny 只写在提示词里的红线更硬，v2 原样保留。</li>
+</ul>
+</section>
+
+<section id="v2">
+<h2>5 · v2 总图</h2>
+<figure><div class="fr"><svg class="d" viewBox="0 0 760 680" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="v2 总图：入口写入 Inbox，零模型门禁和调度器唤醒 Chief，Chief 只派一层任务并经 Outbox 分级投递；窗口外持久状态层和后台循环在下方">
+<defs><marker id="v2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#5e5d59"/></marker><marker id="v2c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#d97757"/></marker></defs>
+<text x="20" y="26" class="h">Miko 主动管家 v2 总图</text>
+<text x="20" y="46" class="s">事件流从左到右；Chief 只做判断，重活派出去；所有对你说的话只走 Outbox 一个口</text>
+<!-- inputs -->
+<rect x="20" y="64" width="112" height="250" rx="12" class="zone"/><text x="32" y="86" class="t">入口</text>
+<rect x="30" y="96" width="92" height="34" rx="7" class="b"/><text x="40" y="118" class="s">Discord</text>
+<rect x="30" y="136" width="92" height="34" rx="7" class="b"/><text x="40" y="158" class="s">Miko App</text>
+<rect x="30" y="176" width="92" height="34" rx="7" class="b"/><text x="40" y="198" class="s">定时 / 到期</text>
+<rect x="30" y="216" width="92" height="34" rx="7" class="b"/><text x="40" y="238" class="s">Webhook</text>
+<rect x="30" y="256" width="92" height="44" rx="7" class="b"/><text x="40" y="276" class="s">外部 agent</text><text x="40" y="292" class="xs">Duet / Dots</text>
+<path d="M132 150 H150" class="ln" marker-end="url(#v2a)"/>
+<!-- event row -->
+<rect x="154" y="80" width="112" height="96" rx="10" class="bl"/><text x="166" y="104" class="t">Inbox</text><text x="166" y="124" class="xs">持久、幂等</text><text x="166" y="140" class="xs">租约认领</text><text x="166" y="156" class="xs">合批状态落库</text>
+<path d="M266 128 H282" class="ln" marker-end="url(#v2a)"/>
+<rect x="286" y="80" width="112" height="96" rx="10" class="k"/><text x="298" y="104" class="t">三级门禁</text><text x="298" y="124" class="xs">规则（0 token）</text><text x="298" y="140" class="xs">小模型打分</text><text x="298" y="156" class="xs">差量 · 额度熔断</text>
+<path d="M398 128 H414" class="ln" marker-end="url(#v2a)"/>
+<rect x="418" y="80" width="104" height="96" rx="10" class="b"/><text x="430" y="104" class="t">调度器</text><text x="430" y="124" class="xs">你优先可抢占</text><text x="430" y="140" class="xs">机器排队合批</text><text x="430" y="156" class="xs">忙时不打断</text>
+<!-- chief -->
+<rect x="286" y="200" width="236" height="110" rx="12" class="dk"/>
+<text x="300" y="226" class="wt h">Chief（你的分身）</text>
+<text x="300" y="248" class="wt xs" style="fill:#d9d5c8">唯一主会话，跨月不新建</text>
+<text x="300" y="266" class="wt xs" style="fill:#d9d5c8">只有轻工具：派单、问你、记账、查原文</text>
+<text x="300" y="284" class="wt xs" style="fill:#d9d5c8">0.6E 后台换段 · 约占全链路 10% token</text>
+<text x="300" y="300" class="wt xs" style="fill:#d9d5c8">最强模型，均衡推理档</text>
+<path d="M470 176 V196" class="ln" marker-end="url(#v2a)"/>
+<!-- outbox -->
+<rect x="548" y="80" width="96" height="230" rx="10" class="k"/><text x="560" y="104" class="t">Outbox</text><text x="560" y="128" class="xs">L0 静默</text><text x="560" y="146" class="xs">L1 知悉</text><text x="560" y="164" class="xs">L2 打断</text><text x="560" y="192" class="xs">每日预算</text><text x="560" y="210" class="xs">等断点</text><text x="560" y="228" class="xs">≤450 字</text><text x="560" y="246" class="xs">跨端游标</text><text x="560" y="276" class="xs">反馈：采纳/</text><text x="560" y="292" class="xs">忽略/撤销</text>
+<path d="M522 255 H544" class="ln" marker-end="url(#v2a)"/>
+<rect x="664" y="80" width="76" height="230" rx="12" class="zone"/><text x="674" y="102" class="t">给你</text>
+<rect x="670" y="112" width="64" height="40" rx="7" class="b"/><text x="678" y="137" class="xs">Today</text>
+<rect x="670" y="160" width="64" height="40" rx="7" class="b"/><text x="678" y="185" class="xs">晨报</text>
+<rect x="670" y="208" width="64" height="40" rx="7" class="k"/><text x="678" y="233" class="xs">推送</text>
+<rect x="670" y="256" width="64" height="40" rx="7" class="b"/><text x="678" y="281" class="xs">审批卡</text>
+<path d="M644 195 H660" class="ln" marker-end="url(#v2a)"/>
+<!-- state -->
+<rect x="154" y="336" width="368" height="128" rx="12" class="bl"/>
+<text x="166" y="358" class="t">窗口外持久状态</text>
+<rect x="166" y="368" width="110" height="40" rx="7" class="b"/><text x="174" y="393" class="xs">事项简报（七节）</text>
+<rect x="284" y="368" width="110" height="40" rx="7" class="k"/><text x="292" y="393" class="xs">账本 + 承诺</text>
+<rect x="402" y="368" width="110" height="40" rx="7" class="b"/><text x="410" y="393" class="xs">原文归档 + 检索</text>
+<rect x="166" y="414" width="170" height="40" rx="7" class="b"/><text x="174" y="439" class="xs">记忆图谱（有出处、双时态）</text>
+<rect x="344" y="414" width="168" height="40" rx="7" class="g"/><text x="352" y="439" class="xs">技能 / 例程（确认后生效）</text>
+<path d="M380 310 V332" class="ln" marker-end="url(#v2a)"/><path d="M420 332 V314" class="ln" marker-end="url(#v2a)"/>
+<!-- assignments -->
+<rect x="548" y="336" width="192" height="128" rx="12" class="b"/>
+<text x="560" y="358" class="t">任务池（只派一层）</text>
+<text x="560" y="380" class="xs">首条消息 = 原话 + 完成标准 + 简报</text>
+<text x="560" y="398" class="xs">Claude Code · Codex · Gemini</text>
+<text x="560" y="416" class="xs">本机 Mac / 云沙箱，按需隔离</text>
+<text x="560" y="434" class="xs">内部可开子 agent，只回一份</text>
+<text x="560" y="452" class="xs">等你确认时让出并发位</text>
+<path d="M500 310 V322 H644 V332" class="ln" marker-end="url(#v2a)"/>
+<text x="530" y="338" class="xs">派单</text>
+<!-- acceptance -->
+<rect x="548" y="480" width="192" height="64" rx="12" class="k"/>
+<text x="560" y="502" class="t">验收漏斗</text><text x="560" y="522" class="xs">机检 → 分档 → 原话 / 独立复核</text><text x="560" y="536" class="xs">不过静默返工</text>
+<path d="M644 464 V476" class="ln" marker-end="url(#v2a)"/>
+<path d="M548 512 H142 V166 H150" class="lc" marker-end="url(#v2c)"/><text x="300" y="506" class="xs c">验收结果作为事件回到 Inbox</text>
+<!-- background loops -->
+<rect x="20" y="562" width="720" height="104" rx="12" class="p"/>
+<text x="34" y="584" class="t">后台与护栏（空闲时跑，不占你的注意力）</text>
+<rect x="34" y="596" width="128" height="56" rx="8" class="b"/><text x="44" y="618" class="t">Dreamer</text><text x="44" y="638" class="xs">夜间整理记忆</text>
+<rect x="172" y="596" width="128" height="56" rx="8" class="b"/><text x="182" y="618" class="t">技能挖掘</text><text x="182" y="638" class="xs">重复 ≥2 次 → 草案</text>
+<rect x="310" y="596" width="128" height="56" rx="8" class="b"/><text x="320" y="618" class="t">影子回放</text><text x="320" y="638" class="xs">真实会话回归评测</text>
+<rect x="448" y="596" width="140" height="56" rx="8" class="k"/><text x="458" y="618" class="t">Sentinel</text><text x="458" y="638" class="xs">外发 / 付款 / 删除审批</text>
+<rect x="598" y="596" width="128" height="56" rx="8" class="b"/><text x="608" y="618" class="t">模型网关</text><text x="608" y="638" class="xs">预算、硬限额</text>
+</svg>
+</div><figcaption>图 9 · v2 总图。蓝色是持久存储，红底是代码强制的门，黑色是唯一调模型做判断的地方。</figcaption></figure>
+<div class="scroll"><table class="stack">
+<thead><tr><th>组件</th><th>从哪来</th><th>和 v1 比</th></tr></thead>
+<tbody>
+<tr><td>Inbox、三级门禁、调度器</td><td>Bunny + 研究简报 + 123dghas</td><td>新增，替换 v1 的"触发器总线"</td></tr>
+<tr><td>Chief</td><td>v1 的 Twin</td><td>拿掉重工具，加换段机制和轮次预算</td></tr>
+<tr><td>Outbox</td><td>Bunny + 研究简报</td><td>新增，吸收 v1 Proactive Engine 的预算部分</td></tr>
+<tr><td>窗口外持久状态</td><td>Bunny + v1 记忆平面</td><td>新增简报、账本、原文检索；图谱保留</td></tr>
+<tr><td>任务池</td><td>v1 的 Harness 适配</td><td>一层派单，原话直达</td></tr>
+<tr><td>验收漏斗</td><td>Bunny</td><td>替换"永远换一家模型复核"</td></tr>
+<tr><td>Dreamer、技能挖掘</td><td>v1 + Bunny 文章</td><td>加候选池和冷却</td></tr>
+<tr><td>Sentinel、模型网关</td><td>v1</td><td>不变</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="walk">
+<h2>6 · 用一个晚上走一遍</h2>
+<ol>
+<li><b>21:40</b> 你在 Discord 说"把 Michi 本周的照片剪个短视频，明天给我看"。Inbox 写一条 <code>source=user</code>，调度器立刻开轮。Chief 先回一句"好，明早给你"，然后派单：原话、完成标准（"mp4 存在、时长 30–60 秒、只有 Michi"），一层。</li>
+<li><b>23:10</b> CI 失败的 Webhook 进来。门禁第 0 级发现是你两周没碰的仓库、而且你在勿扰时段，只记日志（L0），明早简报里带一行。</li>
+<li><b>01:30</b> 剪辑任务交卷。机检：文件在、时长 48 秒；分档是"轻"，Chief 抽三帧对照原话，发现有一段是 Koko，静默退回返工。你什么都没看到。</li>
+<li><b>02:05</b> 返工后通过。按等级这是"交付"，本该 L2，但现在是夜里，投递器把它挂到早上 8 点的断点。</li>
+<li><b>03:00</b> Dreamer 整理当天记忆；技能挖掘发现"剪猫猫周记"这周已经手动做了两次，生成一份技能草案放进候选池。</li>
+<li><b>08:00</b> 晨报（L1）：视频卡片在最前；后面一行 CI 失败；最后一张确认卡"要把剪猫猫周记做成每周例程吗？"你点"暂不需要"，它进入长冷却。</li>
+</ol>
+<p class="src">这是设想场景，用来检查各组件怎么配合，不是实测。</p>
+</section>
+
+<section id="plan">
+<h2>7 · 分阶段落地</h2>
+<figure><div class="fr"><svg class="d" viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="v2 分五个阶段落地，每阶段有退出标准">
+<text x="20" y="26" class="h">分阶段落地（每阶段过了退出标准才进下一阶段）</text>
+<text x="20" y="46" class="s">时长取决于你的投入节奏，这里只排先后；退出标准是建议值</text>
+<path d="M40 82 H720" stroke="#d9d5c8" stroke-width="4"/>
+<g>
+<circle cx="80" cy="82" r="14" class="red"/><text x="75" y="87" class="wt t">0</text>
+<rect x="20" y="106" width="130" height="176" rx="10" class="k"/><text x="32" y="128" class="t">事件底座</text><text x="32" y="150" class="xs">Inbox / Outbox 表</text><text x="32" y="166" class="xs">零模型门禁、调度器</text><text x="32" y="182" class="xs">L0/L1/L2 + 预算</text><text x="32" y="210" class="xs c">退出：重启重放</text><text x="32" y="226" class="xs c">0 漏报、0 重复派单</text><text x="32" y="242" class="xs c">空闲时 0 token</text>
+</g>
+<g>
+<circle cx="225" cy="82" r="14" class="red"/><text x="220" y="87" class="wt t">1</text>
+<rect x="165" y="106" width="130" height="176" rx="10" class="b"/><text x="177" y="128" class="t">主会话与状态</text><text x="177" y="150" class="xs">0.6E 后台换段</text><text x="177" y="166" class="xs">七节简报、账本</text><text x="177" y="182" class="xs">原文检索</text><text x="177" y="210" class="xs c">退出：换段 20 次后</text><text x="177" y="226" class="xs c">约束保持率、回忆题</text><text x="177" y="242" class="xs c">分数不低于不压缩</text>
+</g>
+<g>
+<circle cx="370" cy="82" r="14" class="red"/><text x="365" y="87" class="wt t">2</text>
+<rect x="310" y="106" width="130" height="176" rx="10" class="b"/><text x="322" y="128" class="t">派单与验收</text><text x="322" y="150" class="xs">一层派单接口</text><text x="322" y="166" class="xs">done_when 机检</text><text x="322" y="182" class="xs">分档复核</text><text x="322" y="210" class="xs c">退出：假交卷拦截率</text><text x="322" y="226" class="xs c">≥ 九成（自建题集）</text>
+</g>
+<g>
+<circle cx="515" cy="82" r="14" class="red"/><text x="510" y="87" class="wt t">3</text>
+<rect x="455" y="106" width="130" height="176" rx="10" class="b"/><text x="467" y="128" class="t">克制的主动性</text><text x="467" y="150" class="xs">简报差量 + 熔断</text><text x="467" y="166" class="xs">技能草案候选池</text><text x="467" y="182" class="xs">按动作类型放权</text><text x="467" y="210" class="xs c">退出：L2 采纳率</text><text x="467" y="226" class="xs c">高于沉默对照组</text>
+</g>
+<g>
+<circle cx="660" cy="82" r="14" class="red"/><text x="655" y="87" class="wt t">4</text>
+<rect x="600" y="106" width="140" height="176" rx="10" class="b"/><text x="612" y="128" class="t">7×24 与评测</text><text x="612" y="150" class="xs">事件与状态上云</text><text x="612" y="166" class="xs">Mac 关机走云沙箱</text><text x="612" y="182" class="xs">影子回放进 CI</text><text x="612" y="210" class="xs c">退出：Mac 合盖一周</text><text x="612" y="226" class="xs c">告警都被接住</text>
+</g>
+</svg>
+</div><figcaption>图 10 · 五个阶段。和 v1 路线图的关系：v1 的阶段 0（跨 harness 统一记忆）可以和这里的阶段 0 并行，两者不互相依赖。</figcaption></figure>
+<ul>
+<li><b>阶段 0 先做最小的：</b>Discord 一个入口、SQLite 两张表、规则门禁、三级出口。这正好接上 Miko-chief"先从一个 Discord 指挥官开始"的决定。</li>
+<li><b>阶段 1 和 2 之间要先搭评测：</b>从你真实的 Miko-chief 会话里截 20–30 段做影子回放集，否则后面每一步都无法判断是变好还是变坏。</li>
+<li><b>阶段 4 上云</b>只迁轻的部分：事件队列和状态账本常驻云端，重活仍优先回你的 Mac，关机时才拉云沙箱（和 v1 的混合部署方案 C 一致）。</li>
+</ul>
+</section>
+
+<section id="eval">
+<h2>8 · 怎么知道 v2 比 v1 好</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>指标</th><th>怎么测</th><th>建议目标（推断）</th></tr></thead>
+<tbody>
+<tr><td>重启不丢不重</td><td>注入崩溃后重放事件</td><td>0 漏报、0 重复派单</td></tr>
+<tr><td>空闲成本</td><td>无事件时的 token 和容器占用</td><td>0</td></tr>
+<tr><td>每天被打断次数</td><td>L2 投递数</td><td>≤ 你设的上限，默认 3–5</td></tr>
+<tr><td>L2 采纳率 / 撤销率</td><td>Outbox 反馈</td><td>采纳率高于沉默对照组</td></tr>
+<tr><td>约束保持率</td><td>换段 20 次后问早期定下的规矩</td><td>不低于不压缩的基线</td></tr>
+<tr><td>假交卷拦截率</td><td>自建题集：故意交不完整的产物</td><td>九成以上</td></tr>
+<tr><td>你的拍板次数</td><td>每周需要你决定的次数</td><td>随磨合下降（123dghas 的取舍二）</td></tr>
+<tr><td>协调层 token 占比</td><td>Chief / 全链路</td><td>约 10%（Bunny 的数字，作参考）</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="open">
+<h2>9 · 还没解决的问题</h2>
+<ul>
+<li><b>门禁第 1 级的小模型从哪来？</b>没有你的标注数据之前只能用启发式。需要决定：先攒三个月 Outbox 反馈再训，还是用公开数据集（ProactiveBench 等）先起步。</li>
+<li><b>打扰预算的数字。</b>每天 3–5 条只是博客观点；你的勿扰时段和上限需要你定（v1 方案里也还开着）。</li>
+<li><b>账本该不该让压缩器写？</b>Bunny 让压缩器写账本、等交接后生效。省事，但等于让一个模型在没人看的时候改"你说过的规矩"。我倾向只允许压缩器写"待确认"，由 Chief 在下一轮转正。</li>
+<li><b>多 harness 下的原文检索。</b>Bunny 只检索自己的对话；Miko 的原文散在 Claude Code、Codex、Duet，统一检索依赖 v1 的 Session Collector 先跑通。</li>
+<li><b>任务内自治的边界。</b>任务内部能开多少子 agent、花多少钱，要不要由 Chief 给每个任务一个预算上限。</li>
+<li><b>Bunny 的数字能信多少。</b>注意力节省（0.32×–0.80×）是用模拟用户折算的，真人计时实验还在做；BEAM、LongMemEval 的分数是 MiniMax 自测。v2 采纳的是机制，不依赖这些数字。</li>
+<li><b>7×24 的成本。</b>云端常驻轻量队列很便宜，但"电脑关机时拉起云沙箱"会用 API key 而不是订阅，按月可能比现在贵，需要预算上限。</li>
+</ul>
+</section>
+
+<section id="src">
+<h2>来源</h2>
+<ul class="src">
+<li>ShiJie Xie（@Shijie_MiniMax），<a href="https://x.com/Shijie_MiniMax/status/2135958034560291222">面向人类注意力的 Harness 工程：拆解 MiniMax Bunny 的核心机制</a>，X 长文，2026-12-24</li>
+<li><a href="https://github.com/MiniMax-AI/minimax-code">MiniMax-AI/minimax-code</a> @83d6ef8（MIT）；<a href="https://arxiv.org/abs/2612.13801">MiniMax Code: Harness Engineering for Agent Efficiency</a>（arXiv:2612.13801）</li>
+<li>v1：Miko OS 架构方案（2026-11-26）；Proactive agents: research brief（2026-12-10）</li>
+<li>Miko 知识海图里的阅读：见第 3 节表格中的链接；各岛 insights 截至 2026-12-24</li>
+</ul>
+</section>
+
+<footer>本页是我自己的研究和设计，所有图都是 Miko 画的示意图。"推断"处是我的判断；引用的实验数字都是原作者自报。</footer>
+</div>
+</body>
+</html>

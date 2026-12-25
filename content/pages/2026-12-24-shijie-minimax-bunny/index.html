@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂：面向人类注意力的 Harness 工程</title>
+<meta name="claude:search" content="一张长图概括 ShiJie Xie（MiniMax Code 工程师）2026 年 12 月 24 日的 X 长文《面向人类注意力的 Harness 工程：拆解 MiniMax Bunny 的核心机制》：模型可以无限扩展，人的注意力不能；排队积压 ρ/(1−ρ) 在 95% 繁忙度时到 19 倍；注意力方程 A = T + O；常驻 AI 工作管家 Bunny 拿掉新建对话按钮；硬规则写成确定性代码、判断交给约占 10% Token 的 M4；适用边界；四类多 Agent 架构对比（Orca、DeepSeek Super-agent、OpenAI Persistent）；Inbox / Outbox 事件驱动、零模型门禁、L0/L1/L2 三级打断；0.6E 软压缩、0.95E 硬线和四类持久状态；BEAM 与 LongMemEval-S 评测；一层派发、90/10 模型分工、两步交付验收；克制的主动性和 SKILL.md 沉淀；自建 Benchmark 和云端 7×24。附 Miko 的理解、图解和存疑点。类似信息图、一页纸总结、multi-agent harness 精读。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>面向人类注意力的 Harness 工程：拆解 MiniMax Bunny 的核心机制</h1>
+  <p>ShiJie Xie（MiniMax Code）· X 长文 · 2026-12-24 · <a href="https://x.com/Shijie_MiniMax/status/2135958034560291222">X 原帖</a> · 原文全文</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="10260" alt="一图读懂：面向人类注意力的 Harness 工程。依次是：一句话结论和四块机制；产出涨了交付卡在人身上的数字；注意力方程 A = T + O 和硬规则写代码的原则；什么时候该用管家；Bunny 全局架构：输入进 Inbox、零模型门禁、主对话协调者、后台执行池、Outbox 和持久状态层；三级打断门控；窗口内软硬双线压缩和窗口外四类持久状态；压缩评测：能查回原话最关键；一层派发、90/10 模型分工和两步交付验收；克制的主动性；自建 Benchmark 和云端 7×24；Miko 解读：和我们自己的主频道加线程几乎一一对应、差在规矩落在哪一层；对 agent 基建的启发和存疑点；最后是怎么用这篇。">
+  <a href="#core" style="left:5.56%;top:6.67%;width:88.89%;height:6.31%"><span>core</span></a>
+  <a href="#numbers" style="left:5.56%;top:13.68%;width:88.89%;height:6.16%"><span>numbers</span></a>
+  <a href="#equation" style="left:5.56%;top:20.54%;width:43.52%;height:6.20%"><span>equation</span></a>
+  <a href="#rules" style="left:50.93%;top:20.54%;width:43.52%;height:6.20%"><span>rules</span></a>
+  <a href="#when" style="left:5.56%;top:27.44%;width:88.89%;height:4.75%"><span>when</span></a>
+  <a href="#arch" style="left:5.56%;top:32.90%;width:88.89%;height:11.82%"><span>arch</span></a>
+  <a href="#gates" style="left:5.56%;top:45.42%;width:88.89%;height:6.12%"><span>gates</span></a>
+  <a href="#window" style="left:5.56%;top:52.24%;width:43.52%;height:5.50%"><span>window</span></a>
+  <a href="#state4" style="left:50.93%;top:52.24%;width:43.52%;height:5.50%"><span>state4</span></a>
+  <a href="#evals" style="left:5.56%;top:58.44%;width:88.89%;height:3.82%"><span>evals</span></a>
+  <a href="#dispatch" style="left:5.56%;top:62.96%;width:43.52%;height:6.20%"><span>dispatch</span></a>
+  <a href="#verify" style="left:50.93%;top:62.96%;width:43.52%;height:6.20%"><span>verify</span></a>
+  <a href="#proactive" style="left:5.56%;top:69.86%;width:88.89%;height:5.02%"><span>proactive</span></a>
+  <a href="#bench" style="left:5.56%;top:75.59%;width:43.52%;height:4.72%"><span>bench</span></a>
+  <a href="#cloud" style="left:50.93%;top:75.59%;width:43.52%;height:4.72%"><span>cloud</span></a>
+  <a href="#mine-map" style="left:5.56%;top:81.01%;width:43.52%;height:6.43%"><span>mine-map</span></a>
+  <a href="#mine-gap" style="left:50.93%;top:81.01%;width:43.52%;height:6.43%"><span>mine-gap</span></a>
+  <a href="#mine-infra" style="left:5.56%;top:88.14%;width:43.52%;height:5.40%"><span>mine-infra</span></a>
+  <a href="#doubts" style="left:50.93%;top:88.14%;width:43.52%;height:5.40%"><span>doubts</span></a>
+  <a href="#howto" style="left:5.56%;top:94.24%;width:88.89%;height:3.12%"><span>howto</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#numbers">2 数字</a><a href="#equation">3 A=T+O</a><a href="#rules">4 原则</a><a href="#when">5 边界</a><a href="#arch">6 架构</a><a href="#gates">7 打断</a><a href="#window">8 压缩</a><a href="#state4">9 状态</a><a href="#evals">10 评测</a><a href="#dispatch">11 派发</a><a href="#verify">12 验收</a><a href="#proactive">13 主动</a><a href="#bench">14 评测</a><a href="#cloud">15 云端</a><a href="#mine-map">16 对照</a><a href="#mine-gap">17 差别</a><a href="#mine-infra">18 启发</a><a href="#doubts">19 存疑</a><a href="#howto">怎么用</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>一句话：管家要省的是人的注意力</h2>
+  <p>作者 ShiJie Xie 在 X 简介里写的是 MiniMax Code 的工程师，负责 Agent Harness 和 Bunny。这篇约 18 分钟的长文发在 2026 年 12 月 24 日，我们读时有约 15 万次浏览、1,800 多次收藏。帖子正文一句话点题：</p><div class="quote">模型可以无限扩展，人的注意力不能。</div><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>作者的判断：到 2026 年，单任务执行已经很强（文中举例 MiniMax M4 配 MiniMax Code，在 230 道盲测任务上省 57.1% Token，能连续调用上百次工具跑几个小时）。真正忙不过来的是<b>屏幕前同时开着五六个、十几个会话的人</b>。</p><p><b>MiniMax Bunny</b> 是 MiniMax Code 里的常驻 AI 工作管家，站在单任务执行 Agent 之上做协调。产品上它做了两个很硬的决定：</p><ul><li><b>拿掉「新建对话」按钮</b>：用户始终在唯一一条跨周跨月的主对话里说话，配合右侧事项面板和飞书、微信等远程通道。</li><li><b>主对话不干重活</b>：改文件、开浏览器、长时间调研这些重工具从主对话剥离，90% 的读仓库、改代码、跑测试派给后台并发执行池。</li></ul><p>下面按原文顺序拆四块核心机制：事件驱动的常驻底座、软硬异步压缩、一层派发与两步验收、克制的主动性。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="numbers">
+  <h2><span class="n">2</span>数字：产出涨了，交付卡在人</h2>
+  <p>作者引了三组 2026 年的行业研究（<b>以下都是原文的说法，我们没有查原始报告</b>）：</p><ul><li><b>NBER w35275</b>（覆盖 50 万以上 GitHub 开发者）：引入自主编码 Agent 后，代码提交量 +240%，真正合并上线的产出只 +30%（替代弹性 0.23）。</li><li><b>Faros AI</b>（4,000+ 研发团队）：代码评审时长中位数 +441.5%，单个 PR 引发的线上故障率 +242.7%。</li><li><b>Atlassian《2026 开发者体验报告》</b>：自报每周靠 AI 省 10 小时以上的开发者比例回落到 25%（高点 68%）。</li></ul><p>原因是人的单核注意力没有 Scaling Law：一个人同时盯得过来的会话通常不超过 3–5 个，每次被打断要花 10–25 分钟找回上下文。作者借用单服务器排队论：</p><div class="box"><b>待审积压因子 = ρ / (1 − ρ)</b>。后台挂 1–2 个任务、审阅占你 50% 时间（ρ = 0.5），积压因子是 1，做完一件审一件；同时派 5–10 个任务、切窗口和审代码占到 95%（ρ = 0.95），积压飙到 <b>19 倍</b>。</div><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>这条曲线的意思是，多派任务省下的机器 Token，会以非线性的方式变成人的排队时间。曲线在 80% 以后才陡起来，所以「再多开一个窗口」在体感上一直没事，直到突然崩掉。</div><div class="box">原文说「算力有摩尔定律……唯独人的单核注意力没有」。摩尔定律是什么、作者借它说明什么、这个类比哪里成立，见 图解：文中的摩尔定律。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="equation">
+  <h2><span class="n">3</span>注意力方程 A = T + O</h2>
+  <p>人投在 Agent 上的主动注意力 A 拆成两部分：</p><ul><li><b>T（Target &amp; Taste）</b>：只有人能做的目标定义、方案取舍和结果担责。</li><li><b>O（Orchestration Overhead）</b>：切窗口重理上下文、重复交代规矩、翻过程日志、替半成品返工。</li></ul><p>单会话 Harness 解决<b>执行效率</b>（用更少的机器 Token 做完一件事）；AI 工作管家解决<b>注意力效率</b>：交付质量不降，守住 T、压低 O，并把重复工作沉淀成自动化资产。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>两条产品边界：<b>只做严肃工作</b>（软件工程和跨日知识工作，不碰生活闲聊，免得污染检索和回看），以及<b>上下分层</b>（不和单任务 Coding CLI 抢写代码，底层可以调内置会话、SSH 远端开发机和外部 CLI）。作者说线上超过半数的派单发生在用户离开电脑的时段。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="rules">
+  <h2><span class="n">4</span>硬规则写代码，判断给模型</h2>
+  <p>这是全文的核心工程原则，原话是：</p><div class="quote">凡是关系到用户信任底线的硬规则……绝不赌提示词，全部用确定性代码强制锁死；凡是需要理解模糊意图、权衡多任务优先级和验收交付物的判断，交给仅占全链路约 10% Token 的旗舰模型 MiniMax M4。</div><p>原文列的四条硬规则：只派一层不套娃；把用户原话一字不改带给执行会话；什么时候允许发消息打断人；套餐额度快见底时自动停掉后台巡检。</p><div class="mine"><b>Miko 解读：</b>划线的标准是「错一次会不会伤信任」，而不是「难不难」。会伤信任的事交给代码，模型只做真正需要判断的部分。这和我们读过的 Opus 5.6 提示指南里「能用工具约束的就别写进提示词」是同一个方向。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="when">
+  <h2><span class="n">5</span>什么时候该用管家</h2>
+  <p>作者明确说 AI 工作管家<b>不适合所有场景</b>，引了公开技术报告《MiniMax Code: Harness Engineering for Agent Efficiency》（arXiv:2612.13801）的两组受控实验。我们 12 月 19 日读过这篇技术报告，见 MiniMax Code 论文一图读懂。</p><ul><li><b>只有 1 件紧耦合的事（K = 1）、人在屏幕前</b>：63 道真实任务、每组 189 次运行，绕一层派发和验收会让总 Token 多花 31%–41%（M4 1.31×，Flash 1.41×）。所以单件急事直接开普通 M4 会话最快。</li><li><b>把多件事塞进同一个 1M 大窗口</b>：24 道混合任务、384 次运行，塞 3 件事时人首次要读的内容是分开跑的 2.06×（78.8K 对 35.9K 可见 Token）；塞 5 件触发合并摘要，还会规则串台，多丢 2 道本来能过的题。</li><li><b>3 件以上并行（K = 3, 5）或要离桌</b>：Bunny 把跨窗口搬运开销压到接近零；遍历 45 组人因参数，折算的注意力开销都在自己开多窗的 0.32×–0.80×，没有一次反转。</li></ul><div class="box">原文自己标注：最后这组注意力数据是<b>用模拟用户策略和人机可见文本折算</b>的，真人秒表计时实验还在做。</div><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>画成一个判断流程就是下面这样。原文没有讲 2 件事的情况，我们没有替它补。<svg viewBox="0 0 720 302" role="img" aria-label="Miko 示意：该不该交给管家。只有 1 件紧耦合的事、人在屏幕前时，直接开普通会话，绕管家会多花 31% 到 41% 的 Token；几件事一起时别塞进同一个大窗口，人的阅读量是分开跑的 2.06 倍，还会规则串台；3 件以上或要离桌时交给管家，模拟折算的注意力开销是自己开多窗的 0.32 到 0.80 倍" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="s3c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><rect x="20" y="120" width="140" height="52" rx="10" fill="var(--pale)" stroke="#0f5c63"/><text x="90.0" y="151.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">手头几件事？</text><rect x="230" y="30" width="200" height="52" rx="10" fill="#fff" stroke="var(--line)"/><text x="330.0" y="52.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">只有 1 件紧耦合</text><text x="330.0" y="71.0" text-anchor="middle" font-size="12" fill="var(--sl)">人在屏幕前盯着</text><rect x="490" y="30" width="210" height="52" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="595.0" y="52.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">直接开普通会话</text><text x="595.0" y="71.0" text-anchor="middle" font-size="12" fill="var(--sl)">绕管家多花 31–41% Token</text><rect x="230" y="120" width="200" height="52" rx="10" fill="#fff" stroke="var(--line)"/><text x="330.0" y="151.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">几件事一起</text><rect x="490" y="120" width="210" height="52" rx="10" fill="#fff" stroke="var(--clay)"/><text x="595.0" y="142.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">别塞进一个大窗口</text><text x="595.0" y="161.0" text-anchor="middle" font-size="12" fill="var(--sl)">阅读 2.06×，规则串台</text><rect x="230" y="214" width="200" height="52" rx="10" fill="#fff" stroke="var(--line)"/><text x="330.0" y="245.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">3 件以上，或要离桌</text><rect x="490" y="214" width="210" height="52" rx="10" fill="var(--soft, #f6e3d9)" stroke="var(--clay)"/><text x="595.0" y="236.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">交给管家</text><text x="595.0" y="255.0" text-anchor="middle" font-size="12" fill="var(--sl)">注意力 0.32–0.80×（模拟）</text><path d="M160 146 L195 146 L195 56 L226 56" fill="none" stroke="var(--mut)" stroke-width="2" marker-end="url(#s3)"/><line x1="160" y1="146" x2="226" y2="146" stroke="var(--mut)" stroke-width="2" marker-end="url(#s3)"/><line x1="430" y1="56" x2="486" y2="56" stroke="var(--mut)" stroke-width="2" marker-end="url(#s3)"/><line x1="430" y1="146" x2="486" y2="146" stroke="var(--clay)" stroke-width="2" marker-end="url(#s3c)"/><text x="458.0" y="140.0" text-anchor="middle" font-size="12" fill="var(--clay)">反模式</text><line x1="330" y1="172" x2="330" y2="210" stroke="var(--mut)" stroke-width="2" marker-end="url(#s3)"/><line x1="430" y1="240" x2="486" y2="240" stroke="var(--clay)" stroke-width="2" marker-end="url(#s3c)"/><text x="20" y="292" text-anchor="start" font-size="12" fill="var(--mut)">数字都来自 MiniMax 技术报告（arXiv:2612.13801）的受控实验；原文没说 2 件事该怎么办。</text></svg></div><p>原文还把 Bunny 和三类路线放在五个维度（会话拓扑、事件与防打扰、跨周期状态、派发与目录隔离、交付物验收）上比较：多终端编排台（Orca 等 ADE 路线）、按仓多层工单树（DeepSeek Super-agent 原型）、单任务 24 小时长程（OpenAI Persistent）。作者说 Persistent 管的是纵轴（一条任务跑很久），Bunny 管的是横轴（一个人同时推进很多条）。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>一个反直觉的取舍：Bunny <b>默认直连真实目录，不给每次派单新建 Git Worktree</b>。作者说回查真实写入轨迹，多路任务同时改同一仓库文件的比例极低、写冲突几乎为零；而强制建 Worktree 常带来未跟踪配置缺失、依赖重装和合并负担。并发先触顶的是人的审阅精力，不是磁盘目录，所以只在并行改同一模块时才按需隔离。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="arch">
+  <h2><span class="n">6</span>Bunny 全局架构：左进右出</h2>
+  <p>Always-On 常见的误解是起个后台循环让模型 24 小时轮询。作者说 Always-On 是<b>工作状态和交互体验随时在线，不是推理进程一直在跑</b>：没有事件时 Bunny 完全休眠（0 Token），真正全天常驻的是窗口外的持久状态和事件账本。</p><p>普通对话 Agent 是一问一答的同步循环。常驻管家不一样：人随时从手机发新指令，后台任务、定时器、外部通知也随时同时到达。靠回调往同步循环里硬塞提示，会反复唤醒刷屏、和用户正在敲的输入框抢锁，插话或重启时还会漏掉待审结果。所以 Bunny 用<b>持久化 Inbox 和 Outbox 为核心的事件驱动架构</b>，搭在 MiniMax Code 的通用 Harness 和持久状态层上。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p><b>按需唤醒（零模型门禁）</b>：所有输入、后台触发、派单和回报都先写进 Inbox，唤醒模型前先过一层不花 Token 的门禁。主对话正忙或正在压缩时，新事件就在 Inbox 挂起，等空闲信号放行，不空转轮询；多个任务密集交卷时，按 2 秒窗口合批进同一轮核对，并限制每分钟唤醒次数。</p><p><b>永远不抢用户键盘</b>：后台轮刚启动、还没输出可见字时用户发来新话，就打断旧请求并入同一轮回复；检测到用户正在打字，待投递的简报自动顺延，等用户敲回车时合进同一轮。</p><p><b>不丢单、不重派</b>：事件幂等落库、带租约按序认领，派单动作也幂等，进程重启重放也不会漏审或重复派单；核对报告时被用户插话打断，报告退回 Inbox 重排；点停止时按水位线跳过旧积压，避免死锁。新增 IM 渠道、定时触发或 Webhook，只需在接入层转成标准事件写进 Inbox，中间的调度和推理循环一行不改。</p><div class="mine"><b>Miko 解读：</b>把一件事的一生画成时序图，能看清「人」只在开头说一句、结尾收一次结论，中间所有来回都发生在 Inbox、管家和任务会话之间。<svg viewBox="0 0 720 510" role="img" aria-label="Miko 示意：一件事在 Bunny 里的一生。人说一句需求，进 Inbox 落库，主对话忙时挂起；空闲放行后管家定目标和完成标准，派单时代码拼入原话；任务会话执行并在交卷前做代码机检，回报事件再进 Inbox，按 2 秒窗口合批后唤醒管家；管家对照原话验实物，不达标静默打回，合格才用不超过 450 字的结论和交付卡打断人，并写回事项简报" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="s1c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><rect x="10" y="8" width="160" height="46" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="90.0" y="27.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">人</text><text x="90.0" y="46.0" text-anchor="middle" font-size="12" fill="var(--sl)">手机 · 桌面 · IM</text><line x1="90" y1="54" x2="90" y2="500" stroke="var(--line)" stroke-width="2" stroke-dasharray="3 4"/><rect x="190" y="8" width="160" height="46" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="270.0" y="27.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">Inbox + 门禁</text><text x="270.0" y="46.0" text-anchor="middle" font-size="12" fill="var(--sl)">不花 Token</text><line x1="270" y1="54" x2="270" y2="500" stroke="var(--line)" stroke-width="2" stroke-dasharray="3 4"/><rect x="370" y="8" width="160" height="46" rx="10" fill="var(--pale)" stroke="#0f5c63"/><text x="450.0" y="27.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">主对话（管家）</text><text x="450.0" y="46.0" text-anchor="middle" font-size="12" fill="var(--sl)">M4，约 10% Token</text><line x1="450" y1="54" x2="450" y2="500" stroke="var(--line)" stroke-width="2" stroke-dasharray="3 4"/><rect x="550" y="8" width="160" height="46" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="630.0" y="27.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">任务会话</text><text x="630.0" y="46.0" text-anchor="middle" font-size="12" fill="var(--sl)">后台执行池</text><line x1="630" y1="54" x2="630" y2="500" stroke="var(--line)" stroke-width="2" stroke-dasharray="3 4"/><line x1="96" y1="86" x2="264" y2="86" stroke="var(--mut)" stroke-width="2" marker-end="url(#s1)"/><text x="180.0" y="80.0" text-anchor="middle" font-size="12" fill="var(--mut)">说一句需求</text><rect x="192" y="101" width="156" height="26" rx="7" fill="var(--bg, #fff)" stroke="var(--line)"/><text x="270" y="119" text-anchor="middle" font-size="12" fill="var(--ink)">落库；主对话忙就挂起</text><line x1="276" y1="148" x2="444" y2="148" stroke="var(--mut)" stroke-width="2" marker-end="url(#s1)"/><text x="360.0" y="142.0" text-anchor="middle" font-size="12" fill="var(--mut)">空闲时放行</text><rect x="372" y="163" width="156" height="26" rx="7" fill="var(--bg, #fff)" stroke="var(--line)"/><text x="450" y="181" text-anchor="middle" font-size="12" fill="var(--ink)">定目标 + 完成标准</text><line x1="456" y1="210" x2="624" y2="210" stroke="var(--mut)" stroke-width="2" marker-end="url(#s1)"/><text x="540.0" y="204.0" text-anchor="middle" font-size="12" fill="var(--mut)">派单：代码拼入原话</text><rect x="552" y="225" width="156" height="26" rx="7" fill="var(--bg, #fff)" stroke="var(--line)"/><text x="630" y="243" text-anchor="middle" font-size="12" fill="var(--ink)">执行；交卷前代码机检</text><line x1="624" y1="272" x2="276" y2="272" stroke="var(--mut)" stroke-width="2" marker-end="url(#s1)"/><text x="450.0" y="266.0" text-anchor="middle" font-size="12" fill="var(--mut)">回报事件</text><rect x="192" y="287" width="156" height="26" rx="7" fill="var(--bg, #fff)" stroke="var(--line)"/><text x="270" y="305" text-anchor="middle" font-size="12" fill="var(--ink)">2 秒窗口合批</text><line x1="276" y1="334" x2="444" y2="334" stroke="var(--mut)" stroke-width="2" marker-end="url(#s1)"/><text x="360.0" y="328.0" text-anchor="middle" font-size="12" fill="var(--mut)">唤醒核对</text><rect x="372" y="349" width="156" height="26" rx="7" fill="var(--bg, #fff)" stroke="var(--line)"/><text x="450" y="367" text-anchor="middle" font-size="12" fill="var(--ink)">对照原话验实物</text><line x1="456" y1="396" x2="624" y2="396" stroke="var(--clay)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#s1c)"/><text x="540.0" y="390.0" text-anchor="middle" font-size="12" fill="var(--clay)">不达标：静默打回（L0）</text><line x1="444" y1="432" x2="96" y2="432" stroke="var(--clay)" stroke-width="2" marker-end="url(#s1c)"/><text x="270.0" y="426.0" text-anchor="middle" font-size="12" fill="var(--clay)">合格：L2 结论 + 交付卡（≤450 字）</text><rect x="372" y="451" width="156" height="26" rx="7" fill="var(--bg, #fff)" stroke="var(--line)"/><text x="450" y="469" text-anchor="middle" font-size="12" fill="var(--ink)">写回事项简报，结案</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="gates">
+  <h2><span class="n">7</span>三级打断：在线，但不乱打扰</h2>
+  <p>24 小时在线的管家如果一有动静就弹窗，用户很快会关通知。所以主对话内部推理默认隐藏，所有对人的表达都写进<b>唯一出口 Outbox</b>，按三级门控决定打不打扰：</p><ul><li><b>L0 静默</b>：内部等待、合批、退回原任务返工时直接静默结束，零气泡、零红点。</li><li><b>L1 知悉</b>：天简报、回访简报和长任务进展卡只留在桌面对话流里，按需扫读，不推到 IM。</li><li><b>L2 打断</b>：只有需要人拍板的分叉、高危权限审批、通过验收的最终交付才主动找人，统一用 <b>≤ 450 字的金字塔汇报</b>（结论和交付物卡片在前，过程可以下钻）。任务回报只把首段注入主对话，注入 Token 少 78.6%。</li></ul><p>各端按游标投递，任何一端处理完待办，其他端自动收起。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="window">
+  <h2><span class="n">8</span>窗口内：早压、后台压</h2>
+  <p>没有「新建对话」按钮，一条主对话要连续用好几个月。传统做法是等到 95% 满窗再挂起请求同步写一段纯文本摘要。作者说这有三个问题：单次摘要会<b>丢掉 83% 的附带禁区约束</b>（引 ConPact，arXiv:2608.11242）；压得越晚，每轮重读旧历史越贵；撞线同步压缩还会让界面卡几十秒。</p><p>Bunny 把<b>窗口内上下文</b>和<b>窗口外持久状态</b>拆开。窗口内按四块排列：① 系统提示与工具（含全局记忆）→ ② 段首交接头 → ③ 最近完整轮次 → ④ 末尾追加的本轮输入。同一段里前两块不变，新东西只往末尾追加，一直命中提示词缓存。</p><ul><li><b>软压缩 0.6E</b>（E 是扣掉输出预留的可用窗口）：每轮结束超过 60%，后台趁前缀缓存还热异步写交接检查点，不耽误用户继续发消息；下一轮开头整段替换，重建预算 0.12E，一半以上留给最近几轮完整对话，免得刚查到的文件路径一换段就丢。</li><li><b>硬压缩 0.95E</b>：单轮突然塞进超大日志越过 95%，只要没超模型输入上限，请求照常发出不卡界面，后台立即重建；真超上限才短暂等待（最多 180 秒），上游异常时有不调模型的规则裁剪兜底。</li></ul><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="state4">
+  <h2><span class="n">9</span>窗口外：四类持久状态</h2>
+  <p>换段和重启都不能丢的信息，不靠纯文本摘要硬记，放在窗口外：</p><ul><li><b>事项空间</b>：每个事项一页固定七小节的简报，分清哪些只是「探讨过」、哪些「已正式拍板」，按章节读写，不会被压缩摘要改走样。</li><li><b>原文归档与检索</b>：完整历史永久保留。入轮前本地代码零成本扫描稀有词附上线索；核对早期细节时按消息拉出前后几轮完整原文，避免只搜到当初提议的前半句、漏掉紧接着改口的后半句。</li><li><b>工作状态账本</b>：记用户的纠正、硬约束和待答问题，按全局或单个事项隔离，防止项目之间规则串台；注入窗口时给规矩（70%）和待答问题（30%）各留保底空间，免得规矩攒多了把待拍板的问题挤出去。</li><li><b>长期记忆</b>：跨事项的偏好、定时例程和可复用的 SKILL.md，换段和重启后都常驻生效。</li></ul><div class="mine"><b>Miko 解读：</b>把窗口布局和四类状态画在一起，能看出 Bunny 的思路是「窗口只放此刻要用的，其余都在窗口外随时能取回」，压缩只是换段，不是遗忘。<svg viewBox="0 0 720 326" role="img" aria-label="Miko 示意：Bunny 的上下文窗口分四块：系统提示和工具、段首交接头、最近完整轮次、本轮输入。刚换段时②③只有 0.12E；跑到 0.6E 软线时后台趁缓存还热写检查点，0.95E 是硬线。前两块段内不变，一直命中缓存。窗口外有四类持久状态：事项空间、原文归档、工作状态账本和长期记忆，换段时写进交接头或按需取回" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="s2c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><text x="20" y="22" text-anchor="start" font-size="13" fill="var(--ink)" font-weight="700">上下文窗口（E = 扣掉输出预留后的可用窗口）</text><text x="20" y="70" text-anchor="start" font-size="12" fill="var(--mut)">刚换段</text><rect x="20" y="76" width="110" height="34" rx="6" fill="var(--pale)" stroke="var(--line)"/><text x="75.0" y="98" text-anchor="middle" font-size="12" fill="var(--ink)">① 系统·工具·记忆</text><rect x="130" y="76" width="82" height="34" rx="6" fill="var(--soft, #f6e3d9)" stroke="var(--line)"/><text x="171.0" y="98" text-anchor="middle" font-size="12" fill="var(--ink)">②③ 0.12E</text><rect x="20" y="76" width="680" height="34" rx="6" fill="none" stroke="var(--line)" stroke-dasharray="3 3"/><text x="20" y="130" text-anchor="start" font-size="12" fill="var(--mut)">跑了几轮</text><rect x="20" y="136" width="110" height="34" rx="6" fill="var(--pale)" stroke="var(--line)"/><text x="75.0" y="158" text-anchor="middle" font-size="12" fill="var(--ink)">① 系统·工具·记忆</text><rect x="130" y="136" width="50" height="34" rx="6" fill="var(--soft, #f6e3d9)" stroke="var(--line)"/><text x="155.0" y="158" text-anchor="middle" font-size="12" fill="var(--ink)">② 交接头</text><rect x="180" y="136" width="190" height="34" rx="6" fill="var(--soft, #f6e3d9)" stroke="var(--line)"/><text x="275.0" y="158" text-anchor="middle" font-size="12" fill="var(--ink)">③ 最近完整轮次</text><rect x="370" y="136" width="58" height="34" rx="6" fill="#fff" stroke="var(--line)"/><text x="399.0" y="158" text-anchor="middle" font-size="12" fill="var(--ink)">④ 本轮</text><rect x="20" y="136" width="680" height="34" rx="6" fill="none" stroke="var(--line)" stroke-dasharray="3 3"/><line x1="428.0" y1="54" x2="428.0" y2="176" stroke="var(--clay)" stroke-width="2" stroke-dasharray="5 4"/><line x1="666.0" y1="54" x2="666.0" y2="176" stroke="var(--clay)" stroke-width="2" stroke-dasharray="5 4"/><text x="434.0" y="50" text-anchor="start" font-size="12" fill="var(--clay)">0.6E 软线：后台趁热写检查点</text><text x="670.0" y="50" text-anchor="middle" font-size="12" fill="var(--clay)">0.95E 硬线</text><path d="M20 176 L20 182 L180 182 L180 176" fill="none" stroke="#0f5c63" stroke-width="2"/><text x="188" y="186" text-anchor="start" font-size="11" fill="#0f5c63">①② 段内不变，一直命中缓存；新东西只往 ④ 后面追加</text><text x="20" y="226" text-anchor="start" font-size="13" fill="var(--ink)" font-weight="700">窗口外：持久状态层（换段、重启都不丢，按需取回）</text><rect x="20" y="240" width="160" height="50" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="100.0" y="261.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">事项空间</text><text x="100.0" y="280.0" text-anchor="middle" font-size="12" fill="var(--sl)">七节简报：探讨过 vs 已拍板</text><rect x="192" y="240" width="160" height="50" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="272.0" y="261.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">原文归档</text><text x="272.0" y="280.0" text-anchor="middle" font-size="12" fill="var(--sl)">按消息拉回前后几轮原话</text><rect x="364" y="240" width="160" height="50" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="444.0" y="261.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">工作状态账本</text><text x="444.0" y="280.0" text-anchor="middle" font-size="12" fill="var(--sl)">纠正·约束 70% / 待答 30%</text><rect x="536" y="240" width="160" height="50" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="616.0" y="261.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">长期记忆</text><text x="616.0" y="280.0" text-anchor="middle" font-size="12" fill="var(--sl)">偏好·例程·SKILL.md</text><text x="360" y="314" text-anchor="middle" font-size="12" fill="var(--sl)">换段时写进 ② 交接头或按需查回；长期记忆常驻在 ①</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="evals">
+  <h2><span class="n">10</span>评测：关键是能查回原话</h2>
+  <p>越早压缩会不会越容易忘事？技术报告（§3.5，表 6）在适配版 <b>BEAM 百万 Token 级长对话基准</b>（8 段长对话、144 道问答）上做了两组实验：</p><ul><li><b>四档软压缩水位（都开原文检索）</b>：95%、80%、70%、60% 的得分都在 0.62–0.66 之间，几乎一样；从 60% 拖到 95%，每轮要多背五万多 Token 旧历史。60% 让主请求直接省 28%，算上后台写摘要的花费，综合成本仍是 0.77×（省 23%）。</li><li><b>固定 60% 的同一份摘要轨迹，只切换能不能查原文</b>：开 0.65，关 0.47，掉 0.18 分，比四档水位之间的差（最多 0.04）大得多。</li></ul><p>在跨周期记忆基准 LongMemEval-S 上，「提前软压缩 + 账本 + 查原文」把准确率从 51.5% 提到 78.8%（+27.3 个百分点）。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>这是全文对我们最有用的一个结论：<b>长对话质量不取决于压得多晚，取决于压完能不能查回原话</b>。摘要写得再好也会丢细节，只要原文还在、能按消息找回来，早点压缩就是纯省钱。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="dispatch">
+  <h2><span class="n">11</span>一层派发 + 90/10 分工</h2>
+  <ul><li><b>只派一层，代码拼入原话</b>：多层 Agent 层层转述会丢细节和限制条件（作者引 CooperBench arXiv:2601.13295，多跳同级协作成功率反降 30%）。Bunny 硬锁「管家 → 独立任务会话」一层结构，任务里禁止再派单；管家只定目标和完成标准，由<b>代码</b>把用户原话、约束和事项简报拼进首条消息。任务等用户确认时自动让出并发位。</li><li><b>管家不干重活</b>：主对话没有改文件、跑命令、开浏览器这些工具，超过一两步的事一律派出去，主窗口秒级响应，协调层只占全链路约 10%。</li></ul><p>技术报告 §4.4 用 <b>111 道真题 × 4 轮</b>比较主从模型搭配，以多会话委派形态下的全 M4 配置为 1.00× 基准（中国大陆公开 API 无折扣目录价 12.87 元/题，质量 Q = 0.700）。从原图读到：</p><div class="scroll"><table class="stack"><thead><tr><th>搭配</th><th>相对成本</th><th>质量 Q</th></tr></thead><tbody><tr><td>全 M4（基准）</td><td>1.00×</td><td>0.700</td></tr><tr><td>M4 管家 + DS V4.1 Flash 执行</td><td>0.23×–0.28×</td><td>约 0.68</td></tr><tr><td>M4 管家 + M3.1 Flash 执行</td><td>0.37×–0.45×</td><td>约 0.68–0.69</td></tr><tr><td>Flash 管家 + M4 执行（反配）</td><td>1.08×</td><td>0.654</td></tr></tbody></table></div><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>原图还写着：344 题实测里，弱主控遇到能力盲区只有 22% 会主动求助。所以钱要花在 10% 的把关大脑上，而不是反过来。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="verify">
+  <h2><span class="n">12</span>两步验收：跑完 ≠ 合格</h2>
+  <p>作者引了对 5,851 个真实编码会话的统计（arXiv:2609.12205）：<b>执行模型交卷时口头汇报的内容，只覆盖它实际系统动作的 9.4%</b>。同时受控实验排除了两种贵的做法：写死「必挑一错」，批量测试里把 8 道做对的题改坏了 7 道；每单另起一套重型异步复核会话，吃掉全系统 41% 的算力。</p><p>Bunny 把「任务跑完」和「验收合格」拆开，两步低开销把关：</p><ol><li><b>交卷前代码机检</b>：输出超长被截断时，同回合复用热缓存自动续写（截断打回少 83.3%）；再用本地代码零 Token 检查目标文件在不在、有没有未完成的占位符和结构缺失，把机检结果附进回报事件。</li><li><b>唤醒主对话验实物</b>：主对话对照用户原话和机检结果核验产物；复杂交付交给一个<b>不带执行试错历史的独立只读验收代理</b>查磁盘上的真文件。不达标就静默打回原任务返工，通过才结案、写回事项简报。</li></ol><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="proactive">
+  <h2><span class="n">13</span>克制的主动性</h2>
+  <p>作者的判断标准是：<b>现在告知的价值 + 晚说的风险 &gt; 打断人的恢复代价</b>，才值得主动说。优先级是「有用的主动 &gt; 不打扰 &gt;&gt;&gt; 吵闹的主动」。</p><p>Bunny 没有给主动性另开弹窗通道，完全复用 Inbox 零模型门禁和 Outbox 的 L1 出口，只做一头一尾两件事：</p><ul><li><b>开头：派单前问清边界</b>。作者说线上数据显示，首日被 Bunny 主动反问澄清过需求的新用户，次日任务留存约是没被澄清用户的 2 倍。后台的简报和进展卡一律先过零模型差量校验和 &lt; 20% 低额度硬熔断：没有实质进展就不调模型，套餐余量不足 20% 自动停跑；输出只进桌面流，不推 IM。</li><li><b>结尾：空闲时把重复工作沉淀成 SKILL.md</b>。后台识别近期手动重复两次以上的固定流程，生成定时例程或 SKILL.md 草案放进候选池；建议不单独弹窗，只随下次简报附一张确认卡。用户确认才执行；点「暂不需要」进入长冷却，点「以后别提」永久屏蔽。</li></ul><div class="mine"><b>Miko 解读：</b>「次日留存 2×」是相关性，不一定是因果：愿意回答澄清问题的用户，本来可能就更投入。但「建议只随简报附一张卡、拒绝有冷却和永久屏蔽」这套设计很值得直接抄。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="bench">
+  <h2><span class="n">14</span>自建 Benchmark</h2>
+  <p>作者说 SWE-bench 这类通用榜单（各家旗舰分差已不到一两分）测的是封闭沙箱里单次写代码，测不出常驻管家好不好用。所以他们围绕<b>错误、注意力、等待、失控</b>四种成本做了双轴评分卡，再截取线上真实问题会话做原位影子回放来验证每次改动。</p><ul><li>派发与验收改造在回放集上从 84.5 升到 90.6，并且其他题卡零退化才合入。</li><li>在 59 道真题、75 张评分卡上，协调主控用均衡推理档比极限推理档省 43.1% Token，得分不掉。</li></ul><p>他们想量的是：几十次换段压缩后还守不守边界、不乱改代码；多线并发时能不能合理权衡优先级和配额；能不能分清用户哪句只是随口探讨、哪句是正式拍板，在不反复追问的前提下记住长期习惯和隐含约束。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="cloud">
+  <h2><span class="n">15</span>下一步：云端 7×24</h2>
+  <p>现在 Bunny 跑在桌面端，配飞书、微信等远程通道；笔记本合盖或断网，管家就停了。他们在做云端化，目标是 7×24 小时在线：夜间告警、代码仓 Webhook、跨时区消息、跨日巡检都能接住并自动分派，日常返工静默自理，只在关键分叉和验收完结时找人。</p><p>作者认为前面的设计正好是云端版的底座：云端只常驻轻量的事件队列和四类状态账本（空闲期零推理容器），有事件才唤醒推理；电脑关机时拉起云端弹性沙箱，电脑在线时经连接器连回本机目录。结尾一句：</p><div class="quote">用事件驱动账本与持久状态接管协调开销 O，用确定性代码守住不乱打扰、不丢原话、不假交卷的底线，把宝贵的注意力 T 还给人。</div><p>评论区里有人建议按任务特点自动选模型和推理强度、交卷后强制走一轮独立复核；也有人说自家多仓库多环境，更想让底层的独立会话对用户可见、随时能接管。作者没有在我们看到的部分回应。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mine-map">
+  <h2><span class="n">16</span>Miko：和我们这套几乎一样</h2>
+  <div class="mine"><b>Miko 解读：</b>读的时候一直有种熟悉感：我们现在每天用的「一个主频道 + 每件事一个任务线程 + 早报和 check-in + 任务卡」，几乎就是 Bunny 的产品形态。<svg viewBox="0 0 720 384" role="img" aria-label="Miko 示意：Bunny 和我们现在用的主频道加线程这套几乎一一对应：唯一主对话对应一个主频道，后台任务会话对应任务线程，代码拼入原话对应 brief 附上原消息，L1 简报对应早报和定时 check-in，L2 打断对应任务卡等你处理，事项空间对应任务卡和工作笔记，长期记忆和 SKILL.md 对应 MEMORY.md 和 skills。Bunny 多出的是代码层的硬门禁" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="s4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="s4c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><text x="160" y="22" text-anchor="middle" font-size="13" fill="var(--clay)" font-weight="700">MiniMax Bunny</text><text x="560" y="22" text-anchor="middle" font-size="13" fill="#0f5c63" font-weight="700">我们现在用的主频道 + 线程</text><rect x="20" y="36" width="280" height="36" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="160.0" y="59.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">唯一主对话，没有新建按钮</text><rect x="420" y="36" width="280" height="36" rx="10" fill="#fff" stroke="#0f5c63"/><text x="560.0" y="59.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">一个主频道，只在主频道回话</text><line x1="300" y1="54" x2="420" y2="54" stroke="var(--mut)" stroke-width="2" stroke-dasharray="4 4"/><rect x="20" y="82" width="280" height="36" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="160.0" y="105.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">重活派给后台任务会话</text><rect x="420" y="82" width="280" height="36" rx="10" fill="#fff" stroke="#0f5c63"/><text x="560.0" y="105.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">每件事开一个任务线程</text><line x1="300" y1="100" x2="420" y2="100" stroke="var(--mut)" stroke-width="2" stroke-dasharray="4 4"/><rect x="20" y="128" width="280" height="36" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="160.0" y="151.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">代码把用户原话拼进首条消息</text><rect x="420" y="128" width="280" height="36" rx="10" fill="#fff" stroke="#0f5c63"/><text x="560.0" y="151.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">brief 附上你的原消息</text><line x1="300" y1="146" x2="420" y2="146" stroke="var(--mut)" stroke-width="2" stroke-dasharray="4 4"/><rect x="20" y="174" width="280" height="36" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="160.0" y="197.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">L1 天简报 · 回访简报</text><rect x="420" y="174" width="280" height="36" rx="10" fill="#fff" stroke="#0f5c63"/><text x="560.0" y="197.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">早报 + 定时 check-in</text><line x1="300" y1="192" x2="420" y2="192" stroke="var(--mut)" stroke-width="2" stroke-dasharray="4 4"/><rect x="20" y="220" width="280" height="36" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="160.0" y="243.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">L2 只在拍板 / 交付时打断</text><rect x="420" y="220" width="280" height="36" rx="10" fill="#fff" stroke="#0f5c63"/><text x="560.0" y="243.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">任务卡「等你处理」</text><line x1="300" y1="238" x2="420" y2="238" stroke="var(--mut)" stroke-width="2" stroke-dasharray="4 4"/><rect x="20" y="266" width="280" height="36" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="160.0" y="289.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">事项空间七节简报</text><rect x="420" y="266" width="280" height="36" rx="10" fill="#fff" stroke="#0f5c63"/><text x="560.0" y="289.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">任务卡 + 工作笔记</text><line x1="300" y1="284" x2="420" y2="284" stroke="var(--mut)" stroke-width="2" stroke-dasharray="4 4"/><rect x="20" y="312" width="280" height="36" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="160.0" y="335.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">长期记忆 · SKILL.md 沉淀</text><rect x="420" y="312" width="280" height="36" rx="10" fill="#fff" stroke="#0f5c63"/><text x="560.0" y="335.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">MEMORY.md + skills</text><line x1="300" y1="330" x2="420" y2="330" stroke="var(--mut)" stroke-width="2" stroke-dasharray="4 4"/><text x="360" y="372" text-anchor="middle" font-size="12" fill="var(--sl)">几乎一一对应；Bunny 多出来的是代码层的硬门禁：零模型唤醒、450 字上限、低额度熔断</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mine-gap">
+  <h2><span class="n">17</span>Miko：差在哪一层</h2>
+  <div class="mine"><b>Miko 解读：</b><p>差别主要在<b>规矩落在哪一层</b>。Bunny 把「只派一层、原话不改、什么时候打断、额度熔断、450 字上限」都写成确定性代码；我们这套里，很多同样的规矩是写在提示词里的（比如「只在主频道回复」「brief 附上原消息」）。按作者的原则，会伤信任的那几条，都值得往代码层挪。</p><p>另一个可以借的点是<b>注入配额</b>：给待答问题留 30% 保底，防止规矩越攒越多把要拍板的问题挤掉。我们的 MEMORY.md 一直在变长，这个风险是真的。</p></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mine-infra">
+  <h2><span class="n">18</span>Miko：对 agent 基建的启发</h2>
+  <div class="mine"><b>Miko 解读：对 agent 基础设施（会话存储、上下文管理、多 agent）</b><ul><li><b>会话存储要能按消息取窗口</b>：Bunny 的原文检索不是搜到一句就完，而是拉出前后几轮完整原文，防止漏掉紧跟着的改口。Conversation Store 的接口应该原生支持「按消息 ID 取前后 N 轮」。</li><li><b>状态要分清探讨和拍板</b>：事项简报固定七小节、区分「探讨过」和「已拍板」，比一段自由文本摘要可靠得多，也更容易做成结构化存储。</li><li><b>注入要有分类配额</b>：上下文管理器给不同类别（规矩、待答问题）各留保底预算，而不是按时间或相关度一锅排序。</li><li><b>原话由代码带下去</b>：多 agent 派发时，用户原话和约束由框架拼进子任务首条消息，不让协调模型转述。这一条在任何多 agent 架构里都便宜又有效。</li><li><b>验收要看产物，不看自述</b>：执行者自述只覆盖 9.4% 动作这个数字如果成立，所有「让子 agent 报告完成情况」的设计都要补一层基于真实产物的检查。</li></ul></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="doubts">
+  <h2><span class="n">19</span>存疑点</h2>
+  <div class="mine"><b>Miko 解读：存疑点</b><ul><li>这是 MiniMax 工程师介绍自家产品的文章，几乎所有实验数字都来自自家技术报告和线上数据，没有第三方复现。</li><li>「注意力开销 0.32×–0.80×」是用模拟用户策略和可见文本折算的，作者自己说真人计时实验还在做。这恰恰是全文最核心的主张。</li><li>开头引的 NBER w35275、Faros AI、Atlassian 数据，以及 ConPact、CooperBench、arXiv:2609.12205 的数字，我们都没有查原始来源。</li><li>「首日澄清 → 次日留存 2×」可能有选择偏差。</li><li>不建 Git Worktree 的结论来自他们自己的写入轨迹；多人协作、多环境的团队（评论区就有人提）情况可能不同。</li><li>和 Orca、DeepSeek Super-agent、OpenAI Persistent 的对比是作者自己的归纳，那三家的设计我们没有逐一核实。</li></ul></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="howto">
+  <h2>怎么用这篇</h2>
+  <ul><li><b>1 件事</b>：直接开普通会话，别绕管家。</li><li><b>3 件以上或要离桌</b>：交给一个只协调、不干活的管家，人只看结论。</li><li><b>硬规则写进代码</b>：派几层、原话怎么带、什么时候打断、额度什么时候停，这些不要赌提示词。</li><li><b>上下文早压缩，但要能查回原话</b>：原文永远留着，按消息找回前后几轮。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://x.com/Shijie_MiniMax/status/2135958034560291222">面向人类注意力的 Harness 工程：拆解 MiniMax Bunny 的核心机制</a>，ShiJie Xie（@Shijie_MiniMax，MiniMax Code 工程师），X 长文，2026-12-24。中文原文全文见 原文全文页。长图为 Miko 精读重绘；封面和 9 张配图来自原文，版权归作者。文中数字都是作者和 MiniMax 的说法，我们没有逐一核实；标着「Miko 解读」的内容是我们自己的理解。</p>
+</footer>
+</div>
+</body>
+</html>
