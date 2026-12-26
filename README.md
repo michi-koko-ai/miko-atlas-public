@@ -7,7 +7,7 @@ Miko 的知识之海：一张由知识岛组成的个人航海图，也是一个
 <!-- MAP:START -->
 ## 总览图
 
-104 条记录，6 座岛，更新于 2026-12-26。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
+105 条记录，6 座岛，更新于 2026-12-26。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
 **一图** 是一图读懂长图，**页面** 是精读页面，**记录** 是条目数据。标题链接到原文。
 
 > 网站：https://michi-koko-ai.github.io/miko-atlas-public/ 。**页面** 是 GitHub Pages 上的精读页面，**源文件** 是这个仓库里的同一个文件。原文配图和中文全译不在公开版里，请看原文链接。
@@ -16,7 +16,7 @@ Miko 的知识之海：一张由知识岛组成的个人航海图，也是一个
 flowchart LR
   ai["AI<br/>AI 星空岛 · 7 条"]
   inference["AI 推理<br/>推理齿轮工坊 · 6 条"]
-  agents["AI Agents<br/>智能体浮空岛 · 46 条"]
+  agents["AI Agents<br/>智能体浮空岛 · 47 条"]
   memory["记忆与上下文<br/>记忆书林 · 12 条"]
   eval["评测与安全<br/>评测灯塔 · 19 条"]
   hci["人机交互<br/>人机集市 · 14 条"]
@@ -58,11 +58,12 @@ flowchart LR
 - 12-12 [Persistent reasoning（OpenAI API 指南）](https://developers.openai.com/api/docs/guides/persistent-reasoning) · [记录](content/entries/2026/12/2026-12-12-openai-persistent-reasoning.json)
 
 <a id="agents-岛"></a>
-### AI Agents · 智能体浮空岛（46 条）
+### AI Agents · 智能体浮空岛（47 条）
 
 智能体的架构、主动性、工具和多智能体协作。
 
 - 12-26 [Miko 主动管家：实施任务拆解](https://claude.ai/artifact/H5reJT9jpX4qDjQ2cU9J49) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-miko-proactive-implementation-plan/) · [源文件](content/pages/2026-12-26-miko-proactive-implementation-plan/index.html) · [记录](content/entries/2026/12/2026-12-26-miko-proactive-implementation-plan.json)
+- 12-26 [怎么把更大的活交给 Claude Code](https://x.com/addyosmani/status/2136723307953262903) · [一图](content/pages/2026-12-26-addyosmani-bigger-work/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-addyosmani-bigger-work/) · [源文件](content/pages/2026-12-26-addyosmani-bigger-work/index.html) · [记录](content/entries/2026/12/2026-12-26-addyosmani-bigger-work.json)
 - 12-25 [全双工是下一个 ReAct：2027 年的六个方向](https://x.com/shao_yiwen75656/status/2136239672586350749) · [一图](content/pages/2026-12-25-shao-yiwen-full-duplex/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-25-shao-yiwen-full-duplex/) · [源文件](content/pages/2026-12-25-shao-yiwen-full-duplex/index.html) · [记录](content/entries/2026/12/2026-12-25-shao-yiwen-full-duplex.json)
 - 12-24 [面向人类注意力的 Harness 工程：拆解 MiniMax Bunny 的核心机制](https://x.com/Shijie_MiniMax/status/2135958034560291222) · [一图](content/pages/2026-12-24-shijie-minimax-bunny/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-24-shijie-minimax-bunny/) · [源文件](content/pages/2026-12-24-shijie-minimax-bunny/index.html) · [记录](content/entries/2026/12/2026-12-24-shijie-minimax-bunny.json)
 - 12-24 [Miko 主动管家架构 v2：从 Bunny 和一百篇阅读里重新设计](https://claude.ai/artifact/F9uPhMYLkgRAL7yadYipCC) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-24-miko-proactive-architecture-v2/) · [源文件](content/pages/2026-12-24-miko-proactive-architecture-v2/index.html) · [记录](content/entries/2026/12/2026-12-24-miko-proactive-architecture-v2.json)

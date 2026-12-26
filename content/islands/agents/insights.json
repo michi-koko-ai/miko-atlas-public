@@ -165,5 +165,16 @@
       "2026-12-22-anthropic-multi-agent-research",
       "2026-12-14-mas-loses-to-single-agent"
     ]
+  },
+  {
+    "date": "2026-12-26",
+    "text": "给 coding agent 交大活，关键从写好步骤转到准备好验证：让它自己能启动和测试应用、用测试钩子决定完没完、用另一个不带上下文的 agent 反驳结论，人只看最难撤销的改动和没核实的部分。Addy 三篇（测试、Opus 5.6 提示、交大活）是同一条线，数字都是作者的演示。",
+    "confidence": "有把握",
+    "status": "被加强",
+    "evidence": [
+      "2026-12-26-addyosmani-bigger-work",
+      "2026-12-17-addyosmani-testing-coding-agents",
+      "2026-12-21-addyosmani-opus-5-6-prompting"
+    ]
   }
 ]

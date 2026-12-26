@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂：怎么把更大的活交给 Claude Code</title>
+<meta name="claude:search" content="一张长图概括 Addy Osmani（@addyosmani，Claude Code @anthropicai）2026 年 12 月 26 日的 X 长文《How to hand Claude Code bigger work》：12 条建议，先让 Claude 会跑会测你的应用（run skill、/verify），再把整个问题交给它、只说结果不写步骤、开工前让它采访你、用第二个 Claude 反驳结论、Stop hook 跑测试、纠正两次就写进 CLAUDE.md、用白话给 auto mode 写 allow 和 soft_deny 规则、长任务搬到云端合上电脑、每周自动杂活、/ship 和 Auto-fix 把 PR 收尾、合并前先问最难撤销的改动。类似 Claude Code 最佳实践、agent 验证、长任务交接的一图读懂。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>怎么把更大的活交给 Claude Code（How to hand Claude Code bigger work）</h1>
+  <p>Addy Osmani（@addyosmani）· X 长文 · 2026-12-26 · <a href="https://x.com/addyosmani/status/2136723307953262903">X 原文</a> · 中文详细译述</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="9628" alt="一图读懂：Addy Osmani 的《How to hand Claude Code bigger work》。依次是：一句话结论；他怎么和 Claude Code 合作；教 Claude 跑和测你的应用；验证方式；作者演示里的数字；把要求升一级和只说结果；开工前让它采访你；第二个 Claude 反驳；Stop hook 循环；纠正两次写成规则和 auto mode 规则；云端、每周杂活和 PR 收尾；合并前先问什么；12 条建议放在一次任务的四个阶段；用到 Miko；怎么用。">
+  <a href="#core" style="left:5.56%;top:7.10%;width:88.89%;height:7.27%"><span>core</span></a>
+  <a href="#how" style="left:5.56%;top:15.12%;width:88.89%;height:5.06%"><span>how</span></a>
+  <a href="#tip1" style="left:5.56%;top:20.93%;width:43.52%;height:5.86%"><span>tip1</span></a>
+  <a href="#verify" style="left:50.93%;top:20.93%;width:43.52%;height:5.86%"><span>verify</span></a>
+  <a href="#nums" style="left:5.56%;top:27.53%;width:88.89%;height:6.56%"><span>nums</span></a>
+  <a href="#tip2" style="left:5.56%;top:34.85%;width:43.52%;height:5.86%"><span>tip2</span></a>
+  <a href="#tip3" style="left:50.93%;top:34.85%;width:43.52%;height:5.86%"><span>tip3</span></a>
+  <a href="#tip4" style="left:5.56%;top:41.45%;width:88.89%;height:4.44%"><span>tip4</span></a>
+  <a href="#tip5" style="left:5.56%;top:46.64%;width:88.89%;height:8.41%"><span>tip5</span></a>
+  <a href="#tip6" style="left:5.56%;top:55.80%;width:88.89%;height:5.35%"><span>tip6</span></a>
+  <a href="#tip7" style="left:5.56%;top:61.90%;width:43.52%;height:5.86%"><span>tip7</span></a>
+  <a href="#tip8" style="left:50.93%;top:61.90%;width:43.52%;height:5.86%"><span>tip8</span></a>
+  <a href="#away" style="left:5.56%;top:68.50%;width:88.89%;height:5.06%"><span>away</span></a>
+  <a href="#tip12" style="left:5.56%;top:74.31%;width:43.52%;height:5.86%"><span>tip12</span></a>
+  <a href="#read" style="left:50.93%;top:74.31%;width:43.52%;height:5.86%"><span>read</span></a>
+  <a href="#mine-phases" style="left:5.56%;top:80.92%;width:88.89%;height:5.06%"><span>mine-phases</span></a>
+  <a href="#mine-miko" style="left:5.56%;top:86.73%;width:43.52%;height:5.75%"><span>mine-miko</span></a>
+  <a href="#doubts" style="left:50.93%;top:86.73%;width:43.52%;height:5.75%"><span>doubts</span></a>
+  <a href="#howto" style="left:5.56%;top:93.23%;width:88.89%;height:3.95%"><span>howto</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#how">2 流程</a><a href="#tip1">3 Tip 1</a><a href="#verify">4 验证</a><a href="#nums">5 数字</a><a href="#tip2">6 Tip 2</a><a href="#tip3">7 Tip 3</a><a href="#tip4">8 Tip 4</a><a href="#tip5">9 Tip 5</a><a href="#tip6">10 Tip 6</a><a href="#tip7">11 Tip 7</a><a href="#tip8">12 Tip 8</a><a href="#away">13 Tip 9–11</a><a href="#tip12">14 Tip 12</a><a href="#read">15 读代码</a><a href="#mine-phases">16 阶段</a><a href="#mine-miko">17 Miko</a><a href="#doubts">18 存疑</a><a href="#howto">怎么用</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>一句话：交更大的活，同时不丢掌控</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>Addy Osmani（现在在 Anthropic 做 Claude Code）这篇 17 分钟的 X 长文是他前两篇（怎么用 Claude Code、给编程 agent 的测试）的续集，给出 <b>12 条</b>建议。第一条讲让 Claude 自己验证，后 11 条讲<b>交出更大的任务，同时保持掌控</b>。写法以桌面 app 和云端为主，终端命令另注，每条都附一段可以直接复制的提示词。</p><p>核心论点：当 Claude 能自己启动应用、跑测试、检查自己的断言，它就从「修下一个 bug 的工具」变成「更能干的问题解决者」。作者建议今天至少试一条，最好是第一条。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="how">
+  <h2><span class="n">2</span>作者怎么和 Claude Code 合作</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>这张图就是全文的骨架：<b>人给大目标，Claude 拆和查，另一个 Claude 挑错，人看证据。</b>底部那条「Claude 缺了什么」很关键：说了两次的 → CLAUDE.md 规则；它跑不起应用 → verify skill；它看不到你看到的 → 接一个日志 connector。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="tip1">
+  <h2><span class="n">3</span>Tip 1 教 Claude 怎么跑、怎么测你的应用</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>测试过了，不代表应用真能启动。复杂项目（要 token、要先起数据库、启动命令不标准）可能要几轮，新会话还得重新摸索。所以<b>花一次让它学会，并写成 skill</b>。命令：<code>/run-skill-generator</code>。</p><p>作者的小演示里，Claude 大约半分钟写出一个小 skill（启动命令、token、一个基本测试），过程中还发现：请求一个不认识的端口会让整个服务器崩掉，之前没人问过它。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="box"><b>注意：</b>提交前要读一遍 Claude 写的 skill，你、团队和云端的 Claude 都会用它。有了启动文档，就能用 <code>/verify</code> 确认改动不只在测试里成立，在运行的应用里也成立；桌面 app 里 Claude 还能在 Browser 面板打开应用点一遍，你可以看着。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="verify">
+  <h2><span class="n">4</span>验证工具箱：按要抓的错选检查</h2>
+  <p>作者说验证本身是个大题目，也是他最建议团队花时间的地方：端到端测试、功能地图、属性测试、TLA+、Lean、多 agent 对抗审查，都是尽早抓错的机会。给 agent 一个验证工作的办法，输出质量会大幅提升。</p><div class="mine"><b>Miko 解读：</b>把 Tip 1 的图和 Tip 5 合起来，可以看成一张「检查方式 → 抓什么错」的表。越往下越贵，也越能抓到人想不到的错。注意作者图里的提醒：TLA+ 和 Lean 查的是代码的模型，所以要让 Claude 在真实应用里复现它们找到的问题。<svg viewBox="0 0 690 300" role="img" aria-label="Miko 示意：验证的六种方式和各自抓的错：跑起来抓启动失败；端到端和功能地图抓用户流程；属性测试抓边界；TLA+ 抓事件顺序；Lean 证明核心规则；第二个 Claude 反驳第一个的假设" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="m2c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><text x="20" y="22" font-size="12" fill="var(--mut)" text-anchor="start" font-weight="700">检查方式</text><text x="220" y="22" font-size="12" fill="var(--mut)" text-anchor="start" font-weight="700">怎么查</text><text x="430" y="22" font-size="12" fill="var(--mut)" text-anchor="start" font-weight="700">抓什么样的错（原文例子）</text><rect x="10" y="34" width="660" height="36" rx="8" fill="var(--pale)" stroke="var(--line)"/><text x="22" y="57" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="700">跑起来</text><text x="220" y="57" font-size="12.5" fill="var(--sl)" text-anchor="start" font-weight="400">/verify · 浏览器点一遍</text><text x="430" y="57" font-size="12.5" fill="var(--clay)" text-anchor="start" font-weight="400">测试过了但启动就崩</text><rect x="10" y="76" width="660" height="36" rx="8" fill="var(--bg)" stroke="var(--line)"/><text x="22" y="99" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="700">端到端 + 功能地图</text><text x="220" y="99" font-size="12.5" fill="var(--sl)" text-anchor="start" font-weight="400">用户流程</text><text x="430" y="99" font-size="12.5" fill="var(--clay)" text-anchor="start" font-weight="400">顾客还能不能买</text><rect x="10" y="118" width="660" height="36" rx="8" fill="var(--pale)" stroke="var(--line)"/><text x="22" y="141" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="700">属性测试</text><text x="220" y="141" font-size="12.5" fill="var(--sl)" text-anchor="start" font-weight="400">成百上千个随机输入</text><text x="430" y="141" font-size="12.5" fill="var(--clay)" text-anchor="start" font-weight="400">边界：空购物车 + 1 分钱券</text><rect x="10" y="160" width="660" height="36" rx="8" fill="var(--bg)" stroke="var(--line)"/><text x="22" y="183" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="700">TLA+ 模型</text><text x="220" y="183" font-size="12.5" fill="var(--sl)" text-anchor="start" font-weight="400">穷举事件顺序</text><text x="430" y="183" font-size="12.5" fill="var(--clay)" text-anchor="start" font-weight="400">两个 worker 同一个任务</text><rect x="10" y="202" width="660" height="36" rx="8" fill="var(--pale)" stroke="var(--line)"/><text x="22" y="225" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="700">Lean 证明</text><text x="220" y="225" font-size="12.5" fill="var(--sl)" text-anchor="start" font-weight="400">对所有输入成立</text><text x="430" y="225" font-size="12.5" fill="var(--clay)" text-anchor="start" font-weight="400">退款永远不超过扣款</text><rect x="10" y="244" width="660" height="36" rx="8" fill="var(--bg)" stroke="var(--line)"/><text x="22" y="267" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="700">第二个 Claude</text><text x="220" y="267" font-size="12.5" fill="var(--sl)" text-anchor="start" font-weight="400">专门反驳结论</text><text x="430" y="267" font-size="12.5" fill="var(--clay)" text-anchor="start" font-weight="400">第一个 Claude 自己的假设</text><line x1="676" y1="40" x2="676" y2="280" stroke="var(--mut)" stroke-width="2" marker-end="url(#m2)"/></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="nums">
+  <h2><span class="n">5</span>作者演示里的数字</h2>
+  <ul><li><b>11/12</b>：演示项目里 12 份（编造的）崩溃报告，Claude 把 11 份追到 2 个根因，复现、修好、补测试；第 12 份说明看不懂，并列出每周自动做需要的权限。</li><li><b>3.2 s → 约 40 ms</b>：导出 20,000 条记录的 CSV，Claude 自己找到 3 个瓶颈，输出不变、测试全过。</li><li><b>9</b>：Stop hook 连续挡 8 次后，Claude Code 放行下一次并结束这一轮，所以图里是 9。</li><li><b>~200 行</b>：CLAUDE.md 建议控制在 200 行左右，太长效果变差。</li><li><b>388 / 180</b>：几周内 Boris Cherny 的每日杂活开了 388 个 PR，合并了 180 个，都有人审。</li><li><b>90%+</b>：作者说团队里很多人现在 90% 以上的工作用 Project 管云端会话来做。</li></ul><div class="mine"><b>Miko 解读：</b>这些都是作者在自己的小演示项目上跑出来的，或者是他转述的团队情况，我们没有核实。原文的会话截图右上角大多标着「Illustrative（示意）」，图下也写明哪些是真实运行、哪些是示意，读的时候要分开看。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="tip2">
+  <h2><span class="n">6</span>Tip 2 把整个、最有野心的问题交给它</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>说「修这个崩溃」，你得到一个修好的崩溃；你真正要的是一个不崩的应用。可以直接这么要，前提是让 Claude 看到你看到的：崩溃报告、哪个版本来自哪个提交、复现步骤。</p><div class="quote">提示词（译）：看 crash-reports/ 里的崩溃报告，找出大多数背后的原因。逐个复现、修好，并证明它不再发生。然后告诉我你缺什么权限，这样以后每周不用我也能做。</div><p>不知道从哪开始？看你上次让它做的小事，升一级：「修这个测试」→「修好所有不稳定的测试并保持」；「修这个 bug」→「过一遍反馈队列，逐个修好并验证」。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="box"><b>注意：</b>先挑一个领域，细读前几个修复。最后那句的回答基本就是你接下来要接的东西（桌面 app 里点输入框旁的 +，找 Connectors）。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="tip3">
+  <h2><span class="n">7</span>Tip 3 描述结果，把步骤留给 Claude</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>很容易把整个流程写给 Claude：做这个、存到文件、再开一个 agent……它通常会照你写的走，即使有更快的路。大任务就写<b>想要的结果、限制、怎么算达成</b>，其余放开。</p><div class="quote">提示词（译）：src/export.js 的 CSV 导出太慢。把 20,000 条记录的导出压到 100 ms 以内，输出和现在一样，测试全部通过。怎么做你决定。给我看前后耗时。</div><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="box"><b>注意：</b>数字干了大部分活，因为 Claude 能测量、能迭代逼近，所以可以定一个你觉得已经偏乐观的数。长任务用 <code>/goal</code>，让另一个模型判断有没有达成。没数字就找别的对照：失败的测试、截图、旧版本。限制要写明（比如「别碰这些文件」）。只有真重要（比如发布）才写步骤。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="tip4">
+  <h2><span class="n">8</span>Tip 4 大活开工前，让 Claude 采访你</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>大任务里有很多你忘了提的决定，等你发现时 Claude 已经替你猜了。小事无所谓，但跑几个小时的活，最后才发现第一个猜测就错了会很难受。所以让它先问。</p><div class="quote">提示词（译）：我想让顾客能从这个项目把潮汐历史下载成 CSV。在计划或写任何东西之前，先看代码，然后就还不清楚的地方采访我。一次问一个，先问我的回答会改变设计的，每个都给出你的最佳猜测。剩下的不再重要时停下，总结我们定了什么。</div><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="box"><b>注意：</b>趁还在桌前做这一步，再把总结交给云端会话。代码对你是新的，就先要一次「盲点扫描」（Thariq Shihipar 的叫法）：让 Claude 告诉你你不知道自己不知道的东西。有些问题开工后才冒出来，可以在提示词里加：<i>边做边维护 implementation-notes.md。如果必须偏离我们定的方案，选更安全的做法，写下做了什么和为什么，然后继续。</i>回来时先读这个文件。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="tip5">
+  <h2><span class="n">9</span>Tip 5 用第二个 Claude 挑战结论</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>让 Claude 验证自己的分析，本质上是让它验证自己的假设。更好的做法：把结论交给一个<b>新的、隔离的 subagent，让它想办法推翻</b>。在 Tip 1 的演示服务器上，第二个 subagent 启动应用、发了几个坏请求，得到一份多数附带命令的结论清单，改正了第一个的几条说法，还找到两种让服务器崩溃的方法。</p><div class="quote">提示词（译）：让一个 subagent 列出 server.js 所有问题。再让第二个全新的 subagent 跑代码，逐条去证明它们是错的。只给我看撑住的那些，附上你跑了什么。</div><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="box"><b>注意：</b>两个 subagent 比一个贵，留给关键代码。写作也能用：让第二个找没有依据的说法。桌面 app 的 Background tasks 面板能看每个在干什么。竞态 bug（比如两个 worker 抢同一个任务）可以更进一步：让 Claude 用 TLA+ 模拟、找出导致问题的事件顺序，再在真代码里复现，然后才修。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="tip6">
+  <h2><span class="n">10</span>Tip 6 用 Stop hook 触发测试</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>在 Claude 快结束时用 Stop hook 跑测试，失败就让它回去修，避免回来看到「完成」和一个坏掉的构建。但要保证 hook 不和你的提示词冲突，而且一开始测试是绿的。</p><pre>{ "hooks": { "Stop": [ { "hooks": [ { "type": "command", "command": "npm test >&amp;2 || { echo 'Tests failed'; exit 2; }" } ] } ] } }</pre><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="box"><b>注意：</b>放进 .claude/settings.json 并提交，桌面 app 和带这个仓库的云端会话都会跑（Project 里的线程不跑，靠 CI）。连挡 8 次后 Claude Code 会放行下一次；计数器在 Claude 每次用工具时清零。测试慢就只挂一部分。测试只覆盖你想到的，配合 Tip 1 用。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="tip7">
+  <h2><span class="n">11</span>Tip 7 同一件事纠正两次，就写成规则</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>聊天里纠正一次没问题，但下周新会话呢？同一个问题纠正第二次时，就把它变成规则。</p><div class="quote">提示词（译）：你又用了旧的日期 helper。往 CLAUDE.md 加一条短规则，免得下次再犯，写明新 helper 在哪，保存前先给我看那一行。</div><p>有时规则帮不上，因为 Claude 只是没有你手里的东西。可以问：<i>你当时需要看到什么，才能一次做对？</i>可能是它访问不了的日志、工单或设计文档，接一次，这个项目后面的任务都受益。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="box"><b>注意：</b>CLAUDE.md 尽量在 200 行左右以内，太长会失效；完整流程改写成 skill。两者都在仓库里，云端会话也能用。定期清理，至少在换新模型时；用 <code>/doctor prompt-audit CLAUDE.md</code> 看哪些行会被删或改写及原因，你批准前什么都不变。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="tip8">
+  <h2><span class="n">12</span>Tip 8 用白话告诉 auto mode 能做和不能做什么</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>auto mode（自己决定动作，在输入框下的模式选择里选）不知道你的禁忌，比如某个文件夹不能替换。要像对新同事一样用白话告诉它。<code>soft_deny</code> 写不该做的，<code>allow</code> 写它常卡住的常见动作；软规则在你点名要求那个具体动作时可以越过，硬规则（<code>hard_deny</code>）不行。</p><pre>{ "autoMode": { "soft_deny": [ "$defaults", "Deleting or rewriting anything under data/tide-archive/" ], "allow": [ "$defaults", "Restarting the harbor-log dev server on port 4000" ] } }</pre><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="box"><b>注意：</b>列表里总要带 "$defaults"，免得覆盖默认行为。写在 ~/.claude/settings.json（项目的 settings.json 会被忽略），桌面和终端都从这读；云端会话在另一台机器上，读不到，要在仓库根目录 CLAUDE.md 里写一句普通的话，auto mode 也会考虑。永远不想被改的文件夹别只靠 soft_deny：auto mode 通常不查这些规则就批准项目里的编辑，所以再加权限 deny 规则 <code>Edit(data/tide-archive/**)</code> 提交到仓库的 .claude/settings.json；soft_deny 保留，它管 rm 这类 shell 命令。终端里也可以在 /permissions 的 Auto mode 页配置，或用 <code>/auto-mode-setup</code> 生成初稿。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="away">
+  <h2><span class="n">13</span>Tip 9–11 离开电脑，活接着干</h2>
+  <h3>Tip 9 长任务搬到云端，合上电脑</h3><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>长任务不必跑在笔记本上。桌面 app 开会话时在 Cloud 下选环境，合上电脑任务照跑，可在 claude.ai 或手机上看；正在本地跑的，点会话标题旁 ⋯ 选 Continue in cloud。可以同时跑很多个会话；不想管八个会话，就用 <b>Project</b> 说清结果，让它启动、管理、汇报这些会话（Project 还在 beta、逐步开放）。作者说团队很多人现在 90%+ 的工作这样做。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="box"><b>注意：</b>GitHub 只需连一次，推送后云端才能拉到当前分支。必须在本机跑又不想盯着，在会话里输入 <code>/rc</code> 用手机远程看（电脑要开着、用 Claude 账号而不是 API key，Team 和 Enterprise 要 Owner 开启 Remote Control）。终端：<code>claude --cloud "…"</code> 发起，<code>/desktop</code> 搬到桌面 app，<code>claude --teleport</code> 把云端会话拉回终端（先提交或暂存本地改动、同一仓库、Claude 已推送分支）。作者顺带说最近更喜欢用语音和 Claude 说话，推荐 Claude Duet 和 Claude Code 的语音：出门散步前排几个想法，回来 PR 和视频预览就好了。</div><h3>Tip 10 自动化反复出现的杂活</h3><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>有些杂活永远做不完：测试坏、文档过时、死代码。同一件杂活已经让 Claude 做过两次，就设成每周的云端任务。桌面 app 侧边栏 Scheduled → New task → Cloud，选仓库，设周一 9 点。</p><div class="quote">提示词（译）：看我们最近的 CI 运行，挑一个还没有对应 PR 的最不稳定测试。修它的根因。然后开一个 draft PR，证明它之前会失败、现在连续 20 次通过。找不到或复现不了，就别开 PR，告诉我你查了什么。</div><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="box"><b>注意：</b>不必全合并。几周里 Boris Cherny 的每日杂活开了 388 个 PR，合了 180 个，都有真人审。需要 Claude 订阅和 GitHub 仓库，算你的用量；Claude 在 GitHub 上的动作都以你的名义；默认带上你所有 connector，用不到的去掉。仍是研究预览。终端用 <code>/schedule</code>。</div><h3>Tip 11 让 Claude 把 PR 准备到可以合并</h3><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>最慢的常常是收尾：开 PR、等测试、改错字、再等、回评论。<code>/ship</code> 带你走完，合并由你来。先跑 <code>git status</code>，因为 /ship 会提交所有未提交的改动，包括你忘了的临时文件；它只按文件名查密钥，不查内容。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="box"><b>注意：</b>桌面 app 会先弹卡片，你点 Allow 前什么都不提交。会话要开着、电脑醒着、分支已检出。<code>/ship low</code> 轻量审查，<code>/ship stop</code> 停止。先关掉 auto-merge，否则检查一过就自动合并；Claude Code 会挡 Claude 自己的合并命令但不保证，重要的话保护分支。云端还没有 /ship：在会话里直接开 PR，然后在 Changes 卡片标题旁 ⋯ 打开 Auto-fix，Claude 会处理失败的检查和审查评论，电脑合上也行（仓库要装 Claude GitHub App）。GitHub 要 Claude Code 2.1.333+（Windows 2.1.339）和登录的 GitHub CLI；公开仓库 /ship 不提交；GitLab、Bitbucket、Azure DevOps 要 2.1.348+；用 API key 或云厂商时只有审查和有限的跟踪。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="tip12">
+  <h2><span class="n">14</span>Tip 12 完成前先定好你要审什么</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>长任务的改动可能多到你看不完。读代码之前，先让 Claude 讲清它的产出、遗漏和决定。</p><div class="quote">提示词（译）：在我读代码之前：这些改动里，哪个错了最难撤销？每个改动你跑了什么来查？然后列出你没查的，以及你做的、我应该知道的决定。</div><p>对 Tip 3 的导出，Claude 说它只在一份数据上对比了新旧版本，还指出原代码一个怪地方：两个站点同名时，同一分钟的数据会合成一行；因为要求输出不变，它保留了。作者提醒：这仍是 Claude 自己的说法，最好亲手重跑一个它的检查。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="read">
+  <h2><span class="n">15</span>然后再读代码</h2>
+  <p>接着点 Changes 卡片里的行数（比如 +12 -1）在对话旁打开 diff，悬停某行点 + 留评论，发出后 Claude 会处理。不必逐行读 Claude 写的所有代码，<b>专注难以或昂贵回滚的改动：登录、计费、删数据、迁移</b>；其他改动靠 Tip 1、5、6 的检查。</p><p>任务还在做时想问问题：Cmd+;（Windows 用 Ctrl+;）或输入 <code>/btw</code> 开侧边聊天，它能读目前的会话，回答不进主对话。</p><div class="box"><b>注意：</b>云端会话的 diff 可能不含没推送的改动，让 Claude 提交并推送。终端里 <code>/diff</code> 在侧边栏打开改动，需要 git 仓库、全屏模式（<code>/tui fullscreen</code>）和至少 110 列宽。</div><h3>结尾</h3><p>做完一个大任务后，想想你在哪里还得替 Claude 插手：贴了一段日志？做了一个本可以写下来的决定？把那一处补上，然后交更大的目标。记一份「没成功」的清单，新模型来了再回看。别因为觉得 Claude 会失败就默认把任务砍小：整个要，一起找到极限。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mine-phases">
+  <h2><span class="n">16</span>Miko 解读：12 条放进一次任务的四个阶段</h2>
+  <div class="mine"><b>Miko 解读：</b>原文按编号讲，但 12 条其实分布在一次任务的四个阶段。按阶段记更好用：开工前说清要什么，运行中让它自己证明，离开时不用盯着，回来后只看要紧的。结尾那句「这次在哪插手，下次就补上」把四段连成一个循环，每一圈都能交更大的活。<svg viewBox="0 0 680 300" role="img" aria-label="Miko 示意：12 条建议按一次任务的四个阶段排列：开工前 2、3、4；运行中 1、6、8；离开时 9、10、11；回来后 5、12、7；虚线箭头表示每次把插手的地方补上，再交更大的活" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="m1c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><rect x="10" y="20" width="150" height="56" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="85.0" y="44.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">开工前</text><text x="85.0" y="63.0" text-anchor="middle" font-size="12" fill="var(--sl)">说清要什么</text><line x1="160" y1="48" x2="176" y2="48" stroke="var(--mut)" stroke-width="2" marker-end="url(#m1)"/><rect x="18" y="96" width="134" height="32" rx="8" fill="var(--bg)" stroke="var(--line)"/><text x="85" y="117" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="400">2 整个问题</text><rect x="18" y="136" width="134" height="32" rx="8" fill="var(--bg)" stroke="var(--line)"/><text x="85" y="157" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="400">3 只说结果</text><rect x="18" y="176" width="134" height="32" rx="8" fill="var(--bg)" stroke="var(--line)"/><text x="85" y="197" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="400">4 先采访你</text><rect x="178" y="20" width="150" height="56" rx="10" fill="var(--ink)" stroke="var(--line)"/><text x="253.0" y="44.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--bg)">运行中</text><text x="253.0" y="63.0" text-anchor="middle" font-size="12" fill="var(--bg)">让它自己证明</text><line x1="328" y1="48" x2="344" y2="48" stroke="var(--mut)" stroke-width="2" marker-end="url(#m1)"/><rect x="186" y="96" width="134" height="32" rx="8" fill="var(--bg)" stroke="var(--line)"/><text x="253" y="117" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="400">1 会跑会测</text><rect x="186" y="136" width="134" height="32" rx="8" fill="var(--bg)" stroke="var(--line)"/><text x="253" y="157" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="400">6 Stop hook</text><rect x="186" y="176" width="134" height="32" rx="8" fill="var(--bg)" stroke="var(--line)"/><text x="253" y="197" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="400">8 auto mode 规则</text><rect x="346" y="20" width="150" height="56" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="421.0" y="44.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">离开时</text><text x="421.0" y="63.0" text-anchor="middle" font-size="12" fill="var(--sl)">不用盯着</text><line x1="496" y1="48" x2="512" y2="48" stroke="var(--mut)" stroke-width="2" marker-end="url(#m1)"/><rect x="354" y="96" width="134" height="32" rx="8" fill="var(--bg)" stroke="var(--line)"/><text x="421" y="117" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="400">9 搬到云端</text><rect x="354" y="136" width="134" height="32" rx="8" fill="var(--bg)" stroke="var(--line)"/><text x="421" y="157" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="400">10 每周杂活</text><rect x="354" y="176" width="134" height="32" rx="8" fill="var(--bg)" stroke="var(--line)"/><text x="421" y="197" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="400">11 PR 收尾</text><rect x="514" y="20" width="150" height="56" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="589.0" y="44.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">回来后</text><text x="589.0" y="63.0" text-anchor="middle" font-size="12" fill="var(--sl)">只看要紧的</text><rect x="522" y="96" width="134" height="32" rx="8" fill="var(--bg)" stroke="var(--line)"/><text x="589" y="117" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="400">5 第二个 Claude</text><rect x="522" y="136" width="134" height="32" rx="8" fill="var(--bg)" stroke="var(--line)"/><text x="589" y="157" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="400">12 先问风险</text><rect x="522" y="176" width="134" height="32" rx="8" fill="var(--bg)" stroke="var(--line)"/><text x="589" y="197" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="400">7 纠正写成规则</text><path d="M640 230 C 640 270, 340 270, 90 250" fill="none" stroke="var(--clay)" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#m1c)"/><text x="340" y="286" font-size="12.5" fill="var(--clay)" text-anchor="middle" font-weight="700">这次你在哪儿插了手，下次就补上那一处（结尾的建议）</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mine-miko">
+  <h2><span class="n">17</span>Miko 解读：怎么用到 Miko OS</h2>
+  <div class="mine"><b>Miko 解读：</b>你的 Miko 工作方式（验证通过后直接推 main、进度写进仓库好让别的 agent 接手）和这篇很合拍，缺的主要是「让 agent 自己证明」这一层。可以照搬的五处：<svg viewBox="0 0 680 300" role="img" aria-label="Miko 示意：把五条建议用到 Miko OS：run skill 加 verify、提交 Stop hook、长任务交云端线程、每周修一个不稳定测试、报告先写风险" style="width:100%;height:auto;display:block;margin:10px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="m3c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><rect x="10" y="14" width="220" height="44" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="120.0" y="41.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Tip 1 run skill + /verify</text><line x1="232" y1="36" x2="268" y2="36" stroke="var(--clay)" stroke-width="2" marker-end="url(#m3c)"/><rect x="270" y="14" width="400" height="44" rx="10" fill="var(--bg)" stroke="var(--clay)"/><text x="284" y="41" font-size="13" fill="var(--ink)" text-anchor="start" font-weight="400">每个 Miko 仓库写一个 run skill，常驻 agent 先自检再报</text><rect x="10" y="70" width="220" height="44" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="120.0" y="97.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Tip 6 Stop hook</text><line x1="232" y1="92" x2="268" y2="92" stroke="var(--clay)" stroke-width="2" marker-end="url(#m3c)"/><rect x="270" y="70" width="400" height="44" rx="10" fill="var(--bg)" stroke="var(--clay)"/><text x="284" y="97" font-size="13" fill="var(--ink)" text-anchor="start" font-weight="400">miko 仓库提交 settings.json，测试不过不算完成</text><rect x="10" y="126" width="220" height="44" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="120.0" y="153.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Tip 9 + Projects</text><line x1="232" y1="148" x2="268" y2="148" stroke="var(--clay)" stroke-width="2" marker-end="url(#m3c)"/><rect x="270" y="126" width="400" height="44" rx="10" fill="var(--bg)" stroke="var(--clay)"/><text x="284" y="153" font-size="13" fill="var(--ink)" text-anchor="start" font-weight="400">长任务交云端线程，你只和一个 Claude 说话</text><rect x="10" y="182" width="220" height="44" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="120.0" y="209.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Tip 10 每周杂活</text><line x1="232" y1="204" x2="268" y2="204" stroke="var(--clay)" stroke-width="2" marker-end="url(#m3c)"/><rect x="270" y="182" width="400" height="44" rx="10" fill="var(--bg)" stroke="var(--clay)"/><text x="284" y="209" font-size="13" fill="var(--ink)" text-anchor="start" font-weight="400">例：每周修一个最不稳定的测试，出 draft PR</text><rect x="10" y="238" width="220" height="44" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="120.0" y="265.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Tip 12 先问风险</text><line x1="232" y1="260" x2="268" y2="260" stroke="var(--clay)" stroke-width="2" marker-end="url(#m3c)"/><rect x="270" y="238" width="400" height="44" rx="10" fill="var(--bg)" stroke="var(--clay)"/><text x="284" y="265" font-size="13" fill="var(--ink)" text-anchor="start" font-weight="400">报告开头写：最难撤销的、跑了什么、没查什么</text></svg>其中 Stop hook 在 Project 线程里不生效（原文明说），Miko 的云端线程要靠 CI 或线程自己的验证步骤兜底。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="doubts">
+  <h2><span class="n">18</span>存疑点</h2>
+  <div class="mine"><b>Miko 解读：存疑点</b><ul><li>所有演示数字（11/12、3.2 s → 40 ms、9 次、388/180）来自作者的小示例项目或转述，我们没有复现。</li><li>多数会话截图标着「Illustrative」，图下注明哪些是真实运行、哪些是示意或取自文档。</li><li>版本号（2.1.333、2.1.348 等）、命令（/run-skill-generator、/goal、/doctor prompt-audit、/ship、/btw、/tui）和 auto mode 字段我们没有逐个在文档里核对。</li><li>作者在 Anthropic 做 Claude Code，文中推荐自家产品（Projects、Claude Duet 语音），有立场。</li><li>结尾的 Pangram「95% 人类写作」是作者贴的第三方结果。</li></ul></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="howto">
+  <h2>怎么用这篇</h2>
+  <ul><li><b>今天</b>：在一个项目里跑 <code>/run-skill-generator</code>，读一遍 skill 再提交，之后改动都用 <code>/verify</code>。</li><li><b>下一个大活</b>：先让 Claude 采访你（Tip 4），再只写结果和数字（Tip 3），交给云端（Tip 9）。</li><li><b>合并前</b>：先问最难撤销的、跑了什么、没查什么、做了什么决定（Tip 12），只逐行读高风险部分。</li><li><b>换模型时</b>：回看「没成功」清单，清理 CLAUDE.md。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://x.com/addyosmani/status/2136723307953262903">How to hand Claude Code bigger work</a>，Addy Osmani（@addyosmani），X 长文，2026-12-26。中文详细译述见 译述页。长图为 Miko 精读重绘；文中 27 张原图来自原文，版权归作者。标着「Miko 解读」的内容是我们自己的理解。</p>
+</footer>
+</div>
+</body>
+</html>

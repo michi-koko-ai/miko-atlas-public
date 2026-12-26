@@ -1,0 +1,38 @@
+{
+  "id": "2026-12-26-addyosmani-bigger-work",
+  "section": "agents",
+  "act": "read",
+  "type": "x",
+  "title": "怎么把更大的活交给 Claude Code",
+  "url": "https://x.com/addyosmani/status/2136723307953262903",
+  "source": "@addyosmani on X（Addy Osmani，2026-12-26）",
+  "topic": "给 coding agent 交大任务",
+  "summary": "作者给出 12 条把大任务交给 Claude Code 的做法：先教它自己启动和测试应用，开工前让它采访你，提示里只说结果、限制和证明，用第二个 Claude 反驳结论、用 Stop hook 让测试决定完没完，长任务搬到云端，合并前先问最难撤销的是什么、哪些没核实。文中演示数字是作者的，没有核实。",
+  "insights": [
+    "先会跑会测：用一个 run skill 教它启动、登录、走一遍流程，之后每次改动都能 /verify，自己发现 bug",
+    "只说结果不说步骤：写清目标、限制和证明（如 2 万条 CSV 导出 100 ms 内，输出不变，测试全过），怎么做交给它",
+    "大活开工前让它一次只问一个、先问最影响设计的问题，并附上它的最佳猜测，问够了就停，再写下决定的摘要",
+    "收尾时你只看证据：最难撤销的改动、它没核实的部分、第二个 Claude 反驳后留下的发现；纠正两次的事写进 CLAUDE.md",
+    "Miko 的理解：这 12 条可以按开工前、运行中、离开时、回来后四段放进一次任务，正好对应 Miko OS 里任务卡、Stop hook、云端线程和回报"
+  ],
+  "tags": [
+    "coding-agents",
+    "agent-harness",
+    "prompting",
+    "code-review",
+    "orchestration"
+  ],
+  "keywords": [
+    "claude-code",
+    "verify-skill",
+    "stop-hook",
+    "interview-before-build",
+    "second-opinion",
+    "cloud-sessions",
+    "auto-mode",
+    "claude-md",
+    "addy-osmani"
+  ],
+  "sharedAt": "2026-12-26",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-addyosmani-bigger-work/"
+}
