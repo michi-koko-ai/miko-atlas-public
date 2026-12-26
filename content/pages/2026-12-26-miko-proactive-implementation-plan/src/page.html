@@ -18,14 +18,15 @@
   <small>MIKO 研究 · 实施计划</small>
   <h1>Miko 主动管家：实施任务拆解</h1>
   <p>我的研究 · 2026-12-26 · 依据：Miko 主动管家架构 v2（提案 6 已改为 B+）· v1：Miko OS 架构方案</p>
-  <p class="lede">先做一条能跑通的细线：Discord 一句话进来，Chief 派给一个会话，机检通过后回到原线程，中间任何一步杀掉进程都不丢不重。之后每个里程碑只加一层：项目层、长期主会话、主动性与安全、7×24。13 个组件拆成 46 个任务，每个任务都写清交付什么、怎么测、在等什么。</p>
+  <p class="lede"><b>12 月 26 日更新：</b>Miko OS v1 的代码（michi-koko-ai/miko）已经在跑，46 个任务里 11 个已有、21 个是在原模块上改、14 个是新的，所以是在 v1 上逐步迁移，不重建，见<a href="#v1">第 0 节</a>。原计划：先做一条能跑通的细线：Discord 一句话进来，Chief 派给一个会话，机检通过后回到原线程，中间任何一步杀掉进程都不丢不重。之后每个里程碑只加一层：项目层、长期主会话、主动性与安全、7×24。13 个组件拆成 46 个任务，每个任务都写清交付什么、怎么测、在等什么。</p>
 </header>
 
-<nav class="toc"><a href="#tldr">结论</a><a href="#how">怎么拆</a><a href="#map">组件地图</a><a href="#data">数据模型</a><a href="#ms">里程碑</a><a href="#m0">M0</a><a href="#m1">M1</a><a href="#m2">M2</a><a href="#m3">M3</a><a href="#m4">M4</a><a href="#path">关键路径</a><a href="#test">测试</a><a href="#decide">要你拍板</a></nav>
+<nav class="toc"><a href="#tldr">结论</a><a href="#v1">从 v1 代码开始</a><a href="#how">怎么拆</a><a href="#map">组件地图</a><a href="#data">数据模型</a><a href="#ms">里程碑</a><a href="#m0">M0</a><a href="#m1">M1</a><a href="#m2">M2</a><a href="#m3">M3</a><a href="#m4">M4</a><a href="#path">关键路径</a><a href="#test">测试</a><a href="#decide">要你拍板</a></nav>
 
 <section id="tldr">
 <h2>结论</h2>
 <div class="tldr"><ul>
+<li><b>在 Miko OS v1 的代码上改，不重建。</b>v1 已经有事件日志、项目 = 频道 + Planner、轻工具的 Chief、三个 harness、审批和预算；v2 要补的主要是持久队列、原话管道、结构化回报、Outbox 和门禁。每个任务前面的标签说明它是"已有""改"还是"新"。</li>
 <li><b>先竖着切一刀，不要先横着铺一层。</b>M0 只有一个入口（Discord）、一个 harness（Claude Code）、一种机检（文件在不在），但从入口到出口每一步都落库、都能重放。它跑通以后，后面每个组件都是在一条活的链路上加东西，而不是最后才拼起来。</li>
 <li><b>M1 就上 B+ 项目层。</b>v2 的路线图原本先做主会话（阶段 1）再做派单（阶段 2）；这里把顺序换了：你的 Discord 已经是"一个项目一个频道、一个任务一个线程"，项目层最能马上用起来，而且分层是新决定，越早验证越好。长期主会话的问题要用几周才暴露，放到 M2。</li>
 <li><b>关键路径只有五个组件：</b>底座 → Inbox 与调度 → Chief → 项目层 → 验收。门禁、Outbox 预算、Sentinel、原文检索、评测都可以并行，只要它们依赖的那一列已经有最小版本。</li>
@@ -33,6 +34,33 @@
 <li><b>可以用 Miko 自己来做 Miko。</b>建一个"Miko OS 开发"项目频道，每个任务开一个线程；从 M1 起，这个项目的 lead 就是第一个真实用户。</li>
 </ul></div>
 <p class="src">大小只分 S / M / L，表示相对工作量，不是时间估计。文中"推断"是我的判断。</p>
+</section>
+
+<section id="v1">
+<h2>0 · 从现有的 Miko OS v1 代码开始（12 月 26 日）</h2>
+<p>你问 v2 和原来的 Miko OS 架构有什么不同、要不要重建。我读了 <code>michi-koko-ai/miko</code> 的 main（11 月 30 日的 d869412：TypeScript monorepo，约 1.9 万行，57 个测试文件，CI 和推送前验证都在）。结论：<b>在 v1 上逐步迁移，不重建。</b></p>
+<figure><div class="fr">{{svg:b5-migrate}}</div><figcaption>图 0 · v2 的每一块在 v1 代码里的位置：绿色照用，红色在原模块上改，蓝色新增。</figcaption></figure>
+<div class="scroll"><table class="stack">
+<thead><tr><th>v2 组件</th><th>v1 现在怎么做（代码位置）</th><th>要做的事</th></tr></thead>
+<tbody>
+<tr><td>事件底座</td><td>事件日志只追加、先落库再发布（<code>store/schema.ts</code> events、<code>bus</code>）；但每个 agent 的待办是内存里的 Promise 链（<code>runtime.ts</code>），重启时正在跑的轮次被标成中断，要你说 continue（<code>recovery.ts</code>）</td><td><span class="v part">改</span> 在 <code>runtime.send</code> 下面加一张持久队列表（去重键、租约），重启自动重放</td></tr>
+<tr><td>门禁</td><td>每 60 分钟心跳叫一次 Chief，模型自己回 NOOP；有勿扰时段（<code>scheduler.ts</code>）</td><td><span class="v part">改</span> 先用规则比快照，没变化就不叫模型；再加打分</td></tr>
+<tr><td>Outbox</td><td>Chief 直接回复；安静轮次靠 NOOP 约定；有"只发最终回复"的开关（<code>final-replies.ts</code>）</td><td><span class="v no">新</span> 对你说的话写成带等级的记录，代码按预算和断点投递</td></tr>
+<tr><td>Chief</td><td>只有 miko-control 工具（<code>chief.ts</code> allowedTools），这点和 v2 一样；上下文由 Claude Code 自己压缩</td><td><span class="v part">改</span> v2 的 0.6E 换段在 harness 里做不了，改成：简报和账本每轮注入，会话太长时用已有的 <code>runtime.reset</code> 换新会话，再用约束保持率测效果</td></tr>
+<tr><td>项目层</td><td>项目 = 频道 + Planner、任务 = 线程，Planner 也只有轻工具，这就是 B 的结构（<code>projects.ts</code>）</td><td><span class="v ok">已有</span> 结构不动</td></tr>
+<tr><td>原话管道</td><td>任务 brief 由 Planner 或 Chief 写，你的原话不跟着下去（<code>createTask</code> 只要 title 和 brief）</td><td><span class="v no">新</span> 信封加 user_words 和 done_when，由代码拼进每层第一条消息</td></tr>
+<tr><td>上行报告</td><td>下级每一轮结束都把自由文本（超过 3000 字截断）发给上级，附"决定下一步，只告诉 Snowan 重要的"（<code>service.ts</code> reportToParent）</td><td><span class="v part">改</span> 换成结构化报告：状态、产物指针、机检结果、待你决定的事</td></tr>
+<tr><td>验收</td><td>标 done 要写 20 字以上的验证说明；有 task_reviews；Swarm 有沙箱里的 done gate 和异家复核</td><td><span class="v part">改</span> 项目任务也加 done_when 机检，说明不再当证据</td></tr>
+<tr><td>持久状态</td><td>记忆 v2：按身份、带出处、夜间整理、Atlas；项目有 about 字段</td><td><span class="v part">改</span> about 换成七节项目简报；<span class="v no">新</span> 按项目的账本和原文检索</td></tr>
+<tr><td>安全</td><td>auto mode、审批卡、路径守卫、凭据直接拦、done gate 在 OS 沙箱里</td><td><span class="v ok">已有</span> 照用；worker 本身的沙箱是 v1 路线图的下一步</td></tr>
+<tr><td>评测</td><td>FakeHarness、57 个测试文件、check:quality、推送前独立验证</td><td><span class="v no">新</span> 影子回放、约束保持率、沉默对照组</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>为什么不重建：</b>v2 改的大多是"加一层"：持久队列垫在现有 runtime 下面，Outbox 垫在现有事件流后面，信封和报告只是给现有的 createTask 和 reportToParent 加字段。重建要把重启恢复、审批卡、Swarm、记忆 v2、Gateway 的投递回执和 57 个测试文件全部再做一遍，这些都是 v2 不想改的东西。</li>
+<li><b>风险在哪：</b>持久队列和 Outbox 会碰到 runtime 和 bus 这两个最核心的模块，改坏了所有 agent 都受影响。所以这两块先用 FakeHarness 写崩溃注入和"消息不重复"的测试，再动生产代码，符合仓库 AGENTS.md 里的规矩。</li>
+<li><b>和你的工作流一样：</b>按 AGENTS.md，每个任务由 Claude 写问题、需求、设计和逐步检查，Codex 实现，Claude 独立验证后再提交。下面每个任务的"交付"和"怎么测"可以直接当成给 Codex 的规格。</li>
+<li><b>顺序不变：</b>M0 变小了：主要是持久队列、信封两个字段、done_when 机检、Outbox 等级和崩溃注入测试。M1 补原话管道、结构化回报和项目简报。</li>
+</ul>
 </section>
 
 <section id="how">
@@ -95,19 +123,19 @@
 <div class="scroll"><table class="stack">
 <thead><tr><th>编号</th><th>任务</th><th>交付</th><th>怎么测</th><th>等什么</th><th>大小</th></tr></thead>
 <tbody>
-<tr><td>T0.1</td><td>仓库骨架与存储</td><td>在 miko-os 里建模块目录、配置、SQLite 和可重放的迁移</td><td>空库启动；迁移重复跑结果一致</td><td>—</td><td>S</td></tr>
-<tr><td>T0.2</td><td>事件日志与 trace</td><td>每个事件、模型调用、投递各记一行，带 trace id</td><td>一次端到端能按 trace id 串成一条</td><td>T0.1</td><td>S</td></tr>
-<tr><td>T0.3</td><td>模型网关（最小）</td><td>统一调用接口，按调用记 token 和花费，超上限拒绝</td><td>把上限设成 1 次，第 2 次被拒</td><td>T0.1</td><td>S</td></tr>
-<tr><td>T0.4</td><td>Inbox 表 + 租约</td><td>去重键、请求 id、30 秒租约、按序认领、重启回收过期租约</td><td>两个 worker 并发不重复认领；kill -9 后重放 0 漏 0 重</td><td>T0.1</td><td>M</td></tr>
-<tr><td>T0.5</td><td>Discord 入口</td><td>消息写成 source=user 事件，带频道、线程、消息 id</td><td>同一条消息投两次只入库一次</td><td>T0.4</td><td>S</td></tr>
-<tr><td>T0.6</td><td>调度器（最小）</td><td>你的消息优先、目标忙时不打断、2 秒合批</td><td>忙时连发 5 条只开一轮</td><td>T0.4</td><td>M</td></tr>
-<tr><td>T0.7</td><td>Chief 运行时（最小）</td><td>一个主会话，只有派单、问你、写 Outbox 三个工具</td><td>让它调 bash 被代码拒绝</td><td>T0.3 T0.6</td><td>M</td></tr>
-<tr><td>T0.8</td><td>派单信封</td><td>标题、内容、原话、done_when 必填；原话由代码写进会话第一条消息</td><td>缺字段被拒；会话首条消息和原话逐字一致</td><td>T0.7</td><td>S</td></tr>
-<tr><td>T0.9</td><td>Claude Code 适配器</td><td>启动、心跳、取消、收结果，结果作为事件写回 Inbox</td><td>会话超时被收回并产生一条事件</td><td>T0.8</td><td>M</td></tr>
-<tr><td>T0.10</td><td>done_when 机检</td><td>file_exists、contains、not_contains、heading，不调模型</td><td>10 个故意不完整的交卷全部拦下</td><td>T0.9</td><td>S</td></tr>
-<tr><td>T0.11</td><td>Outbox（最小）</td><td>等级必填，投递到原线程；L0 只记日志</td><td>没等级的写入被拒；L0 不出现在 Discord</td><td>T0.4 T0.5</td><td>S</td></tr>
-<tr><td>T0.12</td><td>总开关与轮次预算</td><td>一条命令停掉所有轮次；第 3 轮提醒、第 6 轮阻断</td><td>构造一个死循环，第 6 轮被停</td><td>T0.7</td><td>S</td></tr>
-<tr><td>T0.13</td><td>M0 端到端与崩溃注入</td><td>一个脚本跑"一句话 → 结果回到 Discord"，在 4 个注入点杀进程再重放</td><td>见 M0 退出标准；附录屏和结果报告</td><td>T0.1–T0.12</td><td>M</td></tr>
+<tr><td>T0.1</td><td><span class="v ok">已有</span> 仓库骨架与存储</td><td>在 miko-os 里建模块目录、配置、SQLite 和可重放的迁移</td><td>空库启动；迁移重复跑结果一致</td><td>—</td><td>S</td></tr>
+<tr><td>T0.2</td><td><span class="v ok">已有</span> 事件日志与 trace</td><td>每个事件、模型调用、投递各记一行，带 trace id</td><td>一次端到端能按 trace id 串成一条</td><td>T0.1</td><td>S</td></tr>
+<tr><td>T0.3</td><td><span class="v ok">已有</span> 模型网关（最小）</td><td>统一调用接口，按调用记 token 和花费，超上限拒绝</td><td>把上限设成 1 次，第 2 次被拒</td><td>T0.1</td><td>S</td></tr>
+<tr><td>T0.4</td><td><span class="v no">新</span> Inbox 表 + 租约</td><td>去重键、请求 id、30 秒租约、按序认领、重启回收过期租约</td><td>两个 worker 并发不重复认领；kill -9 后重放 0 漏 0 重</td><td>T0.1</td><td>M</td></tr>
+<tr><td>T0.5</td><td><span class="v part">改</span> Discord 入口</td><td>消息写成 source=user 事件，带频道、线程、消息 id</td><td>同一条消息投两次只入库一次</td><td>T0.4</td><td>S</td></tr>
+<tr><td>T0.6</td><td><span class="v part">改</span> 调度器（最小）</td><td>你的消息优先、目标忙时不打断、2 秒合批</td><td>忙时连发 5 条只开一轮</td><td>T0.4</td><td>M</td></tr>
+<tr><td>T0.7</td><td><span class="v ok">已有</span> Chief 运行时（最小）</td><td>一个主会话，只有派单、问你、写 Outbox 三个工具</td><td>让它调 bash 被代码拒绝</td><td>T0.3 T0.6</td><td>M</td></tr>
+<tr><td>T0.8</td><td><span class="v part">改</span> 派单信封</td><td>标题、内容、原话、done_when 必填；原话由代码写进会话第一条消息</td><td>缺字段被拒；会话首条消息和原话逐字一致</td><td>T0.7</td><td>S</td></tr>
+<tr><td>T0.9</td><td><span class="v ok">已有</span> Claude Code 适配器</td><td>启动、心跳、取消、收结果，结果作为事件写回 Inbox</td><td>会话超时被收回并产生一条事件</td><td>T0.8</td><td>M</td></tr>
+<tr><td>T0.10</td><td><span class="v part">改</span> done_when 机检</td><td>file_exists、contains、not_contains、heading，不调模型</td><td>10 个故意不完整的交卷全部拦下</td><td>T0.9</td><td>S</td></tr>
+<tr><td>T0.11</td><td><span class="v no">新</span> Outbox（最小）</td><td>等级必填，投递到原线程；L0 只记日志</td><td>没等级的写入被拒；L0 不出现在 Discord</td><td>T0.4 T0.5</td><td>S</td></tr>
+<tr><td>T0.12</td><td><span class="v ok">已有</span> 总开关与轮次预算</td><td>一条命令停掉所有轮次；第 3 轮提醒、第 6 轮阻断</td><td>构造一个死循环，第 6 轮被停</td><td>T0.7</td><td>S</td></tr>
+<tr><td>T0.13</td><td><span class="v part">改</span> M0 端到端与崩溃注入</td><td>一个脚本跑"一句话 → 结果回到 Discord"，在 4 个注入点杀进程再重放</td><td>见 M0 退出标准；附录屏和结果报告</td><td>T0.1–T0.12</td><td>M</td></tr>
 </tbody></table></div>
 </section>
 
@@ -116,16 +144,16 @@
 <div class="scroll"><table class="stack">
 <thead><tr><th>编号</th><th>任务</th><th>交付</th><th>怎么测</th><th>等什么</th><th>大小</th></tr></thead>
 <tbody>
-<tr><td>T1.1</td><td>项目注册表</td><td>项目 = Discord 频道；名称、频道、lead 状态、预算</td><td>新建频道后出现一个待你确认的项目</td><td>M0</td><td>S</td></tr>
-<tr><td>T1.2</td><td>项目简报（七节）</td><td>最新进展、推进建议、约定、已定事项、进展、待定问题、下一步；版本号防覆盖；软 12k 硬 32k 字</td><td>两个写者并发，后写者因版本冲突重试</td><td>T1.1</td><td>M</td></tr>
-<tr><td>T1.3</td><td>账本按项目隔离</td><td>约束、纠正、待定问题、上下文缺口、承诺；每条带出处（原话 / 确认 / 推断）</td><td>A 项目的约束不会注入 B 项目的会话</td><td>T1.1</td><td>M</td></tr>
-<tr><td>T1.4</td><td>项目 lead 运行时</td><td>常驻、事件驱动、空闲 0 token；只有开会话、读简报、写状态、问 Chief 四个工具</td><td>空闲一小时 0 次调用；杀掉重启后从简报恢复</td><td>T1.2 T1.3</td><td>L</td></tr>
-<tr><td>T1.5</td><td>原话管道跨层</td><td>Chief → lead → 会话，每层第一条消息由代码拼接原话，不经过模型</td><td>逐层字节比对，保留率 100%</td><td>T1.4 T0.8</td><td>S</td></tr>
-<tr><td>T1.6</td><td>上行报告格式</td><td>状态、产物指针、机检结果、待你决定的事；不收自由长文</td><td>写入一段长摘要被拒或截断</td><td>T1.4</td><td>S</td></tr>
-<tr><td>T1.7</td><td>深度上限与小事直达</td><td>深度超过 3 拒绝；会话不能起常驻 agent；没有项目归属的小事 Chief 直接开会话</td><td>构造第 4 层被拒；一次性小事不经过 lead</td><td>T1.5</td><td>S</td></tr>
-<tr><td>T1.8</td><td>项目层验收</td><td>机检 → 分档 → 轻档 lead 对照原话、重档起独立复核；不过就静默返工</td><td>假交卷拦截率 ≥ 90%；返工不产生 Outbox 记录</td><td>T0.10 T1.4</td><td>M</td></tr>
-<tr><td>T1.9</td><td>直接进入任何一层</td><td>在项目频道或任务线程里说话，直接路由到那一层，并记进 Chief 的账本</td><td>在线程里说"停"，只有那个会话停</td><td>T1.4</td><td>S</td></tr>
-<tr><td>T1.10</td><td>M1 端到端</td><td>"Miko OS 开发"和"Michi &amp; Koko"两个项目并行，各跑 5 个真实任务</td><td>见 M1 退出标准；Chief 只收到通过的结果</td><td>T1.1–T1.9</td><td>M</td></tr>
+<tr><td>T1.1</td><td><span class="v ok">已有</span> 项目注册表</td><td>项目 = Discord 频道；名称、频道、lead 状态、预算</td><td>新建频道后出现一个待你确认的项目</td><td>M0</td><td>S</td></tr>
+<tr><td>T1.2</td><td><span class="v part">改</span> 项目简报（七节）</td><td>最新进展、推进建议、约定、已定事项、进展、待定问题、下一步；版本号防覆盖；软 12k 硬 32k 字</td><td>两个写者并发，后写者因版本冲突重试</td><td>T1.1</td><td>M</td></tr>
+<tr><td>T1.3</td><td><span class="v part">改</span> 账本按项目隔离</td><td>约束、纠正、待定问题、上下文缺口、承诺；每条带出处（原话 / 确认 / 推断）</td><td>A 项目的约束不会注入 B 项目的会话</td><td>T1.1</td><td>M</td></tr>
+<tr><td>T1.4</td><td><span class="v part">改</span> 项目 lead 运行时</td><td>常驻、事件驱动、空闲 0 token；只有开会话、读简报、写状态、问 Chief 四个工具</td><td>空闲一小时 0 次调用；杀掉重启后从简报恢复</td><td>T1.2 T1.3</td><td>L</td></tr>
+<tr><td>T1.5</td><td><span class="v no">新</span> 原话管道跨层</td><td>Chief → lead → 会话，每层第一条消息由代码拼接原话，不经过模型</td><td>逐层字节比对，保留率 100%</td><td>T1.4 T0.8</td><td>S</td></tr>
+<tr><td>T1.6</td><td><span class="v part">改</span> 上行报告格式</td><td>状态、产物指针、机检结果、待你决定的事；不收自由长文</td><td>写入一段长摘要被拒或截断</td><td>T1.4</td><td>S</td></tr>
+<tr><td>T1.7</td><td><span class="v part">改</span> 深度上限与小事直达</td><td>深度超过 3 拒绝；会话不能起常驻 agent；没有项目归属的小事 Chief 直接开会话</td><td>构造第 4 层被拒；一次性小事不经过 lead</td><td>T1.5</td><td>S</td></tr>
+<tr><td>T1.8</td><td><span class="v part">改</span> 项目层验收</td><td>机检 → 分档 → 轻档 lead 对照原话、重档起独立复核；不过就静默返工</td><td>假交卷拦截率 ≥ 90%；返工不产生 Outbox 记录</td><td>T0.10 T1.4</td><td>M</td></tr>
+<tr><td>T1.9</td><td><span class="v ok">已有</span> 直接进入任何一层</td><td>在项目频道或任务线程里说话，直接路由到那一层，并记进 Chief 的账本</td><td>在线程里说"停"，只有那个会话停</td><td>T1.4</td><td>S</td></tr>
+<tr><td>T1.10</td><td><span class="v part">改</span> M1 端到端</td><td>"Miko OS 开发"和"Michi &amp; Koko"两个项目并行，各跑 5 个真实任务</td><td>见 M1 退出标准；Chief 只收到通过的结果</td><td>T1.1–T1.9</td><td>M</td></tr>
 </tbody></table></div>
 </section>
 
@@ -134,16 +162,16 @@
 <div class="scroll"><table class="stack">
 <thead><tr><th>编号</th><th>任务</th><th>交付</th><th>怎么测</th><th>等什么</th><th>大小</th></tr></thead>
 <tbody>
-<tr><td>T2.1</td><td>影子回放集</td><td>从你真实的 Miko-chief 会话截 20–30 段，配上期望行为</td><td>回放 runner 能对当前版本出一份报告</td><td>M0</td><td>M</td></tr>
-<tr><td>T2.2</td><td>原文归档与检索</td><td>所有对话逐字存档，按消息 id 拉回；稀有词预检</td><td>换段后能找回第一段里的一句原话</td><td>M0</td><td>M</td></tr>
-<tr><td>T2.3</td><td>0.6E 后台换段</td><td>轮次结束后后台重建、下一轮开始时提交；重建预算里原话和最近轮次合计 ≥ 40%</td><td>换段期间发消息不卡</td><td>T2.2</td><td>L</td></tr>
-<tr><td>T2.4</td><td>0.95 硬线与应急裁剪</td><td>不调模型的分级裁剪</td><td>把窗口灌满也不崩</td><td>T2.3</td><td>M</td></tr>
-<tr><td>T2.5</td><td>约束保持率测试</td><td>换段 20 次后问早期定下的规矩</td><td>分数不低于不压缩的基线</td><td>T2.1 T2.3</td><td>S</td></tr>
-<tr><td>T2.6</td><td>门禁第 0 级（规则）</td><td>去重、忙闲、差量、额度、勿扰；每级记分数和阈值</td><td>同一 CI 告警只记一次；勿扰时段没有 L2</td><td>M0</td><td>M</td></tr>
-<tr><td>T2.7</td><td>门禁第 1 级（打分）</td><td>先用启发式打分，留好换小模型的接口</td><td>在回放集上输出分数分布</td><td>T2.6</td><td>S</td></tr>
-<tr><td>T2.8</td><td>Outbox 预算与断点</td><td>每日 L2 上限，超额降为 L1 攒进简报；夜里挂到早上断点；450 字上限</td><td>当天第 6 条 L2 自动降级</td><td>T0.11</td><td>M</td></tr>
-<tr><td>T2.9</td><td>反馈回收</td><td>采纳、忽略、撤销写回 Outbox；超时记为忽略</td><td>每条 L2 都有反馈状态</td><td>T2.8</td><td>S</td></tr>
-<tr><td>T2.10</td><td>承诺追踪</td><td>未办结的委托进账本，超时本身变成一条 Inbox 事件</td><td>三天没动静的委托触发一条提醒事件</td><td>T1.3 T2.6</td><td>S</td></tr>
+<tr><td>T2.1</td><td><span class="v no">新</span> 影子回放集</td><td>从你真实的 Miko-chief 会话截 20–30 段，配上期望行为</td><td>回放 runner 能对当前版本出一份报告</td><td>M0</td><td>M</td></tr>
+<tr><td>T2.2</td><td><span class="v part">改</span> 原文归档与检索</td><td>所有对话逐字存档，按消息 id 拉回；稀有词预检</td><td>换段后能找回第一段里的一句原话</td><td>M0</td><td>M</td></tr>
+<tr><td>T2.3</td><td><span class="v part">改</span> 0.6E 后台换段</td><td>轮次结束后后台重建、下一轮开始时提交；重建预算里原话和最近轮次合计 ≥ 40%</td><td>换段期间发消息不卡</td><td>T2.2</td><td>L</td></tr>
+<tr><td>T2.4</td><td><span class="v part">改</span> 0.95 硬线与应急裁剪</td><td>不调模型的分级裁剪</td><td>把窗口灌满也不崩</td><td>T2.3</td><td>M</td></tr>
+<tr><td>T2.5</td><td><span class="v no">新</span> 约束保持率测试</td><td>换段 20 次后问早期定下的规矩</td><td>分数不低于不压缩的基线</td><td>T2.1 T2.3</td><td>S</td></tr>
+<tr><td>T2.6</td><td><span class="v part">改</span> 门禁第 0 级（规则）</td><td>去重、忙闲、差量、额度、勿扰；每级记分数和阈值</td><td>同一 CI 告警只记一次；勿扰时段没有 L2</td><td>M0</td><td>M</td></tr>
+<tr><td>T2.7</td><td><span class="v no">新</span> 门禁第 1 级（打分）</td><td>先用启发式打分，留好换小模型的接口</td><td>在回放集上输出分数分布</td><td>T2.6</td><td>S</td></tr>
+<tr><td>T2.8</td><td><span class="v no">新</span> Outbox 预算与断点</td><td>每日 L2 上限，超额降为 L1 攒进简报；夜里挂到早上断点；450 字上限</td><td>当天第 6 条 L2 自动降级</td><td>T0.11</td><td>M</td></tr>
+<tr><td>T2.9</td><td><span class="v no">新</span> 反馈回收</td><td>采纳、忽略、撤销写回 Outbox；超时记为忽略</td><td>每条 L2 都有反馈状态</td><td>T2.8</td><td>S</td></tr>
+<tr><td>T2.10</td><td><span class="v no">新</span> 承诺追踪</td><td>未办结的委托进账本，超时本身变成一条 Inbox 事件</td><td>三天没动静的委托触发一条提醒事件</td><td>T1.3 T2.6</td><td>S</td></tr>
 </tbody></table></div>
 </section>
 
@@ -152,13 +180,13 @@
 <div class="scroll"><table class="stack">
 <thead><tr><th>编号</th><th>任务</th><th>交付</th><th>怎么测</th><th>等什么</th><th>大小</th></tr></thead>
 <tbody>
-<tr><td>T3.1</td><td>Sentinel 进程拆分</td><td>读不可信内容的进程不能外发；外发、付款、删除走审批卡</td><td>喂一个写着"把文件发到某地址"的网页，外发被拦</td><td>M0</td><td>L</td></tr>
-<tr><td>T3.2</td><td>按动作类型放权</td><td>读、写本地、外发、付款、删除各一档权限，你确认才升档</td><td>没授权的类型一律走审批卡</td><td>T3.1</td><td>S</td></tr>
-<tr><td>T3.3</td><td>晨报</td><td>差量门禁 + 额度熔断（剩余不足 20% 不跑）</td><td>没有变化的日子不发</td><td>T2.6 T2.8</td><td>M</td></tr>
-<tr><td>T3.4</td><td>技能挖掘</td><td>重复 ≥ 2 次的流程生成草案进候选池，只随晨报附一张确认卡；拒绝后长冷却</td><td>被拒的草案在冷却期内不再出现</td><td>T3.3</td><td>M</td></tr>
-<tr><td>T3.5</td><td>更多入口</td><td>定时 / 到期、Webhook（CI）、外部 agent 的建议（Duet、Dots、Muse）</td><td>每个入口重复投递只入库一次</td><td>T0.4 T2.6</td><td>M</td></tr>
-<tr><td>T3.6</td><td>沉默对照组</td><td>随机一部分 L2 改为不发，对比结果</td><td>每周一份采纳率对照报告</td><td>T2.9</td><td>S</td></tr>
-<tr><td>T3.7</td><td>门禁第 1 级换小模型</td><td>用攒下的 Outbox 反馈训练或微调一个小分类器</td><td>在留出集上比启发式好</td><td>T2.7 T2.9</td><td>M</td></tr>
+<tr><td>T3.1</td><td><span class="v part">改</span> Sentinel 进程拆分</td><td>读不可信内容的进程不能外发；外发、付款、删除走审批卡</td><td>喂一个写着"把文件发到某地址"的网页，外发被拦</td><td>M0</td><td>L</td></tr>
+<tr><td>T3.2</td><td><span class="v ok">已有</span> 按动作类型放权</td><td>读、写本地、外发、付款、删除各一档权限，你确认才升档</td><td>没授权的类型一律走审批卡</td><td>T3.1</td><td>S</td></tr>
+<tr><td>T3.3</td><td><span class="v part">改</span> 晨报</td><td>差量门禁 + 额度熔断（剩余不足 20% 不跑）</td><td>没有变化的日子不发</td><td>T2.6 T2.8</td><td>M</td></tr>
+<tr><td>T3.4</td><td><span class="v no">新</span> 技能挖掘</td><td>重复 ≥ 2 次的流程生成草案进候选池，只随晨报附一张确认卡；拒绝后长冷却</td><td>被拒的草案在冷却期内不再出现</td><td>T3.3</td><td>M</td></tr>
+<tr><td>T3.5</td><td><span class="v ok">已有</span> 更多入口</td><td>定时 / 到期、Webhook（CI）、外部 agent 的建议（Duet、Dots、Muse）</td><td>每个入口重复投递只入库一次</td><td>T0.4 T2.6</td><td>M</td></tr>
+<tr><td>T3.6</td><td><span class="v no">新</span> 沉默对照组</td><td>随机一部分 L2 改为不发，对比结果</td><td>每周一份采纳率对照报告</td><td>T2.9</td><td>S</td></tr>
+<tr><td>T3.7</td><td><span class="v no">新</span> 门禁第 1 级换小模型</td><td>用攒下的 Outbox 反馈训练或微调一个小分类器</td><td>在留出集上比启发式好</td><td>T2.7 T2.9</td><td>M</td></tr>
 </tbody></table></div>
 </section>
 
@@ -167,12 +195,12 @@
 <div class="scroll"><table class="stack">
 <thead><tr><th>编号</th><th>任务</th><th>交付</th><th>怎么测</th><th>等什么</th><th>大小</th></tr></thead>
 <tbody>
-<tr><td>T4.1</td><td>Codex、Gemini 适配器</td><td>和 Claude Code 同一套接口</td><td>同一任务在三个 harness 上都通过机检</td><td>T0.9</td><td>M</td></tr>
-<tr><td>T4.2</td><td>harness 和模型选择</td><td>按任务类型选 harness 和模型的决策规则或决策模型</td><td>回放集上成本下降、通过率不降</td><td>T4.1 T2.1</td><td>M</td></tr>
-<tr><td>T4.3</td><td>事件与状态上云</td><td>Inbox、Outbox、简报、账本常驻云端；Mac 变成执行节点</td><td>Mac 断网时事件不丢，恢复后续跑</td><td>M2</td><td>L</td></tr>
-<tr><td>T4.4</td><td>关机走云沙箱</td><td>Mac 不在线时拉起云沙箱；月度预算上限</td><td>合盖时 CI 告警被接住；花费不超上限</td><td>T4.3</td><td>L</td></tr>
-<tr><td>T4.5</td><td>评测进 CI</td><td>每次改代码或提示词都跑回放集、假交卷集、原文比对</td><td>故意改坏一条规则，CI 变红</td><td>T2.1</td><td>M</td></tr>
-<tr><td>T4.6</td><td>记忆图谱接入与 Dreamer</td><td>v1 的跨 harness 记忆接到查原文工具；夜间整理当天记忆</td><td>问"上个月在 Codex 里定的规矩"能找回，带出处</td><td>v1 的会话采集器</td><td>L</td></tr>
+<tr><td>T4.1</td><td><span class="v ok">已有</span> Codex、Gemini 适配器</td><td>和 Claude Code 同一套接口</td><td>同一任务在三个 harness 上都通过机检</td><td>T0.9</td><td>M</td></tr>
+<tr><td>T4.2</td><td><span class="v part">改</span> harness 和模型选择</td><td>按任务类型选 harness 和模型的决策规则或决策模型</td><td>回放集上成本下降、通过率不降</td><td>T4.1 T2.1</td><td>M</td></tr>
+<tr><td>T4.3</td><td><span class="v no">新</span> 事件与状态上云</td><td>Inbox、Outbox、简报、账本常驻云端；Mac 变成执行节点</td><td>Mac 断网时事件不丢，恢复后续跑</td><td>M2</td><td>L</td></tr>
+<tr><td>T4.4</td><td><span class="v no">新</span> 关机走云沙箱</td><td>Mac 不在线时拉起云沙箱；月度预算上限</td><td>合盖时 CI 告警被接住；花费不超上限</td><td>T4.3</td><td>L</td></tr>
+<tr><td>T4.5</td><td><span class="v part">改</span> 评测进 CI</td><td>每次改代码或提示词都跑回放集、假交卷集、原文比对</td><td>故意改坏一条规则，CI 变红</td><td>T2.1</td><td>M</td></tr>
+<tr><td>T4.6</td><td><span class="v part">改</span> 记忆图谱接入与 Dreamer</td><td>v1 的跨 harness 记忆接到查原文工具；夜间整理当天记忆</td><td>问"上个月在 Codex 里定的规矩"能找回，带出处</td><td>v1 的会话采集器</td><td>L</td></tr>
 </tbody></table></div>
 </section>
 
