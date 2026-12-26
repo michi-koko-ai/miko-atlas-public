@@ -45,5 +45,16 @@
       "2026-12-18-hewarsaber-unslop-design",
       "2026-12-20-lain-engineering-judgment"
     ]
+  },
+  {
+    "date": "2026-12-25",
+    "text": "让 agent 做出有品味的视觉，靠的不是更好的形容词，而是把品味写成可检查的数字和关卡：一处集中的参数表、先审静帧再动画、只读审查者按固定几张图挑错。动效、页面设计和 taste 系统三篇是同一个思路，目前都是作者自述的流程，没有对照数据。",
+    "confidence": "试探",
+    "status": "被加强",
+    "evidence": [
+      "2026-12-25-woodxbt-opus-motion-studio",
+      "2026-12-23-kazdenc-taste-is-a-system",
+      "2026-12-23-tobiadonadon-construct-design"
+    ]
   }
 ]

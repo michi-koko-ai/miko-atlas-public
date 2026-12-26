@@ -39,6 +39,47 @@
    ]
   },
   {
+   "id": "entry:2026-12-25-woodxbt-opus-motion-studio",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-25-woodxbt-opus-motion-studio",
+   "island": "hci",
+   "date": "2026-12-25",
+   "title": "用 Opus 5.6 搭一个动效设计工作室",
+   "url": "https://x.com/woodxbt/status/2135151437453631831",
+   "summary": "作者把做一条 3D 动效拆给 7 个各管一件事的 agent（导演、动画、美术、摄影灯光、声音、剪辑、审片），模型不生成视频，而是写代码逐帧画：先用七行简报说清动作，所有数字集中在一个 motion.json，动画前先审关键静帧，渲染后交给只读的审片 agent 按五张图挑错。文中跑分和成本是作者引用的，没有核实。",
+   "insights": [
+    "先静帧后动画：每拍一张关键静帧先审，构图和比例定了再动，返工最便宜",
+    "一个时钟、一个数字表：timing.json 管时间，motion.json 管弹簧阻尼、帧数、镜头焦距，画面和声音都从这里读，改一处全片一致",
+    "「顺滑」不是指令，阻尼才是：果冻 0.3、吉祥物 0.5、道具 0.6、logo 0.7、文字 1.0，轻重用蹲、空、挤的帧数来区分",
+    "审片 agent 只读不改，按样张表、重影、接触、接缝、眯眼五张图挑错；没有审片就不算完成",
+    "Miko 的理解：这套做法已整理成 miko-motion-design skill（简报、motion.json、关键静帧、样张审查、写回日志）"
+   ],
+   "tags": [
+    "智能体架构",
+    "多智能体",
+    "人与 AI 协作",
+    "提示词",
+    "AI 产品与发布",
+    "agent-architecture",
+    "multi-agent",
+    "human-ai-collaboration",
+    "prompting",
+    "ai-products"
+   ],
+   "keywords": [
+    "motion-design",
+    "animation",
+    "blender",
+    "3d",
+    "spring-damping",
+    "motion-json",
+    "keyframes",
+    "render-review",
+    "opus-5-6",
+    "design"
+   ]
+  },
+  {
    "id": "entry:2026-12-25-shao-yiwen-full-duplex",
    "kind": "entry",
    "anchor": "#entry-2026-12-25-shao-yiwen-full-duplex",
@@ -3883,6 +3924,21 @@
     "2026-12-23-kazdenc-taste-is-a-system",
     "2026-12-18-hewarsaber-unslop-design",
     "2026-12-20-lain-engineering-judgment"
+   ]
+  },
+  {
+   "id": "insight:hci:5",
+   "kind": "insight",
+   "anchor": "#sec-hci",
+   "island": "hci",
+   "date": "2026-12-25",
+   "title": "人机交互 · 见解",
+   "summary": "让 agent 做出有品味的视觉，靠的不是更好的形容词，而是把品味写成可检查的数字和关卡：一处集中的参数表、先审静帧再动画、只读审查者按固定几张图挑错。动效、页面设计和 taste 系统三篇是同一个思路，目前都是作者自述的流程，没有对照数据。",
+   "confidence": "试探",
+   "evidence": [
+    "2026-12-25-woodxbt-opus-motion-studio",
+    "2026-12-23-kazdenc-taste-is-a-system",
+    "2026-12-23-tobiadonadon-construct-design"
    ]
   },
   {
