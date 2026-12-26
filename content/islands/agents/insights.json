@@ -153,5 +153,17 @@
       "2026-12-22-123dghas-resident-agent",
       "2026-12-24-shijie-minimax-bunny"
     ]
+  },
+  {
+    "date": "2026-12-26",
+    "text": "多 agent 分几层不是关键，交接方式才是：Claude Code 的 agent teams 是两层常驻加一层临时、不能嵌套；Google 180 种配置的实验里，可并行的任务多 agent 明显更好，顺序依赖的反而更差；DeepSeek 的多层工单树只往上传产物指针。所以按项目分层可以，但原话要由代码直达每一层，往上只传指针和结构化状态，小事不走多层。",
+    "confidence": "试探",
+    "status": "新提出",
+    "evidence": [
+      "2026-12-24-miko-proactive-architecture-v2",
+      "2026-12-24-shijie-minimax-bunny",
+      "2026-12-22-anthropic-multi-agent-research",
+      "2026-12-14-mas-loses-to-single-agent"
+    ]
   }
 ]

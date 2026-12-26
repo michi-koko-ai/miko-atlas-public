@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Miko 主动管家架构 v2</title>
-<meta name="claude:search" content="Snowan 自己的研究：Miko 主动管家（数字分身、个人超级 agent）架构 v2。以 Miko OS 架构方案和 proactive-agents 频道的主动层参考架构为 v1，对照 MiniMax Bunny 文章与开源代码，以及 Miko 知识海图里一百篇阅读（123dghas 常驻 agent 双层会话、Baseten 内部 agent、Anthropic 多智能体研究系统、TGL、睡眠时计算、RHE、评测与安全岛等）重新评估。九个改进提案，每个给二到三个选项和推荐：持久事件底座 Inbox、三级门禁、单一出口 Outbox 与打扰等级、主会话软硬压缩、窗口外五类持久状态、一层派单、验收漏斗、克制的主动性、评测。v2 总图、分阶段落地和未解决的问题。">
+<meta name="claude:search" content="Snowan 自己的研究：Miko 主动管家（数字分身、个人超级 agent）架构 v2。以 Miko OS 架构方案和 proactive-agents 频道的主动层参考架构为 v1，对照 MiniMax Bunny 文章与开源代码，以及 Miko 知识海图里一百篇阅读（123dghas 常驻 agent 双层会话、Baseten 内部 agent、Anthropic 多智能体研究系统、TGL、睡眠时计算、RHE、评测与安全岛等）重新评估。九个改进提案，每个给二到三个选项和推荐：持久事件底座 Inbox、三级门禁、单一出口 Outbox 与打扰等级、主会话软硬压缩、窗口外五类持久状态、派单拓扑（12 月 26 日修订为 B+：Chief → 常驻项目 lead → 会话，原话直达、指针上行，对照 Claude Code agent teams、Anthropic 多智能体研究、Google 180 种配置实验、DeepSeek Super-agent 和 Claude Duet 的频道 / 线程结构）、验收漏斗、克制的主动性、评测。v2 总图、分阶段落地和未解决的问题。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;700;900&display=swap">
 <style>/*CSS*/</style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -15,16 +15,16 @@
   <small>MIKO 研究 · 架构设计</small>
   <h1>Miko 主动管家架构 v2</h1>
   <p>我的研究 · 2026-12-25 · 起点：<a href="https://x.com/Shijie_MiniMax/status/2135958034560291222">MiniMax Bunny 文章</a>（一图读懂 · 代码解读）· v1：Miko OS 架构方案 + 主动式 agent 研究简报</p>
-  <p class="lede">v1 把"记住你"想得很清楚，却没想清楚"一直在线又不打扰你"。v2 保留统一记忆图谱和 Sentinel，在它前面加一个持久事件底座和单一出口，把 Chief 变成只做判断的协调者：只派一层任务，交卷先机检，对你说话要过等级和预算。</p>
+  <p class="lede">v1 把"记住你"想得很清楚，却没想清楚"一直在线又不打扰你"。v2 保留统一记忆图谱和 Sentinel，在它前面加一个持久事件底座和单一出口，把 Chief 变成只做判断的协调者：派单分到项目层，你的原话由代码直达每一层，交卷先机检，对你说话要过等级和预算。</p>
 </header>
 
-<nav class="toc"><a href="#tldr">结论</a><a href="#v1">v1 是什么</a><a href="#assess">评估</a><a href="#learn">借鉴清单</a><a href="#proposals">九个提案</a><a href="#v2">v2 总图</a><a href="#walk">走一遍</a><a href="#plan">落地计划</a><a href="#eval">怎么评测</a><a href="#open">没解决的</a><a href="#src">来源</a></nav>
+<nav class="toc"><a href="#tldr">结论</a><a href="#v1">v1 是什么</a><a href="#assess">评估</a><a href="#learn">借鉴清单</a><a href="#proposals">九个提案</a><a href="#v2">v2 总图</a><a href="#walk">走一遍</a><a href="#plan">落地计划</a>任务拆解<a href="#eval">怎么评测</a><a href="#open">没解决的</a><a href="#src">来源</a></nav>
 
 <section id="tldr">
 <h2>结论</h2>
 <div class="tldr"><ul>
 <li><b>最大的缺口在"常驻"本身。</b>v1 有触发器和打扰预算，但没有持久的事件账本：重启会不会漏、两个回报同时到会不会刷屏、你正在打字时它会不会抢话，都没设计。v2 第一件事是 Inbox / Outbox 两张表和一层不花 token 的门禁。</li>
-<li><b>Chief 要更"轻"。</b>它只拿派单、问你、记账、查原文这些轻工具，超过一两步的活都派出去；派单只派一层，你的原话和完成标准由代码塞进任务的第一条消息。v1 的 Twin → Planner → 角色多层结构改成可选的"任务内自治"。</li>
+<li><b>Chief 要更"轻"，层次可以分，但不能靠转述。</b>Chief 只拿派单、问你、记账、查原文这些轻工具。<b>12 月 26 日修订：</b>按你的意见改成 B+，Chief → 每个项目一个常驻 lead（规划、盯会话、先验收）→ 会话；最多三层，你的原话和完成标准由代码原样复制到每一层，往上只传产物指针和结构化状态。小事仍由 Chief 直接开会话。见<a href="#p6r">提案 6 修订版</a>。</li>
 <li><b>主会话跨月延续靠两样东西：</b>0.6E 就在后台换段，换完能查回原话；跨段不能丢的东西不进摘要，进窗口外的事项简报和工作状态账本。v1 的记忆图谱保留，作为长期层。</li>
 <li><b>"跑完"不等于"合格"。</b>交卷先跑不花 token 的机检，再按文件数和风险分档：轻的 Chief 对照原话看，重的才起独立复核。v1 每次都用另一家模型复核，太贵。</li>
 <li><b>主动性要克制且可撤回。</b>简报先过差量和额度门禁；重复流程沉淀成技能草案，只随简报附一张确认卡；主动权按动作类型、按你的同意逐级放开。</li>
@@ -49,7 +49,7 @@
 <div class="scroll"><table class="stack">
 <thead><tr><th>维度</th><th>v1</th><th>Bunny（代码）</th><th>v2 目标</th></tr></thead>
 <tbody>
-<tr><td>会话拓扑</td><td><span class="v part">部分</span> 一个入口很好；Twin → Planner → 角色多层</td><td><span class="v ok">强</span> 一条主对话，硬锁一层</td><td>一层派单，任务内可自治</td></tr>
+<tr><td>会话拓扑</td><td><span class="v part">部分</span> 一个入口很好；Twin → Planner → 角色多层</td><td><span class="v ok">强</span> 一条主对话，硬锁一层</td><td>B+：Chief → 项目 lead → 会话，原话直达、指针上行（12/26 修订）</td></tr>
 <tr><td>事件与防打扰 ①②</td><td><span class="v no">缺</span> 有触发器和预算，没有持久事件、没有出口等级</td><td><span class="v part">部分</span> 持久队列、合批限流、静默轮；合批只在内存</td><td>Inbox / Outbox 两张表，等级是真字段</td></tr>
 <tr><td>跨周期状态 ③⑥</td><td><span class="v part">部分</span> 记忆图谱强；主会话上下文策略空白，没有账本</td><td><span class="v ok">强</span> 0.6E 换段、七节简报、账本、原文检索</td><td>窗口内外分开，五类持久状态</td></tr>
 <tr><td>派发与目录隔离 ④</td><td><span class="v part">部分</span> 角色是配置很好；转述层多</td><td><span class="v ok">强</span> 原话必填、执行提醒、按需 worktree</td><td>派单接口必填原话和完成标准</td></tr>
@@ -137,13 +137,49 @@
 </ul>
 
 <h3 id="p6">提案 6 · 派单拓扑（补薄弱点 ④）</h3>
-<figure><div class="fr">{{svg:p5-topology}}</div><figcaption>图 6 · 三种拓扑。推荐 C。</figcaption></figure>
-<div class="mine"><b>为什么不是 A：</b>Miko 的项目（动漫、Michi &amp; Koko、Miko OS 开发）有的确实需要研究 → 方案 → 实现的多角色流水线。<b>为什么不是 B：</b>每多一层转述丢一次细节（Bunny 引 CooperBench：多跳协作成功率反降 30%），而且状态散在多层没法验收。C 的规则：Chief 只认任务这一层；任务内部怎么分工是任务自己的事，但只回一份报告，你的原话由代码直接注入每一层的第一条消息。</div>
+<figure><div class="fr">{{svg:p5-topology}}</div><figcaption>图 6 · 12 月 25 日比较的三种拓扑，当时推荐 C。12 月 26 日的再评估改为下面的 B+。</figcaption></figure>
+<div class="mine"><b>（12 月 25 日的推理，保留作对照）为什么不是 A：</b>Miko 的项目（动漫、Michi &amp; Koko、Miko OS 开发）有的确实需要研究 → 方案 → 实现的多角色流水线。<b>为什么不是 B：</b>每多一层转述丢一次细节（Bunny 引 CooperBench：多跳协作成功率反降 30%），而且状态散在多层没法验收。C 的规则：Chief 只认任务这一层；任务内部怎么分工是任务自己的事，但只回一份报告，你的原话由代码直接注入每一层的第一条消息。</div>
 <ul>
 <li><b>派单接口必填：</b>标题、内容、你的原话、完成标准（可带机检）。缺一项代码直接拒绝。</li>
 <li><b>模型分工：</b>Chief 用最强模型的均衡推理档（Bunny 自测比极限档省 43.1% token、分数不掉）；执行层按任务选便宜或强的模型，由一个决策规则或小模型来选。</li>
 <li><b>目录隔离：</b>默认直连真实目录，只有两个任务要改同一模块时才开 worktree（Bunny 的线上观察：同仓同时写冲突极少）。</li>
 </ul>
+
+
+<h3 id="p6r">提案 6 修订版（12 月 26 日）：一层 vs 多层，选 B+</h3>
+<p>你问：为什么不选 B？你的想法是 Chief 当 chief of staff 管所有事，下面有项目（或线程）的概念，每个项目里有很多会话，项目这一层是总的 planner，负责盯住自己下面的会话。这和 Claude Code、Claude Duet 的结构很像：频道 → 线程 → 工作会话。</p>
+<p>我重新查了证据。结论是<b>你的方向对，我 12 月 25 日反对 B 的理由其实只反对了 B 的一种做法</b>：每一层转述上一层的话、状态散在各层。只要把这两点用代码堵上，分层带来的好处（每个项目有一个一直在线的负责人、Chief 的上下文不会被几十个会话撑爆）就可以拿到。</p>
+<figure><div class="fr">{{svg:p6b-layered}}</div><figcaption>图 6b · B+：你的分层结构，加上三条代码强制的规则。红色是往上走的东西，只有指针和结构化状态。</figcaption></figure>
+<div class="scroll"><table class="stack">
+<thead><tr><th>证据</th><th>说明了什么</th><th>对 B+ 的影响</th></tr></thead>
+<tbody>
+<tr><td><a href="https://code.claude.com/docs/en/agent-teams">Claude Code agent teams 文档</a></td><td>lead 管一组 teammate；teammate 不能再开自己的 teammate（没有嵌套团队）；团队比单会话多花很多 token，建议 3–5 个；适合并行、独立的活，不适合顺序依赖或同改一个文件；你可以直接和某个 teammate 说话</td><td>Claude Code 本身就是两层常驻 + 一层临时：所以会话可以开临时子 agent，但不能再起常驻 agent；你能直接进任何一层</td></tr>
+<tr><td><a href="https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/">Google：180 种配置的多 agent 扩展实验</a>（<a href="https://arxiv.org/abs/2512.08296v2">论文</a>）</td><td>可并行的任务多 agent 明显更好；顺序依赖的任务多 agent 反而更差；中心化协调比各自为政错误放大少</td><td>按项目分层是"可并行"那一类（项目之间互不依赖）；项目内部的顺序流水线不要硬拆成多个常驻 agent</td></tr>
+<tr><td><a href="https://www.anthropic.com/engineering/multi-agent-research-system">Anthropic 多智能体研究系统</a>（Miko 精读 链接）</td><td>orchestrator–worker 在研究类任务上比单 agent 好很多，但约 15 倍 token；共享上下文多的编码任务不适合</td><td>项目 lead 只在事件来时醒；小事不进项目层</td></tr>
+<tr><td>多智能体为何输给单 agent</td><td>输的主要原因是自然语言交接有损、KV cache 断掉；建议交接用带版本的状态</td><td>往上只传指针和结构化状态，项目状态写进项目简报，不靠聊天记录</td></tr>
+<tr><td>Bunny（文章 + 代码）</td><td>硬锁一层；多一层协调在 K=1 时多花 31–41% token；引 CooperBench：多跳协作反降 30%</td><td>这是"转述式多层"的代价，也是为什么小事要直达，不能每件事都走三层</td></tr>
+<tr><td>Bunny 文中的 DeepSeek Super-agent 原型</td><td>四层工单树，往上只传产物指针，不传上一层的复述，省约 37%</td><td>说明多层本身不是问题，转述才是</td></tr>
+<tr><td>Claude Duet（你现在用的）</td><td>频道 → 线程 → 工作会话；转交时服务器原样复制你的消息，不靠上一层复述</td><td>B+ 的"原话管道"就是照这个做的</td></tr>
+</tbody></table></div>
+<div class="scroll"><table class="stack">
+<thead><tr><th></th><th>C · 一层派单</th><th>B · v1 的多层 swarm</th><th>B+ · 推荐</th></tr></thead>
+<tbody>
+<tr><td>Chief 的上下文</td><td>项目多了会被各任务回报撑大</td><td>小</td><td>小：只看项目 lead 验收过的结果和要拍板的事</td></tr>
+<tr><td>长期项目有没有人一直盯</td><td>没有，靠 Chief 记</td><td>有</td><td>有：每个项目一个常驻 lead，事件驱动</td></tr>
+<tr><td>你的原话会不会走样</td><td>不会</td><td>每层转述一次</td><td>不会：代码原样复制到每层第一条消息</td></tr>
+<tr><td>状态在哪</td><td>Chief 的账本</td><td>散在各层聊天里</td><td>项目简报（七节）+ 一条事件日志</td></tr>
+<tr><td>token 成本</td><td>最低</td><td>最高</td><td>中：多了项目 lead，但小事直达、lead 空闲不花钱</td></tr>
+<tr><td>延迟</td><td>一跳</td><td>多跳</td><td>大事两跳，小事一跳</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>规则 1 · 原话管道：</b>你的原话和完成标准由代码原样复制到每一层的第一条消息。任何一层都不改写、不概括。</li>
+<li><b>规则 2 · 指针上行：</b>会话往上只交产物指针、结构化状态和机检结果；项目 lead 往上也一样。长摘要不往上传。</li>
+<li><b>规则 3 · 深度上限 3：</b>Chief → 项目 lead → 会话。会话可以开临时子 agent，用完即走，不能再起常驻 agent（和 Claude Code"没有嵌套团队"一致）。</li>
+<li><b>规则 4 · 项目 lead 要轻：</b>没有重工具，只在事件来时醒；项目状态写进项目简报，不放在它的聊天记录里，换掉它也不丢。</li>
+<li><b>规则 5 · 深度自适应：</b>没有项目归属的一次性小事，Chief 直接开会话，不进项目层。</li>
+<li><b>规则 6 · 验收先在项目层：</b>项目 lead 先跑提案 7 的漏斗，Chief 只看通过的结果和需要你决定的事。你随时可以直接进任何一层说话。</li>
+</ul>
+<p class="src">B+ 的代价要说清：常驻上下文更多（每个活跃项目一个）、大事多一跳延迟、各层状态可能不一致（用单一事件日志对齐）、错误可能一层层放大（用每层验收挡住）。上面的成本对比是<b>推断</b>，要靠第 8 节的影子回放来验证。</p>
 
 <h3 id="p7">提案 7 · 验收漏斗（补薄弱点 ⑤）</h3>
 <div class="opt">
@@ -173,7 +209,7 @@
 
 <section id="v2">
 <h2>5 · v2 总图</h2>
-<figure><div class="fr">{{svg:v2-arch}}</div><figcaption>图 9 · v2 总图。蓝色是持久存储，红底是代码强制的门，黑色是唯一调模型做判断的地方。</figcaption></figure>
+<figure><div class="fr">{{svg:v2-arch}}</div><figcaption>图 9 · v2 总图。蓝色是持久存储，红底是代码强制的门，黑色的 Chief 是总的判断者；项目 lead 只在自己的项目里做规划和验收（12/26 修订）。</figcaption></figure>
 <div class="scroll"><table class="stack">
 <thead><tr><th>组件</th><th>从哪来</th><th>和 v1 比</th></tr></thead>
 <tbody>
@@ -181,7 +217,7 @@
 <tr><td>Chief</td><td>v1 的 Twin</td><td>拿掉重工具，加换段机制和轮次预算</td></tr>
 <tr><td>Outbox</td><td>Bunny + 研究简报</td><td>新增，吸收 v1 Proactive Engine 的预算部分</td></tr>
 <tr><td>窗口外持久状态</td><td>Bunny + v1 记忆平面</td><td>新增简报、账本、原文检索；图谱保留</td></tr>
-<tr><td>任务池</td><td>v1 的 Harness 适配</td><td>一层派单，原话直达</td></tr>
+<tr><td>项目 lead → 会话</td><td>v1 的 Planner + Harness 适配</td><td>保留分层，加原话管道、指针上行、深度上限 3（12/26 修订）</td></tr>
 <tr><td>验收漏斗</td><td>Bunny</td><td>替换"永远换一家模型复核"</td></tr>
 <tr><td>Dreamer、技能挖掘</td><td>v1 + Bunny 文章</td><td>加候选池和冷却</td></tr>
 <tr><td>Sentinel、模型网关</td><td>v1</td><td>不变</td></tr>
@@ -191,9 +227,9 @@
 <section id="walk">
 <h2>6 · 用一个晚上走一遍</h2>
 <ol>
-<li><b>21:40</b> 你在 Discord 说"把 Michi 本周的照片剪个短视频，明天给我看"。Inbox 写一条 <code>source=user</code>，调度器立刻开轮。Chief 先回一句"好，明早给你"，然后派单：原话、完成标准（"mp4 存在、时长 30–60 秒、只有 Michi"），一层。</li>
+<li><b>21:40</b> 你在 Discord 说"把 Michi 本周的照片剪个短视频，明天给我看"。Inbox 写一条 <code>source=user</code>，调度器立刻开轮。Chief 先回一句"好，明早给你"，然后派给 Michi &amp; Koko 项目 lead：原话、完成标准（"mp4 存在、时长 30–60 秒、只有 Michi"）由代码原样带过去；项目 lead 开一个剪辑会话。</li>
 <li><b>23:10</b> CI 失败的 Webhook 进来。门禁第 0 级发现是你两周没碰的仓库、而且你在勿扰时段，只记日志（L0），明早简报里带一行。</li>
-<li><b>01:30</b> 剪辑任务交卷。机检：文件在、时长 48 秒；分档是"轻"，Chief 抽三帧对照原话，发现有一段是 Koko，静默退回返工。你什么都没看到。</li>
+<li><b>01:30</b> 剪辑任务交卷。机检：文件在、时长 48 秒；分档是"轻"，项目 lead 抽三帧对照原话，发现有一段是 Koko，静默退回返工。你什么都没看到。</li>
 <li><b>02:05</b> 返工后通过。按等级这是"交付"，本该 L2，但现在是夜里，投递器把它挂到早上 8 点的断点。</li>
 <li><b>03:00</b> Dreamer 整理当天记忆；技能挖掘发现"剪猫猫周记"这周已经手动做了两次，生成一份技能草案放进候选池。</li>
 <li><b>08:00</b> 晨报（L1）：视频卡片在最前；后面一行 CI 失败；最后一张确认卡"要把剪猫猫周记做成每周例程吗？"你点"暂不需要"，它进入长冷却。</li>
@@ -203,6 +239,7 @@
 
 <section id="plan">
 <h2>7 · 分阶段落地</h2>
+<p class="mine"><b>12 月 26 日补充：</b>逐个组件的实施任务（13 个组件、46 个任务，每个写清交付、怎么测、依赖）在实施任务拆解页。那里先做一条最小可用切片，并把项目层（这里的阶段 2）提到长期主会话（阶段 1）前面。</p>
 <figure><div class="fr">{{svg:v2-roadmap}}</div><figcaption>图 10 · 五个阶段。和 v1 路线图的关系：v1 的阶段 0（跨 harness 统一记忆）可以和这里的阶段 0 并行，两者不互相依赖。</figcaption></figure>
 <ul>
 <li><b>阶段 0 先做最小的：</b>Discord 一个入口、SQLite 两张表、规则门禁、三级出口。这正好接上 Miko-chief"先从一个 Discord 指挥官开始"的决定。</li>
@@ -223,7 +260,8 @@
 <tr><td>约束保持率</td><td>换段 20 次后问早期定下的规矩</td><td>不低于不压缩的基线</td></tr>
 <tr><td>假交卷拦截率</td><td>自建题集：故意交不完整的产物</td><td>九成以上</td></tr>
 <tr><td>你的拍板次数</td><td>每周需要你决定的次数</td><td>随磨合下降（123dghas 的取舍二）</td></tr>
-<tr><td>协调层 token 占比</td><td>Chief / 全链路</td><td>约 10%（Bunny 的数字，作参考）</td></tr>
+<tr><td>逐层原话保留率</td><td>比对每层第一条消息与你的原话</td><td>100%（代码复制，应当逐字一致）</td></tr>
+<tr><td>协调层 token 占比</td><td>Chief + 项目 lead / 全链路</td><td>约 10–15%（Bunny 单层约 10%，作参考）</td></tr>
 </tbody></table></div>
 </section>
 
@@ -234,7 +272,7 @@
 <li><b>打扰预算的数字。</b>每天 3–5 条只是博客观点；你的勿扰时段和上限需要你定（v1 方案里也还开着）。</li>
 <li><b>账本该不该让压缩器写？</b>Bunny 让压缩器写账本、等交接后生效。省事，但等于让一个模型在没人看的时候改"你说过的规矩"。我倾向只允许压缩器写"待确认"，由 Chief 在下一轮转正。</li>
 <li><b>多 harness 下的原文检索。</b>Bunny 只检索自己的对话；Miko 的原文散在 Claude Code、Codex、Duet，统一检索依赖 v1 的 Session Collector 先跑通。</li>
-<li><b>任务内自治的边界。</b>任务内部能开多少子 agent、花多少钱，要不要由 Chief 给每个任务一个预算上限。</li>
+<li><b>项目层的边界。</b>哪些事算"项目"、什么时候新开一个项目 lead、空闲多久让它退场；每个项目 lead 和会话能开多少临时子 agent、花多少钱，要不要由 Chief 给每个项目一个预算上限。</li>
 <li><b>Bunny 的数字能信多少。</b>注意力节省（0.32×–0.80×）是用模拟用户折算的，真人计时实验还在做；BEAM、LongMemEval 的分数是 MiniMax 自测。v2 采纳的是机制，不依赖这些数字。</li>
 <li><b>7×24 的成本。</b>云端常驻轻量队列很便宜，但"电脑关机时拉起云沙箱"会用 API key 而不是订阅，按月可能比现在贵，需要预算上限。</li>
 </ul>
@@ -247,6 +285,7 @@
 <li><a href="https://github.com/MiniMax-AI/minimax-code">MiniMax-AI/minimax-code</a> @83d6ef8（MIT）；<a href="https://arxiv.org/abs/2612.13801">MiniMax Code: Harness Engineering for Agent Efficiency</a>（arXiv:2612.13801）</li>
 <li>v1：Miko OS 架构方案（2026-11-26）；Proactive agents: research brief（2026-12-10）</li>
 <li>Miko 知识海图里的阅读：见第 3 节表格中的链接；各岛 insights 截至 2026-12-24</li>
+<li>提案 6 修订版（12-26）：<a href="https://code.claude.com/docs/en/agent-teams">Claude Code agent teams</a>；Google Research，<a href="https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/">Towards a science of scaling agent systems</a>（<a href="https://arxiv.org/abs/2512.08296v2">arXiv:2512.08296</a>）；Anthropic，<a href="https://www.anthropic.com/engineering/multi-agent-research-system">How we built our multi-agent research system</a></li>
 </ul>
 </section>
 

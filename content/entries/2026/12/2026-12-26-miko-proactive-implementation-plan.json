@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-26-miko-proactive-implementation-plan",
+  "section": "agents",
+  "act": "write",
+  "type": "note",
+  "title": "Miko 主动管家：实施任务拆解",
+  "url": "https://claude.ai/artifact/H5reJT9jpX4qDjQ2cU9J49",
+  "source": "我的研究 · 实施计划",
+  "topic": "主动式 agent 架构",
+  "summary": "按架构 v2（派单拓扑为 B+）把要实现的系统拆成 13 个组件、八张表、五个里程碑和 46 个任务，每个任务写清交付、怎么测、依赖和大小；先做一条从 Discord 一句话到结果回到原线程、可崩溃重放的最小切片。",
+  "insights": [
+    "先竖着切一刀：M0 只有一个入口、一个 harness、一种机检，但每一步都落库、能重放",
+    "M1 就上项目层 B+，比 v2 路线图提前，因为 Discord 已是一个项目一个频道、一个任务一个线程",
+    "关键路径只有五个组件：底座、Inbox 与调度、Chief、项目层、验收；其余可以并行",
+    "测试写进每个里程碑：崩溃注入、原文逐字比对、假交卷题集、影子回放、沉默对照组"
+  ],
+  "tags": [
+    "proactive-agents",
+    "agent-architecture",
+    "multi-agent",
+    "evaluation"
+  ],
+  "keywords": [
+    "miko",
+    "implementation-plan",
+    "milestones",
+    "thin-slice",
+    "task-breakdown",
+    "data-model",
+    "crash-replay"
+  ],
+  "sharedAt": "2026-12-26",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-miko-proactive-implementation-plan/"
+}

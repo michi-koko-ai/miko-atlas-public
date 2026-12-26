@@ -3,7 +3,7 @@
   "name": "Miko",
   "owner": "Snowan",
   "tagline": "Snowan 的个人主页。和家里的两只猫 Michi、Koko 一起，把读过、学过、写过的东西慢慢攒成一片知识之海。",
-  "updated": "2026-12-25"
+  "updated": "2026-12-26"
  },
  "profile": {
   "projects": [
@@ -3429,10 +3429,10 @@
    "url": "https://claude.ai/artifact/F9uPhMYLkgRAL7yadYipCC",
    "source": "我的研究 · 架构设计",
    "topic": "主动式 agent 架构",
-   "summary": "以 Miko OS 方案和本频道的主动层参考架构为 v1，对照 MiniMax Bunny 的文章和开源代码，以及之前的阅读，重新评估并提出 v2：保留统一记忆图谱和 Sentinel，在前面加持久事件底座和单一出口，Chief 只做判断、只派一层，交卷先机检，主动性按信任逐级放开。九个提案各给两到三个选项和推荐，附总图和五阶段落地计划。",
+   "summary": "以 Miko OS 方案和本频道的主动层参考架构为 v1，对照 MiniMax Bunny 的文章和开源代码，以及之前的阅读，重新评估并提出 v2：保留统一记忆图谱和 Sentinel，在前面加持久事件底座和单一出口，Chief 只做判断，交卷先机检，主动性按信任逐级放开。九个提案各给两到三个选项和推荐，附总图和五阶段落地计划；12 月 26 日按我的意见把派单拓扑改为分层的 B+。",
    "insights": [
     "v1 想清楚了“记住你”，没想清楚“一直在线又不打扰你”：最大缺口是没有持久事件账本和带等级的统一出口",
-    "派单拓扑选“一层派单 + 任务内自治”：Chief 只认任务一层、只收一份报告，原话和完成标准由代码直达",
+    "派单拓扑 12/26 修订为 B+：Chief → 每个项目一个常驻 lead → 会话，最多三层；原话和完成标准由代码直达每层，往上只传指针和结构化状态，小事 Chief 直接开会话",
     "窗口外持久状态分五类：事项简报、工作状态账本（含未办结委托）、原文归档、长期记忆图谱、技能库",
     "验收按事实分档：机检必跑，只有重的、外发的才起独立复核；主动性靠差量、额度门禁和确认卡，评测加沉默对照组"
    ],
@@ -3449,10 +3449,11 @@
     "architecture-v2",
     "inbox-outbox",
     "attention-budget",
-    "one-layer-dispatch",
     "acceptance-funnel",
     "working-state-ledger",
-    "roadmap"
+    "roadmap",
+    "layered-dispatch",
+    "project-lead"
    ],
    "sharedAt": "2026-12-24",
    "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-24-miko-proactive-architecture-v2/"
@@ -3539,6 +3540,40 @@
    ],
    "sharedAt": "2026-12-25",
    "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-25-shao-yiwen-full-duplex/"
+  },
+  {
+   "id": "2026-12-26-miko-proactive-implementation-plan",
+   "section": "agents",
+   "act": "write",
+   "type": "note",
+   "title": "Miko 主动管家：实施任务拆解",
+   "url": "https://claude.ai/artifact/H5reJT9jpX4qDjQ2cU9J49",
+   "source": "我的研究 · 实施计划",
+   "topic": "主动式 agent 架构",
+   "summary": "按架构 v2（派单拓扑为 B+）把要实现的系统拆成 13 个组件、八张表、五个里程碑和 46 个任务，每个任务写清交付、怎么测、依赖和大小；先做一条从 Discord 一句话到结果回到原线程、可崩溃重放的最小切片。",
+   "insights": [
+    "先竖着切一刀：M0 只有一个入口、一个 harness、一种机检，但每一步都落库、能重放",
+    "M1 就上项目层 B+，比 v2 路线图提前，因为 Discord 已是一个项目一个频道、一个任务一个线程",
+    "关键路径只有五个组件：底座、Inbox 与调度、Chief、项目层、验收；其余可以并行",
+    "测试写进每个里程碑：崩溃注入、原文逐字比对、假交卷题集、影子回放、沉默对照组"
+   ],
+   "tags": [
+    "proactive-agents",
+    "agent-architecture",
+    "multi-agent",
+    "evaluation"
+   ],
+   "keywords": [
+    "miko",
+    "implementation-plan",
+    "milestones",
+    "thin-slice",
+    "task-breakdown",
+    "data-model",
+    "crash-replay"
+   ],
+   "sharedAt": "2026-12-26",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-miko-proactive-implementation-plan/"
   }
  ],
  "tags": [
@@ -4111,6 +4146,18 @@
      "2026-12-25-shao-yiwen-full-duplex",
      "2026-12-22-123dghas-resident-agent",
      "2026-12-24-shijie-minimax-bunny"
+    ]
+   },
+   {
+    "date": "2026-12-26",
+    "text": "多 agent 分几层不是关键，交接方式才是：Claude Code 的 agent teams 是两层常驻加一层临时、不能嵌套；Google 180 种配置的实验里，可并行的任务多 agent 明显更好，顺序依赖的反而更差；DeepSeek 的多层工单树只往上传产物指针。所以按项目分层可以，但原话要由代码直达每一层，往上只传指针和结构化状态，小事不走多层。",
+    "confidence": "试探",
+    "status": "新提出",
+    "evidence": [
+     "2026-12-24-miko-proactive-architecture-v2",
+     "2026-12-24-shijie-minimax-bunny",
+     "2026-12-22-anthropic-multi-agent-research",
+     "2026-12-14-mas-loses-to-single-agent"
     ]
    }
   ],
