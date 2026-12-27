@@ -10,7 +10,7 @@ Sources (all JSON, one thing per file):
   content/digests/{daily,weekly,monthly}/<id>.json   own summaries
   content/pages/<id>/                    一图读懂 page sources (not read by the build; entry.onepage links the live page)
   taxonomy/tags.json                     canonical tags (zh names, aliases)
-Writes dist/index.html, entries.json, llms.txt, search-index.json, islands/<id>.md.
+Writes the Explore homepages and dist/sea.html, entries.json, llms.txt, search-index.json, islands/<id>.md.
 Usage: python3 -I build.py   (run from any directory)
 """
 import glob, html, json, os, random, re, sys
@@ -539,7 +539,7 @@ rep = {
 }
 out = re.sub(r"\{\{([A-Z_]+)\}\}", lambda m: rep[m.group(1)], tpl)
 os.makedirs(DIST, exist_ok=True)
-open(os.path.join(DIST, "index.html"), "w", encoding="utf-8").write(out)
+open(os.path.join(DIST, "sea.html"), "w", encoding="utf-8").write(out)
 open(os.path.join(DIST, "llms.txt"), "w", encoding="utf-8").write(llms)
 json.dump(data, open(os.path.join(DIST, "entries.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 json.dump({"note": "Miko 的扁平搜索文档：条目、岛屿、见解、总结。anchor 是 index.html 里的锚点。", "docs": sdocs},
@@ -589,4 +589,14 @@ if os.path.exists(rp):
     if "<!-- MAP:START -->" in rd and "<!-- MAP:END -->" in rd:
         a = rd.index("<!-- MAP:START -->"); b = rd.index("<!-- MAP:END -->") + len("<!-- MAP:END -->")
         open(rp, "w", encoding="utf-8").write(rd[:a] + readme_map() + rd[b:])
-print(f"ok: {total} entries, {len(secs)} islands, {sum(1 for t in taxo if tag_count[t['id']])} tags, {sum(len(live(x['id'])) for x in secs)} insights, {len(digests)} digests, {len(edges)} links, {len(stops)} stops, index.html {len(out)//1024} KB")
+print(f"ok: {total} entries, {len(secs)} islands, {sum(1 for t in taxo if tag_count[t['id']])} tags, {sum(len(live(x['id'])) for x in secs)} insights, {len(digests)} digests, {len(edges)} links, {len(stops)} stops, sea.html {len(out)//1024} KB")
+
+# The same gallery is served at the root, dist/index.html and explore/.
+# Keep existing #entry- and #/island/... bookmarks on the old map working.
+with open(os.path.join(HERE, "explore", "index.html"), encoding="utf-8") as source:
+    gallery = source.read()
+for directory, prefix in ((HERE, "./explore/"), (DIST, "../explore/")):
+    base_tag = f'<base href="{prefix}">'
+    home = gallery.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  ' + base_tag, 1)
+    with open(os.path.join(directory, "index.html"), "w", encoding="utf-8") as dest:
+        dest.write(home)

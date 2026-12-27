@@ -1,5 +1,74 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><title>Miko</title>
-<meta http-equiv="refresh" content="0; url=dist/index.html">
-<link rel="canonical" href="dist/index.html"></head>
-<body><p><a href="dist/index.html">Miko 知识之海</a></p></body></html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <base href="./explore/">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Miko 阅读图鉴 · 五种方式探索 AI</title>
+  <meta name="description" content="跟着 Michi 和 Koko，沿星图、铁路、书架、群岛或漫画，探索 AI 文章、播客、论文与开源项目。">
+  <link rel="icon" href="../dist/img/michi-face.webp">
+  <link rel="stylesheet" href="home.css">
+  <script src="atlas.js?v=3" defer></script>
+  <script src="home.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <a href="./" class="brand"><img src="../dist/img/michi-face.webp" alt="">Miko <b>READING ATLAS</b></a>
+    <nav aria-label="资料入口">
+      <a href="./?list=1" id="browse">全部资料</a>
+      <a href="../podcasts/">播客书架</a>
+      <a href="../dist/sea.html">原版海图 ↗</a>
+    </nav>
+  </header>
+  <section class="intro" aria-labelledby="welcome">
+    <div>
+      <div class="eyebrow">MICHI &amp; KOKO　/　AI 阅读图鉴</div>
+      <h1 id="welcome">读过的世界<span>，</span>连在一起<span>。</span></h1>
+      <p id="count">AI 文章、论文、播客与开源项目</p>
+    </div>
+    <form id="lookup" role="search" action="./">
+      <label for="query">想找哪篇读物？</label>
+      <div class="box">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+        <input id="query" type="search" name="q" placeholder="搜标题、作者、播客或标签" autocomplete="off">
+        <button aria-label="搜索" type="submit">→</button>
+      </div>
+    </form>
+  </section>
+  <div id="fields" role="group" aria-label="按知识领域筛选"></div>
+  <section id="results" hidden>
+    <div class="result-head">
+      <h2 id="result-count" aria-live="polite"></h2>
+      <select id="format" aria-label="按资料类型筛选"></select>
+      <button type="button" id="reset">返回五种主题 ↺</button>
+    </div>
+    <div class="result-cards" id="matches"></div>
+  </section>
+  <div id="discover">
+    <div class="label-row"><h2>选一个主题出发</h2><i></i><small>同一份馆藏，五种读法</small></div>
+    <div class="exhibits">
+<a href="stars.html" style="--x:82%"><img src="assets/sky.webp" alt=""><svg class="arc" viewBox="0 0 170 132" aria-hidden="true"><path d="M12 56L26 22L56 37L79 10L103 52L128 44L156 67L136 102L88 88L58 115L36 85L52 60L56 37M52 60L88 88L103 52L56 37M88 88L128 44M36 85L12 56" fill="none" stroke="#a4dcff" stroke-width=".85" opacity=".8"/><circle cx="12" cy="56" r="2.2" fill="#fcf4bc"/><circle cx="26" cy="22" r="2.2" fill="#fcf4bc"/><circle cx="56" cy="37" r="2.2" fill="#fcf4bc"/><path transform="translate(56 37)" fill="#fffddd" d="M0-9 Q1-1 7 0 Q1 1 0 9 Q-1 1-7 0 Q-1-1 0-9Z"/><circle cx="79" cy="10" r="2.2" fill="#fcf4bc"/><circle cx="103" cy="52" r="2.2" fill="#fcf4bc"/><path transform="translate(103 52)" fill="#fffddd" d="M0-9 Q1-1 7 0 Q1 1 0 9 Q-1 1-7 0 Q-1-1 0-9Z"/><circle cx="128" cy="44" r="2.2" fill="#fcf4bc"/><circle cx="156" cy="67" r="2.2" fill="#fcf4bc"/><path transform="translate(156 67)" fill="#fffddd" d="M0-9 Q1-1 7 0 Q1 1 0 9 Q-1 1-7 0 Q-1-1 0-9Z"/><circle cx="136" cy="102" r="2.2" fill="#fcf4bc"/><circle cx="88" cy="88" r="2.2" fill="#fcf4bc"/><path transform="translate(88 88)" fill="#fffddd" d="M0-9 Q1-1 7 0 Q1 1 0 9 Q-1 1-7 0 Q-1-1 0-9Z"/><circle cx="58" cy="115" r="2.2" fill="#fcf4bc"/><circle cx="36" cy="85" r="2.2" fill="#fcf4bc"/><path transform="translate(36 85)" fill="#fffddd" d="M0-9 Q1-1 7 0 Q1 1 0 9 Q-1 1-7 0 Q-1-1 0-9Z"/><circle cx="52" cy="60" r="2.2" fill="#fcf4bc"/></svg><span class="number">01</span><div><h2>星图观测台</h2><span class="desc">点亮相连的文章</span><span class="go">⟶</span></div></a>
+<a href="train.html" style="--x:86%"><img src="assets/train.webp" alt=""><span class="number">02</span><div><h2>知识环线</h2><span class="desc">沿着问题换乘</span><span class="go">⟶</span></div></a>
+<a href="library.html" style="--x:70%"><img src="assets/library.webp" alt=""><span class="number">03</span><div><h2>记忆图书馆</h2><span class="desc">找作者，翻书架</span><span class="go">⟶</span></div></a>
+<a href="isles.html" style="--x:49%"><img src="assets/isles.webp" alt=""><span class="number">04</span><div><h2>浮空群岛</h2><span class="desc">从六个主题出发</span><span class="go">⟶</span></div></a>
+<a href="manga.html" style="--x:76%"><img src="assets/manga.webp" alt=""><span class="number">05</span><div><h2>漫画编辑部</h2><span class="desc">由你决定追问哪条线索</span><span class="go">⟶</span></div></a>
+</div>
+    <section class="pathways" aria-labelledby="route-title">
+      <div class="label-row"><h2 id="route-title">沿着一个问题读下去</h2><i></i><small>READING TRAILS</small></div>
+      <div class="route-head">
+        <img src="../dist/img/koko-sticker.webp" alt="Koko" loading="lazy">
+        <select id="question" aria-label="选择一条阅读路线"></select>
+        <button id="another" type="button">换一条 ↻</button>
+      </div>
+      <div class="trail" id="trail" aria-live="polite"></div>
+    </section>
+    <section aria-labelledby="fresh">
+      <div class="label-row"><h2 id="fresh">最新收录</h2><i></i><a href="./?list=1">全部资料 →</a></div>
+      <div class="result-cards" id="latest"></div>
+    </section>
+  </div>
+  <noscript><p><a href="../dist/sea.html">请打开原版海图浏览完整静态目录。</a></p></noscript>
+  <footer><b>MIKO　✦　READING ATLAS</b><a href="../dist/sea.html#/tags">全部标签 ↗</a></footer>
+</main>
+</body></html>

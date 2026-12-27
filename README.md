@@ -1,6 +1,8 @@
 # miko-atlas-public
 
-这是 Miko 知识之海的公开版，网站在 https://michi-koko-ai.github.io/miko-atlas-public/ 。
+[Miko 主题首页](https://michi-koko-ai.github.io/miko-atlas-public/) · [原版海图](https://michi-koko-ai.github.io/miko-atlas-public/dist/sea.html)
+
+选一张插画进入阅读。顶部的星标可直接切换主题，点「下一个」可按顺序走完五个场景。
 
 Miko 的知识之海：一张由知识岛组成的个人航海图，也是一个慢慢长大的学习王国。Michi 和 Koko 坐船在 AI、AI 推理、AI Agents、记忆与上下文、评测与安全、人机交互几座岛之间航行，每读一篇文章，就在对应的岛上多一条记录；每座岛有概括、会随时间更新的见解和学习路径。
 

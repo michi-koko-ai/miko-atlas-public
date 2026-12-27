@@ -7,6 +7,37 @@
   const modes = {stars:"星图观测台",train:"知识环线",library:"记忆图书馆",isles:"浮空群岛",manga:"漫画编辑部",podcasts:"播客书架"};
   const from = mode==='read'?new URLSearchParams(location.search).get('from'):location.pathname.endsWith('/podcasts/')?'podcasts':mode;
   const back = Object.hasOwn(modes,from)?(from==='podcasts'?'../podcasts/':'./'+from+'.html'):'./';
+  // Keep each scene addressable. Switching never needs to return to the gallery.
+  const themes = [
+    ['stars','星图','#a6dcff'], ['train','环线','#ffb19a'],
+    ['library','图书馆','#ffe3a5'], ['isles','群岛','#92efe0'], ['manga','漫画','#ffaaba']
+  ];
+  function addThemeNav() {
+    const active=themes.findIndex(([id])=>id===from);
+    const next=themes[(active+1)%themes.length][0];
+    const target=id=>new URL(id+'.html',base).href;
+    const nav=document.createElement('nav');
+    nav.id='theme-nav';
+    nav.setAttribute('aria-label','切换阅读主题');
+    nav.dataset.view=active<0?'reading':from;
+    const choices=themes.map(([id,short,color],i)=>
+      `<a href="${target(id)}" data-theme="${id}" aria-label="${modes[id]}" title="${modes[id]}"${i===active?' aria-current="page"':''}>
+         <span class="tn-star" style="--star:${color}" aria-hidden="true">✦</span>
+         <span class="tn-long">${modes[id]}</span><span class="tn-short">${short}</span>
+       </a>`).join('');
+    nav.innerHTML=`<div class="tn-wrap">
+      <a href="${base.href}" class="tn-gallery" aria-label="回到首页，查看五个主题">
+        <span class="tn-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="tn-long">切换主题</span><span class="tn-short">主题</span>
+      </a>
+      <div class="tn-choices">${choices}</div>
+      <a class="tn-next" href="${target(next)}" title="${modes[next]}" aria-label="下一个主题，${modes[next]}">
+        <span>下一个<span class="tn-dest"> · ${modes[next]}</span></span><i aria-hidden="true">→</i>
+      </a>
+    </div>`;
+    document.body.prepend(nav);
+  }
+  if(document.querySelector('link[data-theme-switcher]')) addThemeNav();
   const href = e=>new URL('read.html?id='+encodeURIComponent(e.id)+(Object.hasOwn(modes,from)?'&from='+from:''),base).href;
   const kind = e=>kinds[e.type]||"资料";
   const routes = [
@@ -51,6 +82,6 @@
   });
   Promise.all([catalogue,viewsReady]).then(([data])=>start(data)).catch(()=>{
     const p=document.createElement("p");p.style="position:fixed;inset:15% 8% auto;background:#fffbe9;color:#193051;z-index:999;padding:24px;border-radius:12px";
-    p.innerHTML='目录加载中断了。 <a href="">重新加载</a>　<a href="../dist/index.html">打开完整目录 →</a>';document.body.prepend(p);
+    p.innerHTML='目录加载中断了。 <a href="">重新加载</a>　<a href="../dist/sea.html">打开完整目录 →</a>';document.body.prepend(p);
   });
 })();

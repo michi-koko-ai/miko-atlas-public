@@ -1,0 +1,72 @@
+/* One row of real links, shared by all five reading environments. */
+html:has(#theme-nav) {scroll-padding-block-start:70px}
+#theme-nav {
+  --glass:#152d40f7; --mark:#ffdc97; --on:#172b37; --fg:#fff9ee;
+  position:sticky; top:0; z-index:100; isolation:isolate;
+  box-sizing:border-box; display:block; width:100%; margin:0; flex:none;
+  padding:env(safe-area-inset-top,0px) max(14px,env(safe-area-inset-right,0px)) 0 max(14px,env(safe-area-inset-left,0px));
+  background:var(--glass);color:var(--fg);
+  border-bottom:1px solid #f9eac336;box-shadow:0 2px 14px #0e101525;
+  font:600 14px/1.25 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+  letter-spacing:0;text-align:center;text-shadow:none;white-space:nowrap;
+}
+#theme-nav[data-view=stars]{--glass:#091832f7;--mark:#ffdfa2}
+#theme-nav[data-view=train]{--glass:#133d4df7;--mark:#ffdaa3}
+#theme-nav[data-view=library]{--glass:#301d16f5;--mark:#ffe0a1;--on:#4d2618}
+#theme-nav[data-view=isles]{--glass:#103e53f7;--mark:#ffdf92}
+#theme-nav[data-view=manga]{--glass:#161823fa;--mark:#ffce4b}
+#theme-nav .tn-wrap,#theme-nav .tn-choices,#theme-nav a{display:flex;align-items:center}
+#theme-nav .tn-wrap{width:min(100%,1280px);margin:auto;min-height:60px;justify-content:space-between;gap:10px}
+#theme-nav .tn-choices{gap:clamp(2px,1.1vw,20px)}
+#theme-nav a{
+  box-sizing:border-box;min-height:40px;justify-content:center;gap:7px;position:relative;
+  color:inherit;text-decoration:none;cursor:pointer;font:inherit;letter-spacing:0;
+  padding:0 clamp(8px,1vw,17px);border-radius:24px;transition:background .18s,color .18s;
+  touch-action:manipulation;
+}
+#theme-nav .tn-gallery{padding-inline:5px;gap:9px;color:var(--mark)}
+#theme-nav .tn-grid{display:grid;grid-template-columns:repeat(2,6px);gap:3px;transform:rotate(-8deg)}
+#theme-nav .tn-grid i{display:block;width:6px;height:6px;border:1.5px solid;border-radius:2px}
+#theme-nav .tn-grid i:first-child,#theme-nav .tn-grid i:last-child{background:currentColor}
+#theme-nav .tn-star{color:var(--star);font:normal 19px/1 Georgia,serif;text-shadow:0 0 10px var(--star)}
+#theme-nav .tn-next{border:1px solid #ffedc770;color:var(--mark);padding-inline:16px}
+#theme-nav .tn-next i{font:normal 20px/1 system-ui}
+#theme-nav .tn-short{display:none}
+#theme-nav a:hover{background:#ffffff22}
+#theme-nav a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#theme-nav a[aria-current]{background:var(--mark);color:var(--on);box-shadow:0 2px 12px #25181240;font-weight:800}
+#theme-nav a[aria-current] .tn-star{color:inherit;text-shadow:none}
+html:has(#theme-nav) .toolbar{top:61px}
+@media(max-width:1020px){
+  #theme-nav .tn-dest{display:none}
+  #theme-nav .tn-choices{gap:2px}
+  #theme-nav a{gap:5px;padding-inline:9px;font-size:13px}
+}
+@media(max-width:820px){
+  #theme-nav .tn-long{display:none}
+  #theme-nav .tn-short{display:inline}
+  #theme-nav .tn-wrap{min-height:54px}
+  #theme-nav .tn-choices{gap:5px}
+  #theme-nav .tn-next{padding-inline:10px}
+  html:has(#theme-nav) .toolbar{top:55px}
+}
+@media(max-width:620px){
+  #theme-nav{padding-inline:max(6px,env(safe-area-inset-left,0px)) max(6px,env(safe-area-inset-right,0px))}
+  #theme-nav .tn-wrap{min-height:58px;gap:3px}
+  #theme-nav .tn-choices{flex:1;display:grid;grid-template-columns:1fr 1fr 1.16fr 1fr 1fr;gap:1px}
+  #theme-nav a{padding:0;min-height:46px;gap:3px;font-size:12px}
+  #theme-nav .tn-choices a,#theme-nav .tn-gallery{flex-direction:column;border-radius:12px}
+  #theme-nav .tn-star{font-size:17px;height:17px}
+  #theme-nav .tn-grid{margin:1px 0}
+  #theme-nav .tn-gallery{gap:3px;padding:0;min-width:42px}
+  #theme-nav .tn-next{border-radius:14px;min-width:62px;min-height:41px;padding-inline:6px}
+  #theme-nav .tn-next i{font-size:16px}
+  html:has(#theme-nav) .toolbar{top:59px}
+}
+@media(max-width:360px){
+  #theme-nav .tn-wrap{gap:1px}
+  #theme-nav .tn-next{min-width:51px;padding-inline:2px;font-size:11px}
+  #theme-nav .tn-gallery{min-width:36px}
+  #theme-nav a{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){#theme-nav a{transition:none}}
