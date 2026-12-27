@@ -58,7 +58,8 @@
     }
     function artifact(a){
       const e=a.parent;
-      return `<div class="object"><a class="object-open" href="${h(target(e,a.target))}"><small>${h(a.format)}　/　${h(topics[subjects(e)[0]]?.title||section(e))}</small><b>${h(a.title)} ↗</b></a>
+      const image=a.target===meta[e.id].poster?'<img width="84" height="110" loading="lazy" alt="" src="'+h(target(e,a.target))+'">':'';
+      return `<div class="object"><a class="object-open" href="${h(target(e,a.target))}">${image}<small>${h(a.format)}　/　${h(topics[subjects(e)[0]]?.title||section(e))}</small><b>${h(a.title)} ↗</b></a>
         <a class="parent" href="${h(href(e))}">出处 · ${h(e.title)} →</a></div>`;
     }
     const evidence=ids=>ids.map(id=>`<a href="${h(href(byId.get(id)))}">${h(byId.get(id).title)} ↗</a>`).join('');
@@ -73,7 +74,7 @@
     }
     const subtitle=(title,more='',label='查看全部')=>`<div class="label-row"><h2>${h(title)}</h2><i></i>${more?`<a href="${more}">${label} →</a>`:''}</div>`;
     const grid=(html,cls='result-cards')=>`<div class="${cls}">${html}</div>`;
-    const cards=arr=>grid(arr.map(e=>card(e)).join(''));
+    const cards=arr=>grid(arr.map(e=>card(e)).join(''),arr.length<3?'result-cards compact':'result-cards');
     const features=[
       ['rsi','sky','Agent RSI','当 AI 开始改进<br>下一代 AI','新模型写代码更快，下一轮研究就会更快吗？','读研究报告'],
       ['memory','library','Agent Memory','想起那句话时，<br>它还算数吗？','从写入到检索，看看智能体如何处理过期的约定。','打开记忆研究'],
@@ -130,7 +131,7 @@
       const title=topic?topics[topic].title:s?channels[s]:word?'搜索结果':'全部资料';
       document.title=title+' · Miko Atlas';
       $('page-title').textContent=title;
-      $('context').innerHTML=topic?`<a href="${path({topic,s:'discuss'})}">${h(topics[topic].question)} →</a>`:
+      $('context').innerHTML=topic&&s==='discuss'?'':topic?`<a href="${path({topic,s:'discuss'})}">${h(topics[topic].question)} →</a>`:
         s==='research'?'<a href="../research/">研究特刊与配套精读 →</a>':s==='reading'?'<a href="../podcasts/">播客书架 ↗</a>　<a href="../dist/sea.html">知识海图 ↗</a>':
         s==='discuss'?'每道问题有两种看法，展开看看怎样检验。':s==='writing'?'从研究写成的文章，以及有出处的简短判断。':'';
       subject.value=topic;
@@ -154,13 +155,25 @@
       const debates=!medium&&(!s||s==='discuss')?topicList.filter(([id,t])=>(!topic||id===topic)&&
         (!area||t.evidence.some(k=>inArea(byId.get(k))))&&matches(word,t.title,t.en,t.question,t.sides,t.check)):[];
       const hub=topic&&!s&&!word&&!medium&&!area;
-      $('fields').hidden=hub||s==='artifacts'||s==='discuss'||tab;
+      $('fields').hidden=!!topic||s==='artifacts'||s==='discuss'||s==='research'&&!area||tab;
       $('fields').querySelectorAll('button').forEach(b=>{
         b.setAttribute('aria-pressed',String(b.dataset.area===area));
         b.querySelector('span').textContent=found.filter(e=>e.section===b.dataset.area).length;
       });
-      const scopes=[['','全部'],...navigation];
-      $('scope').innerHTML=scopes.map(([key,name])=>`<a href="${path({s:key,topic,q:word,list:!key&&!topic?'1':''})}" ${key===s?'aria-current="page"':''}>${h(name)}</a>`).join('');
+      const scope=$('scope');
+      scope.hidden=false;
+      scope.className='';
+      if(topic||word.trim()){
+        const scopes=[['',topic?'专题全览':'全部结果'],...navigation];
+        const shortName={reading:'阅读',research:'研究',writing:'观点与文章',artifacts:'作品',discuss:'讨论'};
+        scope.innerHTML=scopes.map(([key,name])=>`<a href="${path({s:key,topic,q:word,list:!key&&!topic?'1':''})}" ${key===s?'aria-current="page"':''}>${h(shortName[key]||name)}</a>`).join('');
+      }else if(s==='research'){
+        scope.className='topic-cards';
+        scope.innerHTML=$('subjects').innerHTML;
+      }else{
+        scope.hidden=true;
+        scope.innerHTML='';
+      }
       const total=docs.length+notes.length+objects.length+debates.length;
       $('result-count').textContent=total+' 项';
       const take=(arr,n=3)=>hub?arr.slice(0,n):arr;
@@ -175,12 +188,13 @@
         for(const id of ['research','writing','artifacts','discuss','reading',...Object.keys(channels).filter(k=>!['research','writing','artifacts','discuss','reading'].includes(k))]){
           if(id==='artifacts')group('作品集',id,objects,arr=>grid(arr.map(artifact).join('')),6);
           else if(id==='discuss')group('讨论',id,debates,arr=>arr.map(discussion).join(''));
-          else group(channels[id],id,docs.filter(e=>meta[e.id].channel===id),cards);
+          else group(id==='research'?'延伸研究':channels[id],id,docs.filter(e=>e.id!==lead.id&&meta[e.id].channel===id),cards);
           if(id==='writing')group('观点',id,notes,arr=>grid(arr.map(point).join(''),'opinions'),2);
         }
       }else{
         if(docs.length)html+=(tab?subtitle('文章 · '+docs.length):'')+cards(docs);
-        group('作品集','artifacts',objects,arr=>grid(arr.map(artifact).join('')));
+        if(s==='artifacts'&&objects.length)html+=grid(objects.map(artifact).join(''));
+        else group('作品集','artifacts',objects,arr=>grid(arr.map(artifact).join('')));
         group('观点','writing',notes,arr=>grid(arr.map(point).join(''),'opinions'));
         if(debates.length)html+=(!s?subtitle('讨论 · '+debates.length):'')+debates.map(discussion).join('');
       }
