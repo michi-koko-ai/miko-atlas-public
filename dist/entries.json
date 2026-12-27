@@ -6122,6 +6122,33 @@
    ],
    "sharedAt": "2026-12-27",
    "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-27-ledontizi-persistent-agent-design/"
+  },
+  {
+   "id": "2026-12-27-proactive-context-engineering",
+   "section": "agents",
+   "act": "read",
+   "type": "blog",
+   "title": "交接写对了，为什么 Agent 还是会用旧决定？",
+   "url": "https://chael-chael.github.io/blog/proactive-context-engineering/",
+   "source": "Chenyu Zhu · 作者博客 · 2026-12-21",
+   "topic": "Agent Swarm 上下文传播",
+   "summary": "用版本化读集和依赖链，把源头变更送到受影响的 Agent；区分送达、采纳与产物验收。",
+   "insights": [
+    "交接时的完整快照不能告诉下游之后发生了什么。",
+    "内联 diff 在作者实验里减少了回查，但没有提高新值采纳率。",
+    "对外执行仍需自己做权限、版本校验和副作用控制。"
+   ],
+   "tags": [],
+   "keywords": [
+    "Proactive Context Engineering",
+    "context propagation",
+    "freshness",
+    "context lockfile",
+    "多智能体",
+    "上下文版本"
+   ],
+   "sharedAt": "2026-12-27",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-27-proactive-context-engineering/"
   }
  ],
  "tags": [
@@ -7557,6 +7584,13 @@
     "title": "谁订了三十条鱼？",
     "parent": "2026-12-25-miko-2027",
     "target": "https://michi-koko-ai.github.io/miko-works-public/#watch/newyear"
+   },
+   {
+    "id": "poster-2026-12-27-proactive-context-engineering",
+    "format": "一图精读",
+    "title": "交接写对了，为什么 Agent 还是会用旧决定？",
+    "parent": "2026-12-27-proactive-context-engineering",
+    "target": "img/one-pager.svg"
    },
    {
     "id": "poster-2026-12-27-ledontizi-persistent-agent-design",
@@ -9530,6 +9564,12 @@
     ],
     "label": "X 帖子",
     "poster": "img/one-pager.webp"
+   },
+   "2026-12-27-proactive-context-engineering": {
+    "channel": "reading",
+    "subjects": [],
+    "label": "博客",
+    "poster": "img/one-pager.svg"
    }
   }
  }
