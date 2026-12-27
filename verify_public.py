@@ -12,7 +12,7 @@ def git(*args):
     return check_output(["git", "-C", str(root), *args])
 
 def main():
-    staged = git("diff", "--cached", "--name-only", "-z").decode().strip("\0").split("\0")
+    staged = git("diff", "--cached", "--name-only", "-z").decode().split("\0")[:-1]
     targets = {p for p in staged if p}
     targets |= {str(f.relative_to(root)) for area in ("content/entries", "dist", "explore", "podcasts")
                 for f in (root / area).rglob("*") if f.is_file()}
