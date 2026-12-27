@@ -610,3 +610,15 @@ for directory, prefix in ((HERE, "./explore/"), (DIST, "../explore/")):
     home = gallery.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  ' + base_tag, 1)
     with open(os.path.join(directory, "index.html"), "w", encoding="utf-8") as dest:
         dest.write(home)
+
+# Ship the cross-island listing with its page so a cached, older version of
+# entries.json cannot leave the collection empty after a Pages deployment.
+research_page = os.path.join(HERE, "research", "index.html")
+with open(research_page, encoding="utf-8") as f:
+    gallery_html = f.read()
+marker = '<script type="application/json" id="research-data">'
+start = gallery_html.index(marker) + len(marker)
+end = gallery_html.index("</script>", start)
+subset = {"entries": [e for e in data["entries"] if e.get("research")]}
+with open(research_page, "w", encoding="utf-8") as f:
+    f.write(gallery_html[:start] + js(subset) + gallery_html[end:])

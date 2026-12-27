@@ -76,7 +76,7 @@
   // Cached catalogue data may arrive before the other deferred scripts run.
   // Wait for their listeners as well as the data before announcing readiness.
   const viewsReady = new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}));
-  const catalogue = fetch(new URL('../dist/entries.json',base)).then(r=>{
+  const catalogue = fetch(new URL('../dist/entries.json?v=research2',base),{cache:'no-cache'}).then(r=>{
     if(!r.ok)throw new Error(r.status);
     return r.json();
   });
