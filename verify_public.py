@@ -21,6 +21,7 @@ def check_reading_editions():
         page = (root / "content/pages" / slug / "index.html").read_text(encoding="utf-8")
         assert f'href="{original}"' in page, slug
         assert "本页是 Miko 中文精读和自制图解，不是全文译本。" in page, slug
+        assert "原文配图请从上方的原文链接查看" in page, slug
         assert not any(label in page for label in ("全文翻译", "中文全译", "全文中文翻译")), slug
     pce = (root / "content/pages/2026-12-27-proactive-context-engineering/index.html").read_text(encoding="utf-8")
     assert 'href="https://chael-chael.github.io/blog/proactive-context-engineering/"' in pce
