@@ -1,0 +1,40 @@
+{
+  "id": "2026-12-27-ledontizi-persistent-agent-design",
+  "section": "agents",
+  "act": "read",
+  "type": "x",
+  "title": "持久 agent 的完整设计：36 个机制和它们的不变量",
+  "url": "https://x.com/LeDonTizi/status/2136875705434530143",
+  "source": "@LeDonTizi on X（Le Don，AI/ML 工程，2026-12-26；36 课免费课程的压缩版）",
+  "topic": "持久 agent 的 harness 工程清单",
+  "summary": "作者把像 Claude Duet、Dots、Muse 这样的持久 agent 拆成 36 个机制、八块（进程外状态、状态一致性、跨会话上下文、持久执行、子 agent、权限与信任、自主性、无人值守），每个写它防的故障、怎么做、谁已在用和一句不变量；核心是「模型提议，harness 校验、提交、执行」。这是参考设计，作者不知道那三个产品内部怎么做，文中数字多为引用。",
+  "insights": [
+    "五个故障假设：进程随时被杀、写入要磁盘确认、消息会重复或确认会丢、两个进程会并发、模型输出不可信；大多数机制来自数据库、操作系统和分布式系统",
+    "存储不等于记忆：不在那次运行的上下文里就没有影响，长期规则要有无条件读路径并用测试断言；四种记忆各有位置和加载规则",
+    "检测是确定性的，模型只在状态从真变假时被叫醒；截止后没有正向证据就算失败；预算用 24 小时滑动窗口",
+    "n 次零失败只把失败率上限压到约 3/n，换模型、提示词或工具就清零；崩溃测试要用变异证明坏实现会挂",
+    "Miko 对照（代码 + 云端实测）：36 条里 12 条已在代码、18 条部分、5 条没有（确定性心跳、游标、会话重建、缺证据、放行标准）；kill -9 四个点 0 丢 0 重，三个变异全被抓到"
+  ],
+  "tags": [
+    "agent-architecture",
+    "agent-harness",
+    "proactive-agents",
+    "agent-memory",
+    "security",
+    "evaluation"
+  ],
+  "keywords": [
+    "persistent-agent",
+    "durable-execution",
+    "idempotency",
+    "outbox",
+    "fault-injection",
+    "deterministic-heartbeat",
+    "release-criterion",
+    "memory-poisoning",
+    "session-rebuild",
+    "claude-duet"
+  ],
+  "sharedAt": "2026-12-27",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-27-ledontizi-persistent-agent-design/"
+}

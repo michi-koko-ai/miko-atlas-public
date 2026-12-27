@@ -4,7 +4,7 @@
   "act": "write",
   "type": "note",
   "title": "Miko 主动管家：实施任务拆解",
-  "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-miko-proactive-implementation-plan/",
+  "url": "https://claude.ai/artifact/H5reJT9jpX4qDjQ2cU9J49",
   "source": "我的研究 · 实施计划",
   "topic": "主动式 agent 架构",
   "summary": "按架构 v2（派单拓扑为 B+）把要实现的系统拆成 13 个组件、八张表、五个里程碑和 46 个任务，每个任务写清交付、怎么测、依赖和大小；对照 Miko OS v1 的现有代码，11 个已有、21 个在原模块上改、14 个新增，所以在 v1 上逐步迁移，不重建。",

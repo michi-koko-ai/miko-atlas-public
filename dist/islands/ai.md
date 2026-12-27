@@ -36,7 +36,7 @@ AI 与经济（6）、大模型（5）、AI 安全与对齐（4）、人在回�
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-iykshani-post-training-rl/
 - [如何区分一次改进和持续的自我改进？](https://gwern.net/doc/ai/1966-good.pdf) — 这次跑得更好，可能来自更多预算或直接复用答案。要说明改进方法本身变强，需要看它下一轮在陌生任务上能否继续提高效率。（笔记 · 2026-12-18）
   - 收获：记录每轮新产生的可复用方法与成本。；把新旧改进方法放在相同预算和未见过的任务上比较。
-  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-18-recursive-self-improvement-research/
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-18-recursive-self-improvement-research/
 - [AI 10X acceleration in 2027](https://x.com/eladgil/status/2133665154470683001) — 投资人 Elad Gil 对 2027 年的随笔式预测：AI 能力指数增长而落地线性，世界被拉开成 1% 的指数型人和公司与 99% 的线性大多数；agent swarm、弱形式递归自我改进、网络安全和各学科“突然能用了”是主线。以下判断都是作者的说法。（X 帖子 · 2026-12-17）
   - 收获：两个鸿沟（作者估计）：头部实验室领先湾区约 6 个月，湾区领先其他科技圈约 6 个月；落地比认知更滞后；作者认为默认形态会从单个 agent 转向 agent swarm，公司要从“聊天实习生”重组为可随时启停的虚拟 agent 部门，或许由 evals 而非路线图驱动；作者认为大模型让人人拥有过去国家级的攻击能力，防守方也需要 swarm；企业内部 agent 治理会成为新安全领域；弱 RSI：每代模型承担更多下一代的研发；强 RSI 的四个条件是算力更少、构建更快、能力更强、能一直递归（作者引用 Ali Ghodsi 的框架）
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-17-eladgil-ai-10x-2027/
@@ -50,25 +50,25 @@ AI 与经济（6）、大模型（5）、AI 安全与对齐（4）、人在回�
   - 收获：落地派的三种做法：派工程师进企业做定制 agent、直接收购公司强推 AI、用企业数据后训练开源模型（作者不看好最后一种）；训练派从采购和收购数据，到把数据做成可验证任务、专家众包、手工难题、合成任务；作者称任务的价值约为原始数据的 5 到 10 倍；现在模型能力远超实际落地，中间这段空档是落地派的机会；人类数据终会用尽，训练最后只剩合成任务和自我对弈，作者的结论是所有路线都通向递归自我改进
 - [小模型怎样从轨迹里学习修代码？](https://wenhaochai.com/blogs/swe-pretrain.html) — 这项实验观察从随机权重出发、在智能体轨迹上训练的模型，能否在配套工具环境里完成部分真实仓库任务。少数成功样例和稳定的工程能力之间还有距离。（博客 · 2026-12-07）
   - 收获：按任务难度和工具环境分组查看成功率。；换掉工具接口或仓库，观察学到的方法能否迁移。
-  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-07-swe-pretrain-field-notes/
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-07-swe-pretrain-field-notes/
 - [什么时候值得自己训练模型？](https://www.ycombinator.com/library/rG-he-helped-build-grok-now-he-s-betting-against-the-labs) — 比起预言通用模型会不会被替代，更具体的问题是任务有多集中、可用样本有多少，以及团队能否独立评估输出。（播客 · 2026-12-07）
   - 收获：把模型训练、部署和持续维护都算进成本。；先冻结一批实际任务，对比通用接口和专用模型的错误分布。
-  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-07-igor-river-ai-lightcone-notes/
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-07-igor-river-ai-lightcone-notes/
   - 节目视频：https://www.youtube.com/watch?v=78uR65ljtUU
 - [把智能视作资源，谁来决定目标？](https://arxiv.org/html/2612.04545v1) — 把能力、目标和行动权拆开分析。同一个模型交给不同机构使用，决策结果还会受到资源、约束和否决权的影响。（论文 · 2026-12-06）
   - 收获：分别写下谁提出目标、谁批准执行、谁能制止错误。；让参与者的利益发生冲突，再检验治理安排。
-  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-06-seb-krier-intelligence-resource/
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-06-seb-krier-intelligence-resource/
 - [前沿模型在哪些决策点应该放慢？](https://darioamodei.com/post/we-must-pace-the-frontier-part-2) — 这篇政策主张把是否继续推进的判断放在具体节点上，要求决策有可以核查的证据。读者还需要区分作者提议与已实施安排。（文章 · 2026-11-30）
   - 收获：核对评估方能否独立取得必要材料。；设想证据不足的情形，列出谁有权暂停、谁能复核。
-  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-frontier-pacing-notes/
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-frontier-pacing-notes/
 - [任务自动化之后，哪些权力还在人手中？](https://x.com/darioamodei/status/2125656399392690605) — 把代办具体任务和制定共同规则分开讨论。系统可以执行既定安排，但谁有权选择目标、改变规则和处理争议，是另一个问题。（X 帖子 · 2026-11-25）
   - 收获：列出被委托的动作与仍需人作出的决定。；从受到影响的一方出发，检查是否存在可用的复核渠道。
-  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-25-dario-ai-governance/
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-25-dario-ai-governance/
 - [一道数学题的突破能说明多少科研能力？](https://x.com/alexandr_wang/status/2124636606959345776) — 解出难题是重要证据。从这一点推到系统能独立承担完整科研，还需要分别检查选题、构造思路、验证及推广的能力。（X 帖子 · 2026-11-23）
   - 收获：明确问题和证明目标由谁提出。；把形式化检查器确认的部分与仍依赖人工判断的部分分开。
-  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-23-wang-superintelligence-reading/
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-23-wang-superintelligence-reading/
 - [Token 降价以后，算力需求会怎样变？](https://x.com/fi56622380/status/2112705527545499955) — 把每个词元的价格、实际使用量和单位请求的计算量分开，才能讨论模型变便宜后对算力需求的影响。（X 帖子 · 2026-10-22）
   - 收获：单价减半、用量翻倍时，支出持平。算力需求还取决于硬件利用率和推理效率。；区分低价批处理与高质量交互，再分别估计用户对价格变化的反应。
-  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-10-22-open-models-tokens-chips/
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-10-22-open-models-tokens-chips/
 - [2025: The year in LLMs](https://simonwillison.net/2025/Dec/31/the-year-in-llms/) — Simon Willison 的 2025 年度回顾：大模型这一年从惊艳的演示变成真正好用的工具，尤其是编程智能体，同时也带来了新的安全风险和行业变化。（博客 · 2026-01-01）
   - 收获：编程智能体是这一年最大的变化，改变了专业开发者的工作方式；安全（比如提示注入）的问题还没有被好好解决；适合用来对齐一整年的大事和术语

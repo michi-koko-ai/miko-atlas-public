@@ -4,7 +4,7 @@
   "act": "write",
   "type": "note",
   "title": "Miko 主动管家架构 v2：从 Bunny 和一百篇阅读里重新设计",
-  "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-24-miko-proactive-architecture-v2/",
+  "url": "https://claude.ai/artifact/F9uPhMYLkgRAL7yadYipCC",
   "source": "我的研究 · 架构设计",
   "topic": "主动式 agent 架构",
   "summary": "以 Miko OS 方案和本频道的主动层参考架构为 v1，对照 MiniMax Bunny 的文章和开源代码，以及之前的阅读，重新评估并提出 v2：保留统一记忆图谱和 Sentinel，在前面加持久事件底座和单一出口，Chief 只做判断，交卷先机检，主动性按信任逐级放开。九个提案各给两到三个选项和推荐，附总图和五阶段落地计划；12 月 26 日按我的意见把派单拓扑改为分层的 B+。",

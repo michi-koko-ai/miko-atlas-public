@@ -1,26 +1,24 @@
 # miko-atlas-public
 
-[Miko 主题首页](https://michi-koko-ai.github.io/miko-atlas-public/) · [原版海图](https://michi-koko-ai.github.io/miko-atlas-public/dist/sea.html)
-
-选一张插画进入阅读。顶部的星标可直接切换主题，点「下一个」可按顺序走完五个场景。
+这是 Miko 知识之海的公开版，网站在 https://michi-koko-ai.github.io/miko-atlas-public/ 。
 
 Miko 的知识之海：一张由知识岛组成的个人航海图，也是一个慢慢长大的学习王国。Michi 和 Koko 坐船在 AI、AI 推理、AI Agents、记忆与上下文、评测与安全、人机交互几座岛之间航行，每读一篇文章，就在对应的岛上多一条记录；每座岛有概括、会随时间更新的见解和学习路径。
 
-[五种交互导览](https://michi-koko-ai.github.io/miko-atlas-public/explore/) · [播客书架](https://michi-koko-ai.github.io/miko-atlas-public/podcasts/)
+[完整精读归档](content/reading-archive/README.md) · [公开导览](https://michi-koko-ai.github.io/miko-atlas-public/explore/)
 
 <!-- MAP:START -->
 ## 总览图
 
-186 条记录，6 座岛，更新于 2026-12-26。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
+187 条记录，6 座岛，更新于 2026-12-27。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
 **一图** 是一图读懂长图，**页面** 是精读页面，**记录** 是条目数据。标题链接到原文。
 
-> **页面** 指向公开版的 GitHub Pages（https://michi-koko-ai.github.io/miko-atlas-public/），那里只有我们自己画的图和要点；完整存档（原文配图等）在这个私有仓库，请点 **源文件**。
+> 网站：https://michi-koko-ai.github.io/miko-atlas-public/ 。**页面** 是 GitHub Pages 上的精读页面，**源文件** 是这个仓库里的同一个文件。原文配图和中文全译不在公开版里，请看原文链接。
 
 ```mermaid
 flowchart LR
   ai["AI<br/>AI 星空岛 · 16 条"]
   inference["AI 推理<br/>推理齿轮工坊 · 13 条"]
-  agents["AI Agents<br/>智能体浮空岛 · 78 条"]
+  agents["AI Agents<br/>智能体浮空岛 · 79 条"]
   memory["记忆与上下文<br/>记忆书林 · 21 条"]
   eval["评测与安全<br/>评测灯塔 · 32 条"]
   hci["人机交互<br/>人机集市 · 26 条"]
@@ -78,10 +76,11 @@ flowchart LR
 - 10-20 [跟着 DeepInfer 看一次请求怎样被调度](https://github.com/deepseek-ai/DeepInfer) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-10-20-deepinfer/) · [源文件](content/pages/2026-10-20-deepinfer/index.html) · [记录](content/entries/2026/10/2026-10-20-deepinfer.json)
 
 <a id="agents-岛"></a>
-### AI Agents · 智能体浮空岛（78 条）
+### AI Agents · 智能体浮空岛（79 条）
 
 智能体的架构、主动性、工具和多智能体协作。
 
+- 12-27 [持久 agent 的完整设计：36 个机制和它们的不变量](https://x.com/LeDonTizi/status/2136875705434530143) · [一图](content/pages/2026-12-27-ledontizi-persistent-agent-design/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-27-ledontizi-persistent-agent-design/) · [源文件](content/pages/2026-12-27-ledontizi-persistent-agent-design/index.html) · [记录](content/entries/2026/12/2026-12-27-ledontizi-persistent-agent-design.json)
 - 12-26 [Miko 主动管家：实施任务拆解](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-miko-proactive-implementation-plan/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-miko-proactive-implementation-plan/) · [源文件](content/pages/2026-12-26-miko-proactive-implementation-plan/index.html) · [记录](content/entries/2026/12/2026-12-26-miko-proactive-implementation-plan.json)
 - 12-26 [关掉虚拟机之后，Agent 的工作留在哪里？](https://x.com/maxxu33/status/2136766146883752244) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-maxxu-agent-sandbox/) · [源文件](content/pages/2026-12-26-maxxu-agent-sandbox/index.html) · [记录](content/entries/2026/12/2026-12-26-maxxu-agent-sandbox.json)
 - 12-26 [怎么把更大的活交给 Claude Code](https://x.com/addyosmani/status/2136723307953262903) · [一图](content/pages/2026-12-26-addyosmani-bigger-work/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-addyosmani-bigger-work/) · [源文件](content/pages/2026-12-26-addyosmani-bigger-work/index.html) · [记录](content/entries/2026/12/2026-12-26-addyosmani-bigger-work.json)

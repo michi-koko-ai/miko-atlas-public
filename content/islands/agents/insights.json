@@ -176,5 +176,17 @@
       "2026-12-17-addyosmani-testing-coding-agents",
       "2026-12-21-addyosmani-opus-5-6-prompting"
     ]
+  },
+  {
+    "date": "2026-12-27",
+    "text": "常驻 agent 的地基是持久执行：输入先落盘、启动即恢复、幂等的收件箱和发件箱、用 kill -9 加变异检验证明测试有效。Le Don 的 36 条清单和 Bunny、123dghas 是同一条线；新增的两点是检测交给代码、模型只在状态转变时叫醒，以及按 3/n 写在试验前的放行标准。Miko v2 的底座已实测达标，心跳和放行标准还没有。",
+    "confidence": "有把握",
+    "status": "被加强",
+    "evidence": [
+      "2026-12-27-ledontizi-persistent-agent-design",
+      "2026-12-24-shijie-minimax-bunny",
+      "2026-12-22-123dghas-resident-agent",
+      "2026-12-24-miko-proactive-architecture-v2"
+    ]
   }
 ]

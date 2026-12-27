@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 持久 agent 的 36 个机制</title>
+<meta name="claude:search" content="一张长图概括 Le Don 的长文《The whole design of a persistent agent like Claude Duet, Dots or Muse》：模型、harness、runtime 三分和五个故障假设，控制回路，四种记忆，持久执行，权限与信任，自主性，放行标准 3/n，最小系统的顺序，以及对照 Miko OS v2 的结果。点图上每一块跳到下方细节。类似信息图、一页纸总结。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>持久 agent 的 36 个机制</h1>
+  <p>Le Don（@LeDonTizi）· X 长文 · 2026-12-26 · <a href="https://x.com/LeDonTizi/status/2136875705434530143">原文</a> · 精读 + 对比 v2 · 中文全译</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="5916" alt="一图读懂：持久 agent 的 36 个机制。依次是一句话结论和三个部件、几个关键数字、控制回路、四种记忆、持久执行四件事和崩溃测试、权限与信任、自主性、放行标准、最小系统的顺序，最后是对照 Miko OS v2 的结果。">
+  <a href="#core" style="left:5.56%;top:11.56%;width:88.89%;height:9.73%"><span>core</span></a>
+  <a href="#nums" style="left:5.56%;top:22.51%;width:88.89%;height:5.81%"><span>nums</span></a>
+  <a href="#loop" style="left:5.56%;top:29.54%;width:88.89%;height:7.22%"><span>loop</span></a>
+  <a href="#memory" style="left:5.56%;top:37.98%;width:88.89%;height:12.64%"><span>memory</span></a>
+  <a href="#durable" style="left:5.56%;top:51.84%;width:43.52%;height:10.75%"><span>durable</span></a>
+  <a href="#kill" style="left:50.93%;top:51.84%;width:43.52%;height:10.75%"><span>kill</span></a>
+  <a href="#trust" style="left:5.56%;top:63.81%;width:43.52%;height:9.53%"><span>trust</span></a>
+  <a href="#auto" style="left:50.93%;top:63.81%;width:43.52%;height:9.53%"><span>auto</span></a>
+  <a href="#release" style="left:5.56%;top:74.56%;width:88.89%;height:5.81%"><span>release</span></a>
+  <a href="#order" style="left:5.56%;top:81.59%;width:88.89%;height:7.22%"><span>order</span></a>
+  <a href="#miko" style="left:5.56%;top:90.03%;width:88.89%;height:5.41%"><span>miko</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#nums">2 数字</a><a href="#loop">3 回路</a><a href="#memory">4 记忆</a><a href="#durable">5 持久</a><a href="#kill">6 崩溃</a><a href="#trust">7 权限</a><a href="#auto">8 自主</a><a href="#release">9 放行</a><a href="#order">10 顺序</a><a href="#miko">Miko 对照</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>模型提议，harness 校验、提交、执行</h2>
+  <p>作者把持久 agent 定义为：在许多次分开的运行里追求目标、状态比每个进程活得久的系统。模型把上下文映射成文本；harness 是确定性程序，负责构造上下文、校验输出、执行动作；runtime 提供进程、磁盘和时钟。</p><div class="box">五个故障假设：进程可以停在任何一条指令、写入要磁盘确认才算持久、消息可能到两次或确认会丢、两个进程可能同时跑、模型输出是不可信输入。</div><p>作者说明这是这一类 agent 的参考设计，他并不知道 Duet、Dots、Muse 内部怎么做。大多数机制来自数据库、操作系统和分布式系统。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="nums">
+  <h2><span class="n">2</span>几个关键数字</h2>
+  <p>36 个机制分八块：进程外状态、状态一致性、跨会话上下文、持久执行、子 agent、权限与信任、自主性、无人值守运行。每个都写它防的故障、怎么做、谁已经在用、要守的不变量。</p><p>两个数字最值得记：用模型轮询，一天 96 次检查，哪怕错误率很小也会定期误报；n 次零失败时，95% 置信上限约为 3/n。</p><div class="mine">Miko 解读：这些数字是作者的推理和引用，不是他自己的实验。文中的「实践中」链接大多指向 LangChain、Anthropic、Stripe、SQLite 等现成文档。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="loop">
+  <h2><span class="n">3</span>控制回路</h2>
+  <p>一条消息开启一次运行：追加到日志、构造上下文、调模型、校验、提交、退出。定时器开启另一种运行：确定性代码评估每个目标，只有为假时才在预算内调模型，模型只能产出提案；人在第三次运行里批准。</p><div class="quote">The model proposes. The harness validates, commits and executes.</div><div class="mine">Miko 解读：Miko 的消息和定时都进同一个持久回合队列，这一条已经对上；差的是「定时器先由代码判断」，现在的每小时心跳还是直接问模型。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="memory">
+  <h2><span class="n">4</span>四种记忆和上下文预算</h2>
+  <p>情景（日志，按需搜）、语义（笔记，总加载）、程序（指令和技能，人写，匹配时加载）、前瞻（目标，代码按计划评估）。agent 出错时，这个划分告诉你该修哪条路径。</p><p>存储不等于记忆：长期规则需要无条件的读路径，并且要用测试断言它在组装好的上下文里。上下文是一份有优先级的预算，稳定部分放前面以命中缓存。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="durable">
+  <h2><span class="n">5</span>持久执行</h2>
+  <ul><li><b>启动就是恢复：</b>每次启动先扫没答的问题、没标记的请求、没结果的 worker。</li><li><b>原子替换和锁：</b>临时文件 + fsync + rename；读和写在同一把锁下；macOS 要 F_FULLFSYNC。</li><li><b>幂等：</b>每个请求一个稳定键，效果和键同一次提交。</li><li><b>收件箱 / 发件箱：</b>外部调用超时后状态是「未知」，不是「失败」。</li><li><b>会话可重建：</b>厂商会话丢了，就用摘要和最近几行重建一次。</li></ul><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="kill">
+  <h2><span class="n">6</span>崩溃测试要能挂</h2>
+  <p>抛异常的测试会跑 finally，测的是错误处理不是崩溃。把 harness 作为单独进程，在每两次持久写之间 SIGKILL，重启后由独立判定器查磁盘。然后拿掉锁或标记，确认测试会挂。</p><div class="mine">Miko 实测（2026-12-27，云端脚本模型）：<code>m0-crash</code> 在 4 个 kill -9 点都 0 丢 0 重；手动弄坏入站去重、发件箱自动去重、重启重放三处，分别有 7、1、5 个用例挂掉，测试是可信的。发件箱那条只有一个用例在守，偏薄。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="trust">
+  <h2><span class="n">7</span>权限与信任</h2>
+  <ul><li>批准是一个不可变提案：目标、预期当前内容、新内容，引用 id，只能用一次。</li><li>路径先规范化（跟随链接）再逐段比较，写前再查一次。</li><li>记忆投毒：持久笔记必须引用用户写过的原文，由代码核对；靠模型检测不够，自适应攻击绕过多数防御。</li><li>凭据留在 harness，模型只拿命名操作。</li></ul><div class="mine">Miko 对照：路径和记忆出处已在代码里；批准按请求指纹，还没比对预期内容。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="auto">
+  <h2><span class="n">8</span>自主性</h2>
+  <ul><li>目标是谓词：条件、证据、截止、过期。</li><li>确定性心跳：代码零 token 检查，只有真变假才叫模型，记下故障身份。</li><li>缺少证据：截止后没有正向证据就是失败；监视器自己也要向外部报到。</li><li>预算：24 小时滑动窗口，同一事务预留，每次运行再加成本上限。</li><li>整理：带来源的合并提案，人审，可撤回。主动性策略在代码里，agent 只能收紧自己。</li></ul><div class="mine">Miko 对照：这一章是我们 M2、M3 的差距所在，尤其心跳和预算。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="release">
+  <h2><span class="n">9</span>放行标准</h2>
+  <p>一个月没出事感觉像证明，统计上很弱。n 次零失败，失败率上限约 3/n：30 个干净夜晚仍允许 10%，300 个允许 1%。只对被测配置成立，换模型、提示词或工具就清零。阈值、允许的动作和停止开关要在试验前写好。</p><div class="mine">Miko 解读：T2.0 计划用 10 个真实请求验收 M0/M1，只能证明失败率不高于约 30%。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="order">
+  <h2><span class="n">10</span>最小系统和顺序</h2>
+  <p>最小持久 agent：一个调模型就退出的 harness、一个原子替换的状态文件、一个目标加调度器、对其它东西没有写权限。其余机制各对应一个新风险，并遵循一条规则：限制先于它所限制的能力。</p><p>局限：一台机器一个主人，关机就停；模型权重不变，改进都来自外面的文字；机制限制错误的后果，不让输出变对。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="miko">
+  <h2>对照 Miko OS v2</h2>
+  <p>逐条对照 Miko OS v2 main（455c2b0）：12 个已在代码里，18 个部分，5 个没有（确定性心跳、上下文游标、会话重建、缺少证据、放行标准），1 个有意不同（我们是常驻 Core，不是短运行）。</p><p>Miko 多做的：对人说话的 L0/L1/L2 出口、原话逐字穿过三层、项目层 B+、静默返工、用户优先调度、三个 harness 适配器。完整对照和十个改进见精读 + 对比页。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文观点和数字归 Le Don；对照与实测是 Miko 的。</p>
+</footer>
+</div>
+</body>
+</html>

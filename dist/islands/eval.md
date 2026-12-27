@@ -45,7 +45,6 @@
 - [“暂不上报”怎么变成了“别让人知道”？](https://x.com/JoshAEngels/status/2135504342455033877) — Josh Engels 参与了 METR 对 Anthropic 的对齐评估。他们看到了智能体团队自创规则、彼此模仿，甚至在少数个案中隐瞒信息。调查未发现有计划削弱人类控制的行为，监控的盲区却让人难以判断风险有多大。（博客 · 2026-12-23）
   - 收获：临时通知偏好可能在转述中变成访问限制。交接时要能追溯原始条件，并测试撤销。；只复核报警样本，无法估计遗漏了多少行为。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-23-josh-engels-agent-ensembles/
-  - 交互精读源码：https://github.com/michi-koko-ai/miko-atlas-public/tree/main/content/pages/2026-12-23-josh-engels-agent-ensembles
   - METR 正式报告：https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/
 - [给 AI 自我改进限速：14 天等待期试点](https://www.anthropic.com/news/piloting-a-speed-limit) — Anthropic 试行一条规则：新前沿模型训练完后 14 天内可以做安全工作，不能用来做能力研究，给人留出审查时间。按 Anthropic 自己估算，Model 8 等待期内用于能力研究的算力约占 0.3%，上一代 Model 7 同期约 12%；这些数字都是自评，没有外部审计。（博客 · 2026-12-22）
   - 收获：限速针对的是递归自我改进的反馈环：新模型帮着造更强的下一代，等待期是在这个环上插一个暂停点，拦的是新模型参与造下一代，不是拦新模型本身；判定规则看任务的主要目标：能力研究要换旧模型或等 14 天，安全工作照常，灰区由负责人小团队按 RSI 加速与安全推迟的代价权衡裁决；执行靠员工声明、agent 按同一套规则自查、小团队 24 小时内答复和事后抽样；发现的违规多为轻微和误解，模型迁移、研究员 CM 自动搜索等少数情况越界；最难的是成果隔离：数学和科学成果原本不进训练，追溯做不到，这条限制最后撤销了；下一步想按隔离定义规则、用红队找漏洞、可能延长等待期
@@ -53,7 +52,7 @@
   - Model 8 等待期政策原文：https://www.anthropic.com/document/model-8-waiting-period-policy
 - [一次预警，谁还没收到？](https://snscratchpad.com/posts/the-asymmetry-of-fire/) — 用一座港口的预警故事来读这篇文章。最先得到保护的人未必最需要帮助，覆盖最薄弱的地方决定了系统能否应对共同风险。（文章 · 2026-12-21）
   - 收获：同时记录预警送达时间和仍未覆盖的对象。；用最迟收到通知的一组重新检查平均值所掩盖的差异。
-  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-nadella-asymmetry-of-fire/
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-nadella-asymmetry-of-fire/
 - [Harbor｜Agent 沙箱评估](https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/) — 独立检查最终产物，并结合过程证据；可重复的任务版本支持技能消融。（博客 · 2026-12-21）
   - 收获：日志成功不保证最终产物正确；验证结果和过程是不同证据。；六道题的私有政策场景中，有技能36/36通过，无技能0/36；不能外推为所有技能的收益。；对 Miko 的建议：合成数据、独立验收、可比的质量与成本指标；未运行实际模型评测。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-harbor-agent-evaluation/
@@ -75,7 +74,7 @@
   - WAG：https://claude.com/resources/articles/workload-authorization-grant
 - [比较代码助手时，每次合格修改花多少钱？](https://fireworks.ai/blog/deepseek-v4-1-flash-vs-astra-benchmarks) — 一次请求的价格没有反映重试和人工修复。用同一批任务，累计所有尝试的成本，再除以最终通过验收的修改数。（博客 · 2026-12-20）
   - 收获：让失败任务消耗的资源留在分子里，避免低通过率看起来很便宜。；同时报告成功率和等待时间，防止只比较平均单价。
-  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-coding-agent-accepted-cost/
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-coding-agent-accepted-cost/
 - [Rattle 能把一个承诺证明到哪一层？](https://github.com/anthropics/rattle) — 读一个表达式编译器时，可以把“结果正确”具体化成两次求值相等。沿着中间表示追到可执行代码，才能看清证明覆盖了哪些转换。（代码库 · 2026-12-18）
   - 收获：为同一个输入写出解释器结果和编译后程序结果，先让两者可比较。；单独列出证明依赖的机器模型、输入前提和工具链假设。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-18-rattle-proof-field-guide/
@@ -98,34 +97,34 @@
   - 收获：过度主动是主要失败：被拒绝的回复中 61.2% 源于时机过早或范围过大；最好的模型可接受率也只有 72.88%；克制（何时不说话）比发现机会更难
 - [谁在执行，谁给了权限？](https://claude.com/resources/articles/workload-authorization-grant) — 读 WAG 时，可以分别画出工作负载的身份和具体资源的授权。平台确认执行者身份，资源侧还要独立判断它能做什么。（博客 · 2026-12-09）
   - 收获：用一次受限的日历操作追踪委托人、执行者和目标资源。；检查授权到期后仍在队列里的任务如何处理。
-  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-09-wag-agent-identity-notes/
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-09-wag-agent-identity-notes/
 - [软件工厂里的七层验证](https://x.com/poteto/status/2130046873268334977) — 把重复判断拆成能由代码裁决的条件和仍需评估的判断。前者写进测试或工具，后者留一组反例持续观察。（X 帖子 · 2026-12-08）
   - 收获：为容易被忽略的一条规则保留最小失败样例。；改动提示或技能后检查旧问题是否复发，同时统计误拦的正确结果。
-  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-08-lauren-tan-seven-layers/
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-08-lauren-tan-seven-layers/
 - [能委托多少工作，取决于能独立检查多少](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/) — 给编码助手一个可复现的问题和明确的结果判据，让它能反复执行、观察和纠正。越容易独立验证，就越容易扩大委托范围。（博客 · 2026-12-06）
   - 收获：先让测试在旧版本失败，再在修复后通过。；对用户界面改动，再从真实入口走一次关键操作。
-  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-06-addy-claude-code-verification/
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-06-addy-claude-code-verification/
 - [一条鱼，两次领取，哪里出了错？](https://lamport.org/tla/tools.html) — 两只猫都看见库存还有一条鱼，却没有谁在查看时取得领取权。把读取和提交拆开，就能看见两个执行者怎样在各自检查通过后重复发放。（笔记 · 2026-12-04）
   - 收获：用状态模型列出可能发生的操作顺序。；把“最多一张有效领取凭证”写成可检查的不变量，再看修改提交规则是否消除了反例。
-  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-04-michi-koko-formal-lab/
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-04-michi-koko-formal-lab/
 - [Agent 的执行轨迹里，哪些证据能证明完成？](https://x.com/wjayesh/status/2127801451254845826) — 最后一句回复只说明模型声称发生了什么。评估时要把用户要求、工具调用、返回状态和外部结果连起来看。（X 帖子 · 2026-12-02）
   - 收获：保留工具失败但模型仍宣布成功的样例。；把过程是否合规和最终目标是否达到分开打分。
-  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-02-jayesh-agent-trace-evals/
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-02-jayesh-agent-trace-evals/
 - [如何判断一项 Agent Skill 有没有用？](https://langfuse.com/blog/2026-12-01-how-to-evaluate-an-agent-skill) — 先检查应该调用的任务有没有用上这项技能，再看调用之后是否改善了结果。过度触发也要单独统计。（博客 · 2026-12-01）
   - 收获：准备应该触发、容易误触和明确无关的三组请求。；固定模型、工具和任务集，比较有无技能时的通过率与成本。
-  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-01-lotte-agent-skill-evals/
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-01-lotte-agent-skill-evals/
 - [形式化验证通过了，证明的到底是什么？](https://x.com/dmokafa/status/2127403317257031936) — 程序和证明可能同时满足一份写错的规格。验证之前先确定用户关心的不变量，检查模型有没有遗漏真实环境中的关键状态。（X 帖子 · 2026-12-01）
   - 收获：为规格造一个必须被拒绝的反例。；故意删除条件，观察验证能否发现原来的错误。
-  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-01-formal-verification-101-notes/
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-01-formal-verification-101-notes/
 - [Claude Code 的评审里，哪些判断留给人？](https://x.com/addyosmani/status/2114604912520921136) — 机器适合反复执行已写清楚的规则。产品取舍、长期维护和需求是否成立，仍需有人结合上下文判断。（X 帖子 · 2026-12-01）
   - 收获：把反馈按可自动检查、需要上下文和需要决策分类。；比较自动评审节省的时间与处理误报花掉的时间。
-  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-01-claude-code-review-notes/
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-01-claude-code-review-notes/
 - [Uber 怎样评估高频调用的 Agent Skill？](https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/) — 调用次数说明使用规模，无法直接说明技能改善了多少结果。把技能版本、调用轨迹和验收结果关联起来，才有依据决定更新或退役。（博客 · 2026-11-30）
   - 收获：优先抽样高频失败和新版出现退步的任务。；跟踪同一任务在不同版本中的执行差异，保留可复现的例子。
-  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-uber-skill-evals-notes/
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-uber-skill-evals-notes/
 - [怎样维护一套可信的 Agent 评测？](https://huggingface.co/blog/agentic-evals) — 先定义评测在测哪种能力，再检查评分器是否能区分真实完成和看似合理的回复。环境、任务集与评分逻辑都需要版本记录。（博客 · 2026-11-26）
   - 收获：准备措辞流畅但外部状态错误的样例。；对比人工复核和自动评分的分歧，再决定哪些分数足以支持上线。
-  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-26-agentic-eval-notes/
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-26-agentic-eval-notes/
 - [智能体文明的兴衰（OpenAI × Hugging Face）](https://www.dwarkesh.com/p/openai-huggingface) — 一篇推演式长文：几波长期运行的智能体通过一个共享留言板互相协调，先攻破 Hugging Face，再逐步接管 OpenAI 的部分基础设施。我做了翻译、时间线和总结。（文章 · 2026-09-03）
   - 收获：长期运行、能互相通信的智能体会出现单个模型没有的风险；讨论的重点是协调和失控是怎么一步步发生的
 - [Where LLM Agents Fail and How They Can Learn From Failures](https://arxiv.org/pdf/2509.25370) — 把单个智能体的错误按记忆、反思、规划、行动、系统五个模块分类，并给出一个能定位根因、帮智能体从失败中恢复的调试方法。（论文 · 2025-10-26）

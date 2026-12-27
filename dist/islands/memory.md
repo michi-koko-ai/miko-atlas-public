@@ -59,28 +59,28 @@
   - 收获：同等准确率下，测试时计算量约减少 5 倍；离线整合记忆是主动式智能体的重要基础；与 Letta 的后台记忆智能体思路一致
 - [怎样记住可复用的方法？](https://www.databricks.com/blog/memcurrent-designing-persistent-memory-production-agents) — 上一次分析找到的表、筛选口径和验证方法，通常比查出的数字更值得复用。让系统能回溯和纠正这些方法，才能减少重复探索。（博客 · 2026-12-10）
   - 收获：保留结论对应的来源、时间和适用范围。；换一版表结构再测试，检查旧经验失效时能否重新查证。
-  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-10-databricks-memcurrent-notes/
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-10-databricks-memcurrent-notes/
 - [Agent 只搜旧轨迹够吗？](https://www.letta.com/blog/is-search-all-you-need/) — 搜索可以找回原始证据，后台提炼则可能把多次经历变成下次能直接使用的方法。两者引入的成本和错误不同。（博客 · 2026-12-04）
   - 收获：对比只查轨迹、预先提炼和混合方案。；加入规则刚被纠正的案例，记录旧结论被误用的次数。
-  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-04-letta-trajectory-search-dreaming/
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-04-letta-trajectory-search-dreaming/
 - [旧对话里，什么才是值得留存的证据？](https://hatchery.build/blog/the-bitter-lesson-for-agent-memory) — 未来的问题很难在写摘要时预测。让检索结果能指回原始记录，才能区分确实说过的话和系统后来推断的偏好。（博客 · 2026-12-02）
   - 收获：选一条被后来消息修订过的约定做回放。；分别记录找到旧证据、找到修正和最终正确使用的比例。
-  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-02-hatchery-agent-memory-notes/
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-02-hatchery-agent-memory-notes/
 - [Agent 怎样记得住，又能接着做？](https://x.com/Tao100086/status/2127671985564160370) — 上下文负责这一步需要知道什么，长期记忆保存未来可能复用的经验，任务状态记录现在做到了哪里。把三者混在一份摘要里会让恢复变得含糊。（X 帖子 · 2026-12-02）
   - 收获：对每条经验保留可复查的来源。；恢复任务时从操作回执判断进度，避免凭聊天记录猜测。
-  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-02-agent-context-memory-field-guide/
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-02-agent-context-memory-field-guide/
 - [哪一次记忆写入改变了后续答案？](https://arxiv.org/abs/2611.36706v1) — 让记忆系统改进自己，需要知道后续任务的好坏与先前哪一次写入有关。把新增内容、检索命中和最终使用拆开看，有助于追踪贡献。（论文 · 2026-11-30）
   - 收获：移除一条候选记忆再重跑，观察答案是否变化。；用未参与改进的任务检查收益能否迁移。
-  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-memrsi-reading/
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-memrsi-reading/
 - [让模型自己管理上下文，会丢掉什么？](https://arxiv.org/abs/2611.34147) — 压缩上下文可以减少后续输入，但保留的信息是否足以支持未来决策，需要在更长的任务链中检验。（论文 · 2026-11-26）
   - 收获：把关键约束放在早期步骤，延迟到后续才使用。；记录节省的词元、额外工具调用和遗漏约束造成的错误。
-  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-26-context-research-notes/
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-26-context-research-notes/
 - [The Agent Lake 怎样把轨迹连到结果？](https://www.langchain.com/blog/the-agent-lake) — 一次执行的日志能说明走过哪些步骤。把它和最终反馈、版本、实际交付结果连在一起，才有条件判断下一次改动是否有效。（博客 · 2026-11-26）
   - 收获：为同一任务的多次尝试保留共同标识。；从失败轨迹中抽取可回放案例，在新版本上复查。
-  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-26-agent-lake-reading/
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-26-agent-lake-reading/
 - [怎样把一次纠错变成可复用的知识？](https://www.langchain.com/blog/knowledge-factory) — 一次任务纠错只有在后续任务中能被找到、确认适用并用于行动，才会减少重复劳动。经验也需要维护者和失效条件。（博客 · 2026-11-23）
   - 收获：把修正记录与原始案例放在一起。；用一个相似任务和一个例外任务，分别测试该用和不该用时的行为。
-  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-23-knowledge-factory-reading/
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-23-knowledge-factory-reading/
 - [Dynamic context discovery](https://cursor.com/blog/dynamic-context-discovery) — Cursor 讲他们怎么让智能体按需去找上下文，而不是一开始就把所有东西塞进提示词。我把它整理成了一张信息图。（博客 · 2026-01-07）
   - 收获：上下文少而准，比多而全更好；让智能体在需要时自己去取资料
 - [Memory in the Age of AI Agents: A Survey](https://arxiv.org/pdf/2512.13564) — 一篇大型综述，从记忆的形式、功能和动态变化三个角度，给智能体记忆研究搭了一个统一的框架。（论文 · 2025-12-28）
