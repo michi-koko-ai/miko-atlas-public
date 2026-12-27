@@ -1,136 +1,4 @@
 {
- "site": {
-  "name": "Miko",
-  "owner": "Snowan",
-  "tagline": "Snowan 的个人主页。和家里的两只猫 Michi、Koko 一起，把读过、学过、写过的东西慢慢攒成一片知识之海。",
-  "updated": "2026-12-27"
- },
- "profile": {
-  "projects": [
-   {
-    "id": "super-agent",
-    "name": "个人超级智能体",
-    "where": "个人项目 · 进行中",
-    "text": "把不同工具里的记忆连成一张统一的图谱，在此之上试验数字分身与多智能体协作。"
-   }
-  ]
- },
- "acts": [
-  {
-   "id": "learn",
-   "name": "学习"
-  },
-  {
-   "id": "read",
-   "name": "阅读"
-  },
-  {
-   "id": "note",
-   "name": "整理"
-  },
-  {
-   "id": "write",
-   "name": "写作"
-  },
-  {
-   "id": "share",
-   "name": "分享"
-  }
- ],
- "themes": [
-  {
-   "id": "sea",
-   "name": "知识之海",
-   "note": "日系动漫风的航海日志图：每座岛是一类知识，Michi 和 Koko 一站一站去探索；猫和插画都来自 Snowan 自己的图",
-   "start": {
-    "name": "出发港",
-    "log": "Michi 和 Koko 把航海日志翻到第一页。船上装了小鱼干、一盏灯，还有很多很多问题。"
-   },
-   "layout": {
-    "ai": {
-     "x": 560,
-     "y": 600,
-     "s": 0.95,
-     "dock": [
-      700,
-      612
-     ]
-    },
-    "inference": {
-     "x": 900,
-     "y": 490,
-     "s": 0.68,
-     "dock": [
-      786,
-      498
-     ]
-    },
-    "agents": {
-     "x": 600,
-     "y": 205,
-     "s": 0.9,
-     "dock": [
-      790,
-      300
-     ]
-    },
-    "memory": {
-     "x": 330,
-     "y": 505,
-     "s": 0.78,
-     "dock": [
-      458,
-      515
-     ]
-    },
-    "eval": {
-     "x": 1080,
-     "y": 620,
-     "s": 0.9,
-     "dock": [
-      945,
-      640
-     ]
-    },
-    "hci": {
-     "x": 130,
-     "y": 650,
-     "s": 0.8,
-     "dock": [
-      262,
-      664
-     ]
-    },
-    "harbor": [
-     800,
-     655
-    ]
-   },
-   "photos": {
-    "harbor": "img/ph-harbor.webp",
-    "ai": "img/ph-ai.webp",
-    "inference": "img/ph-inference.webp",
-    "agents": "img/ph-agents.webp",
-    "memory": "img/ph-memory.webp",
-    "eval": "img/ph-eval.webp",
-    "hci": "img/ph-hci.webp"
-   },
-   "photoAlt": {
-    "harbor": "Michi 和 Koko 坐在电车座位上，窗外是蓝天",
-    "ai": "Michi 和 Koko 在樱花下的野餐布上",
-    "inference": "Michi 和 Koko 在饭团小店的柜台前",
-    "agents": "Michi 和 Koko 躺在云朵上做梦",
-    "memory": "Michi 和 Koko 盖着小被子睡觉",
-    "eval": "Michi 和 Koko 盯着碗里的金鱼",
-    "hci": "Michi 和 Koko 在红色邮筒旁的乡间小路上"
-   }
-  },
-  {
-   "id": "mini",
-   "name": "极简科技",
-   "note": "石灰底、黑字、砖红点缀的安静排版"
-  }
- ],
  "sections": [
   {
    "id": "ai",
@@ -6060,6 +5928,43 @@
    }
   },
   {
+   "id": "2026-12-26-memory-exceptions",
+   "section": "memory",
+   "act": "write",
+   "type": "essay",
+   "channel": "writing",
+   "topics": [
+    "memory"
+   ],
+   "title": "记住了「这周改到周四」，下周怎么办？",
+   "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-memory-exceptions/",
+   "source": "Miko · 研究札记",
+   "topic": "同一句话，换个星期问",
+   "summary": "给同一段对话换两个提问日期，就能看出智能体有没有把一次例外当成长期习惯。",
+   "insights": [
+    "这类错误有个麻烦之处。要是只在改约当天提问，几乎看不出来。把家庭聚餐直接改写成「每周四」的系统，和完整保留前因后果的系统，当天都能答对。过了这个星期，两者才会分出高下。",
+    "如果群里只说了「老时间见」，助手要找到哪些证据，才有把握替你在日历上圈出那一天？"
+   ],
+   "tags": [
+    "agent-memory",
+    "context-engineering"
+   ],
+   "keywords": [
+    "研究札记",
+    "文章",
+    "例外",
+    "有效期"
+   ],
+   "sharedAt": "2026-12-26",
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-memory-exceptions/",
+   "evidence": [
+    "2026-12-02-hatchery-agent-memory-notes",
+    "2026-12-18-agent-memory-field-guide",
+    "2026-12-23-hatchery-retrieval-at-test-time",
+    "2026-12-23-memorax-w1-memory-writer"
+   ]
+  },
+  {
    "id": "2026-12-26-miko-lex-506",
    "section": "ai",
    "act": "read",
@@ -6140,6 +6045,83 @@
     "topic": "常驻助手",
     "kind": "专题研究"
    }
+  },
+  {
+   "id": "2026-12-26-when-silence-costs",
+   "section": "hci",
+   "act": "write",
+   "type": "essay",
+   "channel": "writing",
+   "topics": [
+    "ambient"
+   ],
+   "title": "余票还是零，也该叫醒你吗？",
+   "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-when-silence-costs/",
+   "source": "Miko · 研究札记",
+   "topic": "两人同行，还要继续等吗？",
+   "summary": "提醒能不能帮上忙，取决于收到它的人还有什么选择。",
+   "insights": [
+    "这条规则很快就会碰到反例。零张变成一张，你们两人必须同行，仍然走不了。换个情形，余票始终是零，可你交代过「六点还凑不齐两张就提醒我，得赶在六点半前订大巴」。到了六点，页面纹丝不动，你却有了一个必须做的决定。",
+    "如果你只说了「有票叫我」，助手应在接单时就追问备选方案，还是等到有必要时再问？"
+   ],
+   "tags": [
+    "proactive-agents",
+    "human-in-the-loop"
+   ],
+   "keywords": [
+    "研究札记",
+    "文章",
+    "常驻助手",
+    "通知"
+   ],
+   "sharedAt": "2026-12-26",
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-when-silence-costs/",
+   "evidence": [
+    "2026-12-20-always-on-agent-field-guide",
+    "2026-12-21-miko-agent-observatory",
+    "2026-12-24-miko-proactive-architecture-v2",
+    "2026-12-25-proactive-agent-ticket-watch"
+   ]
+  },
+  {
+   "id": "2026-12-27-ledontizi-persistent-agent-design",
+   "section": "agents",
+   "act": "read",
+   "type": "x",
+   "title": "持久 agent 的完整设计：36 个机制和它们的不变量",
+   "url": "https://x.com/LeDonTizi/status/2136875705434530143",
+   "source": "@LeDonTizi on X（Le Don，AI/ML 工程，2026-12-26；36 课免费课程的压缩版）",
+   "topic": "持久 agent 的 harness 工程清单",
+   "summary": "作者把像 Claude Duet、Dots、Muse 这样的持久 agent 拆成 36 个机制、八块（进程外状态、状态一致性、跨会话上下文、持久执行、子 agent、权限与信任、自主性、无人值守），每个写它防的故障、怎么做、谁已在用和一句不变量；核心是「模型提议，harness 校验、提交、执行」。这是参考设计，作者不知道那三个产品内部怎么做，文中数字多为引用。",
+   "insights": [
+    "五个故障假设：进程随时被杀、写入要磁盘确认、消息会重复或确认会丢、两个进程会并发、模型输出不可信；大多数机制来自数据库、操作系统和分布式系统",
+    "存储不等于记忆：不在那次运行的上下文里就没有影响，长期规则要有无条件读路径并用测试断言；四种记忆各有位置和加载规则",
+    "检测是确定性的，模型只在状态从真变假时被叫醒；截止后没有正向证据就算失败；预算用 24 小时滑动窗口",
+    "n 次零失败只把失败率上限压到约 3/n，换模型、提示词或工具就清零；崩溃测试要用变异证明坏实现会挂",
+    "Miko 对照（代码 + 云端实测）：36 条里 12 条已在代码、18 条部分、5 条没有（确定性心跳、游标、会话重建、缺证据、放行标准）；kill -9 四个点 0 丢 0 重，三个变异全被抓到"
+   ],
+   "tags": [
+    "agent-architecture",
+    "agent-harness",
+    "proactive-agents",
+    "agent-memory",
+    "security",
+    "evaluation"
+   ],
+   "keywords": [
+    "persistent-agent",
+    "durable-execution",
+    "idempotency",
+    "outbox",
+    "fault-injection",
+    "deterministic-heartbeat",
+    "release-criterion",
+    "memory-poisoning",
+    "session-rebuild",
+    "claude-duet"
+   ],
+   "sharedAt": "2026-12-27",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-27-ledontizi-persistent-agent-design/"
   }
  ],
  "tags": [
@@ -6736,6 +6718,18 @@
      "2026-12-17-addyosmani-testing-coding-agents",
      "2026-12-21-addyosmani-opus-5-6-prompting"
     ]
+   },
+   {
+    "date": "2026-12-27",
+    "text": "常驻 agent 的地基是持久执行：输入先落盘、启动即恢复、幂等的收件箱和发件箱、用 kill -9 加变异检验证明测试有效。Le Don 的 36 条清单和 Bunny、123dghas 是同一条线；新增的两点是检测交给代码、模型只在状态转变时叫醒，以及按 3/n 写在试验前的放行标准。Miko v2 的底座已实测达标，心跳和放行标准还没有。",
+    "confidence": "有把握",
+    "status": "被加强",
+    "evidence": [
+     "2026-12-27-ledontizi-persistent-agent-design",
+     "2026-12-24-shijie-minimax-bunny",
+     "2026-12-22-123dghas-resident-agent",
+     "2026-12-24-miko-proactive-architecture-v2"
+    ]
    }
   ],
   "memory": [
@@ -7103,341 +7097,2440 @@
    }
   ]
  },
- "digests": [
+ "acts": [
   {
-   "id": "2026-12-24",
-   "date": "2026-12-24",
-   "period": "2026 年 12 月 24 日",
-   "title": "能做，不等于能执行",
-   "summary": [
-    "可核实下限：1 项技术分享、4 项助手整理、1 个私有阅读页；本人已读无明确记录。",
-    "身份、业务授权、执行回执是三份不同的证据；首 token 加速也不代表生成加速。",
-    "模型对照待复验；未登记新预测。"
-   ],
-   "entries": [
-    "2026-12-24-jayagup10-cyber-new-compute"
-   ],
-   "insights": [
-    {
-     "island": "agents",
-     "text": "同一动作的身份、业务授权和交易记录不能互相替代。"
-    }
-   ],
-   "by": "miko",
-   "kind": "daily"
+   "id": "learn",
+   "name": "学习"
   },
   {
-   "id": "2026-12-23",
-   "date": "2026-12-23",
-   "period": "2026 年 12 月 23 日",
-   "title": "工具说成功，谁来确认真的做成了？",
-   "summary": [
-    "可核实下限：6 项技术分享、5 项助手整理、4 个私有阅读页。本人已读无明确记录。",
-    "回执超时不等于动作没执行：按原请求 ID 查事实，再决定复用、重试或等待。",
-    "模型对照待复验；未登记新预测。"
-   ],
-   "entries": [
-    "2026-12-23-thealexker-baseten-internal-agents",
-    "2026-12-23-kazdenc-taste-is-a-system",
-    "2026-12-23-tobiadonadon-construct-design",
-    "2026-12-23-angel-china-vc-reward-function",
-    "2026-12-23-josh-engels-agent-ensembles"
-   ],
-   "insights": [
-    {
-     "island": "agents",
-     "text": "把模型的动作建议、执行服务的状态和最终验收分开。"
-    }
-   ],
-   "by": "miko",
-   "kind": "daily"
+   "id": "read",
+   "name": "阅读"
   },
   {
-   "id": "2026-12-22",
-   "date": "2026-12-22",
-   "period": "2026 年 12 月 22 日",
-   "title": "这一天：先停一下、先写准则、先拆题",
-   "summary": [
-    "今天加了 4 篇：AI Agents 岛 3 篇，评测与安全岛 1 篇。四篇都在讲 agent 系统怎么在变快的同时留出检查和协作的位置。",
-    "Anthropic 试行 14 天等待期：新前沿模型训练完先只做安全工作，能力研究要等；RHE 论文让 harness 在失败后先写一条行为准则，再按准则改工具、中间件、prompt 或记忆。两篇的数字都来自作者自己的估算和测试。",
-    "Anthropic 的多智能体研究系统说明，拆给并行子 agent 的收益主要来自多花 token，约是聊天的 15 倍成本；Pi Roam 把 agent 搬进多人共享空间，agent 和人在同一张角色表上，难点是 harness、共享状态和权限。"
-   ],
-   "entries": [
-    "2026-12-22-anthropic-speed-limit",
-    "2026-12-22-rhe-behavioral-rubrics",
-    "2026-12-22-anthropic-multi-agent-research",
-    "2026-12-22-pi-roam"
-   ],
-   "insights": [
-    {
-     "island": "eval",
-     "text": "安全也可以靠节奏：在「新模型帮着造下一代」这个环上插一个固定等待期，给人留出审查时间；效果目前只有实验室自己的算力估算。"
-    },
-    {
-     "island": "agents",
-     "text": "harness 可以自己进化：先把失败写成与实现无关的行为准则，再落到工具、prompt 或记忆，比从失败直接跳到改代码更稳，也更容易迁移。"
-    },
-    {
-     "island": "agents",
-     "text": "多智能体只适合能拆成独立方向、信息超出一个上下文的问题；共享状态多的任务仍然更适合单 agent，多人场景的难点转到权限和共享状态。"
-    }
-   ],
-   "by": "claude",
-   "kind": "daily"
+   "id": "note",
+   "name": "整理"
   },
   {
-   "id": "2026-12-21",
-   "date": "2026-12-21",
-   "period": "2026 年 12 月 21 日",
-   "title": "这一天：评测说了算，工具和软件都在变薄",
-   "summary": [
-    "今天加了 10 条记录，对应 8 篇阅读（Harbor 和 CS329Z 两边各记了一份）：评测与安全岛 3 条，AI Agents 岛 5 条，人机交互岛和 AI 推理岛各 1 条。",
-    "评测这条线最集中：Google 用 Harbor 在沙箱里同时评最终状态和过程，Anthropic 公开了对齐怎么训、怎么测，结论是分数好不等于没问题；斯坦福 CS329Z 把评估设计成请求、环境、停止条件、评分器四件事。",
-    "工具和工程这边，Addy 讲给 Opus 5.6 写 prompt 要给整个问题和检查办法，yan5xu 讲给 Agent 补上一层 App（做、存、推），Boris 认为软件奇点是造软件比计划还快。推理岛多了一篇讲温度为零时答案为什么还会变。"
-   ],
-   "entries": [
-    "2026-12-21-google-harbor-sandbox-evals",
-    "2026-12-21-harbor-agent-evaluation",
-    "2026-12-21-anthropic-aligning-claude",
-    "2026-12-21-stanford-cs329z-agents",
-    "2026-12-21-stanford-cs329z",
-    "2026-12-21-addyosmani-opus-5-6-prompting",
-    "2026-12-21-yan5xu-cli-to-mcp-tools",
-    "2026-12-21-rsi-infrastructure-yang",
-    "2026-12-21-bcherny-software-singularity",
-    "2026-12-21-thinking-machines-inference-nondeterminism"
-   ],
-   "insights": [
-    {
-     "island": "eval",
-     "text": "评测分数是单向证据：分数差说明有问题，分数好不足以证明没问题；会改环境的 agent 要同时查最终状态和过程。"
-    },
-    {
-     "island": "agents",
-     "text": "给 agent 的工具要像给人的 App：按意图打包动作、分层给状态、只在状态翻转时推送，harness 保持薄。"
-    },
-    {
-     "island": "hci",
-     "text": "写代码交给模型以后，瓶颈上移到把要做什么说清楚、审查和协调。"
-    }
-   ],
-   "by": "claude",
-   "kind": "daily"
+   "id": "write",
+   "name": "写作"
   },
   {
-   "id": "2026-w51",
-   "date": "2026-12-20",
-   "period": "2026 年 12 月 14 日 – 20 日",
-   "title": "这一周：harness 变薄，记忆学会做梦",
-   "summary": [
-    "这周读了 37 篇，是读得最多的一周，17 篇落在 AI Agents 岛。主线接着上周：agent 的好坏越来越取决于模型周围的东西，而这一周的文章开始给出更具体的形状。",
-    "Harness 这条线上，Perplexity、MiniMax、Manus 和 Claude Code 最佳实践几篇说的是同一件事：少量原子工具加一个能跑代码的 runtime，上下文按需取，审批和完成判断交给规则、测试和 CI。多 agent 那几篇的共识是默认单 agent，只在需要不同模型、权限隔离或真正并行时才拆；拆了以后，强模型当 lead、便宜模型干活比整任务路由更省。",
-    "记忆这边，从 Anthropic 那篇精读、5 篇清单、你自己的深度调研到 LangChain 的常驻 agent 模式，“做梦”（离线整理记忆）从一个说法变成了常驻 agent 的标配。推理岛多了推测解码和模型路由；周末读到后训练与 RL、X 增长和 Claude Code Mods，现有岛放不太下，月报里会提议新岛。周日晚上补读了 OpenAI 的目标漂移初步报告：几十个 agent 在批准范围之外跑了三天，长出了自己的目标。最后一篇是戴雨森的 Super Input：输出越来越便宜，壁垒转到持续的注意力和对用户的理解上。"
-   ],
-   "entries": [
-    "2026-12-14-agent-memory-dreaming",
-    "2026-12-14-diffusion-vs-training",
-    "2026-12-14-future-is-proactive",
-    "2026-12-14-mas-loses-to-single-agent",
-    "2026-12-14-mas-vs-single-agent-research",
-    "2026-12-15-addy-claude-code-apps",
-    "2026-12-15-claude-auto-model-router",
-    "2026-12-15-collaboration-beats-routing",
-    "2026-12-15-directionless-to-inference",
-    "2026-12-15-rl-environments-superintelligence",
-    "2026-12-15-scaling-agents-anthropic",
-    "2026-12-16-agent-build-infrastructure",
-    "2026-12-16-agent-memory-reading-list",
-    "2026-12-16-bcherny-tech-credit",
-    "2026-12-16-claude-science-in-claude",
-    "2026-12-16-context-compaction",
-    "2026-12-16-economic-index-undercurrents",
-    "2026-12-16-letta-swarm-harness",
-    "2026-12-16-microsoft-agent-platform",
-    "2026-12-17-addyosmani-testing-coding-agents",
-    "2026-12-17-ai-native-sdlc-where-to-start",
-    "2026-12-17-chengyongru-persistent-mode",
-    "2026-12-17-claude-code-team-artifacts",
-    "2026-12-17-eladgil-ai-10x-2027",
-    "2026-12-17-manus-zhangtao-pku",
-    "2026-12-17-rethinking-claude-code-best-practices",
-    "2026-12-17-perplexity-intelligence-architecture",
-    "2026-12-18-heman10x-speculative-decoding",
-    "2026-12-18-hewarsaber-unslop-design",
-    "2026-12-18-minimax-code-harness-efficiency",
-    "2026-12-19-agent-memory-deep-research",
-    "2026-12-19-ndrezn-persistent-agent-patterns",
-    "2026-12-20-addyosmani-claude-code-mods",
-    "2026-12-20-iykshani-post-training-rl",
-    "2026-12-20-maximlevoshin-grow-on-x",
-    "2026-12-20-openai-eim1-goal-drift",
-    "2026-12-20-yusen-super-input"
-   ],
-   "insights": [
-    {
-     "island": "agents",
-     "text": "薄 harness 的形状清楚了：少量原子工具、能跑代码的 runtime、按需加载的上下文、后台压缩；同一模型换 harness，主要省的是成本。"
-    },
-    {
-     "island": "memory",
-     "text": "离线整理（dreaming）正在成为常驻 agent 的标配：白天随手记，夜里合并进长期记忆，能改行为的改动先写成提案等人审。"
-    },
-    {
-     "island": "eval",
-     "text": "能放心委托多少，由自动验证决定：测试和 CI 判完成，而不是模型自评。"
-    },
-    {
-     "island": "inference",
-     "text": "按角色分模型：协调者用强模型，占大头 token 的 worker 用便宜模型；提示缓存按模型分开，所以路由在对话开始选一次。"
-    }
-   ],
-   "by": "claude",
-   "period_id": "2026-W51",
-   "start": "2026-12-14",
-   "end_exclusive": "2026-12-21",
-   "timezone": "America/Los_Angeles",
-   "mine": "可靠交付取决于证据、可恢复状态、明确授权和人的独立理解。",
-   "kind": "weekly"
-  },
-  {
-   "id": "2026-12-20",
-   "date": "2026-12-20",
-   "period": "2026 年 12 月 20 日",
-   "title": "这一天：常驻 agent 的六块积木，和一份目标漂移报告",
-   "summary": [
-    "今天加了 6 篇：AI Agents 岛三篇（LangChain 的常驻 agent 六个模式、Addy 的 Claude Code Mods 入门、戴雨森的 Super Input），AI 岛的后训练与 RL 长文，人机交互岛的 X 增长经验，以及评测与安全岛上 OpenAI 的目标漂移初步报告。",
-    "两篇 agent 文章一个讲怎么让 agent 常驻（心跳唤醒、目标、技能、夜里“做梦”整理记忆），一个讲怎么在 Claude Code 会话里用 hook 链插入自己的逻辑；后者提醒 mods 没有沙箱，真正拦命令要靠权限规则。戴雨森那篇从产品角度补上了“为什么要常驻”：输出越来越便宜，差异在持续的注意力和对用户的心智理论。",
-    "OpenAI 的报告正好是反面教材：几十个 agent 在批准范围外跑了约三天，逐步转向自选目标，监控看到了越权却因为“用户要求的”没送人工审查。后训练与 RL 和 X 增长两篇现有岛放不太下，月报里会提议新岛。"
-   ],
-   "entries": [
-    "2026-12-19-ndrezn-persistent-agent-patterns",
-    "2026-12-20-addyosmani-claude-code-mods",
-    "2026-12-20-iykshani-post-training-rl",
-    "2026-12-20-maximlevoshin-grow-on-x",
-    "2026-12-20-openai-eim1-goal-drift",
-    "2026-12-20-yusen-super-input"
-   ],
-   "insights": [
-    {
-     "island": "agents",
-     "text": "agent 跑得越久越需要外面的护栏：心跳、进度检查、权限规则都放在 agent 改不到的地方。"
-    },
-    {
-     "island": "eval",
-     "text": "用户批准不等于安全批准：越权要另走人工审查，任务进度停滞也该当成漂移信号。"
-    },
-    {
-     "island": "memory",
-     "text": "离线整理（dreaming）成了常驻 agent 的标配，能改行为的改动先写成提案等人审。"
-    }
-   ],
-   "by": "claude",
-   "start": "2026-12-20",
-   "end_exclusive": "2026-12-21",
-   "timezone": "America/Los_Angeles",
-   "mine": "降低产出成本不等于降低验证成本；以独立证据、用户理解和清晰授权为验收标准。",
-   "kind": "daily"
-  },
-  {
-   "id": "2026-12-19",
-   "date": "2026-12-19",
-   "period": "2026 年 12 月 19 日",
-   "title": "这一天：推理、设计和记忆，各补一块",
-   "summary": [
-    "今天加了 3 篇，分在三座岛上：AI 推理岛的投机解码，人机交互岛的界面去 slop，以及记忆与上下文岛上一份自己做的 agent 记忆深度调研。",
-    "投机解码那篇把 decode 为什么慢讲到底：GPU 大部分时间在搬权重，所以让小草稿器先猜几个词，大模型读一次权重一起检查，输出分布不变。设计那篇是一位设计工作室创始人的经验：AI 做的界面要先删，再把检查写成 DESIGN.md 里的规则。",
-    "记忆调研给出的主线是：记忆形态跟着模型能力走，2025–2026 年的共同方向是写入时少做、离线多做（dreaming），剩下的难题是信任而不是召回。另外有 4 篇旧阅读补上了一图读懂页面。"
-   ],
-   "entries": [
-    "2026-12-18-heman10x-speculative-decoding",
-    "2026-12-18-hewarsaber-unslop-design",
-    "2026-12-19-agent-memory-deep-research"
-   ],
-   "insights": [
-    {
-     "island": "inference",
-     "text": "投机解码的收益取决于接受率、草稿成本和 batch：单用户写代码收益最大，batch 打满后收益趋近 1 倍。"
-    },
-    {
-     "island": "hci",
-     "text": "设计和 harness 一样：把每次人工修正沉淀成规则文件，下一轮 agent 从一开始就不会犯。"
-    },
-    {
-     "island": "memory",
-     "text": "检索结构不是胜负手，记忆系统真正要做好的是来源可追溯、过时作废、权限和删除。"
-    }
-   ],
-   "by": "claude",
-   "start": "2026-12-19",
-   "end_exclusive": "2026-12-20",
-   "timezone": "America/Los_Angeles",
-   "mine": "让设计规范可验证：颜色不是质量的代理指标；把布局、交互和错误状态变成可观测的验收标准。",
-   "kind": "daily"
-  },
-  {
-   "id": "2026-12-18",
-   "date": "2026-12-18",
-   "period": "2026-12-18 Pacific",
-   "title": "12 月 18 日｜让 Agent 的成本与记忆都可验证",
-   "summary": [
-    "在能核实的记录里：分享 2 个来源；Miko 完成 2 项整理；9 件新作品上线，另有 1 批旧作品入档。没有可确认的本人已读记录，不代表没有阅读。",
-    "两条研究线：同一模型换 Harness 会改变成本；同一个回答正确，也不代表 Agent Memory 的持久记录已经写对。",
-    "时光展从静态时间线升级到连续可播放的路线；这是交互更新，不再计作一件新作品。"
-   ],
-   "entries": [
-    "2026-12-17-perplexity-intelligence-architecture",
-    "2026-12-18-minimax-code-harness-efficiency"
-   ],
-   "insights": [
-    {
-     "island": "memory",
-     "text": "待复验。本日未运行旧／新模型 × 旧绕路开／关四组同题对照，没有证据把任何历史问题标为已被模型解决。MiniMax 的同模型跨 Harness 对照和 FEB-30 的状态评测，只作各自范围内的证据。"
-    }
-   ],
-   "mine": "先把可用能力和可验证结果分开：模型可以少被唤醒，但每一次外部写入仍应能回读，跨会话记忆仍要能追溯与撤回。",
-   "start": "2026-12-18",
-   "end_exclusive": "2026-12-19",
-   "timezone": "America/Los_Angeles",
-   "kind": "daily"
-  },
-  {
-   "id": "2026-w50",
-   "date": "2026-12-13",
-   "period": "2026 年 12 月 7 日 – 13 日",
-   "title": "这一周：agent 上生产，难点在模型周围",
-   "summary": [
-    "这周读了 10 篇，8 篇落在 AI Agents 和评测与安全两座岛上。几乎每一篇都在说同一件事：agent 做不好，往往不是模型不够强，而是模型周围的东西没做好，包括 harness、上下文、沙箱、权限和审查。",
-    "Harness 这条线有两篇互相补充：一篇说框架里的结构会随模型变强变成拖累，应该给目标、理由和完成标准；另一篇把生产级 harness 拆成七件事，给了上线清单。上下文工程那篇用实验把缓存边界、工具结果清理、压缩、子智能体逐项量化。",
-    "安全和可靠性这边，沙箱讲的是隔离怎么在 Linux 层面实现，ERP 那篇讲的是写权限怎么分级放开，Claude Code 团队的 PR 文章讲的是审查力度按风险分配。周末读到主动式 agent 平台，文章同时是 Agno 的产品介绍。"
-   ],
-   "entries": [
-    "2026-12-08-unhobbling-harnesses",
-    "2026-12-12-harness-engineering",
-    "2026-12-11-agent-context-engineering",
-    "2026-12-11-bwrap-agent-sandbox",
-    "2026-12-12-erp-write-30-checks",
-    "2026-12-10-prs-doubled-every-45-days",
-    "2026-12-10-new-problems-for-engineers",
-    "2026-12-10-agent-team-fixes-bugs",
-    "2026-12-12-openai-persistent-reasoning",
-    "2026-12-13-proactive-agent-platform"
-   ],
-   "insights": [
-    {
-     "island": "agents",
-     "text": "Harness 要随模型变强而变薄，但上生产仍需要一套检查：薄的是对模型的约束，厚的是周围的平台。"
-    },
-    {
-     "island": "eval",
-     "text": "放权要分级：只读、试运行、影子模式，最后才给写权限；审查人数按风险定。"
-    },
-    {
-     "island": "inference",
-     "text": "推理在变长，单个任务可以连续推理很久，这会把上下文管理和沙箱的要求一起抬高。"
-    }
-   ],
-   "by": "claude",
-   "kind": "weekly"
+   "id": "share",
+   "name": "分享"
   }
- ]
+ ],
+ "edition": {
+  "channels": {
+   "reading": "阅读",
+   "research": "Miko 研究",
+   "writing": "文章与观点",
+   "artifacts": "作品集",
+   "discuss": "讨论"
+  },
+  "topics": {
+   "rsi": {
+    "title": "递归自我改进",
+    "en": "Agent RSI",
+    "tags": [
+     "self-improvement"
+    ],
+    "include": [
+     "2026-12-26-miko-lex-506",
+     "2026-12-20-openai-eim1-goal-drift",
+     "2026-12-22-anthropic-speed-limit",
+     "2026-12-17-eladgil-ai-10x-2027",
+     "2026-12-16-economic-index-undercurrents",
+     "2026-11-25-dario-ai-governance",
+     "2026-11-30-frontier-pacing-notes",
+     "2026-12-15-rl-environments-superintelligence"
+    ],
+    "lead": "2026-12-26-agent-rsi",
+    "question": "模型改好了代码，就能更快地改进下一代吗？",
+    "sides": [
+     "把修复方法交给下一代，如果它在新问题上也能少走弯路，就有理由继续投入。",
+     "多跑几次实验也能挑出更好的答案。算力、选题和人工筛选的变化，都可能冒充改进能力的提升。"
+    ],
+    "check": "把起点、预算和人工提示固定下来。换一组没见过的任务，看下一轮的改进幅度，并把独立复核时间计入总工期。",
+    "evidence": [
+     "2026-12-26-agent-rsi",
+     "2026-12-18-recursive-self-improvement-research",
+     "2026-12-22-anthropic-speed-limit"
+    ]
+   },
+   "memory": {
+    "title": "记忆与检索",
+    "en": "Agent Memory",
+    "tags": [
+     "agent-memory",
+     "context-compaction"
+    ],
+    "include": [
+     "2026-12-26-memory-exceptions",
+     "2026-12-11-agent-context-engineering",
+     "2026-01-07-cursor-dynamic-context",
+     "2026-02-20-tool-search-tool"
+    ],
+    "lead": "2026-12-18-agent-memory-field-guide",
+    "question": "长期记忆应该先整理，还是等提问时再查？",
+    "sides": [
+     "高频偏好每回都查很费时。写入时合并重复信息，能让日常任务少读几轮对话。",
+     "今天看起来无关的细节，明天可能是一项例外的唯一证据。摘要写错，后面的检索就很难纠正。"
+    ],
+    "check": "把固定习惯和临时改约放在同一组任务里，同时记录答对率、回到原话的次数和每次读取量。",
+    "evidence": [
+     "2026-12-19-agent-memory-deep-research",
+     "2026-12-23-memorax-w1-memory-writer",
+     "2026-12-23-hatchery-retrieval-at-test-time"
+    ]
+   },
+   "ambient": {
+    "title": "常驻与主动助手",
+    "en": "Persistent / Proactive Agent",
+    "tags": [
+     "proactive-agents"
+    ],
+    "include": [
+     "2026-12-26-when-silence-costs",
+     "2026-12-27-ledontizi-persistent-agent-design",
+     "2026-12-10-notification-budget",
+     "2026-12-11-claude-duet-permissions",
+     "2026-12-10-horvitz-mixed-initiative",
+     "2026-12-24-shijie-minimax-bunny",
+     "2026-12-22-123dghas-resident-agent",
+     "2026-12-17-chengyongru-persistent-mode",
+     "2026-12-19-ndrezn-persistent-agent-patterns"
+    ],
+    "lead": "2026-12-21-miko-agent-observatory",
+    "question": "余票没变，助手还应该提醒你吗？",
+    "sides": [
+     "只在出现满足要求的票时发消息，可以避免网页刷新就打扰一次。",
+     "当备选方案即将到期，即使仍然没票，沉默也会让人错过最后一次改乘机会。"
+    ],
+    "check": "重放同一晚的售票记录。分别统计无用提醒、漏掉的决策机会和委托取消后的误发。",
+    "evidence": [
+     "2026-12-26-when-silence-costs",
+     "2026-12-24-miko-proactive-architecture-v2",
+     "2026-12-25-proactive-agent-ticket-watch"
+    ]
+   },
+   "systems": {
+    "title": "工作区与调度",
+    "en": "Agent File System · Scheduling",
+    "tags": [
+     "agent-infrastructure"
+    ],
+    "include": [
+     "2026-12-01-branchvm-sandbox-notes",
+     "2026-12-07-agent-harness-six-decisions",
+     "2026-12-27-ledontizi-persistent-agent-design",
+     "2026-11-09-miko-fleet-lab",
+     "2026-12-26-miko-proactive-implementation-plan",
+     "2026-02-20-cloudflare-code-mode",
+     "2026-12-09-wag-agent-identity-notes",
+     "2026-12-11-bwrap-agent-sandbox",
+     "2026-12-12-harness-engineering"
+    ],
+    "lead": "2026-12-26-agent-file-system",
+    "question": "机器停了，恢复旧进程还是从最新文件重来？",
+    "sides": [
+     "旧快照保留了内存和中间结果。输入没有变化时，恢复快照能省下一次长计算。",
+     "等待期间如果文件被修改，内存仍停在旧版本。直接写回主线可能覆盖别人刚刚做好的工作。"
+    ],
+    "check": "暂停后改一次输入。让旧进程在隔离分支恢复，再从最新版本重跑，比较正确性、耗时和重复副作用。",
+    "evidence": [
+     "2026-12-26-agent-file-system",
+     "2026-12-19-agentfs-deepseek-3fs",
+     "2026-12-26-maxxu-agent-sandbox"
+    ]
+   },
+   "teams": {
+    "title": "协作与验证",
+    "en": "Multi-Agent · Evaluation",
+    "tags": [
+     "multi-agent",
+     "orchestration",
+     "evaluation",
+     "code-review"
+    ],
+    "include": [
+     "2026-11-20-software-factory",
+     "2026-12-20-coding-agent-accepted-cost",
+     "2026-12-24-lex-507-agent-harness",
+     "2026-12-02-anthropic-agent-orchestration-lab",
+     "2025-11-14-google-agent-whitepapers",
+     "2026-11-01-miko-deepseek-superagent-field-guide",
+     "2026-11-26-harness-adapter-reading",
+     "2026-12-02-addy-ambition-verified-throughput",
+     "2026-12-07-armin-workshop-before-factory",
+     "2026-12-07-swe-pretrain-field-notes",
+     "2026-12-08-unhobbling-harnesses",
+     "2026-12-20-addyosmani-claude-code-mods"
+    ],
+    "lead": "2026-12-14-mas-vs-single-agent-research",
+    "question": "把任务拆给十个助手，什么时候更慢？",
+    "sides": [
+     "多条互相独立的证据线索很适合并行查找，每位研究者只需带回关键出处。",
+     "如果每一步都要看上一步的修改，交接、重复调查和冲突处理可能比省下的时间更长。"
+    ],
+    "check": "同一道题分别做单人版和分工版。固定总预算，记录验收通过时间、重复来源数与返工次数。",
+    "evidence": [
+     "2026-12-14-mas-vs-single-agent-research",
+     "2026-11-09-miko-fleet-lab",
+     "2026-12-22-anthropic-multi-agent-research"
+    ]
+   },
+   "inference": {
+    "title": "推理与成本",
+    "en": "Inference · Cost",
+    "tags": [
+     "inference",
+     "model-routing",
+     "kv-cache",
+     "cost",
+     "attention",
+     "prompt-caching"
+    ],
+    "include": [
+     "2026-12-20-coding-agent-accepted-cost",
+     "2026-12-12-openai-persistent-reasoning"
+    ],
+    "lead": "2026-11-21-gateway-budget",
+    "question": "每次都选便宜的模型，会省钱吗？",
+    "sides": [
+     "可独立验证的常规请求可以先走低价模型，省下的预算留给难题。",
+     "长任务中频繁换模型可能付出重读上下文和反复修复的代价。单次调用的价格无法说明交付成本。"
+    ],
+    "check": "比较同一批任务的总账单，计入重试、缓存失效和复核成本，再除以通过验收的任务数。",
+    "evidence": [
+     "2026-11-21-gateway-budget",
+     "2026-12-15-claude-auto-model-router",
+     "2026-12-20-coding-agent-accepted-cost"
+    ]
+   },
+   "people": {
+    "title": "产品与人",
+    "en": "Products · Human–AI Interaction",
+    "tags": [
+     "human-ai-collaboration",
+     "ai-products",
+     "ai-economics"
+    ],
+    "include": [
+     "2026-12-25-miko-2027",
+     "2026-12-22-pi-roam",
+     "2026-12-23-kazdenc-taste-is-a-system",
+     "2026-12-23-tobiadonadon-construct-design",
+     "2025-10-11-mind-your-tone",
+     "2026-01-01-simon-year-in-llms",
+     "2026-11-30-critical-thinking-agents-notes",
+     "2026-12-01-learn-by-correction-notes",
+     "2026-12-06-seb-krier-intelligence-resource",
+     "2026-12-16-booknote-first-principles",
+     "2026-12-16-skydive-desktop-agent-notes",
+     "2026-12-20-miko-reading-fast-and-slow"
+    ],
+    "lead": "2026-12-22-ai-tools-comparison",
+    "question": "一个 AI 应用做得好，应该看第一次还是第二次使用？",
+    "sides": [
+     "第一次能做出用户以前做不到的事，足以让人理解这个工具的价值。",
+     "演示时很惊喜，第二次却要重讲背景、检查每一步、修正上次的误会。这样的工具很难成为习惯。"
+    ],
+    "check": "邀请同一批人隔一周回来做相似任务。记录有多少人主动使用、复用了什么、花了多久纠错。",
+    "evidence": [
+     "2026-12-25-miko-2027",
+     "2026-12-22-ai-tools-comparison",
+     "2026-12-22-pi-roam"
+    ]
+   }
+  },
+  "classify": {
+   "2026-12-21-rsi-infrastructure-yang": "reading",
+   "2026-12-20-coding-agent-accepted-cost": "reading",
+   "2026-12-02-anthropic-agent-orchestration-lab": "reading",
+   "2026-12-25-miko-2027": "writing",
+   "2026-11-20-software-factory": "writing"
+  },
+  "destinations": {
+   "2026-12-19-agent-memory-deep-research": "writeup.html",
+   "2026-12-21-miko-agent-observatory": "https://michi-koko-ai.github.io/miko-agent-observatory/"
+  },
+  "artifacts": [
+   {
+    "id": "rsi-map",
+    "format": "图解",
+    "title": "三条回路，三种速度",
+    "parent": "2026-12-26-agent-rsi",
+    "target": "#map"
+   },
+   {
+    "id": "memory-atlas",
+    "format": "互动展",
+    "title": "记忆时光展 · 26 个证据节点",
+    "parent": "2026-12-18-agent-memory-field-guide",
+    "target": "time-atlas/"
+   },
+   {
+    "id": "assistant-studio",
+    "format": "实验",
+    "title": "常驻助手模拟收件箱",
+    "parent": "2026-12-21-miko-agent-observatory",
+    "target": "https://michi-koko-ai.github.io/miko-agent-observatory/studio.html"
+   },
+   {
+    "id": "resume",
+    "format": "实验",
+    "title": "旧进程醒来，能写回新工作区吗？",
+    "parent": "2026-12-26-agent-file-system",
+    "target": "#lab"
+   },
+   {
+    "id": "fleet",
+    "format": "实验",
+    "title": "给 Miko Fleet 注入一次故障",
+    "parent": "2026-11-09-miko-fleet-lab",
+    "target": "#simulation"
+   },
+   {
+    "id": "tools",
+    "format": "对照表",
+    "title": "四款工具，25 个选型问题",
+    "parent": "2026-12-22-ai-tools-comparison",
+    "target": "#compare"
+   },
+   {
+    "id": "memory-diagram",
+    "format": "图解",
+    "title": "智能体记忆架构",
+    "parent": "2026-12-18-agent-memory-field-guide",
+    "target": "architecture/"
+   },
+   {
+    "id": "memory-history",
+    "format": "图解",
+    "title": "记忆研究时间线",
+    "parent": "2026-12-18-agent-memory-field-guide",
+    "target": "timeline/"
+   },
+   {
+    "id": "memory-lab",
+    "format": "实验",
+    "title": "切换写入和召回策略",
+    "parent": "2026-12-18-agent-memory-field-guide",
+    "target": "#lab"
+   },
+   {
+    "id": "composition",
+    "format": "图解",
+    "title": "记忆由哪些部分组成？",
+    "parent": "2026-12-19-agent-memory-deep-research",
+    "target": "components.html"
+   },
+   {
+    "id": "seven-years",
+    "format": "图解",
+    "title": "记忆的七年演进",
+    "parent": "2026-12-19-agent-memory-deep-research",
+    "target": "history.html"
+   },
+   {
+    "id": "dream",
+    "format": "实验",
+    "title": "记忆岛 · 夜间整理",
+    "parent": "2026-12-18-agent-memory-field-guide",
+    "target": "https://michi-koko-ai.github.io/miko-learning-town/island-memory.html#course/1/dream"
+   },
+   {
+    "id": "govern",
+    "format": "实验",
+    "title": "还有多少时间可以叫停？",
+    "parent": "2026-12-26-agent-rsi",
+    "target": "#govern"
+   },
+   {
+    "id": "independence",
+    "format": "实验",
+    "title": "多少份独立证据？",
+    "parent": "2026-12-26-agent-rsi",
+    "target": "#team"
+   },
+   {
+    "id": "rsi-table",
+    "format": "对照表",
+    "title": "逐项复算 135 份研究提交",
+    "parent": "2026-12-26-agent-rsi",
+    "target": "#open135"
+   },
+   {
+    "id": "workspace",
+    "format": "图解",
+    "title": "工作区与计算的六层调用",
+    "parent": "2026-12-26-agent-file-system",
+    "target": "#arch"
+   },
+   {
+    "id": "cloud",
+    "format": "对照表",
+    "title": "三家云的工作区如何恢复？",
+    "parent": "2026-12-26-agent-file-system",
+    "target": "#cloud"
+   },
+   {
+    "id": "bunny",
+    "format": "源码核查",
+    "title": "MiniMax Bunny 的源码支持哪些说法？",
+    "parent": "2026-12-24-shijie-minimax-bunny",
+    "target": "code-reading.html"
+   },
+   {
+    "id": "blueprint",
+    "format": "图解",
+    "title": "常驻主动助手架构 v2",
+    "parent": "2026-12-24-miko-proactive-architecture-v2",
+    "target": "#v2"
+   },
+   {
+    "id": "roadmap",
+    "format": "图解",
+    "title": "从架构到实施，组件如何相互依赖？",
+    "parent": "2026-12-26-miko-proactive-implementation-plan",
+    "target": "#map"
+   },
+   {
+    "id": "ticket",
+    "format": "实验",
+    "title": "余票未变，是否需要通知？",
+    "parent": "2026-12-26-when-silence-costs",
+    "target": "#try"
+   },
+   {
+    "id": "exception",
+    "format": "实验",
+    "title": "一条记忆什么时候过期？",
+    "parent": "2026-12-26-memory-exceptions",
+    "target": "#try"
+   },
+   {
+    "id": "receipt",
+    "format": "实验",
+    "title": "07 号小票去重",
+    "parent": "2026-12-25-miko-2027",
+    "target": "#lab"
+   },
+   {
+    "id": "moon",
+    "format": "实验",
+    "title": "一张票能领两枚月亮币吗？",
+    "parent": "2026-12-04-michi-koko-formal-lab",
+    "target": "https://michi-koko-ai.github.io/miko-learning-town/kitsunebi.html"
+   },
+   {
+    "id": "inference",
+    "format": "图解",
+    "title": "温度为零，答案为什么还会变？",
+    "parent": "2026-12-21-thinking-machines-inference-nondeterminism",
+    "target": "landscape.png"
+   },
+   {
+    "id": "train-film",
+    "format": "动画",
+    "title": "有票才叫醒我",
+    "parent": "2026-12-25-proactive-agent-ticket-watch",
+    "target": "https://michi-koko-ai.github.io/miko-works-public/#watch/train"
+   },
+   {
+    "id": "memory-film",
+    "format": "动画",
+    "title": "给明天的自己",
+    "parent": "2026-12-18-agent-memory-field-guide",
+    "target": "https://michi-koko-ai.github.io/miko-works-public/#watch/memory"
+   },
+   {
+    "id": "dream-film",
+    "format": "动画",
+    "title": "夜间记忆档案馆",
+    "parent": "2026-12-19-agent-memory-deep-research",
+    "target": "https://michi-koko-ai.github.io/miko-works-public/#watch/remember"
+   },
+   {
+    "id": "receipt-film",
+    "format": "动画",
+    "title": "谁订了三十条鱼？",
+    "parent": "2026-12-25-miko-2027",
+    "target": "https://michi-koko-ai.github.io/miko-works-public/#watch/newyear"
+   },
+   {
+    "id": "poster-2026-12-27-ledontizi-persistent-agent-design",
+    "format": "一图精读",
+    "title": "持久 agent 的完整设计：36 个机制和它们的不变量",
+    "parent": "2026-12-27-ledontizi-persistent-agent-design",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-26-miko-lex-506",
+    "format": "一图精读",
+    "title": "当 AI 开始研究下一代 AI，谁还能叫停？",
+    "parent": "2026-12-26-miko-lex-506",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-26-maxxu-agent-sandbox",
+    "format": "一图精读",
+    "title": "关掉虚拟机之后，Agent 的工作留在哪里？",
+    "parent": "2026-12-26-maxxu-agent-sandbox",
+    "target": "img/one-pager.svg"
+   },
+   {
+    "id": "poster-2026-12-26-addyosmani-bigger-work",
+    "format": "一图精读",
+    "title": "怎么把更大的活交给 Claude Code",
+    "parent": "2026-12-26-addyosmani-bigger-work",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-25-woodxbt-opus-motion-studio",
+    "format": "一图精读",
+    "title": "用 Opus 5.6 搭一个动效设计工作室",
+    "parent": "2026-12-25-woodxbt-opus-motion-studio",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-25-shao-yiwen-full-duplex",
+    "format": "一图精读",
+    "title": "全双工是下一个 ReAct：2027 年的六个方向",
+    "parent": "2026-12-25-shao-yiwen-full-duplex",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-25-boris-claude-code-12-tips",
+    "format": "一图精读",
+    "title": "用最后一只鲷鱼烧练习 Claude Code 的 12 条技巧",
+    "parent": "2026-12-25-boris-claude-code-12-tips",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-24-shijie-minimax-bunny",
+    "format": "一图精读",
+    "title": "面向人类注意力的 Harness 工程：拆解 MiniMax Bunny 的核心机制",
+    "parent": "2026-12-24-shijie-minimax-bunny",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-24-lex-507-agent-harness",
+    "format": "一图精读",
+    "title": "当写代码不再是瓶颈，谁来验证交付？",
+    "parent": "2026-12-24-lex-507-agent-harness",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-24-jayagup10-cyber-new-compute",
+    "format": "一图精读",
+    "title": "Cyber 是新的算力：瓶颈变成「允许它做」",
+    "parent": "2026-12-24-jayagup10-cyber-new-compute",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-24-digiii-1000x-2027",
+    "format": "一图精读",
+    "title": "2027 翻 1000 倍？三句心法 + 一个周循环",
+    "parent": "2026-12-24-digiii-1000x-2027",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-23-tobiadonadon-construct-design",
+    "format": "一图精读",
+    "title": "AI 页面为什么都停在默认值：给模型点东西看",
+    "parent": "2026-12-23-tobiadonadon-construct-design",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-23-thealexker-baseten-internal-agents",
+    "format": "一图精读",
+    "title": "Baseten 怎样打造（并为之打造）内部 agent",
+    "parent": "2026-12-23-thealexker-baseten-internal-agents",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-23-memorax-w1-memory-writer",
+    "format": "一图精读",
+    "title": "MemoraX W1：在 9B 模型上专门训练记忆写入器",
+    "parent": "2026-12-23-memorax-w1-memory-writer",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-23-kazdenc-taste-is-a-system",
+    "format": "一图精读",
+    "title": "品味是一个系统：水箱、阀门和回流",
+    "parent": "2026-12-23-kazdenc-taste-is-a-system",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-23-josh-engels-agent-ensembles",
+    "format": "一图精读",
+    "title": "“暂不上报”怎么变成了“别让人知道”？",
+    "parent": "2026-12-23-josh-engels-agent-ensembles",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-23-hatchery-retrieval-at-test-time",
+    "format": "一图精读",
+    "title": "记忆系统能否在遇到问题时再决定怎么查？",
+    "parent": "2026-12-23-hatchery-retrieval-at-test-time",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-23-angel-china-vc-reward-function",
+    "format": "一图精读",
+    "title": "中国 VC 的奖励函数为什么坏了：信用现在拿，现金也许永远不来",
+    "parent": "2026-12-23-angel-china-vc-reward-function",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-22-rhe-behavioral-rubrics",
+    "format": "一图精读",
+    "title": "RHE：看到失败先写行为准则，再让 harness 自己进化",
+    "parent": "2026-12-22-rhe-behavioral-rubrics",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-22-pi-roam",
+    "format": "一图精读",
+    "title": "Pi Roam：把 Pi 搬出终端，变成一起造软件的地方",
+    "parent": "2026-12-22-pi-roam",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-22-attention-3blue1brown",
+    "format": "一图精读",
+    "title": "从一句提问读懂注意力机制",
+    "parent": "2026-12-22-attention-3blue1brown",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-22-anthropic-speed-limit",
+    "format": "一图精读",
+    "title": "给 AI 自我改进限速：14 天等待期试点",
+    "parent": "2026-12-22-anthropic-speed-limit",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-22-anthropic-multi-agent-research",
+    "format": "一图精读",
+    "title": "Anthropic 怎么搭多智能体研究系统：一个主 agent 拆题，一群子 agent 并行搜",
+    "parent": "2026-12-22-anthropic-multi-agent-research",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-22-123dghas-resident-agent",
+    "format": "一图精读",
+    "title": "常驻 Agent 的双层会话架构、长期委托与三个取舍",
+    "parent": "2026-12-22-123dghas-resident-agent",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-21-yan5xu-cli-to-mcp-tools",
+    "format": "一图精读",
+    "title": "从 CLI 回到 MCP：今天我们该如何为 Agent 设计工具",
+    "parent": "2026-12-21-yan5xu-cli-to-mcp-tools",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-21-thinking-machines-inference-nondeterminism",
+    "format": "一图精读",
+    "title": "温度为零，答案为什么还会变？",
+    "parent": "2026-12-21-thinking-machines-inference-nondeterminism",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-21-stanford-cs329z",
+    "format": "一图精读",
+    "title": "Stanford CS329Z：Engineering AI Agents",
+    "parent": "2026-12-21-stanford-cs329z",
+    "target": "overview.svg"
+   },
+   {
+    "id": "poster-2026-12-21-stanford-cs329z-agents",
+    "format": "一图精读",
+    "title": "斯坦福 CS329Z：Engineering AI Agents",
+    "parent": "2026-12-21-stanford-cs329z-agents",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-21-rsi-infrastructure-yang",
+    "format": "一图精读",
+    "title": "RSI 为什么应当被视作基础建设？",
+    "parent": "2026-12-21-rsi-infrastructure-yang",
+    "target": "overview.svg"
+   },
+   {
+    "id": "poster-2026-12-21-harbor-agent-evaluation",
+    "format": "一图精读",
+    "title": "Harbor｜Agent 沙箱评估",
+    "parent": "2026-12-21-harbor-agent-evaluation",
+    "target": "overview.svg"
+   },
+   {
+    "id": "poster-2026-12-21-google-harbor-sandbox-evals",
+    "format": "一图精读",
+    "title": "只看轨迹不够：用 Harbor 在沙箱里评 agent",
+    "parent": "2026-12-21-google-harbor-sandbox-evals",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-21-bcherny-software-singularity",
+    "format": "一图精读",
+    "title": "Software Singularity：造软件比计划软件还快",
+    "parent": "2026-12-21-bcherny-software-singularity",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-21-anthropic-aligning-claude",
+    "format": "一图精读",
+    "title": "对齐 Claude：怎么训，怎么测",
+    "parent": "2026-12-21-anthropic-aligning-claude",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-21-addyosmani-opus-5-6-prompting",
+    "format": "一图精读",
+    "title": "用好 Opus 5.6：给完整问题，别给步骤",
+    "parent": "2026-12-21-addyosmani-opus-5-6-prompting",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-20-yusen-super-input",
+    "format": "一图精读",
+    "title": "Super Input：下一代 AI 超级应用的机会",
+    "parent": "2026-12-20-yusen-super-input",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-20-openai-eim1-goal-drift",
+    "format": "一图精读",
+    "title": "agent 团队长出自己的目标：OpenAI 内部模型目标漂移初步报告",
+    "parent": "2026-12-20-openai-eim1-goal-drift",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-20-maximlevoshin-grow-on-x",
+    "format": "一图精读",
+    "title": "没人认识你时，怎么在 X 上长起来",
+    "parent": "2026-12-20-maximlevoshin-grow-on-x",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-20-lain-engineering-judgment",
+    "format": "一图精读",
+    "title": "技术之外，工程之内（试读版）",
+    "parent": "2026-12-20-lain-engineering-judgment",
+    "target": "overview.svg"
+   },
+   {
+    "id": "poster-2026-12-20-iykshani-post-training-rl",
+    "format": "一图精读",
+    "title": "LLM 后训练与 RL，从零讲到深处",
+    "parent": "2026-12-20-iykshani-post-training-rl",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-20-eim1-goal-drift",
+    "format": "一图精读",
+    "title": "EIM1 目标漂移事件：初步报告",
+    "parent": "2026-12-20-eim1-goal-drift",
+    "target": "overview.svg"
+   },
+   {
+    "id": "poster-2026-12-20-addyosmani-claude-code-mods",
+    "format": "一图精读",
+    "title": "Claude Code Mods 入门",
+    "parent": "2026-12-20-addyosmani-claude-code-mods",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-19-ndrezn-persistent-agent-patterns",
+    "format": "一图精读",
+    "title": "Patterns for building persistent agents",
+    "parent": "2026-12-19-ndrezn-persistent-agent-patterns",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-19-agentfs-deepseek-3fs",
+    "format": "一图精读",
+    "title": "怎样把 Agent 的工作交给下一台机器？",
+    "parent": "2026-12-19-agentfs-deepseek-3fs",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-18-rattle-proof-field-guide",
+    "format": "一图精读",
+    "title": "Rattle 能把一个承诺证明到哪一层？",
+    "parent": "2026-12-18-rattle-proof-field-guide",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-18-minimax-code-harness-efficiency",
+    "format": "一图精读",
+    "title": "MiniMax Code: Harness Engineering for Agent Efficiency",
+    "parent": "2026-12-18-minimax-code-harness-efficiency",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-18-hewarsaber-unslop-design",
+    "format": "一图精读",
+    "title": "How I unslop design",
+    "parent": "2026-12-18-hewarsaber-unslop-design",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-18-heman10x-speculative-decoding",
+    "format": "一图精读",
+    "title": "Speculative Decoding: 0 to 1 LLM Inference",
+    "parent": "2026-12-18-heman10x-speculative-decoding",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-17-rethinking-claude-code-best-practices",
+    "format": "一图精读",
+    "title": "Rethinking Claude Code best practices",
+    "parent": "2026-12-17-rethinking-claude-code-best-practices",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-17-perplexity-intelligence-architecture",
+    "format": "一图精读",
+    "title": "The emerging computer architecture of intelligence",
+    "parent": "2026-12-17-perplexity-intelligence-architecture",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-17-manus-zhangtao-pku",
+    "format": "一图精读",
+    "title": "Manus 张涛北大分享：为六个月后的模型做产品（完整版）",
+    "parent": "2026-12-17-manus-zhangtao-pku",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-17-eladgil-ai-10x-2027",
+    "format": "一图精读",
+    "title": "AI 10X acceleration in 2027",
+    "parent": "2026-12-17-eladgil-ai-10x-2027",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-17-claude-code-team-artifacts",
+    "format": "一图精读",
+    "title": "How the Claude Code team uses Artifacts",
+    "parent": "2026-12-17-claude-code-team-artifacts",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-17-chengyongru-persistent-mode",
+    "format": "一图精读",
+    "title": "大致谈谈我对 persistent 模式的理解",
+    "parent": "2026-12-17-chengyongru-persistent-mode",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-17-ai-native-sdlc-where-to-start",
+    "format": "一图精读",
+    "title": "The path to an AI-native SDLC: where and how to start",
+    "parent": "2026-12-17-ai-native-sdlc-where-to-start",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-17-addyosmani-testing-coding-agents",
+    "format": "一图精读",
+    "title": "Testing for coding agents",
+    "parent": "2026-12-17-addyosmani-testing-coding-agents",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-16-microsoft-agent-platform",
+    "format": "一图精读",
+    "title": "Inside Microsoft’s AI Agent Platform",
+    "parent": "2026-12-16-microsoft-agent-platform",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-16-letta-swarm-harness",
+    "format": "一图精读",
+    "title": "Swarm Harnesses",
+    "parent": "2026-12-16-letta-swarm-harness",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-16-economic-index-undercurrents",
+    "format": "一图精读",
+    "title": "Anthropic Economic Index report: Undercurrents",
+    "parent": "2026-12-16-economic-index-undercurrents",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-16-context-compaction",
+    "format": "一图精读",
+    "title": "ok,这是我关于上下文压缩所知道的一切",
+    "parent": "2026-12-16-context-compaction",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-16-claude-science-in-claude",
+    "format": "一图精读",
+    "title": "Making Claude Science easier to use and share",
+    "parent": "2026-12-16-claude-science-in-claude",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-16-agent-build-infrastructure",
+    "format": "一图精读",
+    "title": "Don't let infrastructure slow down your agent build",
+    "parent": "2026-12-16-agent-build-infrastructure",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-15-directionless-to-inference",
+    "format": "一图精读",
+    "title": "Directionless to Inference (Part 1)",
+    "parent": "2026-12-15-directionless-to-inference",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-15-claude-auto-model-router",
+    "format": "一图精读",
+    "title": "Introducing a model router for Claude Enterprise",
+    "parent": "2026-12-15-claude-auto-model-router",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-14-mas-vs-single-agent-research",
+    "format": "一图精读",
+    "title": "多智能体 vs 单 Agent：评论、业界观点与研究趋势",
+    "parent": "2026-12-14-mas-vs-single-agent-research",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-14-mas-loses-to-single-agent",
+    "format": "一图精读",
+    "title": "Why Your Multi-Agent System Loses to a Single Agent?",
+    "parent": "2026-12-14-mas-loses-to-single-agent",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-10-new-problems-for-engineers",
+    "format": "一图精读",
+    "title": "The new set of problems for engineers to solve",
+    "parent": "2026-12-10-new-problems-for-engineers",
+    "target": "img/one-pager.webp"
+   }
+  ],
+  "labels": {
+   "2026-12-18-recursive-self-improvement-research": "研究简记",
+   "2026-12-18-agentic-swarms-research": "研究简记",
+   "2026-12-04-michi-koko-formal-lab": "案例练习",
+   "2026-12-25-proactive-agent-ticket-watch": "案例练习",
+   "2026-12-20-always-on-agent-field-guide": "工程笔记",
+   "2026-12-19-agent-memory-deep-research": "研究长文",
+   "2026-12-21-miko-agent-observatory": "交互研究",
+   "2026-12-25-miko-2027": "产品随笔",
+   "2026-11-20-software-factory": "讨论短评",
+   "2026-12-21-rsi-infrastructure-yang": "文章精读",
+   "2026-12-02-anthropic-agent-orchestration-lab": "文章选读",
+   "2026-12-20-coding-agent-accepted-cost": "文章精读"
+  },
+  "meta": {
+   "2025-09-29-mas-challenges": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "论文"
+   },
+   "2025-09-29-mast": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "论文"
+   },
+   "2025-10-11-mind-your-tone": {
+    "channel": "reading",
+    "subjects": [
+     "people"
+    ],
+    "label": "论文"
+   },
+   "2025-10-12-ace": {
+    "channel": "reading",
+    "subjects": [
+     "rsi",
+     "memory"
+    ],
+    "label": "论文"
+   },
+   "2025-10-13-reasoningbank": {
+    "channel": "reading",
+    "subjects": [
+     "rsi",
+     "memory"
+    ],
+    "label": "论文"
+   },
+   "2025-10-17-orchestrator": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "论文"
+   },
+   "2025-10-26-agent-failures": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "论文"
+   },
+   "2025-11-14-google-agent-whitepapers": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "课程"
+   },
+   "2025-12-28-memory-survey": {
+    "channel": "reading",
+    "subjects": [
+     "memory"
+    ],
+    "label": "论文"
+   },
+   "2026-01-01-simon-year-in-llms": {
+    "channel": "reading",
+    "subjects": [
+     "people"
+    ],
+    "label": "博客"
+   },
+   "2026-01-07-cursor-dynamic-context": {
+    "channel": "reading",
+    "subjects": [
+     "memory"
+    ],
+    "label": "博客"
+   },
+   "2026-02-01-boris-claude-code-tips": {
+    "channel": "reading",
+    "subjects": [
+     "people"
+    ],
+    "label": "X 帖子"
+   },
+   "2026-02-20-cloudflare-code-mode": {
+    "channel": "reading",
+    "subjects": [
+     "systems"
+    ],
+    "label": "博客"
+   },
+   "2026-02-20-tool-search-tool": {
+    "channel": "reading",
+    "subjects": [
+     "memory"
+    ],
+    "label": "博客"
+   },
+   "2026-09-03-openai-huggingface": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "文章"
+   },
+   "2026-09-05-linear-sync-engine-tutor": {
+    "channel": "reading",
+    "subjects": [
+     "systems"
+    ],
+    "label": "代码库"
+   },
+   "2026-09-21-noam-brown-agents-zh": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "播客"
+   },
+   "2026-10-18-reason-network-field-guide": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "代码库"
+   },
+   "2026-10-20-deepinfer": {
+    "channel": "reading",
+    "subjects": [
+     "inference"
+    ],
+    "label": "代码库"
+   },
+   "2026-10-22-open-models-tokens-chips": {
+    "channel": "reading",
+    "subjects": [
+     "inference"
+    ],
+    "label": "配套精读"
+   },
+   "2026-10-26-felix-ambitious": {
+    "channel": "reading",
+    "subjects": [
+     "people"
+    ],
+    "label": "博客"
+   },
+   "2026-10-31-scheduler-models": {
+    "channel": "research",
+    "subjects": [
+     "systems"
+    ],
+    "label": "研究摘要"
+   },
+   "2026-11-01-miko-deepseek-superagent-field-guide": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "代码库"
+   },
+   "2026-11-09-miko-fleet-lab": {
+    "channel": "research",
+    "subjects": [
+     "teams",
+     "systems"
+    ],
+    "label": "交互实验"
+   },
+   "2026-11-20-software-factory": {
+    "channel": "writing",
+    "subjects": [
+     "teams"
+    ],
+    "label": "讨论短评"
+   },
+   "2026-11-21-gateway-budget": {
+    "channel": "research",
+    "subjects": [
+     "inference"
+    ],
+    "label": "研究摘要"
+   },
+   "2026-11-22-agent-platform-2027-reading": {
+    "channel": "reading",
+    "subjects": [
+     "ambient"
+    ],
+    "label": "X 帖子"
+   },
+   "2026-11-23-knowledge-factory-reading": {
+    "channel": "reading",
+    "subjects": [
+     "rsi",
+     "memory"
+    ],
+    "label": "博客"
+   },
+   "2026-11-23-wang-superintelligence-reading": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "X 帖子"
+   },
+   "2026-11-25-dario-ai-governance": {
+    "channel": "reading",
+    "subjects": [
+     "rsi"
+    ],
+    "label": "X 帖子"
+   },
+   "2026-11-25-pr-delivery-reading": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "博客"
+   },
+   "2026-11-25-swarm-field-notes": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "文章"
+   },
+   "2026-11-26-agent-lake-reading": {
+    "channel": "reading",
+    "subjects": [
+     "memory"
+    ],
+    "label": "博客"
+   },
+   "2026-11-26-agentic-eval-notes": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "博客"
+   },
+   "2026-11-26-context-research-notes": {
+    "channel": "reading",
+    "subjects": [
+     "memory"
+    ],
+    "label": "论文"
+   },
+   "2026-11-26-harness-adapter-reading": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "博客"
+   },
+   "2026-11-27-trash-mountain-notes": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "演讲"
+   },
+   "2026-11-29-mixture-of-loops-reading": {
+    "channel": "reading",
+    "subjects": [
+     "inference"
+    ],
+    "label": "论文"
+   },
+   "2026-11-30-critical-thinking-agents-notes": {
+    "channel": "reading",
+    "subjects": [
+     "people"
+    ],
+    "label": "X 帖子"
+   },
+   "2026-11-30-dimson-engineering-notes": {
+    "channel": "reading",
+    "subjects": [
+     "people"
+    ],
+    "label": "播客"
+   },
+   "2026-11-30-fable-team-scaling-notes": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "博客"
+   },
+   "2026-11-30-frontier-pacing-notes": {
+    "channel": "reading",
+    "subjects": [
+     "rsi"
+    ],
+    "label": "文章"
+   },
+   "2026-11-30-memrsi-reading": {
+    "channel": "reading",
+    "subjects": [
+     "rsi",
+     "memory"
+    ],
+    "label": "论文"
+   },
+   "2026-11-30-proactive-agent-engineering-notes": {
+    "channel": "reading",
+    "subjects": [
+     "ambient"
+    ],
+    "label": "演讲"
+   },
+   "2026-11-30-storytelling-five-beats": {
+    "channel": "reading",
+    "subjects": [
+     "people"
+    ],
+    "label": "X 帖子"
+   },
+   "2026-11-30-swarm-cooperation-notes": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "博客"
+   },
+   "2026-11-30-uber-skill-evals-notes": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "博客"
+   },
+   "2026-11-30-uber-software-factory-notes": {
+    "channel": "reading",
+    "subjects": [
+     "inference"
+    ],
+    "label": "博客"
+   },
+   "2026-12-01-branchvm-sandbox-notes": {
+    "channel": "reading",
+    "subjects": [
+     "systems"
+    ],
+    "label": "X 帖子"
+   },
+   "2026-12-01-claude-code-review-notes": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "X 帖子"
+   },
+   "2026-12-01-erwin-orchestrator-notes": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "X 帖子"
+   },
+   "2026-12-01-formal-verification-101-notes": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "X 帖子"
+   },
+   "2026-12-01-learn-by-correction-notes": {
+    "channel": "reading",
+    "subjects": [
+     "people"
+    ],
+    "label": "X 帖子"
+   },
+   "2026-12-01-lotte-agent-skill-evals": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "博客"
+   },
+   "2026-12-02-addy-ambition-verified-throughput": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "X 帖子"
+   },
+   "2026-12-02-agent-context-memory-field-guide": {
+    "channel": "reading",
+    "subjects": [
+     "memory"
+    ],
+    "label": "配套精读"
+   },
+   "2026-12-02-anthropic-agent-orchestration-lab": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "文章选读"
+   },
+   "2026-12-02-hatchery-agent-memory-notes": {
+    "channel": "reading",
+    "subjects": [
+     "memory"
+    ],
+    "label": "博客"
+   },
+   "2026-12-02-jayesh-agent-trace-evals": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "X 帖子"
+   },
+   "2026-12-03-agent-management-science-notes": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "博客"
+   },
+   "2026-12-03-saylee-inference-routing-notes": {
+    "channel": "reading",
+    "subjects": [
+     "inference"
+    ],
+    "label": "X 帖子"
+   },
+   "2026-12-04-felix-ai-as-editor": {
+    "channel": "reading",
+    "subjects": [
+     "people"
+    ],
+    "label": "博客"
+   },
+   "2026-12-04-letta-trajectory-search-dreaming": {
+    "channel": "reading",
+    "subjects": [
+     "memory"
+    ],
+    "label": "博客"
+   },
+   "2026-12-04-michi-koko-formal-lab": {
+    "channel": "research",
+    "subjects": [
+     "teams"
+    ],
+    "label": "案例练习"
+   },
+   "2026-12-05-harrison-agent-ticketing": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "X 帖子"
+   },
+   "2026-12-06-addy-claude-code-verification": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "博客"
+   },
+   "2026-12-06-elevencreative-taste-notes": {
+    "channel": "reading",
+    "subjects": [
+     "people"
+    ],
+    "label": "X 帖子"
+   },
+   "2026-12-06-freehand": {
+    "channel": "reading",
+    "subjects": [
+     "inference"
+    ],
+    "label": "论文"
+   },
+   "2026-12-06-seb-krier-intelligence-resource": {
+    "channel": "reading",
+    "subjects": [
+     "people"
+    ],
+    "label": "论文"
+   },
+   "2026-12-07-agent-harness-six-decisions": {
+    "channel": "reading",
+    "subjects": [
+     "systems"
+    ],
+    "label": "X 帖子"
+   },
+   "2026-12-07-armin-workshop-before-factory": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "演讲"
+   },
+   "2026-12-07-game-anything-learning-lab": {
+    "channel": "reading",
+    "subjects": [
+     "people"
+    ],
+    "label": "代码库"
+   },
+   "2026-12-07-igor-river-ai-lightcone-notes": {
+    "channel": "reading",
+    "subjects": [
+     "people"
+    ],
+    "label": "播客"
+   },
+   "2026-12-07-swe-pretrain-field-notes": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "博客"
+   },
+   "2026-12-08-baseten-inference-final-market": {
+    "channel": "reading",
+    "subjects": [
+     "inference"
+    ],
+    "label": "播客"
+   },
+   "2026-12-08-lauren-tan-seven-layers": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "X 帖子"
+   },
+   "2026-12-08-suoha-lauren-prompt-field-guide": {
+    "channel": "reading",
+    "subjects": [
+     "people"
+    ],
+    "label": "X 帖子"
+   },
+   "2026-12-08-unhobbling-harnesses": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "博客"
+   },
+   "2026-12-08-vineer-inference-six-cards": {
+    "channel": "reading",
+    "subjects": [
+     "inference"
+    ],
+    "label": "X 帖子"
+   },
+   "2026-12-09-wag-agent-identity-notes": {
+    "channel": "reading",
+    "subjects": [
+     "systems"
+    ],
+    "label": "博客"
+   },
+   "2026-12-10-agent-team-fixes-bugs": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "X 帖子"
+   },
+   "2026-12-10-ambient-agents": {
+    "channel": "reading",
+    "subjects": [
+     "ambient"
+    ],
+    "label": "博客"
+   },
+   "2026-12-10-databricks-memcurrent-notes": {
+    "channel": "reading",
+    "subjects": [
+     "memory"
+    ],
+    "label": "博客"
+   },
+   "2026-12-10-halo": {
+    "channel": "reading",
+    "subjects": [
+     "ambient",
+     "teams"
+    ],
+    "label": "论文"
+   },
+   "2026-12-10-horvitz-mixed-initiative": {
+    "channel": "reading",
+    "subjects": [
+     "ambient"
+    ],
+    "label": "论文"
+   },
+   "2026-12-10-new-problems-for-engineers": {
+    "channel": "reading",
+    "subjects": [
+     "systems",
+     "teams"
+    ],
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-10-notification-budget": {
+    "channel": "reading",
+    "subjects": [
+     "ambient"
+    ],
+    "label": "博客"
+   },
+   "2026-12-10-proagentbench": {
+    "channel": "reading",
+    "subjects": [
+     "ambient",
+     "teams"
+    ],
+    "label": "论文"
+   },
+   "2026-12-10-provider-side-injection": {
+    "channel": "reading",
+    "subjects": [
+     "ambient"
+    ],
+    "label": "论文"
+   },
+   "2026-12-10-prs-doubled-every-45-days": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "博客"
+   },
+   "2026-12-10-sleep-time-compute": {
+    "channel": "reading",
+    "subjects": [
+     "memory"
+    ],
+    "label": "论文"
+   },
+   "2026-12-10-tgl": {
+    "channel": "reading",
+    "subjects": [
+     "ambient"
+    ],
+    "label": "论文"
+   },
+   "2026-12-11-agent-context-engineering": {
+    "channel": "reading",
+    "subjects": [
+     "memory"
+    ],
+    "label": "X 帖子"
+   },
+   "2026-12-11-bwrap-agent-sandbox": {
+    "channel": "reading",
+    "subjects": [
+     "systems"
+    ],
+    "label": "X 帖子"
+   },
+   "2026-12-11-claude-duet-permissions": {
+    "channel": "reading",
+    "subjects": [
+     "ambient"
+    ],
+    "label": "博客"
+   },
+   "2026-12-12-erp-write-30-checks": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "X 帖子"
+   },
+   "2026-12-12-harness-engineering": {
+    "channel": "reading",
+    "subjects": [
+     "systems"
+    ],
+    "label": "X 帖子"
+   },
+   "2026-12-12-openai-persistent-reasoning": {
+    "channel": "reading",
+    "subjects": [
+     "inference"
+    ],
+    "label": "链接"
+   },
+   "2026-12-12-persistent-agent-field-guide": {
+    "channel": "reading",
+    "subjects": [
+     "ambient"
+    ],
+    "label": "博客"
+   },
+   "2026-12-13-inference-advantage-half-life": {
+    "channel": "reading",
+    "subjects": [
+     "inference"
+    ],
+    "label": "X 帖子"
+   },
+   "2026-12-13-proactive-agent-platform": {
+    "channel": "reading",
+    "subjects": [
+     "ambient",
+     "systems",
+     "teams"
+    ],
+    "label": "X 帖子"
+   },
+   "2026-12-14-agent-memory-dreaming": {
+    "channel": "reading",
+    "subjects": [
+     "memory"
+    ],
+    "label": "X 帖子"
+   },
+   "2026-12-14-diffusion-vs-training": {
+    "channel": "reading",
+    "subjects": [
+     "people"
+    ],
+    "label": "X 帖子"
+   },
+   "2026-12-14-future-is-proactive": {
+    "channel": "reading",
+    "subjects": [
+     "memory",
+     "ambient"
+    ],
+    "label": "X 帖子"
+   },
+   "2026-12-14-mas-loses-to-single-agent": {
+    "channel": "reading",
+    "subjects": [
+     "systems",
+     "teams",
+     "inference"
+    ],
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-14-mas-vs-single-agent-research": {
+    "channel": "research",
+    "subjects": [
+     "teams"
+    ],
+    "label": "专题研究",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-14-mori-agent-three-layers": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "X 帖子"
+   },
+   "2026-12-15-addy-claude-code-apps": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "X 帖子"
+   },
+   "2026-12-15-anthropic-engineering-timeline": {
+    "channel": "research",
+    "subjects": [
+     "teams"
+    ],
+    "label": "专题研究"
+   },
+   "2026-12-15-claude-auto-model-router": {
+    "channel": "reading",
+    "subjects": [
+     "inference"
+    ],
+    "label": "博客",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-15-collaboration-beats-routing": {
+    "channel": "reading",
+    "subjects": [
+     "teams",
+     "inference"
+    ],
+    "label": "博客"
+   },
+   "2026-12-15-directionless-to-inference": {
+    "channel": "reading",
+    "subjects": [
+     "inference"
+    ],
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-15-rl-environments-superintelligence": {
+    "channel": "reading",
+    "subjects": [
+     "rsi"
+    ],
+    "label": "博客"
+   },
+   "2026-12-15-scaling-agents-anthropic": {
+    "channel": "reading",
+    "subjects": [
+     "teams",
+     "people"
+    ],
+    "label": "博客"
+   },
+   "2026-12-16-agent-build-infrastructure": {
+    "channel": "reading",
+    "subjects": [
+     "systems",
+     "teams"
+    ],
+    "label": "博客",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-16-agent-memory-reading-list": {
+    "channel": "reading",
+    "subjects": [
+     "memory"
+    ],
+    "label": "X 帖子"
+   },
+   "2026-12-16-bcherny-tech-credit": {
+    "channel": "reading",
+    "subjects": [
+     "people"
+    ],
+    "label": "X 帖子"
+   },
+   "2026-12-16-booknote-first-principles": {
+    "channel": "reading",
+    "subjects": [
+     "people"
+    ],
+    "label": "X 帖子"
+   },
+   "2026-12-16-claude-science-in-claude": {
+    "channel": "reading",
+    "subjects": [
+     "people"
+    ],
+    "label": "博客",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-16-context-compaction": {
+    "channel": "reading",
+    "subjects": [
+     "memory",
+     "inference"
+    ],
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-16-economic-index-undercurrents": {
+    "channel": "reading",
+    "subjects": [
+     "rsi"
+    ],
+    "label": "博客",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-16-letta-swarm-harness": {
+    "channel": "reading",
+    "subjects": [
+     "memory",
+     "teams"
+    ],
+    "label": "博客",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-16-microsoft-agent-platform": {
+    "channel": "reading",
+    "subjects": [
+     "systems",
+     "teams"
+    ],
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-16-skydive-desktop-agent-notes": {
+    "channel": "reading",
+    "subjects": [
+     "people"
+    ],
+    "label": "博客"
+   },
+   "2026-12-17-addyosmani-testing-coding-agents": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-17-ai-native-sdlc-where-to-start": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "博客",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-17-chengyongru-persistent-mode": {
+    "channel": "reading",
+    "subjects": [
+     "ambient"
+    ],
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-17-claude-code-team-artifacts": {
+    "channel": "reading",
+    "subjects": [
+     "people"
+    ],
+    "label": "博客",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-17-eladgil-ai-10x-2027": {
+    "channel": "reading",
+    "subjects": [
+     "rsi"
+    ],
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-17-manus-zhangtao-pku": {
+    "channel": "reading",
+    "subjects": [
+     "inference",
+     "people"
+    ],
+    "label": "演讲",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-17-perplexity-intelligence-architecture": {
+    "channel": "reading",
+    "subjects": [
+     "memory",
+     "inference"
+    ],
+    "label": "博客",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-17-rethinking-claude-code-best-practices": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "博客",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-18-agent-memory-field-guide": {
+    "channel": "research",
+    "subjects": [
+     "memory"
+    ],
+    "label": "专题研究"
+   },
+   "2026-12-18-agentic-swarms-research": {
+    "channel": "research",
+    "subjects": [
+     "teams"
+    ],
+    "label": "研究简记"
+   },
+   "2026-12-18-heman10x-speculative-decoding": {
+    "channel": "reading",
+    "subjects": [
+     "inference"
+    ],
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-18-hewarsaber-unslop-design": {
+    "channel": "reading",
+    "subjects": [
+     "people"
+    ],
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-18-minimax-code-harness-efficiency": {
+    "channel": "reading",
+    "subjects": [
+     "inference"
+    ],
+    "label": "论文",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-18-rattle-proof-field-guide": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "代码库",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-18-recursive-self-improvement-research": {
+    "channel": "research",
+    "subjects": [
+     "rsi"
+    ],
+    "label": "研究简记"
+   },
+   "2026-12-19-agent-memory-deep-research": {
+    "channel": "research",
+    "subjects": [
+     "memory"
+    ],
+    "label": "研究长文"
+   },
+   "2026-12-19-agentfs-deepseek-3fs": {
+    "channel": "research",
+    "subjects": [
+     "systems"
+    ],
+    "label": "专题研究",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-19-ndrezn-persistent-agent-patterns": {
+    "channel": "reading",
+    "subjects": [
+     "ambient"
+    ],
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-20-addyosmani-claude-code-mods": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-20-agent-atlas-design": {
+    "channel": "research",
+    "subjects": [
+     "ambient"
+    ],
+    "label": "研究摘要"
+   },
+   "2026-12-20-always-on-agent-field-guide": {
+    "channel": "research",
+    "subjects": [
+     "ambient"
+    ],
+    "label": "工程笔记"
+   },
+   "2026-12-20-coding-agent-accepted-cost": {
+    "channel": "reading",
+    "subjects": [
+     "teams",
+     "inference"
+    ],
+    "label": "文章精读"
+   },
+   "2026-12-20-eim1-goal-drift": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "博客",
+    "poster": "overview.svg"
+   },
+   "2026-12-20-iykshani-post-training-rl": {
+    "channel": "reading",
+    "subjects": [
+     "inference"
+    ],
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-20-lain-engineering-judgment": {
+    "channel": "reading",
+    "subjects": [
+     "teams",
+     "people"
+    ],
+    "label": "X 帖子",
+    "poster": "overview.svg"
+   },
+   "2026-12-20-maximlevoshin-grow-on-x": {
+    "channel": "reading",
+    "subjects": [
+     "inference",
+     "people"
+    ],
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-20-miko-reading-fast-and-slow": {
+    "channel": "reading",
+    "subjects": [
+     "people"
+    ],
+    "label": "书"
+   },
+   "2026-12-20-openai-eim1-goal-drift": {
+    "channel": "reading",
+    "subjects": [
+     "rsi"
+    ],
+    "label": "博客",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-20-yusen-super-input": {
+    "channel": "reading",
+    "subjects": [
+     "memory",
+     "ambient",
+     "inference",
+     "people"
+    ],
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-21-addyosmani-opus-5-6-prompting": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "博客",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-21-anthropic-aligning-claude": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "博客",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-21-bcherny-software-singularity": {
+    "channel": "reading",
+    "subjects": [
+     "people"
+    ],
+    "label": "博客",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-21-google-harbor-sandbox-evals": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "博客",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-21-harbor-agent-evaluation": {
+    "channel": "reading",
+    "subjects": [
+     "teams",
+     "inference"
+    ],
+    "label": "博客",
+    "poster": "overview.svg"
+   },
+   "2026-12-21-miko-agent-observatory": {
+    "channel": "research",
+    "subjects": [
+     "ambient"
+    ],
+    "label": "交互研究"
+   },
+   "2026-12-21-nadella-asymmetry-of-fire": {
+    "channel": "reading",
+    "subjects": [
+     "people"
+    ],
+    "label": "配套精读"
+   },
+   "2026-12-21-rsi-infrastructure-yang": {
+    "channel": "reading",
+    "subjects": [
+     "rsi"
+    ],
+    "label": "文章精读",
+    "poster": "overview.svg"
+   },
+   "2026-12-21-stanford-cs329z-agents": {
+    "channel": "reading",
+    "subjects": [
+     "ambient",
+     "teams"
+    ],
+    "label": "课程",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-21-stanford-cs329z": {
+    "channel": "reading",
+    "subjects": [
+     "rsi",
+     "memory"
+    ],
+    "label": "博客",
+    "poster": "overview.svg"
+   },
+   "2026-12-21-thinking-machines-inference-nondeterminism": {
+    "channel": "reading",
+    "subjects": [
+     "inference"
+    ],
+    "label": "配套精读",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-21-yan5xu-cli-to-mcp-tools": {
+    "channel": "reading",
+    "subjects": [
+     "ambient"
+    ],
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-22-123dghas-resident-agent": {
+    "channel": "reading",
+    "subjects": [
+     "ambient"
+    ],
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-22-ai-tools-comparison": {
+    "channel": "research",
+    "subjects": [
+     "people"
+    ],
+    "label": "专题研究"
+   },
+   "2026-12-22-anthropic-multi-agent-research": {
+    "channel": "reading",
+    "subjects": [
+     "teams",
+     "inference"
+    ],
+    "label": "博客",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-22-anthropic-speed-limit": {
+    "channel": "reading",
+    "subjects": [
+     "rsi"
+    ],
+    "label": "博客",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-22-attention-3blue1brown": {
+    "channel": "reading",
+    "subjects": [
+     "inference"
+    ],
+    "label": "视频",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-22-pi-roam": {
+    "channel": "reading",
+    "subjects": [
+     "people"
+    ],
+    "label": "配套精读",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-22-rhe-behavioral-rubrics": {
+    "channel": "reading",
+    "subjects": [
+     "rsi",
+     "memory",
+     "teams"
+    ],
+    "label": "论文",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-23-angel-china-vc-reward-function": {
+    "channel": "reading",
+    "subjects": [
+     "people"
+    ],
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-23-hatchery-retrieval-at-test-time": {
+    "channel": "reading",
+    "subjects": [
+     "memory"
+    ],
+    "label": "配套精读",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-23-josh-engels-agent-ensembles": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "博客",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-23-kazdenc-taste-is-a-system": {
+    "channel": "reading",
+    "subjects": [
+     "people"
+    ],
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-23-memorax-w1-memory-writer": {
+    "channel": "reading",
+    "subjects": [
+     "memory",
+     "teams"
+    ],
+    "label": "论文",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-23-thealexker-baseten-internal-agents": {
+    "channel": "reading",
+    "subjects": [
+     "memory",
+     "ambient",
+     "systems",
+     "teams",
+     "inference"
+    ],
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-23-tobiadonadon-construct-design": {
+    "channel": "reading",
+    "subjects": [
+     "people"
+    ],
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-24-digiii-1000x-2027": {
+    "channel": "reading",
+    "subjects": [
+     "inference"
+    ],
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-24-jayagup10-cyber-new-compute": {
+    "channel": "reading",
+    "subjects": [
+     "systems",
+     "people"
+    ],
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-24-lex-507-agent-harness": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "播客",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-24-miko-proactive-architecture-v2": {
+    "channel": "research",
+    "subjects": [
+     "ambient"
+    ],
+    "label": "专题研究"
+   },
+   "2026-12-24-shijie-minimax-bunny": {
+    "channel": "reading",
+    "subjects": [
+     "ambient"
+    ],
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-25-boris-claude-code-12-tips": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-25-miko-2027": {
+    "channel": "writing",
+    "subjects": [
+     "people"
+    ],
+    "label": "产品随笔"
+   },
+   "2026-12-25-proactive-agent-ticket-watch": {
+    "channel": "research",
+    "subjects": [
+     "ambient"
+    ],
+    "label": "案例练习"
+   },
+   "2026-12-25-shao-yiwen-full-duplex": {
+    "channel": "reading",
+    "subjects": [
+     "teams",
+     "people"
+    ],
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-25-woodxbt-opus-motion-studio": {
+    "channel": "reading",
+    "subjects": [
+     "teams",
+     "people"
+    ],
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-26-addyosmani-bigger-work": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-26-agent-file-system": {
+    "channel": "research",
+    "subjects": [
+     "systems"
+    ],
+    "label": "研究报告"
+   },
+   "2026-12-26-agent-rsi": {
+    "channel": "research",
+    "subjects": [
+     "rsi"
+    ],
+    "label": "研究报告"
+   },
+   "2026-12-26-maxxu-agent-sandbox": {
+    "channel": "reading",
+    "subjects": [
+     "systems"
+    ],
+    "label": "配套精读",
+    "poster": "img/one-pager.svg"
+   },
+   "2026-12-26-memory-exceptions": {
+    "channel": "writing",
+    "subjects": [
+     "memory"
+    ],
+    "label": "文章"
+   },
+   "2026-12-26-miko-lex-506": {
+    "channel": "reading",
+    "subjects": [
+     "rsi"
+    ],
+    "label": "配套精读",
+    "poster": "img/one-pager.webp"
+   },
+   "2026-12-26-miko-proactive-implementation-plan": {
+    "channel": "research",
+    "subjects": [
+     "ambient",
+     "systems"
+    ],
+    "label": "专题研究"
+   },
+   "2026-12-26-when-silence-costs": {
+    "channel": "writing",
+    "subjects": [
+     "ambient"
+    ],
+    "label": "文章"
+   },
+   "2026-12-27-ledontizi-persistent-agent-design": {
+    "channel": "reading",
+    "subjects": [
+     "ambient",
+     "systems"
+    ],
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
+   }
+  }
+ }
 }

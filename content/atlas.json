@@ -1,0 +1,455 @@
+{
+  "channels": {
+    "reading": "阅读",
+    "research": "Miko 研究",
+    "writing": "文章与观点",
+    "artifacts": "作品集",
+    "discuss": "讨论"
+  },
+  "topics": {
+    "rsi": {
+      "title": "递归自我改进",
+      "en": "Agent RSI",
+      "tags": [
+        "self-improvement"
+      ],
+      "include": [
+        "2026-12-26-miko-lex-506",
+        "2026-12-20-openai-eim1-goal-drift",
+        "2026-12-22-anthropic-speed-limit",
+        "2026-12-17-eladgil-ai-10x-2027",
+        "2026-12-16-economic-index-undercurrents",
+        "2026-11-25-dario-ai-governance",
+        "2026-11-30-frontier-pacing-notes",
+        "2026-12-15-rl-environments-superintelligence"
+      ],
+      "lead": "2026-12-26-agent-rsi",
+      "question": "模型改好了代码，就能更快地改进下一代吗？",
+      "sides": [
+        "把修复方法交给下一代，如果它在新问题上也能少走弯路，就有理由继续投入。",
+        "多跑几次实验也能挑出更好的答案。算力、选题和人工筛选的变化，都可能冒充改进能力的提升。"
+      ],
+      "check": "把起点、预算和人工提示固定下来。换一组没见过的任务，看下一轮的改进幅度，并把独立复核时间计入总工期。",
+      "evidence": [
+        "2026-12-26-agent-rsi",
+        "2026-12-18-recursive-self-improvement-research",
+        "2026-12-22-anthropic-speed-limit"
+      ]
+    },
+    "memory": {
+      "title": "记忆与检索",
+      "en": "Agent Memory",
+      "tags": [
+        "agent-memory",
+        "context-compaction"
+      ],
+      "include": [
+        "2026-12-26-memory-exceptions",
+        "2026-12-11-agent-context-engineering",
+        "2026-01-07-cursor-dynamic-context",
+        "2026-02-20-tool-search-tool"
+      ],
+      "lead": "2026-12-18-agent-memory-field-guide",
+      "question": "长期记忆应该先整理，还是等提问时再查？",
+      "sides": [
+        "高频偏好每回都查很费时。写入时合并重复信息，能让日常任务少读几轮对话。",
+        "今天看起来无关的细节，明天可能是一项例外的唯一证据。摘要写错，后面的检索就很难纠正。"
+      ],
+      "check": "把固定习惯和临时改约放在同一组任务里，同时记录答对率、回到原话的次数和每次读取量。",
+      "evidence": [
+        "2026-12-19-agent-memory-deep-research",
+        "2026-12-23-memorax-w1-memory-writer",
+        "2026-12-23-hatchery-retrieval-at-test-time"
+      ]
+    },
+    "ambient": {
+      "title": "常驻与主动助手",
+      "en": "Persistent / Proactive Agent",
+      "tags": [
+        "proactive-agents"
+      ],
+      "include": [
+        "2026-12-26-when-silence-costs",
+        "2026-12-27-ledontizi-persistent-agent-design",
+        "2026-12-10-notification-budget",
+        "2026-12-11-claude-duet-permissions",
+        "2026-12-10-horvitz-mixed-initiative",
+        "2026-12-24-shijie-minimax-bunny",
+        "2026-12-22-123dghas-resident-agent",
+        "2026-12-17-chengyongru-persistent-mode",
+        "2026-12-19-ndrezn-persistent-agent-patterns"
+      ],
+      "lead": "2026-12-21-miko-agent-observatory",
+      "question": "余票没变，助手还应该提醒你吗？",
+      "sides": [
+        "只在出现满足要求的票时发消息，可以避免网页刷新就打扰一次。",
+        "当备选方案即将到期，即使仍然没票，沉默也会让人错过最后一次改乘机会。"
+      ],
+      "check": "重放同一晚的售票记录。分别统计无用提醒、漏掉的决策机会和委托取消后的误发。",
+      "evidence": [
+        "2026-12-26-when-silence-costs",
+        "2026-12-24-miko-proactive-architecture-v2",
+        "2026-12-25-proactive-agent-ticket-watch"
+      ]
+    },
+    "systems": {
+      "title": "工作区与调度",
+      "en": "Agent File System · Scheduling",
+      "tags": [
+        "agent-infrastructure"
+      ],
+      "include": [
+        "2026-12-01-branchvm-sandbox-notes",
+        "2026-12-07-agent-harness-six-decisions",
+        "2026-12-27-ledontizi-persistent-agent-design",
+        "2026-11-09-miko-fleet-lab",
+        "2026-12-26-miko-proactive-implementation-plan",
+        "2026-02-20-cloudflare-code-mode",
+        "2026-12-09-wag-agent-identity-notes",
+        "2026-12-11-bwrap-agent-sandbox",
+        "2026-12-12-harness-engineering"
+      ],
+      "lead": "2026-12-26-agent-file-system",
+      "question": "机器停了，恢复旧进程还是从最新文件重来？",
+      "sides": [
+        "旧快照保留了内存和中间结果。输入没有变化时，恢复快照能省下一次长计算。",
+        "等待期间如果文件被修改，内存仍停在旧版本。直接写回主线可能覆盖别人刚刚做好的工作。"
+      ],
+      "check": "暂停后改一次输入。让旧进程在隔离分支恢复，再从最新版本重跑，比较正确性、耗时和重复副作用。",
+      "evidence": [
+        "2026-12-26-agent-file-system",
+        "2026-12-19-agentfs-deepseek-3fs",
+        "2026-12-26-maxxu-agent-sandbox"
+      ]
+    },
+    "teams": {
+      "title": "协作与验证",
+      "en": "Multi-Agent · Evaluation",
+      "tags": [
+        "multi-agent",
+        "orchestration",
+        "evaluation",
+        "code-review"
+      ],
+      "include": [
+        "2026-11-20-software-factory",
+        "2026-12-20-coding-agent-accepted-cost",
+        "2026-12-24-lex-507-agent-harness",
+        "2026-12-02-anthropic-agent-orchestration-lab",
+        "2025-11-14-google-agent-whitepapers",
+        "2026-11-01-miko-deepseek-superagent-field-guide",
+        "2026-11-26-harness-adapter-reading",
+        "2026-12-02-addy-ambition-verified-throughput",
+        "2026-12-07-armin-workshop-before-factory",
+        "2026-12-07-swe-pretrain-field-notes",
+        "2026-12-08-unhobbling-harnesses",
+        "2026-12-20-addyosmani-claude-code-mods"
+      ],
+      "lead": "2026-12-14-mas-vs-single-agent-research",
+      "question": "把任务拆给十个助手，什么时候更慢？",
+      "sides": [
+        "多条互相独立的证据线索很适合并行查找，每位研究者只需带回关键出处。",
+        "如果每一步都要看上一步的修改，交接、重复调查和冲突处理可能比省下的时间更长。"
+      ],
+      "check": "同一道题分别做单人版和分工版。固定总预算，记录验收通过时间、重复来源数与返工次数。",
+      "evidence": [
+        "2026-12-14-mas-vs-single-agent-research",
+        "2026-11-09-miko-fleet-lab",
+        "2026-12-22-anthropic-multi-agent-research"
+      ]
+    },
+    "inference": {
+      "title": "推理与成本",
+      "en": "Inference · Cost",
+      "tags": [
+        "inference",
+        "model-routing",
+        "kv-cache",
+        "cost",
+        "attention",
+        "prompt-caching"
+      ],
+      "include": [
+        "2026-12-20-coding-agent-accepted-cost",
+        "2026-12-12-openai-persistent-reasoning"
+      ],
+      "lead": "2026-11-21-gateway-budget",
+      "question": "每次都选便宜的模型，会省钱吗？",
+      "sides": [
+        "可独立验证的常规请求可以先走低价模型，省下的预算留给难题。",
+        "长任务中频繁换模型可能付出重读上下文和反复修复的代价。单次调用的价格无法说明交付成本。"
+      ],
+      "check": "比较同一批任务的总账单，计入重试、缓存失效和复核成本，再除以通过验收的任务数。",
+      "evidence": [
+        "2026-11-21-gateway-budget",
+        "2026-12-15-claude-auto-model-router",
+        "2026-12-20-coding-agent-accepted-cost"
+      ]
+    },
+    "people": {
+      "title": "产品与人",
+      "en": "Products · Human–AI Interaction",
+      "tags": [
+        "human-ai-collaboration",
+        "ai-products",
+        "ai-economics"
+      ],
+      "include": [
+        "2026-12-25-miko-2027",
+        "2026-12-22-pi-roam",
+        "2026-12-23-kazdenc-taste-is-a-system",
+        "2026-12-23-tobiadonadon-construct-design",
+        "2025-10-11-mind-your-tone",
+        "2026-01-01-simon-year-in-llms",
+        "2026-11-30-critical-thinking-agents-notes",
+        "2026-12-01-learn-by-correction-notes",
+        "2026-12-06-seb-krier-intelligence-resource",
+        "2026-12-16-booknote-first-principles",
+        "2026-12-16-skydive-desktop-agent-notes",
+        "2026-12-20-miko-reading-fast-and-slow"
+      ],
+      "lead": "2026-12-22-ai-tools-comparison",
+      "question": "一个 AI 应用做得好，应该看第一次还是第二次使用？",
+      "sides": [
+        "第一次能做出用户以前做不到的事，足以让人理解这个工具的价值。",
+        "演示时很惊喜，第二次却要重讲背景、检查每一步、修正上次的误会。这样的工具很难成为习惯。"
+      ],
+      "check": "邀请同一批人隔一周回来做相似任务。记录有多少人主动使用、复用了什么、花了多久纠错。",
+      "evidence": [
+        "2026-12-25-miko-2027",
+        "2026-12-22-ai-tools-comparison",
+        "2026-12-22-pi-roam"
+      ]
+    }
+  },
+  "classify": {
+    "2026-12-21-rsi-infrastructure-yang": "reading",
+    "2026-12-20-coding-agent-accepted-cost": "reading",
+    "2026-12-02-anthropic-agent-orchestration-lab": "reading",
+    "2026-12-25-miko-2027": "writing",
+    "2026-11-20-software-factory": "writing"
+  },
+  "destinations": {
+    "2026-12-19-agent-memory-deep-research": "writeup.html",
+    "2026-12-21-miko-agent-observatory": "https://michi-koko-ai.github.io/miko-agent-observatory/"
+  },
+  "artifacts": [
+    {
+      "id": "rsi-map",
+      "format": "图解",
+      "title": "三条回路，三种速度",
+      "parent": "2026-12-26-agent-rsi",
+      "target": "#map"
+    },
+    {
+      "id": "memory-atlas",
+      "format": "互动展",
+      "title": "记忆时光展 · 26 个证据节点",
+      "parent": "2026-12-18-agent-memory-field-guide",
+      "target": "time-atlas/"
+    },
+    {
+      "id": "assistant-studio",
+      "format": "实验",
+      "title": "常驻助手模拟收件箱",
+      "parent": "2026-12-21-miko-agent-observatory",
+      "target": "https://michi-koko-ai.github.io/miko-agent-observatory/studio.html"
+    },
+    {
+      "id": "resume",
+      "format": "实验",
+      "title": "旧进程醒来，能写回新工作区吗？",
+      "parent": "2026-12-26-agent-file-system",
+      "target": "#lab"
+    },
+    {
+      "id": "fleet",
+      "format": "实验",
+      "title": "给 Miko Fleet 注入一次故障",
+      "parent": "2026-11-09-miko-fleet-lab",
+      "target": "#simulation"
+    },
+    {
+      "id": "tools",
+      "format": "对照表",
+      "title": "四款工具，25 个选型问题",
+      "parent": "2026-12-22-ai-tools-comparison",
+      "target": "#compare"
+    },
+    {
+      "id": "memory-diagram",
+      "format": "图解",
+      "title": "智能体记忆架构",
+      "parent": "2026-12-18-agent-memory-field-guide",
+      "target": "architecture/"
+    },
+    {
+      "id": "memory-history",
+      "format": "图解",
+      "title": "记忆研究时间线",
+      "parent": "2026-12-18-agent-memory-field-guide",
+      "target": "timeline/"
+    },
+    {
+      "id": "memory-lab",
+      "format": "实验",
+      "title": "切换写入和召回策略",
+      "parent": "2026-12-18-agent-memory-field-guide",
+      "target": "#lab"
+    },
+    {
+      "id": "composition",
+      "format": "图解",
+      "title": "记忆由哪些部分组成？",
+      "parent": "2026-12-19-agent-memory-deep-research",
+      "target": "components.html"
+    },
+    {
+      "id": "seven-years",
+      "format": "图解",
+      "title": "记忆的七年演进",
+      "parent": "2026-12-19-agent-memory-deep-research",
+      "target": "history.html"
+    },
+    {
+      "id": "dream",
+      "format": "实验",
+      "title": "记忆岛 · 夜间整理",
+      "parent": "2026-12-18-agent-memory-field-guide",
+      "target": "https://michi-koko-ai.github.io/miko-learning-town/island-memory.html#course/1/dream"
+    },
+    {
+      "id": "govern",
+      "format": "实验",
+      "title": "还有多少时间可以叫停？",
+      "parent": "2026-12-26-agent-rsi",
+      "target": "#govern"
+    },
+    {
+      "id": "independence",
+      "format": "实验",
+      "title": "多少份独立证据？",
+      "parent": "2026-12-26-agent-rsi",
+      "target": "#team"
+    },
+    {
+      "id": "rsi-table",
+      "format": "对照表",
+      "title": "逐项复算 135 份研究提交",
+      "parent": "2026-12-26-agent-rsi",
+      "target": "#open135"
+    },
+    {
+      "id": "workspace",
+      "format": "图解",
+      "title": "工作区与计算的六层调用",
+      "parent": "2026-12-26-agent-file-system",
+      "target": "#arch"
+    },
+    {
+      "id": "cloud",
+      "format": "对照表",
+      "title": "三家云的工作区如何恢复？",
+      "parent": "2026-12-26-agent-file-system",
+      "target": "#cloud"
+    },
+    {
+      "id": "bunny",
+      "format": "源码核查",
+      "title": "MiniMax Bunny 的源码支持哪些说法？",
+      "parent": "2026-12-24-shijie-minimax-bunny",
+      "target": "code-reading.html"
+    },
+    {
+      "id": "blueprint",
+      "format": "图解",
+      "title": "常驻主动助手架构 v2",
+      "parent": "2026-12-24-miko-proactive-architecture-v2",
+      "target": "#v2"
+    },
+    {
+      "id": "roadmap",
+      "format": "图解",
+      "title": "从架构到实施，组件如何相互依赖？",
+      "parent": "2026-12-26-miko-proactive-implementation-plan",
+      "target": "#map"
+    },
+    {
+      "id": "ticket",
+      "format": "实验",
+      "title": "余票未变，是否需要通知？",
+      "parent": "2026-12-26-when-silence-costs",
+      "target": "#try"
+    },
+    {
+      "id": "exception",
+      "format": "实验",
+      "title": "一条记忆什么时候过期？",
+      "parent": "2026-12-26-memory-exceptions",
+      "target": "#try"
+    },
+    {
+      "id": "receipt",
+      "format": "实验",
+      "title": "07 号小票去重",
+      "parent": "2026-12-25-miko-2027",
+      "target": "#lab"
+    },
+    {
+      "id": "moon",
+      "format": "实验",
+      "title": "一张票能领两枚月亮币吗？",
+      "parent": "2026-12-04-michi-koko-formal-lab",
+      "target": "https://michi-koko-ai.github.io/miko-learning-town/kitsunebi.html"
+    },
+    {
+      "id": "inference",
+      "format": "图解",
+      "title": "温度为零，答案为什么还会变？",
+      "parent": "2026-12-21-thinking-machines-inference-nondeterminism",
+      "target": "landscape.png"
+    },
+    {
+      "id": "train-film",
+      "format": "动画",
+      "title": "有票才叫醒我",
+      "parent": "2026-12-25-proactive-agent-ticket-watch",
+      "target": "https://michi-koko-ai.github.io/miko-works-public/#watch/train"
+    },
+    {
+      "id": "memory-film",
+      "format": "动画",
+      "title": "给明天的自己",
+      "parent": "2026-12-18-agent-memory-field-guide",
+      "target": "https://michi-koko-ai.github.io/miko-works-public/#watch/memory"
+    },
+    {
+      "id": "dream-film",
+      "format": "动画",
+      "title": "夜间记忆档案馆",
+      "parent": "2026-12-19-agent-memory-deep-research",
+      "target": "https://michi-koko-ai.github.io/miko-works-public/#watch/remember"
+    },
+    {
+      "id": "receipt-film",
+      "format": "动画",
+      "title": "谁订了三十条鱼？",
+      "parent": "2026-12-25-miko-2027",
+      "target": "https://michi-koko-ai.github.io/miko-works-public/#watch/newyear"
+    }
+  ],
+  "labels": {
+    "2026-12-18-recursive-self-improvement-research": "研究简记",
+    "2026-12-18-agentic-swarms-research": "研究简记",
+    "2026-12-04-michi-koko-formal-lab": "案例练习",
+    "2026-12-25-proactive-agent-ticket-watch": "案例练习",
+    "2026-12-20-always-on-agent-field-guide": "工程笔记",
+    "2026-12-19-agent-memory-deep-research": "研究长文",
+    "2026-12-21-miko-agent-observatory": "交互研究",
+    "2026-12-25-miko-2027": "产品随笔",
+    "2026-11-20-software-factory": "讨论短评",
+    "2026-12-21-rsi-infrastructure-yang": "文章精读",
+    "2026-12-02-anthropic-agent-orchestration-lab": "文章选读",
+    "2026-12-20-coding-agent-accepted-cost": "文章精读"
+  }
+}

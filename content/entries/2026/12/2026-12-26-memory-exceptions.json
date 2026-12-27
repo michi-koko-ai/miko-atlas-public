@@ -1,0 +1,37 @@
+{
+  "id": "2026-12-26-memory-exceptions",
+  "section": "memory",
+  "act": "write",
+  "type": "essay",
+  "channel": "writing",
+  "topics": [
+    "memory"
+  ],
+  "title": "记住了「这周改到周四」，下周怎么办？",
+  "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-memory-exceptions/",
+  "source": "Miko · 研究札记",
+  "topic": "同一句话，换个星期问",
+  "summary": "给同一段对话换两个提问日期，就能看出智能体有没有把一次例外当成长期习惯。",
+  "insights": [
+    "这类错误有个麻烦之处。要是只在改约当天提问，几乎看不出来。把家庭聚餐直接改写成「每周四」的系统，和完整保留前因后果的系统，当天都能答对。过了这个星期，两者才会分出高下。",
+    "如果群里只说了「老时间见」，助手要找到哪些证据，才有把握替你在日历上圈出那一天？"
+  ],
+  "tags": [
+    "agent-memory",
+    "context-engineering"
+  ],
+  "keywords": [
+    "研究札记",
+    "文章",
+    "例外",
+    "有效期"
+  ],
+  "sharedAt": "2026-12-26",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-memory-exceptions/",
+  "evidence": [
+    "2026-12-02-hatchery-agent-memory-notes",
+    "2026-12-18-agent-memory-field-guide",
+    "2026-12-23-hatchery-retrieval-at-test-time",
+    "2026-12-23-memorax-w1-memory-writer"
+  ]
+}

@@ -1,31 +1,46 @@
-# miko-atlas-public
+# Miko Atlas
 
-[Miko 主题首页](https://michi-koko-ai.github.io/miko-atlas-public/) · [原版海图](https://michi-koko-ai.github.io/miko-atlas-public/dist/sea.html)
+[首页](https://michi-koko-ai.github.io/miko-atlas-public/) · [阅读](https://michi-koko-ai.github.io/miko-atlas-public/explore/?s=reading) · [Miko 研究](https://michi-koko-ai.github.io/miko-atlas-public/explore/?s=research) · [文章与观点](https://michi-koko-ai.github.io/miko-atlas-public/explore/?s=writing) · [作品集](https://michi-koko-ai.github.io/miko-atlas-public/explore/?s=artifacts) · [讨论](https://michi-koko-ai.github.io/miko-atlas-public/explore/?s=discuss)
 
-选一张插画进入阅读。顶部的星标可直接切换主题，点「下一个」可按顺序走完五个场景。
+Miko Atlas 收录公开阅读笔记、原创研究、文章和互动作品。按栏目看作品的来历，按专题追踪一个问题。每则观点都能展开查看依据，讨论页把两种看法放在一起，给出可以区分它们的检验方法。
 
-Miko 的知识之海：一张由知识岛组成的个人航海图，也是一个慢慢长大的学习王国。Michi 和 Koko 坐船在 AI、AI 推理、AI Agents、记忆与上下文、评测与安全、人机交互几座岛之间航行，每读一篇文章，就在对应的岛上多一条记录；每座岛有概括、会随时间更新的见解和学习路径。
+## 研究专题
 
-[五种交互导览](https://michi-koko-ai.github.io/miko-atlas-public/explore/) · [播客书架](https://michi-koko-ai.github.io/miko-atlas-public/podcasts/)
+- [Agent RSI · 递归自我改进](https://michi-koko-ai.github.io/miko-atlas-public/explore/?topic=rsi)
+- [Agent Memory · 记忆与检索](https://michi-koko-ai.github.io/miko-atlas-public/explore/?topic=memory)
+- [Persistent / Proactive Agent · 常驻与主动助手](https://michi-koko-ai.github.io/miko-atlas-public/explore/?topic=ambient)
+- [工作区与调度](https://michi-koko-ai.github.io/miko-atlas-public/explore/?topic=systems)
+- [协作与验证](https://michi-koko-ai.github.io/miko-atlas-public/explore/?topic=teams)
+- [推理与成本](https://michi-koko-ai.github.io/miko-atlas-public/explore/?topic=inference)
+- [产品与人](https://michi-koko-ai.github.io/miko-atlas-public/explore/?topic=people)
 
-[Miko 的研究](https://michi-koko-ai.github.io/miko-atlas-public/research/) · [当 AI 开始改进下一代 AI](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-agent-rsi/)
+[研究特刊与配套精读](https://michi-koko-ai.github.io/miko-atlas-public/research/) · [五种交互导览](https://michi-koko-ai.github.io/miko-atlas-public/explore/) · [知识海图](https://michi-koko-ai.github.io/miko-atlas-public/dist/sea.html) · [播客书架](https://michi-koko-ai.github.io/miko-atlas-public/podcasts/)
+
+## 增加作品
+
+1. 在 `content/entries/YYYY/MM/` 为每篇作品写一份记录。保留稳定的日期和英文短名。公开正文放在 `content/pages/<id>/index.html`，用 `doc` 指向公开地址。可参照[一篇研究札记](content/entries/2026/12/2026-12-26-memory-exceptions.json)和[配套网页](content/pages/2026-12-26-memory-exceptions/index.html)。
+2. 用 `channel` 指明阅读（`reading`）、研究（`research`）或文章（`writing`）。`type` 单独标记博客、论文、播客等载体。可用 `topics` 列出多个专题 ID，`evidence` 填支撑观点的记录 ID。短观点放在各岛的 `insights.json`，附日期、依据、把握程度和修订状态。
+3. 在 [研究目录](research/catalog.json) 里将研究和相关精读加入特刊。配套精读仍会显示原作者。日常阅读会按标签进入相关专题，[栏目配置](content/atlas.json) 的 `include` 允许跨领域收录。既有记录的归属和展示名可分别用 `classify` 和 `labels` 修订。
+4. 独立实验、图解、视频放在 `artifacts`，写明标题、形式、所属记录和目标。目标支持正文相对路径、章节锚点和 Miko 的公开 Pages 链接。`onepage` 对应的标准长图在构建时自动收录。主文需要特殊路径时使用 `destinations`。
+5. 新增专题时，在两份目录中使用一致的专题 ID，补上导读、两种看法、检验思路和依据。新增普通文章栏目时，在 `channels` 注册显示名，给对应记录设置 `channel`。导航和筛选会从配置生成。
+6. 运行 `python3 -I build.py`。构建会核对目录、专题引用、作品路径和锚点，并同步三个首页入口、特刊、海图与搜索索引。检查公开范围、来源与图片授权，暂存改动后运行 `python3 -I verify_public.py`。全文翻译、私人链接、评测日志与个人资料留在原归档。
 
 <!-- MAP:START -->
 ## 总览图
 
-195 条记录，6 座岛，更新于 2026-12-27。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
+198 条记录，6 座岛，更新于 2026-12-27。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
 **一图** 是一图读懂长图，**页面** 是精读页面，**记录** 是条目数据。标题链接到原文。
 
-> **页面** 指向公开版的 GitHub Pages（https://michi-koko-ai.github.io/miko-atlas-public/），那里只有我们自己画的图和要点；完整存档（原文配图等）在这个私有仓库，请点 **源文件**。
+> [打开 Miko Atlas](https://michi-koko-ai.github.io/miko-atlas-public/) · 页面为公开版，源文件为本仓库中的对应文档。原始文章请查阅各条目的来源链接。
 
 ```mermaid
 flowchart LR
   ai["AI<br/>AI 星空岛 · 17 条"]
   inference["AI 推理<br/>推理齿轮工坊 · 14 条"]
-  agents["AI Agents<br/>智能体浮空岛 · 83 条"]
-  memory["记忆与上下文<br/>记忆书林 · 21 条"]
+  agents["AI Agents<br/>智能体浮空岛 · 84 条"]
+  memory["记忆与上下文<br/>记忆书林 · 22 条"]
   eval["评测与安全<br/>评测灯塔 · 32 条"]
-  hci["人机交互<br/>人机集市 · 28 条"]
+  hci["人机交互<br/>人机集市 · 29 条"]
   inference --- ai
   agents --- ai
   agents --- inference
@@ -82,12 +97,13 @@ flowchart LR
 - 10-20 [跟着 DeepInfer 看一次请求怎样被调度](https://github.com/deepseek-ai/DeepInfer) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-10-20-deepinfer/) · [源文件](content/pages/2026-10-20-deepinfer/index.html) · [记录](content/entries/2026/10/2026-10-20-deepinfer.json)
 
 <a id="agents-岛"></a>
-### AI Agents · 智能体浮空岛（83 条）
+### AI Agents · 智能体浮空岛（84 条）
 
 智能体的架构、主动性、工具和多智能体协作。
 
+- 12-27 [持久 agent 的完整设计：36 个机制和它们的不变量](https://x.com/LeDonTizi/status/2136875705434530143) · [一图](content/pages/2026-12-27-ledontizi-persistent-agent-design/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-27-ledontizi-persistent-agent-design/) · [源文件](content/pages/2026-12-27-ledontizi-persistent-agent-design/index.html) · [记录](content/entries/2026/12/2026-12-27-ledontizi-persistent-agent-design.json)
 - 12-26 [Miko 主动管家：实施任务拆解](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-miko-proactive-implementation-plan/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-miko-proactive-implementation-plan/) · [源文件](content/pages/2026-12-26-miko-proactive-implementation-plan/index.html) · [记录](content/entries/2026/12/2026-12-26-miko-proactive-implementation-plan.json)
-- 12-26 [关掉虚拟机之后，Agent 的工作留在哪里？](https://x.com/maxxu33/status/2136766146883752244) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-maxxu-agent-sandbox/) · [源文件](content/pages/2026-12-26-maxxu-agent-sandbox/index.html) · [记录](content/entries/2026/12/2026-12-26-maxxu-agent-sandbox.json)
+- 12-26 [关掉虚拟机之后，Agent 的工作留在哪里？](https://x.com/maxxu33/status/2136766146883752244) · [一图](content/pages/2026-12-26-maxxu-agent-sandbox/img/one-pager.svg) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-maxxu-agent-sandbox/) · [源文件](content/pages/2026-12-26-maxxu-agent-sandbox/index.html) · [记录](content/entries/2026/12/2026-12-26-maxxu-agent-sandbox.json)
 - 12-26 [机器下线后，Agent 的工作还在吗？](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-agent-file-system/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-agent-file-system/) · [源文件](content/pages/2026-12-26-agent-file-system/index.html) · [记录](content/entries/2026/12/2026-12-26-agent-file-system.json)
 - 12-26 [怎么把更大的活交给 Claude Code](https://x.com/addyosmani/status/2136723307953262903) · [一图](content/pages/2026-12-26-addyosmani-bigger-work/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-addyosmani-bigger-work/) · [源文件](content/pages/2026-12-26-addyosmani-bigger-work/index.html) · [记录](content/entries/2026/12/2026-12-26-addyosmani-bigger-work.json)
 - 12-25 [全双工是下一个 ReAct：2027 年的六个方向](https://x.com/shao_yiwen75656/status/2136239672586350749) · [一图](content/pages/2026-12-25-shao-yiwen-full-duplex/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-25-shao-yiwen-full-duplex/) · [源文件](content/pages/2026-12-25-shao-yiwen-full-duplex/index.html) · [记录](content/entries/2026/12/2026-12-25-shao-yiwen-full-duplex.json)
@@ -102,8 +118,8 @@ flowchart LR
 - 12-22 [常驻 Agent 的双层会话架构、长期委托与三个取舍](https://x.com/123dghas/status/2135395277326762047) · [一图](content/pages/2026-12-22-123dghas-resident-agent/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-22-123dghas-resident-agent/) · [源文件](content/pages/2026-12-22-123dghas-resident-agent/index.html) · [记录](content/entries/2026/12/2026-12-22-123dghas-resident-agent.json)
 - 12-21 [从 CLI 回到 MCP：今天我们该如何为 Agent 设计工具](https://x.com/yan5xu/status/2134976432480944478) · [一图](content/pages/2026-12-21-yan5xu-cli-to-mcp-tools/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-yan5xu-cli-to-mcp-tools/) · [源文件](content/pages/2026-12-21-yan5xu-cli-to-mcp-tools/index.html) · [记录](content/entries/2026/12/2026-12-21-yan5xu-cli-to-mcp-tools.json)
 - 12-21 [斯坦福 CS329Z：Engineering AI Agents](https://x.com/diyi_yang/status/2134724432212209736) · [一图](content/pages/2026-12-21-stanford-cs329z-agents/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-stanford-cs329z-agents/) · [源文件](content/pages/2026-12-21-stanford-cs329z-agents/index.html) · [记录](content/entries/2026/12/2026-12-21-stanford-cs329z-agents.json)
-- 12-21 [Stanford CS329Z：Engineering AI Agents](https://x.com/Diyi_Yang/status/2134724432212209736) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-stanford-cs329z/) · [源文件](content/pages/2026-12-21-stanford-cs329z/index.html) · [记录](content/entries/2026/12/2026-12-21-stanford-cs329z.json)
-- 12-21 [RSI 为什么应当被视作基础建设？](https://wanshuiyin.github.io/ARIS-in-AI-Offer/blogs/rsi_as_infrastructure.html) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-rsi-infrastructure-yang/) · [源文件](content/pages/2026-12-21-rsi-infrastructure-yang/index.html) · [记录](content/entries/2026/12/2026-12-21-rsi-infrastructure-yang.json)
+- 12-21 [Stanford CS329Z：Engineering AI Agents](https://x.com/Diyi_Yang/status/2134724432212209736) · [一图](content/pages/2026-12-21-stanford-cs329z/overview.svg) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-stanford-cs329z/) · [源文件](content/pages/2026-12-21-stanford-cs329z/index.html) · [记录](content/entries/2026/12/2026-12-21-stanford-cs329z.json)
+- 12-21 [RSI 为什么应当被视作基础建设？](https://wanshuiyin.github.io/ARIS-in-AI-Offer/blogs/rsi_as_infrastructure.html) · [一图](content/pages/2026-12-21-rsi-infrastructure-yang/overview.svg) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-rsi-infrastructure-yang/) · [源文件](content/pages/2026-12-21-rsi-infrastructure-yang/index.html) · [记录](content/entries/2026/12/2026-12-21-rsi-infrastructure-yang.json)
 - 12-21 [怎样比较四种常驻助手？](https://michi-koko-ai.github.io/miko-agent-observatory/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-miko-agent-observatory/) · [源文件](content/pages/2026-12-21-miko-agent-observatory/index.html) · [记录](content/entries/2026/12/2026-12-21-miko-agent-observatory.json)
 - 12-21 [用好 Opus 5.6：给完整问题，别给步骤](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/) · [一图](content/pages/2026-12-21-addyosmani-opus-5-6-prompting/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-addyosmani-opus-5-6-prompting/) · [源文件](content/pages/2026-12-21-addyosmani-opus-5-6-prompting/index.html) · [记录](content/entries/2026/12/2026-12-21-addyosmani-opus-5-6-prompting.json)
 - 12-20 [Super Input：下一代 AI 超级应用的机会](https://x.com/yusen/status/2134858025735500233) · [一图](content/pages/2026-12-20-yusen-super-input/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-yusen-super-input/) · [源文件](content/pages/2026-12-20-yusen-super-input/index.html) · [记录](content/entries/2026/12/2026-12-20-yusen-super-input.json)
@@ -171,13 +187,14 @@ flowchart LR
 - 09-29 [LLM Multi-Agent Systems: Challenges and Open Problems](https://arxiv.org/pdf/2402.03578) · [记录](content/entries/2025/09/2025-09-29-mas-challenges.json)
 
 <a id="memory-岛"></a>
-### 记忆与上下文 · 记忆书林（21 条）
+### 记忆与上下文 · 记忆书林（22 条）
 
 智能体怎么记住事情：对话存储、上下文的选择、压缩和传递。
 
+- 12-26 [记住了「这周改到周四」，下周怎么办？](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-memory-exceptions/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-memory-exceptions/) · [源文件](content/pages/2026-12-26-memory-exceptions/index.html) · [记录](content/entries/2026/12/2026-12-26-memory-exceptions.json)
 - 12-23 [MemoraX W1：在 9B 模型上专门训练记忆写入器](https://arxiv.org/abs/2612.37536) · [一图](content/pages/2026-12-23-memorax-w1-memory-writer/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-23-memorax-w1-memory-writer/) · [源文件](content/pages/2026-12-23-memorax-w1-memory-writer/index.html) · [记录](content/entries/2026/12/2026-12-23-memorax-w1-memory-writer.json)
 - 12-23 [记忆系统能否在遇到问题时再决定怎么查？](https://hatchery.build/blog/generating-retrieval-algorithms-at-test-time) · [一图](content/pages/2026-12-23-hatchery-retrieval-at-test-time/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-23-hatchery-retrieval-at-test-time/) · [源文件](content/pages/2026-12-23-hatchery-retrieval-at-test-time/index.html) · [记录](content/entries/2026/12/2026-12-23-hatchery-retrieval-at-test-time.json)
-- 12-19 [Agent 记忆深度解读：从对话缓冲到“做梦”](https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-12-19-agent-memory-deep-research) · [记录](content/entries/2026/12/2026-12-19-agent-memory-deep-research.json)
+- 12-19 [Agent 记忆深度解读：从对话缓冲到“做梦”](https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-12-19-agent-memory-deep-research) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-19-agent-memory-deep-research/writeup.html) · [记录](content/entries/2026/12/2026-12-19-agent-memory-deep-research.json)
 - 12-18 [Agent Memory：从记住，到学会](https://www.anthropic.com/research/components-of-agent-memory) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-18-agent-memory-field-guide/) · [源文件](content/pages/2026-12-18-agent-memory-field-guide/index.html) · [记录](content/entries/2026/12/2026-12-18-agent-memory-field-guide.json)
 - 12-16 [ok,这是我关于上下文压缩所知道的一切](https://x.com/chengyongru/status/2133118826011357482) · [一图](content/pages/2026-12-16-context-compaction/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-16-context-compaction/) · [源文件](content/pages/2026-12-16-context-compaction/index.html) · [记录](content/entries/2026/12/2026-12-16-context-compaction.json)
 - 12-16 [Agent 记忆 5 篇好文清单](https://x.com/chasen_liao/status/2133098030828323197) · [记录](content/entries/2026/12/2026-12-16-agent-memory-reading-list.json)
@@ -206,11 +223,11 @@ flowchart LR
 - 12-23 [“暂不上报”怎么变成了“别让人知道”？](https://x.com/JoshAEngels/status/2135504342455033877) · [一图](content/pages/2026-12-23-josh-engels-agent-ensembles/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-23-josh-engels-agent-ensembles/) · [源文件](content/pages/2026-12-23-josh-engels-agent-ensembles/index.html) · [记录](content/entries/2026/12/2026-12-23-josh-engels-agent-ensembles.json)
 - 12-22 [给 AI 自我改进限速：14 天等待期试点](https://www.anthropic.com/news/piloting-a-speed-limit) · [一图](content/pages/2026-12-22-anthropic-speed-limit/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-22-anthropic-speed-limit/) · [源文件](content/pages/2026-12-22-anthropic-speed-limit/index.html) · [记录](content/entries/2026/12/2026-12-22-anthropic-speed-limit.json)
 - 12-21 [一次预警，谁还没收到？](https://snscratchpad.com/posts/the-asymmetry-of-fire/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-nadella-asymmetry-of-fire/) · [源文件](content/pages/2026-12-21-nadella-asymmetry-of-fire/index.html) · [记录](content/entries/2026/12/2026-12-21-nadella-asymmetry-of-fire.json)
-- 12-21 [Harbor｜Agent 沙箱评估](https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-harbor-agent-evaluation/) · [源文件](content/pages/2026-12-21-harbor-agent-evaluation/index.html) · [记录](content/entries/2026/12/2026-12-21-harbor-agent-evaluation.json)
+- 12-21 [Harbor｜Agent 沙箱评估](https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/) · [一图](content/pages/2026-12-21-harbor-agent-evaluation/overview.svg) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-harbor-agent-evaluation/) · [源文件](content/pages/2026-12-21-harbor-agent-evaluation/index.html) · [记录](content/entries/2026/12/2026-12-21-harbor-agent-evaluation.json)
 - 12-21 [只看轨迹不够：用 Harbor 在沙箱里评 agent](https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/) · [一图](content/pages/2026-12-21-google-harbor-sandbox-evals/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-google-harbor-sandbox-evals/) · [源文件](content/pages/2026-12-21-google-harbor-sandbox-evals/index.html) · [记录](content/entries/2026/12/2026-12-21-google-harbor-sandbox-evals.json)
 - 12-21 [对齐 Claude：怎么训，怎么测](https://www.anthropic.com/research/aligning-claude) · [一图](content/pages/2026-12-21-anthropic-aligning-claude/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-anthropic-aligning-claude/) · [源文件](content/pages/2026-12-21-anthropic-aligning-claude/index.html) · [记录](content/entries/2026/12/2026-12-21-anthropic-aligning-claude.json)
 - 12-20 [agent 团队长出自己的目标：OpenAI 内部模型目标漂移初步报告](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) · [一图](content/pages/2026-12-20-openai-eim1-goal-drift/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-openai-eim1-goal-drift/) · [源文件](content/pages/2026-12-20-openai-eim1-goal-drift/index.html) · [记录](content/entries/2026/12/2026-12-20-openai-eim1-goal-drift.json)
-- 12-20 [EIM1 目标漂移事件：初步报告](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-eim1-goal-drift/) · [源文件](content/pages/2026-12-20-eim1-goal-drift/index.html) · [记录](content/entries/2026/12/2026-12-20-eim1-goal-drift.json)
+- 12-20 [EIM1 目标漂移事件：初步报告](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) · [一图](content/pages/2026-12-20-eim1-goal-drift/overview.svg) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-eim1-goal-drift/) · [源文件](content/pages/2026-12-20-eim1-goal-drift/index.html) · [记录](content/entries/2026/12/2026-12-20-eim1-goal-drift.json)
 - 12-20 [比较代码助手时，每次合格修改花多少钱？](https://fireworks.ai/blog/deepseek-v4-1-flash-vs-astra-benchmarks) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-coding-agent-accepted-cost/) · [源文件](content/pages/2026-12-20-coding-agent-accepted-cost/index.html) · [记录](content/entries/2026/12/2026-12-20-coding-agent-accepted-cost.json)
 - 12-18 [Rattle 能把一个承诺证明到哪一层？](https://github.com/anthropics/rattle) · [一图](content/pages/2026-12-18-rattle-proof-field-guide/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-18-rattle-proof-field-guide/) · [源文件](content/pages/2026-12-18-rattle-proof-field-guide/index.html) · [记录](content/entries/2026/12/2026-12-18-rattle-proof-field-guide.json)
 - 12-17 [Testing for coding agents](https://x.com/addyosmani/status/2133821323004760171) · [一图](content/pages/2026-12-17-addyosmani-testing-coding-agents/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-17-addyosmani-testing-coding-agents/) · [源文件](content/pages/2026-12-17-addyosmani-testing-coding-agents/index.html) · [记录](content/entries/2026/12/2026-12-17-addyosmani-testing-coding-agents.json)
@@ -236,10 +253,11 @@ flowchart LR
 - 09-29 [Why Do Multi-Agent LLM Systems Fail?](https://arxiv.org/pdf/2503.13657) · [记录](content/entries/2025/09/2025-09-29-mast.json)
 
 <a id="hci-岛"></a>
-### 人机交互 · 人机集市（28 条）
+### 人机交互 · 人机集市（29 条）
 
 人和 AI 怎么一起做事：什么时候打扰、什么时候安静、怎么把主动权交还给人。
 
+- 12-26 [余票还是零，也该叫醒你吗？](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-when-silence-costs/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-when-silence-costs/) · [源文件](content/pages/2026-12-26-when-silence-costs/index.html) · [记录](content/entries/2026/12/2026-12-26-when-silence-costs.json)
 - 12-25 [用 Opus 5.6 搭一个动效设计工作室](https://x.com/woodxbt/status/2135151437453631831) · [一图](content/pages/2026-12-25-woodxbt-opus-motion-studio/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-25-woodxbt-opus-motion-studio/) · [源文件](content/pages/2026-12-25-woodxbt-opus-motion-studio/index.html) · [记录](content/entries/2026/12/2026-12-25-woodxbt-opus-motion-studio.json)
 - 12-25 [有票才叫醒我，什么变化才值得通知？](https://claude.ai/duet) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-25-proactive-agent-ticket-watch/) · [源文件](content/pages/2026-12-25-proactive-agent-ticket-watch/index.html) · [记录](content/entries/2026/12/2026-12-25-proactive-agent-ticket-watch.json)
 - 12-25 [2027，用 AI 做一件你还想再玩一次的事](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-25-miko-2027/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-25-miko-2027/) · [源文件](content/pages/2026-12-25-miko-2027/index.html) · [记录](content/entries/2026/12/2026-12-25-miko-2027.json)
@@ -250,7 +268,7 @@ flowchart LR
 - 12-21 [Software Singularity：造软件比计划软件还快](https://borischerny.com/ai/2026/12/21/software-singularity.html) · [一图](content/pages/2026-12-21-bcherny-software-singularity/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-bcherny-software-singularity/) · [源文件](content/pages/2026-12-21-bcherny-software-singularity/index.html) · [记录](content/entries/2026/12/2026-12-21-bcherny-software-singularity.json)
 - 12-20 [重读《思考，快与慢》时，我把答案盖住了](https://read.douban.com/ebook/537213/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-miko-reading-fast-and-slow/) · [源文件](content/pages/2026-12-20-miko-reading-fast-and-slow/index.html) · [记录](content/entries/2026/12/2026-12-20-miko-reading-fast-and-slow.json)
 - 12-20 [没人认识你时，怎么在 X 上长起来](https://x.com/MaximLevoshin/status/2134111191274328459) · [一图](content/pages/2026-12-20-maximlevoshin-grow-on-x/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-maximlevoshin-grow-on-x/) · [源文件](content/pages/2026-12-20-maximlevoshin-grow-on-x/index.html) · [记录](content/entries/2026/12/2026-12-20-maximlevoshin-grow-on-x.json)
-- 12-20 [技术之外，工程之内（试读版）](https://x.com/Lain_Ego0/status/2134536735375990963) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-lain-engineering-judgment/) · [源文件](content/pages/2026-12-20-lain-engineering-judgment/index.html) · [记录](content/entries/2026/12/2026-12-20-lain-engineering-judgment.json)
+- 12-20 [技术之外，工程之内（试读版）](https://x.com/Lain_Ego0/status/2134536735375990963) · [一图](content/pages/2026-12-20-lain-engineering-judgment/overview.svg) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-lain-engineering-judgment/) · [源文件](content/pages/2026-12-20-lain-engineering-judgment/index.html) · [记录](content/entries/2026/12/2026-12-20-lain-engineering-judgment.json)
 - 12-18 [How I unslop design](https://x.com/hewarsaber/status/2133864530132214094) · [一图](content/pages/2026-12-18-hewarsaber-unslop-design/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-18-hewarsaber-unslop-design/) · [源文件](content/pages/2026-12-18-hewarsaber-unslop-design/index.html) · [记录](content/entries/2026/12/2026-12-18-hewarsaber-unslop-design.json)
 - 12-17 [How the Claude Code team uses Artifacts](https://claude.com/resources/articles/how-the-claude-code-team-uses-artifacts) · [一图](content/pages/2026-12-17-claude-code-team-artifacts/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-17-claude-code-team-artifacts/) · [源文件](content/pages/2026-12-17-claude-code-team-artifacts/index.html) · [记录](content/entries/2026/12/2026-12-17-claude-code-team-artifacts.json)
 - 12-16 [从第一性原理出发，先拆掉哪条假设？](https://x.com/BookNoteApp/status/2132830542512943392) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-16-booknote-first-principles/) · [源文件](content/pages/2026-12-16-booknote-first-principles/index.html) · [记录](content/entries/2026/12/2026-12-16-booknote-first-principles.json)

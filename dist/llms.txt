@@ -1,10 +1,10 @@
-# Miko
+# Miko Atlas
 
-> Snowan 的个人主页。和家里的两只猫 Michi、Koko 一起，把读过、学过、写过的东西慢慢攒成一片知识之海。
+> 跟着 Michi 和 Koko 探索 AI。沿着一个问题，读原文、查依据、看研究，再动手试一试。
 
-作者：Snowan
+作者：Miko
 更新于：2026-12-27
-条目总数：195
+条目总数：198
 
 ## 如何读取
 - 全部数据（JSON）：同目录 entries.json，或页面内 <script type="application/json" id="miko-data">
@@ -17,8 +17,14 @@
 - 标 [示例] 的条目是展示版式的样例，不是作者本人的分享
 - 主题（知识之海、极简科技）只改变外观，数据相同
 
-## 项目
-- 个人超级智能体（个人项目 · 进行中）：把不同工具里的记忆连成一张统一的图谱，在此之上试验数字分身与多智能体协作。
+## 研究专题
+- [递归自我改进](../explore/?topic=rsi) · 模型改好了代码，就能更快地改进下一代吗？
+- [记忆与检索](../explore/?topic=memory) · 长期记忆应该先整理，还是等提问时再查？
+- [常驻与主动助手](../explore/?topic=ambient) · 余票没变，助手还应该提醒你吗？
+- [工作区与调度](../explore/?topic=systems) · 机器停了，恢复旧进程还是从最新文件重来？
+- [协作与验证](../explore/?topic=teams) · 把任务拆给十个助手，什么时候更慢？
+- [推理与成本](../explore/?topic=inference) · 每次都选便宜的模型，会省钱吗？
+- [产品与人](../explore/?topic=people) · 一个 AI 应用做得好，应该看第一次还是第二次使用？
 
 ## 从这里开始（10 分钟导览）
 1. Google × Kaggle AI Agents Intensive：五篇智能体白皮书 — 智能体从入门到上线的全景，先读它 #entry-2025-11-14-google-agent-whitepapers
@@ -64,7 +70,7 @@
   - Persistent reasoning（OpenAI API 指南） #entry-2026-12-12-openai-persistent-reasoning
 
 ## 标签
-多智能体（multi-agent，28）、编程智能体（coding-agents，32）、主动式智能体（proactive-agents，24）、智能体架构（agent-architecture，19）、Harness（agent-harness，32）、Agent 基础设施（agent-infrastructure，13）、企业智能体（enterprise-agents，6）、MCP 与工具（mcp，5）、编排与长任务（orchestration，18）、可观测性（observability，10）、智能体记忆（agent-memory，30）、上下文工程（context-engineering，20）、上下文压缩（context-compaction，6）、自我改进（self-improvement，12）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，13）、模型路由（model-routing，5）、成本（cost，12）、评测（evaluation，43）、失败分析（failure-analysis，5）、安全与权限（security，16）、AI 安全与对齐（ai-safety，13）、RL 环境（rl-environments，6）、代码审查与验证（code-review，8）、人在回路（human-in-the-loop，19）、注意力与打扰（attention，11）、人与 AI 协作（human-ai-collaboration，20）、提示词（prompting，5）、大模型（llm，9）、AI 与经济（ai-economics，10）、学习路线与综述（learning-path，15）、AI 产品与发布（ai-products，12）、可复现（reproducibility，6）
+多智能体（multi-agent，28）、编程智能体（coding-agents，32）、主动式智能体（proactive-agents，26）、智能体架构（agent-architecture，20）、Harness（agent-harness，33）、Agent 基础设施（agent-infrastructure，13）、企业智能体（enterprise-agents，6）、MCP 与工具（mcp，5）、编排与长任务（orchestration，18）、可观测性（observability，10）、智能体记忆（agent-memory，32）、上下文工程（context-engineering，21）、上下文压缩（context-compaction，6）、自我改进（self-improvement，12）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，13）、模型路由（model-routing，5）、成本（cost，12）、评测（evaluation，44）、失败分析（failure-analysis，5）、安全与权限（security，17）、AI 安全与对齐（ai-safety，13）、RL 环境（rl-environments，6）、代码审查与验证（code-review，8）、人在回路（human-in-the-loop，20）、注意力与打扰（attention，11）、人与 AI 协作（human-ai-collaboration，20）、提示词（prompting，5）、大模型（llm，9）、AI 与经济（ai-economics，10）、学习路线与综述（learning-path，15）、AI 产品与发布（ai-products，12）、可复现（reproducibility，6）
 
 ## 总结
 - 日报 2026 年 12 月 24 日：能做，不等于能执行
@@ -213,6 +219,9 @@
 122. 2026-12-25 人机交互：2027，用 AI 做一件你还想再玩一次的事；有票才叫醒我，什么变化才值得通知？；用 Opus 5.6 搭一个动效设计工作室
 123. 2026-12-26 AI Agents：怎么把更大的活交给 Claude Code；机器下线后，Agent 的工作还在吗？；关掉虚拟机之后，Agent 的工作留在哪里？；Miko 主动管家：实施任务拆解
 124. 2026-12-26 AI：当 AI 开始改进下一代 AI；当 AI 开始研究下一代 AI，谁还能叫停？
+125. 2026-12-26 记忆与上下文：记住了「这周改到周四」，下周怎么办？
+126. 2026-12-26 人机交互：余票还是零，也该叫醒你吗？
+127. 2026-12-27 AI Agents：持久 agent 的完整设计：36 个机制和它们的不变量
 
 ## 岛屿与条目
 
@@ -344,6 +353,10 @@
 - 见解（试探，2026-12-25）：快慢两层的分工在语音场景也收敛了：前台全双工模型只管听和说，后台推理 agent 慢慢做事，两层只靠异步的类型化事件（派单、更新、取消、进度、结果）沟通；下一步是让后台也能反过来调前台的说话方式。这和常驻 agent 的双层会话是同一个形状，目前只有作者的综述，没有对照实验。
 - 见解（试探，2026-12-26）：多 agent 分几层不是关键，交接方式才是：Claude Code 的 agent teams 是两层常驻加一层临时、不能嵌套；Google 180 种配置的实验里，可并行的任务多 agent 明显更好，顺序依赖的反而更差；DeepSeek 的多层工单树只往上传产物指针。所以按项目分层可以，但原话要由代码直达每一层，往上只传指针和结构化状态，小事不走多层。
 - 见解（有把握，2026-12-26）：给 coding agent 交大活，关键从写好步骤转到准备好验证：让它自己能启动和测试应用、用测试钩子决定完没完、用另一个不带上下文的 agent 反驳结论，人只看最难撤销的改动和没核实的部分。Addy 三篇（测试、Opus 5.6 提示、交大活）是同一条线，数字都是作者的演示。
+- 见解（有把握，2026-12-27）：常驻 agent 的地基是持久执行：输入先落盘、启动即恢复、幂等的收件箱和发件箱、用 kill -9 加变异检验证明测试有效。Le Don 的 36 条清单和 Bunny、123dghas 是同一条线；新增的两点是检测交给代码、模型只在状态转变时叫醒，以及按 3/n 写在试验前的放行标准。Miko v2 的底座已实测达标，心跳和放行标准还没有。
+- [持久 agent 的完整设计：36 个机制和它们的不变量](https://x.com/LeDonTizi/status/2136875705434530143) — 作者把像 Claude Duet、Dots、Muse 这样的持久 agent 拆成 36 个机制、八块（进程外状态、状态一致性、跨会话上下文、持久执行、子 agent、权限与信任、自主性、无人值守），每个写它防的故障、怎么做、谁已在用和一句不变量；核心是「模型提议，harness 校验、提交、执行」。这是参考设计，作者不知道那三个产品内部怎么做，文中数字多为引用。（阅读 · X 帖子 · @LeDonTizi on X（Le Don，AI/ML 工程，2026-12-26；36 课免费课程的压缩版） · 分享于 2026-12-27） #entry-2026-12-27-ledontizi-persistent-agent-design
+  - 收获：五个故障假设：进程随时被杀、写入要磁盘确认、消息会重复或确认会丢、两个进程会并发、模型输出不可信；大多数机制来自数据库、操作系统和分布式系统；存储不等于记忆：不在那次运行的上下文里就没有影响，长期规则要有无条件读路径并用测试断言；四种记忆各有位置和加载规则；检测是确定性的，模型只在状态从真变假时被叫醒；截止后没有正向证据就算失败；预算用 24 小时滑动窗口；n 次零失败只把失败率上限压到约 3/n，换模型、提示词或工具就清零；崩溃测试要用变异证明坏实现会挂；Miko 对照（代码 + 云端实测）：36 条里 12 条已在代码、18 条部分、5 条没有（确定性心跳、游标、会话重建、缺证据、放行标准）；kill -9 四个点 0 丢 0 重，三个变异全被抓到
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-27-ledontizi-persistent-agent-design/
 - [Miko 主动管家：实施任务拆解](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-miko-proactive-implementation-plan/) — 按架构 v2（派单拓扑为 B+）把要实现的系统拆成 13 个组件、八张表、五个里程碑和 46 个任务，每个任务写清交付、怎么测、依赖和大小；对照 Miko OS v1 的现有代码，11 个已有、21 个在原模块上改、14 个新增，所以在 v1 上逐步迁移，不重建。（写作 · 笔记 · 我的研究 · 实施计划 · 分享于 2026-12-26） #entry-2026-12-26-miko-proactive-implementation-plan
   - 收获：在 v1 上迁移，不重建：v1 已有事件日志、项目 = 频道 + Planner、轻工具的 Chief、三个 harness、审批和预算；v2 主要补持久队列、原话管道、结构化回报、Outbox 和门禁；先竖着切一刀：M0 只有一个入口、一个 harness、一种机检，但每一步都落库、能重放；M1 就上项目层 B+，比 v2 路线图提前，因为 Discord 已是一个项目一个频道、一个任务一个线程；关键路径只有五个组件：底座、Inbox 与调度、Chief、项目层、验收；其余可以并行
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-miko-proactive-implementation-plan/
@@ -596,6 +609,9 @@
 - 见解（有把握，2026-12-20）：离线整理（dreaming）正在变成常驻 agent 的标配：白天只随手记，夜里把笔记合并进长期记忆，能改行为的改动（如技能改进）先写成提案等人审。
 - 见解（试探，2026-12-23）：记忆系统里「写」可以单独拆出来训练和评测：固定检索和答题，只比较写入器，就能看清写得多全和写得多短之间的取舍；MemoraX 报告压短一半只掉约 3 分，数字来自作者自测。
 - 见解（试探，2026-12-24）：长对话的质量不取决于压得多晚，而取决于压完能不能查回原话：提前到 0.6 窗口在后台换段几乎不掉分还更省，关掉原文检索才明显掉分；跨段必须保住的纠正和约束放进窗口外的账本，不放进摘要。数字来自 MiniMax 技术报告自测。
+- [记住了「这周改到周四」，下周怎么办？](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-memory-exceptions/) — 给同一段对话换两个提问日期，就能看出智能体有没有把一次例外当成长期习惯。（写作 · 文章 · Miko · 研究札记 · 分享于 2026-12-26） #entry-2026-12-26-memory-exceptions
+  - 收获：这类错误有个麻烦之处。要是只在改约当天提问，几乎看不出来。把家庭聚餐直接改写成「每周四」的系统，和完整保留前因后果的系统，当天都能答对。过了这个星期，两者才会分出高下。；如果群里只说了「老时间见」，助手要找到哪些证据，才有把握替你在日历上圈出那一天？
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-memory-exceptions/
 - [MemoraX W1：在 9B 模型上专门训练记忆写入器](https://arxiv.org/abs/2612.37536) — 作者认为记忆系统里「写什么、怎么写、写多长」是一项要专门训练的能力：在 Qwen3.5-9B 上先 SFT、再两段 RL（先求写好、再求写短），把检索、答题和评分全部冻结，只评写入器。作者报告 Efficient 版比 Quality 版少用 52.1% 的记忆 token，离线 QA 只降 3.13 分，私有基准总分 75.54 领先 EverMemOS 等；数字都是作者自测，私有基准由开发者自己出题。（阅读 · 论文 · arXiv 2612.37536 · MemoraX AI Team · 分享于 2026-12-23） #entry-2026-12-23-memorax-w1-memory-writer
   - 收获：一条记忆五个字段：类别、主体、关系、自足的事实句、指回原文的证据 id；只增不改，只写当前回合里的新信息，状态变了就追加一条，没东西值得记就输出空；两阶段 RL：Quality Writer 先把 QA 分推到最高、写得长，Efficient Writer 再加长度惩罚压短；是两套独立权重，不是一个模型的两种模式；奖励回路：同一片段采样多份记忆，冻结的答题模型只看记忆答题，评委按 rubric 打 0–1 分，加长度惩罚后用 GRPO 组内比较；把「写」单独拆出来当一个可训练、可单评的模型，下游全部冻结，才看得清写入质量和存储长度之间的取舍
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-23-memorax-w1-memory-writer/
@@ -771,6 +787,9 @@
 - 见解（试探，2026-12-17）：提示词语气会影响结果，但效果小、不稳定，不值得当成技巧。
 - 见解（试探，2026-12-23）：人和 agent 协作时，能交出去的品味只有说得出理由的那部分：把好例子、规则和检查写下来并带上为什么，交付后再把奏效的回写，过时的定期清掉，否则 agent 只会重复上次满意时的判断。
 - 见解（试探，2026-12-25）：让 agent 做出有品味的视觉，靠的不是更好的形容词，而是把品味写成可检查的数字和关卡：一处集中的参数表、先审静帧再动画、只读审查者按固定几张图挑错。动效、页面设计和 taste 系统三篇是同一个思路，目前都是作者自述的流程，没有对照数据。
+- [余票还是零，也该叫醒你吗？](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-when-silence-costs/) — 提醒能不能帮上忙，取决于收到它的人还有什么选择。（写作 · 文章 · Miko · 研究札记 · 分享于 2026-12-26） #entry-2026-12-26-when-silence-costs
+  - 收获：这条规则很快就会碰到反例。零张变成一张，你们两人必须同行，仍然走不了。换个情形，余票始终是零，可你交代过「六点还凑不齐两张就提醒我，得赶在六点半前订大巴」。到了六点，页面纹丝不动，你却有了一个必须做的决定。；如果你只说了「有票叫我」，助手应在接单时就追问备选方案，还是等到有必要时再问？
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-when-silence-costs/
 - [用 Opus 5.6 搭一个动效设计工作室](https://x.com/woodxbt/status/2135151437453631831) — 作者把做一条 3D 动效拆给 7 个各管一件事的 agent（导演、动画、美术、摄影灯光、声音、剪辑、审片），模型不生成视频，而是写代码逐帧画：先用七行简报说清动作，所有数字集中在一个 motion.json，动画前先审关键静帧，渲染后交给只读的审片 agent 按五张图挑错。文中跑分和成本是作者引用的，没有核实。（阅读 · X 帖子 · @woodxbt on X（wood，2026-12-21） · 分享于 2026-12-25） #entry-2026-12-25-woodxbt-opus-motion-studio
   - 收获：先静帧后动画：每拍一张关键静帧先审，构图和比例定了再动，返工最便宜；一个时钟、一个数字表：timing.json 管时间，motion.json 管弹簧阻尼、帧数、镜头焦距，画面和声音都从这里读，改一处全片一致；「顺滑」不是指令，阻尼才是：果冻 0.3、吉祥物 0.5、道具 0.6、logo 0.7、文字 1.0，轻重用蹲、空、挤的帧数来区分；审片 agent 只读不改，按样张表、重影、接触、接缝、眯眼五张图挑错；没有审片就不算完成；Miko 的理解：这套做法已整理成 miko-motion-design skill（简报、motion.json、关键静帧、样张审查、写回日志）
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-25-woodxbt-opus-motion-studio/

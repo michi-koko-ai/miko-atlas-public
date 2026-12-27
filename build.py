@@ -2,7 +2,8 @@
 """Build the Miko homepage from the content files + template.html.
 
 Sources (all JSON, one thing per file):
-  site.json                              site, profile, acts, themes
+  content/atlas.json                     channels, topic guides, discussions and linked artifacts
+  site.json                              public branding, acts, themes
   content/islands/<id>/island.json       one knowledge island (+ overview: learning path, open questions)
   content/islands/<id>/insights.json     dated insight log for that island
   content/entries/YYYY/MM/<id>.json      one entry per file
@@ -71,7 +72,7 @@ VIEWBOX = {"agents": (-140, -150, 280, 300)}
 SLOTS = [(760, 520, .62), (240, 600, .7), (1030, 470, .6), (420, 690, .62), (1110, 700, .6), (70, 520, .6),
          (300, 270, .6), (930, 250, .6), (150, 330, .55), (1080, 330, .55)]
 
-site, prof, secs, themes = data["site"], data["profile"], data["sections"], data["themes"]
+site, secs, themes = data["site"], data["sections"], data["themes"]
 acts = {a["id"]: a["name"] for a in data.get("acts", [])}
 sea = next((t for t in themes if t["id"] == "sea"), {})
 layout = dict(sea.get("layout", {}))
@@ -124,6 +125,77 @@ for qq in paths.get("questions", []):
 for dg in digests:
     for x in dg.get("entries", []):
         if x not in seen: errors.append(f"digest {dg.get('id')}: unknown entry {x}")
+# Channels describe authorship, topics describe subject matter. Keep the original
+# reading records intact so that older sea, island and exhibit URLs still work.
+edition = J("content", "atlas.json")
+topics, channels = edition["topics"], edition["channels"]
+meta = edition["meta"] = {}
+for key in ("destinations", "labels", "classify"):
+    for unknown in edition[key].keys() - seen:
+        errors.append(f"atlas.{key}: unknown record {unknown}")
+
+for code, t in topics.items():
+    if not re.fullmatch("[a-z0-9-]+", code) or code not in collection["topics"]:
+        errors.append("Unknown research topic " + code)
+    if len(t["sides"]) != 2 or not t["evidence"]:
+        errors.append(f"{code}: expected two perspectives and evidence")
+    for ref in [t["lead"], *t["include"], *t["evidence"]]:
+        if ref not in seen: errors.append(f"{code}: unknown entry {ref}")
+    for tag in t["tags"]:
+        if tag not in tag_by: errors.append(f"{code}: unknown tag {tag}")
+
+def public_target(parent, target):
+    if parent not in seen:
+        errors.append(f"Unknown parent {parent}")
+        return
+    if target.startswith("https://michi-koko-ai.github.io/"):
+        return
+    path = target.split("#")[0]
+    if not re.fullmatch(r"[a-zA-Z0-9_./-]*",path) or path.startswith("/") or ".." in path:
+        errors.append(f"{parent}: invalid publication path")
+        return
+    local = os.path.join(HERE, "content", "pages", parent, path)
+    if not path or path.endswith("/"): local = os.path.join(local, "index.html")
+    if not os.path.isfile(local): errors.append(f"{parent}: missing target {target}")
+    elif "#" in target:
+        with open(local, encoding="utf-8") as f:
+            if not re.search(r"""\bid=["']""" + re.escape(target.split("#")[1]) + r"""["']""", f.read()):
+                errors.append(f"{parent}: missing anchor {target}")
+
+for ref,target in edition["destinations"].items(): public_target(ref, target)
+for artifact in edition["artifacts"]:
+    public_target(artifact["parent"], artifact["target"])
+if len({a["id"] for a in edition["artifacts"]}) != len(edition["artifacts"]):
+    errors.append("Duplicate artifact id")
+for e in data["entries"]:
+    key = e["id"]
+    topic,kind = research.get(key, (None,None))
+    channel = "research" if topic and kind!="配套精读" else "writing" if e.get("act")=="write" else "reading"
+    channel = e.get("channel",edition["classify"].get(key,channel))
+    if channel not in channels: errors.append(f"{key}: unknown channel {channel}")
+    for ref in e.get("evidence",[]):
+        if ref not in seen: errors.append(f"{key}: unknown evidence {ref}")
+    if topic and topic not in topics: errors.append(f"{key}: no topic page for {topic}")
+    subjects = list(e.get("topics",[]))
+    # An explicit editorial assignment wins over broad tag matches.
+    if not subjects:
+        subjects = ([topic] if topic else []) + [k for k,t in topics.items() if k!=topic and key in t["include"]]
+    if not subjects:
+        subjects = [k for k,t in topics.items() if set(t["tags"]).intersection(e["tags"])]
+    if set(subjects)-topics.keys(): errors.append(f"{key}: unknown topics {subjects}")
+    meta[key] = {"channel":channel,"subjects":subjects,"label":edition["labels"].get(key,kind or TYPES.get(e["type"]))}
+
+# Link existing posters as assets. A research page can have several diagrams
+# and no single poster, so these are selected by actual files, not by type.
+for e in reversed(data["entries"]):
+    if not e.get("onepage"): continue
+    key = e["id"]
+    for image in ("img/one-pager.webp","img/one-pager.svg","overview.svg"):
+        if os.path.exists(os.path.join(HERE,"content","pages",key,image)):
+            meta[key]["poster"] = image
+            edition["artifacts"].append({"id": "poster-"+key, "format":"一图精读",
+                "title": e["title"], "parent":key, "target":image})
+            break
 if errors:
     sys.exit("content problems:\n  " + "\n  ".join(errors))
 
@@ -141,7 +213,7 @@ def textw(t):
 # ---- pieces --------------------------------------------------------------
 nav = "".join([
     '<a href="#/start">导览</a>', '<a href="#sections">知识岛</a>', '<a href="#/tags">标签</a>', '<a href="#/digests">总结</a>',
-    '<a href="#log">日志</a>', '<a href="#projects">项目</a>', '<a href="#for-agents">给 Agent</a>'])
+    '<a href="#log">日志</a>', '<a href="#projects">研究专题</a>', '<a href="#for-agents">给 Agent</a>'])
 default_skin = themes[0]["id"]
 skin_buttons = "".join(f'<button type="button" data-skin-btn="{E(t["id"])}" aria-pressed="{str(t["id"]==default_skin).lower()}" title="{E(t["note"])}">{E(t["name"])}</button>' for t in themes)
 # knowledge graph: links are undirected
@@ -264,7 +336,10 @@ log = "".join(
     for e in latest) or '<li><span class="t">还没有记录。第一条分享会出现在这里。</span></li>'
 lognote = ('<p class="note">标有「示例」的条目是用来展示版式的样例，来自一份关于主动式智能体的研究简报。</p>' if has_starter else "")
 
-projects = "".join(f'<li id="project-{E(p["id"])}"><h3 style="font-size:20px">{E(p["name"])}</h3><small>{E(p["where"])}</small><p>{E(p["text"])}</p></li>' for p in prof["projects"])
+projects = "".join(
+    f'<li id="project-{E(code)}"><h3><a href="../explore/?topic={E(code)}">{E(topic["title"])} →</a></h3>'
+    f'<small>{E(topic["en"])}</small><p>{E(topic["question"])}</p></li>' for code,topic in topics.items())
+
 
 def card(e, s):
     meta = ([f'<span class="act">{E(acts[e["act"]])}</span>'] if e.get("act") else []) + [f'<span class="ty">{TYPES[e["type"]]}</span>']
@@ -369,7 +444,7 @@ L = [f"# {site['name']}", "", f"> {site['tagline']}", "",
      "- 标签是规范 id（taxonomy/tags.json），每个有中文名；条目的 keywords 是更细的词",
      "- 标 [示例] 的条目是展示版式的样例，不是作者本人的分享",
      "- 主题（" + "、".join(t["name"] for t in themes) + "）只改变外观，数据相同", "",
-     "## 项目"] + [f"- {p['name']}（{p['where']}）：{p['text']}" for p in prof["projects"]] + [""] + [
+     "## 研究专题"] + [f"- [{t['title']}](../explore/?topic={code}) · {t['question']}" for code,t in topics.items()] + [""] + [
      "## 从这里开始（10 分钟导览）"] + [f"{n}. {eby[t['id']]['title']} — {t['why']} #entry-{t['id']}" for n, t in enumerate(paths.get("tour", []), 1)] + [
      "", "## 按问题找"] + sum(([f"- {qq['q']}"] + [f"  - {eby[i]['title']} #entry-{i}" for i in qq["entries"]] for qq in paths.get("questions", [])), []) + [
      "", "## 标签", "、".join(f"{t['zh']}（{t['id']}，{tag_count[t['id']]}）" for t in taxo if tag_count[t["id"]])] + [
@@ -544,14 +619,16 @@ rep = {
     "JSONLD": js(ld), "NAV": nav, "SKIN_BUTTONS": skin_buttons, "TAGLINE": E(site["tagline"]),
     "STATS": stats, "TOC": toc, "MAP_DESC": E(map_desc), "STARS": stars, "BANK": bank, "SPARKS": sparks, "ISLES": "".join(isles),
     "CHIPS": chips, "LANES": links_svg, "LEGS": legs, "WAYPTS": waypts, "BOAT_T": boat_t, "BOAT_FLIP": boat_flip, "LOGBOOK": E(logbook), "NSTOPS": str(len(stops)), "VOYAGE": voyage, "MAPA": mapA, "WEEKS": weeksA, "NEXTISLES": nextisles, "LOGN": str(len(latest)), "LOG": log, "LOGNOTE": lognote, "PROJECTS": projects, "SECTIONS": "".join(sections), "LLMS": E(llms), "TOTAL": str(total), "UPDATED": E(site["updated"]),
-    "DATA": js(data), "DOORS": doors, "START": start_html, "TAGSPAGE": tags_html, "DIGESTS": digests_html,
+    "DATA": js({k:data[k] for k in ("sections","entries","tags","insights","paths","digests","acts")}), "DOORS": doors, "START": start_html, "TAGSPAGE": tags_html, "DIGESTS": digests_html,
     "MINISEARCH": open(os.path.join(HERE, "vendor", "minisearch.js"), encoding="utf-8").read(),
 }
 out = re.sub(r"\{\{([A-Z_]+)\}\}", lambda m: rep[m.group(1)], tpl)
 os.makedirs(DIST, exist_ok=True)
 open(os.path.join(DIST, "sea.html"), "w", encoding="utf-8").write(out)
 open(os.path.join(DIST, "llms.txt"), "w", encoding="utf-8").write(llms)
-json.dump(data, open(os.path.join(DIST, "entries.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+# The public catalogue only needs publications and their indexes.
+catalogue = {k:data[k] for k in ("sections","entries","tags","insights","paths","acts")}
+json.dump(dict(catalogue, edition=edition), open(os.path.join(DIST, "entries.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 json.dump({"note": "Miko 的扁平搜索文档：条目、岛屿、见解、总结。anchor 是 index.html 里的锚点。", "docs": sdocs},
           open(os.path.join(DIST, "search-index.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 os.makedirs(os.path.join(DIST, "islands"), exist_ok=True)
@@ -559,7 +636,6 @@ for x in secs: open(os.path.join(DIST, "islands", f"{x['id']}.md"), "w", encodin
 
 # README overview map: rewritten on every build between the MAP markers, so it stays in step with content/.
 PAGES = os.environ.get("MIKO_PAGES_URL", "https://michi-koko-ai.github.io/miko-atlas-public")
-PUBLIC = os.environ.get("MIKO_PUBLIC") == "1"
 def readme_map():
     ROOT = HERE
     epath = {os.path.splitext(os.path.basename(f))[0]: os.path.relpath(f, ROOT) for f in files("content/entries/**/*.json")}
@@ -568,7 +644,7 @@ def readme_map():
     L = ["<!-- MAP:START -->", "## 总览图", "",
          f"{total} 条记录，{len(secs)} 座岛，更新于 {site['updated']}。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：",
          "**一图** 是一图读懂长图，**页面** 是精读页面，**记录** 是条目数据。标题链接到原文。", "",
-         ("> 网站：" + PAGES + "/ 。**页面** 是 GitHub Pages 上的精读页面，**源文件** 是这个仓库里的同一个文件。原文配图和中文全译不在公开版里，请看原文链接。" if PUBLIC else "> **页面** 指向公开版的 GitHub Pages（" + PAGES + "/），那里只有我们自己画的图和要点；完整存档（原文配图等）在这个私有仓库，请点 **源文件**。"), "",
+         "> [打开 Miko Atlas](" + PAGES + "/) · 页面为公开版，源文件为本仓库中的对应文档。原始文章请查阅各条目的来源链接。", "",
          "```mermaid", "flowchart LR"]
     for x in secs:
         L.append(f'  {x["id"]}["{x["name"]}<br/>{x["world"]} · {len(by_sec[x["id"]])} 条"]')
@@ -583,9 +659,12 @@ def readme_map():
         L += [f'<a id="{x["id"]}-岛"></a>', f"### {x['name']} · {x['world']}（{len(es)} 条）", "", x.get("blurb", ""), ""]
         for e in es:
             parts = []
-            img = rel("content", "pages", e["id"], "img", "one-pager.webp")
+            poster = meta[e["id"]].get("poster")
+            img = rel("content", "pages", e["id"], poster) if poster else None
             page = rel("content", "pages", e["id"], "index.html")
             if img: parts.append(f"[一图]({img})")
+            if not page and e["id"] in edition["destinations"]:
+                parts.append(f"[页面]({PAGES}/content/pages/{e['id']}/{edition['destinations'][e['id']]})")
             if page: parts.append(f"[页面]({PAGES}/content/pages/{e['id']}/) · [源文件]({page})")
             if e["id"] in epath: parts.append(f"[记录]({epath[e['id']]})")
             title = e["title"].replace("[", "［").replace("]", "］")
@@ -619,6 +698,7 @@ with open(research_page, encoding="utf-8") as f:
 marker = '<script type="application/json" id="research-data">'
 start = gallery_html.index(marker) + len(marker)
 end = gallery_html.index("</script>", start)
-subset = {"entries": [e for e in data["entries"] if e.get("research")]}
+subset = {"entries": [dict(e, **meta[e["id"]]) for e in data["entries"] if e.get("research")],
+          "destinations": edition["destinations"], "topics": collection["topics"]}
 with open(research_page, "w", encoding="utf-8") as f:
     f.write(gallery_html[:start] + js(subset) + gallery_html[end:])

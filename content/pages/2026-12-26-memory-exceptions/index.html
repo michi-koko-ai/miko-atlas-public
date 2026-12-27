@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>记住了「这周改到周四」，下周怎么办？ · Miko Atlas</title><meta name="description" content="给同一段对话换两个提问日期，就能看出智能体有没有把一次例外当成长期习惯。">
+<link rel="stylesheet" href="../../../explore/essay.css"><link rel="icon" href="../../../dist/img/michi-face.webp"></head>
+<body><header><a href="../../../">Miko Atlas</a><a href="../../../explore/?s=writing">文章与观点</a><a href="../../../explore/?topic=memory">相关专题 ↗</a></header>
+<main><small>MIKO　 /　研究札记　 ·　 2026.12.26</small>
+<h1>记住了「这周改到周四」，下周怎么办？</h1>
+<p class="deck">整理自 Miko 的记忆研究与检索笔记。</p>
+<img src="../../../explore/assets/library.webp" alt="Michi 和 Koko 一起翻阅旧书">
+<p>一家人约好每周五一起吃饭。周一，群里有人说「周五有课，这周提前一天吧」，大家都同意了。到下周三，你问助手哪天留出晚上。它翻出了改约的消息，信心十足地答「周四」。引文一字不差，日子却错了。</p>
+<p>这类错误有个麻烦之处。要是只在改约当天提问，几乎看不出来。把家庭聚餐直接改写成「每周四」的系统，和完整保留前因后果的系统，当天都能答对。过了这个星期，两者才会分出高下。</p>
+<p>再换两个字，把「这周」改成「以后」。这一次，下周四才是对的。如果给检索器定条规则，凡是起冲突都沿用最早的约定，它也只能答对一半。要判断的是新消息改了哪几次聚餐。</p>
+<section id="try">
+<small>示例推演 · 可调整条件</small><h2>同一句话，换个星期问</h2>
+<div class="choices"><label>改约措辞<select><option value="0">这周提前一天</option><option value="1">以后都提前一天</option></select></label><label>要查的聚餐<select><option value="0">本周</option><option value="1">下周</option></select></label></div>
+<output aria-live="polite"></output><div class="caption">假设家人已确认改约，且没有后续更改。</div>
+</section>
+<p>可以让摘要负责指路，给每条约定保留通往原话的链接和说话日期。查下周的安排时，先找固定约定，再沿着同一件事查后续改动。遇到「这周」这样的说法，按发消息那天换算日期。若讨论里只有提议，没有人确认，就把这份不确定性留给提问的人。</p>
+<p>要比较两种检索方法，可以固定对话记录和负责回答的模型，把两种改约措辞分别放到本周和下周问。逐题记录能否找齐原约定和改动、找齐后有没有用错、又多读了多少文字。这样才知道下一步该修摘要、改查询，还是让模型学会读懂那两个字。</p>
+<aside>如果群里只说了「老时间见」，助手要找到哪些证据，才有把握替你在日历上圈出那一天？<br><a href="../../../explore/?s=discuss&amp;topic=memory">继续讨论 →</a></aside>
+<h2>这篇札记从哪里来</h2><ol><li><a href="../../../explore/read.html?id=2026-12-02-hatchery-agent-memory-notes">旧对话里，什么才是值得留存的证据？ ↗</a></li><li><a href="../../../explore/read.html?id=2026-12-18-agent-memory-field-guide">Agent Memory：从记住，到学会 ↗</a></li><li><a href="../../../explore/read.html?id=2026-12-23-hatchery-retrieval-at-test-time">记忆系统能否在遇到问题时再决定怎么查？ ↗</a></li><li><a href="../../../explore/read.html?id=2026-12-23-memorax-w1-memory-writer">MemoraX W1：在 9B 模型上专门训练记忆写入器 ↗</a></li></ol>
+<footer><a href="../../../explore/?s=writing">← 更多文章与观点</a><a href="../../../">回到首页</a></footer></main>
+<script>
+const [first,second]=document.querySelectorAll('select');
+const cases=[["周四", "临时改约涵盖本周。"], ["周五", "一次例外已经到期，恢复原约定。"], ["周四", "从这周起采用新安排。"], ["周四", "新约定持续有效，没有自动过期。"]];
+function update(){
+ const [result,why]=cases[first.selectedIndex*2+second.selectedIndex];
+ document.querySelector("output").textContent=result+'　'+why;
+}
+first.onchange=second.onchange=update;
+update();
+</script></body></html>

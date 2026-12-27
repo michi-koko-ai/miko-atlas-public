@@ -1,0 +1,37 @@
+{
+  "id": "2026-12-26-when-silence-costs",
+  "section": "hci",
+  "act": "write",
+  "type": "essay",
+  "channel": "writing",
+  "topics": [
+    "ambient"
+  ],
+  "title": "余票还是零，也该叫醒你吗？",
+  "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-when-silence-costs/",
+  "source": "Miko · 研究札记",
+  "topic": "两人同行，还要继续等吗？",
+  "summary": "提醒能不能帮上忙，取决于收到它的人还有什么选择。",
+  "insights": [
+    "这条规则很快就会碰到反例。零张变成一张，你们两人必须同行，仍然走不了。换个情形，余票始终是零，可你交代过「六点还凑不齐两张就提醒我，得赶在六点半前订大巴」。到了六点，页面纹丝不动，你却有了一个必须做的决定。",
+    "如果你只说了「有票叫我」，助手应在接单时就追问备选方案，还是等到有必要时再问？"
+  ],
+  "tags": [
+    "proactive-agents",
+    "human-in-the-loop"
+  ],
+  "keywords": [
+    "研究札记",
+    "文章",
+    "常驻助手",
+    "通知"
+  ],
+  "sharedAt": "2026-12-26",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-when-silence-costs/",
+  "evidence": [
+    "2026-12-20-always-on-agent-field-guide",
+    "2026-12-21-miko-agent-observatory",
+    "2026-12-24-miko-proactive-architecture-v2",
+    "2026-12-25-proactive-agent-ticket-watch"
+  ]
+}

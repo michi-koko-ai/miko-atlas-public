@@ -5,3 +5,5 @@
 .trail-next{display:block;background:#143c4a;color:#fffdf4;border-radius:14px;padding:20px 24px;margin:32px 0 12px}
 .trail-next b{display:block;font:700 20px/1.6 "Songti SC","Noto Serif CJK SC",serif;margin:6px 0}
 .trail-next small{color:#ffdd99}.trail-next p{font-size:14px;color:#f5f5e6}
+
+@media(max-width:540px){header{font-size:13px;gap:8px;flex-wrap:wrap;padding-block:12px}header nav{gap:10px}.stamp{letter-spacing:0;font-size:12px}}

@@ -26,9 +26,9 @@
          <span class="tn-long">${modes[id]}</span><span class="tn-short">${short}</span>
        </a>`).join('');
     nav.innerHTML=`<div class="tn-wrap">
-      <a href="${base.href}" class="tn-gallery" aria-label="回到首页，查看五个主题">
+      <a href="${base.href}" class="tn-gallery" aria-label="回到 Miko Atlas 首页">
         <span class="tn-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <span class="tn-long">切换主题</span><span class="tn-short">主题</span>
+        <span class="tn-long">Miko Atlas</span><span class="tn-short">首页</span>
       </a>
       <div class="tn-choices">${choices}</div>
       <a class="tn-next" href="${target(next)}" title="${modes[next]}" aria-label="下一个主题，${modes[next]}">
@@ -71,12 +71,24 @@
     }
     const match=(e,q)=>q.trim().toLowerCase().split(/\s+/).every(word=>[e.title,e.source,e.summary,kind(e),section(e),e.sharedAt,...e.tags,...e.tags.map(label),...e.keywords||[]].join(" ").toLowerCase().includes(word));
     window.Atlas={...data,related,href,open:e=>location.assign(href(e)),kind,section,label,why,shared,escape,match,journeys,back,from,modes};
+    // Relative references in the catalogue resolve from the parent article.
+    const ed=data.edition;
+    if(ed){
+      const byId=new Map(entries.map(e=>[e.id,e]));
+      const folder=e=>new URL('../content/pages/'+e.id+'/',base);
+      const target=(e,path)=>new URL(path,folder(e)).href;
+      const resolve=e=>ed.destinations[e.id]?target(e,ed.destinations[e.id]):
+        e.doc||e.onepage?folder(e).href:href(e);
+      const insights=Object.entries(data.insights).flatMap(([area,rows])=>
+        rows.filter(x=>x.status!=='退役').map(x=>({...x,area}))).sort((a,b)=>b.date.localeCompare(a.date));
+      Object.assign(window.Atlas,{byId,target,resolve,points:insights});
+    }
     document.dispatchEvent(new Event('atlas:ready'));
   }
   // Cached catalogue data may arrive before the other deferred scripts run.
   // Wait for their listeners as well as the data before announcing readiness.
   const viewsReady = new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}));
-  const catalogue = fetch(new URL('../dist/entries.json?v=research2',base),{cache:'no-cache'}).then(r=>{
+  const catalogue = fetch(new URL('../dist/entries.json?v=atlas4',base),{cache:'no-cache'}).then(r=>{
     if(!r.ok)throw new Error(r.status);
     return r.json();
   });

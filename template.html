@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Miko</title>
-<meta name="claude:search" content="Miko 是一个个人主页和知识库：读书、学习、写作、科技、AI agents 和好玩的分享，每条附总结和要点。默认主题是日系动漫风的探索地图，两只原创猫角色坐纸船在知识之海里航行；也可以切换成极简的科技排版。页面带结构化数据和 llms.txt 式索引，方便 agent 读取。">
+<meta name="claude:search" content="Miko Atlas 收录 AI 阅读、研究、文章与交互作品。默认主题是日系动漫风的探索地图，两只原创猫角色坐纸船在知识之海里航行；也可以切换成极简的科技排版。页面带结构化数据和 llms.txt 式索引，方便 agent 读取。">
 <meta name="description" content="{{DESC}}">
 <meta name="author" content="{{OWNER}}">
 <link rel="alternate" type="application/json" href="entries.json" title="Miko 全部条目（JSON）">
@@ -447,7 +447,7 @@ html[data-skin=mini] footer .wrap{border-top:2px solid var(--ink)}
 
 <header class="top"><div class="wrap">
  <a class="brand" href="#top" aria-label="Miko 首页"><img src="img/michi-face.webp" width="40" height="31" alt="">Miko</a>
- <nav aria-label="页面目录"><a href="../research/">Miko 的研究</a><a href="../explore/">五种导览 ✦</a><a href="../podcasts/">播客</a>{{NAV}}</nav>
+ <nav aria-label="页面目录"><a href="../research/">Miko 的研究</a><a href="../explore/">Miko Atlas ✦</a><a href="../explore/?s=writing">文章与观点</a><a href="../podcasts/">播客</a>{{NAV}}</nav>
  <div class="skins" role="group" aria-label="主题"><span>主题</span>{{SKIN_BUTTONS}}</div>
 </div></header>
 
@@ -486,7 +486,7 @@ html[data-skin=mini] footer .wrap{border-top:2px solid var(--ink)}
 </div></section>
 
 <section class="band" id="projects" aria-labelledby="h-projects"><div class="wrap">
-  <h2 id="h-projects" style="margin-bottom:12px">项目</h2>
+  <h2 id="h-projects" style="margin-bottom:12px">研究专题</h2>
   <ul class="plist plist2">{{PROJECTS}}</ul>
 </div></section>
 
@@ -552,7 +552,7 @@ html[data-skin=mini] footer .wrap{border-top:2px solid var(--ink)}
 </div></section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 {{OWNER}} · Miko</span><span>共 {{TOTAL}} 条记录 · 更新于 {{UPDATED}}</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Miko Atlas</span><span>共 {{TOTAL}} 条记录 · 更新于 {{UPDATED}}</span></div></footer>
 
 <script type="application/json" id="miko-data">{{DATA}}</script>
 <script>{{MINISEARCH}}</script>

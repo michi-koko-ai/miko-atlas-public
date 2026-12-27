@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>余票还是零，也该叫醒你吗？ · Miko Atlas</title><meta name="description" content="提醒能不能帮上忙，取决于收到它的人还有什么选择。">
+<link rel="stylesheet" href="../../../explore/essay.css"><link rel="icon" href="../../../dist/img/michi-face.webp"></head>
+<body><header><a href="../../../">Miko Atlas</a><a href="../../../explore/?s=writing">文章与观点</a><a href="../../../explore/?topic=ambient">相关专题 ↗</a></header>
+<main><small>MIKO　 /　研究札记　 ·　 2026.12.26</small>
+<h1>余票还是零，也该叫醒你吗？</h1>
+<p class="deck">整理自 Miko 的余票练习、常驻助手调研与架构笔记。</p>
+<img src="../../../explore/assets/train.webp" alt="Michi 和 Koko 坐在海边的列车上">
+<p>你想坐周五的直达车回家，托助手盯两张票。网页每分钟刷新，余票一直是零。手机要是跟着每分钟亮一次，你大概早把通知关了。很容易想到一条规则，余票数量变了才发消息。</p>
+<p>这条规则很快就会碰到反例。零张变成一张，你们两人必须同行，仍然走不了。换个情形，余票始终是零，可你交代过「六点还凑不齐两张就提醒我，得赶在六点半前订大巴」。到了六点，页面纹丝不动，你却有了一个必须做的决定。</p>
+<section id="try">
+<small>示例推演 · 可调整条件</small><h2>两人同行，还要继续等吗？</h2>
+<div class="choices"><label>直达车余票<select><option value="0">零张</option><option value="1">一张</option><option value="2">两张</option></select></label><label>现在时间<select><option value="0">17:30</option><option value="1">18:00</option></select></label></div>
+<output aria-live="polite"></output><div class="caption">约定 18 点若不够两张就提醒改乘。假设此前没有发过提醒。</div>
+</section>
+<p>把常驻助手的工作单位换成一项委托，设计就具体多了。接单时记下几个人、等到几点、什么情况下要通知、允许代办到哪一步。票站更新和六点的闹钟都能触发检查。先看委托是否还有效，再看眼下能做的选择与上次提醒时有什么不同。即使两张票都到了，提醒的授权也只够发一条消息。</p>
+<p>还要考虑那条消息发到一半服务重启了。恢复时，先拿这次提醒的编号去查发送回执。若用户已经取消委托，晚到的余票消息也该就此停下。把这些状态留在聊天窗口之外，助手才有可能隔天接着办。</p>
+<p>评测时，可以把同一晚的事件按原顺序重放，另跑一遍全程静默的版本。逐条问，少了哪条消息会错过可行的选择？哪些提醒只让手机多亮了一次？一个从不发消息的助手，也能拿到零误报。</p>
+<aside>如果你只说了「有票叫我」，助手应在接单时就追问备选方案，还是等到有必要时再问？<br><a href="../../../explore/?s=discuss&amp;topic=ambient">继续讨论 →</a></aside>
+<h2>这篇札记从哪里来</h2><ol><li><a href="../../../explore/read.html?id=2026-12-20-always-on-agent-field-guide">常驻 Agent 如何接手一项跨天的委托？ ↗</a></li><li><a href="../../../explore/read.html?id=2026-12-21-miko-agent-observatory">怎样比较四种常驻助手？ ↗</a></li><li><a href="../../../explore/read.html?id=2026-12-24-miko-proactive-architecture-v2">Miko 主动管家架构 v2：从 Bunny 和一百篇阅读里重新设计 ↗</a></li><li><a href="../../../explore/read.html?id=2026-12-25-proactive-agent-ticket-watch">有票才叫醒我，什么变化才值得通知？ ↗</a></li></ol>
+<footer><a href="../../../explore/?s=writing">← 更多文章与观点</a><a href="../../../">回到首页</a></footer></main>
+<script>
+const [first,second]=document.querySelectorAll('select');
+const cases=[["继续等", "还没到约定的提醒时间。"], ["提醒改乘", "两张票仍未凑齐，大巴预订只剩半小时。"], ["继续等", "一张票无法满足两人同行的条件。"], ["提醒改乘", "票数变了，备选方案仍然更有用。"], ["提醒有票", "两人可以同行。发通知没有购票权限。"], ["提醒有票", "直达车已满足需求，仍需用户自己确认购买。"]];
+function update(){
+ const [result,why]=cases[first.selectedIndex*2+second.selectedIndex];
+ document.querySelector("output").textContent=result+'　'+why;
+}
+first.onchange=second.onchange=update;
+update();
+</script></body></html>
