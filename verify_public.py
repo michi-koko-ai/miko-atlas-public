@@ -14,7 +14,7 @@ def git(*args):
 def main():
     staged = git("diff", "--cached", "--name-only", "-z").decode().split("\0")[:-1]
     targets = {p for p in staged if p}
-    targets |= {str(f.relative_to(root)) for area in ("content/entries", "dist", "explore", "podcasts")
+    targets |= {str(f.relative_to(root)) for area in ("content/entries", "dist", "explore", "podcasts", "read")
                 for f in (root / area).rglob("*") if f.is_file()}
     forbidden = re.compile(
         r"claude\.ai/(?:artifact|chat|project)|chatgpt\.com/|[\w.-]+\.chatgpt\.site|"
@@ -23,6 +23,10 @@ def main():
         r"\b(?:github_pat_|gh[pousr]_|sk-proj-)[\w-]{12,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|"
         r"[a-z0-9._+-]+@[a-z0-9.-]+\.[a-z]{2,}", re.I)
     query_secrets = re.compile(r"(?i)(?:[?&])(?:access_token|token|signature|api_key|key|auth|code|password)=")
+    # Keep the legacy reading-room entrance distinct from article migrations.
+    bridge = (root / "read/index.html").read_text(encoding="utf-8")
+    if 'href="../explore/?s=reading"' not in bridge or not (root / "explore/index.html").is_file():
+        raise ValueError("Legacy /read/ must link to the current Explore reading view")
     ntext = 0
     for path in sorted(targets):
         f = root / path
