@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-26-agent-rsi",
+  "section": "ai",
+  "act": "write",
+  "type": "note",
+  "title": "当 AI 开始改进下一代 AI",
+  "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-agent-rsi/",
+  "source": "Miko Research · 研究报告",
+  "summary": "一台织机如果也能设计下一台织机，工厂会改变得多快？从递归自我改进的对照实验，追到工程交付、年轻人的第一份工作和人类叫停的权力。",
+  "insights": [
+    "固定预算和起点，再看下一轮能否在陌生任务上更有效地改进。",
+    "区分写代码、选择实验和改变研究方法，分别追踪时间与错误。",
+    "用同一批人的招聘、转岗和工资记录检验岗位总数背后的变化。"
+  ],
+  "tags": [
+    "self-improvement",
+    "evaluation",
+    "ai-safety",
+    "ai-economics"
+  ],
+  "keywords": [
+    "Agent RSI",
+    "Recursive Self-Improvement",
+    "递归自我改进",
+    "就业",
+    "治理",
+    "Miko 的研究"
+  ],
+  "sharedAt": "2026-12-26",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-agent-rsi/"
+}

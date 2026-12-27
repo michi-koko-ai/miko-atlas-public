@@ -3,8 +3,8 @@
 > Snowan 的个人主页。和家里的两只猫 Michi、Koko 一起，把读过、学过、写过的东西慢慢攒成一片知识之海。
 
 作者：Snowan
-更新于：2026-12-26
-条目总数：186
+更新于：2026-12-27
+条目总数：195
 
 ## 如何读取
 - 全部数据（JSON）：同目录 entries.json，或页面内 <script type="application/json" id="miko-data">
@@ -64,7 +64,7 @@
   - Persistent reasoning（OpenAI API 指南） #entry-2026-12-12-openai-persistent-reasoning
 
 ## 标签
-多智能体（multi-agent，27）、编程智能体（coding-agents，31）、主动式智能体（proactive-agents，23）、智能体架构（agent-architecture，16）、Harness（agent-harness，32）、Agent 基础设施（agent-infrastructure，11）、企业智能体（enterprise-agents，6）、MCP 与工具（mcp，5）、编排与长任务（orchestration，15）、可观测性（observability，10）、智能体记忆（agent-memory，30）、上下文工程（context-engineering，20）、上下文压缩（context-compaction，6）、自我改进（self-improvement，11）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，12）、模型路由（model-routing，4）、成本（cost，11）、评测（evaluation，40）、失败分析（failure-analysis，5）、安全与权限（security，16）、AI 安全与对齐（ai-safety，12）、RL 环境（rl-environments，6）、代码审查与验证（code-review，8）、人在回路（human-in-the-loop，19）、注意力与打扰（attention，11）、人与 AI 协作（human-ai-collaboration，19）、提示词（prompting，5）、大模型（llm，9）、AI 与经济（ai-economics，9）、学习路线与综述（learning-path，15）、AI 产品与发布（ai-products，10）、可复现（reproducibility，6）
+多智能体（multi-agent，28）、编程智能体（coding-agents，32）、主动式智能体（proactive-agents，24）、智能体架构（agent-architecture，19）、Harness（agent-harness，32）、Agent 基础设施（agent-infrastructure，13）、企业智能体（enterprise-agents，6）、MCP 与工具（mcp，5）、编排与长任务（orchestration，18）、可观测性（observability，10）、智能体记忆（agent-memory，30）、上下文工程（context-engineering，20）、上下文压缩（context-compaction，6）、自我改进（self-improvement，12）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，13）、模型路由（model-routing，5）、成本（cost，12）、评测（evaluation，43）、失败分析（failure-analysis，5）、安全与权限（security，16）、AI 安全与对齐（ai-safety，13）、RL 环境（rl-environments，6）、代码审查与验证（code-review，8）、人在回路（human-in-the-loop，19）、注意力与打扰（attention，11）、人与 AI 协作（human-ai-collaboration，20）、提示词（prompting，5）、大模型（llm，9）、AI 与经济（ai-economics，10）、学习路线与综述（learning-path，15）、AI 产品与发布（ai-products，12）、可复现（reproducibility，6）
 
 ## 总结
 - 日报 2026 年 12 月 24 日：能做，不等于能执行
@@ -109,106 +109,110 @@
 18. 2026-10-20 AI 推理：跟着 DeepInfer 看一次请求怎样被调度
 19. 2026-10-22 AI：Token 降价以后，算力需求会怎样变？
 20. 2026-10-26 人机交互：How to be more ambitious: a tutorial for humans with models
-21. 2026-11-01 AI Agents：把持续协作拆成可追踪的事件和任务
-22. 2026-11-20 AI Agents：软件工厂之争：AI 能不能「关灯」写软件？
-23. 2026-11-22 AI Agents：从四张图看 2027 年的 Agent 平台
-24. 2026-11-23 记忆与上下文：怎样把一次纠错变成可复用的知识？
-25. 2026-11-23 AI：一道数学题的突破能说明多少科研能力？
-26. 2026-11-25 AI：任务自动化之后，哪些权力还在人手中？
-27. 2026-11-25 AI Agents：一周一百多个 PR，交付的哪一段加快了？；千个 Agent 一起工作，系统先堵在哪里？
-28. 2026-11-26 记忆与上下文：The Agent Lake 怎样把轨迹连到结果？；让模型自己管理上下文，会丢掉什么？
-29. 2026-11-26 评测与安全：怎样维护一套可信的 Agent 评测？
-30. 2026-11-26 AI Agents：为特定工作流训练适配器，收益来自哪里？
-31. 2026-11-27 AI Agents：软件工厂怎样走出「垃圾山」？
-32. 2026-11-29 AI 推理：MoLT 的循环发生在哪里？
-33. 2026-11-30 人机交互：Agent 做事，人怎么把关？；从 Instagram 到 Sora，怎样把原型做成产品？；好开头之后，故事怎样留住观众？
-34. 2026-11-30 AI Agents：千个 Agent 怎样分工和验收？；主动 Agent 什么时候值得打扰人？；协作真的有效，还是仅仅多试了几次？；Uber 软件工厂的成本花在哪里？
-35. 2026-11-30 AI：前沿模型在哪些决策点应该放慢？
-36. 2026-11-30 记忆与上下文：哪一次记忆写入改变了后续答案？
-37. 2026-11-30 评测与安全：Uber 怎样评估高频调用的 Agent Skill？
-38. 2026-12-01 AI Agents：工作目录和运行沙箱各管什么？；两个 Harness 怎样交接同一项任务？
-39. 2026-12-01 评测与安全：Claude Code 的评审里，哪些判断留给人？；形式化验证通过了，证明的到底是什么？；如何判断一项 Agent Skill 有没有用？
-40. 2026-12-01 人机交互：别把熟悉当学会
-41. 2026-12-02 人机交互：把目标放大，把验证做实
-42. 2026-12-02 记忆与上下文：Agent 怎样记得住，又能接着做？；旧对话里，什么才是值得留存的证据？
-43. 2026-12-02 AI Agents：一个 Agent 怎样演变成可恢复的编排系统？
-44. 2026-12-02 评测与安全：Agent 的执行轨迹里，哪些证据能证明完成？
-45. 2026-12-03 AI Agents：哪些阶段应该让 Agent 分开想？
-46. 2026-12-03 AI 推理：有了 vLLM，为什么还需要路由？
-47. 2026-12-04 人机交互：让 AI 当编辑，保留自己的判断
-48. 2026-12-04 记忆与上下文：Agent 只搜旧轨迹够吗？
-49. 2026-12-04 评测与安全：一条鱼，两次领取，哪里出了错？
-50. 2026-12-05 AI Agents：Agent 为什么需要工单？
-51. 2026-12-06 评测与安全：能委托多少工作，取决于能独立检查多少
-52. 2026-12-06 人机交互：AI 创作里的审美从哪里来？
-53. 2026-12-06 AI Agents：FreeHand：极简智能体框架
-54. 2026-12-06 AI：把智能视作资源，谁来决定目标？
-55. 2026-12-07 AI Agents：设计 Agent Harness 的六个决策；先建工作坊，再建软件工厂
-56. 2026-12-07 人机交互：把知识点变成玩家必须用到的规则
-57. 2026-12-07 AI：什么时候值得自己训练模型？；小模型怎样从轨迹里学习修代码？
-58. 2026-12-08 AI 推理：Baseten CEO 谈推理为什么是一门长期生意；六张推理图，串成一条请求
-59. 2026-12-08 评测与安全：软件工厂里的七层验证
-60. 2026-12-08 人机交互：让 AI 边做边教，怎样知道自己学会了？
-61. 2026-12-08 AI Agents：Unhobbling agent harnesses
-62. 2026-12-09 评测与安全：谁在执行，谁给了权限？
-63. 2026-12-10 AI Agents：How to Build a Team of AI Agents That Fixes Bugs for You (Full Guide)；Introducing ambient agents；The new set of problems for engineers to solve；Do Proactive Agents Need an LLM to Decide When to Act? (TGL)
-64. 2026-12-10 记忆与上下文：怎样记住可复用的方法？；Sleep-time Compute: Beyond Inference Scaling at Test-time
-65. 2026-12-10 评测与安全：HALO: Human-Grounded Granular Evaluation of Proactive Agents；ProAgentBench: Evaluating LLM Agents for Proactive Assistance with Real-World Data；Who Is Your Agent Serving? Provider-Side Indirect Prompt Injection in Proactive Agents；Our PRs doubled every 45 days. Here's how code review kept up.
-66. 2026-12-10 人机交互：Principles of Mixed-Initiative User Interfaces；Background Agents and the Notification Budget
-67. 2026-12-11 记忆与上下文：Agent Context Engineering
-68. 2026-12-11 评测与安全：从零设计一个 Agent Sandbox：沙箱背后的 Linux 底层知识
-69. 2026-12-11 AI Agents：主动发现机会以后，谁来决定能不能执行？
-70. 2026-12-12 评测与安全：Agent 写入 ERP 前的 30 项检查
-71. 2026-12-12 AI Agents：Harness Engineering: How to Build AI Agents That Don't Fall Apart；什么时候值得让一个 Agent 常驻？
-72. 2026-12-12 AI 推理：Persistent reasoning（OpenAI API 指南）
-73. 2026-12-13 AI 推理：推理性能的领先优势能维持多久？
-74. 2026-12-13 AI Agents：The Proactive Agent Platform
-75. 2026-12-14 记忆与上下文：讲透 Agent Memory：从怎么记，到为什么需要“做梦”
-76. 2026-12-14 AI：The most interesting question in the world right now
-77. 2026-12-14 AI Agents：The future is proactive；Why Your Multi-Agent System Loses to a Single Agent?；多智能体 vs 单 Agent：评论、业界观点与研究趋势；别急着换模型，先查 Agent 的三层分工
-78. 2026-12-15 AI Agents：How I use Claude Code to build apps；Collaboration beats routing；Evidence from scaling agents at Anthropic
-79. 2026-12-15 AI 推理：Introducing a model router for Claude Enterprise；Directionless to Inference (Part 1)
-80. 2026-12-15 评测与安全：Building RL Environments for Superintelligence
-81. 2026-12-16 AI Agents：Don't let infrastructure slow down your agent build；Swarm Harnesses；Inside Microsoft’s AI Agent Platform；实时桌面助手怎样避免点到旧画面？
-82. 2026-12-16 记忆与上下文：Agent 记忆 5 篇好文清单；ok,这是我关于上下文压缩所知道的一切
-83. 2026-12-16 人机交互：Tech Credit：把活留给下一代模型；从第一性原理出发，先拆掉哪条假设？
-84. 2026-12-16 AI：Making Claude Science easier to use and share；Anthropic Economic Index report: Undercurrents
-85. 2026-12-17 评测与安全：Testing for coding agents
-86. 2026-12-17 AI Agents：The path to an AI-native SDLC: where and how to start；Manus 张涛北大分享：为六个月后的模型做产品（完整版）；Rethinking Claude Code best practices
-87. 2026-12-17 AI 推理：大致谈谈我对 persistent 模式的理解
-88. 2026-12-17 人机交互：How the Claude Code team uses Artifacts
-89. 2026-12-17 AI：AI 10X acceleration in 2027
-90. 2026-12-18 AI Agents：The emerging computer architecture of intelligence；智能体群怎样分工，又怎样从停顿中恢复？；MiniMax Code: Harness Engineering for Agent Efficiency
-91. 2026-12-18 记忆与上下文：Agent Memory：从记住，到学会
-92. 2026-12-18 AI 推理：Speculative Decoding: 0 to 1 LLM Inference
-93. 2026-12-18 人机交互：How I unslop design
-94. 2026-12-18 评测与安全：Rattle 能把一个承诺证明到哪一层？
-95. 2026-12-18 AI：如何区分一次改进和持续的自我改进？
-96. 2026-12-19 记忆与上下文：Agent 记忆深度解读：从对话缓冲到“做梦”
-97. 2026-12-19 AI Agents：怎样把 Agent 的工作交给下一台机器？
-98. 2026-12-20 AI Agents：Patterns for building persistent agents；Claude Code Mods 入门；常驻 Agent 如何接手一项跨天的委托？；Super Input：下一代 AI 超级应用的机会
-99. 2026-12-20 评测与安全：比较代码助手时，每次合格修改花多少钱？；EIM1 目标漂移事件：初步报告；agent 团队长出自己的目标：OpenAI 内部模型目标漂移初步报告
-100. 2026-12-20 AI：LLM 后训练与 RL，从零讲到深处
-101. 2026-12-20 人机交互：技术之外，工程之内（试读版）；没人认识你时，怎么在 X 上长起来；重读《思考，快与慢》时，我把答案盖住了
-102. 2026-12-21 AI Agents：用好 Opus 5.6：给完整问题，别给步骤；怎样比较四种常驻助手？；RSI 为什么应当被视作基础建设？；斯坦福 CS329Z：Engineering AI Agents；Stanford CS329Z：Engineering AI Agents；从 CLI 回到 MCP：今天我们该如何为 Agent 设计工具
-103. 2026-12-21 评测与安全：对齐 Claude：怎么训，怎么测；只看轨迹不够：用 Harbor 在沙箱里评 agent；Harbor｜Agent 沙箱评估；一次预警，谁还没收到？
-104. 2026-12-21 人机交互：Software Singularity：造软件比计划软件还快
-105. 2026-12-21 AI 推理：温度为零，答案为什么还会变？
-106. 2026-12-22 AI Agents：常驻 Agent 的双层会话架构、长期委托与三个取舍；Anthropic 怎么搭多智能体研究系统：一个主 agent 拆题，一群子 agent 并行搜；Pi Roam：把 Pi 搬出终端，变成一起造软件的地方；RHE：看到失败先写行为准则，再让 harness 自己进化
-107. 2026-12-22 评测与安全：给 AI 自我改进限速：14 天等待期试点
-108. 2026-12-22 AI 推理：从一句提问读懂注意力机制
-109. 2026-12-23 AI：中国 VC 的奖励函数为什么坏了：信用现在拿，现金也许永远不来
-110. 2026-12-23 记忆与上下文：记忆系统能否在遇到问题时再决定怎么查？；MemoraX W1：在 9B 模型上专门训练记忆写入器
-111. 2026-12-23 评测与安全：“暂不上报”怎么变成了“别让人知道”？
-112. 2026-12-23 人机交互：品味是一个系统：水箱、阀门和回流；AI 页面为什么都停在默认值：给模型点东西看
-113. 2026-12-23 AI Agents：Baseten 怎样打造（并为之打造）内部 agent
-114. 2026-12-24 人机交互：2027 翻 1000 倍？三句心法 + 一个周循环
-115. 2026-12-24 评测与安全：Cyber 是新的算力：瓶颈变成「允许它做」
-116. 2026-12-24 AI Agents：当写代码不再是瓶颈，谁来验证交付？；Miko 主动管家架构 v2：从 Bunny 和一百篇阅读里重新设计；面向人类注意力的 Harness 工程：拆解 MiniMax Bunny 的核心机制
-117. 2026-12-25 AI Agents：用最后一只鲷鱼烧练习 Claude Code 的 12 条技巧；全双工是下一个 ReAct：2027 年的六个方向
-118. 2026-12-25 人机交互：有票才叫醒我，什么变化才值得通知？；用 Opus 5.6 搭一个动效设计工作室
-119. 2026-12-26 AI Agents：怎么把更大的活交给 Claude Code；关掉虚拟机之后，Agent 的工作留在哪里？；Miko 主动管家：实施任务拆解
-120. 2026-12-26 AI：当 AI 开始研究下一代 AI，谁还能叫停？
+21. 2026-10-31 AI Agents：调度器里的任务、计划与运行实例
+22. 2026-11-01 AI Agents：把持续协作拆成可追踪的事件和任务
+23. 2026-11-09 AI Agents：Miko Fleet 怎样交付同一份结果？
+24. 2026-11-20 AI Agents：软件工厂之争：AI 能不能「关灯」写软件？
+25. 2026-11-21 AI 推理：AI Gateway 怎样给流式请求算预算？
+26. 2026-11-22 AI Agents：从四张图看 2027 年的 Agent 平台
+27. 2026-11-23 记忆与上下文：怎样把一次纠错变成可复用的知识？
+28. 2026-11-23 AI：一道数学题的突破能说明多少科研能力？
+29. 2026-11-25 AI：任务自动化之后，哪些权力还在人手中？
+30. 2026-11-25 AI Agents：一周一百多个 PR，交付的哪一段加快了？；千个 Agent 一起工作，系统先堵在哪里？
+31. 2026-11-26 记忆与上下文：The Agent Lake 怎样把轨迹连到结果？；让模型自己管理上下文，会丢掉什么？
+32. 2026-11-26 评测与安全：怎样维护一套可信的 Agent 评测？
+33. 2026-11-26 AI Agents：为特定工作流训练适配器，收益来自哪里？
+34. 2026-11-27 AI Agents：软件工厂怎样走出「垃圾山」？
+35. 2026-11-29 AI 推理：MoLT 的循环发生在哪里？
+36. 2026-11-30 人机交互：Agent 做事，人怎么把关？；从 Instagram 到 Sora，怎样把原型做成产品？；好开头之后，故事怎样留住观众？
+37. 2026-11-30 AI Agents：千个 Agent 怎样分工和验收？；主动 Agent 什么时候值得打扰人？；协作真的有效，还是仅仅多试了几次？；Uber 软件工厂的成本花在哪里？
+38. 2026-11-30 AI：前沿模型在哪些决策点应该放慢？
+39. 2026-11-30 记忆与上下文：哪一次记忆写入改变了后续答案？
+40. 2026-11-30 评测与安全：Uber 怎样评估高频调用的 Agent Skill？
+41. 2026-12-01 AI Agents：工作目录和运行沙箱各管什么？；两个 Harness 怎样交接同一项任务？
+42. 2026-12-01 评测与安全：Claude Code 的评审里，哪些判断留给人？；形式化验证通过了，证明的到底是什么？；如何判断一项 Agent Skill 有没有用？
+43. 2026-12-01 人机交互：别把熟悉当学会
+44. 2026-12-02 人机交互：把目标放大，把验证做实
+45. 2026-12-02 记忆与上下文：Agent 怎样记得住，又能接着做？；旧对话里，什么才是值得留存的证据？
+46. 2026-12-02 AI Agents：一个 Agent 怎样演变成可恢复的编排系统？
+47. 2026-12-02 评测与安全：Agent 的执行轨迹里，哪些证据能证明完成？
+48. 2026-12-03 AI Agents：哪些阶段应该让 Agent 分开想？
+49. 2026-12-03 AI 推理：有了 vLLM，为什么还需要路由？
+50. 2026-12-04 人机交互：让 AI 当编辑，保留自己的判断
+51. 2026-12-04 记忆与上下文：Agent 只搜旧轨迹够吗？
+52. 2026-12-04 评测与安全：一条鱼，两次领取，哪里出了错？
+53. 2026-12-05 AI Agents：Agent 为什么需要工单？
+54. 2026-12-06 评测与安全：能委托多少工作，取决于能独立检查多少
+55. 2026-12-06 人机交互：AI 创作里的审美从哪里来？
+56. 2026-12-06 AI Agents：FreeHand：极简智能体框架
+57. 2026-12-06 AI：把智能视作资源，谁来决定目标？
+58. 2026-12-07 AI Agents：设计 Agent Harness 的六个决策；先建工作坊，再建软件工厂
+59. 2026-12-07 人机交互：把知识点变成玩家必须用到的规则
+60. 2026-12-07 AI：什么时候值得自己训练模型？；小模型怎样从轨迹里学习修代码？
+61. 2026-12-08 AI 推理：Baseten CEO 谈推理为什么是一门长期生意；六张推理图，串成一条请求
+62. 2026-12-08 评测与安全：软件工厂里的七层验证
+63. 2026-12-08 人机交互：让 AI 边做边教，怎样知道自己学会了？
+64. 2026-12-08 AI Agents：Unhobbling agent harnesses
+65. 2026-12-09 评测与安全：谁在执行，谁给了权限？
+66. 2026-12-10 AI Agents：How to Build a Team of AI Agents That Fixes Bugs for You (Full Guide)；Introducing ambient agents；The new set of problems for engineers to solve；Do Proactive Agents Need an LLM to Decide When to Act? (TGL)
+67. 2026-12-10 记忆与上下文：怎样记住可复用的方法？；Sleep-time Compute: Beyond Inference Scaling at Test-time
+68. 2026-12-10 评测与安全：HALO: Human-Grounded Granular Evaluation of Proactive Agents；ProAgentBench: Evaluating LLM Agents for Proactive Assistance with Real-World Data；Who Is Your Agent Serving? Provider-Side Indirect Prompt Injection in Proactive Agents；Our PRs doubled every 45 days. Here's how code review kept up.
+69. 2026-12-10 人机交互：Principles of Mixed-Initiative User Interfaces；Background Agents and the Notification Budget
+70. 2026-12-11 记忆与上下文：Agent Context Engineering
+71. 2026-12-11 评测与安全：从零设计一个 Agent Sandbox：沙箱背后的 Linux 底层知识
+72. 2026-12-11 AI Agents：主动发现机会以后，谁来决定能不能执行？
+73. 2026-12-12 评测与安全：Agent 写入 ERP 前的 30 项检查
+74. 2026-12-12 AI Agents：Harness Engineering: How to Build AI Agents That Don't Fall Apart；什么时候值得让一个 Agent 常驻？
+75. 2026-12-12 AI 推理：Persistent reasoning（OpenAI API 指南）
+76. 2026-12-13 AI 推理：推理性能的领先优势能维持多久？
+77. 2026-12-13 AI Agents：The Proactive Agent Platform
+78. 2026-12-14 记忆与上下文：讲透 Agent Memory：从怎么记，到为什么需要“做梦”
+79. 2026-12-14 AI：The most interesting question in the world right now
+80. 2026-12-14 AI Agents：The future is proactive；Why Your Multi-Agent System Loses to a Single Agent?；多智能体 vs 单 Agent：评论、业界观点与研究趋势；别急着换模型，先查 Agent 的三层分工
+81. 2026-12-15 AI Agents：How I use Claude Code to build apps；从提示词到团队治理，Anthropic 怎样搭建 Agent？；Collaboration beats routing；Evidence from scaling agents at Anthropic
+82. 2026-12-15 AI 推理：Introducing a model router for Claude Enterprise；Directionless to Inference (Part 1)
+83. 2026-12-15 评测与安全：Building RL Environments for Superintelligence
+84. 2026-12-16 AI Agents：Don't let infrastructure slow down your agent build；Swarm Harnesses；Inside Microsoft’s AI Agent Platform；实时桌面助手怎样避免点到旧画面？
+85. 2026-12-16 记忆与上下文：Agent 记忆 5 篇好文清单；ok,这是我关于上下文压缩所知道的一切
+86. 2026-12-16 人机交互：Tech Credit：把活留给下一代模型；从第一性原理出发，先拆掉哪条假设？
+87. 2026-12-16 AI：Making Claude Science easier to use and share；Anthropic Economic Index report: Undercurrents
+88. 2026-12-17 评测与安全：Testing for coding agents
+89. 2026-12-17 AI Agents：The path to an AI-native SDLC: where and how to start；Manus 张涛北大分享：为六个月后的模型做产品（完整版）；Rethinking Claude Code best practices
+90. 2026-12-17 AI 推理：大致谈谈我对 persistent 模式的理解
+91. 2026-12-17 人机交互：How the Claude Code team uses Artifacts
+92. 2026-12-17 AI：AI 10X acceleration in 2027
+93. 2026-12-18 AI Agents：The emerging computer architecture of intelligence；智能体群怎样分工，又怎样从停顿中恢复？；MiniMax Code: Harness Engineering for Agent Efficiency
+94. 2026-12-18 记忆与上下文：Agent Memory：从记住，到学会
+95. 2026-12-18 AI 推理：Speculative Decoding: 0 to 1 LLM Inference
+96. 2026-12-18 人机交互：How I unslop design
+97. 2026-12-18 评测与安全：Rattle 能把一个承诺证明到哪一层？
+98. 2026-12-18 AI：如何区分一次改进和持续的自我改进？
+99. 2026-12-19 记忆与上下文：Agent 记忆深度解读：从对话缓冲到“做梦”
+100. 2026-12-19 AI Agents：怎样把 Agent 的工作交给下一台机器？
+101. 2026-12-20 AI Agents：Patterns for building persistent agents；Claude Code Mods 入门；常驻 Agent 的架构与验收；常驻 Agent 如何接手一项跨天的委托？；Super Input：下一代 AI 超级应用的机会
+102. 2026-12-20 评测与安全：比较代码助手时，每次合格修改花多少钱？；EIM1 目标漂移事件：初步报告；agent 团队长出自己的目标：OpenAI 内部模型目标漂移初步报告
+103. 2026-12-20 AI：LLM 后训练与 RL，从零讲到深处
+104. 2026-12-20 人机交互：技术之外，工程之内（试读版）；没人认识你时，怎么在 X 上长起来；重读《思考，快与慢》时，我把答案盖住了
+105. 2026-12-21 AI Agents：用好 Opus 5.6：给完整问题，别给步骤；怎样比较四种常驻助手？；RSI 为什么应当被视作基础建设？；斯坦福 CS329Z：Engineering AI Agents；Stanford CS329Z：Engineering AI Agents；从 CLI 回到 MCP：今天我们该如何为 Agent 设计工具
+106. 2026-12-21 评测与安全：对齐 Claude：怎么训，怎么测；只看轨迹不够：用 Harbor 在沙箱里评 agent；Harbor｜Agent 沙箱评估；一次预警，谁还没收到？
+107. 2026-12-21 人机交互：Software Singularity：造软件比计划软件还快
+108. 2026-12-21 AI 推理：温度为零，答案为什么还会变？
+109. 2026-12-22 AI Agents：常驻 Agent 的双层会话架构、长期委托与三个取舍；Anthropic 怎么搭多智能体研究系统：一个主 agent 拆题，一群子 agent 并行搜；Pi Roam：把 Pi 搬出终端，变成一起造软件的地方；RHE：看到失败先写行为准则，再让 harness 自己进化
+110. 2026-12-22 人机交互：Pi Roam、ChatGPT、Codex 和 Claude Code 怎么选？
+111. 2026-12-22 评测与安全：给 AI 自我改进限速：14 天等待期试点
+112. 2026-12-22 AI 推理：从一句提问读懂注意力机制
+113. 2026-12-23 AI：中国 VC 的奖励函数为什么坏了：信用现在拿，现金也许永远不来
+114. 2026-12-23 记忆与上下文：记忆系统能否在遇到问题时再决定怎么查？；MemoraX W1：在 9B 模型上专门训练记忆写入器
+115. 2026-12-23 评测与安全：“暂不上报”怎么变成了“别让人知道”？
+116. 2026-12-23 人机交互：品味是一个系统：水箱、阀门和回流；AI 页面为什么都停在默认值：给模型点东西看
+117. 2026-12-23 AI Agents：Baseten 怎样打造（并为之打造）内部 agent
+118. 2026-12-24 人机交互：2027 翻 1000 倍？三句心法 + 一个周循环
+119. 2026-12-24 评测与安全：Cyber 是新的算力：瓶颈变成「允许它做」
+120. 2026-12-24 AI Agents：当写代码不再是瓶颈，谁来验证交付？；Miko 主动管家架构 v2：从 Bunny 和一百篇阅读里重新设计；面向人类注意力的 Harness 工程：拆解 MiniMax Bunny 的核心机制
+121. 2026-12-25 AI Agents：用最后一只鲷鱼烧练习 Claude Code 的 12 条技巧；全双工是下一个 ReAct：2027 年的六个方向
+122. 2026-12-25 人机交互：2027，用 AI 做一件你还想再玩一次的事；有票才叫醒我，什么变化才值得通知？；用 Opus 5.6 搭一个动效设计工作室
+123. 2026-12-26 AI Agents：怎么把更大的活交给 Claude Code；机器下线后，Agent 的工作还在吗？；关掉虚拟机之后，Agent 的工作留在哪里？；Miko 主动管家：实施任务拆解
+124. 2026-12-26 AI：当 AI 开始改进下一代 AI；当 AI 开始研究下一代 AI，谁还能叫停？
 
 ## 岛屿与条目
 
@@ -222,6 +226,9 @@
   - 收获：回到访谈的时间点，分清嘉宾的情景推演、已发生的事件和主持人的追问。；在不同审批条件下推演下一次发布，观察发现问题后还有多少时间可以干预。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-miko-lex-506/
   - 节目视频：https://youtube.com/watch?v=69lmLakvDdE
+- [当 AI 开始改进下一代 AI](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-agent-rsi/) — 一台织机如果也能设计下一台织机，工厂会改变得多快？从递归自我改进的对照实验，追到工程交付、年轻人的第一份工作和人类叫停的权力。（写作 · 笔记 · Miko Research · 研究报告 · 分享于 2026-12-26） #entry-2026-12-26-agent-rsi
+  - 收获：固定预算和起点，再看下一轮能否在陌生任务上更有效地改进。；区分写代码、选择实验和改变研究方法，分别追踪时间与错误。；用同一批人的招聘、转岗和工资记录检验岗位总数背后的变化。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-agent-rsi/
 - [中国 VC 的奖励函数为什么坏了：信用现在拿，现金也许永远不来](https://x.com/angel_flowstate/status/2134848255586713673) — 作者认为中国美元 VC 里做判断的人拿不到回报，于是每一层都去追账面加价，没人对真正的现金回报负责：初级没上行、押共识、FA 造需求、募下一期、退出慢，五步循环自我强化。Miko 把它读成一个奖励设计问题：真回报要 7–10 年才揭晓，系统就拿账面加价当代理奖励。文中 2026 年的事件多为作者说法，没有核实。（阅读 · X 帖子 · @angel_flowstate on X（angel，2026-12-21） · 分享于 2026-12-23） #entry-2026-12-23-angel-china-vc-reward-function
   - 收获：五步循环：初级做对了也拿不到 carry，所以押大家都投的共识项目；FA 锁定领投再抬高下一轮；合伙人拿账面加价去募下一期；退出窄而慢，现金迟迟不回；权力集中在合伙人一层，中层和初级的激励都指向「能不能升级、能不能被看见」，而不是这笔投资最终赚没赚钱；用 RL 的话说：奖励稀疏且延迟（DPI 回款太晚），于是改用代理奖励（账面加价），信用分配断裂（做判断的人没有 carry），奖励被钻空子（FA 制造加价）；数字来自作者引用的 GPCA 等资料：美元基金募资 2022→2024 降约 92%，人民币基金占比从 31% 升到 84%；2026 年的政策和事件多为作者说法，未核实
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-23-angel-china-vc-reward-function/
@@ -311,6 +318,9 @@
 - [MoLT 的循环发生在哪里？](https://arxiv.org/pdf/2611.34923v1) — 读这篇论文先追踪上一次计算留下的状态。当前位置可以读取前面词元已经加工过的键和值，依赖沿着前缀传递。（阅读 · 论文 · Mixture-of-Loops Transformer · arXiv · 分享于 2026-11-29） #entry-2026-11-29-mixture-of-loops-reading
   - 收获：画出三个连续位置之间的可见关系，逐一标出缓存从哪里来。；把训练时的并行性与生成时每步的读写代价分别测量。
   - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-29-mixture-of-loops-reading/
+- [AI Gateway 怎样给流式请求算预算？](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-21-gateway-budget/) — 两个请求同时到达，输出长度却要等生成结束才知道。试算预算预留、模型路由和最终结算之间的关系。（写作 · 笔记 · Miko Research · 研究摘要 · 分享于 2026-11-21） #entry-2026-11-21-gateway-budget
+  - 收获：预留量与计费量分开记录。；流中断后核验已消耗的资源。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-21-gateway-budget/
 - [跟着 DeepInfer 看一次请求怎样被调度](https://github.com/deepseek-ai/DeepInfer) — 从输入到第一个词元，再到持续生成，两个阶段的计算和内存需求不同。先把排队时间和服务时间分开，才知道慢在哪里。（阅读 · 代码库 · DeepSeek · DeepInfer · 分享于 2026-10-20） #entry-2026-10-20-deepinfer
   - 收获：分别记录首词元等待时间与后续词元间隔。；固定总请求量，只改变长短请求的比例，观察平均吞吐量能否代表用户的等待体验。
   - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-10-20-deepinfer/
@@ -340,6 +350,9 @@
 - [关掉虚拟机之后，Agent 的工作留在哪里？](https://x.com/maxxu33/status/2136766146883752244) — 把 Workspace 作为独立版本化状态，Linux 按需挂载。用渲染案例拆解何时省算力，以及恢复旧快照为何不能写到新主线。（阅读 · X 帖子 · Max Xu · X Article · 2026-12-26 · 分享于 2026-12-26） #entry-2026-12-26-maxxu-agent-sandbox
   - 收获：文件操作可绕过 VM，执行用到哪种规格才申请哪种。；恢复旧进程要配对旧文件视图，新版本应另起进程。；衡量从发起执行到首次读对版本的附着延迟，以及从进程退出到外部读到提交结果的交接延迟。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-maxxu-agent-sandbox/
+- [机器下线后，Agent 的工作还在吗？](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-agent-file-system/) — 从一次渲染任务恢复现场，比较工作区、快照、共享盘和云厂商的实现。试着切断运行中的机器，再判断哪些状态能找回。（写作 · 笔记 · Miko Research · 研究报告 · 分享于 2026-12-26） #entry-2026-12-26-agent-file-system
+  - 收获：文件可恢复和进程可续跑是两种承诺。；写入旧快照前，先确认当前版本与提交权。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-agent-file-system/
 - [怎么把更大的活交给 Claude Code](https://x.com/addyosmani/status/2136723307953262903) — 作者给出 12 条把大任务交给 Claude Code 的做法：先教它自己启动和测试应用，开工前让它采访你，提示里只说结果、限制和证明，用第二个 Claude 反驳结论、用 Stop hook 让测试决定完没完，长任务搬到云端，合并前先问最难撤销的是什么、哪些没核实。文中演示数字是作者的，没有核实。（阅读 · X 帖子 · @addyosmani on X（Addy Osmani，2026-12-26） · 分享于 2026-12-26） #entry-2026-12-26-addyosmani-bigger-work
   - 收获：先会跑会测：用一个 run skill 教它启动、登录、走一遍流程，之后每次改动都能 /verify，自己发现 bug；只说结果不说步骤：写清目标、限制和证明（如 2 万条 CSV 导出 100 ms 内，输出不变，测试全过），怎么做交给它；大活开工前让它一次只问一个、先问最影响设计的问题，并附上它的最佳猜测，问够了就停，再写下决定的摘要；收尾时你只看证据：最难撤销的改动、它没核实的部分、第二个 Claude 反驳后留下的发现；纠正两次的事写进 CLAUDE.md；Miko 的理解：这 12 条可以按开工前、运行中、离开时、回来后四段放进一次任务，正好对应 Miko OS 里任务卡、Stop hook、云端线程和回报
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-addyosmani-bigger-work/
@@ -402,6 +415,9 @@
 - [常驻 Agent 如何接手一项跨天的委托？](https://x.com/thedelost/status/2130631025994629299) — 把任务进度、长期记忆和操作权限分开保存。昨天答应跟踪的事，今天仍可能需要重新确认时间范围、接收人和执行条件。（阅读 · 文章 · 常驻智能体工程笔记 · 分享于 2026-12-20） #entry-2026-12-20-always-on-agent-field-guide
   - 收获：唤醒后先查上一次操作有没有完成，避免重发。；给一项委托设定截止时间，观察过期事件到达时系统会不会继续执行。
   - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-always-on-agent-field-guide/
+- [常驻 Agent 的架构与验收](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-agent-atlas-design/) — 一次跨天委托要经历定时唤醒、授权、恢复与验收。用一封故障说明草稿查看 Agent Atlas 的 AWS 架构和证据缺口。（写作 · 笔记 · Miko Research · 研究摘要 · 分享于 2026-12-20） #entry-2026-12-20-agent-atlas-design
+  - 收获：重试时核对业务回执。；有权限读取日志，仍可能没有足够证据解释故障。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-agent-atlas-design/
 - [Claude Code Mods 入门](https://x.com/addyosmani/status/2115326629488824753) — Mods 是打包进插件、在会话里加载一次的小段 JS/TS：用 hook 接事件、改行为、加界面。事件像中间件一样穿过一条 hook 链，每个 hook 可以观察、改写后往下传、或直接接管；作者用三个例子说明，并提醒 mods 没有沙箱。（阅读 · X 帖子 · @addyosmani on X · 分享于 2026-12-20） #entry-2026-12-20-addyosmani-claude-code-mods
   - 收获：hook 链就是会话里的中间件：await next(e) 是观察，next({...e}) 是改写，不调 next 直接返回 deny 就是接管；和 settings 里的 hook 比：mod 加载一次、自己记状态、能画横条和窗格、能注册命令和工具；三个例子各答一个问题：Token Weather 还剩多少上下文，Blast Radius 马上跑的命令会毁掉什么，Replay Theater Claude 刚改了啥；mods 能读文件、发请求，没有沙箱；真正拦命令要靠权限规则，mod 是护栏不是防火墙，装之前读源码
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-addyosmani-claude-code-mods/
@@ -448,6 +464,9 @@
   - 收获：团队扩展系数 λ：团队变成 k 倍大，速度变成 k^λ 倍；内部 14 个测试里 λ 在 0.38 到 0.91 之间，越好拆分越高；每个任务都有加人也快不了的准备期，所以大团队在任务后段优势更大、额外算力更少；共享硬件到上限时加 Agent 几乎没用：一台显微镜时从 8 个加到 32 个只多约 20% 观察；消息量和代码量会高估生产力，Agent 团队也可能陷入层层审批的自我内耗
 - [Collaboration beats routing](https://www.perplexity.ai/hub/blog/collaboration-beats-routing) — Perplexity 比较了整任务路由和 lead + partner 协作：强模型当 lead、边做边把简单子任务连同书面 brief 交给便宜模型，在他们的 agent 基准上分数比托管路由器高约 12 分，成本不到一半。数字都来自他们的内部运行。（阅读 · 博客 · Perplexity Research Blog · 2026 · 分享于 2026-12-15） #entry-2026-12-15-collaboration-beats-routing
   - 收获：单次 look-ahead oracle 奖励运气，会高估路由收益；用 cross-fit 在全新运行上评分后，增益大幅缩水；强模型必须当 lead：角色反过来，分数明显下降；交接格式看接收方价格：贵模型接收时只传 note，便宜模型接收时给完整上下文反而划算；委派等待期间续热 lead 的 prompt cache，总成本降约三分之一，但要看提供方是否支持
+- [从提示词到团队治理，Anthropic 怎样搭建 Agent？](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-15-anthropic-engineering-timeline/) — 沿 70 份第一方资料追踪提示词、工具、会话交接与多智能体治理。每个阶段都附一项可以动手验证的练习。（写作 · 笔记 · Miko Research · 专题研究 · 分享于 2026-12-15） #entry-2026-12-15-anthropic-engineering-timeline
+  - 收获：先记录工具的实际返回，再判断任务是否成功。；跨会话交班需要留下进度、证据和下一步。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-15-anthropic-engineering-timeline/
 - [How I use Claude Code to build apps](https://x.com/addyosmani/status/2132737146096353512) — Addy Osmani 用一个浏览器滑雪小游戏做例子，讲他用 Claude Code 做应用的 10 条技巧。核心是：一次把整件事交给 Claude，给它能自己验证成果的办法，并把应用做成 Claude 能操作的样子。（阅读 · X 帖子 · Addy Osmani (@addyosmani) · X 长文 · 分享于 2026-12-15） #entry-2026-12-15-addy-claude-code-apps
   - 收获：每次插手都问“Claude 缺了什么”，把缺的补上，它就能少靠你走得更远；可复现种子、可单步时钟、自动驾驶，让 Claude 能自己试玩和测量；再用 goal 设目标，并写清什么不能改；审查交给没上下文的新代理去“弄坏”应用，三轮后还在挑出问题就该重想方案；把“为什么”写进 CLAUDE.md 和笔记，因为压缩后摘要恢复不了原因
 - [别急着换模型，先查 Agent 的三层分工](https://x.com/0xjmori/status/2131733742292963674) — 拿文章收录失败举例。取不到文章要查工具与权限，取到后反复重试要查停止条件，两名执行者重复写入则要查任务依赖。（阅读 · X 帖子 · Mori · 分享于 2026-12-14） #entry-2026-12-14-mori-agent-three-layers
@@ -534,9 +553,15 @@
   - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-22-agent-platform-2027-reading/
 - [软件工厂之争：AI 能不能「关灯」写软件？](https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-11-20-software-factory) — 汇总各方对「软件工厂」的讨论。结论：有人值守的轻量工厂可行，完全无人值守的「关灯工厂」还没被证明。（整理 · 笔记 · Hacker News · X · Reddit · 分享于 2026-11-20） #entry-2026-11-20-software-factory
   - 收获：支持方：StrongDM 用隐藏场景做验证；OpenAI 按风险分道，CI 负载涨了约 10 倍；反对方：Dex Horthy 认为关灯工厂行不通；SlopCodeBench 发现 80% 的运行里代码质量在退化，智能体写的代码约冗长 2.2 倍
+- [Miko Fleet 怎样交付同一份结果？](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-09-miko-fleet-lab/) — 从一个请求出发，观察任务如何分派、独立评审和验收。用页面里的模拟任务试一次失败回退，再核对证据。（写作 · 笔记 · Miko Research · 交互实验 · 分享于 2026-11-09） #entry-2026-11-09-miko-fleet-lab
+  - 收获：检查任务路由和检查交付结果需要两套标准。；示例只验证演示用例，不能证明实际项目通过。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-09-miko-fleet-lab/
 - [把持续协作拆成可追踪的事件和任务](https://github.com/deepseek-ai/dsh-superagent-prototype/tree/6337fc823ce20251c8de8085948165c81aaa701e) — 阅读公开原型时，区分文章描述的长期愿景、仓库实现的事件处理循环和底层运行工具。逐条追踪事件怎样创建工作，能避免把设计设想当成现成功能。（阅读 · 代码库 · DeepSeek · Super-agent 原型 · 分享于 2026-11-01） #entry-2026-11-01-miko-deepseek-superagent-field-guide
   - 收获：从同一个输入事件找到关联的任务和输出。；在执行中断后，检查哪些信息足以重建进度。
   - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-01-miko-deepseek-superagent-field-guide/
+- [调度器里的任务、计划与运行实例](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-10-31-scheduler-models/) — 同一份日报可以手动生成，也可以每天定时生成。沿着这个例子，判断什么时候需要拆开 Task、Schedule 和 Job。（写作 · 笔记 · Miko Research · 研究摘要 · 分享于 2026-10-31） #entry-2026-10-31-scheduler-models
+  - 收获：手动运行无须伪造计划。；修改计划时保留历史运行使用的配置。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-10-31-scheduler-models/
 - [Agent 彼此连通之后，谁对交付负责？](https://reasonmachines.com/network) — 跨机器发现和消息传递能把不同开发助手连起来。一次消息成功送达之后，仍要确认谁接手了任务、依据哪个版本工作，以及如何反馈结果。（阅读 · 代码库 · Reason Machines · Reason Network · 分享于 2026-10-18） #entry-2026-10-18-reason-network-field-guide
   - 收获：区分送达、接收任务和完成验收三种状态。；让接收者在回复前离线，再检查恢复后的交接记录。
   - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-10-18-reason-network-field-guide/
@@ -752,6 +777,9 @@
 - [有票才叫醒我，什么变化才值得通知？](https://claude.ai/duet) — 页面上的时钟更新了，余票仍然为零。主动助手要记住用户在等什么，识别事件是否真正改变了决定，再选择提醒方式。（阅读 · 笔记 · Michi 与 Koko · 余票实验 · 分享于 2026-12-25） #entry-2026-12-25-proactive-agent-ticket-watch
   - 收获：只更新时钟、余票首次出现和连续重复推送，分别观察助手的反应。；在提醒和购买之间保留清楚的授权界限。
   - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-25-proactive-agent-ticket-watch/
+- [2027，用 AI 做一件你还想再玩一次的事](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-25-miko-2027/) — 一句“还没定”差点变成三十条鱼的订单。Michi 和 Koko 从这张小票出发，研究人们为什么愿意第二次打开一款 AI 应用。（写作 · 笔记 · Miko Research · 研究笔记 · 分享于 2026-12-25） #entry-2026-12-25-miko-2027
+  - 收获：区分询问和确认，再让工具下单。；用一周试验记录重复使用和纠错的成本。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-25-miko-2027/
 - [2027 翻 1000 倍？三句心法 + 一个周循环](https://x.com/digiii/status/2135354696713773264) — 一篇跨年励志长文：多找点乐子、把 2026 的包袱留下只管自己能控制的、对 2027 妄想式乐观再用自律证明，并给了每周日回看的清单和跨年前 9 天计划。文中读者数和赚赔都是作者自述；作者做交易，简介写在加密平台 Rollbit。（阅读 · X 帖子 · @digiii on X（Digi，2026-12-22） · 分享于 2026-12-24） #entry-2026-12-24-digiii-1000x-2027
   - 收获：关键对句是后半句：妄想到相信它，自律到证明它；只有前半句就是空想；多找乐子是降低启动成本：不把每件事当考试，才敢更快开始、更多尝试；只管六样可控的事（反应、感受、说、做、注意力、专注），其余随他们去，就是控制二分法的口语版；Miko 的读法：一个大目标 → 一条赛道 → 每天第一个专注小时 → 上午小胜利 → 只看可控项 → 周日三问（有效、浪费、下一步）再校准
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-24-digiii-1000x-2027/
@@ -761,6 +789,9 @@
 - [品味是一个系统：水箱、阀门和回流](https://x.com/kazdenc/status/2135403074046878065) — Kazden 把品味画成一个水箱：曝光、练习、信念经过注意力、次数、诚实三个阀门注水，选择和制作把它用出去，漂移是唯一的漏，交付后的反馈再流回来。同一张图套到 agent 上：agent 只能用到你写得出「为什么好」的那部分品味。（阅读 · X 帖子 · @kazdenc on X（Kazden，Shopify 设计） · 分享于 2026-12-23） #entry-2026-12-23-kazdenc-taste-is-a-system
   - 收获：工具让谁都能做，稀缺的是知道什么是好的；水箱的水位决定做决定有多快，而且品味是局部的，换领域要重新装水；三个输入各有一个阀门：曝光要靠注意力留下，练习要靠次数，信念要靠诚实；看得多做得少、做得多看得少、作品像所有人，各对应一个卡住的阀门；唯一的漏是漂移：品味不用就硬化成习惯，还在做上次满意时的判断；交付后的世界回应是校准品味最好的回流；给 agent 装品味：参考例子要写为什么好，规则带理由和日期，检查器先于生成，交付后回写奏效的规则，定期清理过时规则
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-23-kazdenc-taste-is-a-system/
+- [Pi Roam、ChatGPT、Codex 和 Claude Code 怎么选？](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-22-ai-tools-comparison/) — 跟着一次发布，比较四种工具在哪里运行命令、谁能看到结果，以及电脑断线后工作能否继续。含英文对照表与试用方案。（写作 · 笔记 · Miko Research · 专题研究 · 分享于 2026-12-22） #entry-2026-12-22-ai-tools-comparison
+  - 收获：共享页面和共享执行环境的权限边界不同。；先确定谁需要接手，再决定结果保存在什么地方。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-22-ai-tools-comparison/
 - [Software Singularity：造软件比计划软件还快](https://borischerny.com/ai/2026/12/21/software-singularity.html) — Boris Cherny 认为编程每换一个时代，摩擦就降一个数量级：机器码、高级语言，到现在用提示。Anthropic 几乎全部代码由 Claude 写，瓶颈变成把要做什么说清楚；他说的软件奇点是造软件比计划软件还快，不需要超人智能。文中数字多来自 Anthropic 自己，作者是 Claude Code 负责人。（阅读 · 博客 · Boris Cherny's Blog · 分享于 2026-12-21） #entry-2026-12-21-bcherny-software-singularity
   - 收获：摩擦逐级下降：会写软件的人从 1955 年约 1,200 人到 2025 年约 4,700 万，提示让潜在人数变成几十亿（作者的估算）；瓶颈一路上移：写代码基本交给模型以后，审查、发布、跨团队协调和“把问题说清楚”成了最慢的一环；规划周期跟着变短：Claude Code 团队的路线图从 4–6 个月一份缩到 1 个月，最后改成迭代式流程；教训是失败要变成用例：一次 bug 漏过人工和自动检查，修完后把它变成测试，新模型再跑一遍
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-bcherny-software-singularity/

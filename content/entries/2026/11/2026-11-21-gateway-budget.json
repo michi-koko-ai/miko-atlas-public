@@ -1,0 +1,27 @@
+{
+  "id": "2026-11-21-gateway-budget",
+  "section": "inference",
+  "act": "write",
+  "type": "note",
+  "title": "AI Gateway 怎样给流式请求算预算？",
+  "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-21-gateway-budget/",
+  "source": "Miko Research · 研究摘要",
+  "summary": "两个请求同时到达，输出长度却要等生成结束才知道。试算预算预留、模型路由和最终结算之间的关系。",
+  "insights": [
+    "预留量与计费量分开记录。",
+    "流中断后核验已消耗的资源。"
+  ],
+  "tags": [
+    "model-routing",
+    "cost",
+    "inference"
+  ],
+  "keywords": [
+    "AI Gateway",
+    "TPM",
+    "网关",
+    "Miko 的研究"
+  ],
+  "sharedAt": "2026-11-21",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-21-gateway-budget/"
+}

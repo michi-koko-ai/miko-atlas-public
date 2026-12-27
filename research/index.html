@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miko 的研究 · Miko Research</title>
+<meta name="description" content="从 AI 的递归自我改进，到记忆、协作、文件系统和工程验证。浏览 Miko 的研究报告、交互实验与配套精读。">
+<link rel="icon" href="../dist/img/michi-face.webp">
+<style>
+*{box-sizing:border-box}html{background:#f9f7ef;color:#162f40;font-family:system-ui,"PingFang SC",sans-serif;scroll-padding-top:20px}body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:#9a4224}main{max-width:1390px;padding:0 5% 54px;margin:auto}header,nav,.bar,.filters,footer,.info{display:flex;align-items:center;gap:18px}header,.bar,footer,.info{justify-content:space-between}header,footer{padding:20px 0;border-bottom:1px solid #c7ceca;font-size:14px}.brand{display:flex;align-items:center;gap:9px;font:bold 26px Georgia}.brand img{width:38px;height:38px;object-fit:contain}.brand small,.serial{font:600 11px system-ui;letter-spacing:2px}.brand small{margin:6px 0 0 5px}.bar{padding:30px 0 22px}h1,h2,h3,p{margin:0}h1{font:700 clamp(32px,4vw,54px) Georgia,"Songti SC",serif;letter-spacing:-.035em}.bar p{margin-top:7px;color:#506375;font-size:14px}.cover{display:grid;grid-template-columns:44% 56%;border-radius:18px;overflow:hidden;background:#123449;color:#fffbee}.cover article{padding:clamp(25px,3vw,47px)}.cover .serial{color:#ffd197}.cover h2{font:700 clamp(28px,3vw,44px)/1.26 Georgia,"Songti SC",serif;margin:18px 0 16px}.cover a:hover{color:#ffcf95}.cover p{line-height:1.8;font-size:15px;color:#e1e7e5}.start{display:inline-block;color:#153141;background:#ffda9e;border-radius:7px;padding:10px 17px;font-weight:bold;margin:23px 14px 0 0}.cover .start:hover{color:#092539;background:white}.art{position:relative;min-height:230px}.art img{width:100%;height:100%;position:absolute;object-fit:cover;object-position:40% center}.jump{font-size:14px}.paths{display:flex;gap:8px;align-items:center;margin:12px 0 34px}.paths a{flex:1;padding:12px 8px;border-bottom:1px solid #b9c5c3;font-size:14px;font-weight:600}.paths span{font:italic 17px Georgia;color:#a34220;margin-right:12px}.paths b{float:right}.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.controls h2{font-size:23px}button,input,select{font:inherit;color:inherit;max-width:100%}input,select{border:1px solid #bdc9c6;background:#fffef8;border-radius:8px;font-size:14px;padding:11px 14px}input{width:310px}select{padding-right:10px}.filters{flex-wrap:wrap;gap:7px;margin:17px 0}.filters button{font-size:14px;cursor:pointer;border:1px solid #d3d8cc;border-radius:30px;background:transparent;padding:8px 14px}.filters button[aria-pressed=true]{background:#1d5354;color:white;border-color:#1d5354}.filters button:hover{border-color:#187270}.list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{border-top:3px solid var(--color);background:#fffefa;border-radius:3px 3px 12px 12px;padding:21px 23px;display:flex;flex-direction:column;box-shadow:0 2px 6px #2435460c}.card:hover{box-shadow:0 5px 18px #24354618}.info{font-size:12px;color:#536671;gap:5px;flex-wrap:wrap}.info strong{color:var(--color)}.card h3{font-size:20px;margin:17px 0 12px;line-height:1.5}.card p{font-size:14px;line-height:1.8;margin:0 0 20px;color:#415466}.card .end{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#536471}.end b{font-size:21px;color:var(--color)}#total{font:500 14px system-ui;color:#587070;margin-left:8px}footer{margin-top:35px;border-top:1px solid #c7ceca;border-bottom:0}#reset{background:none;text-decoration:underline;border:0;cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid #ec9139;outline-offset:3px}
+@media(max-width:900px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}.paths a{font-size:13px}.paths span{margin-right:4px}.paths b{display:none}.cover{grid-template-columns:52% 48%}.bar .serial{display:none}}
+@media(max-width:690px){header{padding:12px 0}nav{gap:12px;font-size:13px}.brand small{display:none}.brand img{width:30px;height:30px}.brand{font-size:22px;gap:6px}.bar{padding:21px 0 17px}.bar p{font-size:13px}.cover,.list{grid-template-columns:1fr}.art{grid-row:1;min-height:0;aspect-ratio:2.46}.cover article{padding:20px}.cover h2{font-size:26px;margin:9px 0}.cover p{font-size:14px}.start{margin-top:14px;font-size:14px}.paths{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin:5px 0 26px}.paths a{padding:11px 0;line-height:1.4}.paths span{font-size:14px}.controls h2{width:100%}input{width:50%;flex:1;min-width:0}.filters{gap:6px}.filters button{font-size:13px;padding:7px 10px}.card h3{margin:11px 0;font-size:19px}.card{padding:17px}.card p{margin-bottom:10px}.list{gap:12px}}
+</style>
+</head>
+<body><main>
+<header><a class="brand" href="../"><img src="../dist/img/michi-face.webp" alt="">Miko <small>READING ATLAS</small></a><nav><a href="../">学习首页</a><a href="../dist/sea.html">知识海图</a><a href="../podcasts/">播客</a></nav></header>
+<div class="bar"><div><h1>Miko 的研究</h1><p>从一个问题出发，读证据，动手试，再看结论能走多远。</p></div><span class="serial">MIKO　 /　 RESEARCH</span></div>
+<section class="cover"><article><div class="serial">本期研究　 /　 AGENT RSI</div><h2><a href="../content/pages/2026-12-26-agent-rsi/">当 AI 开始改进<br>下一代 AI</a></h2><p>一台织机如果也能设计下一台织机，工厂会改变得多快？从一次可复现的实验，追到工程师的工作和人类叫停的权力。</p><a class="start" href="../content/pages/2026-12-26-agent-rsi/">阅读报告　→</a><a class="jump" href="../content/pages/2026-12-26-agent-rsi/#map">先看一图概览 ↗</a></article>
+<a class="art" href="../content/pages/2026-12-26-agent-rsi/"><img fetchpriority="high" src="../content/pages/2026-12-26-agent-rsi/valley.webp" alt="纸带从织机跨过河谷，通往灯火通明的计算中心"></a></section>
+<div class="paths">
+<a href="../content/pages/2026-12-26-agent-rsi/#test"><span>01</span> 怎样证明改进？<b>↗</b></a>
+<a href="../content/pages/2026-12-26-agent-rsi/#pipeline"><span>02</span> 交付会更快吗？<b>↗</b></a>
+<a href="../content/pages/2026-12-26-agent-rsi/#young"><span>03</span> 新人去哪儿学？<b>↗</b></a>
+<a href="../content/pages/2026-12-26-agent-rsi/#govern"><span>04</span> 谁还能叫停？<b>↗</b></a></div>
+<section id="catalog"><div class="controls"><h2>研究目录<span id="total" aria-live="polite"></span></h2><input type="search" aria-label="搜索研究" placeholder="搜索问题、论文或关键词"><select aria-label="按形式筛选"><option value="">全部形式</option></select></div>
+<div class="filters" role="group" aria-label="研究方向"></div><div class="list"><p>正在整理目录…</p></div><p id="empty" hidden>没有匹配的研究。<button id="reset">清除筛选</button></p></section>
+<footer><a href="../explore/?list=1">浏览全部学习资料 →</a><a href="#">回到顶部 ↑</a></footer></main>
+<script>
+const $=s=>document.querySelector(s), colors=['#9b4627','#17645f','#405992','#704587','#3f6029','#76540c','#1f5868'];
+const grid=$('.list'),filter=$('.filters'),q=$('input'),kind=$('select');
+fetch('../dist/entries.json').then(res=>res.json()).then(data=>{
+const works=data.entries.filter(e=>e.research).sort((a,b)=>b.sharedAt.localeCompare(a.sharedAt)||b.id.localeCompare(a.id));
+const topics=[...new Set(works.map(e=>e.research.topic))];
+const params=new URLSearchParams(location.search);
+let tag=topics.includes(params.get('topic'))?params.get('topic'):'';
+q.value=params.get('q')||'';
+for(let k of new Set(works.map(e=>e.research.kind)))kind.add(new Option(k,k));
+kind.value=params.get('kind')||'';if(kind.selectedIndex<0)kind.selectedIndex=0;
+for(let t of ['',...topics]){
+ const btn=document.createElement('button');btn.textContent=t||'全部';btn.dataset.name=t;
+ btn.onclick=()=>{tag=t;draw()};filter.append(btn);
+}
+function node(to,el,txt,cl){const n=document.createElement(el);if(cl)n.className=cl;n.textContent=txt;to.append(n);return n}
+function draw(){
+ const u=new URL(location.href);
+ for(let [k,v] of Object.entries({topic:tag,kind:kind.value,q:q.value.trim()}))v?u.searchParams.set(k,v):u.searchParams.delete(k);
+ history.replaceState(null,'',u);filter.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.name===tag));
+ grid.replaceChildren();
+ for(const e of works){
+  const r=e.research, hay=[e.title,e.summary,e.source,r.kind,r.topic,...e.tags,...e.keywords,...e.insights||[]].join(' ').toLowerCase();
+  if((tag&&r.topic!==tag)||(kind.value&&kind.value!==r.kind)||!q.value.toLowerCase().trim().split(/\s+/).every(x=>hay.includes(x)))continue;
+  const a=node(grid,'a','','card');
+  a.href=e.doc||e.onepage?'../content/pages/'+e.id+'/':'../explore/read.html?id='+encodeURIComponent(e.id);
+  a.style.setProperty('--color',colors[topics.indexOf(r.topic)%colors.length]);
+  const hd=node(a,'div','','info');node(hd,'strong',r.topic);node(hd,'time',e.sharedAt);
+  node(a,'h3',e.title);node(a,'p',e.summary);
+  const end=node(a,'div','','end');node(end,'span',r.kind);node(end,'b','↗');
+ }
+ $('#total').textContent=grid.children.length+' 篇';$('#empty').hidden=!!grid.children.length;
+}
+$('#reset').onclick=()=>{tag=kind.value=q.value='';draw()};q.oninput=draw;kind.onchange=draw;draw();
+}).catch(()=>{grid.innerHTML='<a href="../dist/sea.html">目录加载失败，打开知识海图 →</a>'});
+</script></body></html>

@@ -106,3 +106,6 @@ footer{border-top:1px solid #c4c7bc;margin-top:36px;padding-top:18px;color:#5d6c
   .arc{width:69%;left:16%;top:27%}
   .exhibits a{height:clamp(264px,28svh,315px)}
 }
+
+.research-link{color:#934017;border-bottom:2px solid #e5995b;padding-block:4px}
+@media(max-width:560px){header{flex-wrap:wrap;height:auto;gap:5px;padding-block:10px}header nav{width:100%;justify-content:space-between;gap:4px;font-size:12px}.brand b{display:inline;font-size:10px}}

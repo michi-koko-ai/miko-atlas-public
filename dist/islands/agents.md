@@ -41,15 +41,18 @@
 - 无人值守的软件工厂能不能成立？
 
 ## 标签
-Harness（27）、多智能体（22）、主动式智能体（19）、编程智能体（17）、智能体架构（15）、评测（15）、编排与长任务（13）、人在回路（10）、智能体记忆（10）、Agent 基础设施（10）、上下文工程（7）、成本（6）、可观测性（6）、安全与权限（6）、注意力与打扰（5）、企业智能体（4）、MCP 与工具（4）、学习路线与综述（4）、代码审查与验证（3）、人与 AI 协作（3）、自我改进（3）、AI 产品与发布（3）、提示词（2）、上下文压缩（2）、模型路由（2）、提示缓存（2）、AI 与经济（1）、KV 缓存（1）、大模型（1）、可复现（1）
+Harness（27）、多智能体（23）、主动式智能体（20）、智能体架构（18）、评测（17）、编程智能体（17）、编排与长任务（16）、Agent 基础设施（12）、人在回路（10）、智能体记忆（10）、上下文工程（7）、成本（6）、可观测性（6）、安全与权限（6）、注意力与打扰（5）、企业智能体（4）、MCP 与工具（4）、学习路线与综述（4）、代码审查与验证（3）、人与 AI 协作（3）、自我改进（3）、AI 产品与发布（3）、提示词（2）、上下文压缩（2）、模型路由（2）、提示缓存（2）、AI 与经济（1）、KV 缓存（1）、大模型（1）、可复现（1）
 
-## 条目（78）
+## 条目（83）
 - [Miko 主动管家：实施任务拆解](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-miko-proactive-implementation-plan/) — 按架构 v2（派单拓扑为 B+）把要实现的系统拆成 13 个组件、八张表、五个里程碑和 46 个任务，每个任务写清交付、怎么测、依赖和大小；对照 Miko OS v1 的现有代码，11 个已有、21 个在原模块上改、14 个新增，所以在 v1 上逐步迁移，不重建。（笔记 · 2026-12-26）
   - 收获：在 v1 上迁移，不重建：v1 已有事件日志、项目 = 频道 + Planner、轻工具的 Chief、三个 harness、审批和预算；v2 主要补持久队列、原话管道、结构化回报、Outbox 和门禁；先竖着切一刀：M0 只有一个入口、一个 harness、一种机检，但每一步都落库、能重放；M1 就上项目层 B+，比 v2 路线图提前，因为 Discord 已是一个项目一个频道、一个任务一个线程；关键路径只有五个组件：底座、Inbox 与调度、Chief、项目层、验收；其余可以并行
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-miko-proactive-implementation-plan/
 - [关掉虚拟机之后，Agent 的工作留在哪里？](https://x.com/maxxu33/status/2136766146883752244) — 把 Workspace 作为独立版本化状态，Linux 按需挂载。用渲染案例拆解何时省算力，以及恢复旧快照为何不能写到新主线。（X 帖子 · 2026-12-26）
   - 收获：文件操作可绕过 VM，执行用到哪种规格才申请哪种。；恢复旧进程要配对旧文件视图，新版本应另起进程。；衡量从发起执行到首次读对版本的附着延迟，以及从进程退出到外部读到提交结果的交接延迟。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-maxxu-agent-sandbox/
+- [机器下线后，Agent 的工作还在吗？](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-agent-file-system/) — 从一次渲染任务恢复现场，比较工作区、快照、共享盘和云厂商的实现。试着切断运行中的机器，再判断哪些状态能找回。（笔记 · 2026-12-26）
+  - 收获：文件可恢复和进程可续跑是两种承诺。；写入旧快照前，先确认当前版本与提交权。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-agent-file-system/
 - [怎么把更大的活交给 Claude Code](https://x.com/addyosmani/status/2136723307953262903) — 作者给出 12 条把大任务交给 Claude Code 的做法：先教它自己启动和测试应用，开工前让它采访你，提示里只说结果、限制和证明，用第二个 Claude 反驳结论、用 Stop hook 让测试决定完没完，长任务搬到云端，合并前先问最难撤销的是什么、哪些没核实。文中演示数字是作者的，没有核实。（X 帖子 · 2026-12-26）
   - 收获：先会跑会测：用一个 run skill 教它启动、登录、走一遍流程，之后每次改动都能 /verify，自己发现 bug；只说结果不说步骤：写清目标、限制和证明（如 2 万条 CSV 导出 100 ms 内，输出不变，测试全过），怎么做交给它；大活开工前让它一次只问一个、先问最影响设计的问题，并附上它的最佳猜测，问够了就停，再写下决定的摘要；收尾时你只看证据：最难撤销的改动、它没核实的部分、第二个 Claude 反驳后留下的发现；纠正两次的事写进 CLAUDE.md；Miko 的理解：这 12 条可以按开工前、运行中、离开时、回来后四段放进一次任务，正好对应 Miko OS 里任务卡、Stop hook、云端线程和回报
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-addyosmani-bigger-work/
@@ -112,6 +115,9 @@ Harness（27）、多智能体（22）、主动式智能体（19）、编程智�
 - [常驻 Agent 如何接手一项跨天的委托？](https://x.com/thedelost/status/2130631025994629299) — 把任务进度、长期记忆和操作权限分开保存。昨天答应跟踪的事，今天仍可能需要重新确认时间范围、接收人和执行条件。（文章 · 2026-12-20）
   - 收获：唤醒后先查上一次操作有没有完成，避免重发。；给一项委托设定截止时间，观察过期事件到达时系统会不会继续执行。
   - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-always-on-agent-field-guide/
+- [常驻 Agent 的架构与验收](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-agent-atlas-design/) — 一次跨天委托要经历定时唤醒、授权、恢复与验收。用一封故障说明草稿查看 Agent Atlas 的 AWS 架构和证据缺口。（笔记 · 2026-12-20）
+  - 收获：重试时核对业务回执。；有权限读取日志，仍可能没有足够证据解释故障。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-agent-atlas-design/
 - [Claude Code Mods 入门](https://x.com/addyosmani/status/2115326629488824753) — Mods 是打包进插件、在会话里加载一次的小段 JS/TS：用 hook 接事件、改行为、加界面。事件像中间件一样穿过一条 hook 链，每个 hook 可以观察、改写后往下传、或直接接管；作者用三个例子说明，并提醒 mods 没有沙箱。（X 帖子 · 2026-12-20）
   - 收获：hook 链就是会话里的中间件：await next(e) 是观察，next({...e}) 是改写，不调 next 直接返回 deny 就是接管；和 settings 里的 hook 比：mod 加载一次、自己记状态、能画横条和窗格、能注册命令和工具；三个例子各答一个问题：Token Weather 还剩多少上下文，Blast Radius 马上跑的命令会毁掉什么，Replay Theater Claude 刚改了啥；mods 能读文件、发请求，没有沙箱；真正拦命令要靠权限规则，mod 是护栏不是防火墙，装之前读源码
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-addyosmani-claude-code-mods/
@@ -158,6 +164,9 @@ Harness（27）、多智能体（22）、主动式智能体（19）、编程智�
   - 收获：团队扩展系数 λ：团队变成 k 倍大，速度变成 k^λ 倍；内部 14 个测试里 λ 在 0.38 到 0.91 之间，越好拆分越高；每个任务都有加人也快不了的准备期，所以大团队在任务后段优势更大、额外算力更少；共享硬件到上限时加 Agent 几乎没用：一台显微镜时从 8 个加到 32 个只多约 20% 观察；消息量和代码量会高估生产力，Agent 团队也可能陷入层层审批的自我内耗
 - [Collaboration beats routing](https://www.perplexity.ai/hub/blog/collaboration-beats-routing) — Perplexity 比较了整任务路由和 lead + partner 协作：强模型当 lead、边做边把简单子任务连同书面 brief 交给便宜模型，在他们的 agent 基准上分数比托管路由器高约 12 分，成本不到一半。数字都来自他们的内部运行。（博客 · 2026-12-15）
   - 收获：单次 look-ahead oracle 奖励运气，会高估路由收益；用 cross-fit 在全新运行上评分后，增益大幅缩水；强模型必须当 lead：角色反过来，分数明显下降；交接格式看接收方价格：贵模型接收时只传 note，便宜模型接收时给完整上下文反而划算；委派等待期间续热 lead 的 prompt cache，总成本降约三分之一，但要看提供方是否支持
+- [从提示词到团队治理，Anthropic 怎样搭建 Agent？](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-15-anthropic-engineering-timeline/) — 沿 70 份第一方资料追踪提示词、工具、会话交接与多智能体治理。每个阶段都附一项可以动手验证的练习。（笔记 · 2026-12-15）
+  - 收获：先记录工具的实际返回，再判断任务是否成功。；跨会话交班需要留下进度、证据和下一步。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-15-anthropic-engineering-timeline/
 - [How I use Claude Code to build apps](https://x.com/addyosmani/status/2132737146096353512) — Addy Osmani 用一个浏览器滑雪小游戏做例子，讲他用 Claude Code 做应用的 10 条技巧。核心是：一次把整件事交给 Claude，给它能自己验证成果的办法，并把应用做成 Claude 能操作的样子。（X 帖子 · 2026-12-15）
   - 收获：每次插手都问“Claude 缺了什么”，把缺的补上，它就能少靠你走得更远；可复现种子、可单步时钟、自动驾驶，让 Claude 能自己试玩和测量；再用 goal 设目标，并写清什么不能改；审查交给没上下文的新代理去“弄坏”应用，三轮后还在挑出问题就该重想方案；把“为什么”写进 CLAUDE.md 和笔记，因为压缩后摘要恢复不了原因
 - [别急着换模型，先查 Agent 的三层分工](https://x.com/0xjmori/status/2131733742292963674) — 拿文章收录失败举例。取不到文章要查工具与权限，取到后反复重试要查停止条件，两名执行者重复写入则要查任务依赖。（X 帖子 · 2026-12-14）
@@ -244,9 +253,15 @@ Harness（27）、多智能体（22）、主动式智能体（19）、编程智�
   - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-22-agent-platform-2027-reading/
 - [软件工厂之争：AI 能不能「关灯」写软件？](https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-11-20-software-factory) — 汇总各方对「软件工厂」的讨论。结论：有人值守的轻量工厂可行，完全无人值守的「关灯工厂」还没被证明。（笔记 · 2026-11-20）
   - 收获：支持方：StrongDM 用隐藏场景做验证；OpenAI 按风险分道，CI 负载涨了约 10 倍；反对方：Dex Horthy 认为关灯工厂行不通；SlopCodeBench 发现 80% 的运行里代码质量在退化，智能体写的代码约冗长 2.2 倍
+- [Miko Fleet 怎样交付同一份结果？](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-09-miko-fleet-lab/) — 从一个请求出发，观察任务如何分派、独立评审和验收。用页面里的模拟任务试一次失败回退，再核对证据。（笔记 · 2026-11-09）
+  - 收获：检查任务路由和检查交付结果需要两套标准。；示例只验证演示用例，不能证明实际项目通过。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-09-miko-fleet-lab/
 - [把持续协作拆成可追踪的事件和任务](https://github.com/deepseek-ai/dsh-superagent-prototype/tree/6337fc823ce20251c8de8085948165c81aaa701e) — 阅读公开原型时，区分文章描述的长期愿景、仓库实现的事件处理循环和底层运行工具。逐条追踪事件怎样创建工作，能避免把设计设想当成现成功能。（代码库 · 2026-11-01）
   - 收获：从同一个输入事件找到关联的任务和输出。；在执行中断后，检查哪些信息足以重建进度。
   - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-01-miko-deepseek-superagent-field-guide/
+- [调度器里的任务、计划与运行实例](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-10-31-scheduler-models/) — 同一份日报可以手动生成，也可以每天定时生成。沿着这个例子，判断什么时候需要拆开 Task、Schedule 和 Job。（笔记 · 2026-10-31）
+  - 收获：手动运行无须伪造计划。；修改计划时保留历史运行使用的配置。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-10-31-scheduler-models/
 - [Agent 彼此连通之后，谁对交付负责？](https://reasonmachines.com/network) — 跨机器发现和消息传递能把不同开发助手连起来。一次消息成功送达之后，仍要确认谁接手了任务、依据哪个版本工作，以及如何反馈结果。（代码库 · 2026-10-18）
   - 收获：区分送达、接收任务和完成验收三种状态。；让接收者在回复前离线，再检查恢复后的交接记录。
   - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-10-18-reason-network-field-guide/

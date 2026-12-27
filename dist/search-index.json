@@ -35,7 +35,11 @@
     "data-model",
     "crash-replay",
     "migration",
-    "miko-os-v1"
+    "miko-os-v1",
+    "Miko 的研究",
+    "Miko Research",
+    "专题研究",
+    "常驻助手"
    ]
   },
   {
@@ -59,7 +63,11 @@
    ],
    "keywords": [
     "miko-lex-506",
-    "播客"
+    "播客",
+    "Miko 的研究",
+    "Miko Research",
+    "配套精读",
+    "递归与治理"
    ]
   },
   {
@@ -84,7 +92,80 @@
     "checkpoint",
     "copy-on-write",
     "存算分离",
-    "agent-harness"
+    "agent-harness",
+    "Miko 的研究",
+    "Miko Research",
+    "配套精读",
+    "文件与调度"
+   ]
+  },
+  {
+   "id": "entry:2026-12-26-agent-rsi",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-26-agent-rsi",
+   "island": "ai",
+   "date": "2026-12-26",
+   "title": "当 AI 开始改进下一代 AI",
+   "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-agent-rsi/",
+   "summary": "一台织机如果也能设计下一台织机，工厂会改变得多快？从递归自我改进的对照实验，追到工程交付、年轻人的第一份工作和人类叫停的权力。",
+   "insights": [
+    "固定预算和起点，再看下一轮能否在陌生任务上更有效地改进。",
+    "区分写代码、选择实验和改变研究方法，分别追踪时间与错误。",
+    "用同一批人的招聘、转岗和工资记录检验岗位总数背后的变化。"
+   ],
+   "tags": [
+    "自我改进",
+    "评测",
+    "AI 安全与对齐",
+    "AI 与经济",
+    "self-improvement",
+    "evaluation",
+    "ai-safety",
+    "ai-economics"
+   ],
+   "keywords": [
+    "Agent RSI",
+    "Recursive Self-Improvement",
+    "递归自我改进",
+    "就业",
+    "治理",
+    "Miko 的研究",
+    "Miko Research",
+    "研究报告",
+    "递归与治理"
+   ]
+  },
+  {
+   "id": "entry:2026-12-26-agent-file-system",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-26-agent-file-system",
+   "island": "agents",
+   "date": "2026-12-26",
+   "title": "机器下线后，Agent 的工作还在吗？",
+   "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-agent-file-system/",
+   "summary": "从一次渲染任务恢复现场，比较工作区、快照、共享盘和云厂商的实现。试着切断运行中的机器，再判断哪些状态能找回。",
+   "insights": [
+    "文件可恢复和进程可续跑是两种承诺。",
+    "写入旧快照前，先确认当前版本与提交权。"
+   ],
+   "tags": [
+    "Agent 基础设施",
+    "智能体架构",
+    "agent-infrastructure",
+    "agent-architecture"
+   ],
+   "keywords": [
+    "Agent File System",
+    "LayerFS",
+    "3FS",
+    "GlideFS",
+    "AWS",
+    "GCP",
+    "Azure",
+    "Miko 的研究",
+    "Miko Research",
+    "研究报告",
+    "文件与调度"
    ]
   },
   {
@@ -229,7 +310,41 @@
    ],
    "keywords": [
     "proactive-agent-ticket-watch",
-    "研究笔记"
+    "研究笔记",
+    "Miko 的研究",
+    "Miko Research",
+    "交互实验",
+    "常驻助手"
+   ]
+  },
+  {
+   "id": "entry:2026-12-25-miko-2027",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-25-miko-2027",
+   "island": "hci",
+   "date": "2026-12-25",
+   "title": "2027，用 AI 做一件你还想再玩一次的事",
+   "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-25-miko-2027/",
+   "summary": "一句“还没定”差点变成三十条鱼的订单。Michi 和 Koko 从这张小票出发，研究人们为什么愿意第二次打开一款 AI 应用。",
+   "insights": [
+    "区分询问和确认，再让工具下单。",
+    "用一周试验记录重复使用和纠错的成本。"
+   ],
+   "tags": [
+    "AI 产品与发布",
+    "人与 AI 协作",
+    "ai-products",
+    "human-ai-collaboration"
+   ],
+   "keywords": [
+    "Michi",
+    "Koko",
+    "Digi",
+    "应用设计",
+    "Miko 的研究",
+    "Miko Research",
+    "研究笔记",
+    "产品与人"
    ]
   },
   {
@@ -336,7 +451,11 @@
     "working-state-ledger",
     "roadmap",
     "layered-dispatch",
-    "project-lead"
+    "project-lead",
+    "Miko 的研究",
+    "Miko Research",
+    "专题研究",
+    "常驻助手"
    ]
   },
   {
@@ -631,7 +750,11 @@
    ],
    "keywords": [
     "hatchery-retrieval-at-test-time",
-    "博客"
+    "博客",
+    "Miko 的研究",
+    "Miko Research",
+    "配套精读",
+    "记忆与检索"
    ]
   },
   {
@@ -738,7 +861,11 @@
     "permissions",
     "roles",
     "multiplayer",
-    "radius"
+    "radius",
+    "Miko 的研究",
+    "Miko Research",
+    "配套精读",
+    "产品与人"
    ]
   },
   {
@@ -837,6 +964,36 @@
     "llm-as-judge",
     "token-budget",
     "citations"
+   ]
+  },
+  {
+   "id": "entry:2026-12-22-ai-tools-comparison",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-22-ai-tools-comparison",
+   "island": "hci",
+   "date": "2026-12-22",
+   "title": "Pi Roam、ChatGPT、Codex 和 Claude Code 怎么选？",
+   "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-22-ai-tools-comparison/",
+   "summary": "跟着一次发布，比较四种工具在哪里运行命令、谁能看到结果，以及电脑断线后工作能否继续。含英文对照表与试用方案。",
+   "insights": [
+    "共享页面和共享执行环境的权限边界不同。",
+    "先确定谁需要接手，再决定结果保存在什么地方。"
+   ],
+   "tags": [
+    "AI 产品与发布",
+    "编程智能体",
+    "ai-products",
+    "coding-agents"
+   ],
+   "keywords": [
+    "Pi Roam",
+    "ChatGPT",
+    "Codex",
+    "Claude Code",
+    "Miko 的研究",
+    "Miko Research",
+    "专题研究",
+    "产品与人"
    ]
   },
   {
@@ -940,7 +1097,11 @@
     "RMSNorm",
     "Split-K",
     "KV Cache",
-    "greedy decoding"
+    "greedy decoding",
+    "Miko 的研究",
+    "Miko Research",
+    "配套精读",
+    "推理与成本"
    ]
   },
   {
@@ -1030,7 +1191,11 @@
     "harness",
     "training",
     "evaluation",
-    "research infrastructure"
+    "research infrastructure",
+    "Miko 的研究",
+    "Miko Research",
+    "研究笔记",
+    "递归与治理"
    ]
   },
   {
@@ -1054,7 +1219,11 @@
    ],
    "keywords": [
     "nadella-asymmetry-of-fire",
-    "文章"
+    "文章",
+    "Miko 的研究",
+    "Miko Research",
+    "配套精读",
+    "产品与人"
    ]
   },
   {
@@ -1078,7 +1247,11 @@
    ],
    "keywords": [
     "miko-agent-observatory",
-    "研究笔记"
+    "研究笔记",
+    "Miko 的研究",
+    "Miko Research",
+    "专题研究",
+    "常驻助手"
    ]
   },
   {
@@ -1493,7 +1666,11 @@
    ],
    "keywords": [
     "coding-agent-accepted-cost",
-    "博客"
+    "博客",
+    "Miko 的研究",
+    "Miko Research",
+    "研究笔记",
+    "协作与验证"
    ]
   },
   {
@@ -1517,7 +1694,42 @@
    ],
    "keywords": [
     "always-on-agent-field-guide",
-    "文章"
+    "文章",
+    "Miko 的研究",
+    "Miko Research",
+    "专题研究",
+    "常驻助手"
+   ]
+  },
+  {
+   "id": "entry:2026-12-20-agent-atlas-design",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-20-agent-atlas-design",
+   "island": "agents",
+   "date": "2026-12-20",
+   "title": "常驻 Agent 的架构与验收",
+   "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-agent-atlas-design/",
+   "summary": "一次跨天委托要经历定时唤醒、授权、恢复与验收。用一封故障说明草稿查看 Agent Atlas 的 AWS 架构和证据缺口。",
+   "insights": [
+    "重试时核对业务回执。",
+    "有权限读取日志，仍可能没有足够证据解释故障。"
+   ],
+   "tags": [
+    "智能体架构",
+    "主动式智能体",
+    "评测",
+    "agent-architecture",
+    "proactive-agents",
+    "evaluation"
+   ],
+   "keywords": [
+    "Agent Atlas",
+    "AWS",
+    "持久化",
+    "常驻助手",
+    "Miko 的研究",
+    "Miko Research",
+    "研究摘要"
    ]
   },
   {
@@ -1610,7 +1822,11 @@
    ],
    "keywords": [
     "agentfs-deepseek-3fs",
-    "开源项目"
+    "开源项目",
+    "Miko 的研究",
+    "Miko Research",
+    "专题研究",
+    "文件与调度"
    ]
   },
   {
@@ -1647,7 +1863,11 @@
     "coala",
     "episodic-memory",
     "semantic-memory",
-    "procedural-memory"
+    "procedural-memory",
+    "Miko 的研究",
+    "Miko Research",
+    "研究笔记",
+    "记忆与检索"
    ]
   },
   {
@@ -1671,7 +1891,11 @@
    ],
    "keywords": [
     "recursive-self-improvement-research",
-    "研究笔记"
+    "研究笔记",
+    "Miko 的研究",
+    "Miko Research",
+    "专题研究",
+    "递归与治理"
    ]
   },
   {
@@ -1816,7 +2040,11 @@
    ],
    "keywords": [
     "agentic-swarms-research",
-    "研究笔记"
+    "研究笔记",
+    "Miko 的研究",
+    "Miko Research",
+    "专题研究",
+    "协作与验证"
    ]
   },
   {
@@ -1843,7 +2071,11 @@
     "记忆",
     "MemGPT",
     "Letta",
-    "Mastra"
+    "Mastra",
+    "Miko 的研究",
+    "Miko Research",
+    "专题研究",
+    "记忆与检索"
    ]
   },
   {
@@ -2548,6 +2780,36 @@
    ]
   },
   {
+   "id": "entry:2026-12-15-anthropic-engineering-timeline",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-15-anthropic-engineering-timeline",
+   "island": "agents",
+   "date": "2026-12-15",
+   "title": "从提示词到团队治理，Anthropic 怎样搭建 Agent？",
+   "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-15-anthropic-engineering-timeline/",
+   "summary": "沿 70 份第一方资料追踪提示词、工具、会话交接与多智能体治理。每个阶段都附一项可以动手验证的练习。",
+   "insights": [
+    "先记录工具的实际返回，再判断任务是否成功。",
+    "跨会话交班需要留下进度、证据和下一步。"
+   ],
+   "tags": [
+    "智能体架构",
+    "编排与长任务",
+    "agent-architecture",
+    "orchestration"
+   ],
+   "keywords": [
+    "Anthropic",
+    "Claude Code",
+    "Harness",
+    "时间线",
+    "Miko 的研究",
+    "Miko Research",
+    "专题研究",
+    "协作与验证"
+   ]
+  },
+  {
    "id": "entry:2026-12-15-addy-claude-code-apps",
    "kind": "entry",
    "anchor": "#entry-2026-12-15-addy-claude-code-apps",
@@ -2626,7 +2888,11 @@
    ],
    "keywords": [
     "single-agent",
-    "research-trends"
+    "research-trends",
+    "Miko 的研究",
+    "Miko Research",
+    "专题研究",
+    "协作与验证"
    ]
   },
   {
@@ -3687,7 +3953,11 @@
    ],
    "keywords": [
     "michi-koko-formal-lab",
-    "研究笔记"
+    "研究笔记",
+    "Miko 的研究",
+    "Miko Research",
+    "交互实验",
+    "协作与验证"
    ]
   },
   {
@@ -3851,7 +4121,11 @@
    ],
    "keywords": [
     "anthropic-agent-orchestration-lab",
-    "研究笔记"
+    "研究笔记",
+    "Miko 的研究",
+    "Miko Research",
+    "专题研究",
+    "协作与验证"
    ]
   },
   {
@@ -3875,7 +4149,11 @@
    ],
    "keywords": [
     "agent-context-memory-field-guide",
-    "长帖"
+    "长帖",
+    "Miko 的研究",
+    "Miko Research",
+    "配套精读",
+    "记忆与检索"
    ]
   },
   {
@@ -4565,6 +4843,37 @@
    ]
   },
   {
+   "id": "entry:2026-11-21-gateway-budget",
+   "kind": "entry",
+   "anchor": "#entry-2026-11-21-gateway-budget",
+   "island": "inference",
+   "date": "2026-11-21",
+   "title": "AI Gateway 怎样给流式请求算预算？",
+   "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-21-gateway-budget/",
+   "summary": "两个请求同时到达，输出长度却要等生成结束才知道。试算预算预留、模型路由和最终结算之间的关系。",
+   "insights": [
+    "预留量与计费量分开记录。",
+    "流中断后核验已消耗的资源。"
+   ],
+   "tags": [
+    "模型路由",
+    "成本",
+    "推理服务",
+    "model-routing",
+    "cost",
+    "inference"
+   ],
+   "keywords": [
+    "AI Gateway",
+    "TPM",
+    "网关",
+    "Miko 的研究",
+    "Miko Research",
+    "研究摘要",
+    "推理与成本"
+   ]
+  },
+  {
    "id": "entry:2026-11-20-software-factory",
    "kind": "entry",
    "anchor": "#entry-2026-11-20-software-factory",
@@ -4585,7 +4894,42 @@
    ],
    "keywords": [
     "software-factory",
-    "debate"
+    "debate",
+    "Miko 的研究",
+    "Miko Research",
+    "研究笔记",
+    "协作与验证"
+   ]
+  },
+  {
+   "id": "entry:2026-11-09-miko-fleet-lab",
+   "kind": "entry",
+   "anchor": "#entry-2026-11-09-miko-fleet-lab",
+   "island": "agents",
+   "date": "2026-11-09",
+   "title": "Miko Fleet 怎样交付同一份结果？",
+   "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-09-miko-fleet-lab/",
+   "summary": "从一个请求出发，观察任务如何分派、独立评审和验收。用页面里的模拟任务试一次失败回退，再核对证据。",
+   "insights": [
+    "检查任务路由和检查交付结果需要两套标准。",
+    "示例只验证演示用例，不能证明实际项目通过。"
+   ],
+   "tags": [
+    "多智能体",
+    "评测",
+    "编排与长任务",
+    "multi-agent",
+    "evaluation",
+    "orchestration"
+   ],
+   "keywords": [
+    "Miko Fleet",
+    "SDLC",
+    "验证",
+    "Miko 的研究",
+    "Miko Research",
+    "交互实验",
+    "协作与验证"
    ]
   },
   {
@@ -4610,6 +4954,35 @@
    "keywords": [
     "miko-deepseek-superagent-field-guide",
     "开源项目"
+   ]
+  },
+  {
+   "id": "entry:2026-10-31-scheduler-models",
+   "kind": "entry",
+   "anchor": "#entry-2026-10-31-scheduler-models",
+   "island": "agents",
+   "date": "2026-10-31",
+   "title": "调度器里的任务、计划与运行实例",
+   "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-10-31-scheduler-models/",
+   "summary": "同一份日报可以手动生成，也可以每天定时生成。沿着这个例子，判断什么时候需要拆开 Task、Schedule 和 Job。",
+   "insights": [
+    "手动运行无须伪造计划。",
+    "修改计划时保留历史运行使用的配置。"
+   ],
+   "tags": [
+    "Agent 基础设施",
+    "编排与长任务",
+    "agent-infrastructure",
+    "orchestration"
+   ],
+   "keywords": [
+    "Job Scheduler",
+    "定时任务",
+    "队列",
+    "Miko 的研究",
+    "Miko Research",
+    "研究摘要",
+    "文件与调度"
    ]
   },
   {
@@ -4655,7 +5028,11 @@
    ],
    "keywords": [
     "open-models-tokens-chips",
-    "长帖"
+    "长帖",
+    "Miko 的研究",
+    "Miko Research",
+    "配套精读",
+    "推理与成本"
    ]
   },
   {

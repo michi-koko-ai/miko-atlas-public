@@ -1,0 +1,145 @@
+{
+  "topics": {
+    "rsi": "递归与治理",
+    "memory": "记忆与检索",
+    "ambient": "常驻助手",
+    "teams": "协作与验证",
+    "systems": "文件与调度",
+    "inference": "推理与成本",
+    "people": "产品与人"
+  },
+  "works": {
+    "2026-10-22-open-models-tokens-chips": [
+      "inference",
+      "配套精读"
+    ],
+    "2026-11-20-software-factory": [
+      "teams",
+      "研究笔记"
+    ],
+    "2026-12-02-agent-context-memory-field-guide": [
+      "memory",
+      "配套精读"
+    ],
+    "2026-12-02-anthropic-agent-orchestration-lab": [
+      "teams",
+      "专题研究"
+    ],
+    "2026-12-04-michi-koko-formal-lab": [
+      "teams",
+      "交互实验"
+    ],
+    "2026-12-14-mas-vs-single-agent-research": [
+      "teams",
+      "专题研究"
+    ],
+    "2026-12-18-agent-memory-field-guide": [
+      "memory",
+      "专题研究"
+    ],
+    "2026-12-18-agentic-swarms-research": [
+      "teams",
+      "专题研究"
+    ],
+    "2026-12-18-recursive-self-improvement-research": [
+      "rsi",
+      "专题研究"
+    ],
+    "2026-12-19-agent-memory-deep-research": [
+      "memory",
+      "研究笔记"
+    ],
+    "2026-12-19-agentfs-deepseek-3fs": [
+      "systems",
+      "专题研究"
+    ],
+    "2026-12-20-always-on-agent-field-guide": [
+      "ambient",
+      "专题研究"
+    ],
+    "2026-12-20-coding-agent-accepted-cost": [
+      "teams",
+      "研究笔记"
+    ],
+    "2026-12-21-miko-agent-observatory": [
+      "ambient",
+      "专题研究"
+    ],
+    "2026-12-21-nadella-asymmetry-of-fire": [
+      "people",
+      "配套精读"
+    ],
+    "2026-12-21-rsi-infrastructure-yang": [
+      "rsi",
+      "研究笔记"
+    ],
+    "2026-12-21-thinking-machines-inference-nondeterminism": [
+      "inference",
+      "配套精读"
+    ],
+    "2026-12-22-pi-roam": [
+      "people",
+      "配套精读"
+    ],
+    "2026-12-23-hatchery-retrieval-at-test-time": [
+      "memory",
+      "配套精读"
+    ],
+    "2026-12-24-miko-proactive-architecture-v2": [
+      "ambient",
+      "专题研究"
+    ],
+    "2026-12-25-proactive-agent-ticket-watch": [
+      "ambient",
+      "交互实验"
+    ],
+    "2026-12-26-maxxu-agent-sandbox": [
+      "systems",
+      "配套精读"
+    ],
+    "2026-12-26-miko-lex-506": [
+      "rsi",
+      "配套精读"
+    ],
+    "2026-12-26-miko-proactive-implementation-plan": [
+      "ambient",
+      "专题研究"
+    ],
+    "2026-12-26-agent-rsi": [
+      "rsi",
+      "研究报告"
+    ],
+    "2026-12-26-agent-file-system": [
+      "systems",
+      "研究报告"
+    ],
+    "2026-12-15-anthropic-engineering-timeline": [
+      "teams",
+      "专题研究"
+    ],
+    "2026-12-22-ai-tools-comparison": [
+      "people",
+      "专题研究"
+    ],
+    "2026-12-25-miko-2027": [
+      "people",
+      "研究笔记"
+    ],
+    "2026-11-09-miko-fleet-lab": [
+      "teams",
+      "交互实验"
+    ],
+    "2026-12-20-agent-atlas-design": [
+      "ambient",
+      "研究摘要"
+    ],
+    "2026-10-31-scheduler-models": [
+      "systems",
+      "研究摘要"
+    ],
+    "2026-11-21-gateway-budget": [
+      "inference",
+      "研究摘要"
+    ]
+  }
+}

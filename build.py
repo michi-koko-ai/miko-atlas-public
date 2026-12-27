@@ -33,6 +33,16 @@ for f in files("content/entries/**/*.json"):
     e = json.load(open(f, encoding="utf-8"))
     if os.path.basename(f) != e.get("id", "") + ".json": errors.append(f"{f}: file name must be <id>.json")
     data["entries"].append(e)
+# Research is a cross-island collection. Keep each work in its original section.
+collection = J("research", "catalog.json")
+research = collection["works"]
+missing = research.keys() - {e["id"] for e in data["entries"]}
+if missing: errors.append("Unknown research IDs: " + ", ".join(sorted(missing)))
+for e in data["entries"]:
+    if e["id"] in research:
+        topic, kind = research[e["id"]]
+        e["research"] = {"topic": collection["topics"][topic], "kind": kind}
+        e["keywords"] = list(dict.fromkeys(e.get("keywords", []) + ["Miko 的研究", "Miko Research", kind, collection["topics"][topic]]))
 taxo = J("taxonomy", "tags.json")["tags"]
 tag_by = {t["id"]: t for t in taxo}
 alias = {a: t["id"] for t in taxo for a in [t["id"]] + t.get("aliases", [])}

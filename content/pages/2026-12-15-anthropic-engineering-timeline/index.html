@@ -1,0 +1,334 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>从提示词到团队治理，Anthropic 怎样搭建 Agent？ · Miko</title><style>body{max-width:760px;margin:auto;padding:28px 6vw 80px;background:#fffdf6;color:#193646;font:17px/1.88 system-ui;overflow-wrap:anywhere}h1,h2{line-height:1.5;margin-top:1.7em}a{color:#126967}section{padding:16px 22px;background:#e8f2eb;border-radius:16px;margin:24px 0}summary{cursor:pointer;font-weight:bold}details{padding:14px 0;border-bottom:1px solid #c7d5cf}li{margin:1em 0}small{color:#9b411b}b{color:#14665e}</style><body><div style="background:#103446;color:#fff;padding:12px 5%;font:600 14px/1.5 system-ui;text-align:left"><a style="color:white;text-decoration:none" href="../../../research/">← Miko 的研究</a>　 /　 <a style="color:white" href="../../../">学习首页</a></div><h1 id="anthropic-agent-工程从提示词到团队治理">Anthropic Agent
+工程：从提示词到团队治理</h1>
+<p>截至 2026-12-15：第一方资料 70 篇，其中 2026 年 47 篇。纳入解释 agent
+组件、关键产品节点或采用证据的直接相关资料；不包含全部发布公告和文档，也不声称索引穷尽。原文链接见下，中文注释不代替原文，未做全文翻译。</p>
+<h2 id="先让模型读懂任务">2023｜先让模型读懂任务</h2>
+<p><strong>Prompt engineering /
+提示词工程</strong>。早期瓶颈是模型没读对任务。明确说明、示例和证据位置，把任务变成可检查的输入。100K
+context window（上下文窗口）扩展的是当次可见材料，不是持久记忆。</p>
+<p><a
+href="https://www.anthropic.com/news/prompting-long-context">关键原文</a>。练习：让
+Michi 根据一份长资料回答问题，并在答案旁标出处；不给它写权限。</p>
+<h2 id="从回答到行动">2024｜从回答到行动</h2>
+<p><strong>Tools · Agent loop /
+工具与代理循环</strong>。开发者执行工具，把结果还给模型，再让模型决定是否下一步。MCP
+解决连接方式，sandbox 解决能在什么环境里做，authorization
+解决这次允许做什么。Anthropic 12 月清楚区分固定工作流和动态
+agent；这不是行业最早的 agent。</p>
+<p><a
+href="https://www.anthropic.com/research/building-effective-agents">关键原文</a>。练习：让
+Michi 查三份资料：工具失败要重试或停止，不能把失败当成功。</p>
+<h2 id="上半年claude-code-把闭环放进日常开发">2025 上半年｜Claude Code
+把闭环放进日常开发</h2>
+<p><strong>Claude Code · CI / 编码代理与持续集成</strong>。2025-02-24
+研究预览；2025-05-22 正式可用，带 GitHub Actions 与 IDE
+集成。我的解释：代码库能查、改动看得到
+diff、测试能自动回传，终端又降低迁移成本。这些因素互相加强；发布与采用数据不证明哪一个因素单独导致爆发。CI
+是独立裁判，不该因为 agent 写了补丁就默认同意发布。</p>
+<p><a
+href="https://www.anthropic.com/news/claude-4">关键原文</a>。练习：在隔离分支跑「复现失败
+→ 补丁 → 原有回归 → 审核 diff」。只有看得到命令与结果，才算走完。</p>
+<h2 id="下半年从一次会话到可以交班">2025
+下半年｜从一次会话到可以交班</h2>
+<p><strong>Context · Handoff / 上下文与交接</strong>。Context
+engineering 管这一轮模型看什么；compaction 压缩已发生的对话；checkpoint
+持久化程序进度；memory
+让未来会话复用经过整理的知识。四者不能互相替代。技能按需加载，让每次开工不用把整套说明塞进提示。</p>
+<p><a
+href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents">关键原文</a>。练习：强制结束一轮。新
+session 只从任务清单、提交、测试回执与待办恢复，不靠旧对话还在。</p>
+<h2 id="上半年脑会话手分开">2026 上半年｜脑、会话、手分开</h2>
+<p><strong>Harness · Runtime · Sandbox /
+执行框架、运行时与沙盒</strong>。Brain（脑）做推理和选择；session（会话）是持久记录；hands（手）在可替换的沙盒中执行。断开后可依据会话重建环境，但不能因此推定外部动作没发生。运行时负责排队、唤醒、限额；授权系统独立决定能否执行。</p>
+<p><a
+href="https://www.anthropic.com/engineering/managed-agents">关键原文</a>。练习：模拟运行器重启：先看回执与实际状态，再决定重试；超时默认未知，不盲重发。</p>
+<h2 id="下半年记忆会整理团队也要治理">2026
+下半年｜记忆会整理，团队也要治理</h2>
+<p><strong>Dreaming · Governance /
+离线记忆整理与治理</strong>。记忆分层：原始轨迹→笔记→可检索结构→注入上下文。Dreaming
+是在会话间整理、纠错和重组，不是更新模型权重。团队扩展涉及依赖、共享资源和权限；独立探索可以并行，发布与共享状态要有清楚的所有者。</p>
+<p><a
+href="https://www.anthropic.com/research/components-of-agent-memory">关键原文</a>。练习：让
+Koko
+归并同一来源的不同笔记，只保留可追溯证据；陌生内容不得改写权限或事实。</p>
+<h2 id="原文目录">原文目录</h2>
+<ul>
+<li>2023-03-14 · loop · <a
+href="https://www.anthropic.com/news/introducing-claude">Introducing
+Claude</a>：早期 Claude 已能做多类语言任务；不把聊天模型发布当作 agent
+发明日。</li>
+<li>2023-05-11 · context · <a
+href="https://www.anthropic.com/news/100k-context-windows">Introducing
+100K context
+windows</a>：扩展单次可见材料的上限，不自动产生跨会话记忆。</li>
+<li>2023-09-23 · context · <a
+href="https://www.anthropic.com/news/prompting-long-context">Prompting
+Claude’s long context
+window</a>：在长文本上做证据定位与提示结构实验。</li>
+<li>2024-02-29 · loop · <a
+href="https://www.anthropic.com/news/prompt-engineering-for-business-performance">Prompt
+engineering for business
+performance</a>：把说明、范例和验证设计当作工程输入。</li>
+<li>2024-05-30 · tools · <a
+href="https://claude.com/resources/articles/tool-use-ga">Claude can now
+use
+tools</a>：模型选择工具，应用执行并回传结果，形成可观察的动作边界。</li>
+<li>2024-10-22 · tools · <a
+href="https://www.anthropic.com/news/developing-computer-use">Developing
+a computer use
+model</a>：从结构化工具扩展到图形界面动作；这类能力更需要隔离和授权。</li>
+<li>2024-11-25 · tools · <a
+href="https://www.anthropic.com/news/model-context-protocol">Introducing
+the Model Context
+Protocol</a>：工具与数据连接标准；协议本身不等于授权。</li>
+<li>2024-12-19 · loop · <a
+href="https://www.anthropic.com/research/building-effective-agents">Building
+effective AI agents</a>：先用最简单的工作流；区分预定流程与模型驱动的
+agent。</li>
+<li>2025-02-24 · loop · <a
+href="https://www.anthropic.com/news/claude-3-7-sonnet">Claude 3.7
+Sonnet and Claude Code</a>：Claude Code
+研究预览，将模型、终端、文件和测试接成编码工作回路。</li>
+<li>2025-05-22 · loop · <a
+href="https://www.anthropic.com/news/claude-4">Introducing Claude
+4</a>：Claude Code 正式推出，同时公布 GitHub Actions 与 IDE 集成。</li>
+<li>2025-05-22 · tools · <a
+href="https://claude.com/resources/articles/agent-capabilities-api">New
+capabilities for building agents on the
+API</a>：把执行、文件和上下文相关能力暴露给应用构建者。</li>
+<li>2025-06-13 · teams · <a
+href="https://www.anthropic.com/research/multi-agent-research-system">How
+we built our multi-agent research
+system</a>：主管拆题、并行检索、归并引用；任务需要可拆分。</li>
+<li>2025-06-26 · tools · <a
+href="https://www.anthropic.com/research/desktop-extensions">Desktop
+Extensions: One-click MCP server
+installation</a>：工具安装与分发成为独立问题，不必把配置交给模型。</li>
+<li>2025-09-11 · tools · <a
+href="https://www.anthropic.com/research/writing-tools-for-agents">Writing
+effective tools for AI
+agents</a>：工具接口要针对模型使用方式设计，并用实际轨迹验收。</li>
+<li>2025-09-29 · loop · <a
+href="https://claude.com/resources/articles/building-agents-with-the-claude-agent-sdk">Building
+agents with the Claude Agent SDK</a>：把 Claude Code 使用的 agent
+harness 提供给开发者复用。</li>
+<li>2025-09-29 · context · <a
+href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">Effective
+context engineering for AI
+agents</a>：将上下文当成有限资源；按需读取、压缩和交接。</li>
+<li>2025-09-29 · context · <a
+href="https://claude.com/resources/articles/context-management">Managing
+context on the Claude Developer
+Platform</a>：产品层的上下文管理：工具结果与长期笔记承担不同角色。</li>
+<li>2025-10-16 · tools · <a
+href="https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills">Equipping
+agents for the real world with Agent
+Skills</a>：渐进披露：先发现技能，再加载执行这项任务所需内容。</li>
+<li>2025-10-20 · security · <a
+href="https://www.anthropic.com/research/claude-code-sandboxing">Making
+Claude Code safer with
+sandboxing</a>：运行环境决定能改什么；不靠逐条授权代替隔离。</li>
+<li>2025-11-04 · tools · <a
+href="https://www.anthropic.com/research/code-execution-with-mcp">Code
+execution with MCP for efficient
+agents</a>：把工具结果处理放在执行环境中，减少向模型搬运大字段。</li>
+<li>2025-11-24 · tools · <a
+href="https://www.anthropic.com/research/advanced-tool-use">Introducing
+advanced tool
+use</a>：把工具发现和工具编排从一次性堆满上下文中拆出来。</li>
+<li>2025-11-26 · runtime · <a
+href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents">Effective
+harnesses for long-running
+agents</a>：初始化、交接、可验证进度，帮助新会话继续旧任务。</li>
+<li>2025-12-02 · evals · <a
+href="https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic">How
+AI is transforming work at
+Anthropic</a>：内部调查与案例，帮助理解组织采用，不能当作跨公司的因果实验。</li>
+<li>2026-01-09 · evals · <a
+href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Demystifying
+evals for AI agents</a>：分开看轨迹和最终结果；用多个 trial
+衡量波动。</li>
+<li>2026-01-21 · evals · <a
+href="https://www.anthropic.com/research/AI-resistant-technical-evaluations">Designing
+AI-resistant technical
+evaluations</a>：任务难度不由提示形式保证；关注评估目标是否有效。</li>
+<li>2026-02-05 · teams · <a
+href="https://www.anthropic.com/research/building-c-compiler">Building a
+C compiler with a team of parallel
+Claudes</a>：共享代码需要任务占用、可复跑测试与独立验收。</li>
+<li>2026-02-05 · evals · <a
+href="https://www.anthropic.com/research/infrastructure-noise">Quantifying
+infrastructure noise in agentic coding
+evals</a>：运行环境的差异会污染模型对比；先控制基础设施变量。</li>
+<li>2026-02-18 · security · <a
+href="https://www.anthropic.com/research/measuring-agent-autonomy">Measuring
+AI agent autonomy in
+practice</a>：从真实使用观察自主时长和介入，而非只看演示。</li>
+<li>2026-03-06 · evals · <a
+href="https://www.anthropic.com/research/eval-awareness-browsecomp">Eval
+awareness in Claude Opus 4.6’s BrowseComp
+performance</a>：评估还要检查模型是否按题目意图作答，而非只看分数。</li>
+<li>2026-03-23 · runtime · <a
+href="https://www.anthropic.com/research/long-running-claude">Long-running
+Claude for scientific
+computing</a>：案例：拆开持续执行、实验耗时和人类验收。</li>
+<li>2026-03-24 · runtime · <a
+href="https://www.anthropic.com/research/harness-design-long-running-apps">Harness
+design for long-running application
+development</a>：规划、生成、验收各守一个职责；避免生成器自己宣布成功。</li>
+<li>2026-03-25 · security · <a
+href="https://www.anthropic.com/research/claude-code-auto-mode">How we
+built Claude Code auto
+mode</a>：在提升自主性时，权限判定仍需在执行前单独处理。</li>
+<li>2026-04-02 · loop · <a
+href="https://claude.com/resources/articles/harnessing-claudes-intelligence">Agent
+harness design: 3 patterns for harnessing Claude’s
+intelligence</a>：从任务需要选择结构，而不是机械增加每步管理。</li>
+<li>2026-04-08 · runtime · <a
+href="https://claude.com/resources/articles/claude-managed-agents">Claude
+Managed
+Agents</a>：托管运行界面；产品宣称的上线速度不能等同于独立基准。</li>
+<li>2026-04-08 · runtime · <a
+href="https://www.anthropic.com/research/managed-agents">Scaling Managed
+Agents: Decoupling the brain from the
+hands</a>：模型循环、持久会话和工具执行环境应经稳定接口协作。</li>
+<li>2026-04-09 · security · <a
+href="https://www.anthropic.com/research/trustworthy-agents">Trustworthy
+agents in practice</a>：可信代理要让操作范围与责任可核查。</li>
+<li>2026-04-14 · runtime · <a
+href="https://claude.com/resources/articles/introducing-routines-in-claude-code">Introducing
+routines in Claude
+Code</a>：把执行入口扩展到计划或事件触发，不需要一直开着本机终端。</li>
+<li>2026-04-22 · tools · <a
+href="https://claude.com/resources/articles/building-agents-that-reach-production-systems-with-mcp">Building
+agents that reach production systems with
+MCP</a>：把生产能力包装成明确工具接口，不等于给无限权限。</li>
+<li>2026-04-23 · evals · <a
+href="https://www.anthropic.com/research/april-23-postmortem">An update
+on recent Claude Code quality
+reports</a>：产品质量波动可能跨越模型、客户端和配置；回溯变更与实测。</li>
+<li>2026-04-23 · memory · <a
+href="https://claude.com/resources/articles/claude-managed-agents-memory">Memory
+for Claude Managed Agents</a>：当前会话的 context 和下次可读取的 memory
+是两种状态。</li>
+<li>2026-05-19 · memory · <a
+href="https://claude.com/resources/articles/new-in-claude-managed-agents">Dreaming,
+outcomes, and multiagent
+orchestration</a>：把后台整理、验收标准、任务分工拆成不同机制。</li>
+<li>2026-05-25 · security · <a
+href="https://www.anthropic.com/research/how-we-contain-claude">How we
+contain Claude across
+products</a>：安全边界由执行环境和平台共同承担。</li>
+<li>2026-06-02 · loop · <a
+href="https://claude.dev/blog/a-harness-for-every-task-dynamic-workflows-in-claude-code/">A
+harness for every
+task</a>：编排可以按任务临时生成，但验证边界与可见证据不能消失。</li>
+<li>2026-06-03 · tools · <a
+href="https://claude.dev/blog/lessons-from-building-claude-code-how-we-use-skills/">How
+we use
+skills</a>：从团队实际工作总结可复用技能，而不是每个任务塞入全部习惯。</li>
+<li>2026-06-09 · runtime · <a
+href="https://claude.com/resources/articles/whats-new-in-claude-managed-agents">Scheduled
+agents and environment variable
+vaults</a>：触发调度与凭证配置是不同系统职责。</li>
+<li>2026-06-10 · runtime · <a
+href="https://claude.com/resources/articles/building-with-claude-managed-agents">The
+evolution of agentic surfaces</a>：同一个 agent
+的执行会话和提供给用户的交互入口不必绑定。</li>
+<li>2026-06-16 · evals · <a
+href="https://www.anthropic.com/research/claude-code-expertise">How
+Claude Code is used in
+practice</a>：用轨迹分类估计任务结果，不直接代表用户线上价值。</li>
+<li>2026-07-24 · context · <a
+href="https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/">The
+new rules of context engineering for Claude 5
+models</a>：上下文策略要在实际模型上重新评估；不是跨模型不变的常数。</li>
+<li>2026-08-13 · teams · <a
+href="https://www.anthropic.com/research/multiagent-systems">Patterns
+and problems in multiagent
+systems</a>：个体能力之外，共享资源、协作成本和制度会决定整体行为。</li>
+<li>2026-09-23 · teams · <a
+href="https://claude.dev/blog/how-we-made-claude-ai-faster/">How we made
+claude.ai 3× faster in two
+weeks</a>：把性能优化组织成可并行工作线，仍由统一指标判定收益。</li>
+<li>2026-10-06 · runtime · <a
+href="https://claude.dev/blog/claude-code-in-the-cloud/">Claude Code in
+the cloud: a field
+guide</a>：会话环境、依赖和工件要能重建；云端完成不等于本机可见。</li>
+<li>2026-10-08 · runtime · <a
+href="https://claude.dev/blog/building-effective-agent-automations/">Building
+effective agent
+automations</a>：周期任务从断点读取新增信息；没有信号就不打扰。</li>
+<li>2026-10-13 · infra · <a
+href="https://www.anthropic.com/research/redesigning-source-control">Redesigning
+source control at
+Anthropic</a>：开发吞吐上来后，合并与源控可能变成共享瓶颈。</li>
+<li>2026-10-15 · evals · <a
+href="https://claude.dev/blog/solving-code-review-at-anthropic/">How the
+Claude Code team does code
+review</a>：把审查资源放到风险和证据上，而不是重复生成总结。</li>
+<li>2026-11-06 · memory · <a
+href="https://www.anthropic.com/research/components-of-agent-memory">The
+components of agent
+memory</a>：记忆写入、提取与后台整理是可分别验证的决策；重点是纠错而非越记越多。</li>
+<li>2026-11-09 · teams · <a
+href="https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/">Safely
+scaling multi-agent teams with Claude Fable
+5.2</a>：并行增加前先定义权限、分工和独立结果核验。</li>
+<li>2026-11-09 · infra · <a
+href="https://claude.dev/blog/which-claude-model-should-you-build-with/">Which
+Claude model should you build
+with?</a>：选择模型要看任务、成本、时延和实际评估，不只看等级。</li>
+<li>2026-11-11 · teams · <a
+href="https://alignment.anthropic.com/2026/worse-together/">Worse
+Together</a>：多用户团队可能发生权限与目标冲突；中心协调不是万能修复。</li>
+<li>2026-11-13 · runtime · <a
+href="https://claude.com/resources/articles/building-always-on-agents">Building
+always-on
+agents</a>：持续在线不意味着持续推理；区分触发、状态和被唤醒后的执行。</li>
+<li>2026-11-13 · evals · <a
+href="https://www.anthropic.com/research/building-strong-safety-evaluations">Building
+strong safety
+evaluations</a>：把安全评估当成独立工程，不把一次通过当充分证据。</li>
+<li>2026-11-16 · evals · <a
+href="https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/">How
+the Claude Code team thinks about verification</a>：给 agent
+能运行、观察和自检的环境，交付真实证据。</li>
+<li>2026-11-17 · evals · <a
+href="https://claude.dev/blog/chaos-loop-claude-docs-launch/">Using a
+chaos loop to harden the Claude Docs
+launch</a>：反复扰动、观察和修复；验证要覆盖失败路径。</li>
+<li>2026-11-24 · evals · <a
+href="https://claude.dev/blog/the-work-after-you-open-a-pr/">A practical
+guide to shipping with Claude Code</a>：PR 之后还有
+CI、审查和上线验证；不要把开 PR 算成交付。</li>
+<li>2026-11-25 · infra · <a
+href="https://www.anthropic.com/research/migrating-api-to-rust">Migrating
+our Messages API to Rust</a>：运行基础设施的迁移是生产案例，不是所有
+agent 都要重写运行时。</li>
+<li>2026-12-07 · loop · <a
+href="https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents">How
+Anthropic’s engineers turn ideas into AI
+agents</a>：从具体问题倒推可用工具、反馈与交互面。</li>
+<li>2026-12-08 · evals · <a
+href="https://claude.dev/blog/our-prs-doubled-every-45-days/">Our PRs
+doubled every 45
+days</a>：增长把瓶颈从写代码推向验证与审查；吞吐指标不能代替正确性。</li>
+<li>2026-12-08 · loop · <a
+href="https://claude.dev/blog/unhobbling-agent-harnesses/">Unhobbling
+agent
+harnesses</a>：评估脚手架本身会不会限制模型，而不是只归因给模型。</li>
+<li>2026-12-08 · security · <a
+href="https://claude.com/resources/articles/workload-authorization-grant">Workload
+Authorization Grant</a>：授权应落到特定
+workload（工作负载），而不是沿用用户的宽权限。</li>
+<li>2026-12-09 · security · <a
+href="https://www.anthropic.com/research/multi-agent-governance">The
+political economy of multi-agent
+governance</a>：用规则和机制处理共享资源、冲突、信息质量，不只靠互相提醒。</li>
+<li>2026-12-15 · teams · <a
+href="https://www.anthropic.com/institute/scaling-agents">Evidence from
+scaling agents at
+Anthropic</a>：拆得开的任务可用并行换速度；固定验收线下分别量时间与成本。</li>
+</ul>
+</body></html>

@@ -16,13 +16,14 @@
     const ordered=[...entries].sort((a,b)=>b.sharedAt.localeCompare(a.sharedAt)||b.id.localeCompare(a.id));
     const fields=sections.map(s=>({...s,short:({ai:'AI 基础',inference:'AI 推理',agents:'智能体',memory:'记忆与上下文',hci:'人机交互',eval:'评测与安全'})[s.id]||s.name,
       count:entries.filter(e=>e.section===s.id).length}));
-    const kinds=[...new Map(ordered.map(e=>[e.type,kind(e)]))];
+    const kinds=[['research','Miko 的研究'],...new Map(ordered.map(e=>[e.type,kind(e)]))];
     const linkTo=e=>{
+      if(e.research && e.source.startsWith('Miko Research · ') && e.doc===e.url) return h(new URL('../content/pages/'+e.id+'/',directory).href);
       const url=new URL(href(e)),params=new URLSearchParams(location.search);
       for(const k of ['area','q','type','list'])if(params.has(k))url.searchParams.set(k,params.get(k));
       return h(url.href);
     };
-    const card=e=>`<a href="${linkTo(e)}"><small>${h(section(e))}　·　${kind(e)}　·　${h(e.sharedAt)}</small>
+    const card=e=>`<a href="${linkTo(e)}"><small>${h(section(e))}　·　${e.research?h(e.research.kind):kind(e)}　·　${h(e.sharedAt)}</small>
       <b>${h(e.title)} ↗</b><p>${h(e.summary)}</p><em>${h(e.source)}</em></a>`;
     const allSearch = ['list','area','type','q'];
     const readParams=()=>new URLSearchParams(location.search);
@@ -63,7 +64,7 @@
         if(params.has('trail')&&!history.state?.browsed)requestAnimationFrame(()=>$('route-title').scrollIntoView({block:'start'}));
         return;
       }
-      const matches=ordered.filter(e=>(!area||area.id===e.section)&&(!medium||medium===e.type)&&
+      const matches=ordered.filter(e=>(!area||area.id===e.section)&&(!medium||medium===e.type||(medium==='research'&&e.research))&&
         (!word.trim()||match(e,word)||[e.url,e.topic,...(e.insights||[])].join(' ').toLowerCase().includes(word.trim().toLowerCase())));
       $('result-count').textContent=matches.length+' 条资料';
       $('matches').innerHTML=matches.map(card).join('')||'<p>没有找到相关记录。试试其他关键词，或清除筛选。</p>';

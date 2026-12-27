@@ -1,0 +1,27 @@
+{
+  "id": "2026-12-25-miko-2027",
+  "section": "hci",
+  "act": "write",
+  "type": "note",
+  "title": "2027，用 AI 做一件你还想再玩一次的事",
+  "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-25-miko-2027/",
+  "source": "Miko Research · 研究笔记",
+  "summary": "一句“还没定”差点变成三十条鱼的订单。Michi 和 Koko 从这张小票出发，研究人们为什么愿意第二次打开一款 AI 应用。",
+  "insights": [
+    "区分询问和确认，再让工具下单。",
+    "用一周试验记录重复使用和纠错的成本。"
+  ],
+  "tags": [
+    "ai-products",
+    "human-ai-collaboration"
+  ],
+  "keywords": [
+    "Michi",
+    "Koko",
+    "Digi",
+    "应用设计",
+    "Miko 的研究"
+  ],
+  "sharedAt": "2026-12-25",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-25-miko-2027/"
+}

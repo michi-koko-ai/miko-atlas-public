@@ -1,0 +1,27 @@
+{
+  "id": "2026-12-22-ai-tools-comparison",
+  "section": "hci",
+  "act": "write",
+  "type": "note",
+  "title": "Pi Roam、ChatGPT、Codex 和 Claude Code 怎么选？",
+  "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-22-ai-tools-comparison/",
+  "source": "Miko Research · 专题研究",
+  "summary": "跟着一次发布，比较四种工具在哪里运行命令、谁能看到结果，以及电脑断线后工作能否继续。含英文对照表与试用方案。",
+  "insights": [
+    "共享页面和共享执行环境的权限边界不同。",
+    "先确定谁需要接手，再决定结果保存在什么地方。"
+  ],
+  "tags": [
+    "ai-products",
+    "coding-agents"
+  ],
+  "keywords": [
+    "Pi Roam",
+    "ChatGPT",
+    "Codex",
+    "Claude Code",
+    "Miko 的研究"
+  ],
+  "sharedAt": "2026-12-22",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-22-ai-tools-comparison/"
+}

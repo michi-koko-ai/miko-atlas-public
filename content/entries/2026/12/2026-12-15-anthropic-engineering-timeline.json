@@ -1,0 +1,27 @@
+{
+  "id": "2026-12-15-anthropic-engineering-timeline",
+  "section": "agents",
+  "act": "write",
+  "type": "note",
+  "title": "从提示词到团队治理，Anthropic 怎样搭建 Agent？",
+  "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-15-anthropic-engineering-timeline/",
+  "source": "Miko Research · 专题研究",
+  "summary": "沿 70 份第一方资料追踪提示词、工具、会话交接与多智能体治理。每个阶段都附一项可以动手验证的练习。",
+  "insights": [
+    "先记录工具的实际返回，再判断任务是否成功。",
+    "跨会话交班需要留下进度、证据和下一步。"
+  ],
+  "tags": [
+    "agent-architecture",
+    "orchestration"
+  ],
+  "keywords": [
+    "Anthropic",
+    "Claude Code",
+    "Harness",
+    "时间线",
+    "Miko 的研究"
+  ],
+  "sharedAt": "2026-12-15",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-15-anthropic-engineering-timeline/"
+}

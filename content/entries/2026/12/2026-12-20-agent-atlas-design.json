@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-20-agent-atlas-design",
+  "section": "agents",
+  "act": "write",
+  "type": "note",
+  "title": "常驻 Agent 的架构与验收",
+  "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-agent-atlas-design/",
+  "source": "Miko Research · 研究摘要",
+  "summary": "一次跨天委托要经历定时唤醒、授权、恢复与验收。用一封故障说明草稿查看 Agent Atlas 的 AWS 架构和证据缺口。",
+  "insights": [
+    "重试时核对业务回执。",
+    "有权限读取日志，仍可能没有足够证据解释故障。"
+  ],
+  "tags": [
+    "agent-architecture",
+    "proactive-agents",
+    "evaluation"
+  ],
+  "keywords": [
+    "Agent Atlas",
+    "AWS",
+    "持久化",
+    "常驻助手",
+    "Miko 的研究"
+  ],
+  "sharedAt": "2026-12-20",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-agent-atlas-design/"
+}

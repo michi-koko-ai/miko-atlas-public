@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-26-agent-file-system",
+  "section": "agents",
+  "act": "write",
+  "type": "note",
+  "title": "机器下线后，Agent 的工作还在吗？",
+  "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-agent-file-system/",
+  "source": "Miko Research · 研究报告",
+  "summary": "从一次渲染任务恢复现场，比较工作区、快照、共享盘和云厂商的实现。试着切断运行中的机器，再判断哪些状态能找回。",
+  "insights": [
+    "文件可恢复和进程可续跑是两种承诺。",
+    "写入旧快照前，先确认当前版本与提交权。"
+  ],
+  "tags": [
+    "agent-infrastructure",
+    "agent-architecture"
+  ],
+  "keywords": [
+    "Agent File System",
+    "LayerFS",
+    "3FS",
+    "GlideFS",
+    "AWS",
+    "GCP",
+    "Azure",
+    "Miko 的研究"
+  ],
+  "sharedAt": "2026-12-26",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-agent-file-system/"
+}

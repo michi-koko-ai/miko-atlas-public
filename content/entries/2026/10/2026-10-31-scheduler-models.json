@@ -1,0 +1,26 @@
+{
+  "id": "2026-10-31-scheduler-models",
+  "section": "agents",
+  "act": "write",
+  "type": "note",
+  "title": "调度器里的任务、计划与运行实例",
+  "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-10-31-scheduler-models/",
+  "source": "Miko Research · 研究摘要",
+  "summary": "同一份日报可以手动生成，也可以每天定时生成。沿着这个例子，判断什么时候需要拆开 Task、Schedule 和 Job。",
+  "insights": [
+    "手动运行无须伪造计划。",
+    "修改计划时保留历史运行使用的配置。"
+  ],
+  "tags": [
+    "agent-infrastructure",
+    "orchestration"
+  ],
+  "keywords": [
+    "Job Scheduler",
+    "定时任务",
+    "队列",
+    "Miko 的研究"
+  ],
+  "sharedAt": "2026-10-31",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-10-31-scheduler-models/"
+}

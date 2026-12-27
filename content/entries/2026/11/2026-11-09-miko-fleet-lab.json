@@ -1,0 +1,27 @@
+{
+  "id": "2026-11-09-miko-fleet-lab",
+  "section": "agents",
+  "act": "write",
+  "type": "note",
+  "title": "Miko Fleet 怎样交付同一份结果？",
+  "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-09-miko-fleet-lab/",
+  "source": "Miko Research · 交互实验",
+  "summary": "从一个请求出发，观察任务如何分派、独立评审和验收。用页面里的模拟任务试一次失败回退，再核对证据。",
+  "insights": [
+    "检查任务路由和检查交付结果需要两套标准。",
+    "示例只验证演示用例，不能证明实际项目通过。"
+  ],
+  "tags": [
+    "multi-agent",
+    "evaluation",
+    "orchestration"
+  ],
+  "keywords": [
+    "Miko Fleet",
+    "SDLC",
+    "验证",
+    "Miko 的研究"
+  ],
+  "sharedAt": "2026-11-09",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-09-miko-fleet-lab/"
+}

@@ -23,9 +23,9 @@
 - 路由放在请求开始，还是边做边换？
 
 ## 标签
-推理服务（10）、KV 缓存（4）、注意力与打扰（3）、成本（3）、学习路线与综述（2）、提示缓存（2）、编排与长任务（2）、模型路由（2）、大模型（1）、可复现（1）、Harness（1）
+推理服务（11）、KV 缓存（4）、成本（4）、注意力与打扰（3）、模型路由（3）、学习路线与综述（2）、提示缓存（2）、编排与长任务（2）、大模型（1）、可复现（1）、Harness（1）
 
-## 条目（13）
+## 条目（14）
 - [从一句提问读懂注意力机制](https://www.youtube.com/watch?v=eMlx5fFNoYc) — 用一句有关 Koko 的提问跟踪一次注意力计算。当前位置用 Query 和各位置的 Key 计算匹配分数，归一化的权重决定每个 Value 如何参与输出。（视频 · 2026-12-22）
   - 收获：多个头可以在同一层使用不同的投影，让同一位置从不同角度汇集上下文。；改变句子里的词序，再观察位置和因果遮罩怎样限制可见的上下文。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-22-attention-3blue1brown/
@@ -62,6 +62,9 @@
 - [MoLT 的循环发生在哪里？](https://arxiv.org/pdf/2611.34923v1) — 读这篇论文先追踪上一次计算留下的状态。当前位置可以读取前面词元已经加工过的键和值，依赖沿着前缀传递。（论文 · 2026-11-29）
   - 收获：画出三个连续位置之间的可见关系，逐一标出缓存从哪里来。；把训练时的并行性与生成时每步的读写代价分别测量。
   - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-29-mixture-of-loops-reading/
+- [AI Gateway 怎样给流式请求算预算？](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-21-gateway-budget/) — 两个请求同时到达，输出长度却要等生成结束才知道。试算预算预留、模型路由和最终结算之间的关系。（笔记 · 2026-11-21）
+  - 收获：预留量与计费量分开记录。；流中断后核验已消耗的资源。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-21-gateway-budget/
 - [跟着 DeepInfer 看一次请求怎样被调度](https://github.com/deepseek-ai/DeepInfer) — 从输入到第一个词元，再到持续生成，两个阶段的计算和内存需求不同。先把排队时间和服务时间分开，才知道慢在哪里。（代码库 · 2026-10-20）
   - 收获：分别记录首词元等待时间与后续词元间隔。；固定总请求量，只改变长短请求的比例，观察平均吞吐量能否代表用户的等待体验。
   - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-10-20-deepinfer/
