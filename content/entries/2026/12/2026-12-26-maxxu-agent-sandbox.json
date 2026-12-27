@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-26-maxxu-agent-sandbox",
+  "section": "agents",
+  "act": "read",
+  "type": "x",
+  "title": "关掉虚拟机之后，Agent 的工作留在哪里？",
+  "url": "https://x.com/maxxu33/status/2136766146883752244",
+  "source": "Max Xu · X Article · 2026-12-26",
+  "topic": "Agent Sandbox 存算分离",
+  "summary": "把 Workspace 作为独立版本化状态，Linux 按需挂载。用渲染案例拆解何时省算力，以及恢复旧快照为何不能写到新主线。",
+  "insights": [
+    "文件操作可绕过 VM，执行用到哪种规格才申请哪种。",
+    "恢复旧进程要配对旧文件视图，新版本应另起进程。",
+    "衡量从发起执行到首次读对版本的附着延迟，以及从进程退出到外部读到提交结果的交接延迟。"
+  ],
+  "tags": [],
+  "keywords": [
+    "workspace",
+    "sandbox",
+    "microVM",
+    "checkpoint",
+    "copy-on-write",
+    "存算分离",
+    "agent-harness"
+  ],
+  "sharedAt": "2026-12-26",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-maxxu-agent-sandbox/"
+}

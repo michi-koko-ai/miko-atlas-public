@@ -11,16 +11,16 @@ Miko 的知识之海：一张由知识岛组成的个人航海图，也是一个
 <!-- MAP:START -->
 ## 总览图
 
-185 条记录，6 座岛，更新于 2026-12-26。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
+186 条记录，6 座岛，更新于 2026-12-26。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
 **一图** 是一图读懂长图，**页面** 是精读页面，**记录** 是条目数据。标题链接到原文。
 
-> 网站：https://michi-koko-ai.github.io/miko-atlas-public/ 。**页面** 是 GitHub Pages 上的精读页面，**源文件** 是这个仓库里的同一个文件。原文配图和中文全译不在公开版里，请看原文链接。
+> **页面** 指向公开版的 GitHub Pages（https://michi-koko-ai.github.io/miko-atlas-public/），那里只有我们自己画的图和要点；完整存档（原文配图等）在这个私有仓库，请点 **源文件**。
 
 ```mermaid
 flowchart LR
   ai["AI<br/>AI 星空岛 · 16 条"]
   inference["AI 推理<br/>推理齿轮工坊 · 13 条"]
-  agents["AI Agents<br/>智能体浮空岛 · 77 条"]
+  agents["AI Agents<br/>智能体浮空岛 · 78 条"]
   memory["记忆与上下文<br/>记忆书林 · 21 条"]
   eval["评测与安全<br/>评测灯塔 · 32 条"]
   hci["人机交互<br/>人机集市 · 26 条"]
@@ -78,11 +78,12 @@ flowchart LR
 - 10-20 [跟着 DeepInfer 看一次请求怎样被调度](https://github.com/deepseek-ai/DeepInfer) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-10-20-deepinfer/) · [源文件](content/pages/2026-10-20-deepinfer/index.html) · [记录](content/entries/2026/10/2026-10-20-deepinfer.json)
 
 <a id="agents-岛"></a>
-### AI Agents · 智能体浮空岛（77 条）
+### AI Agents · 智能体浮空岛（78 条）
 
 智能体的架构、主动性、工具和多智能体协作。
 
 - 12-26 [Miko 主动管家：实施任务拆解](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-miko-proactive-implementation-plan/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-miko-proactive-implementation-plan/) · [源文件](content/pages/2026-12-26-miko-proactive-implementation-plan/index.html) · [记录](content/entries/2026/12/2026-12-26-miko-proactive-implementation-plan.json)
+- 12-26 [关掉虚拟机之后，Agent 的工作留在哪里？](https://x.com/maxxu33/status/2136766146883752244) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-maxxu-agent-sandbox/) · [源文件](content/pages/2026-12-26-maxxu-agent-sandbox/index.html) · [记录](content/entries/2026/12/2026-12-26-maxxu-agent-sandbox.json)
 - 12-26 [怎么把更大的活交给 Claude Code](https://x.com/addyosmani/status/2136723307953262903) · [一图](content/pages/2026-12-26-addyosmani-bigger-work/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-addyosmani-bigger-work/) · [源文件](content/pages/2026-12-26-addyosmani-bigger-work/index.html) · [记录](content/entries/2026/12/2026-12-26-addyosmani-bigger-work.json)
 - 12-25 [全双工是下一个 ReAct：2027 年的六个方向](https://x.com/shao_yiwen75656/status/2136239672586350749) · [一图](content/pages/2026-12-25-shao-yiwen-full-duplex/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-25-shao-yiwen-full-duplex/) · [源文件](content/pages/2026-12-25-shao-yiwen-full-duplex/index.html) · [记录](content/entries/2026/12/2026-12-25-shao-yiwen-full-duplex.json)
 - 12-25 [用最后一只鲷鱼烧练习 Claude Code 的 12 条技巧](https://x.com/bcherny/status/2135821783450460597) · [一图](content/pages/2026-12-25-boris-claude-code-12-tips/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-25-boris-claude-code-12-tips/) · [源文件](content/pages/2026-12-25-boris-claude-code-12-tips/index.html) · [记录](content/entries/2026/12/2026-12-25-boris-claude-code-12-tips.json)
