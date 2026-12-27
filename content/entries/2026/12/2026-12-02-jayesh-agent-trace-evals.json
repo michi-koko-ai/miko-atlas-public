@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-02-jayesh-agent-trace-evals",
+  "section": "eval",
+  "act": "read",
+  "type": "x",
+  "title": "Agent 的执行轨迹里，哪些证据能证明完成？",
+  "url": "https://x.com/wjayesh/status/2127801451254845826",
+  "source": "Jayesh Sharma",
+  "summary": "最后一句回复只说明模型声称发生了什么。评估时要把用户要求、工具调用、返回状态和外部结果连起来看。",
+  "insights": [
+    "保留工具失败但模型仍宣布成功的样例。",
+    "把过程是否合规和最终目标是否达到分开打分。"
+  ],
+  "tags": [
+    "evaluation",
+    "observability"
+  ],
+  "keywords": [
+    "jayesh-agent-trace-evals",
+    "长帖"
+  ],
+  "sharedAt": "2026-12-02",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-02-jayesh-agent-trace-evals/"
+}

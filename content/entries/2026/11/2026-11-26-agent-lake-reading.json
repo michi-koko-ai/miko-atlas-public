@@ -1,0 +1,24 @@
+{
+  "id": "2026-11-26-agent-lake-reading",
+  "section": "memory",
+  "act": "read",
+  "type": "blog",
+  "title": "The Agent Lake 怎样把轨迹连到结果？",
+  "url": "https://www.langchain.com/blog/the-agent-lake",
+  "source": "LangChain · Sam Crowder",
+  "summary": "一次执行的日志能说明走过哪些步骤。把它和最终反馈、版本、实际交付结果连在一起，才有条件判断下一次改动是否有效。",
+  "insights": [
+    "为同一任务的多次尝试保留共同标识。",
+    "从失败轨迹中抽取可回放案例，在新版本上复查。"
+  ],
+  "tags": [
+    "observability",
+    "agent-memory"
+  ],
+  "keywords": [
+    "agent-lake-reading",
+    "博客"
+  ],
+  "sharedAt": "2026-11-26",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-26-agent-lake-reading/"
+}

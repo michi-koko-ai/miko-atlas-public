@@ -1,0 +1,24 @@
+{
+  "id": "2026-10-22-open-models-tokens-chips",
+  "section": "ai",
+  "act": "read",
+  "type": "x",
+  "title": "Token 降价以后，算力需求会怎样变？",
+  "url": "https://x.com/fi56622380/status/2112705527545499955",
+  "source": "开源模型与半导体 · 阅读笔记",
+  "summary": "把每个词元的价格、实际使用量和单位请求的计算量分开，才能讨论模型变便宜后对算力需求的影响。",
+  "insights": [
+    "单价减半、用量翻倍时，支出持平。算力需求还取决于硬件利用率和推理效率。",
+    "区分低价批处理与高质量交互，再分别估计用户对价格变化的反应。"
+  ],
+  "tags": [
+    "ai-economics",
+    "inference"
+  ],
+  "keywords": [
+    "open-models-tokens-chips",
+    "长帖"
+  ],
+  "sharedAt": "2026-10-22",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-10-22-open-models-tokens-chips/"
+}

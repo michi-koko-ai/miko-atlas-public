@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-02-addy-ambition-verified-throughput",
+  "section": "hci",
+  "act": "read",
+  "type": "x",
+  "title": "把目标放大，把验证做实",
+  "url": "https://x.com/addyosmani/status/2128026328871952420",
+  "source": "Addy Osmani",
+  "summary": "模型让尝试更多方案变得便宜。团队最终交付的量还取决于能审清多少方案、能否及时做决定，以及谁为后续维护负责。",
+  "insights": [
+    "为每次尝试指定可观察的成功条件。",
+    "同时跟踪进入评审、通过验收和上线后返工的数量。"
+  ],
+  "tags": [
+    "coding-agents",
+    "human-in-the-loop"
+  ],
+  "keywords": [
+    "addy-ambition-verified-throughput",
+    "长帖"
+  ],
+  "sharedAt": "2026-12-02",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-02-addy-ambition-verified-throughput/"
+}

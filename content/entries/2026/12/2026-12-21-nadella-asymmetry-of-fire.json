@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-21-nadella-asymmetry-of-fire",
+  "section": "eval",
+  "act": "read",
+  "type": "essay",
+  "title": "一次预警，谁还没收到？",
+  "url": "https://snscratchpad.com/posts/the-asymmetry-of-fire/",
+  "source": "Satya Nadella · The Asymmetry of Fire",
+  "summary": "用一座港口的预警故事来读这篇文章。最先得到保护的人未必最需要帮助，覆盖最薄弱的地方决定了系统能否应对共同风险。",
+  "insights": [
+    "同时记录预警送达时间和仍未覆盖的对象。",
+    "用最迟收到通知的一组重新检查平均值所掩盖的差异。"
+  ],
+  "tags": [
+    "security",
+    "human-ai-collaboration"
+  ],
+  "keywords": [
+    "nadella-asymmetry-of-fire",
+    "文章"
+  ],
+  "sharedAt": "2026-12-21",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-nadella-asymmetry-of-fire/"
+}

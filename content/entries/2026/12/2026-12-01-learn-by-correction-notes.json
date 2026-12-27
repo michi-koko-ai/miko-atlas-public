@@ -1,0 +1,23 @@
+{
+  "id": "2026-12-01-learn-by-correction-notes",
+  "section": "hci",
+  "act": "read",
+  "type": "x",
+  "title": "别把熟悉当学会",
+  "url": "https://x.com/mscIzzz/status/2127138717294883261",
+  "source": "msclz",
+  "summary": "跟着答案读完一遍容易产生掌握感。换一个例子后能独立找出错误、解释原因，才说明练习产生了迁移。",
+  "insights": [
+    "先写自己的答案，再对照反馈。",
+    "隔一天把关键条件换掉，检查是否还会犯同一种错。"
+  ],
+  "tags": [
+    "learning-path"
+  ],
+  "keywords": [
+    "learn-by-correction-notes",
+    "长帖"
+  ],
+  "sharedAt": "2026-12-01",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-01-learn-by-correction-notes/"
+}

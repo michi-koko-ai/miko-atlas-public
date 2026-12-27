@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-16-skydive-desktop-agent-notes",
+  "section": "agents",
+  "act": "read",
+  "type": "blog",
+  "title": "实时桌面助手怎样避免点到旧画面？",
+  "url": "https://openai.com/index/meet-skydive/",
+  "source": "OpenAI · Skydive",
+  "summary": "收到一帧画面、决定点击和真正执行之间，窗口可能已经变化。对桌面助手而言，缩短延迟和确认界面仍有效是两个独立问题。",
+  "insights": [
+    "把观察、决策、执行和读回结果分开计时。",
+    "在确认前移动目标窗口，检查助手会重新定位还是继续点击旧坐标。"
+  ],
+  "tags": [
+    "agent-architecture",
+    "human-in-the-loop"
+  ],
+  "keywords": [
+    "skydive-desktop-agent-notes",
+    "博客"
+  ],
+  "sharedAt": "2026-12-16",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-16-skydive-desktop-agent-notes/"
+}

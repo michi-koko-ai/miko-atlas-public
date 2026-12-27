@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-02-agent-context-memory-field-guide",
+  "section": "memory",
+  "act": "read",
+  "type": "x",
+  "title": "Agent 怎样记得住，又能接着做？",
+  "url": "https://x.com/Tao100086/status/2127671985564160370",
+  "source": "Tao Wang · 工程阅读清单",
+  "summary": "上下文负责这一步需要知道什么，长期记忆保存未来可能复用的经验，任务状态记录现在做到了哪里。把三者混在一份摘要里会让恢复变得含糊。",
+  "insights": [
+    "对每条经验保留可复查的来源。",
+    "恢复任务时从操作回执判断进度，避免凭聊天记录猜测。"
+  ],
+  "tags": [
+    "agent-memory",
+    "context-engineering"
+  ],
+  "keywords": [
+    "agent-context-memory-field-guide",
+    "长帖"
+  ],
+  "sharedAt": "2026-12-02",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-02-agent-context-memory-field-guide/"
+}

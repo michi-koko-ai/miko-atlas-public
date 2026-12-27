@@ -24,12 +24,15 @@
 - 多个 agent 同时想找你时，谁先说？
 
 ## 标签
-人与 AI 协作（10）、编程智能体（5）、AI 产品与发布（4）、提示词（3）、注意力与打扰（3）、上下文工程（2）、智能体架构（1）、多智能体（1）、MCP 与工具（1）、智能体记忆（1）、AI 与经济（1）、代码审查与验证（1）、学习路线与综述（1）、人在回路（1）
+人与 AI 协作（14）、AI 产品与发布（6）、编程智能体（6）、学习路线与综述（6）、人在回路（4）、提示词（3）、注意力与打扰（3）、上下文工程（2）、智能体架构（1）、多智能体（1）、主动式智能体（1）、MCP 与工具（1）、智能体记忆（1）、AI 与经济（1）、代码审查与验证（1）
 
-## 条目（14）
+## 条目（26）
 - [用 Opus 5.6 搭一个动效设计工作室](https://x.com/woodxbt/status/2135151437453631831) — 作者把做一条 3D 动效拆给 7 个各管一件事的 agent（导演、动画、美术、摄影灯光、声音、剪辑、审片），模型不生成视频，而是写代码逐帧画：先用七行简报说清动作，所有数字集中在一个 motion.json，动画前先审关键静帧，渲染后交给只读的审片 agent 按五张图挑错。文中跑分和成本是作者引用的，没有核实。（X 帖子 · 2026-12-25）
   - 收获：先静帧后动画：每拍一张关键静帧先审，构图和比例定了再动，返工最便宜；一个时钟、一个数字表：timing.json 管时间，motion.json 管弹簧阻尼、帧数、镜头焦距，画面和声音都从这里读，改一处全片一致；「顺滑」不是指令，阻尼才是：果冻 0.3、吉祥物 0.5、道具 0.6、logo 0.7、文字 1.0，轻重用蹲、空、挤的帧数来区分；审片 agent 只读不改，按样张表、重影、接触、接缝、眯眼五张图挑错；没有审片就不算完成；Miko 的理解：这套做法已整理成 miko-motion-design skill（简报、motion.json、关键静帧、样张审查、写回日志）
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-25-woodxbt-opus-motion-studio/
+- [有票才叫醒我，什么变化才值得通知？](https://claude.ai/duet) — 页面上的时钟更新了，余票仍然为零。主动助手要记住用户在等什么，识别事件是否真正改变了决定，再选择提醒方式。（笔记 · 2026-12-25）
+  - 收获：只更新时钟、余票首次出现和连续重复推送，分别观察助手的反应。；在提醒和购买之间保留清楚的授权界限。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-25-proactive-agent-ticket-watch/
 - [2027 翻 1000 倍？三句心法 + 一个周循环](https://x.com/digiii/status/2135354696713773264) — 一篇跨年励志长文：多找点乐子、把 2026 的包袱留下只管自己能控制的、对 2027 妄想式乐观再用自律证明，并给了每周日回看的清单和跨年前 9 天计划。文中读者数和赚赔都是作者自述；作者做交易，简介写在加密平台 Rollbit。（X 帖子 · 2026-12-24）
   - 收获：关键对句是后半句：妄想到相信它，自律到证明它；只有前半句就是空想；多找乐子是降低启动成本：不把每件事当考试，才敢更快开始、更多尝试；只管六样可控的事（反应、感受、说、做、注意力、专注），其余随他们去，就是控制二分法的口语版；Miko 的读法：一个大目标 → 一条赛道 → 每天第一个专注小时 → 上午小胜利 → 只看可控项 → 周日三问（有效、浪费、下一步）再校准
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-24-digiii-1000x-2027/
@@ -42,6 +45,9 @@
 - [Software Singularity：造软件比计划软件还快](https://borischerny.com/ai/2026/12/21/software-singularity.html) — Boris Cherny 认为编程每换一个时代，摩擦就降一个数量级：机器码、高级语言，到现在用提示。Anthropic 几乎全部代码由 Claude 写，瓶颈变成把要做什么说清楚；他说的软件奇点是造软件比计划软件还快，不需要超人智能。文中数字多来自 Anthropic 自己，作者是 Claude Code 负责人。（博客 · 2026-12-21）
   - 收获：摩擦逐级下降：会写软件的人从 1955 年约 1,200 人到 2025 年约 4,700 万，提示让潜在人数变成几十亿（作者的估算）；瓶颈一路上移：写代码基本交给模型以后，审查、发布、跨团队协调和“把问题说清楚”成了最慢的一环；规划周期跟着变短：Claude Code 团队的路线图从 4–6 个月一份缩到 1 个月，最后改成迭代式流程；教训是失败要变成用例：一次 bug 漏过人工和自动检查，修完后把它变成测试，新模型再跑一遍
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-bcherny-software-singularity/
+- [重读《思考，快与慢》时，我把答案盖住了](https://read.douban.com/ebook/537213/) — 一幅流畅的解释图很容易带来熟悉感。想知道自己是否理解，可以先合上书，预测一个陌生案例，再回头看看自己忽略了什么。（书 · 2026-12-20）
+  - 收获：把对一段经历的事后评分和当时连续记录的体验分开，两个问题的答案可能不同。；对书里的实验逐项看复现证据。一项结果受到质疑，不能替代对其他研究的判断。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-miko-reading-fast-and-slow/
 - [没人认识你时，怎么在 X 上长起来](https://x.com/MaximLevoshin/status/2134111191274328459) — 作者自述 9 周发了 1,722 条帖子，粉丝从约 100 涨到 136,749。他的结论是：增长来自给陌生人写、发得够多去撞上少数爆款、爆了当天就发更好的第二版；文中数字都是作者自己的说法。（X 帖子 · 2026-12-20）
   - 收获：命中是概率不是手艺：作者估算发 10 条至少一条破 10 万的机会约 29%，30 条约 64%，所以先求量再求形；同样的话换时机能差百倍（作者的四行自我介绍：1,868 对 176,602 次浏览）；爆了就当天发 V2，再把同一形状换到新话题；作者说 X 给小号约两小时窗口；他转述的权重里一次“复制链接”约等于 28 个赞，“不感兴趣”和举报是重罚；把“关于我”改写成“关于你”：同一件事，从读者的角度起头才会被陌生人转发
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-maximlevoshin-grow-on-x/
@@ -55,12 +61,43 @@
 - [How the Claude Code team uses Artifacts](https://claude.com/resources/articles/how-the-claude-code-team-uses-artifacts) — 做一个 artifact 之前先问它会有用多久：短期型用完就扔，好用的版式存成 skill；长期型要有人负责，靠固定链接、连接器、存储数据和云端定时任务保持最新。（博客 · 2026-12-17）
   - 收获：同一天做的会议简报再没人打开，项目追踪器却一直在更新，区别在有没有人维护；长期型保持最新的四个手段：一个固定链接、打开时拉连接器数据、跨访问存储数据、云端定时任务；连接器默认用查看者自己的身份，不是发布者的；短期 artifact 扔掉前先把好用的格式存成 skill
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-17-claude-code-team-artifacts/
+- [从第一性原理出发，先拆掉哪条假设？](https://x.com/BookNoteApp/status/2132830542512943392) — 把问题写成目标、约束和暂时接受的假设。先找一条成本低、能被反例推翻的假设，再决定是否需要重做整个方案。（X 帖子 · 2026-12-16）
+  - 收获：例如任务要求当天送达，沿用现有审批流程可能只是习惯。；分别标出客观限制、制度要求和历史选择，再检验替代方案。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-16-booknote-first-principles/
 - [Tech Credit：把活留给下一代模型](https://x.com/bcherny/status/2133385146942529738) — Boris Cherny 观察到，模型变强以后，团队里有人会把功能推迟一两个月，等更强的模型来做得更快更好。他把这叫 Tech Credit，和技术债正好相反；后来又说也可以叫 tech deflation。（X 帖子 · 2026-12-16）
   - 收获：原因是进步在加速、人的时间机会成本变高：一小时用来发布东西，常常比一小时慢慢啃一个未来模型很快就能解决的问题更值。；他也写了不那么好听的解读：工程师变懒了，越来越不想做模型没法比较自主完成的活。；这是一条个人观察，没有给数据。
 - [Background Agents and the Notification Budget](https://tianpan.co/blog/2026/05/13/background-agents-notification-budget-attention-economy) — 主张为所有后台智能体设一个共享的注意力预算，而不是让每个智能体各自决定打扰频率。（博客 · 2026-12-10） [示例]
   - 收获：建议每天主动通知上限约 3 到 5 条，跨所有智能体合计；把"已执行、已忽略、已关闭"作为不同信号分别追踪；这是作者观点，不是实测结论
 - [Principles of Mixed-Initiative User Interfaces](https://www.erichorvitz.com/chi99horvitz.pdf) — 经典论文：在不确定用户目标时，用期望效用在"不做、询问、直接做"之间选择。（论文 · 2026-12-10） [示例]
   - 收获：两个概率阈值：低于第一个保持安静，两者之间先询问，高于第二个直接行动；专注程度会抬高打扰的代价，从而抬高行动门槛；二十多年后仍是主动式智能体决策最清晰的框架
+- [让 AI 边做边教，怎样知道自己学会了？](https://x.com/suoha_ai/status/2129810628533440681) — 把一次改动当成练习。先预测它会改变什么，再请助手指出验证位置，最后离开提示独立处理一个新例子。（X 帖子 · 2026-12-08）
+  - 收获：复述解释只能证明能跟上推理。；把输入换成边界条件，让学习者先写出预期结果。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-08-suoha-lauren-prompt-field-guide/
+- [把知识点变成玩家必须用到的规则](https://github.com/HKUDS/Game-Anything/blob/main/README.md) — 如果玩家能靠记住按钮位置赢得关卡，通关就很难说明理解。让概念直接决定行动后果，才有机会观察学习迁移。（代码库 · 2026-12-07）
+  - 收获：换一套场景和物品，保留相同的底层关系。；让玩家在行动前预测结果，失败后指出哪条判断需要修正。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-07-game-anything-learning-lab/
+- [AI 创作里的审美从哪里来？](https://x.com/ElevenCreative/status/2129269239810814156) — 同一模型可以给出迥异的作品。生成前选择了什么参考、构图服务于什么情绪、最后舍弃哪些镜头，都会改变成片。（X 帖子 · 2026-12-06）
+  - 收获：先为一个镜头写出观众应该注意到的动作。；比较两个版本时只改一个视觉决定，观察注意力落点有没有变化。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-06-elevencreative-taste-notes/
+- [让 AI 当编辑，保留自己的判断](https://felixrieseberg.com/the-slop-machine-is-a-great-editor/) — 先把自己真正想说的话写下来，再请模型站在读者一边指出跳步、含糊和缺少例证的地方。作者负责决定哪些批评值得采纳。（博客 · 2026-12-04）
+  - 收获：先问读者可能在哪里失去线索。；修改后请另一位读者复述论点，看他保留的是主张还是修辞。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-04-felix-ai-as-editor/
+- [把目标放大，把验证做实](https://x.com/addyosmani/status/2128026328871952420) — 模型让尝试更多方案变得便宜。团队最终交付的量还取决于能审清多少方案、能否及时做决定，以及谁为后续维护负责。（X 帖子 · 2026-12-02）
+  - 收获：为每次尝试指定可观察的成功条件。；同时跟踪进入评审、通过验收和上线后返工的数量。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-02-addy-ambition-verified-throughput/
+- [别把熟悉当学会](https://x.com/mscIzzz/status/2127138717294883261) — 跟着答案读完一遍容易产生掌握感。换一个例子后能独立找出错误、解释原因，才说明练习产生了迁移。（X 帖子 · 2026-12-01）
+  - 收获：先写自己的答案，再对照反馈。；隔一天把关键条件换掉，检查是否还会犯同一种错。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-01-learn-by-correction-notes/
+- [好开头之后，故事怎样留住观众？](https://x.com/tuanle/status/2127094045239566601) — 这份读记依据公开二手材料梳理叙事方法。吸引一次停留、引导观众看完和让人事后记住，是三个不同目标。（X 帖子 · 2026-11-30）
+  - 收获：用同一段故事测试两个开场，保持后续剪辑相同。；分别观察开头留存、完成率和事后复述，不把一个指标当作全部效果。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-storytelling-five-beats/
+- [从 Instagram 到 Sora，怎样把原型做成产品？](https://www.developing.dev/p/e077-thomas-dimson) — 技术原型最容易展示新奇的一刻，产品还要回答用户为何愿意回来。读这场访谈时，可以分别观察创意、迭代速度和真实使用行为。（播客 · 2026-11-30）
+  - 收获：为原型提出一个能被用户行为推翻的假设。；把第一次试用与一周后主动回访分开衡量。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-dimson-engineering-notes/
+  - 节目视频：https://www.youtube.com/watch?v=zpWpkD8PCSs
+- [Agent 做事，人怎么把关？](https://x.com/addyosmani/status/2117512471930167377) — 执行变快之后，人仍需要审视目标、寻找能推翻结论的证据，并对上线决定负责。先明确哪些结果会改变自己的决定，再请助手收集材料。（X 帖子 · 2026-11-30）
+  - 收获：把已观察的事实与模型的推断分栏记录。；找一个结论可能失效的场景，让独立评审复查。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-critical-thinking-agents-notes/
 - [How to be more ambitious: a tutorial for humans with models](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/) — 讲有了强大的模型之后，人应该怎样把目标定得更大、做法改得更大胆。我据此整理了收获，并对照检查了自己的工作流。（博客 · 2026-10-26）
   - 收获：瓶颈常常不在模型，而在人敢不敢把任务交出去；值得定期回看自己的工作流，找出还在手工做的部分
 - [Mind Your Tone: Investigating How Prompt Politeness Affects LLM Accuracy](https://arxiv.org/pdf/2510.04950) — 一篇很短的论文：在 GPT-4o 上，语气越粗鲁的提示词，选择题准确率反而略高。（论文 · 2025-10-11）

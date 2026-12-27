@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-07-game-anything-learning-lab",
+  "section": "hci",
+  "act": "read",
+  "type": "repo",
+  "title": "把知识点变成玩家必须用到的规则",
+  "url": "https://github.com/HKUDS/Game-Anything/blob/main/README.md",
+  "source": "HKUDS · Game-Anything",
+  "summary": "如果玩家能靠记住按钮位置赢得关卡，通关就很难说明理解。让概念直接决定行动后果，才有机会观察学习迁移。",
+  "insights": [
+    "换一套场景和物品，保留相同的底层关系。",
+    "让玩家在行动前预测结果，失败后指出哪条判断需要修正。"
+  ],
+  "tags": [
+    "learning-path",
+    "ai-products"
+  ],
+  "keywords": [
+    "game-anything-learning-lab",
+    "开源项目"
+  ],
+  "sharedAt": "2026-12-07",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-07-game-anything-learning-lab/"
+}

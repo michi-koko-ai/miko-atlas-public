@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-14-mori-agent-three-layers",
+  "section": "agents",
+  "act": "read",
+  "type": "x",
+  "title": "别急着换模型，先查 Agent 的三层分工",
+  "url": "https://x.com/0xjmori/status/2131733742292963674",
+  "source": "Mori",
+  "summary": "拿文章收录失败举例。取不到文章要查工具与权限，取到后反复重试要查停止条件，两名执行者重复写入则要查任务依赖。",
+  "insights": [
+    "Harness 决定能用哪些工具，Loop 负责下一步和终止，Graph 表达交接与依赖。",
+    "每次只改一层，再用同一个失败案例重放，才能看出哪处改动起了作用。"
+  ],
+  "tags": [
+    "agent-harness",
+    "orchestration"
+  ],
+  "keywords": [
+    "mori-agent-three-layers",
+    "长帖"
+  ],
+  "sharedAt": "2026-12-14",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-14-mori-agent-three-layers/"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-09-wag-agent-identity-notes",
+  "section": "eval",
+  "act": "read",
+  "type": "blog",
+  "title": "谁在执行，谁给了权限？",
+  "url": "https://claude.com/resources/articles/workload-authorization-grant",
+  "source": "Anthropic · Workload Authorization Grant",
+  "summary": "读 WAG 时，可以分别画出工作负载的身份和具体资源的授权。平台确认执行者身份，资源侧还要独立判断它能做什么。",
+  "insights": [
+    "用一次受限的日历操作追踪委托人、执行者和目标资源。",
+    "检查授权到期后仍在队列里的任务如何处理。"
+  ],
+  "tags": [
+    "security",
+    "enterprise-agents"
+  ],
+  "keywords": [
+    "wag-agent-identity-notes",
+    "博客"
+  ],
+  "sharedAt": "2026-12-09",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-09-wag-agent-identity-notes/"
+}

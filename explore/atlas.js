@@ -1,0 +1,49 @@
+/* A shared catalogue for all five exhibits. No account, cookies or local state. */
+(()=>{
+  const base = new URL(".",document.currentScript.src);
+  const kinds = {x:"X 帖",blog:"文章",paper:"论文",note:"笔记",repo:"开源项目",podcast:"播客",essay:"随笔",talk:"演讲",course:"课程",link:"资料",video:"视频",book:"书籍"};
+  const escape = v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const mode = location.pathname.split('/').pop().replace('.html','');
+  const modes = {stars:"星图观测台",train:"知识环线",library:"记忆图书馆",isles:"浮空群岛",manga:"漫画编辑部",podcasts:"播客书架"};
+  const from = mode==='read'?new URLSearchParams(location.search).get('from'):location.pathname.endsWith('/podcasts/')?'podcasts':mode;
+  const back = Object.hasOwn(modes,from)?(from==='podcasts'?'../podcasts/':'./'+from+'.html'):'./';
+  const href = e=>new URL('read.html?id='+encodeURIComponent(e.id)+(Object.hasOwn(modes,from)?'&from='+from:''),base).href;
+  const kind = e=>kinds[e.type]||"资料";
+  const routes = [
+    ["代码写完，谁来验收？",["lex-507-agent-harness","unhobbling-harnesses","google-harbor-sandbox-evals","anthropic-aligning-claude"],["从播客里的交付难题，追到工具如何影响编程。","改了工具，怎样在沙箱里验证效果？","从一次任务的结果，再看长期的行为是否可靠。"]],
+    ["谁能按下暂停键？",["miko-lex-506","openai-eim1-goal-drift","anthropic-aligning-claude"],["从嘉宾的未来推演，回到实验里能观察的目标偏移。","发现偏移后，看看训练和评测能做什么。"]],
+    ["记住以后，怎么想起？",["agent-memory-deep-research","memorax-w1-memory-writer","hatchery-retrieval-at-test-time","proactive-agent-ticket-watch"],["先把记忆拆成写入与检索，看看写入器学到了什么。","写进去了，换个问题还找得到吗？","检索到旧偏好后，什么时候值得打断你？"]],
+    ["队友越多，完成得越快吗？",["noam-brown-agents-zh","anthropic-multi-agent-research","mast","google-harbor-sandbox-evals"],["从并行的条件，走进一个真的并行搜索系统。","分工以后，再看任务会在哪一步失手。","怎样复现实验，检验分工是否真的有效？"]],
+    ["一句话要花多少钱？",["attention-3blue1brown","heman10x-speculative-decoding","claude-auto-model-router","baseten-inference-final-market"],["读懂一次注意力运算，再看如何少等几个解码步骤。","单个模型提速之外，还可以为请求挑模型。","从一次路由选择，算到整个平台的成本。"]],
+    ["什么时候该打扰我？",["shijie-minimax-bunny","proactive-agent-ticket-watch","hatchery-retrieval-at-test-time"],["把对注意力的考量放进一个具体的抢票任务。","判断通知是否有用，还需要找回之前的条件。"]]
+  ];
+  function start(data){
+    const {entries,sections,tags}=data;
+    const label=id=>tags.find(t=>t.id===id||t.aliases?.includes(id))?.zh||id;
+    const section=e=>sections.find(s=>s.id===e.section)?.name||"其他";
+    const curated=new Map();
+    const journeys=routes.map(([title,slugs,notes])=>{
+      let items=slugs.map(s=>entries.find(e=>e.id.slice(11)===s));
+      for(let i=1;i<items.length;i++)if(items[i-1]&&items[i])curated.set(items[i-1].id+'>'+items[i].id,notes[i-1]);
+      return {title,items:items.filter(Boolean),notes};
+    });
+    const freq=new Map(tags.map(t=>[t.id,entries.filter(e=>e.tags.includes(t.id)).length]));
+    const shared=(a,b)=>a.tags.filter(t=>b.tags.includes(t)).sort((x,y)=>freq.get(x)-freq.get(y));
+    const path=(a,b)=>curated.get(a.id+'>'+b.id);
+    const why=(a,b)=>path(a,b)|| (shared(a,b).length?'共同线索 · '+shared(a,b).slice(0,2).map(label).join(' / '):a.section===b.section?'同一主题 · '+section(a):'延伸阅读 · '+section(b));
+    function related(a,limit=4){
+      return entries.filter(b=>a.id!==b.id&&a.url!==b.url).map(b=>{
+        const common=shared(a,b);
+        const score=(path(a,b)?100:0)+common.reduce((s,k)=>s+2+6/Math.sqrt(freq.get(k)||1),0)+(a.section===b.section?1:0)+(a.section!==b.section&&common.length?1.4:0);
+        return {b,score};
+      }).sort((x,y)=>y.score-x.score||y.b.sharedAt.localeCompare(x.b.sharedAt)).slice(0,limit).map(x=>x.b);
+    }
+    const match=(e,q)=>q.trim().toLowerCase().split(/\s+/).every(word=>[e.title,e.source,e.summary,kind(e),section(e),e.sharedAt,...e.tags,...e.tags.map(label),...e.keywords||[]].join(" ").toLowerCase().includes(word));
+    window.Atlas={...data,related,href,open:e=>location.assign(href(e)),kind,section,label,why,shared,escape,match,journeys,back,from,modes};
+    document.dispatchEvent(new Event('atlas:ready'));
+  }
+  fetch(new URL('../dist/entries.json',base)).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(start).catch(()=>{
+    const p=document.createElement("p");p.style="position:fixed;inset:15% 8% auto;background:#fffbe9;color:#193051;z-index:999;padding:24px;border-radius:12px";
+    p.innerHTML='目录加载中断了。 <a href="">重新加载</a>　<a href="../dist/index.html">打开完整目录 →</a>';document.body.prepend(p);
+  });
+})();

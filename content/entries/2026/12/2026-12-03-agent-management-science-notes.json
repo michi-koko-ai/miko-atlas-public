@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-03-agent-management-science-notes",
+  "section": "agents",
+  "act": "read",
+  "type": "blog",
+  "title": "哪些阶段应该让 Agent 分开想？",
+  "url": "https://agent-sciences.org/blog/ams/",
+  "source": "ASRI · Agent Management Science",
+  "summary": "独立探索有助于保留不同路线，协作能让线索汇合，验收又需要减少前面讨论对判断的影响。不同阶段可以采用不同的沟通方式。",
+  "insights": [
+    "推迟交换结论，观察最初方案的差异。",
+    "对照盲评和能看到作者意见的评审，看看哪一种更能识别缺陷。"
+  ],
+  "tags": [
+    "multi-agent",
+    "orchestration"
+  ],
+  "keywords": [
+    "agent-management-science-notes",
+    "博客"
+  ],
+  "sharedAt": "2026-12-03",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-03-agent-management-science-notes/"
+}

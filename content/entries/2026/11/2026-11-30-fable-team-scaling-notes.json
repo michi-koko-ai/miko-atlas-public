@@ -1,0 +1,24 @@
+{
+  "id": "2026-11-30-fable-team-scaling-notes",
+  "section": "agents",
+  "act": "read",
+  "type": "blog",
+  "title": "千个 Agent 怎样分工和验收？",
+  "url": "https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/",
+  "source": "Anthropic · Fable 5.2",
+  "summary": "大规模协作可以让成员自行选择分工，但任务边界、资源上限和最终验收仍要由运行系统维护。形式化证明任务提供了较强的外部判据。",
+  "insights": [
+    "把探索过程与最后通过检查的成果分开统计。",
+    "迁移到没有自动证明器的场景前，重新评估验收成本。"
+  ],
+  "tags": [
+    "multi-agent",
+    "evaluation"
+  ],
+  "keywords": [
+    "fable-team-scaling-notes",
+    "博客"
+  ],
+  "sharedAt": "2026-11-30",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-fable-team-scaling-notes/"
+}

@@ -76,6 +76,9 @@ for e in data["entries"]:
     seen.add(e.get("id"))
     if not re.fullmatch(r"[a-z0-9-]+", e.get("id", "")): errors.append(f"{e.get('id')}: id must be a-z 0-9 -")
     if e.get("section") not in sec_by: errors.append(f"{e['id']}: unknown section {e.get('section')}")
+    # Public exports must not expose private workspaces, even via generated search metadata.
+    if re.search(r'https?://(?:claude\.ai/artifact|[^/]+\.chatgpt\.site|chatgpt\.com/|github\.com/michi-koko-ai/miko-atlas(?:/|$))', json.dumps(e)):
+        errors.append(f"{e['id']}: replace private references with a public reading page")
     if not str(e.get("url", "")).startswith("https://"): errors.append(f"{e['id']}: url must be https")
     if e.get("doc") and not str(e["doc"]).startswith("https://"): errors.append(f"{e['id']}: doc must be https")
     if e.get("onepage") and not str(e["onepage"]).startswith("https://"): errors.append(f"{e['id']}: onepage must be https")
@@ -555,7 +558,7 @@ def readme_map():
     L = ["<!-- MAP:START -->", "## 总览图", "",
          f"{total} 条记录，{len(secs)} 座岛，更新于 {site['updated']}。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：",
          "**一图** 是一图读懂长图，**页面** 是精读页面，**记录** 是条目数据。标题链接到原文。", "",
-         ("> 网站：" + PAGES + "/ 。**页面** 是 GitHub Pages 上的精读页面，**源文件** 是这个仓库里的同一个文件。原文配图和中文全译不在公开版里，请看原文链接。" if PUBLIC else "> **页面** 指向公开版的 GitHub Pages（" + PAGES + "/），那里只有我们自己画的图和要点；完整存档（原文配图等）在这个私有仓库，请点 **源文件**。页面里出现的 claude.ai/artifact 链接是私有的，只有 Snowan 自己能打开。"), "",
+         ("> 网站：" + PAGES + "/ 。**页面** 是 GitHub Pages 上的精读页面，**源文件** 是这个仓库里的同一个文件。原文配图和中文全译不在公开版里，请看原文链接。" if PUBLIC else "> **页面** 指向公开版的 GitHub Pages（" + PAGES + "/），那里只有我们自己画的图和要点；完整存档（原文配图等）在这个私有仓库，请点 **源文件**。"), "",
          "```mermaid", "flowchart LR"]
     for x in secs:
         L.append(f'  {x["id"]}["{x["name"]}<br/>{x["world"]} · {len(by_sec[x["id"]])} 条"]')

@@ -1,0 +1,24 @@
+{
+  "id": "2026-11-26-agentic-eval-notes",
+  "section": "eval",
+  "act": "read",
+  "type": "blog",
+  "title": "怎样维护一套可信的 Agent 评测？",
+  "url": "https://huggingface.co/blog/agentic-evals",
+  "source": "Hugging Face · Agentic Evals",
+  "summary": "先定义评测在测哪种能力，再检查评分器是否能区分真实完成和看似合理的回复。环境、任务集与评分逻辑都需要版本记录。",
+  "insights": [
+    "准备措辞流畅但外部状态错误的样例。",
+    "对比人工复核和自动评分的分歧，再决定哪些分数足以支持上线。"
+  ],
+  "tags": [
+    "evaluation",
+    "reproducibility"
+  ],
+  "keywords": [
+    "agentic-eval-notes",
+    "博客"
+  ],
+  "sharedAt": "2026-11-26",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-26-agentic-eval-notes/"
+}

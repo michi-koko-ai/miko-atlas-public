@@ -1,0 +1,24 @@
+{
+  "id": "2026-11-27-trash-mountain-notes",
+  "section": "agents",
+  "act": "read",
+  "type": "talk",
+  "title": "软件工厂怎样走出「垃圾山」？",
+  "url": "https://ai.engineer/code/2026/talks/steve-yegge",
+  "source": "AI Engineer · Steve Yegge",
+  "summary": "生成能力超过实际试玩和验收能力时，待检查的改动会迅速堆积。演讲里项目停滞的经验提醒团队，拥有更多待办并不能保证持续交付。",
+  "insights": [
+    "先量一项改动从完成到被使用需要多久。",
+    "限制待验收的任务数量，观察返工是否下降。"
+  ],
+  "tags": [
+    "coding-agents",
+    "evaluation"
+  ],
+  "keywords": [
+    "trash-mountain-notes",
+    "演讲"
+  ],
+  "sharedAt": "2026-11-27",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-27-trash-mountain-notes/"
+}

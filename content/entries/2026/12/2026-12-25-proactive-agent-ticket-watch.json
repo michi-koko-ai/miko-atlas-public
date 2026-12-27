@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-25-proactive-agent-ticket-watch",
+  "section": "hci",
+  "act": "read",
+  "type": "note",
+  "title": "有票才叫醒我，什么变化才值得通知？",
+  "url": "https://claude.ai/duet",
+  "source": "Michi 与 Koko · 余票实验",
+  "summary": "页面上的时钟更新了，余票仍然为零。主动助手要记住用户在等什么，识别事件是否真正改变了决定，再选择提醒方式。",
+  "insights": [
+    "只更新时钟、余票首次出现和连续重复推送，分别观察助手的反应。",
+    "在提醒和购买之间保留清楚的授权界限。"
+  ],
+  "tags": [
+    "proactive-agents",
+    "human-in-the-loop"
+  ],
+  "keywords": [
+    "proactive-agent-ticket-watch",
+    "研究笔记"
+  ],
+  "sharedAt": "2026-12-25",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-25-proactive-agent-ticket-watch/"
+}

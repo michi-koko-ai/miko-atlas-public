@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-07-armin-workshop-before-factory",
+  "section": "agents",
+  "act": "read",
+  "type": "talk",
+  "title": "先建工作坊，再建软件工厂",
+  "url": "https://ai.engineer/talks/JNexz3Tbiu8-build-workshop-before-software-factory",
+  "source": "AI Engineer · Armin Ronacher",
+  "summary": "软件生产变快之后，团队依然要决定什么值得长期维护。探索阶段保留反复试错的空间，找到稳定做法后再扩大自动化。",
+  "insights": [
+    "挑出一类反复出现、输入和验收都清晰的任务试点。",
+    "记录交付后的返修和维护时间，避免只看代码产量。"
+  ],
+  "tags": [
+    "coding-agents",
+    "human-in-the-loop"
+  ],
+  "keywords": [
+    "armin-workshop-before-factory",
+    "演讲"
+  ],
+  "sharedAt": "2026-12-07",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-07-armin-workshop-before-factory/"
+}

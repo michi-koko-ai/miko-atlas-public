@@ -1,0 +1,24 @@
+{
+  "id": "2026-11-23-knowledge-factory-reading",
+  "section": "memory",
+  "act": "read",
+  "type": "blog",
+  "title": "怎样把一次纠错变成可复用的知识？",
+  "url": "https://www.langchain.com/blog/knowledge-factory",
+  "source": "Harrison Chase · LangChain",
+  "summary": "一次任务纠错只有在后续任务中能被找到、确认适用并用于行动，才会减少重复劳动。经验也需要维护者和失效条件。",
+  "insights": [
+    "把修正记录与原始案例放在一起。",
+    "用一个相似任务和一个例外任务，分别测试该用和不该用时的行为。"
+  ],
+  "tags": [
+    "agent-memory",
+    "self-improvement"
+  ],
+  "keywords": [
+    "knowledge-factory-reading",
+    "博客"
+  ],
+  "sharedAt": "2026-11-23",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-23-knowledge-factory-reading/"
+}

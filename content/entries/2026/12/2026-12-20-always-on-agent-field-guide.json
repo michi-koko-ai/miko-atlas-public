@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-20-always-on-agent-field-guide",
+  "section": "agents",
+  "act": "read",
+  "type": "essay",
+  "title": "常驻 Agent 如何接手一项跨天的委托？",
+  "url": "https://x.com/thedelost/status/2130631025994629299",
+  "source": "常驻智能体工程笔记",
+  "summary": "把任务进度、长期记忆和操作权限分开保存。昨天答应跟踪的事，今天仍可能需要重新确认时间范围、接收人和执行条件。",
+  "insights": [
+    "唤醒后先查上一次操作有没有完成，避免重发。",
+    "给一项委托设定截止时间，观察过期事件到达时系统会不会继续执行。"
+  ],
+  "tags": [
+    "proactive-agents",
+    "agent-memory"
+  ],
+  "keywords": [
+    "always-on-agent-field-guide",
+    "文章"
+  ],
+  "sharedAt": "2026-12-20",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-always-on-agent-field-guide/"
+}

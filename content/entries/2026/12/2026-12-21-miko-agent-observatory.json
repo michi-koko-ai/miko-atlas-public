@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-21-miko-agent-observatory",
+  "section": "agents",
+  "act": "read",
+  "type": "note",
+  "title": "怎样比较四种常驻助手？",
+  "url": "https://michi-koko-ai.github.io/miko-agent-observatory/",
+  "source": "Miko Agent Observatory",
+  "summary": "用同一个跨天任务比较不同助手，逐项检查触发方式、可以读取的资料、允许代办的动作和用户撤回委托的方式。",
+  "insights": [
+    "区分产品文档中明确写出的能力和交互原型中的假设。",
+    "在用户取消委托后重复发送同一事件，检查是否仍会触发行动。"
+  ],
+  "tags": [
+    "proactive-agents",
+    "human-in-the-loop"
+  ],
+  "keywords": [
+    "miko-agent-observatory",
+    "研究笔记"
+  ],
+  "sharedAt": "2026-12-21",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-miko-agent-observatory/"
+}

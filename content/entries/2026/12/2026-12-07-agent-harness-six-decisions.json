@@ -1,0 +1,23 @@
+{
+  "id": "2026-12-07-agent-harness-six-decisions",
+  "section": "agents",
+  "act": "read",
+  "type": "x",
+  "title": "设计 Agent Harness 的六个决策",
+  "url": "https://x.com/undefinedKi/status/2088611136027361368",
+  "source": "Yarchi",
+  "summary": "让模型选下一步之前，先定义可用动作、失败恢复和完成证据。它们共同决定一个计划能否安全地执行到最后。",
+  "insights": [
+    "给每次外部操作留一条可查回执。",
+    "在动作成功但响应丢失的位置重启任务，查看它从哪里继续。"
+  ],
+  "tags": [
+    "agent-harness"
+  ],
+  "keywords": [
+    "agent-harness-six-decisions",
+    "长帖"
+  ],
+  "sharedAt": "2026-12-07",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-07-agent-harness-six-decisions/"
+}

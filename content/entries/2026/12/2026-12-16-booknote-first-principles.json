@@ -1,0 +1,23 @@
+{
+  "id": "2026-12-16-booknote-first-principles",
+  "section": "hci",
+  "act": "read",
+  "type": "x",
+  "title": "从第一性原理出发，先拆掉哪条假设？",
+  "url": "https://x.com/BookNoteApp/status/2132830542512943392",
+  "source": "BookNote · 第一性原理",
+  "summary": "把问题写成目标、约束和暂时接受的假设。先找一条成本低、能被反例推翻的假设，再决定是否需要重做整个方案。",
+  "insights": [
+    "例如任务要求当天送达，沿用现有审批流程可能只是习惯。",
+    "分别标出客观限制、制度要求和历史选择，再检验替代方案。"
+  ],
+  "tags": [
+    "learning-path"
+  ],
+  "keywords": [
+    "booknote-first-principles",
+    "长帖"
+  ],
+  "sharedAt": "2026-12-16",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-16-booknote-first-principles/"
+}

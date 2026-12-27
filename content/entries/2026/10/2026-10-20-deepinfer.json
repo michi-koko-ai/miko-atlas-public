@@ -1,0 +1,24 @@
+{
+  "id": "2026-10-20-deepinfer",
+  "section": "inference",
+  "act": "read",
+  "type": "repo",
+  "title": "跟着 DeepInfer 看一次请求怎样被调度",
+  "url": "https://github.com/deepseek-ai/DeepInfer",
+  "source": "DeepSeek · DeepInfer",
+  "summary": "从输入到第一个词元，再到持续生成，两个阶段的计算和内存需求不同。先把排队时间和服务时间分开，才知道慢在哪里。",
+  "insights": [
+    "分别记录首词元等待时间与后续词元间隔。",
+    "固定总请求量，只改变长短请求的比例，观察平均吞吐量能否代表用户的等待体验。"
+  ],
+  "tags": [
+    "inference",
+    "kv-cache"
+  ],
+  "keywords": [
+    "deepinfer",
+    "开源项目"
+  ],
+  "sharedAt": "2026-10-20",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-10-20-deepinfer/"
+}

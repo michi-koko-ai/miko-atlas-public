@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-04-michi-koko-formal-lab",
+  "section": "eval",
+  "act": "read",
+  "type": "note",
+  "title": "一条鱼，两次领取，哪里出了错？",
+  "url": "https://lamport.org/tla/tools.html",
+  "source": "Michi 与 Koko 的形式验证实验",
+  "summary": "两只猫都看见库存还有一条鱼，却没有谁在查看时取得领取权。把读取和提交拆开，就能看见两个执行者怎样在各自检查通过后重复发放。",
+  "insights": [
+    "用状态模型列出可能发生的操作顺序。",
+    "把“最多一张有效领取凭证”写成可检查的不变量，再看修改提交规则是否消除了反例。"
+  ],
+  "tags": [
+    "evaluation",
+    "reproducibility"
+  ],
+  "keywords": [
+    "michi-koko-formal-lab",
+    "研究笔记"
+  ],
+  "sharedAt": "2026-12-04",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-04-michi-koko-formal-lab/"
+}

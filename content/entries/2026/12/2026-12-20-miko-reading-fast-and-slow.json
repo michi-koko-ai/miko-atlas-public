@@ -1,0 +1,23 @@
+{
+  "id": "2026-12-20-miko-reading-fast-and-slow",
+  "section": "hci",
+  "act": "read",
+  "type": "book",
+  "title": "重读《思考，快与慢》时，我把答案盖住了",
+  "url": "https://read.douban.com/ebook/537213/",
+  "source": "Daniel Kahneman",
+  "summary": "一幅流畅的解释图很容易带来熟悉感。想知道自己是否理解，可以先合上书，预测一个陌生案例，再回头看看自己忽略了什么。",
+  "insights": [
+    "把对一段经历的事后评分和当时连续记录的体验分开，两个问题的答案可能不同。",
+    "对书里的实验逐项看复现证据。一项结果受到质疑，不能替代对其他研究的判断。"
+  ],
+  "tags": [
+    "learning-path"
+  ],
+  "keywords": [
+    "miko-reading-fast-and-slow",
+    "书籍"
+  ],
+  "sharedAt": "2026-12-20",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-miko-reading-fast-and-slow/"
+}

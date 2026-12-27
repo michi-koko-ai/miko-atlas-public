@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-20-coding-agent-accepted-cost",
+  "section": "eval",
+  "act": "read",
+  "type": "blog",
+  "title": "比较代码助手时，每次合格修改花多少钱？",
+  "url": "https://fireworks.ai/blog/deepseek-v4-1-flash-vs-astra-benchmarks",
+  "source": "Fireworks AI · 编码模型评测",
+  "summary": "一次请求的价格没有反映重试和人工修复。用同一批任务，累计所有尝试的成本，再除以最终通过验收的修改数。",
+  "insights": [
+    "让失败任务消耗的资源留在分子里，避免低通过率看起来很便宜。",
+    "同时报告成功率和等待时间，防止只比较平均单价。"
+  ],
+  "tags": [
+    "evaluation",
+    "cost"
+  ],
+  "keywords": [
+    "coding-agent-accepted-cost",
+    "博客"
+  ],
+  "sharedAt": "2026-12-20",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-coding-agent-accepted-cost/"
+}

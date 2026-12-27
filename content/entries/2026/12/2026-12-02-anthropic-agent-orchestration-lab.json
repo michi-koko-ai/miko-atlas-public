@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-02-anthropic-agent-orchestration-lab",
+  "section": "agents",
+  "act": "read",
+  "type": "note",
+  "title": "一个 Agent 怎样演变成可恢复的编排系统？",
+  "url": "https://x.com/susu698822/status/2127792615206846971",
+  "source": "Anthropic 工程文章选读",
+  "summary": "先沿一条任务轨迹追踪模型、工具和工作进度。只有在跨进程、跨时间或需要并行时，再引入持久化状态和明确的交接机制。",
+  "insights": [
+    "换掉执行进程，检查待完成的动作能否恢复。",
+    "在任务中途修改要求，检查旧计划是否还会提交结果。"
+  ],
+  "tags": [
+    "orchestration",
+    "agent-harness"
+  ],
+  "keywords": [
+    "anthropic-agent-orchestration-lab",
+    "研究笔记"
+  ],
+  "sharedAt": "2026-12-02",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-02-anthropic-agent-orchestration-lab/"
+}

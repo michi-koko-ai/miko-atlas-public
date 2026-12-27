@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-03-saylee-inference-routing-notes",
+  "section": "inference",
+  "act": "read",
+  "type": "x",
+  "title": "有了 vLLM，为什么还需要路由？",
+  "url": "https://x.com/say_lee_x/status/2128385993011306505",
+  "source": "Saylee",
+  "summary": "入口决定请求交给哪个实例，实例内调度决定什么时候能运行。两层都影响等待时间，负载和缓存命中还可能给出相反的路由建议。",
+  "insights": [
+    "比较空闲实例和已缓存长前缀的繁忙实例。",
+    "把排队时间和重算前缀的开销放在一起比较。"
+  ],
+  "tags": [
+    "model-routing",
+    "inference"
+  ],
+  "keywords": [
+    "saylee-inference-routing-notes",
+    "长帖"
+  ],
+  "sharedAt": "2026-12-03",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-03-saylee-inference-routing-notes/"
+}

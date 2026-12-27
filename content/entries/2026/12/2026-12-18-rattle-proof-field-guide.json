@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-18-rattle-proof-field-guide",
+  "section": "eval",
+  "act": "read",
+  "type": "repo",
+  "title": "Rattle 能把一个承诺证明到哪一层？",
+  "url": "https://github.com/anthropics/rattle",
+  "source": "Anthropic · Rattle",
+  "summary": "读一个表达式编译器时，可以把“结果正确”具体化成两次求值相等。沿着中间表示追到可执行代码，才能看清证明覆盖了哪些转换。",
+  "insights": [
+    "为同一个输入写出解释器结果和编译后程序结果，先让两者可比较。",
+    "单独列出证明依赖的机器模型、输入前提和工具链假设。"
+  ],
+  "tags": [
+    "evaluation",
+    "reproducibility"
+  ],
+  "keywords": [
+    "rattle-proof-field-guide",
+    "开源项目"
+  ],
+  "sharedAt": "2026-12-18",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-18-rattle-proof-field-guide/"
+}

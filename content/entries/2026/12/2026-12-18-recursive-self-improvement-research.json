@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-18-recursive-self-improvement-research",
+  "section": "ai",
+  "act": "read",
+  "type": "note",
+  "title": "如何区分一次改进和持续的自我改进？",
+  "url": "https://gwern.net/doc/ai/1966-good.pdf",
+  "source": "Miko Research · Recursive Self-Improvement",
+  "summary": "这次跑得更好，可能来自更多预算或直接复用答案。要说明改进方法本身变强，需要看它下一轮在陌生任务上能否继续提高效率。",
+  "insights": [
+    "记录每轮新产生的可复用方法与成本。",
+    "把新旧改进方法放在相同预算和未见过的任务上比较。"
+  ],
+  "tags": [
+    "self-improvement",
+    "evaluation"
+  ],
+  "keywords": [
+    "recursive-self-improvement-research",
+    "研究笔记"
+  ],
+  "sharedAt": "2026-12-18",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-18-recursive-self-improvement-research/"
+}

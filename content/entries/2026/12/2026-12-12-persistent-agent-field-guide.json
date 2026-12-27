@@ -1,0 +1,23 @@
+{
+  "id": "2026-12-12-persistent-agent-field-guide",
+  "section": "agents",
+  "act": "read",
+  "type": "blog",
+  "title": "什么时候值得让一个 Agent 常驻？",
+  "url": "https://jolestar.com/why-complex-scenarios-grow-persistent-agents/",
+  "source": "Jolestar",
+  "summary": "跨任务的身份、职责和状态有持续价值时，才值得维护一个长期运行的角色。用户只需一个入口，背后仍可按任务选择执行者。",
+  "insights": [
+    "分清会话结束后要保留的承诺，以及一次任务结束就能丢弃的工作记录。",
+    "试着重启执行进程，看它能否恢复未兑现的委托。"
+  ],
+  "tags": [
+    "proactive-agents"
+  ],
+  "keywords": [
+    "persistent-agent-field-guide",
+    "博客"
+  ],
+  "sharedAt": "2026-12-12",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-12-persistent-agent-field-guide/"
+}

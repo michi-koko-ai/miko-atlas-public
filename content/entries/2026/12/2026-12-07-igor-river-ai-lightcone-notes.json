@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-07-igor-river-ai-lightcone-notes",
+  "section": "ai",
+  "act": "read",
+  "type": "podcast",
+  "title": "什么时候值得自己训练模型？",
+  "url": "https://www.ycombinator.com/library/rG-he-helped-build-grok-now-he-s-betting-against-the-labs",
+  "source": "YC Lightcone × Igor Babuschkin",
+  "summary": "比起预言通用模型会不会被替代，更具体的问题是任务有多集中、可用样本有多少，以及团队能否独立评估输出。",
+  "insights": [
+    "把模型训练、部署和持续维护都算进成本。",
+    "先冻结一批实际任务，对比通用接口和专用模型的错误分布。"
+  ],
+  "tags": [
+    "ai-economics",
+    "llm"
+  ],
+  "keywords": [
+    "igor-river-ai-lightcone-notes",
+    "播客"
+  ],
+  "sharedAt": "2026-12-07",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-07-igor-river-ai-lightcone-notes/",
+  "links": [
+    [
+      "节目视频",
+      "https://www.youtube.com/watch?v=78uR65ljtUU"
+    ]
+  ]
+}

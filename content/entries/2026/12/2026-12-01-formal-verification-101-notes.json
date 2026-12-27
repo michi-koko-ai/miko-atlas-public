@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-01-formal-verification-101-notes",
+  "section": "eval",
+  "act": "read",
+  "type": "x",
+  "title": "形式化验证通过了，证明的到底是什么？",
+  "url": "https://x.com/dmokafa/status/2127403317257031936",
+  "source": "Daniel Moka",
+  "summary": "程序和证明可能同时满足一份写错的规格。验证之前先确定用户关心的不变量，检查模型有没有遗漏真实环境中的关键状态。",
+  "insights": [
+    "为规格造一个必须被拒绝的反例。",
+    "故意删除条件，观察验证能否发现原来的错误。"
+  ],
+  "tags": [
+    "evaluation",
+    "reproducibility"
+  ],
+  "keywords": [
+    "formal-verification-101-notes",
+    "长帖"
+  ],
+  "sharedAt": "2026-12-01",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-01-formal-verification-101-notes/"
+}

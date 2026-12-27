@@ -8,7 +8,7 @@
    "island": "agents",
    "date": "2026-12-26",
    "title": "Miko 主动管家：实施任务拆解",
-   "url": "https://claude.ai/artifact/H5reJT9jpX4qDjQ2cU9J49",
+   "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-miko-proactive-implementation-plan/",
    "summary": "按架构 v2（派单拓扑为 B+）把要实现的系统拆成 13 个组件、八张表、五个里程碑和 46 个任务，每个任务写清交付、怎么测、依赖和大小；对照 Miko OS v1 的现有代码，11 个已有、21 个在原模块上改、14 个新增，所以在 v1 上逐步迁移，不重建。",
    "insights": [
     "在 v1 上迁移，不重建：v1 已有事件日志、项目 = 频道 + Planner、轻工具的 Chief、三个 harness、审批和预算；v2 主要补持久队列、原话管道、结构化回报、Outbox 和门禁",
@@ -36,6 +36,30 @@
     "crash-replay",
     "migration",
     "miko-os-v1"
+   ]
+  },
+  {
+   "id": "entry:2026-12-26-miko-lex-506",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-26-miko-lex-506",
+   "island": "ai",
+   "date": "2026-12-26",
+   "title": "当 AI 开始研究下一代 AI，谁还能叫停？",
+   "url": "https://lexfridman.com/daniel-kokotajlo-transcript/",
+   "summary": "这场访谈区分了人类保留形式上的决策权和实际能否改变方向。Daniel 的预测有前提。理解他的担忧，可以先比较完成一次人工审核和系统推出下一次变更分别需要多久。",
+   "insights": [
+    "回到访谈的时间点，分清嘉宾的情景推演、已发生的事件和主持人的追问。",
+    "在不同审批条件下推演下一次发布，观察发现问题后还有多少时间可以干预。"
+   ],
+   "tags": [
+    "AI 安全与对齐",
+    "人在回路",
+    "ai-safety",
+    "human-in-the-loop"
+   ],
+   "keywords": [
+    "miko-lex-506",
+    "播客"
    ]
   },
   {
@@ -160,6 +184,54 @@
    ]
   },
   {
+   "id": "entry:2026-12-25-proactive-agent-ticket-watch",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-25-proactive-agent-ticket-watch",
+   "island": "hci",
+   "date": "2026-12-25",
+   "title": "有票才叫醒我，什么变化才值得通知？",
+   "url": "https://claude.ai/duet",
+   "summary": "页面上的时钟更新了，余票仍然为零。主动助手要记住用户在等什么，识别事件是否真正改变了决定，再选择提醒方式。",
+   "insights": [
+    "只更新时钟、余票首次出现和连续重复推送，分别观察助手的反应。",
+    "在提醒和购买之间保留清楚的授权界限。"
+   ],
+   "tags": [
+    "主动式智能体",
+    "人在回路",
+    "proactive-agents",
+    "human-in-the-loop"
+   ],
+   "keywords": [
+    "proactive-agent-ticket-watch",
+    "研究笔记"
+   ]
+  },
+  {
+   "id": "entry:2026-12-25-boris-claude-code-12-tips",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-25-boris-claude-code-12-tips",
+   "island": "agents",
+   "date": "2026-12-25",
+   "title": "用最后一只鲷鱼烧练习 Claude Code 的 12 条技巧",
+   "url": "https://x.com/bcherny/status/2135821783450460597",
+   "summary": "两个客人同时下单，只剩最后一只鲷鱼烧。用这次并发冲突串起项目分工、后台执行、授权和验收，就能看到一条开发建议落地时需要哪些证据。",
+   "insights": [
+    "先让测试稳定重现两张订单，再交给编码助手修复。",
+    "重跑测试时同时查订单和库存。两个请求都显示成功，可能恰好说明修复失败。"
+   ],
+   "tags": [
+    "编程智能体",
+    "评测",
+    "coding-agents",
+    "evaluation"
+   ],
+   "keywords": [
+    "boris-claude-code-12-tips",
+    "长帖"
+   ]
+  },
+  {
    "id": "entry:2026-12-24-shijie-minimax-bunny",
    "kind": "entry",
    "anchor": "#entry-2026-12-24-shijie-minimax-bunny",
@@ -208,7 +280,7 @@
    "island": "agents",
    "date": "2026-12-24",
    "title": "Miko 主动管家架构 v2：从 Bunny 和一百篇阅读里重新设计",
-   "url": "https://claude.ai/artifact/F9uPhMYLkgRAL7yadYipCC",
+   "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-24-miko-proactive-architecture-v2/",
    "summary": "以 Miko OS 方案和本频道的主动层参考架构为 v1，对照 MiniMax Bunny 的文章和开源代码，以及之前的阅读，重新评估并提出 v2：保留统一记忆图谱和 Sentinel，在前面加持久事件底座和单一出口，Chief 只做判断，交卷先机检，主动性按信任逐级放开。九个提案各给两到三个选项和推荐，附总图和五阶段落地计划；12 月 26 日按我的意见把派单拓扑改为分层的 B+。",
    "insights": [
     "v1 想清楚了“记住你”，没想清楚“一直在线又不打扰你”：最大缺口是没有持久事件账本和带等级的统一出口",
@@ -240,6 +312,30 @@
     "roadmap",
     "layered-dispatch",
     "project-lead"
+   ]
+  },
+  {
+   "id": "entry:2026-12-24-lex-507-agent-harness",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-24-lex-507-agent-harness",
+   "island": "agents",
+   "date": "2026-12-24",
+   "title": "当写代码不再是瓶颈，谁来验证交付？",
+   "url": "https://lexfridman.com/boris-cherny-katelyn-lesse-transcript/",
+   "summary": "访谈把写代码和交付软件拆开。模型能接手大量实现工作，团队仍要确定谁能批准写入、哪些测试能证明改动有效，以及怎样处理没有收到回执的提交。",
+   "insights": [
+    "把一次“按钮改红”的指令当成长期偏好，下一次设计就会出错。记忆首先要判断指令的适用范围。",
+    "让两次重试使用同一个操作编号，检查最终记录数和回执，再故意移除保护，看同一组测试是否能抓到错误。"
+   ],
+   "tags": [
+    "编程智能体",
+    "Harness",
+    "coding-agents",
+    "agent-harness"
+   ],
+   "keywords": [
+    "lex-507-agent-harness",
+    "播客"
    ]
   },
   {
@@ -490,6 +586,30 @@
    ]
   },
   {
+   "id": "entry:2026-12-23-hatchery-retrieval-at-test-time",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-23-hatchery-retrieval-at-test-time",
+   "island": "memory",
+   "date": "2026-12-23",
+   "title": "记忆系统能否在遇到问题时再决定怎么查？",
+   "url": "https://hatchery.build/blog/generating-retrieval-algorithms-at-test-time",
+   "summary": "一条跨项目约定可能只在旧评审的结尾出现。先把每场对话压成摘要会丢失线索。保留有出处的事件，让检索在具体任务到来时再选择查询方式，提供了另一种取舍。",
+   "insights": [
+    "查到相似文本之后，还要回读上下文，确认约定的适用范围和有效期。",
+    "把固定检索与按任务生成查询放在同一批问题上，记录召回、误用、延迟和总成本。"
+   ],
+   "tags": [
+    "智能体记忆",
+    "上下文工程",
+    "agent-memory",
+    "context-engineering"
+   ],
+   "keywords": [
+    "hatchery-retrieval-at-test-time",
+    "博客"
+   ]
+  },
+  {
    "id": "entry:2026-12-23-angel-china-vc-reward-function",
    "kind": "entry",
    "anchor": "#entry-2026-12-23-angel-china-vc-reward-function",
@@ -594,6 +714,30 @@
     "roles",
     "multiplayer",
     "radius"
+   ]
+  },
+  {
+   "id": "entry:2026-12-22-attention-3blue1brown",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-22-attention-3blue1brown",
+   "island": "inference",
+   "date": "2026-12-22",
+   "title": "从一句提问读懂注意力机制",
+   "url": "https://www.youtube.com/watch?v=eMlx5fFNoYc",
+   "summary": "用一句有关 Koko 的提问跟踪一次注意力计算。当前位置用 Query 和各位置的 Key 计算匹配分数，归一化的权重决定每个 Value 如何参与输出。",
+   "insights": [
+    "多个头可以在同一层使用不同的投影，让同一位置从不同角度汇集上下文。",
+    "改变句子里的词序，再观察位置和因果遮罩怎样限制可见的上下文。"
+   ],
+   "tags": [
+    "注意力与打扰",
+    "大模型",
+    "attention",
+    "llm"
+   ],
+   "keywords": [
+    "attention-3blue1brown",
+    "视频"
    ]
   },
   {
@@ -865,6 +1009,54 @@
    ]
   },
   {
+   "id": "entry:2026-12-21-nadella-asymmetry-of-fire",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-21-nadella-asymmetry-of-fire",
+   "island": "eval",
+   "date": "2026-12-21",
+   "title": "一次预警，谁还没收到？",
+   "url": "https://snscratchpad.com/posts/the-asymmetry-of-fire/",
+   "summary": "用一座港口的预警故事来读这篇文章。最先得到保护的人未必最需要帮助，覆盖最薄弱的地方决定了系统能否应对共同风险。",
+   "insights": [
+    "同时记录预警送达时间和仍未覆盖的对象。",
+    "用最迟收到通知的一组重新检查平均值所掩盖的差异。"
+   ],
+   "tags": [
+    "安全与权限",
+    "人与 AI 协作",
+    "security",
+    "human-ai-collaboration"
+   ],
+   "keywords": [
+    "nadella-asymmetry-of-fire",
+    "文章"
+   ]
+  },
+  {
+   "id": "entry:2026-12-21-miko-agent-observatory",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-21-miko-agent-observatory",
+   "island": "agents",
+   "date": "2026-12-21",
+   "title": "怎样比较四种常驻助手？",
+   "url": "https://michi-koko-ai.github.io/miko-agent-observatory/",
+   "summary": "用同一个跨天任务比较不同助手，逐项检查触发方式、可以读取的资料、允许代办的动作和用户撤回委托的方式。",
+   "insights": [
+    "区分产品文档中明确写出的能力和交互原型中的假设。",
+    "在用户取消委托后重复发送同一事件，检查是否仍会触发行动。"
+   ],
+   "tags": [
+    "主动式智能体",
+    "人在回路",
+    "proactive-agents",
+    "human-in-the-loop"
+   ],
+   "keywords": [
+    "miko-agent-observatory",
+    "研究笔记"
+   ]
+  },
+  {
    "id": "entry:2026-12-21-harbor-agent-evaluation",
    "kind": "entry",
    "anchor": "#entry-2026-12-21-harbor-agent-evaluation",
@@ -1104,6 +1296,28 @@
    ]
   },
   {
+   "id": "entry:2026-12-20-miko-reading-fast-and-slow",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-20-miko-reading-fast-and-slow",
+   "island": "hci",
+   "date": "2026-12-20",
+   "title": "重读《思考，快与慢》时，我把答案盖住了",
+   "url": "https://read.douban.com/ebook/537213/",
+   "summary": "一幅流畅的解释图很容易带来熟悉感。想知道自己是否理解，可以先合上书，预测一个陌生案例，再回头看看自己忽略了什么。",
+   "insights": [
+    "把对一段经历的事后评分和当时连续记录的体验分开，两个问题的答案可能不同。",
+    "对书里的实验逐项看复现证据。一项结果受到质疑，不能替代对其他研究的判断。"
+   ],
+   "tags": [
+    "学习路线与综述",
+    "learning-path"
+   ],
+   "keywords": [
+    "miko-reading-fast-and-slow",
+    "书籍"
+   ]
+  },
+  {
    "id": "entry:2026-12-20-maximlevoshin-grow-on-x",
    "kind": "entry",
    "anchor": "#entry-2026-12-20-maximlevoshin-grow-on-x",
@@ -1234,6 +1448,54 @@
    ]
   },
   {
+   "id": "entry:2026-12-20-coding-agent-accepted-cost",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-20-coding-agent-accepted-cost",
+   "island": "eval",
+   "date": "2026-12-20",
+   "title": "比较代码助手时，每次合格修改花多少钱？",
+   "url": "https://fireworks.ai/blog/deepseek-v4-1-flash-vs-astra-benchmarks",
+   "summary": "一次请求的价格没有反映重试和人工修复。用同一批任务，累计所有尝试的成本，再除以最终通过验收的修改数。",
+   "insights": [
+    "让失败任务消耗的资源留在分子里，避免低通过率看起来很便宜。",
+    "同时报告成功率和等待时间，防止只比较平均单价。"
+   ],
+   "tags": [
+    "评测",
+    "成本",
+    "evaluation",
+    "cost"
+   ],
+   "keywords": [
+    "coding-agent-accepted-cost",
+    "博客"
+   ]
+  },
+  {
+   "id": "entry:2026-12-20-always-on-agent-field-guide",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-20-always-on-agent-field-guide",
+   "island": "agents",
+   "date": "2026-12-20",
+   "title": "常驻 Agent 如何接手一项跨天的委托？",
+   "url": "https://x.com/thedelost/status/2130631025994629299",
+   "summary": "把任务进度、长期记忆和操作权限分开保存。昨天答应跟踪的事，今天仍可能需要重新确认时间范围、接收人和执行条件。",
+   "insights": [
+    "唤醒后先查上一次操作有没有完成，避免重发。",
+    "给一项委托设定截止时间，观察过期事件到达时系统会不会继续执行。"
+   ],
+   "tags": [
+    "主动式智能体",
+    "智能体记忆",
+    "proactive-agents",
+    "agent-memory"
+   ],
+   "keywords": [
+    "always-on-agent-field-guide",
+    "文章"
+   ]
+  },
+  {
    "id": "entry:2026-12-20-addyosmani-claude-code-mods",
    "kind": "entry",
    "anchor": "#entry-2026-12-20-addyosmani-claude-code-mods",
@@ -1303,13 +1565,37 @@
    ]
   },
   {
+   "id": "entry:2026-12-19-agentfs-deepseek-3fs",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-19-agentfs-deepseek-3fs",
+   "island": "agents",
+   "date": "2026-12-19",
+   "title": "怎样把 Agent 的工作交给下一台机器？",
+   "url": "https://docs.turso.tech/agentfs/introduction",
+   "summary": "一次任务中断后，接手者需要知道文件改到了哪一步、哪些工具已经运行。Agent 工作区的可恢复性和分布式存储的吞吐能力，要用不同实验验证。",
+   "insights": [
+    "在写入之后、回执之前模拟中断，检查恢复时能否区分已做和待做。",
+    "评估共享存储时，另测并发客户端、访问模式和尾延迟。"
+   ],
+   "tags": [
+    "Agent 基础设施",
+    "智能体架构",
+    "agent-infrastructure",
+    "agent-architecture"
+   ],
+   "keywords": [
+    "agentfs-deepseek-3fs",
+    "开源项目"
+   ]
+  },
+  {
    "id": "entry:2026-12-19-agent-memory-deep-research",
    "kind": "entry",
    "anchor": "#entry-2026-12-19-agent-memory-deep-research",
    "island": "memory",
    "date": "2026-12-19",
    "title": "Agent 记忆深度解读：从对话缓冲到“做梦”",
-   "url": "https://claude.ai/artifact/99u8MooAzPnCmUt7ReZje5",
+   "url": "https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-12-19-agent-memory-deep-research",
    "summary": "自己做的一次深度调研：agent 记忆从把聊天记录塞回提示词，演进到“文件夹 + 日志 + 夜里整理它们的进程”。覆盖发展史、各家实验室和开源方案、记忆类型、dreaming（离线整理），以及对 2027 年的看法。",
    "insights": [
     "记忆形态跟着模型能力走：4K 时代靠缓冲和摘要，函数调用后模型自己分页（MemGPT），推理变强后退回到朴素的文件夹 + grep",
@@ -1337,6 +1623,54 @@
     "episodic-memory",
     "semantic-memory",
     "procedural-memory"
+   ]
+  },
+  {
+   "id": "entry:2026-12-18-recursive-self-improvement-research",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-18-recursive-self-improvement-research",
+   "island": "ai",
+   "date": "2026-12-18",
+   "title": "如何区分一次改进和持续的自我改进？",
+   "url": "https://gwern.net/doc/ai/1966-good.pdf",
+   "summary": "这次跑得更好，可能来自更多预算或直接复用答案。要说明改进方法本身变强，需要看它下一轮在陌生任务上能否继续提高效率。",
+   "insights": [
+    "记录每轮新产生的可复用方法与成本。",
+    "把新旧改进方法放在相同预算和未见过的任务上比较。"
+   ],
+   "tags": [
+    "自我改进",
+    "评测",
+    "self-improvement",
+    "evaluation"
+   ],
+   "keywords": [
+    "recursive-self-improvement-research",
+    "研究笔记"
+   ]
+  },
+  {
+   "id": "entry:2026-12-18-rattle-proof-field-guide",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-18-rattle-proof-field-guide",
+   "island": "eval",
+   "date": "2026-12-18",
+   "title": "Rattle 能把一个承诺证明到哪一层？",
+   "url": "https://github.com/anthropics/rattle",
+   "summary": "读一个表达式编译器时，可以把“结果正确”具体化成两次求值相等。沿着中间表示追到可执行代码，才能看清证明覆盖了哪些转换。",
+   "insights": [
+    "为同一个输入写出解释器结果和编译后程序结果，先让两者可比较。",
+    "单独列出证明依赖的机器模型、输入前提和工具链假设。"
+   ],
+   "tags": [
+    "评测",
+    "可复现",
+    "evaluation",
+    "reproducibility"
+   ],
+   "keywords": [
+    "rattle-proof-field-guide",
+    "开源项目"
    ]
   },
   {
@@ -1434,6 +1768,30 @@
     "dspark",
     "saguaro",
     "decode"
+   ]
+  },
+  {
+   "id": "entry:2026-12-18-agentic-swarms-research",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-18-agentic-swarms-research",
+   "island": "agents",
+   "date": "2026-12-18",
+   "title": "智能体群怎样分工，又怎样从停顿中恢复？",
+   "url": "https://arxiv.org/html/2609.21032v1",
+   "summary": "把协作拓扑、成员可见的信息和进度保存方式分别作为实验变量。多一个参与者，可能意味着多一条探索路径，也可能使协调开销增加。",
+   "insights": [
+    "让一个成员在交接之前暂停，检查其他成员能否接手。",
+    "在相同资源预算下比较消息量、重复尝试和最终完成率。"
+   ],
+   "tags": [
+    "多智能体",
+    "编排与长任务",
+    "multi-agent",
+    "orchestration"
+   ],
+   "keywords": [
+    "agentic-swarms-research",
+    "研究笔记"
    ]
   },
   {
@@ -1741,6 +2099,30 @@
    ]
   },
   {
+   "id": "entry:2026-12-16-skydive-desktop-agent-notes",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-16-skydive-desktop-agent-notes",
+   "island": "agents",
+   "date": "2026-12-16",
+   "title": "实时桌面助手怎样避免点到旧画面？",
+   "url": "https://openai.com/index/meet-skydive/",
+   "summary": "收到一帧画面、决定点击和真正执行之间，窗口可能已经变化。对桌面助手而言，缩短延迟和确认界面仍有效是两个独立问题。",
+   "insights": [
+    "把观察、决策、执行和读回结果分开计时。",
+    "在确认前移动目标窗口，检查助手会重新定位还是继续点击旧坐标。"
+   ],
+   "tags": [
+    "智能体架构",
+    "人在回路",
+    "agent-architecture",
+    "human-in-the-loop"
+   ],
+   "keywords": [
+    "skydive-desktop-agent-notes",
+    "博客"
+   ]
+  },
+  {
    "id": "entry:2026-12-16-microsoft-agent-platform",
    "kind": "entry",
    "anchor": "#entry-2026-12-16-microsoft-agent-platform",
@@ -1888,6 +2270,28 @@
     "scientific-research",
     "reproducibility",
     "gpu"
+   ]
+  },
+  {
+   "id": "entry:2026-12-16-booknote-first-principles",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-16-booknote-first-principles",
+   "island": "hci",
+   "date": "2026-12-16",
+   "title": "从第一性原理出发，先拆掉哪条假设？",
+   "url": "https://x.com/BookNoteApp/status/2132830542512943392",
+   "summary": "把问题写成目标、约束和暂时接受的假设。先找一条成本低、能被反例推翻的假设，再决定是否需要重做整个方案。",
+   "insights": [
+    "例如任务要求当天送达，沿用现有审批流程可能只是习惯。",
+    "分别标出客观限制、制度要求和历史选择，再检验替代方案。"
+   ],
+   "tags": [
+    "学习路线与综述",
+    "learning-path"
+   ],
+   "keywords": [
+    "booknote-first-principles",
+    "长帖"
    ]
   },
   {
@@ -2149,13 +2553,37 @@
    ]
   },
   {
+   "id": "entry:2026-12-14-mori-agent-three-layers",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-14-mori-agent-three-layers",
+   "island": "agents",
+   "date": "2026-12-14",
+   "title": "别急着换模型，先查 Agent 的三层分工",
+   "url": "https://x.com/0xjmori/status/2131733742292963674",
+   "summary": "拿文章收录失败举例。取不到文章要查工具与权限，取到后反复重试要查停止条件，两名执行者重复写入则要查任务依赖。",
+   "insights": [
+    "Harness 决定能用哪些工具，Loop 负责下一步和终止，Graph 表达交接与依赖。",
+    "每次只改一层，再用同一个失败案例重放，才能看出哪处改动起了作用。"
+   ],
+   "tags": [
+    "Harness",
+    "编排与长任务",
+    "agent-harness",
+    "orchestration"
+   ],
+   "keywords": [
+    "mori-agent-three-layers",
+    "长帖"
+   ]
+  },
+  {
    "id": "entry:2026-12-14-mas-vs-single-agent-research",
    "kind": "entry",
    "anchor": "#entry-2026-12-14-mas-vs-single-agent-research",
    "island": "agents",
    "date": "2026-12-14",
    "title": "多智能体 vs 单 Agent：评论、业界观点与研究趋势",
-   "url": "https://claude.ai/artifact/9ZYSTfpZKpKrkkSewEJpjN",
+   "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-14-mas-vs-single-agent-research/",
    "summary": "接着 Erwin 那篇，把 X 评论、各家业界观点和 2025 到 2026 年的论文放在一起看：共识是默认用单 agent，只在可并行的读多写少任务、上下文或权限隔离、异构模型互补时才拆。",
    "insights": [
     "Cognition 从“别做多 Agent”改成“写操作单线程时多 Agent 才好用”，Anthropic 和 Claude Code 文档也都只推荐用于独立的并行工作",
@@ -2317,6 +2745,52 @@
    ]
   },
   {
+   "id": "entry:2026-12-13-inference-advantage-half-life",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-13-inference-advantage-half-life",
+   "island": "inference",
+   "date": "2026-12-13",
+   "title": "推理性能的领先优势能维持多久？",
+   "url": "https://x.com/gao_wenyao/status/2132020084352663977",
+   "summary": "优化一个内核节省的时间，只有落在真实请求的关键路径上才会被用户感知。还要估算这项改动能在下一轮模型更新前服务多少请求。",
+   "insights": [
+    "用相同输入长度、并发和延迟目标做比较。",
+    "把单次节省乘以受益请求量，再与工程、维护和重新适配的开销比较。"
+   ],
+   "tags": [
+    "推理服务",
+    "成本",
+    "inference",
+    "cost"
+   ],
+   "keywords": [
+    "inference-advantage-half-life",
+    "长帖"
+   ]
+  },
+  {
+   "id": "entry:2026-12-12-persistent-agent-field-guide",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-12-persistent-agent-field-guide",
+   "island": "agents",
+   "date": "2026-12-12",
+   "title": "什么时候值得让一个 Agent 常驻？",
+   "url": "https://jolestar.com/why-complex-scenarios-grow-persistent-agents/",
+   "summary": "跨任务的身份、职责和状态有持续价值时，才值得维护一个长期运行的角色。用户只需一个入口，背后仍可按任务选择执行者。",
+   "insights": [
+    "分清会话结束后要保留的承诺，以及一次任务结束就能丢弃的工作记录。",
+    "试着重启执行进程，看它能否恢复未兑现的委托。"
+   ],
+   "tags": [
+    "主动式智能体",
+    "proactive-agents"
+   ],
+   "keywords": [
+    "persistent-agent-field-guide",
+    "博客"
+   ]
+  },
+  {
    "id": "entry:2026-12-12-openai-persistent-reasoning",
    "kind": "entry",
    "anchor": "#entry-2026-12-12-openai-persistent-reasoning",
@@ -2399,6 +2873,30 @@
     "agent-safety",
     "erp",
     "audit"
+   ]
+  },
+  {
+   "id": "entry:2026-12-11-claude-duet-permissions",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-11-claude-duet-permissions",
+   "island": "agents",
+   "date": "2026-12-11",
+   "title": "主动发现机会以后，谁来决定能不能执行？",
+   "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted",
+   "summary": "把发现需求和执行操作分成两步。助手可以从一封邮件看出要改约，但真正改日历之前，还要确认时间、对象和授权仍然有效。",
+   "insights": [
+    "把允许读取的范围与允许修改的范围分开。",
+    "在排队期间撤销授权，再观察尚未执行的任务会不会停下。"
+   ],
+   "tags": [
+    "主动式智能体",
+    "人在回路",
+    "proactive-agents",
+    "human-in-the-loop"
+   ],
+   "keywords": [
+    "claude-duet-permissions",
+    "博客"
    ]
   },
   {
@@ -2687,6 +3185,28 @@
    ]
   },
   {
+   "id": "entry:2026-12-10-databricks-memcurrent-notes",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-10-databricks-memcurrent-notes",
+   "island": "memory",
+   "date": "2026-12-10",
+   "title": "怎样记住可复用的方法？",
+   "url": "https://www.databricks.com/blog/memcurrent-designing-persistent-memory-production-agents",
+   "summary": "上一次分析找到的表、筛选口径和验证方法，通常比查出的数字更值得复用。让系统能回溯和纠正这些方法，才能减少重复探索。",
+   "insights": [
+    "保留结论对应的来源、时间和适用范围。",
+    "换一版表结构再测试，检查旧经验失效时能否重新查证。"
+   ],
+   "tags": [
+    "智能体记忆",
+    "agent-memory"
+   ],
+   "keywords": [
+    "databricks-memcurrent-notes",
+    "博客"
+   ]
+  },
+  {
    "id": "entry:2026-12-10-ambient-agents",
    "kind": "entry",
    "anchor": "#entry-2026-12-10-ambient-agents",
@@ -2741,6 +3261,54 @@
    ]
   },
   {
+   "id": "entry:2026-12-09-wag-agent-identity-notes",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-09-wag-agent-identity-notes",
+   "island": "eval",
+   "date": "2026-12-09",
+   "title": "谁在执行，谁给了权限？",
+   "url": "https://claude.com/resources/articles/workload-authorization-grant",
+   "summary": "读 WAG 时，可以分别画出工作负载的身份和具体资源的授权。平台确认执行者身份，资源侧还要独立判断它能做什么。",
+   "insights": [
+    "用一次受限的日历操作追踪委托人、执行者和目标资源。",
+    "检查授权到期后仍在队列里的任务如何处理。"
+   ],
+   "tags": [
+    "安全与权限",
+    "企业智能体",
+    "security",
+    "enterprise-agents"
+   ],
+   "keywords": [
+    "wag-agent-identity-notes",
+    "博客"
+   ]
+  },
+  {
+   "id": "entry:2026-12-08-vineer-inference-six-cards",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-08-vineer-inference-six-cards",
+   "island": "inference",
+   "date": "2026-12-08",
+   "title": "六张推理图，串成一条请求",
+   "url": "https://x.com/vineerpasam/status/2129770243958690226",
+   "summary": "首个词元等得久、生成时卡顿和显存容量不足，可能出现在不同阶段。先为每一段等待找到对应的测量方法，再讨论怎么优化。",
+   "insights": [
+    "把首词元耗时拆成排队、输入处理和首次输出。",
+    "用长短请求混合负载，比较吞吐和尾延迟。"
+   ],
+   "tags": [
+    "推理服务",
+    "KV 缓存",
+    "inference",
+    "kv-cache"
+   ],
+   "keywords": [
+    "vineer-inference-six-cards",
+    "长帖"
+   ]
+  },
+  {
    "id": "entry:2026-12-08-unhobbling-harnesses",
    "kind": "entry",
    "anchor": "#entry-2026-12-08-unhobbling-harnesses",
@@ -2763,6 +3331,220 @@
    "keywords": [
     "model-capability",
     "design"
+   ]
+  },
+  {
+   "id": "entry:2026-12-08-suoha-lauren-prompt-field-guide",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-08-suoha-lauren-prompt-field-guide",
+   "island": "hci",
+   "date": "2026-12-08",
+   "title": "让 AI 边做边教，怎样知道自己学会了？",
+   "url": "https://x.com/suoha_ai/status/2129810628533440681",
+   "summary": "把一次改动当成练习。先预测它会改变什么，再请助手指出验证位置，最后离开提示独立处理一个新例子。",
+   "insights": [
+    "复述解释只能证明能跟上推理。",
+    "把输入换成边界条件，让学习者先写出预期结果。"
+   ],
+   "tags": [
+    "人与 AI 协作",
+    "学习路线与综述",
+    "human-ai-collaboration",
+    "learning-path"
+   ],
+   "keywords": [
+    "suoha-lauren-prompt-field-guide",
+    "长帖"
+   ]
+  },
+  {
+   "id": "entry:2026-12-08-lauren-tan-seven-layers",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-08-lauren-tan-seven-layers",
+   "island": "eval",
+   "date": "2026-12-08",
+   "title": "软件工厂里的七层验证",
+   "url": "https://x.com/poteto/status/2130046873268334977",
+   "summary": "把重复判断拆成能由代码裁决的条件和仍需评估的判断。前者写进测试或工具，后者留一组反例持续观察。",
+   "insights": [
+    "为容易被忽略的一条规则保留最小失败样例。",
+    "改动提示或技能后检查旧问题是否复发，同时统计误拦的正确结果。"
+   ],
+   "tags": [
+    "评测",
+    "编程智能体",
+    "evaluation",
+    "coding-agents"
+   ],
+   "keywords": [
+    "lauren-tan-seven-layers",
+    "长帖"
+   ]
+  },
+  {
+   "id": "entry:2026-12-08-baseten-inference-final-market",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-08-baseten-inference-final-market",
+   "island": "inference",
+   "date": "2026-12-08",
+   "title": "Baseten CEO 谈推理为什么是一门长期生意",
+   "url": "https://www.generalist.com/p/why-inference-is-harder-than-you",
+   "summary": "客户购买的是持续可用、满足延迟约束的推理服务。算力采购、调度、空闲余量和故障处理共同决定了服务一批请求的真实成本。",
+   "insights": [
+    "一台利用率更高的机器，在突发流量下也可能让更多请求超时。",
+    "对比两种容量方案时，按满足延迟目标的请求量计算单位成本，再测试区域故障。"
+   ],
+   "tags": [
+    "推理服务",
+    "成本",
+    "inference",
+    "cost"
+   ],
+   "keywords": [
+    "baseten-inference-final-market",
+    "播客"
+   ]
+  },
+  {
+   "id": "entry:2026-12-07-swe-pretrain-field-notes",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-07-swe-pretrain-field-notes",
+   "island": "ai",
+   "date": "2026-12-07",
+   "title": "小模型怎样从轨迹里学习修代码？",
+   "url": "https://wenhaochai.com/blogs/swe-pretrain.html",
+   "summary": "这项实验观察从随机权重出发、在智能体轨迹上训练的模型，能否在配套工具环境里完成部分真实仓库任务。少数成功样例和稳定的工程能力之间还有距离。",
+   "insights": [
+    "按任务难度和工具环境分组查看成功率。",
+    "换掉工具接口或仓库，观察学到的方法能否迁移。"
+   ],
+   "tags": [
+    "编程智能体",
+    "大模型",
+    "coding-agents",
+    "llm"
+   ],
+   "keywords": [
+    "swe-pretrain-field-notes",
+    "博客"
+   ]
+  },
+  {
+   "id": "entry:2026-12-07-igor-river-ai-lightcone-notes",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-07-igor-river-ai-lightcone-notes",
+   "island": "ai",
+   "date": "2026-12-07",
+   "title": "什么时候值得自己训练模型？",
+   "url": "https://www.ycombinator.com/library/rG-he-helped-build-grok-now-he-s-betting-against-the-labs",
+   "summary": "比起预言通用模型会不会被替代，更具体的问题是任务有多集中、可用样本有多少，以及团队能否独立评估输出。",
+   "insights": [
+    "把模型训练、部署和持续维护都算进成本。",
+    "先冻结一批实际任务，对比通用接口和专用模型的错误分布。"
+   ],
+   "tags": [
+    "AI 与经济",
+    "大模型",
+    "ai-economics",
+    "llm"
+   ],
+   "keywords": [
+    "igor-river-ai-lightcone-notes",
+    "播客"
+   ]
+  },
+  {
+   "id": "entry:2026-12-07-game-anything-learning-lab",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-07-game-anything-learning-lab",
+   "island": "hci",
+   "date": "2026-12-07",
+   "title": "把知识点变成玩家必须用到的规则",
+   "url": "https://github.com/HKUDS/Game-Anything/blob/main/README.md",
+   "summary": "如果玩家能靠记住按钮位置赢得关卡，通关就很难说明理解。让概念直接决定行动后果，才有机会观察学习迁移。",
+   "insights": [
+    "换一套场景和物品，保留相同的底层关系。",
+    "让玩家在行动前预测结果，失败后指出哪条判断需要修正。"
+   ],
+   "tags": [
+    "学习路线与综述",
+    "AI 产品与发布",
+    "learning-path",
+    "ai-products"
+   ],
+   "keywords": [
+    "game-anything-learning-lab",
+    "开源项目"
+   ]
+  },
+  {
+   "id": "entry:2026-12-07-armin-workshop-before-factory",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-07-armin-workshop-before-factory",
+   "island": "agents",
+   "date": "2026-12-07",
+   "title": "先建工作坊，再建软件工厂",
+   "url": "https://ai.engineer/talks/JNexz3Tbiu8-build-workshop-before-software-factory",
+   "summary": "软件生产变快之后，团队依然要决定什么值得长期维护。探索阶段保留反复试错的空间，找到稳定做法后再扩大自动化。",
+   "insights": [
+    "挑出一类反复出现、输入和验收都清晰的任务试点。",
+    "记录交付后的返修和维护时间，避免只看代码产量。"
+   ],
+   "tags": [
+    "编程智能体",
+    "人在回路",
+    "coding-agents",
+    "human-in-the-loop"
+   ],
+   "keywords": [
+    "armin-workshop-before-factory",
+    "演讲"
+   ]
+  },
+  {
+   "id": "entry:2026-12-07-agent-harness-six-decisions",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-07-agent-harness-six-decisions",
+   "island": "agents",
+   "date": "2026-12-07",
+   "title": "设计 Agent Harness 的六个决策",
+   "url": "https://x.com/undefinedKi/status/2088611136027361368",
+   "summary": "让模型选下一步之前，先定义可用动作、失败恢复和完成证据。它们共同决定一个计划能否安全地执行到最后。",
+   "insights": [
+    "给每次外部操作留一条可查回执。",
+    "在动作成功但响应丢失的位置重启任务，查看它从哪里继续。"
+   ],
+   "tags": [
+    "Harness",
+    "agent-harness"
+   ],
+   "keywords": [
+    "agent-harness-six-decisions",
+    "长帖"
+   ]
+  },
+  {
+   "id": "entry:2026-12-06-seb-krier-intelligence-resource",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-06-seb-krier-intelligence-resource",
+   "island": "ai",
+   "date": "2026-12-06",
+   "title": "把智能视作资源，谁来决定目标？",
+   "url": "https://arxiv.org/html/2612.04545v1",
+   "summary": "把能力、目标和行动权拆开分析。同一个模型交给不同机构使用，决策结果还会受到资源、约束和否决权的影响。",
+   "insights": [
+    "分别写下谁提出目标、谁批准执行、谁能制止错误。",
+    "让参与者的利益发生冲突，再检验治理安排。"
+   ],
+   "tags": [
+    "AI 安全与对齐",
+    "人在回路",
+    "ai-safety",
+    "human-in-the-loop"
+   ],
+   "keywords": [
+    "seb-krier-intelligence-resource",
+    "论文"
    ]
   },
   {
@@ -2790,13 +3572,981 @@
    ]
   },
   {
+   "id": "entry:2026-12-06-elevencreative-taste-notes",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-06-elevencreative-taste-notes",
+   "island": "hci",
+   "date": "2026-12-06",
+   "title": "AI 创作里的审美从哪里来？",
+   "url": "https://x.com/ElevenCreative/status/2129269239810814156",
+   "summary": "同一模型可以给出迥异的作品。生成前选择了什么参考、构图服务于什么情绪、最后舍弃哪些镜头，都会改变成片。",
+   "insights": [
+    "先为一个镜头写出观众应该注意到的动作。",
+    "比较两个版本时只改一个视觉决定，观察注意力落点有没有变化。"
+   ],
+   "tags": [
+    "人与 AI 协作",
+    "human-ai-collaboration"
+   ],
+   "keywords": [
+    "elevencreative-taste-notes",
+    "长帖"
+   ]
+  },
+  {
+   "id": "entry:2026-12-06-addy-claude-code-verification",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-06-addy-claude-code-verification",
+   "island": "eval",
+   "date": "2026-12-06",
+   "title": "能委托多少工作，取决于能独立检查多少",
+   "url": "https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/",
+   "summary": "给编码助手一个可复现的问题和明确的结果判据，让它能反复执行、观察和纠正。越容易独立验证，就越容易扩大委托范围。",
+   "insights": [
+    "先让测试在旧版本失败，再在修复后通过。",
+    "对用户界面改动，再从真实入口走一次关键操作。"
+   ],
+   "tags": [
+    "评测",
+    "编程智能体",
+    "evaluation",
+    "coding-agents"
+   ],
+   "keywords": [
+    "addy-claude-code-verification",
+    "博客"
+   ]
+  },
+  {
+   "id": "entry:2026-12-05-harrison-agent-ticketing",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-05-harrison-agent-ticketing",
+   "island": "agents",
+   "date": "2026-12-05",
+   "title": "Agent 为什么需要工单？",
+   "url": "https://x.com/hwchase17/status/2129260263098679585",
+   "summary": "对话解释用户意图，工单固定交付范围，执行记录说明做过什么。接手者需要凭这些信息判断还差哪一步。",
+   "insights": [
+    "让工单包含完成条件、负责人和证据链接。",
+    "把执行者换掉，检查新成员能否接手且不重复已完成的操作。"
+   ],
+   "tags": [
+    "编排与长任务",
+    "可观测性",
+    "orchestration",
+    "observability"
+   ],
+   "keywords": [
+    "harrison-agent-ticketing",
+    "长帖"
+   ]
+  },
+  {
+   "id": "entry:2026-12-04-michi-koko-formal-lab",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-04-michi-koko-formal-lab",
+   "island": "eval",
+   "date": "2026-12-04",
+   "title": "一条鱼，两次领取，哪里出了错？",
+   "url": "https://lamport.org/tla/tools.html",
+   "summary": "两只猫都看见库存还有一条鱼，却没有谁在查看时取得领取权。把读取和提交拆开，就能看见两个执行者怎样在各自检查通过后重复发放。",
+   "insights": [
+    "用状态模型列出可能发生的操作顺序。",
+    "把“最多一张有效领取凭证”写成可检查的不变量，再看修改提交规则是否消除了反例。"
+   ],
+   "tags": [
+    "评测",
+    "可复现",
+    "evaluation",
+    "reproducibility"
+   ],
+   "keywords": [
+    "michi-koko-formal-lab",
+    "研究笔记"
+   ]
+  },
+  {
+   "id": "entry:2026-12-04-letta-trajectory-search-dreaming",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-04-letta-trajectory-search-dreaming",
+   "island": "memory",
+   "date": "2026-12-04",
+   "title": "Agent 只搜旧轨迹够吗？",
+   "url": "https://www.letta.com/blog/is-search-all-you-need/",
+   "summary": "搜索可以找回原始证据，后台提炼则可能把多次经历变成下次能直接使用的方法。两者引入的成本和错误不同。",
+   "insights": [
+    "对比只查轨迹、预先提炼和混合方案。",
+    "加入规则刚被纠正的案例，记录旧结论被误用的次数。"
+   ],
+   "tags": [
+    "智能体记忆",
+    "上下文工程",
+    "agent-memory",
+    "context-engineering"
+   ],
+   "keywords": [
+    "letta-trajectory-search-dreaming",
+    "博客"
+   ]
+  },
+  {
+   "id": "entry:2026-12-04-felix-ai-as-editor",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-04-felix-ai-as-editor",
+   "island": "hci",
+   "date": "2026-12-04",
+   "title": "让 AI 当编辑，保留自己的判断",
+   "url": "https://felixrieseberg.com/the-slop-machine-is-a-great-editor/",
+   "summary": "先把自己真正想说的话写下来，再请模型站在读者一边指出跳步、含糊和缺少例证的地方。作者负责决定哪些批评值得采纳。",
+   "insights": [
+    "先问读者可能在哪里失去线索。",
+    "修改后请另一位读者复述论点，看他保留的是主张还是修辞。"
+   ],
+   "tags": [
+    "人与 AI 协作",
+    "human-ai-collaboration"
+   ],
+   "keywords": [
+    "felix-ai-as-editor",
+    "博客"
+   ]
+  },
+  {
+   "id": "entry:2026-12-03-saylee-inference-routing-notes",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-03-saylee-inference-routing-notes",
+   "island": "inference",
+   "date": "2026-12-03",
+   "title": "有了 vLLM，为什么还需要路由？",
+   "url": "https://x.com/say_lee_x/status/2128385993011306505",
+   "summary": "入口决定请求交给哪个实例，实例内调度决定什么时候能运行。两层都影响等待时间，负载和缓存命中还可能给出相反的路由建议。",
+   "insights": [
+    "比较空闲实例和已缓存长前缀的繁忙实例。",
+    "把排队时间和重算前缀的开销放在一起比较。"
+   ],
+   "tags": [
+    "模型路由",
+    "推理服务",
+    "model-routing",
+    "inference"
+   ],
+   "keywords": [
+    "saylee-inference-routing-notes",
+    "长帖"
+   ]
+  },
+  {
+   "id": "entry:2026-12-03-agent-management-science-notes",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-03-agent-management-science-notes",
+   "island": "agents",
+   "date": "2026-12-03",
+   "title": "哪些阶段应该让 Agent 分开想？",
+   "url": "https://agent-sciences.org/blog/ams/",
+   "summary": "独立探索有助于保留不同路线，协作能让线索汇合，验收又需要减少前面讨论对判断的影响。不同阶段可以采用不同的沟通方式。",
+   "insights": [
+    "推迟交换结论，观察最初方案的差异。",
+    "对照盲评和能看到作者意见的评审，看看哪一种更能识别缺陷。"
+   ],
+   "tags": [
+    "多智能体",
+    "编排与长任务",
+    "multi-agent",
+    "orchestration"
+   ],
+   "keywords": [
+    "agent-management-science-notes",
+    "博客"
+   ]
+  },
+  {
+   "id": "entry:2026-12-02-jayesh-agent-trace-evals",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-02-jayesh-agent-trace-evals",
+   "island": "eval",
+   "date": "2026-12-02",
+   "title": "Agent 的执行轨迹里，哪些证据能证明完成？",
+   "url": "https://x.com/wjayesh/status/2127801451254845826",
+   "summary": "最后一句回复只说明模型声称发生了什么。评估时要把用户要求、工具调用、返回状态和外部结果连起来看。",
+   "insights": [
+    "保留工具失败但模型仍宣布成功的样例。",
+    "把过程是否合规和最终目标是否达到分开打分。"
+   ],
+   "tags": [
+    "评测",
+    "可观测性",
+    "evaluation",
+    "observability"
+   ],
+   "keywords": [
+    "jayesh-agent-trace-evals",
+    "长帖"
+   ]
+  },
+  {
+   "id": "entry:2026-12-02-hatchery-agent-memory-notes",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-02-hatchery-agent-memory-notes",
+   "island": "memory",
+   "date": "2026-12-02",
+   "title": "旧对话里，什么才是值得留存的证据？",
+   "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+   "summary": "未来的问题很难在写摘要时预测。让检索结果能指回原始记录，才能区分确实说过的话和系统后来推断的偏好。",
+   "insights": [
+    "选一条被后来消息修订过的约定做回放。",
+    "分别记录找到旧证据、找到修正和最终正确使用的比例。"
+   ],
+   "tags": [
+    "智能体记忆",
+    "agent-memory"
+   ],
+   "keywords": [
+    "hatchery-agent-memory-notes",
+    "博客"
+   ]
+  },
+  {
+   "id": "entry:2026-12-02-anthropic-agent-orchestration-lab",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-02-anthropic-agent-orchestration-lab",
+   "island": "agents",
+   "date": "2026-12-02",
+   "title": "一个 Agent 怎样演变成可恢复的编排系统？",
+   "url": "https://x.com/susu698822/status/2127792615206846971",
+   "summary": "先沿一条任务轨迹追踪模型、工具和工作进度。只有在跨进程、跨时间或需要并行时，再引入持久化状态和明确的交接机制。",
+   "insights": [
+    "换掉执行进程，检查待完成的动作能否恢复。",
+    "在任务中途修改要求，检查旧计划是否还会提交结果。"
+   ],
+   "tags": [
+    "编排与长任务",
+    "Harness",
+    "orchestration",
+    "agent-harness"
+   ],
+   "keywords": [
+    "anthropic-agent-orchestration-lab",
+    "研究笔记"
+   ]
+  },
+  {
+   "id": "entry:2026-12-02-agent-context-memory-field-guide",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-02-agent-context-memory-field-guide",
+   "island": "memory",
+   "date": "2026-12-02",
+   "title": "Agent 怎样记得住，又能接着做？",
+   "url": "https://x.com/Tao100086/status/2127671985564160370",
+   "summary": "上下文负责这一步需要知道什么，长期记忆保存未来可能复用的经验，任务状态记录现在做到了哪里。把三者混在一份摘要里会让恢复变得含糊。",
+   "insights": [
+    "对每条经验保留可复查的来源。",
+    "恢复任务时从操作回执判断进度，避免凭聊天记录猜测。"
+   ],
+   "tags": [
+    "智能体记忆",
+    "上下文工程",
+    "agent-memory",
+    "context-engineering"
+   ],
+   "keywords": [
+    "agent-context-memory-field-guide",
+    "长帖"
+   ]
+  },
+  {
+   "id": "entry:2026-12-02-addy-ambition-verified-throughput",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-02-addy-ambition-verified-throughput",
+   "island": "hci",
+   "date": "2026-12-02",
+   "title": "把目标放大，把验证做实",
+   "url": "https://x.com/addyosmani/status/2128026328871952420",
+   "summary": "模型让尝试更多方案变得便宜。团队最终交付的量还取决于能审清多少方案、能否及时做决定，以及谁为后续维护负责。",
+   "insights": [
+    "为每次尝试指定可观察的成功条件。",
+    "同时跟踪进入评审、通过验收和上线后返工的数量。"
+   ],
+   "tags": [
+    "编程智能体",
+    "人在回路",
+    "coding-agents",
+    "human-in-the-loop"
+   ],
+   "keywords": [
+    "addy-ambition-verified-throughput",
+    "长帖"
+   ]
+  },
+  {
+   "id": "entry:2026-12-01-lotte-agent-skill-evals",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-01-lotte-agent-skill-evals",
+   "island": "eval",
+   "date": "2026-12-01",
+   "title": "如何判断一项 Agent Skill 有没有用？",
+   "url": "https://langfuse.com/blog/2026-12-01-how-to-evaluate-an-agent-skill",
+   "summary": "先检查应该调用的任务有没有用上这项技能，再看调用之后是否改善了结果。过度触发也要单独统计。",
+   "insights": [
+    "准备应该触发、容易误触和明确无关的三组请求。",
+    "固定模型、工具和任务集，比较有无技能时的通过率与成本。"
+   ],
+   "tags": [
+    "评测",
+    "Harness",
+    "evaluation",
+    "agent-harness"
+   ],
+   "keywords": [
+    "lotte-agent-skill-evals",
+    "博客"
+   ]
+  },
+  {
+   "id": "entry:2026-12-01-learn-by-correction-notes",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-01-learn-by-correction-notes",
+   "island": "hci",
+   "date": "2026-12-01",
+   "title": "别把熟悉当学会",
+   "url": "https://x.com/mscIzzz/status/2127138717294883261",
+   "summary": "跟着答案读完一遍容易产生掌握感。换一个例子后能独立找出错误、解释原因，才说明练习产生了迁移。",
+   "insights": [
+    "先写自己的答案，再对照反馈。",
+    "隔一天把关键条件换掉，检查是否还会犯同一种错。"
+   ],
+   "tags": [
+    "学习路线与综述",
+    "learning-path"
+   ],
+   "keywords": [
+    "learn-by-correction-notes",
+    "长帖"
+   ]
+  },
+  {
+   "id": "entry:2026-12-01-formal-verification-101-notes",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-01-formal-verification-101-notes",
+   "island": "eval",
+   "date": "2026-12-01",
+   "title": "形式化验证通过了，证明的到底是什么？",
+   "url": "https://x.com/dmokafa/status/2127403317257031936",
+   "summary": "程序和证明可能同时满足一份写错的规格。验证之前先确定用户关心的不变量，检查模型有没有遗漏真实环境中的关键状态。",
+   "insights": [
+    "为规格造一个必须被拒绝的反例。",
+    "故意删除条件，观察验证能否发现原来的错误。"
+   ],
+   "tags": [
+    "评测",
+    "可复现",
+    "evaluation",
+    "reproducibility"
+   ],
+   "keywords": [
+    "formal-verification-101-notes",
+    "长帖"
+   ]
+  },
+  {
+   "id": "entry:2026-12-01-erwin-orchestrator-notes",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-01-erwin-orchestrator-notes",
+   "island": "agents",
+   "date": "2026-12-01",
+   "title": "两个 Harness 怎样交接同一项任务？",
+   "url": "https://x.com/erwinwu000/status/2127418399672463751",
+   "summary": "跨运行环境协作时，两个执行者可能对进度、可用工具和完成条件有不同理解。交接应当明确输入版本、工作范围、产物和验收方式。",
+   "insights": [
+    "在交接点保留可重放的操作记录。",
+    "让一名执行者延迟返回，检查过期结果能否被识别。"
+   ],
+   "tags": [
+    "Harness",
+    "编排与长任务",
+    "agent-harness",
+    "orchestration"
+   ],
+   "keywords": [
+    "erwin-orchestrator-notes",
+    "长帖"
+   ]
+  },
+  {
+   "id": "entry:2026-12-01-claude-code-review-notes",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-01-claude-code-review-notes",
+   "island": "eval",
+   "date": "2026-12-01",
+   "title": "Claude Code 的评审里，哪些判断留给人？",
+   "url": "https://x.com/addyosmani/status/2114604912520921136",
+   "summary": "机器适合反复执行已写清楚的规则。产品取舍、长期维护和需求是否成立，仍需有人结合上下文判断。",
+   "insights": [
+    "把反馈按可自动检查、需要上下文和需要决策分类。",
+    "比较自动评审节省的时间与处理误报花掉的时间。"
+   ],
+   "tags": [
+    "代码审查与验证",
+    "编程智能体",
+    "code-review",
+    "coding-agents"
+   ],
+   "keywords": [
+    "claude-code-review-notes",
+    "长帖"
+   ]
+  },
+  {
+   "id": "entry:2026-12-01-branchvm-sandbox-notes",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-01-branchvm-sandbox-notes",
+   "island": "agents",
+   "date": "2026-12-01",
+   "title": "工作目录和运行沙箱各管什么？",
+   "url": "https://x.com/heman10x/status/2127188624735457667",
+   "summary": "独立工作目录可以减少并行改动间的干扰。运行隔离还涉及进程、文件访问、网络和任务结束后的资源回收。",
+   "insights": [
+    "按任务需要列出必须保留的资源。",
+    "记录任务退出后哪些状态应当继续存在，哪些需要清理。"
+   ],
+   "tags": [
+    "Agent 基础设施",
+    "安全与权限",
+    "agent-infrastructure",
+    "security"
+   ],
+   "keywords": [
+    "branchvm-sandbox-notes",
+    "长帖"
+   ]
+  },
+  {
+   "id": "entry:2026-11-30-uber-software-factory-notes",
+   "kind": "entry",
+   "anchor": "#entry-2026-11-30-uber-software-factory-notes",
+   "island": "agents",
+   "date": "2026-11-30",
+   "title": "Uber 软件工厂的成本花在哪里？",
+   "url": "https://www.uber.com/us/en/blog/efficient-software-factory/",
+   "summary": "把上下文、缓存、模型调用和失败重试的成本对到同一次交付，才能看出哪些开销换来了可验收的结果。",
+   "insights": [
+    "把重复发送的长上下文和重复做的任务分开统计。",
+    "调整模型之后，重新计算每个合格结果的总成本。"
+   ],
+   "tags": [
+    "编程智能体",
+    "成本",
+    "coding-agents",
+    "cost"
+   ],
+   "keywords": [
+    "uber-software-factory-notes",
+    "博客"
+   ]
+  },
+  {
+   "id": "entry:2026-11-30-uber-skill-evals-notes",
+   "kind": "entry",
+   "anchor": "#entry-2026-11-30-uber-skill-evals-notes",
+   "island": "eval",
+   "date": "2026-11-30",
+   "title": "Uber 怎样评估高频调用的 Agent Skill？",
+   "url": "https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/",
+   "summary": "调用次数说明使用规模，无法直接说明技能改善了多少结果。把技能版本、调用轨迹和验收结果关联起来，才有依据决定更新或退役。",
+   "insights": [
+    "优先抽样高频失败和新版出现退步的任务。",
+    "跟踪同一任务在不同版本中的执行差异，保留可复现的例子。"
+   ],
+   "tags": [
+    "评测",
+    "可观测性",
+    "evaluation",
+    "observability"
+   ],
+   "keywords": [
+    "uber-skill-evals-notes",
+    "博客"
+   ]
+  },
+  {
+   "id": "entry:2026-11-30-swarm-cooperation-notes",
+   "kind": "entry",
+   "anchor": "#entry-2026-11-30-swarm-cooperation-notes",
+   "island": "agents",
+   "date": "2026-11-30",
+   "title": "协作真的有效，还是仅仅多试了几次？",
+   "url": "https://huggingface.co/blog/training-swarms",
+   "summary": "一支小队比一个成员更容易找到答案，可能只是因为尝试次数更多。判断通信有没有价值，需要与同预算下相互独立的多次尝试比较。",
+   "insights": [
+    "固定模型、总预算和最终答案选择规则。",
+    "记录一条错误线索传给队友后，有多少成员跟着犯错。"
+   ],
+   "tags": [
+    "多智能体",
+    "评测",
+    "multi-agent",
+    "evaluation"
+   ],
+   "keywords": [
+    "swarm-cooperation-notes",
+    "博客"
+   ]
+  },
+  {
+   "id": "entry:2026-11-30-storytelling-five-beats",
+   "kind": "entry",
+   "anchor": "#entry-2026-11-30-storytelling-five-beats",
+   "island": "hci",
+   "date": "2026-11-30",
+   "title": "好开头之后，故事怎样留住观众？",
+   "url": "https://x.com/tuanle/status/2127094045239566601",
+   "summary": "这份读记依据公开二手材料梳理叙事方法。吸引一次停留、引导观众看完和让人事后记住，是三个不同目标。",
+   "insights": [
+    "用同一段故事测试两个开场，保持后续剪辑相同。",
+    "分别观察开头留存、完成率和事后复述，不把一个指标当作全部效果。"
+   ],
+   "tags": [
+    "人与 AI 协作",
+    "human-ai-collaboration"
+   ],
+   "keywords": [
+    "storytelling-five-beats",
+    "长帖"
+   ]
+  },
+  {
+   "id": "entry:2026-11-30-proactive-agent-engineering-notes",
+   "kind": "entry",
+   "anchor": "#entry-2026-11-30-proactive-agent-engineering-notes",
+   "island": "agents",
+   "date": "2026-11-30",
+   "title": "主动 Agent 什么时候值得打扰人？",
+   "url": "https://www.youtube.com/watch?v=cjiIvQqN5eI",
+   "summary": "持续跟进一项任务不代表每次状态变化都要通知。先判断有没有需要用户立刻决定的事，再决定是立即提醒、稍后汇报还是保持安静。",
+   "insights": [
+    "相同事件反复到达时只保留有变化的信息。",
+    "把错过重要事件和不必要打扰一起纳入评估。"
+   ],
+   "tags": [
+    "主动式智能体",
+    "人在回路",
+    "proactive-agents",
+    "human-in-the-loop"
+   ],
+   "keywords": [
+    "proactive-agent-engineering-notes",
+    "演讲"
+   ]
+  },
+  {
+   "id": "entry:2026-11-30-memrsi-reading",
+   "kind": "entry",
+   "anchor": "#entry-2026-11-30-memrsi-reading",
+   "island": "memory",
+   "date": "2026-11-30",
+   "title": "哪一次记忆写入改变了后续答案？",
+   "url": "https://arxiv.org/abs/2611.36706v1",
+   "summary": "让记忆系统改进自己，需要知道后续任务的好坏与先前哪一次写入有关。把新增内容、检索命中和最终使用拆开看，有助于追踪贡献。",
+   "insights": [
+    "移除一条候选记忆再重跑，观察答案是否变化。",
+    "用未参与改进的任务检查收益能否迁移。"
+   ],
+   "tags": [
+    "智能体记忆",
+    "自我改进",
+    "agent-memory",
+    "self-improvement"
+   ],
+   "keywords": [
+    "memrsi-reading",
+    "论文"
+   ]
+  },
+  {
+   "id": "entry:2026-11-30-frontier-pacing-notes",
+   "kind": "entry",
+   "anchor": "#entry-2026-11-30-frontier-pacing-notes",
+   "island": "ai",
+   "date": "2026-11-30",
+   "title": "前沿模型在哪些决策点应该放慢？",
+   "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+   "summary": "这篇政策主张把是否继续推进的判断放在具体节点上，要求决策有可以核查的证据。读者还需要区分作者提议与已实施安排。",
+   "insights": [
+    "核对评估方能否独立取得必要材料。",
+    "设想证据不足的情形，列出谁有权暂停、谁能复核。"
+   ],
+   "tags": [
+    "AI 安全与对齐",
+    "ai-safety"
+   ],
+   "keywords": [
+    "frontier-pacing-notes",
+    "文章"
+   ]
+  },
+  {
+   "id": "entry:2026-11-30-fable-team-scaling-notes",
+   "kind": "entry",
+   "anchor": "#entry-2026-11-30-fable-team-scaling-notes",
+   "island": "agents",
+   "date": "2026-11-30",
+   "title": "千个 Agent 怎样分工和验收？",
+   "url": "https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/",
+   "summary": "大规模协作可以让成员自行选择分工，但任务边界、资源上限和最终验收仍要由运行系统维护。形式化证明任务提供了较强的外部判据。",
+   "insights": [
+    "把探索过程与最后通过检查的成果分开统计。",
+    "迁移到没有自动证明器的场景前，重新评估验收成本。"
+   ],
+   "tags": [
+    "多智能体",
+    "评测",
+    "multi-agent",
+    "evaluation"
+   ],
+   "keywords": [
+    "fable-team-scaling-notes",
+    "博客"
+   ]
+  },
+  {
+   "id": "entry:2026-11-30-dimson-engineering-notes",
+   "kind": "entry",
+   "anchor": "#entry-2026-11-30-dimson-engineering-notes",
+   "island": "hci",
+   "date": "2026-11-30",
+   "title": "从 Instagram 到 Sora，怎样把原型做成产品？",
+   "url": "https://www.developing.dev/p/e077-thomas-dimson",
+   "summary": "技术原型最容易展示新奇的一刻，产品还要回答用户为何愿意回来。读这场访谈时，可以分别观察创意、迭代速度和真实使用行为。",
+   "insights": [
+    "为原型提出一个能被用户行为推翻的假设。",
+    "把第一次试用与一周后主动回访分开衡量。"
+   ],
+   "tags": [
+    "AI 产品与发布",
+    "ai-products"
+   ],
+   "keywords": [
+    "dimson-engineering-notes",
+    "播客"
+   ]
+  },
+  {
+   "id": "entry:2026-11-30-critical-thinking-agents-notes",
+   "kind": "entry",
+   "anchor": "#entry-2026-11-30-critical-thinking-agents-notes",
+   "island": "hci",
+   "date": "2026-11-30",
+   "title": "Agent 做事，人怎么把关？",
+   "url": "https://x.com/addyosmani/status/2117512471930167377",
+   "summary": "执行变快之后，人仍需要审视目标、寻找能推翻结论的证据，并对上线决定负责。先明确哪些结果会改变自己的决定，再请助手收集材料。",
+   "insights": [
+    "把已观察的事实与模型的推断分栏记录。",
+    "找一个结论可能失效的场景，让独立评审复查。"
+   ],
+   "tags": [
+    "人在回路",
+    "human-in-the-loop"
+   ],
+   "keywords": [
+    "critical-thinking-agents-notes",
+    "长帖"
+   ]
+  },
+  {
+   "id": "entry:2026-11-29-mixture-of-loops-reading",
+   "kind": "entry",
+   "anchor": "#entry-2026-11-29-mixture-of-loops-reading",
+   "island": "inference",
+   "date": "2026-11-29",
+   "title": "MoLT 的循环发生在哪里？",
+   "url": "https://arxiv.org/pdf/2611.34923v1",
+   "summary": "读这篇论文先追踪上一次计算留下的状态。当前位置可以读取前面词元已经加工过的键和值，依赖沿着前缀传递。",
+   "insights": [
+    "画出三个连续位置之间的可见关系，逐一标出缓存从哪里来。",
+    "把训练时的并行性与生成时每步的读写代价分别测量。"
+   ],
+   "tags": [
+    "KV 缓存",
+    "注意力与打扰",
+    "kv-cache",
+    "attention"
+   ],
+   "keywords": [
+    "mixture-of-loops-reading",
+    "论文"
+   ]
+  },
+  {
+   "id": "entry:2026-11-27-trash-mountain-notes",
+   "kind": "entry",
+   "anchor": "#entry-2026-11-27-trash-mountain-notes",
+   "island": "agents",
+   "date": "2026-11-27",
+   "title": "软件工厂怎样走出「垃圾山」？",
+   "url": "https://ai.engineer/code/2026/talks/steve-yegge",
+   "summary": "生成能力超过实际试玩和验收能力时，待检查的改动会迅速堆积。演讲里项目停滞的经验提醒团队，拥有更多待办并不能保证持续交付。",
+   "insights": [
+    "先量一项改动从完成到被使用需要多久。",
+    "限制待验收的任务数量，观察返工是否下降。"
+   ],
+   "tags": [
+    "编程智能体",
+    "评测",
+    "coding-agents",
+    "evaluation"
+   ],
+   "keywords": [
+    "trash-mountain-notes",
+    "演讲"
+   ]
+  },
+  {
+   "id": "entry:2026-11-26-harness-adapter-reading",
+   "kind": "entry",
+   "anchor": "#entry-2026-11-26-harness-adapter-reading",
+   "island": "agents",
+   "date": "2026-11-26",
+   "title": "为特定工作流训练适配器，收益来自哪里？",
+   "url": "https://huggingface.co/blog/harness-adapters-at-scale",
+   "summary": "把模型放进目标工具循环训练，可以研究它是否更理解接口约束和操作次序。目标环境里的收益能否保留到新环境，需要额外验证。",
+   "insights": [
+    "固定基础模型和工具，比较任务通过率与无效步骤数。",
+    "替换工具说明后再跑一次，检查适配器是否过度依赖固定格式。"
+   ],
+   "tags": [
+    "Harness",
+    "大模型",
+    "agent-harness",
+    "llm"
+   ],
+   "keywords": [
+    "harness-adapter-reading",
+    "博客"
+   ]
+  },
+  {
+   "id": "entry:2026-11-26-context-research-notes",
+   "kind": "entry",
+   "anchor": "#entry-2026-11-26-context-research-notes",
+   "island": "memory",
+   "date": "2026-11-26",
+   "title": "让模型自己管理上下文，会丢掉什么？",
+   "url": "https://arxiv.org/abs/2611.34147",
+   "summary": "压缩上下文可以减少后续输入，但保留的信息是否足以支持未来决策，需要在更长的任务链中检验。",
+   "insights": [
+    "把关键约束放在早期步骤，延迟到后续才使用。",
+    "记录节省的词元、额外工具调用和遗漏约束造成的错误。"
+   ],
+   "tags": [
+    "上下文工程",
+    "上下文压缩",
+    "context-engineering",
+    "context-compaction"
+   ],
+   "keywords": [
+    "context-research-notes",
+    "论文"
+   ]
+  },
+  {
+   "id": "entry:2026-11-26-agentic-eval-notes",
+   "kind": "entry",
+   "anchor": "#entry-2026-11-26-agentic-eval-notes",
+   "island": "eval",
+   "date": "2026-11-26",
+   "title": "怎样维护一套可信的 Agent 评测？",
+   "url": "https://huggingface.co/blog/agentic-evals",
+   "summary": "先定义评测在测哪种能力，再检查评分器是否能区分真实完成和看似合理的回复。环境、任务集与评分逻辑都需要版本记录。",
+   "insights": [
+    "准备措辞流畅但外部状态错误的样例。",
+    "对比人工复核和自动评分的分歧，再决定哪些分数足以支持上线。"
+   ],
+   "tags": [
+    "评测",
+    "可复现",
+    "evaluation",
+    "reproducibility"
+   ],
+   "keywords": [
+    "agentic-eval-notes",
+    "博客"
+   ]
+  },
+  {
+   "id": "entry:2026-11-26-agent-lake-reading",
+   "kind": "entry",
+   "anchor": "#entry-2026-11-26-agent-lake-reading",
+   "island": "memory",
+   "date": "2026-11-26",
+   "title": "The Agent Lake 怎样把轨迹连到结果？",
+   "url": "https://www.langchain.com/blog/the-agent-lake",
+   "summary": "一次执行的日志能说明走过哪些步骤。把它和最终反馈、版本、实际交付结果连在一起，才有条件判断下一次改动是否有效。",
+   "insights": [
+    "为同一任务的多次尝试保留共同标识。",
+    "从失败轨迹中抽取可回放案例，在新版本上复查。"
+   ],
+   "tags": [
+    "可观测性",
+    "智能体记忆",
+    "observability",
+    "agent-memory"
+   ],
+   "keywords": [
+    "agent-lake-reading",
+    "博客"
+   ]
+  },
+  {
+   "id": "entry:2026-11-25-swarm-field-notes",
+   "kind": "entry",
+   "anchor": "#entry-2026-11-25-swarm-field-notes",
+   "island": "agents",
+   "date": "2026-11-25",
+   "title": "千个 Agent 一起工作，系统先堵在哪里？",
+   "url": "https://huggingface.co/spaces/HuggingFaceSwarms/scaling-swarms",
+   "summary": "大规模实验值得追踪的是分工、重复劳动、等待和最终验收之间的关系。只看并发数容易错过真正限制吞吐的环节。",
+   "insights": [
+    "区分运行中的任务和真正产生新成果的任务。",
+    "逐级增加并发，观察协调成本和重复工作何时开始上升。"
+   ],
+   "tags": [
+    "多智能体",
+    "可观测性",
+    "multi-agent",
+    "observability"
+   ],
+   "keywords": [
+    "swarm-field-notes",
+    "文章"
+   ]
+  },
+  {
+   "id": "entry:2026-11-25-pr-delivery-reading",
+   "kind": "entry",
+   "anchor": "#entry-2026-11-25-pr-delivery-reading",
+   "island": "agents",
+   "date": "2026-11-25",
+   "title": "一周一百多个 PR，交付的哪一段加快了？",
+   "url": "https://lethain.com/passing-100-prs-in-a-week/",
+   "summary": "把高 PR 数视为调查线索。改动粒度、评审等待、自动检查和部署方式都会影响合并数量，读案例时要沿着交付流程往下看。",
+   "insights": [
+    "同时比较需求到上线的总耗时、返工和每次改动的大小。",
+    "把同样的改动拆成更多 PR，检查指标会不会在没有实际收益时变好。"
+   ],
+   "tags": [
+    "代码审查与验证",
+    "编程智能体",
+    "code-review",
+    "coding-agents"
+   ],
+   "keywords": [
+    "pr-delivery-reading",
+    "博客"
+   ]
+  },
+  {
+   "id": "entry:2026-11-25-dario-ai-governance",
+   "kind": "entry",
+   "anchor": "#entry-2026-11-25-dario-ai-governance",
+   "island": "ai",
+   "date": "2026-11-25",
+   "title": "任务自动化之后，哪些权力还在人手中？",
+   "url": "https://x.com/darioamodei/status/2125656399392690605",
+   "summary": "把代办具体任务和制定共同规则分开讨论。系统可以执行既定安排，但谁有权选择目标、改变规则和处理争议，是另一个问题。",
+   "insights": [
+    "列出被委托的动作与仍需人作出的决定。",
+    "从受到影响的一方出发，检查是否存在可用的复核渠道。"
+   ],
+   "tags": [
+    "AI 安全与对齐",
+    "人在回路",
+    "ai-safety",
+    "human-in-the-loop"
+   ],
+   "keywords": [
+    "dario-ai-governance",
+    "长帖"
+   ]
+  },
+  {
+   "id": "entry:2026-11-23-wang-superintelligence-reading",
+   "kind": "entry",
+   "anchor": "#entry-2026-11-23-wang-superintelligence-reading",
+   "island": "ai",
+   "date": "2026-11-23",
+   "title": "一道数学题的突破能说明多少科研能力？",
+   "url": "https://x.com/alexandr_wang/status/2124636606959345776",
+   "summary": "解出难题是重要证据。从这一点推到系统能独立承担完整科研，还需要分别检查选题、构造思路、验证及推广的能力。",
+   "insights": [
+    "明确问题和证明目标由谁提出。",
+    "把形式化检查器确认的部分与仍依赖人工判断的部分分开。"
+   ],
+   "tags": [
+    "大模型",
+    "评测",
+    "llm",
+    "evaluation"
+   ],
+   "keywords": [
+    "wang-superintelligence-reading",
+    "长帖"
+   ]
+  },
+  {
+   "id": "entry:2026-11-23-knowledge-factory-reading",
+   "kind": "entry",
+   "anchor": "#entry-2026-11-23-knowledge-factory-reading",
+   "island": "memory",
+   "date": "2026-11-23",
+   "title": "怎样把一次纠错变成可复用的知识？",
+   "url": "https://www.langchain.com/blog/knowledge-factory",
+   "summary": "一次任务纠错只有在后续任务中能被找到、确认适用并用于行动，才会减少重复劳动。经验也需要维护者和失效条件。",
+   "insights": [
+    "把修正记录与原始案例放在一起。",
+    "用一个相似任务和一个例外任务，分别测试该用和不该用时的行为。"
+   ],
+   "tags": [
+    "智能体记忆",
+    "自我改进",
+    "agent-memory",
+    "self-improvement"
+   ],
+   "keywords": [
+    "knowledge-factory-reading",
+    "博客"
+   ]
+  },
+  {
+   "id": "entry:2026-11-22-agent-platform-2027-reading",
+   "kind": "entry",
+   "anchor": "#entry-2026-11-22-agent-platform-2027-reading",
+   "island": "agents",
+   "date": "2026-11-22",
+   "title": "从四张图看 2027 年的 Agent 平台",
+   "url": "https://x.com/john_ssuh/status/2124336124172935336",
+   "summary": "沿着一个长任务阅读平台设计。执行环境承载动作，会话与收件箱聚合请求，监听机制等候变化，工作流负责在下一次事件到来时恢复。",
+   "insights": [
+    "标出每一次跨进程交接所需的最少状态。",
+    "把作者对未来平台的设想与已实际验证的能力分开。"
+   ],
+   "tags": [
+    "智能体架构",
+    "主动式智能体",
+    "agent-architecture",
+    "proactive-agents"
+   ],
+   "keywords": [
+    "agent-platform-2027-reading",
+    "长帖"
+   ]
+  },
+  {
    "id": "entry:2026-11-20-software-factory",
    "kind": "entry",
    "anchor": "#entry-2026-11-20-software-factory",
    "island": "agents",
    "date": "2026-11-20",
    "title": "软件工厂之争：AI 能不能「关灯」写软件？",
-   "url": "https://claude.ai/artifact/GrfFGcXMB19nBRjwbtqfwT",
+   "url": "https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-11-20-software-factory",
    "summary": "汇总各方对「软件工厂」的讨论。结论：有人值守的轻量工厂可行，完全无人值守的「关灯工厂」还没被证明。",
    "insights": [
     "支持方：StrongDM 用隐藏场景做验证；OpenAI 按风险分道，CI 负载涨了约 10 倍",
@@ -2811,6 +4561,30 @@
    "keywords": [
     "software-factory",
     "debate"
+   ]
+  },
+  {
+   "id": "entry:2026-11-01-miko-deepseek-superagent-field-guide",
+   "kind": "entry",
+   "anchor": "#entry-2026-11-01-miko-deepseek-superagent-field-guide",
+   "island": "agents",
+   "date": "2026-11-01",
+   "title": "把持续协作拆成可追踪的事件和任务",
+   "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/tree/6337fc823ce20251c8de8085948165c81aaa701e",
+   "summary": "阅读公开原型时，区分文章描述的长期愿景、仓库实现的事件处理循环和底层运行工具。逐条追踪事件怎样创建工作，能避免把设计设想当成现成功能。",
+   "insights": [
+    "从同一个输入事件找到关联的任务和输出。",
+    "在执行中断后，检查哪些信息足以重建进度。"
+   ],
+   "tags": [
+    "智能体架构",
+    "Harness",
+    "agent-architecture",
+    "agent-harness"
+   ],
+   "keywords": [
+    "miko-deepseek-superagent-field-guide",
+    "开源项目"
    ]
   },
   {
@@ -2833,6 +4607,126 @@
    "keywords": [
     "ambition",
     "workflow"
+   ]
+  },
+  {
+   "id": "entry:2026-10-22-open-models-tokens-chips",
+   "kind": "entry",
+   "anchor": "#entry-2026-10-22-open-models-tokens-chips",
+   "island": "ai",
+   "date": "2026-10-22",
+   "title": "Token 降价以后，算力需求会怎样变？",
+   "url": "https://x.com/fi56622380/status/2112705527545499955",
+   "summary": "把每个词元的价格、实际使用量和单位请求的计算量分开，才能讨论模型变便宜后对算力需求的影响。",
+   "insights": [
+    "单价减半、用量翻倍时，支出持平。算力需求还取决于硬件利用率和推理效率。",
+    "区分低价批处理与高质量交互，再分别估计用户对价格变化的反应。"
+   ],
+   "tags": [
+    "AI 与经济",
+    "推理服务",
+    "ai-economics",
+    "inference"
+   ],
+   "keywords": [
+    "open-models-tokens-chips",
+    "长帖"
+   ]
+  },
+  {
+   "id": "entry:2026-10-20-deepinfer",
+   "kind": "entry",
+   "anchor": "#entry-2026-10-20-deepinfer",
+   "island": "inference",
+   "date": "2026-10-20",
+   "title": "跟着 DeepInfer 看一次请求怎样被调度",
+   "url": "https://github.com/deepseek-ai/DeepInfer",
+   "summary": "从输入到第一个词元，再到持续生成，两个阶段的计算和内存需求不同。先把排队时间和服务时间分开，才知道慢在哪里。",
+   "insights": [
+    "分别记录首词元等待时间与后续词元间隔。",
+    "固定总请求量，只改变长短请求的比例，观察平均吞吐量能否代表用户的等待体验。"
+   ],
+   "tags": [
+    "推理服务",
+    "KV 缓存",
+    "inference",
+    "kv-cache"
+   ],
+   "keywords": [
+    "deepinfer",
+    "开源项目"
+   ]
+  },
+  {
+   "id": "entry:2026-10-18-reason-network-field-guide",
+   "kind": "entry",
+   "anchor": "#entry-2026-10-18-reason-network-field-guide",
+   "island": "agents",
+   "date": "2026-10-18",
+   "title": "Agent 彼此连通之后，谁对交付负责？",
+   "url": "https://reasonmachines.com/network",
+   "summary": "跨机器发现和消息传递能把不同开发助手连起来。一次消息成功送达之后，仍要确认谁接手了任务、依据哪个版本工作，以及如何反馈结果。",
+   "insights": [
+    "区分送达、接收任务和完成验收三种状态。",
+    "让接收者在回复前离线，再检查恢复后的交接记录。"
+   ],
+   "tags": [
+    "多智能体",
+    "编排与长任务",
+    "multi-agent",
+    "orchestration"
+   ],
+   "keywords": [
+    "reason-network-field-guide",
+    "开源项目"
+   ]
+  },
+  {
+   "id": "entry:2026-09-21-noam-brown-agents-zh",
+   "kind": "entry",
+   "anchor": "#entry-2026-09-21-noam-brown-agents-zh",
+   "island": "agents",
+   "date": "2026-09-21",
+   "title": "Noam Brown 谈多智能体，哪些任务值得并行？",
+   "url": "https://www.dwarkesh.com/p/noam-brown",
+   "summary": "强模型决定单个成员能解决什么，运行环境决定工作能否持续，协作方式影响信息如何汇合。并行可以缩短等待时间，也可能消耗更多推理资源。",
+   "insights": [
+    "让两个成员分别核实独立证据，再比较结论。两人复述同一个错误来源，票数再多也无助于验证。",
+    "比较单人和团队时，固定模型与总预算，同时记录完成时间、消耗和通过外部验收的比例。"
+   ],
+   "tags": [
+    "多智能体",
+    "Harness",
+    "multi-agent",
+    "agent-harness"
+   ],
+   "keywords": [
+    "noam-brown-agents-zh",
+    "播客"
+   ]
+  },
+  {
+   "id": "entry:2026-09-05-linear-sync-engine-tutor",
+   "kind": "entry",
+   "anchor": "#entry-2026-09-05-linear-sync-engine-tutor",
+   "island": "agents",
+   "date": "2026-09-05",
+   "title": "修改一次标题，界面和服务器怎样重新一致？",
+   "url": "https://github.com/wzhudev/reverse-linear-sync-engine",
+   "summary": "从一条任务标题的修改追踪本地更新、等待同步和远端确认。断网与并发编辑能让界面暂时显示不同版本，最终需要明确的合并规则。",
+   "insights": [
+    "离线修改标题并刷新页面，验证本地待发送操作是否还在。",
+    "让另一位成员同时编辑，观察重新连接后如何确定最终状态。"
+   ],
+   "tags": [
+    "Agent 基础设施",
+    "可复现",
+    "agent-infrastructure",
+    "reproducibility"
+   ],
+   "keywords": [
+    "linear-sync-engine-tutor",
+    "开源项目"
    ]
   },
   {

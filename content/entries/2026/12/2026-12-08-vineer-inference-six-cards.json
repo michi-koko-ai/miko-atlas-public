@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-08-vineer-inference-six-cards",
+  "section": "inference",
+  "act": "read",
+  "type": "x",
+  "title": "六张推理图，串成一条请求",
+  "url": "https://x.com/vineerpasam/status/2129770243958690226",
+  "source": "Vineer Pasam",
+  "summary": "首个词元等得久、生成时卡顿和显存容量不足，可能出现在不同阶段。先为每一段等待找到对应的测量方法，再讨论怎么优化。",
+  "insights": [
+    "把首词元耗时拆成排队、输入处理和首次输出。",
+    "用长短请求混合负载，比较吞吐和尾延迟。"
+  ],
+  "tags": [
+    "inference",
+    "kv-cache"
+  ],
+  "keywords": [
+    "vineer-inference-six-cards",
+    "长帖"
+  ],
+  "sharedAt": "2026-12-08",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-08-vineer-inference-six-cards/"
+}

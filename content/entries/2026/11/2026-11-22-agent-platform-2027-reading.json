@@ -1,0 +1,24 @@
+{
+  "id": "2026-11-22-agent-platform-2027-reading",
+  "section": "agents",
+  "act": "read",
+  "type": "x",
+  "title": "从四张图看 2027 年的 Agent 平台",
+  "url": "https://x.com/john_ssuh/status/2124336124172935336",
+  "source": "John Suh",
+  "summary": "沿着一个长任务阅读平台设计。执行环境承载动作，会话与收件箱聚合请求，监听机制等候变化，工作流负责在下一次事件到来时恢复。",
+  "insights": [
+    "标出每一次跨进程交接所需的最少状态。",
+    "把作者对未来平台的设想与已实际验证的能力分开。"
+  ],
+  "tags": [
+    "agent-architecture",
+    "proactive-agents"
+  ],
+  "keywords": [
+    "agent-platform-2027-reading",
+    "长帖"
+  ],
+  "sharedAt": "2026-11-22",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-22-agent-platform-2027-reading/"
+}

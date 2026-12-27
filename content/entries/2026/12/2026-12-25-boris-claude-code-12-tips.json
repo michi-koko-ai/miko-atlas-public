@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-25-boris-claude-code-12-tips",
+  "section": "agents",
+  "act": "read",
+  "type": "x",
+  "title": "用最后一只鲷鱼烧练习 Claude Code 的 12 条技巧",
+  "url": "https://x.com/bcherny/status/2135821783450460597",
+  "source": "Boris Cherny · Claude Code",
+  "summary": "两个客人同时下单，只剩最后一只鲷鱼烧。用这次并发冲突串起项目分工、后台执行、授权和验收，就能看到一条开发建议落地时需要哪些证据。",
+  "insights": [
+    "先让测试稳定重现两张订单，再交给编码助手修复。",
+    "重跑测试时同时查订单和库存。两个请求都显示成功，可能恰好说明修复失败。"
+  ],
+  "tags": [
+    "coding-agents",
+    "evaluation"
+  ],
+  "keywords": [
+    "boris-claude-code-12-tips",
+    "长帖"
+  ],
+  "sharedAt": "2026-12-25",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-25-boris-claude-code-12-tips/"
+}

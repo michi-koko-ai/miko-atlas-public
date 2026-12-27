@@ -1,0 +1,23 @@
+{
+  "id": "2026-12-06-elevencreative-taste-notes",
+  "section": "hci",
+  "act": "read",
+  "type": "x",
+  "title": "AI 创作里的审美从哪里来？",
+  "url": "https://x.com/ElevenCreative/status/2129269239810814156",
+  "source": "ElevenCreative",
+  "summary": "同一模型可以给出迥异的作品。生成前选择了什么参考、构图服务于什么情绪、最后舍弃哪些镜头，都会改变成片。",
+  "insights": [
+    "先为一个镜头写出观众应该注意到的动作。",
+    "比较两个版本时只改一个视觉决定，观察注意力落点有没有变化。"
+  ],
+  "tags": [
+    "human-ai-collaboration"
+  ],
+  "keywords": [
+    "elevencreative-taste-notes",
+    "长帖"
+  ],
+  "sharedAt": "2026-12-06",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-06-elevencreative-taste-notes/"
+}

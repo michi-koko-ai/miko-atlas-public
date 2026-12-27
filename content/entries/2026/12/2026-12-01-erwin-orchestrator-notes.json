@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-01-erwin-orchestrator-notes",
+  "section": "agents",
+  "act": "read",
+  "type": "x",
+  "title": "两个 Harness 怎样交接同一项任务？",
+  "url": "https://x.com/erwinwu000/status/2127418399672463751",
+  "source": "Erwin Wu",
+  "summary": "跨运行环境协作时，两个执行者可能对进度、可用工具和完成条件有不同理解。交接应当明确输入版本、工作范围、产物和验收方式。",
+  "insights": [
+    "在交接点保留可重放的操作记录。",
+    "让一名执行者延迟返回，检查过期结果能否被识别。"
+  ],
+  "tags": [
+    "agent-harness",
+    "orchestration"
+  ],
+  "keywords": [
+    "erwin-orchestrator-notes",
+    "长帖"
+  ],
+  "sharedAt": "2026-12-01",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-01-erwin-orchestrator-notes/"
+}

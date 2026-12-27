@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-08-suoha-lauren-prompt-field-guide",
+  "section": "hci",
+  "act": "read",
+  "type": "x",
+  "title": "让 AI 边做边教，怎样知道自己学会了？",
+  "url": "https://x.com/suoha_ai/status/2129810628533440681",
+  "source": "梭哈.AI · Lauren Tan 阅读笔记",
+  "summary": "把一次改动当成练习。先预测它会改变什么，再请助手指出验证位置，最后离开提示独立处理一个新例子。",
+  "insights": [
+    "复述解释只能证明能跟上推理。",
+    "把输入换成边界条件，让学习者先写出预期结果。"
+  ],
+  "tags": [
+    "human-ai-collaboration",
+    "learning-path"
+  ],
+  "keywords": [
+    "suoha-lauren-prompt-field-guide",
+    "长帖"
+  ],
+  "sharedAt": "2026-12-08",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-08-suoha-lauren-prompt-field-guide/"
+}

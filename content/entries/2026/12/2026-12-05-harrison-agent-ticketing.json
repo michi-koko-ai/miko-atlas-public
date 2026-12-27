@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-05-harrison-agent-ticketing",
+  "section": "agents",
+  "act": "read",
+  "type": "x",
+  "title": "Agent 为什么需要工单？",
+  "url": "https://x.com/hwchase17/status/2129260263098679585",
+  "source": "Harrison Chase",
+  "summary": "对话解释用户意图，工单固定交付范围，执行记录说明做过什么。接手者需要凭这些信息判断还差哪一步。",
+  "insights": [
+    "让工单包含完成条件、负责人和证据链接。",
+    "把执行者换掉，检查新成员能否接手且不重复已完成的操作。"
+  ],
+  "tags": [
+    "orchestration",
+    "observability"
+  ],
+  "keywords": [
+    "harrison-agent-ticketing",
+    "长帖"
+  ],
+  "sharedAt": "2026-12-05",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-05-harrison-agent-ticketing/"
+}

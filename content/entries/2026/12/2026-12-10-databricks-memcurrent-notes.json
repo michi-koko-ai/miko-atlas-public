@@ -1,0 +1,23 @@
+{
+  "id": "2026-12-10-databricks-memcurrent-notes",
+  "section": "memory",
+  "act": "read",
+  "type": "blog",
+  "title": "怎样记住可复用的方法？",
+  "url": "https://www.databricks.com/blog/memcurrent-designing-persistent-memory-production-agents",
+  "source": "Databricks · MemCurrent",
+  "summary": "上一次分析找到的表、筛选口径和验证方法，通常比查出的数字更值得复用。让系统能回溯和纠正这些方法，才能减少重复探索。",
+  "insights": [
+    "保留结论对应的来源、时间和适用范围。",
+    "换一版表结构再测试，检查旧经验失效时能否重新查证。"
+  ],
+  "tags": [
+    "agent-memory"
+  ],
+  "keywords": [
+    "databricks-memcurrent-notes",
+    "博客"
+  ],
+  "sharedAt": "2026-12-10",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-10-databricks-memcurrent-notes/"
+}

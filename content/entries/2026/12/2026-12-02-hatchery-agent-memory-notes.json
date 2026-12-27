@@ -1,0 +1,23 @@
+{
+  "id": "2026-12-02-hatchery-agent-memory-notes",
+  "section": "memory",
+  "act": "read",
+  "type": "blog",
+  "title": "旧对话里，什么才是值得留存的证据？",
+  "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+  "source": "Hatchery · Arjun Kumar",
+  "summary": "未来的问题很难在写摘要时预测。让检索结果能指回原始记录，才能区分确实说过的话和系统后来推断的偏好。",
+  "insights": [
+    "选一条被后来消息修订过的约定做回放。",
+    "分别记录找到旧证据、找到修正和最终正确使用的比例。"
+  ],
+  "tags": [
+    "agent-memory"
+  ],
+  "keywords": [
+    "hatchery-agent-memory-notes",
+    "博客"
+  ],
+  "sharedAt": "2026-12-02",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-02-hatchery-agent-memory-notes/"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-08-baseten-inference-final-market",
+  "section": "inference",
+  "act": "read",
+  "type": "podcast",
+  "title": "Baseten CEO 谈推理为什么是一门长期生意",
+  "url": "https://www.generalist.com/p/why-inference-is-harder-than-you",
+  "source": "The Generalist × Tuhin Srivastava",
+  "summary": "客户购买的是持续可用、满足延迟约束的推理服务。算力采购、调度、空闲余量和故障处理共同决定了服务一批请求的真实成本。",
+  "insights": [
+    "一台利用率更高的机器，在突发流量下也可能让更多请求超时。",
+    "对比两种容量方案时，按满足延迟目标的请求量计算单位成本，再测试区域故障。"
+  ],
+  "tags": [
+    "inference",
+    "cost"
+  ],
+  "keywords": [
+    "baseten-inference-final-market",
+    "播客"
+  ],
+  "sharedAt": "2026-12-08",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-08-baseten-inference-final-market/",
+  "links": [
+    [
+      "节目视频",
+      "https://www.youtube.com/watch?v=-ftHjVzRPho"
+    ]
+  ]
+}

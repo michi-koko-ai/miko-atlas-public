@@ -1,0 +1,24 @@
+{
+  "id": "2026-09-05-linear-sync-engine-tutor",
+  "section": "agents",
+  "act": "read",
+  "type": "repo",
+  "title": "修改一次标题，界面和服务器怎样重新一致？",
+  "url": "https://github.com/wzhudev/reverse-linear-sync-engine",
+  "source": "wzhudev · Reverse Linear Sync Engine",
+  "summary": "从一条任务标题的修改追踪本地更新、等待同步和远端确认。断网与并发编辑能让界面暂时显示不同版本，最终需要明确的合并规则。",
+  "insights": [
+    "离线修改标题并刷新页面，验证本地待发送操作是否还在。",
+    "让另一位成员同时编辑，观察重新连接后如何确定最终状态。"
+  ],
+  "tags": [
+    "agent-infrastructure",
+    "reproducibility"
+  ],
+  "keywords": [
+    "linear-sync-engine-tutor",
+    "开源项目"
+  ],
+  "sharedAt": "2026-09-05",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-09-05-linear-sync-engine-tutor/"
+}

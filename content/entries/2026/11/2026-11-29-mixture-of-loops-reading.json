@@ -1,0 +1,24 @@
+{
+  "id": "2026-11-29-mixture-of-loops-reading",
+  "section": "inference",
+  "act": "read",
+  "type": "paper",
+  "title": "MoLT 的循环发生在哪里？",
+  "url": "https://arxiv.org/pdf/2611.34923v1",
+  "source": "Mixture-of-Loops Transformer · arXiv",
+  "summary": "读这篇论文先追踪上一次计算留下的状态。当前位置可以读取前面词元已经加工过的键和值，依赖沿着前缀传递。",
+  "insights": [
+    "画出三个连续位置之间的可见关系，逐一标出缓存从哪里来。",
+    "把训练时的并行性与生成时每步的读写代价分别测量。"
+  ],
+  "tags": [
+    "kv-cache",
+    "attention"
+  ],
+  "keywords": [
+    "mixture-of-loops-reading",
+    "论文"
+  ],
+  "sharedAt": "2026-11-29",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-29-mixture-of-loops-reading/"
+}

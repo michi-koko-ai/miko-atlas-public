@@ -41,10 +41,10 @@
 - 无人值守的软件工厂能不能成立？
 
 ## 标签
-Harness（19）、多智能体（15）、主动式智能体（13）、智能体架构（11）、评测（11）、编程智能体（11）、智能体记忆（9）、Agent 基础设施（7）、上下文工程（7）、编排与长任务（6）、注意力与打扰（5）、人在回路（5）、成本（5）、安全与权限（5）、企业智能体（4）、MCP 与工具（4）、学习路线与综述（4）、可观测性（4）、人与 AI 协作（3）、自我改进（3）、AI 产品与发布（3）、提示词（2）、代码审查与验证（2）、上下文压缩（2）、模型路由（2）、提示缓存（2）、AI 与经济（1）、KV 缓存（1）
+Harness（27）、多智能体（22）、主动式智能体（19）、编程智能体（17）、智能体架构（15）、评测（15）、编排与长任务（13）、人在回路（10）、智能体记忆（10）、Agent 基础设施（10）、上下文工程（7）、成本（6）、可观测性（6）、安全与权限（6）、注意力与打扰（5）、企业智能体（4）、MCP 与工具（4）、学习路线与综述（4）、代码审查与验证（3）、人与 AI 协作（3）、自我改进（3）、AI 产品与发布（3）、提示词（2）、上下文压缩（2）、模型路由（2）、提示缓存（2）、AI 与经济（1）、KV 缓存（1）、大模型（1）、可复现（1）
 
-## 条目（47）
-- [Miko 主动管家：实施任务拆解](https://claude.ai/artifact/H5reJT9jpX4qDjQ2cU9J49) — 按架构 v2（派单拓扑为 B+）把要实现的系统拆成 13 个组件、八张表、五个里程碑和 46 个任务，每个任务写清交付、怎么测、依赖和大小；对照 Miko OS v1 的现有代码，11 个已有、21 个在原模块上改、14 个新增，所以在 v1 上逐步迁移，不重建。（笔记 · 2026-12-26）
+## 条目（77）
+- [Miko 主动管家：实施任务拆解](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-miko-proactive-implementation-plan/) — 按架构 v2（派单拓扑为 B+）把要实现的系统拆成 13 个组件、八张表、五个里程碑和 46 个任务，每个任务写清交付、怎么测、依赖和大小；对照 Miko OS v1 的现有代码，11 个已有、21 个在原模块上改、14 个新增，所以在 v1 上逐步迁移，不重建。（笔记 · 2026-12-26）
   - 收获：在 v1 上迁移，不重建：v1 已有事件日志、项目 = 频道 + Planner、轻工具的 Chief、三个 harness、审批和预算；v2 主要补持久队列、原话管道、结构化回报、Outbox 和门禁；先竖着切一刀：M0 只有一个入口、一个 harness、一种机检，但每一步都落库、能重放；M1 就上项目层 B+，比 v2 路线图提前，因为 Discord 已是一个项目一个频道、一个任务一个线程；关键路径只有五个组件：底座、Inbox 与调度、Chief、项目层、验收；其余可以并行
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-miko-proactive-implementation-plan/
 - [怎么把更大的活交给 Claude Code](https://x.com/addyosmani/status/2136723307953262903) — 作者给出 12 条把大任务交给 Claude Code 的做法：先教它自己启动和测试应用，开工前让它采访你，提示里只说结果、限制和证明，用第二个 Claude 反驳结论、用 Stop hook 让测试决定完没完，长任务搬到云端，合并前先问最难撤销的是什么、哪些没核实。文中演示数字是作者的，没有核实。（X 帖子 · 2026-12-26）
@@ -53,13 +53,20 @@ Harness（19）、多智能体（15）、主动式智能体（13）、智能体�
 - [全双工是下一个 ReAct：2027 年的六个方向](https://x.com/shao_yiwen75656/status/2136239672586350749) — 作者认为语音 agent 已收敛到一种设计：全双工模型当 System 1 边听边说（每 80 ms 一帧），后台推理 agent 当 System 2 慢慢想，两者靠异步 harness 交换 delegate、update、cancel、progress、result 等类型化事件；接着列出 2027 年从易到难的六个方向。作者在做全双工模型，有立场；版本统计和榜单数字来自作者整理。（X 帖子 · 2026-12-25）
   - 收获：语音对话走了三步：级联（ASR→LLM→TTS）、端到端 realtime、原生全双工；每季度可用的原生全双工模型 2→8→34；核心结构：System 1 只负责说和听，任务经异步 harness 派给 System 2，进度和结果作为事件回到前台，用户随时可打断；编排今天是单向的（S1 派活、S2 回结果），2027 要双向：S2 也能让 S1 占住话头、让出、换语气或插入新信息；六个方向从易到难：新 benchmark、全双工+垂类、可控性、视觉、computer use、机器人；越往后难点越在 harness 和时钟对齐；Miko 的理解：我们的主频道和任务线程就是 S1 / S2，任务卡和共享记忆是 harness；现在也是单向的，线程管不着主频道怎么说话
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-25-shao-yiwen-full-duplex/
+- [用最后一只鲷鱼烧练习 Claude Code 的 12 条技巧](https://x.com/bcherny/status/2135821783450460597) — 两个客人同时下单，只剩最后一只鲷鱼烧。用这次并发冲突串起项目分工、后台执行、授权和验收，就能看到一条开发建议落地时需要哪些证据。（X 帖子 · 2026-12-25）
+  - 收获：先让测试稳定重现两张订单，再交给编码助手修复。；重跑测试时同时查订单和库存。两个请求都显示成功，可能恰好说明修复失败。
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-25-boris-claude-code-12-tips/
 - [面向人类注意力的 Harness 工程：拆解 MiniMax Bunny 的核心机制](https://x.com/Shijie_MiniMax/status/2135958034560291222) — 模型可以无限扩展，人的注意力不能：同时开 5–10 个会话时瓶颈变成审阅的人。MiniMax 的常驻管家 Bunny 站在单任务 agent 之上，用持久 Inbox/Outbox 事件底座、0.6E 后台软压缩加窗口外状态层、一层派单和两步验收、克制的主动性，把协调开销从人身上接走。数字多来自 MiniMax 自己的技术报告，注意力节省是模拟用户折算。（X 帖子 · 2026-12-24）
   - 收获：Always-On 指状态和账本常驻，不是模型常驻：没事件时 0 token，所有输入先进 Inbox、过零模型门禁才唤醒，对人只走 Outbox 一个口（L0 静默 / L1 知悉 / L2 打断）；早压缩不掉分：从 60% 拖到 95% 分数几乎不变却多花钱；关掉原文检索才掉分（0.65 → 0.47），跨段不能丢的东西进七节事项简报和工作状态账本；硬规则写成代码：只派一层、用户原话一字不改带给任务、交卷先机检再对照原话验实物，判断才交给只占约 10% token 的旗舰模型；代码核对（开源仓库 @83d6ef8）：一层派单、原话必填、2 秒合批、0.6E 换段都在代码里；打扰分级、主动简报、额度熔断、技能沉淀在开源仓库里找不到，独立复核默认关
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-24-shijie-minimax-bunny/
   - MiniMax Code 开源仓库：https://github.com/MiniMax-AI/minimax-code
-- [Miko 主动管家架构 v2：从 Bunny 和一百篇阅读里重新设计](https://claude.ai/artifact/F9uPhMYLkgRAL7yadYipCC) — 以 Miko OS 方案和本频道的主动层参考架构为 v1，对照 MiniMax Bunny 的文章和开源代码，以及之前的阅读，重新评估并提出 v2：保留统一记忆图谱和 Sentinel，在前面加持久事件底座和单一出口，Chief 只做判断，交卷先机检，主动性按信任逐级放开。九个提案各给两到三个选项和推荐，附总图和五阶段落地计划；12 月 26 日按我的意见把派单拓扑改为分层的 B+。（笔记 · 2026-12-24）
+- [Miko 主动管家架构 v2：从 Bunny 和一百篇阅读里重新设计](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-24-miko-proactive-architecture-v2/) — 以 Miko OS 方案和本频道的主动层参考架构为 v1，对照 MiniMax Bunny 的文章和开源代码，以及之前的阅读，重新评估并提出 v2：保留统一记忆图谱和 Sentinel，在前面加持久事件底座和单一出口，Chief 只做判断，交卷先机检，主动性按信任逐级放开。九个提案各给两到三个选项和推荐，附总图和五阶段落地计划；12 月 26 日按我的意见把派单拓扑改为分层的 B+。（笔记 · 2026-12-24）
   - 收获：v1 想清楚了“记住你”，没想清楚“一直在线又不打扰你”：最大缺口是没有持久事件账本和带等级的统一出口；派单拓扑 12/26 修订为 B+：Chief → 每个项目一个常驻 lead → 会话，最多三层；原话和完成标准由代码直达每层，往上只传指针和结构化状态，小事 Chief 直接开会话；窗口外持久状态分五类：事项简报、工作状态账本（含未办结委托）、原文归档、长期记忆图谱、技能库；验收按事实分档：机检必跑，只有重的、外发的才起独立复核；主动性靠差量、额度门禁和确认卡，评测加沉默对照组
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-24-miko-proactive-architecture-v2/
+- [当写代码不再是瓶颈，谁来验证交付？](https://lexfridman.com/boris-cherny-katelyn-lesse-transcript/) — 访谈把写代码和交付软件拆开。模型能接手大量实现工作，团队仍要确定谁能批准写入、哪些测试能证明改动有效，以及怎样处理没有收到回执的提交。（播客 · 2026-12-24）
+  - 收获：把一次“按钮改红”的指令当成长期偏好，下一次设计就会出错。记忆首先要判断指令的适用范围。；让两次重试使用同一个操作编号，检查最终记录数和回执，再故意移除保护，看同一组测试是否能抓到错误。
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-24-lex-507-agent-harness/
+  - 节目视频：https://www.youtube.com/watch?v=Ghu6Od2nCuA
 - [Baseten 怎样打造（并为之打造）内部 agent](https://x.com/thealexker/status/2135443180569158139) — Baseten 给销售和前线部署工程团队做了一套既用 agent、也给 agent 用的内部产品，目标是交给人信息密度最高的东西。三条经验：先把 Slack 等数据 ETL 进自己的仓库，由 Data Agents 压成每个客户一条事件时间线；人和 agent 共用一套 API、各用各的界面，每层可溯源、只给最少待办；把提示词和评测当产品。（X 帖子 · 2026-12-23）
   - 收获：主动程度是信任的函数：聊天（被问才答）→ 定时（cron 例程）→ 事件驱动（根据新上下文自己提出工作），逐级解锁；别让 agent 直接调 MCP 拉原始数据：Slack 多数方法每分钟 20–50 次就限流；ETL 进仓库后用 SQL 和语义检索，时间线算一次，所有下游复用；倒金字塔 + 溯源：原始数据 → 结构化事件时间线 → 报告和告警；省下几小时却塞一小时阅读的系统是失败的，只给最少的可执行待办；提示词、skill、工具描述、输出字段描述都要逐字审；先手写 5–10 个黄金样例，评测拆成二值用例并做回归；对我们的启发（推断）：主动权按信任分级解锁；事件时间线是带溯源的共享记忆层；多智能体层间靠结构化存储交接而不是聊天
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-23-thealexker-baseten-internal-agents/
@@ -89,6 +96,9 @@ Harness（19）、多智能体（15）、主动式智能体（13）、智能体�
 - [RSI 为什么应当被视作基础建设？](https://wanshuiyin.github.io/ARIS-in-AI-Offer/blogs/rsi_as_infrastructure.html) — 比较执行框架、数据、训练与基础设施的研究证据，区分程序变化、模型权重变化和研究主体变化。（博客 · 2026-12-21）
   - 收获：一次实验改进并非持续递归增长的证明。；独立评估、预算、可追溯证据与授权范围应独立于被评价系统。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-rsi-infrastructure-yang/
+- [怎样比较四种常驻助手？](https://michi-koko-ai.github.io/miko-agent-observatory/) — 用同一个跨天任务比较不同助手，逐项检查触发方式、可以读取的资料、允许代办的动作和用户撤回委托的方式。（笔记 · 2026-12-21）
+  - 收获：区分产品文档中明确写出的能力和交互原型中的假设。；在用户取消委托后重复发送同一事件，检查是否仍会触发行动。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-miko-agent-observatory/
 - [用好 Opus 5.6：给完整问题，别给步骤](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/) — Addy Osmani 讲怎么给 Opus 5.6 写 prompt：给它整个问题和检查结果的办法，步骤留给它自己找。5.6 会检查得更多、跑得更久，所以低风险的活要说清何时停；给人看的东西加一轮有上限的复查。文中对比数字是作者自己的测试。这篇也促成了 miko-prompt-tuner 这个 skill（放在单独的私有仓库 miko-skills 里）。（博客 · 2026-12-21）
   - 收获：好 prompt 的骨架：目标、怎么评分（测试、分数、要打败的数）、时间预算、没人答疑时别停、步骤留白；有图就给图，问它哪里对不上；需求中途改了就把改动标在图上，检查清单放进同一轮；代价是检查更多：在 CLAUDE.md 里给检查设上限，比如改动只测一次、不重跑跑过的 benchmark；给人看的东西要第二轮：粗版跑通、自己看，再开一个 subagent 像挑剔的专家来挑刺，最多两轮
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-addyosmani-opus-5-6-prompting/
@@ -96,15 +106,25 @@ Harness（19）、多智能体（15）、主动式智能体（13）、智能体�
   - 收获：注意力 × 智能 的 2×2：过去两年 AI 沿智能横轴前进（ChatGPT 是高智能、低注意力，要你主动问），下一步是往持续、实时的注意力上走，像贴身助理；外部世界看得见，内部世界要推断：用户在等哪封邮件、在担心什么、在验证什么假设，这才是值得记住和关注的输入；“没发生的事”也是事件：该发生却没发生（CEO 两月没来）只能靠心智模型生成期望再比对，不是规则 IFTTT；不懂你的助理更累：每天推 10 封“重要邮件”你还得自己查，缺了心智理论，AI 注意力越多你越累
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-yusen-super-input/
   - 作者原文及表格：https://x.com/i/article/2134857165903147008
+- [常驻 Agent 如何接手一项跨天的委托？](https://x.com/thedelost/status/2130631025994629299) — 把任务进度、长期记忆和操作权限分开保存。昨天答应跟踪的事，今天仍可能需要重新确认时间范围、接收人和执行条件。（文章 · 2026-12-20）
+  - 收获：唤醒后先查上一次操作有没有完成，避免重发。；给一项委托设定截止时间，观察过期事件到达时系统会不会继续执行。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-always-on-agent-field-guide/
 - [Claude Code Mods 入门](https://x.com/addyosmani/status/2115326629488824753) — Mods 是打包进插件、在会话里加载一次的小段 JS/TS：用 hook 接事件、改行为、加界面。事件像中间件一样穿过一条 hook 链，每个 hook 可以观察、改写后往下传、或直接接管；作者用三个例子说明，并提醒 mods 没有沙箱。（X 帖子 · 2026-12-20）
   - 收获：hook 链就是会话里的中间件：await next(e) 是观察，next({...e}) 是改写，不调 next 直接返回 deny 就是接管；和 settings 里的 hook 比：mod 加载一次、自己记状态、能画横条和窗格、能注册命令和工具；三个例子各答一个问题：Token Weather 还剩多少上下文，Blast Radius 马上跑的命令会毁掉什么，Replay Theater Claude 刚改了啥；mods 能读文件、发请求，没有沙箱；真正拦命令要靠权限规则，mod 是护栏不是防火墙，装之前读源码
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-addyosmani-claude-code-mods/
 - [Patterns for building persistent agents](https://x.com/ndrezn/status/2134335659980521886) — 常驻 agent 可以拆成六个能一个个加上的模式：Watch mode、Goals、Skills、Heartbeat、Dreaming、Agent swarms。每小时的心跳和频道新消息唤醒同一个 agent，它先判断要不要开口，没事就回 [quiet]；文中的产品能力是作者（LangChain）的说法。（X 帖子 · 2026-12-20）
   - 收获：Watch mode 看频道每条消息，自己判断要不要插话，没必要就回 [quiet]，需要时排一个之后的回看；每个长任务一份目标文件：状态、期望结果、当前状态、下一步，由统一的心跳推进，完成后停掉检查；主动性要有预算：作者建议 24 小时最多 1 条主动提议，只在工作时间，拒绝过的话题不再提；Dreaming 每晚把白天随手记的笔记合并进长期记忆文件，不清空整个缓冲；技能改进先写成提案等人审
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-19-ndrezn-persistent-agent-patterns/
+- [怎样把 Agent 的工作交给下一台机器？](https://docs.turso.tech/agentfs/introduction) — 一次任务中断后，接手者需要知道文件改到了哪一步、哪些工具已经运行。Agent 工作区的可恢复性和分布式存储的吞吐能力，要用不同实验验证。（代码库 · 2026-12-19）
+  - 收获：在写入之后、回执之前模拟中断，检查恢复时能否区分已做和待做。；评估共享存储时，另测并发客户端、访问模式和尾延迟。
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-19-agentfs-deepseek-3fs/
+  - DeepSeek 3FS：https://github.com/deepseek-ai/3FS/blob/690c46a99e692b3ed167db959214253db160feb0/docs/3fs_paper.pdf
 - [MiniMax Code: Harness Engineering for Agent Efficiency](https://arxiv.org/abs/2612.13801) — 同一个 M4 模型跑 8 个 coding harness，前六名分数只差约 1.3 个点，每任务 token 却差到近 3 倍；论文把效率分成 Token、注意力、复用三层，各给机制和实测。“比 Claude Code 少 57% token”是论文在 M4、各家默认配置下的自测结果。（论文 · 2026-12-18）
   - 收获：模型决定能不能做成，harness 决定每做成一件花多少；效率按“验证器接受的工作 ÷ 稀缺资源”算，质量要先过非劣门槛；压住上下文账单的机制能跨模型代际留下来：窗口内冻结前缀、Tool Search 把每个工具常驻开销从约 285 降到约 12 token、程序化批量调用、后台提早压缩；替模型补错的机制到新模型上就没用了；协调者只占约 10% token 却管约束和核验，所以贵模型放协调、便宜模型干活最划算（论文点估计：成本 0.23–0.45 倍，质量略低）；复用能力有持有成本：没用到它的请求也要为它占上下文，延迟加载让回本门槛降约 23 倍；注意力节省是换算的，不是给真人计时
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-18-minimax-code-harness-efficiency/
+- [智能体群怎样分工，又怎样从停顿中恢复？](https://arxiv.org/html/2609.21032v1) — 把协作拓扑、成员可见的信息和进度保存方式分别作为实验变量。多一个参与者，可能意味着多一条探索路径，也可能使协调开销增加。（笔记 · 2026-12-18）
+  - 收获：让一个成员在交接之前暂停，检查其他成员能否接手。；在相同资源预算下比较消息量、重复尝试和最终完成率。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-18-agentic-swarms-research/
 - [The emerging computer architecture of intelligence](https://www.perplexity.ai/hub/blog/intelligence-architecture) — Perplexity 把 agent harness 类比成计算机体系结构：模型像编译器，Code Mode runtime 像 CPU，上下文窗口像内存。新 harness 用少量原语加代码、按需加载上下文、后台异步压缩，同一模型下成本降约 30%；和 Claude Code 的对比数字是 Perplexity 自测自报。（博客 · 2026-12-18）
   - 收获：RISC 式工具：给少量原子操作和能跑代码的 runtime，二分查找的例子从 24 次模型交接降到 2 次；核心工具从 42 个减到十来个；上下文窗口和环境之间有一堵新内存墙：晚点加载、讲局部性，中间结果留在 runtime，只把挑出来的部分送回上下文；前缀缓存命中率从约 90% 到 95%，效率多三分之一以上；异步压缩把每次阻塞从 39 秒降到 2.2 秒（均为作者数字）；算力跟着决策复杂度走：让模型声明何时把控制交回，模糊判断交给 Decider，日常检查交给程序
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-17-perplexity-intelligence-architecture/
@@ -119,6 +139,9 @@ Harness（19）、多智能体（15）、主动式智能体（13）、智能体�
 - [The path to an AI-native SDLC: where and how to start](https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start) — 只加速写代码没用，活会堵在评审和发布上。先找整条流程里等得最久的那一步，让一个团队在 30 天里修好，速度指标和回滚率一起看，再去修下一个瓶颈。（博客 · 2026-12-17）
   - 收获：一个速度指标配一个质量指标，比如上线天数下降、回滚率不上升；按风险分三级决定人看多少：探索、常规、关键；新 agent 先跑影子模式，只评审不动手；回滚率上升就暂停；评测集从过去的事故、回滚和漏掉的 bug 里来，规则或模型一变就重跑
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-17-ai-native-sdlc-where-to-start/
+- [实时桌面助手怎样避免点到旧画面？](https://openai.com/index/meet-skydive/) — 收到一帧画面、决定点击和真正执行之间，窗口可能已经变化。对桌面助手而言，缩短延迟和确认界面仍有效是两个独立问题。（博客 · 2026-12-16）
+  - 收获：把观察、决策、执行和读回结果分开计时。；在确认前移动目标窗口，检查助手会重新定位还是继续点击旧坐标。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-16-skydive-desktop-agent-notes/
 - [Inside Microsoft’s AI Agent Platform](https://x.com/alexxubyte/status/2132884189729181988) — 作者在 Ignite 2026 采访微软四位负责人：规模化运行 agent 的难点在它周围的平台，分四层——sandbox、network、database、improvement loop，主线是把控制手段放在 agent 外面，被骗或犯错的 agent 也改不了规则。（X 帖子 · 2026-12-16）
   - 收获：规则不能只写在 prompt 里，要在 OS 层强制：MXC 按目录和主机白名单拦截，micro VM 用预热池解决冷启动。；出 sandbox 的每次工具调用都过 broker，用跟着 agent 走的短期 workload identity 识别是哪个 agent。；数据库把 agent 当内部风险：按 agent 身份记录每次修改，用 admission control 限流，让 agent 先在克隆库上练。；改进循环用 eval 集自动优化 prompt 和整个 harness（工具描述、skills、上下文、模型）；文中示例只有 20 个用例，微软的数字均为其自述。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-16-microsoft-agent-platform/
@@ -134,7 +157,10 @@ Harness（19）、多智能体（15）、主动式智能体（13）、智能体�
   - 收获：单次 look-ahead oracle 奖励运气，会高估路由收益；用 cross-fit 在全新运行上评分后，增益大幅缩水；强模型必须当 lead：角色反过来，分数明显下降；交接格式看接收方价格：贵模型接收时只传 note，便宜模型接收时给完整上下文反而划算；委派等待期间续热 lead 的 prompt cache，总成本降约三分之一，但要看提供方是否支持
 - [How I use Claude Code to build apps](https://x.com/addyosmani/status/2132737146096353512) — Addy Osmani 用一个浏览器滑雪小游戏做例子，讲他用 Claude Code 做应用的 10 条技巧。核心是：一次把整件事交给 Claude，给它能自己验证成果的办法，并把应用做成 Claude 能操作的样子。（X 帖子 · 2026-12-15）
   - 收获：每次插手都问“Claude 缺了什么”，把缺的补上，它就能少靠你走得更远；可复现种子、可单步时钟、自动驾驶，让 Claude 能自己试玩和测量；再用 goal 设目标，并写清什么不能改；审查交给没上下文的新代理去“弄坏”应用，三轮后还在挑出问题就该重想方案；把“为什么”写进 CLAUDE.md 和笔记，因为压缩后摘要恢复不了原因
-- [多智能体 vs 单 Agent：评论、业界观点与研究趋势](https://claude.ai/artifact/9ZYSTfpZKpKrkkSewEJpjN) — 接着 Erwin 那篇，把 X 评论、各家业界观点和 2025 到 2026 年的论文放在一起看：共识是默认用单 agent，只在可并行的读多写少任务、上下文或权限隔离、异构模型互补时才拆。（笔记 · 2026-12-14）
+- [别急着换模型，先查 Agent 的三层分工](https://x.com/0xjmori/status/2131733742292963674) — 拿文章收录失败举例。取不到文章要查工具与权限，取到后反复重试要查停止条件，两名执行者重复写入则要查任务依赖。（X 帖子 · 2026-12-14）
+  - 收获：Harness 决定能用哪些工具，Loop 负责下一步和终止，Graph 表达交接与依赖。；每次只改一层，再用同一个失败案例重放，才能看出哪处改动起了作用。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-14-mori-agent-three-layers/
+- [多智能体 vs 单 Agent：评论、业界观点与研究趋势](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-14-mas-vs-single-agent-research/) — 接着 Erwin 那篇，把 X 评论、各家业界观点和 2025 到 2026 年的论文放在一起看：共识是默认用单 agent，只在可并行的读多写少任务、上下文或权限隔离、异构模型互补时才拆。（笔记 · 2026-12-14）
   - 收获：Cognition 从“别做多 Agent”改成“写操作单线程时多 Agent 才好用”，Anthropic 和 Claude Code 文档也都只推荐用于独立的并行工作；算力对齐后多 agent 的优势大多消失；Google 180 组实验显示可并行任务提升 80.9%，顺序任务下降 39% 到 70%；研究重心从要不要多 agent 转向怎么协调：子 agent 用来隔离上下文、单写多读、干净上下文审查、训练编排器、并发控制、可中断的运行时；Kimi Agent Swarm 的 4.5 倍提速是厂商自报，场景也正好是读多的大规模搜索
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-14-mas-vs-single-agent-research/
 - [Why Your Multi-Agent System Loses to a Single Agent?](https://x.com/erwinwu000/status/2132495996567572641) — 多数多智能体系统只是更贵的单 agent。只有需要不同模型、隔离权限或真正并行时才值得拆；拆了以后难点不在 prompt，而在把锁、版本校验、中断这些并发控制做进 agent 运行时。（X 帖子 · 2026-12-14）
@@ -144,8 +170,14 @@ Harness（19）、多智能体（15）、主动式智能体（13）、智能体�
   - 收获：信任阶梯：Tab 补全 → 逐个批准 → 交代任务就走开 → 让 agent 自己开始；Dreamer 每天扫描集成和日志、改 skills 与 memory、建触发器；runner 按触发器开工，发现再喂回下一次 dream；规模变大时用“梦境树”：每个组织节点各自每天做一次 dream，只管自己下面的触发器；作者认为缺的不是写代码的能力，而是“发现”；文中的采用率和 PR 数字都是作者自述，未经核实
 - [The Proactive Agent Platform](https://x.com/ashpreetbedi/status/2131797572226351178) — 个人 agent 只能放大个人产能，公司里那些人人认同却总排不上的长尾工作需要一个属于公司的主动式 agent 平台：人只说一次目标，平台自己找活、提议任务，只在需要判断时找人。文章同时是 Agno 产品的介绍。（X 帖子 · 2026-12-13）
   - 收获：核心原语：持续性的 Goal 和它的信息来源，定时的 Routine 和实时的 Subscription，值得告诉人的 Finding 和由 agent 自己提议的 Task；Super Agent 当公司的 agent 总管：决定什么需要人关注、给任务配对的 agent 并跟进、还能自己设目标和建 Routine；人的角色从编排者变成做决策的人，公司里任何人都能做同样的决策；Agno 内部的运行细节是作者自己的说法，部分对话是设想场景
+- [什么时候值得让一个 Agent 常驻？](https://jolestar.com/why-complex-scenarios-grow-persistent-agents/) — 跨任务的身份、职责和状态有持续价值时，才值得维护一个长期运行的角色。用户只需一个入口，背后仍可按任务选择执行者。（博客 · 2026-12-12）
+  - 收获：分清会话结束后要保留的承诺，以及一次任务结束就能丢弃的工作记录。；试着重启执行进程，看它能否恢复未兑现的委托。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-12-persistent-agent-field-guide/
 - [Harness Engineering: How to Build AI Agents That Don't Fall Apart](https://x.com/0xwhrrari/status/2093685107534000560) — agent 反复出错时，问题往往不在模型，而在它周围的运行环境。作者把生产级 harness 拆成七件事，并给出一份上线前的检查清单。（X 帖子 · 2026-12-12）
   - 收获：七件事：把请求变成有完成标准的契约、给一张项目地图而不是整本手册、工具有清楚的失败状态和权限边界、状态写在对话之外、先加传感器再给自主权、权限在模型之外把关、留下 trace 并能就地恢复；重要规则写两遍：一遍是给 agent 看的说明，一遍是绕不过去的机械检查；重试由 harness 控制：有证据、有次数上限、有预算、有升级给人的出口；修的是一类失败而不是这一次输出，让每次失败都变成基础设施的改进
+- [主动发现机会以后，谁来决定能不能执行？](https://claude.com/resources/articles/claude-duet-waitlist-lifted) — 把发现需求和执行操作分成两步。助手可以从一封邮件看出要改约，但真正改日历之前，还要确认时间、对象和授权仍然有效。（博客 · 2026-12-11）
+  - 收获：把允许读取的范围与允许修改的范围分开。；在排队期间撤销授权，再观察尚未执行的任务会不会停下。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-11-claude-duet-permissions/
 - [Do Proactive Agents Need an LLM to Decide When to Act? (TGL)](https://arxiv.org/pdf/2605.30152) — 把"何时出手"交给一个很小的图模型触发器，LLM 只负责写出帮助内容。（论文 · 2026-12-10） [示例]
   - 收获：1.16M 参数的图触发器在必须触发 AUC 上胜过 LLM 触发器（0.738 对 0.668），延迟低 4 到 7 倍；靠生成任务文本来决定是否触发的 LLM，AUC 接近随机（0.49 到 0.51）；设计启示：让 LLM 远离热路径，前面放一个小门控模型
 - [The new set of problems for engineers to solve](https://x.com/katelyn_lesse/status/2114542280535318557) — Anthropic 平台负责人写给感到身份危机的工程师：想让成千上万个长期运行的智能体可靠地解决难题，工程师得先解决四类新问题。（X 帖子 · 2026-12-10）
@@ -157,10 +189,71 @@ Harness（19）、多智能体（15）、主动式智能体（13）、智能体�
   - 收获：一个智能体只做一件事，每次交接都是一条能读的消息，出错能找到是谁；交接顺序写一次放进房间说明，以后的失败都走同一条路；只有一个正确答案的修复让智能体自己做；会改变数字含义的决定（比如什么算一个用户）先问人；审查要能说不，专门检查人的决定有没有真的进到代码里
 - [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) — 框架里的各种结构是为了补某一代模型的短板，模型变强后反而成了拖累。更好的做法是给模型目标、理由、完成标准和真实的资源限制。（博客 · 2026-12-08）
   - 收获：作者的工单测试里，这些结构让每张工单多花 11% 到 89%，准确率却没有提升；token 预算设得太低时，每个班次最后 5 张工单的解决率从 100% 掉到 41%；测试规模小，基线准确率已超过 99%，结论要打折看
+- [先建工作坊，再建软件工厂](https://ai.engineer/talks/JNexz3Tbiu8-build-workshop-before-software-factory) — 软件生产变快之后，团队依然要决定什么值得长期维护。探索阶段保留反复试错的空间，找到稳定做法后再扩大自动化。（演讲 · 2026-12-07）
+  - 收获：挑出一类反复出现、输入和验收都清晰的任务试点。；记录交付后的返修和维护时间，避免只看代码产量。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-07-armin-workshop-before-factory/
+- [设计 Agent Harness 的六个决策](https://x.com/undefinedKi/status/2088611136027361368) — 让模型选下一步之前，先定义可用动作、失败恢复和完成证据。它们共同决定一个计划能否安全地执行到最后。（X 帖子 · 2026-12-07）
+  - 收获：给每次外部操作留一条可查回执。；在动作成功但响应丢失的位置重启任务，查看它从哪里继续。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-07-agent-harness-six-decisions/
 - [FreeHand：极简智能体框架](https://arxiv.org/abs/2612.02442) — 微软的极简智能体框架：一段约 200 字的提示词、一个 bash 工具、一份模型可以自己编辑的对话记录，再加一个成本计。（论文 · 2026-12-06）
   - 收获：在 11 组前沿模型设置里，比厂商自家框架准确率高 5.1 分，成本低 49%；换成较弱的模型结果反过来，厂商框架领先 5.1 到 6.7 分；准确率提升来自去掉预设流程和工具；成本下降来自让模型自己管理上下文
-- [软件工厂之争：AI 能不能「关灯」写软件？](https://claude.ai/artifact/GrfFGcXMB19nBRjwbtqfwT) — 汇总各方对「软件工厂」的讨论。结论：有人值守的轻量工厂可行，完全无人值守的「关灯工厂」还没被证明。（笔记 · 2026-11-20）
+- [Agent 为什么需要工单？](https://x.com/hwchase17/status/2129260263098679585) — 对话解释用户意图，工单固定交付范围，执行记录说明做过什么。接手者需要凭这些信息判断还差哪一步。（X 帖子 · 2026-12-05）
+  - 收获：让工单包含完成条件、负责人和证据链接。；把执行者换掉，检查新成员能否接手且不重复已完成的操作。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-05-harrison-agent-ticketing/
+- [哪些阶段应该让 Agent 分开想？](https://agent-sciences.org/blog/ams/) — 独立探索有助于保留不同路线，协作能让线索汇合，验收又需要减少前面讨论对判断的影响。不同阶段可以采用不同的沟通方式。（博客 · 2026-12-03）
+  - 收获：推迟交换结论，观察最初方案的差异。；对照盲评和能看到作者意见的评审，看看哪一种更能识别缺陷。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-03-agent-management-science-notes/
+- [一个 Agent 怎样演变成可恢复的编排系统？](https://x.com/susu698822/status/2127792615206846971) — 先沿一条任务轨迹追踪模型、工具和工作进度。只有在跨进程、跨时间或需要并行时，再引入持久化状态和明确的交接机制。（笔记 · 2026-12-02）
+  - 收获：换掉执行进程，检查待完成的动作能否恢复。；在任务中途修改要求，检查旧计划是否还会提交结果。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-02-anthropic-agent-orchestration-lab/
+- [两个 Harness 怎样交接同一项任务？](https://x.com/erwinwu000/status/2127418399672463751) — 跨运行环境协作时，两个执行者可能对进度、可用工具和完成条件有不同理解。交接应当明确输入版本、工作范围、产物和验收方式。（X 帖子 · 2026-12-01）
+  - 收获：在交接点保留可重放的操作记录。；让一名执行者延迟返回，检查过期结果能否被识别。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-01-erwin-orchestrator-notes/
+- [工作目录和运行沙箱各管什么？](https://x.com/heman10x/status/2127188624735457667) — 独立工作目录可以减少并行改动间的干扰。运行隔离还涉及进程、文件访问、网络和任务结束后的资源回收。（X 帖子 · 2026-12-01）
+  - 收获：按任务需要列出必须保留的资源。；记录任务退出后哪些状态应当继续存在，哪些需要清理。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-01-branchvm-sandbox-notes/
+- [Uber 软件工厂的成本花在哪里？](https://www.uber.com/us/en/blog/efficient-software-factory/) — 把上下文、缓存、模型调用和失败重试的成本对到同一次交付，才能看出哪些开销换来了可验收的结果。（博客 · 2026-11-30）
+  - 收获：把重复发送的长上下文和重复做的任务分开统计。；调整模型之后，重新计算每个合格结果的总成本。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-uber-software-factory-notes/
+- [协作真的有效，还是仅仅多试了几次？](https://huggingface.co/blog/training-swarms) — 一支小队比一个成员更容易找到答案，可能只是因为尝试次数更多。判断通信有没有价值，需要与同预算下相互独立的多次尝试比较。（博客 · 2026-11-30）
+  - 收获：固定模型、总预算和最终答案选择规则。；记录一条错误线索传给队友后，有多少成员跟着犯错。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-swarm-cooperation-notes/
+- [主动 Agent 什么时候值得打扰人？](https://www.youtube.com/watch?v=cjiIvQqN5eI) — 持续跟进一项任务不代表每次状态变化都要通知。先判断有没有需要用户立刻决定的事，再决定是立即提醒、稍后汇报还是保持安静。（演讲 · 2026-11-30）
+  - 收获：相同事件反复到达时只保留有变化的信息。；把错过重要事件和不必要打扰一起纳入评估。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-proactive-agent-engineering-notes/
+- [千个 Agent 怎样分工和验收？](https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/) — 大规模协作可以让成员自行选择分工，但任务边界、资源上限和最终验收仍要由运行系统维护。形式化证明任务提供了较强的外部判据。（博客 · 2026-11-30）
+  - 收获：把探索过程与最后通过检查的成果分开统计。；迁移到没有自动证明器的场景前，重新评估验收成本。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-fable-team-scaling-notes/
+- [软件工厂怎样走出「垃圾山」？](https://ai.engineer/code/2026/talks/steve-yegge) — 生成能力超过实际试玩和验收能力时，待检查的改动会迅速堆积。演讲里项目停滞的经验提醒团队，拥有更多待办并不能保证持续交付。（演讲 · 2026-11-27）
+  - 收获：先量一项改动从完成到被使用需要多久。；限制待验收的任务数量，观察返工是否下降。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-27-trash-mountain-notes/
+- [为特定工作流训练适配器，收益来自哪里？](https://huggingface.co/blog/harness-adapters-at-scale) — 把模型放进目标工具循环训练，可以研究它是否更理解接口约束和操作次序。目标环境里的收益能否保留到新环境，需要额外验证。（博客 · 2026-11-26）
+  - 收获：固定基础模型和工具，比较任务通过率与无效步骤数。；替换工具说明后再跑一次，检查适配器是否过度依赖固定格式。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-26-harness-adapter-reading/
+- [千个 Agent 一起工作，系统先堵在哪里？](https://huggingface.co/spaces/HuggingFaceSwarms/scaling-swarms) — 大规模实验值得追踪的是分工、重复劳动、等待和最终验收之间的关系。只看并发数容易错过真正限制吞吐的环节。（文章 · 2026-11-25）
+  - 收获：区分运行中的任务和真正产生新成果的任务。；逐级增加并发，观察协调成本和重复工作何时开始上升。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-25-swarm-field-notes/
+- [一周一百多个 PR，交付的哪一段加快了？](https://lethain.com/passing-100-prs-in-a-week/) — 把高 PR 数视为调查线索。改动粒度、评审等待、自动检查和部署方式都会影响合并数量，读案例时要沿着交付流程往下看。（博客 · 2026-11-25）
+  - 收获：同时比较需求到上线的总耗时、返工和每次改动的大小。；把同样的改动拆成更多 PR，检查指标会不会在没有实际收益时变好。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-25-pr-delivery-reading/
+- [从四张图看 2027 年的 Agent 平台](https://x.com/john_ssuh/status/2124336124172935336) — 沿着一个长任务阅读平台设计。执行环境承载动作，会话与收件箱聚合请求，监听机制等候变化，工作流负责在下一次事件到来时恢复。（X 帖子 · 2026-11-22）
+  - 收获：标出每一次跨进程交接所需的最少状态。；把作者对未来平台的设想与已实际验证的能力分开。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-22-agent-platform-2027-reading/
+- [软件工厂之争：AI 能不能「关灯」写软件？](https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-11-20-software-factory) — 汇总各方对「软件工厂」的讨论。结论：有人值守的轻量工厂可行，完全无人值守的「关灯工厂」还没被证明。（笔记 · 2026-11-20）
   - 收获：支持方：StrongDM 用隐藏场景做验证；OpenAI 按风险分道，CI 负载涨了约 10 倍；反对方：Dex Horthy 认为关灯工厂行不通；SlopCodeBench 发现 80% 的运行里代码质量在退化，智能体写的代码约冗长 2.2 倍
+- [把持续协作拆成可追踪的事件和任务](https://github.com/deepseek-ai/dsh-superagent-prototype/tree/6337fc823ce20251c8de8085948165c81aaa701e) — 阅读公开原型时，区分文章描述的长期愿景、仓库实现的事件处理循环和底层运行工具。逐条追踪事件怎样创建工作，能避免把设计设想当成现成功能。（代码库 · 2026-11-01）
+  - 收获：从同一个输入事件找到关联的任务和输出。；在执行中断后，检查哪些信息足以重建进度。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-01-miko-deepseek-superagent-field-guide/
+- [Agent 彼此连通之后，谁对交付负责？](https://reasonmachines.com/network) — 跨机器发现和消息传递能把不同开发助手连起来。一次消息成功送达之后，仍要确认谁接手了任务、依据哪个版本工作，以及如何反馈结果。（代码库 · 2026-10-18）
+  - 收获：区分送达、接收任务和完成验收三种状态。；让接收者在回复前离线，再检查恢复后的交接记录。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-10-18-reason-network-field-guide/
+- [Noam Brown 谈多智能体，哪些任务值得并行？](https://www.dwarkesh.com/p/noam-brown) — 强模型决定单个成员能解决什么，运行环境决定工作能否持续，协作方式影响信息如何汇合。并行可以缩短等待时间，也可能消耗更多推理资源。（播客 · 2026-09-21）
+  - 收获：让两个成员分别核实独立证据，再比较结论。两人复述同一个错误来源，票数再多也无助于验证。；比较单人和团队时，固定模型与总预算，同时记录完成时间、消耗和通过外部验收的比例。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-09-21-noam-brown-agents-zh/
+  - 节目视频：https://youtu.be/6AgOfiZOWiY
+- [修改一次标题，界面和服务器怎样重新一致？](https://github.com/wzhudev/reverse-linear-sync-engine) — 从一条任务标题的修改追踪本地更新、等待同步和远端确认。断网与并发编辑能让界面暂时显示不同版本，最终需要明确的合并规则。（代码库 · 2026-09-05）
+  - 收获：离线修改标题并刷新页面，验证本地待发送操作是否还在。；让另一位成员同时编辑，观察重新连接后如何确定最终状态。
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-09-05-linear-sync-engine-tutor/
 - [Tool search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool) — 工具很多时不必一开始全部放进上下文：把大部分工具标成延迟加载，模型用搜索找到需要的那几个，再按需展开。（博客 · 2026-02-20）
   - 收获：每个工具定义都占上下文，几百个工具会吃掉大量 token；一次加载太多工具，选工具的准确率会下降；支持正则和 BM25 两种搜索方式
 - [Code Mode: give agents an entire API in 1,000 tokens](https://blog.cloudflare.com/code-mode-mcp/) — Cloudflare 把整个 API 做成一个 MCP 服务器，只开放搜索和执行两个工具：模型对着类型化的 SDK 写代码，在沙箱里运行，而不是每个接口一个工具。和工具搜索是互补的两种扩展方式。（博客 · 2026-02-20）

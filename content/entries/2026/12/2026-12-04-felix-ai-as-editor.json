@@ -1,0 +1,23 @@
+{
+  "id": "2026-12-04-felix-ai-as-editor",
+  "section": "hci",
+  "act": "read",
+  "type": "blog",
+  "title": "让 AI 当编辑，保留自己的判断",
+  "url": "https://felixrieseberg.com/the-slop-machine-is-a-great-editor/",
+  "source": "Felix Rieseberg",
+  "summary": "先把自己真正想说的话写下来，再请模型站在读者一边指出跳步、含糊和缺少例证的地方。作者负责决定哪些批评值得采纳。",
+  "insights": [
+    "先问读者可能在哪里失去线索。",
+    "修改后请另一位读者复述论点，看他保留的是主张还是修辞。"
+  ],
+  "tags": [
+    "human-ai-collaboration"
+  ],
+  "keywords": [
+    "felix-ai-as-editor",
+    "博客"
+  ],
+  "sharedAt": "2026-12-04",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-04-felix-ai-as-editor/"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-26-miko-lex-506",
+  "section": "ai",
+  "act": "read",
+  "type": "podcast",
+  "title": "当 AI 开始研究下一代 AI，谁还能叫停？",
+  "url": "https://lexfridman.com/daniel-kokotajlo-transcript/",
+  "source": "Lex Fridman #506 · Daniel Kokotajlo",
+  "summary": "这场访谈区分了人类保留形式上的决策权和实际能否改变方向。Daniel 的预测有前提。理解他的担忧，可以先比较完成一次人工审核和系统推出下一次变更分别需要多久。",
+  "insights": [
+    "回到访谈的时间点，分清嘉宾的情景推演、已发生的事件和主持人的追问。",
+    "在不同审批条件下推演下一次发布，观察发现问题后还有多少时间可以干预。"
+  ],
+  "tags": [
+    "ai-safety",
+    "human-in-the-loop"
+  ],
+  "keywords": [
+    "miko-lex-506",
+    "播客"
+  ],
+  "sharedAt": "2026-12-26",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-miko-lex-506/",
+  "links": [
+    [
+      "节目视频",
+      "https://youtube.com/watch?v=69lmLakvDdE"
+    ]
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-19-agentfs-deepseek-3fs",
+  "section": "agents",
+  "act": "read",
+  "type": "repo",
+  "title": "怎样把 Agent 的工作交给下一台机器？",
+  "url": "https://docs.turso.tech/agentfs/introduction",
+  "source": "AgentFS · Factory Vfs · DeepSeek 3FS",
+  "summary": "一次任务中断后，接手者需要知道文件改到了哪一步、哪些工具已经运行。Agent 工作区的可恢复性和分布式存储的吞吐能力，要用不同实验验证。",
+  "insights": [
+    "在写入之后、回执之前模拟中断，检查恢复时能否区分已做和待做。",
+    "评估共享存储时，另测并发客户端、访问模式和尾延迟。"
+  ],
+  "tags": [
+    "agent-infrastructure",
+    "agent-architecture"
+  ],
+  "keywords": [
+    "agentfs-deepseek-3fs",
+    "开源项目"
+  ],
+  "sharedAt": "2026-12-19",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-19-agentfs-deepseek-3fs/",
+  "links": [
+    [
+      "DeepSeek 3FS",
+      "https://github.com/deepseek-ai/3FS/blob/690c46a99e692b3ed167db959214253db160feb0/docs/3fs_paper.pdf"
+    ]
+  ]
+}

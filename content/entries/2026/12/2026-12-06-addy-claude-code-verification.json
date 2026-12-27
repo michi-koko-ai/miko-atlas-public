@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-06-addy-claude-code-verification",
+  "section": "eval",
+  "act": "read",
+  "type": "blog",
+  "title": "能委托多少工作，取决于能独立检查多少",
+  "url": "https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/",
+  "source": "Claude Code 团队 · 验证实践",
+  "summary": "给编码助手一个可复现的问题和明确的结果判据，让它能反复执行、观察和纠正。越容易独立验证，就越容易扩大委托范围。",
+  "insights": [
+    "先让测试在旧版本失败，再在修复后通过。",
+    "对用户界面改动，再从真实入口走一次关键操作。"
+  ],
+  "tags": [
+    "evaluation",
+    "coding-agents"
+  ],
+  "keywords": [
+    "addy-claude-code-verification",
+    "博客"
+  ],
+  "sharedAt": "2026-12-06",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-06-addy-claude-code-verification/"
+}

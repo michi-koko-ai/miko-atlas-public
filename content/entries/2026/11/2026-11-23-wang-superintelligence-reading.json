@@ -1,0 +1,24 @@
+{
+  "id": "2026-11-23-wang-superintelligence-reading",
+  "section": "ai",
+  "act": "read",
+  "type": "x",
+  "title": "一道数学题的突破能说明多少科研能力？",
+  "url": "https://x.com/alexandr_wang/status/2124636606959345776",
+  "source": "Alexandr Wang",
+  "summary": "解出难题是重要证据。从这一点推到系统能独立承担完整科研，还需要分别检查选题、构造思路、验证及推广的能力。",
+  "insights": [
+    "明确问题和证明目标由谁提出。",
+    "把形式化检查器确认的部分与仍依赖人工判断的部分分开。"
+  ],
+  "tags": [
+    "llm",
+    "evaluation"
+  ],
+  "keywords": [
+    "wang-superintelligence-reading",
+    "长帖"
+  ],
+  "sharedAt": "2026-11-23",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-23-wang-superintelligence-reading/"
+}

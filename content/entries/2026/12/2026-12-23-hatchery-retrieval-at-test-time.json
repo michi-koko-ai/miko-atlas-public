@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-23-hatchery-retrieval-at-test-time",
+  "section": "memory",
+  "act": "read",
+  "type": "blog",
+  "title": "记忆系统能否在遇到问题时再决定怎么查？",
+  "url": "https://hatchery.build/blog/generating-retrieval-algorithms-at-test-time",
+  "source": "Hatchery · Generating Retrieval Algorithms at Test Time",
+  "summary": "一条跨项目约定可能只在旧评审的结尾出现。先把每场对话压成摘要会丢失线索。保留有出处的事件，让检索在具体任务到来时再选择查询方式，提供了另一种取舍。",
+  "insights": [
+    "查到相似文本之后，还要回读上下文，确认约定的适用范围和有效期。",
+    "把固定检索与按任务生成查询放在同一批问题上，记录召回、误用、延迟和总成本。"
+  ],
+  "tags": [
+    "agent-memory",
+    "context-engineering"
+  ],
+  "keywords": [
+    "hatchery-retrieval-at-test-time",
+    "博客"
+  ],
+  "sharedAt": "2026-12-23",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-23-hatchery-retrieval-at-test-time/",
+  "links": [
+    [
+      "上篇",
+      "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory"
+    ]
+  ]
+}

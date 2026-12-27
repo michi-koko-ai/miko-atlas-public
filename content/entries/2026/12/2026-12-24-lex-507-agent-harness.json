@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-24-lex-507-agent-harness",
+  "section": "agents",
+  "act": "read",
+  "type": "podcast",
+  "title": "当写代码不再是瓶颈，谁来验证交付？",
+  "url": "https://lexfridman.com/boris-cherny-katelyn-lesse-transcript/",
+  "source": "Lex Fridman #507 · Boris Cherny 与 Katelyn Lesse",
+  "summary": "访谈把写代码和交付软件拆开。模型能接手大量实现工作，团队仍要确定谁能批准写入、哪些测试能证明改动有效，以及怎样处理没有收到回执的提交。",
+  "insights": [
+    "把一次“按钮改红”的指令当成长期偏好，下一次设计就会出错。记忆首先要判断指令的适用范围。",
+    "让两次重试使用同一个操作编号，检查最终记录数和回执，再故意移除保护，看同一组测试是否能抓到错误。"
+  ],
+  "tags": [
+    "coding-agents",
+    "agent-harness"
+  ],
+  "keywords": [
+    "lex-507-agent-harness",
+    "播客"
+  ],
+  "sharedAt": "2026-12-24",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-24-lex-507-agent-harness/",
+  "links": [
+    [
+      "节目视频",
+      "https://www.youtube.com/watch?v=Ghu6Od2nCuA"
+    ]
+  ]
+}

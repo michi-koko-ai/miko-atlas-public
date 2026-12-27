@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 624" role="img" aria-labelledby="heading"><title id="heading">Lex 507：从写代码到验证交付</title>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#5c7d79"/></marker></defs>
+<rect width="1200" height="624" rx="24" fill="#fbf7eb"/>
+<g fill="#253e49" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif"><text x="46" y="47" font-size="17" letter-spacing="3">MIKO NOTES  /  EPISODE 507</text><text x="46" y="115" font-weight="700" font-size="45">模型写代码，谁保证结果能交付？</text><text x="48" y="153" font-size="22">更少手写提示，不等于更少权限边界与验收证据。</text>
+<rect x="48" y="210" width="230" height="129" rx="16" fill="#f1dfd9"/><rect x="329" y="210" width="242" height="129" rx="16" fill="#dceaf1"/><rect x="620" y="210" width="236" height="129" rx="16" fill="#d7eadf"/><rect x="904" y="210" width="245" height="129" rx="16" fill="#efe4b9"/>
+<path d="M282 276 h38 M575 276 h36 M861 276 h34" fill="none" stroke="#5c7d79" stroke-width="3" marker-end="url(#a)"/>
+<g font-weight="700" font-size="25"><text x="66" y="251">01  定义目标</text><text x="347" y="251">02  模型做计划</text><text x="638" y="251">03  执行 / 并行</text><text x="922" y="251">04  检查与提交</text></g>
+<g font-size="19"><text x="66" y="287">谁能发布？</text><text x="66" y="314">验收以什么为准？</text><text x="347" y="287">简单任务：一个即可</text><text x="347" y="314">复杂任务：先判断可拆性</text><text x="638" y="287">工具执行真实动作</text><text x="638" y="314">独立任务才分派</text><text x="922" y="287">拒绝不满足约束的提交</text><text x="922" y="314">保留可查验的回执</text></g>
+<path d="M1025 340 v39 H739 v-30" stroke="#5c7d79" stroke-width="3" fill="none" marker-end="url(#a)"/><text x="750" y="407" font-size="17">验证失败：带证据回去修，不盲目重跑</text>
+<rect x="48" y="447" width="542" height="109" rx="15" fill="#e7eeeb"/><rect x="607" y="447" width="543" height="109" rx="15" fill="#e9eef4"/><g font-size="23" font-weight="700"><text x="67" y="487">记忆：存储方式可以简单</text><text x="626" y="487">验证：成功回答不是成功执行</text></g><g font-size="18"><text x="67" y="522">“这个按钮改红”不是“所有按钮都要红”。</text><text x="626" y="522">已提交但回执丢失 → 重试应返回同一份回执。</text></g>
+<text x="48" y="595" font-size="16">访谈精读 · 原创图解（非 Anthropic 内部架构） · 公共原片 Ghu6Od2nCuA</text></g></svg>

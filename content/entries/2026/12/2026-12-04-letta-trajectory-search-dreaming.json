@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-04-letta-trajectory-search-dreaming",
+  "section": "memory",
+  "act": "read",
+  "type": "blog",
+  "title": "Agent 只搜旧轨迹够吗？",
+  "url": "https://www.letta.com/blog/is-search-all-you-need/",
+  "source": "Letta",
+  "summary": "搜索可以找回原始证据，后台提炼则可能把多次经历变成下次能直接使用的方法。两者引入的成本和错误不同。",
+  "insights": [
+    "对比只查轨迹、预先提炼和混合方案。",
+    "加入规则刚被纠正的案例，记录旧结论被误用的次数。"
+  ],
+  "tags": [
+    "agent-memory",
+    "context-engineering"
+  ],
+  "keywords": [
+    "letta-trajectory-search-dreaming",
+    "博客"
+  ],
+  "sharedAt": "2026-12-04",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-04-letta-trajectory-search-dreaming/"
+}

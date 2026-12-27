@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-01-branchvm-sandbox-notes",
+  "section": "agents",
+  "act": "read",
+  "type": "x",
+  "title": "工作目录和运行沙箱各管什么？",
+  "url": "https://x.com/heman10x/status/2127188624735457667",
+  "source": "Hemant · BranchVM",
+  "summary": "独立工作目录可以减少并行改动间的干扰。运行隔离还涉及进程、文件访问、网络和任务结束后的资源回收。",
+  "insights": [
+    "按任务需要列出必须保留的资源。",
+    "记录任务退出后哪些状态应当继续存在，哪些需要清理。"
+  ],
+  "tags": [
+    "agent-infrastructure",
+    "security"
+  ],
+  "keywords": [
+    "branchvm-sandbox-notes",
+    "长帖"
+  ],
+  "sharedAt": "2026-12-01",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-01-branchvm-sandbox-notes/"
+}

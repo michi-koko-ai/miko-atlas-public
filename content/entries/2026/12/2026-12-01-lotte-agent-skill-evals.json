@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-01-lotte-agent-skill-evals",
+  "section": "eval",
+  "act": "read",
+  "type": "blog",
+  "title": "如何判断一项 Agent Skill 有没有用？",
+  "url": "https://langfuse.com/blog/2026-12-01-how-to-evaluate-an-agent-skill",
+  "source": "Lotte Verheyden · Langfuse",
+  "summary": "先检查应该调用的任务有没有用上这项技能，再看调用之后是否改善了结果。过度触发也要单独统计。",
+  "insights": [
+    "准备应该触发、容易误触和明确无关的三组请求。",
+    "固定模型、工具和任务集，比较有无技能时的通过率与成本。"
+  ],
+  "tags": [
+    "evaluation",
+    "agent-harness"
+  ],
+  "keywords": [
+    "lotte-agent-skill-evals",
+    "博客"
+  ],
+  "sharedAt": "2026-12-01",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-01-lotte-agent-skill-evals/"
+}

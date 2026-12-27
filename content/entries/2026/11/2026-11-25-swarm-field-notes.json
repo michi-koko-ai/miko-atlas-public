@@ -1,0 +1,24 @@
+{
+  "id": "2026-11-25-swarm-field-notes",
+  "section": "agents",
+  "act": "read",
+  "type": "essay",
+  "title": "千个 Agent 一起工作，系统先堵在哪里？",
+  "url": "https://huggingface.co/spaces/HuggingFaceSwarms/scaling-swarms",
+  "source": "Hugging Face · PyBot",
+  "summary": "大规模实验值得追踪的是分工、重复劳动、等待和最终验收之间的关系。只看并发数容易错过真正限制吞吐的环节。",
+  "insights": [
+    "区分运行中的任务和真正产生新成果的任务。",
+    "逐级增加并发，观察协调成本和重复工作何时开始上升。"
+  ],
+  "tags": [
+    "multi-agent",
+    "observability"
+  ],
+  "keywords": [
+    "swarm-field-notes",
+    "文章"
+  ],
+  "sharedAt": "2026-11-25",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-25-swarm-field-notes/"
+}

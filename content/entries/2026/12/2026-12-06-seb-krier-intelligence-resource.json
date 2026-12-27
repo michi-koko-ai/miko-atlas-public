@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-06-seb-krier-intelligence-resource",
+  "section": "ai",
+  "act": "read",
+  "type": "paper",
+  "title": "把智能视作资源，谁来决定目标？",
+  "url": "https://arxiv.org/html/2612.04545v1",
+  "source": "Sébastien Krier",
+  "summary": "把能力、目标和行动权拆开分析。同一个模型交给不同机构使用，决策结果还会受到资源、约束和否决权的影响。",
+  "insights": [
+    "分别写下谁提出目标、谁批准执行、谁能制止错误。",
+    "让参与者的利益发生冲突，再检验治理安排。"
+  ],
+  "tags": [
+    "ai-safety",
+    "human-in-the-loop"
+  ],
+  "keywords": [
+    "seb-krier-intelligence-resource",
+    "论文"
+  ],
+  "sharedAt": "2026-12-06",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-06-seb-krier-intelligence-resource/"
+}

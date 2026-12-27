@@ -1,0 +1,24 @@
+{
+  "id": "2026-11-30-uber-skill-evals-notes",
+  "section": "eval",
+  "act": "read",
+  "type": "blog",
+  "title": "Uber 怎样评估高频调用的 Agent Skill？",
+  "url": "https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/",
+  "source": "Uber Engineering",
+  "summary": "调用次数说明使用规模，无法直接说明技能改善了多少结果。把技能版本、调用轨迹和验收结果关联起来，才有依据决定更新或退役。",
+  "insights": [
+    "优先抽样高频失败和新版出现退步的任务。",
+    "跟踪同一任务在不同版本中的执行差异，保留可复现的例子。"
+  ],
+  "tags": [
+    "evaluation",
+    "observability"
+  ],
+  "keywords": [
+    "uber-skill-evals-notes",
+    "博客"
+  ],
+  "sharedAt": "2026-11-30",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-uber-skill-evals-notes/"
+}

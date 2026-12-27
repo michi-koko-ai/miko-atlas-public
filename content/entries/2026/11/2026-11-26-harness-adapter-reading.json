@@ -1,0 +1,24 @@
+{
+  "id": "2026-11-26-harness-adapter-reading",
+  "section": "agents",
+  "act": "read",
+  "type": "blog",
+  "title": "为特定工作流训练适配器，收益来自哪里？",
+  "url": "https://huggingface.co/blog/harness-adapters-at-scale",
+  "source": "Hugging Face · Harness Adapters",
+  "summary": "把模型放进目标工具循环训练，可以研究它是否更理解接口约束和操作次序。目标环境里的收益能否保留到新环境，需要额外验证。",
+  "insights": [
+    "固定基础模型和工具，比较任务通过率与无效步骤数。",
+    "替换工具说明后再跑一次，检查适配器是否过度依赖固定格式。"
+  ],
+  "tags": [
+    "agent-harness",
+    "llm"
+  ],
+  "keywords": [
+    "harness-adapter-reading",
+    "博客"
+  ],
+  "sharedAt": "2026-11-26",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-26-harness-adapter-reading/"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-08-lauren-tan-seven-layers",
+  "section": "eval",
+  "act": "read",
+  "type": "x",
+  "title": "软件工厂里的七层验证",
+  "url": "https://x.com/poteto/status/2130046873268334977",
+  "source": "Lauren Tan",
+  "summary": "把重复判断拆成能由代码裁决的条件和仍需评估的判断。前者写进测试或工具，后者留一组反例持续观察。",
+  "insights": [
+    "为容易被忽略的一条规则保留最小失败样例。",
+    "改动提示或技能后检查旧问题是否复发，同时统计误拦的正确结果。"
+  ],
+  "tags": [
+    "evaluation",
+    "coding-agents"
+  ],
+  "keywords": [
+    "lauren-tan-seven-layers",
+    "长帖"
+  ],
+  "sharedAt": "2026-12-08",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-08-lauren-tan-seven-layers/"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "2026-11-30-dimson-engineering-notes",
+  "section": "hci",
+  "act": "read",
+  "type": "podcast",
+  "title": "从 Instagram 到 Sora，怎样把原型做成产品？",
+  "url": "https://www.developing.dev/p/e077-thomas-dimson",
+  "source": "Developing Dev · 077 · Thomas Dimson",
+  "summary": "技术原型最容易展示新奇的一刻，产品还要回答用户为何愿意回来。读这场访谈时，可以分别观察创意、迭代速度和真实使用行为。",
+  "insights": [
+    "为原型提出一个能被用户行为推翻的假设。",
+    "把第一次试用与一周后主动回访分开衡量。"
+  ],
+  "tags": [
+    "ai-products"
+  ],
+  "keywords": [
+    "dimson-engineering-notes",
+    "播客"
+  ],
+  "sharedAt": "2026-11-30",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-dimson-engineering-notes/",
+  "links": [
+    [
+      "节目视频",
+      "https://www.youtube.com/watch?v=zpWpkD8PCSs"
+    ]
+  ]
+}

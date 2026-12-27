@@ -1,0 +1,24 @@
+{
+  "id": "2026-10-18-reason-network-field-guide",
+  "section": "agents",
+  "act": "read",
+  "type": "repo",
+  "title": "Agent 彼此连通之后，谁对交付负责？",
+  "url": "https://reasonmachines.com/network",
+  "source": "Reason Machines · Reason Network",
+  "summary": "跨机器发现和消息传递能把不同开发助手连起来。一次消息成功送达之后，仍要确认谁接手了任务、依据哪个版本工作，以及如何反馈结果。",
+  "insights": [
+    "区分送达、接收任务和完成验收三种状态。",
+    "让接收者在回复前离线，再检查恢复后的交接记录。"
+  ],
+  "tags": [
+    "multi-agent",
+    "orchestration"
+  ],
+  "keywords": [
+    "reason-network-field-guide",
+    "开源项目"
+  ],
+  "sharedAt": "2026-10-18",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-10-18-reason-network-field-guide/"
+}

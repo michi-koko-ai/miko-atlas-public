@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-13-inference-advantage-half-life",
+  "section": "inference",
+  "act": "read",
+  "type": "x",
+  "title": "推理性能的领先优势能维持多久？",
+  "url": "https://x.com/gao_wenyao/status/2132020084352663977",
+  "source": "Wenyao Gao",
+  "summary": "优化一个内核节省的时间，只有落在真实请求的关键路径上才会被用户感知。还要估算这项改动能在下一轮模型更新前服务多少请求。",
+  "insights": [
+    "用相同输入长度、并发和延迟目标做比较。",
+    "把单次节省乘以受益请求量，再与工程、维护和重新适配的开销比较。"
+  ],
+  "tags": [
+    "inference",
+    "cost"
+  ],
+  "keywords": [
+    "inference-advantage-half-life",
+    "长帖"
+  ],
+  "sharedAt": "2026-12-13",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-13-inference-advantage-half-life/"
+}

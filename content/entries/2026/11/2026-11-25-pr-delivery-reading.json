@@ -1,0 +1,24 @@
+{
+  "id": "2026-11-25-pr-delivery-reading",
+  "section": "agents",
+  "act": "read",
+  "type": "blog",
+  "title": "一周一百多个 PR，交付的哪一段加快了？",
+  "url": "https://lethain.com/passing-100-prs-in-a-week/",
+  "source": "Will Larson · Imprint",
+  "summary": "把高 PR 数视为调查线索。改动粒度、评审等待、自动检查和部署方式都会影响合并数量，读案例时要沿着交付流程往下看。",
+  "insights": [
+    "同时比较需求到上线的总耗时、返工和每次改动的大小。",
+    "把同样的改动拆成更多 PR，检查指标会不会在没有实际收益时变好。"
+  ],
+  "tags": [
+    "code-review",
+    "coding-agents"
+  ],
+  "keywords": [
+    "pr-delivery-reading",
+    "博客"
+  ],
+  "sharedAt": "2026-11-25",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-25-pr-delivery-reading/"
+}

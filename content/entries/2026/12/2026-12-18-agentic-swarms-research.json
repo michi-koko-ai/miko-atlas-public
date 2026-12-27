@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-18-agentic-swarms-research",
+  "section": "agents",
+  "act": "read",
+  "type": "note",
+  "title": "智能体群怎样分工，又怎样从停顿中恢复？",
+  "url": "https://arxiv.org/html/2609.21032v1",
+  "source": "Miko Research · Agentic Swarms",
+  "summary": "把协作拓扑、成员可见的信息和进度保存方式分别作为实验变量。多一个参与者，可能意味着多一条探索路径，也可能使协调开销增加。",
+  "insights": [
+    "让一个成员在交接之前暂停，检查其他成员能否接手。",
+    "在相同资源预算下比较消息量、重复尝试和最终完成率。"
+  ],
+  "tags": [
+    "multi-agent",
+    "orchestration"
+  ],
+  "keywords": [
+    "agentic-swarms-research",
+    "研究笔记"
+  ],
+  "sharedAt": "2026-12-18",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-18-agentic-swarms-research/"
+}

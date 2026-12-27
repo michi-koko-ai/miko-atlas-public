@@ -1,0 +1,24 @@
+{
+  "id": "2026-11-30-swarm-cooperation-notes",
+  "section": "agents",
+  "act": "read",
+  "type": "blog",
+  "title": "协作真的有效，还是仅仅多试了几次？",
+  "url": "https://huggingface.co/blog/training-swarms",
+  "source": "Hugging Face · Training Swarms",
+  "summary": "一支小队比一个成员更容易找到答案，可能只是因为尝试次数更多。判断通信有没有价值，需要与同预算下相互独立的多次尝试比较。",
+  "insights": [
+    "固定模型、总预算和最终答案选择规则。",
+    "记录一条错误线索传给队友后，有多少成员跟着犯错。"
+  ],
+  "tags": [
+    "multi-agent",
+    "evaluation"
+  ],
+  "keywords": [
+    "swarm-cooperation-notes",
+    "博客"
+  ],
+  "sharedAt": "2026-11-30",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-swarm-cooperation-notes/"
+}

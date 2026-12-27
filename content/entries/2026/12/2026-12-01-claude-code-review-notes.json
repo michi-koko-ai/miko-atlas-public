@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-01-claude-code-review-notes",
+  "section": "eval",
+  "act": "read",
+  "type": "x",
+  "title": "Claude Code 的评审里，哪些判断留给人？",
+  "url": "https://x.com/addyosmani/status/2114604912520921136",
+  "source": "Addy Osmani",
+  "summary": "机器适合反复执行已写清楚的规则。产品取舍、长期维护和需求是否成立，仍需有人结合上下文判断。",
+  "insights": [
+    "把反馈按可自动检查、需要上下文和需要决策分类。",
+    "比较自动评审节省的时间与处理误报花掉的时间。"
+  ],
+  "tags": [
+    "code-review",
+    "coding-agents"
+  ],
+  "keywords": [
+    "claude-code-review-notes",
+    "长帖"
+  ],
+  "sharedAt": "2026-12-01",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-01-claude-code-review-notes/"
+}

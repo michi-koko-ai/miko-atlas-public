@@ -1,0 +1,24 @@
+{
+  "id": "2026-11-01-miko-deepseek-superagent-field-guide",
+  "section": "agents",
+  "act": "read",
+  "type": "repo",
+  "title": "把持续协作拆成可追踪的事件和任务",
+  "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/tree/6337fc823ce20251c8de8085948165c81aaa701e",
+  "source": "DeepSeek · Super-agent 原型",
+  "summary": "阅读公开原型时，区分文章描述的长期愿景、仓库实现的事件处理循环和底层运行工具。逐条追踪事件怎样创建工作，能避免把设计设想当成现成功能。",
+  "insights": [
+    "从同一个输入事件找到关联的任务和输出。",
+    "在执行中断后，检查哪些信息足以重建进度。"
+  ],
+  "tags": [
+    "agent-architecture",
+    "agent-harness"
+  ],
+  "keywords": [
+    "miko-deepseek-superagent-field-guide",
+    "开源项目"
+  ],
+  "sharedAt": "2026-11-01",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-01-miko-deepseek-superagent-field-guide/"
+}

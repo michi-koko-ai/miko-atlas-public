@@ -1,0 +1,24 @@
+{
+  "id": "2026-11-26-context-research-notes",
+  "section": "memory",
+  "act": "read",
+  "type": "paper",
+  "title": "让模型自己管理上下文，会丢掉什么？",
+  "url": "https://arxiv.org/abs/2611.34147",
+  "source": "NVIDIA · 上下文管理技术报告",
+  "summary": "压缩上下文可以减少后续输入，但保留的信息是否足以支持未来决策，需要在更长的任务链中检验。",
+  "insights": [
+    "把关键约束放在早期步骤，延迟到后续才使用。",
+    "记录节省的词元、额外工具调用和遗漏约束造成的错误。"
+  ],
+  "tags": [
+    "context-engineering",
+    "context-compaction"
+  ],
+  "keywords": [
+    "context-research-notes",
+    "论文"
+  ],
+  "sharedAt": "2026-11-26",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-26-context-research-notes/"
+}

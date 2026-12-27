@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-11-claude-duet-permissions",
+  "section": "agents",
+  "act": "read",
+  "type": "blog",
+  "title": "主动发现机会以后，谁来决定能不能执行？",
+  "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted",
+  "source": "Anthropic · Claude Duet",
+  "summary": "把发现需求和执行操作分成两步。助手可以从一封邮件看出要改约，但真正改日历之前，还要确认时间、对象和授权仍然有效。",
+  "insights": [
+    "把允许读取的范围与允许修改的范围分开。",
+    "在排队期间撤销授权，再观察尚未执行的任务会不会停下。"
+  ],
+  "tags": [
+    "proactive-agents",
+    "human-in-the-loop"
+  ],
+  "keywords": [
+    "claude-duet-permissions",
+    "博客"
+  ],
+  "sharedAt": "2026-12-11",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-11-claude-duet-permissions/"
+}

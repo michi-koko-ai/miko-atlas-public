@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-22-attention-3blue1brown",
+  "section": "inference",
+  "act": "read",
+  "type": "video",
+  "title": "从一句提问读懂注意力机制",
+  "url": "https://www.youtube.com/watch?v=eMlx5fFNoYc",
+  "source": "3Blue1Brown · Attention",
+  "summary": "用一句有关 Koko 的提问跟踪一次注意力计算。当前位置用 Query 和各位置的 Key 计算匹配分数，归一化的权重决定每个 Value 如何参与输出。",
+  "insights": [
+    "多个头可以在同一层使用不同的投影，让同一位置从不同角度汇集上下文。",
+    "改变句子里的词序，再观察位置和因果遮罩怎样限制可见的上下文。"
+  ],
+  "tags": [
+    "attention",
+    "llm"
+  ],
+  "keywords": [
+    "attention-3blue1brown",
+    "视频"
+  ],
+  "sharedAt": "2026-12-22",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-22-attention-3blue1brown/"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "2026-09-21-noam-brown-agents-zh",
+  "section": "agents",
+  "act": "read",
+  "type": "podcast",
+  "title": "Noam Brown 谈多智能体，哪些任务值得并行？",
+  "url": "https://www.dwarkesh.com/p/noam-brown",
+  "source": "Dwarkesh Patel × Noam Brown",
+  "summary": "强模型决定单个成员能解决什么，运行环境决定工作能否持续，协作方式影响信息如何汇合。并行可以缩短等待时间，也可能消耗更多推理资源。",
+  "insights": [
+    "让两个成员分别核实独立证据，再比较结论。两人复述同一个错误来源，票数再多也无助于验证。",
+    "比较单人和团队时，固定模型与总预算，同时记录完成时间、消耗和通过外部验收的比例。"
+  ],
+  "tags": [
+    "multi-agent",
+    "agent-harness"
+  ],
+  "keywords": [
+    "noam-brown-agents-zh",
+    "播客"
+  ],
+  "sharedAt": "2026-09-21",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-09-21-noam-brown-agents-zh/",
+  "links": [
+    [
+      "节目视频",
+      "https://youtu.be/6AgOfiZOWiY"
+    ]
+  ]
+}

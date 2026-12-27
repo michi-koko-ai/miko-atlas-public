@@ -1,0 +1,24 @@
+{
+  "id": "2026-11-30-proactive-agent-engineering-notes",
+  "section": "agents",
+  "act": "read",
+  "type": "talk",
+  "title": "主动 Agent 什么时候值得打扰人？",
+  "url": "https://www.youtube.com/watch?v=cjiIvQqN5eI",
+  "source": "AI Engineer · Sydney Runkle",
+  "summary": "持续跟进一项任务不代表每次状态变化都要通知。先判断有没有需要用户立刻决定的事，再决定是立即提醒、稍后汇报还是保持安静。",
+  "insights": [
+    "相同事件反复到达时只保留有变化的信息。",
+    "把错过重要事件和不必要打扰一起纳入评估。"
+  ],
+  "tags": [
+    "proactive-agents",
+    "human-in-the-loop"
+  ],
+  "keywords": [
+    "proactive-agent-engineering-notes",
+    "演讲"
+  ],
+  "sharedAt": "2026-11-30",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-proactive-agent-engineering-notes/"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "2026-11-25-dario-ai-governance",
+  "section": "ai",
+  "act": "read",
+  "type": "x",
+  "title": "任务自动化之后，哪些权力还在人手中？",
+  "url": "https://x.com/darioamodei/status/2125656399392690605",
+  "source": "Dario Amodei",
+  "summary": "把代办具体任务和制定共同规则分开讨论。系统可以执行既定安排，但谁有权选择目标、改变规则和处理争议，是另一个问题。",
+  "insights": [
+    "列出被委托的动作与仍需人作出的决定。",
+    "从受到影响的一方出发，检查是否存在可用的复核渠道。"
+  ],
+  "tags": [
+    "ai-safety",
+    "human-in-the-loop"
+  ],
+  "keywords": [
+    "dario-ai-governance",
+    "长帖"
+  ],
+  "sharedAt": "2026-11-25",
+  "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-25-dario-ai-governance/"
+}
