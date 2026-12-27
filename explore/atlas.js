@@ -42,7 +42,14 @@
     window.Atlas={...data,related,href,open:e=>location.assign(href(e)),kind,section,label,why,shared,escape,match,journeys,back,from,modes};
     document.dispatchEvent(new Event('atlas:ready'));
   }
-  fetch(new URL('../dist/entries.json',base)).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(start).catch(()=>{
+  // Cached catalogue data may arrive before the other deferred scripts run.
+  // Wait for their listeners as well as the data before announcing readiness.
+  const viewsReady = new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}));
+  const catalogue = fetch(new URL('../dist/entries.json',base)).then(r=>{
+    if(!r.ok)throw new Error(r.status);
+    return r.json();
+  });
+  Promise.all([catalogue,viewsReady]).then(([data])=>start(data)).catch(()=>{
     const p=document.createElement("p");p.style="position:fixed;inset:15% 8% auto;background:#fffbe9;color:#193051;z-index:999;padding:24px;border-radius:12px";
     p.innerHTML='目录加载中断了。 <a href="">重新加载</a>　<a href="../dist/index.html">打开完整目录 →</a>';document.body.prepend(p);
   });
