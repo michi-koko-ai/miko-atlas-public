@@ -4,7 +4,7 @@
   "act": "note",
   "type": "note",
   "title": "多智能体 vs 单 Agent：评论、业界观点与研究趋势",
-  "url": "https://claude.ai/artifact/9ZYSTfpZKpKrkkSewEJpjN",
+  "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-14-mas-vs-single-agent-research/",
   "source": "研究整理 · 接 Erwin 那篇",
   "topic": "多智能体架构",
   "summary": "接着 Erwin 那篇，把 X 评论、各家业界观点和 2025 到 2026 年的论文放在一起看：共识是默认用单 agent，只在可并行的读多写少任务、上下文或权限隔离、异构模型互补时才拆。",

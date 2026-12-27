@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1636">
+<title>星图观测台 · Miko 精读</title>
+<link rel="preload" href="assets/sky.webp" as="image">
+<link rel="stylesheet" href="stars.css">
+<script defer src="atlas.js?v=3"></script>
+<script defer src="stars.js"></script>
+<link rel="stylesheet" data-theme-switcher href="themes.css">
+</head>
+<body>
+<main>
+<section class="observatory">
+<header>
+<a href="./" class="back">← 五种导览</a>
+<span class="wordmark">MIKO <i>✦</i> ATLAS</span>
+<form role="search" onsubmit="return false">
+<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg><input id="query" type="search" placeholder="搜索标题、作者、主题" aria-label="搜索标题、作者、关键词"></label>
+<select id="format" aria-label="内容形式"><option value="">全部类型</option></select>
+</form>
+</header>
+<div class="dome">
+<div class="scope">
+<div class="intro">
+<div><h1>星图观测台</h1><p id="count">正在绘制精读星图…</p></div>
+<button type="button" id="random"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2Q12 12 22 12Q12 12 12 22Q12 12 2 12Q12 12 12 2ZM20 2V8M17 5H23"/></svg>随机漫游</button>
+</div>
+<div id="map" role="group" aria-label="主题星群，点星看精读。键盘可通过下方目录选择所有内容。">
+<svg id="chart" aria-hidden="true"></svg>
+<div id="labels"></div>
+<div id="tip" hidden></div>
+</div>
+<div class="guide"><span><b>✦</b> 点星看精读 <i>·</i> 点星群筛选主题</span><button id="resetTop" hidden>重置 ↺</button><a id="jump" href="#catalog">全部精读 ↓</a></div>
+</div>
+<aside id="focus" aria-live="polite"></aside>
+</div>
+</section>
+<section id="catalog" aria-label="精读目录">
+<div class="toolbar"><h2 id="heading">精读目录</h2><button id="reset">清空筛选</button><a href="#map">回到星图 ↑</a></div>
+<div id="shelf"></div>
+</section>
+</main>
+<noscript>请启用 JavaScript 查看互动星图，或<a href="../README.md">直接阅读目录</a>。</noscript>
+</body>
+</html>

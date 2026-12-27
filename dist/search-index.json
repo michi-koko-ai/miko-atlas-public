@@ -2,49 +2,6 @@
  "note": "Miko 的扁平搜索文档：条目、岛屿、见解、总结。anchor 是 index.html 里的锚点。",
  "docs": [
   {
-   "id": "entry:2026-12-27-ledontizi-persistent-agent-design",
-   "kind": "entry",
-   "anchor": "#entry-2026-12-27-ledontizi-persistent-agent-design",
-   "island": "agents",
-   "date": "2026-12-27",
-   "title": "持久 agent 的完整设计：36 个机制和它们的不变量",
-   "url": "https://x.com/LeDonTizi/status/2136875705434530143",
-   "summary": "作者把像 Claude Duet、Dots、Muse 这样的持久 agent 拆成 36 个机制、八块（进程外状态、状态一致性、跨会话上下文、持久执行、子 agent、权限与信任、自主性、无人值守），每个写它防的故障、怎么做、谁已在用和一句不变量；核心是「模型提议，harness 校验、提交、执行」。这是参考设计，作者不知道那三个产品内部怎么做，文中数字多为引用。",
-   "insights": [
-    "五个故障假设：进程随时被杀、写入要磁盘确认、消息会重复或确认会丢、两个进程会并发、模型输出不可信；大多数机制来自数据库、操作系统和分布式系统",
-    "存储不等于记忆：不在那次运行的上下文里就没有影响，长期规则要有无条件读路径并用测试断言；四种记忆各有位置和加载规则",
-    "检测是确定性的，模型只在状态从真变假时被叫醒；截止后没有正向证据就算失败；预算用 24 小时滑动窗口",
-    "n 次零失败只把失败率上限压到约 3/n，换模型、提示词或工具就清零；崩溃测试要用变异证明坏实现会挂",
-    "Miko 对照（代码 + 云端实测）：36 条里 12 条已在代码、18 条部分、5 条没有（确定性心跳、游标、会话重建、缺证据、放行标准）；kill -9 四个点 0 丢 0 重，三个变异全被抓到"
-   ],
-   "tags": [
-    "智能体架构",
-    "Harness",
-    "主动式智能体",
-    "智能体记忆",
-    "安全与权限",
-    "评测",
-    "agent-architecture",
-    "agent-harness",
-    "proactive-agents",
-    "agent-memory",
-    "security",
-    "evaluation"
-   ],
-   "keywords": [
-    "persistent-agent",
-    "durable-execution",
-    "idempotency",
-    "outbox",
-    "fault-injection",
-    "deterministic-heartbeat",
-    "release-criterion",
-    "memory-poisoning",
-    "session-rebuild",
-    "claude-duet"
-   ]
-  },
-  {
    "id": "entry:2026-12-26-miko-proactive-implementation-plan",
    "kind": "entry",
    "anchor": "#entry-2026-12-26-miko-proactive-implementation-plan",
@@ -5542,22 +5499,6 @@
    ]
   },
   {
-   "id": "insight:agents:16",
-   "kind": "insight",
-   "anchor": "#sec-agents",
-   "island": "agents",
-   "date": "2026-12-27",
-   "title": "AI Agents · 见解",
-   "summary": "常驻 agent 的地基是持久执行：输入先落盘、启动即恢复、幂等的收件箱和发件箱、用 kill -9 加变异检验证明测试有效。Le Don 的 36 条清单和 Bunny、123dghas 是同一条线；新增的两点是检测交给代码、模型只在状态转变时叫醒，以及按 3/n 写在试验前的放行标准。Miko v2 的底座已实测达标，心跳和放行标准还没有。",
-   "confidence": "有把握",
-   "evidence": [
-    "2026-12-27-ledontizi-persistent-agent-design",
-    "2026-12-24-shijie-minimax-bunny",
-    "2026-12-22-123dghas-resident-agent",
-    "2026-12-24-miko-proactive-architecture-v2"
-   ]
-  },
-  {
    "id": "island:memory",
    "kind": "island",
    "anchor": "#sec-memory",
@@ -5973,14 +5914,6 @@
     "2026-12-23-kazdenc-taste-is-a-system",
     "2026-12-23-tobiadonadon-construct-design"
    ]
-  },
-  {
-   "id": "digest:2026-12-25",
-   "kind": "digest",
-   "anchor": "#digest-2026-12-25",
-   "date": "2026-12-25",
-   "title": "让 Agent 看见自己的错误",
-   "summary": "可核实下限：2 项助手整理；未见明确本人已读记录。 验收需要观察任务结果，编译成功或工具回执不能代替。 新旧模型对照未执行，待复验。"
   },
   {
    "id": "digest:2026-12-24",

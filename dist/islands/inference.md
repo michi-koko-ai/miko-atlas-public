@@ -46,22 +46,22 @@
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-15-claude-auto-model-router/
 - [推理性能的领先优势能维持多久？](https://x.com/gao_wenyao/status/2132020084352663977) — 优化一个内核节省的时间，只有落在真实请求的关键路径上才会被用户感知。还要估算这项改动能在下一轮模型更新前服务多少请求。（X 帖子 · 2026-12-13）
   - 收获：用相同输入长度、并发和延迟目标做比较。；把单次节省乘以受益请求量，再与工程、维护和重新适配的开销比较。
-  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-13-inference-advantage-half-life/
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-13-inference-advantage-half-life/
 - [Persistent reasoning（OpenAI API 指南）](https://developers.openai.com/api/docs/guides/persistent-reasoning) — Responses API 的测试版功能：给模型一个长期目标，让它在多次工具调用之间持续推理，单个任务最长可以做 24 小时。（链接 · 2026-12-12）
   - 收获：打开方式是设 24 小时截止时间并带上内置的 clock 工具，不能同时设固定的推理强度；截止时间只在新一轮用户输入或显式的配置更新时续期，上下文压缩不会延长；用量和成本可能明显变高，文档建议和固定推理强度对比后再用；暂不支持 Conversations API、truncation 参数和多智能体
 - [六张推理图，串成一条请求](https://x.com/vineerpasam/status/2129770243958690226) — 首个词元等得久、生成时卡顿和显存容量不足，可能出现在不同阶段。先为每一段等待找到对应的测量方法，再讨论怎么优化。（X 帖子 · 2026-12-08）
   - 收获：把首词元耗时拆成排队、输入处理和首次输出。；用长短请求混合负载，比较吞吐和尾延迟。
-  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-08-vineer-inference-six-cards/
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-08-vineer-inference-six-cards/
 - [Baseten CEO 谈推理为什么是一门长期生意](https://www.generalist.com/p/why-inference-is-harder-than-you) — 客户购买的是持续可用、满足延迟约束的推理服务。算力采购、调度、空闲余量和故障处理共同决定了服务一批请求的真实成本。（播客 · 2026-12-08）
   - 收获：一台利用率更高的机器，在突发流量下也可能让更多请求超时。；对比两种容量方案时，按满足延迟目标的请求量计算单位成本，再测试区域故障。
-  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-08-baseten-inference-final-market/
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-08-baseten-inference-final-market/
   - 节目视频：https://www.youtube.com/watch?v=-ftHjVzRPho
 - [有了 vLLM，为什么还需要路由？](https://x.com/say_lee_x/status/2128385993011306505) — 入口决定请求交给哪个实例，实例内调度决定什么时候能运行。两层都影响等待时间，负载和缓存命中还可能给出相反的路由建议。（X 帖子 · 2026-12-03）
   - 收获：比较空闲实例和已缓存长前缀的繁忙实例。；把排队时间和重算前缀的开销放在一起比较。
-  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-03-saylee-inference-routing-notes/
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-03-saylee-inference-routing-notes/
 - [MoLT 的循环发生在哪里？](https://arxiv.org/pdf/2611.34923v1) — 读这篇论文先追踪上一次计算留下的状态。当前位置可以读取前面词元已经加工过的键和值，依赖沿着前缀传递。（论文 · 2026-11-29）
   - 收获：画出三个连续位置之间的可见关系，逐一标出缓存从哪里来。；把训练时的并行性与生成时每步的读写代价分别测量。
-  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-29-mixture-of-loops-reading/
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-29-mixture-of-loops-reading/
 - [跟着 DeepInfer 看一次请求怎样被调度](https://github.com/deepseek-ai/DeepInfer) — 从输入到第一个词元，再到持续生成，两个阶段的计算和内存需求不同。先把排队时间和服务时间分开，才知道慢在哪里。（代码库 · 2026-10-20）
   - 收获：分别记录首词元等待时间与后续词元间隔。；固定总请求量，只改变长短请求的比例，观察平均吞吐量能否代表用户的等待体验。
-  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-10-20-deepinfer/
+  - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-10-20-deepinfer/

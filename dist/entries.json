@@ -3,7 +3,7 @@
   "name": "Miko",
   "owner": "Snowan",
   "tagline": "Snowan 的个人主页。和家里的两只猫 Michi、Koko 一起，把读过、学过、写过的东西慢慢攒成一片知识之海。",
-  "updated": "2026-12-27"
+  "updated": "2026-12-26"
  },
  "profile": {
   "projects": [
@@ -817,7 +817,7 @@
     "开源项目"
    ],
    "sharedAt": "2026-09-05",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-09-05-linear-sync-engine-tutor/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-09-05-linear-sync-engine-tutor/"
   },
   {
    "id": "2026-09-21-noam-brown-agents-zh",
@@ -841,13 +841,13 @@
     "播客"
    ],
    "sharedAt": "2026-09-21",
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-09-21-noam-brown-agents-zh/",
    "links": [
     [
      "节目视频",
      "https://youtu.be/6AgOfiZOWiY"
     ]
-   ],
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-09-21-noam-brown-agents-zh/"
+   ]
   },
   {
    "id": "2026-10-18-reason-network-field-guide",
@@ -871,7 +871,7 @@
     "开源项目"
    ],
    "sharedAt": "2026-10-18",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-10-18-reason-network-field-guide/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-10-18-reason-network-field-guide/"
   },
   {
    "id": "2026-10-20-deepinfer",
@@ -895,7 +895,7 @@
     "开源项目"
    ],
    "sharedAt": "2026-10-20",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-10-20-deepinfer/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-10-20-deepinfer/"
   },
   {
    "id": "2026-10-22-open-models-tokens-chips",
@@ -919,7 +919,7 @@
     "长帖"
    ],
    "sharedAt": "2026-10-22",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-10-22-open-models-tokens-chips/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-10-22-open-models-tokens-chips/"
   },
   {
    "id": "2026-10-26-felix-ambitious",
@@ -966,7 +966,7 @@
     "开源项目"
    ],
    "sharedAt": "2026-11-01",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-01-miko-deepseek-superagent-field-guide/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-01-miko-deepseek-superagent-field-guide/"
   },
   {
    "id": "2026-11-20-software-factory",
@@ -1014,7 +1014,7 @@
     "长帖"
    ],
    "sharedAt": "2026-11-22",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-22-agent-platform-2027-reading/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-22-agent-platform-2027-reading/"
   },
   {
    "id": "2026-11-23-knowledge-factory-reading",
@@ -1038,7 +1038,7 @@
     "博客"
    ],
    "sharedAt": "2026-11-23",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-23-knowledge-factory-reading/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-23-knowledge-factory-reading/"
   },
   {
    "id": "2026-11-23-wang-superintelligence-reading",
@@ -1062,7 +1062,7 @@
     "长帖"
    ],
    "sharedAt": "2026-11-23",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-23-wang-superintelligence-reading/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-23-wang-superintelligence-reading/"
   },
   {
    "id": "2026-11-25-dario-ai-governance",
@@ -1086,7 +1086,7 @@
     "长帖"
    ],
    "sharedAt": "2026-11-25",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-25-dario-ai-governance/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-25-dario-ai-governance/"
   },
   {
    "id": "2026-11-25-pr-delivery-reading",
@@ -1110,7 +1110,7 @@
     "博客"
    ],
    "sharedAt": "2026-11-25",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-25-pr-delivery-reading/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-25-pr-delivery-reading/"
   },
   {
    "id": "2026-11-25-swarm-field-notes",
@@ -1134,7 +1134,7 @@
     "文章"
    ],
    "sharedAt": "2026-11-25",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-25-swarm-field-notes/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-25-swarm-field-notes/"
   },
   {
    "id": "2026-11-26-agent-lake-reading",
@@ -1158,7 +1158,7 @@
     "博客"
    ],
    "sharedAt": "2026-11-26",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-26-agent-lake-reading/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-26-agent-lake-reading/"
   },
   {
    "id": "2026-11-26-agentic-eval-notes",
@@ -1182,7 +1182,7 @@
     "博客"
    ],
    "sharedAt": "2026-11-26",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-26-agentic-eval-notes/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-26-agentic-eval-notes/"
   },
   {
    "id": "2026-11-26-context-research-notes",
@@ -1206,7 +1206,7 @@
     "论文"
    ],
    "sharedAt": "2026-11-26",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-26-context-research-notes/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-26-context-research-notes/"
   },
   {
    "id": "2026-11-26-harness-adapter-reading",
@@ -1230,7 +1230,7 @@
     "博客"
    ],
    "sharedAt": "2026-11-26",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-26-harness-adapter-reading/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-26-harness-adapter-reading/"
   },
   {
    "id": "2026-11-27-trash-mountain-notes",
@@ -1254,7 +1254,7 @@
     "演讲"
    ],
    "sharedAt": "2026-11-27",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-27-trash-mountain-notes/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-27-trash-mountain-notes/"
   },
   {
    "id": "2026-11-29-mixture-of-loops-reading",
@@ -1278,7 +1278,7 @@
     "论文"
    ],
    "sharedAt": "2026-11-29",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-29-mixture-of-loops-reading/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-29-mixture-of-loops-reading/"
   },
   {
    "id": "2026-11-30-critical-thinking-agents-notes",
@@ -1301,7 +1301,7 @@
     "长帖"
    ],
    "sharedAt": "2026-11-30",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-critical-thinking-agents-notes/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-critical-thinking-agents-notes/"
   },
   {
    "id": "2026-11-30-dimson-engineering-notes",
@@ -1324,13 +1324,13 @@
     "播客"
    ],
    "sharedAt": "2026-11-30",
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-dimson-engineering-notes/",
    "links": [
     [
      "节目视频",
      "https://www.youtube.com/watch?v=zpWpkD8PCSs"
     ]
-   ],
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-dimson-engineering-notes/"
+   ]
   },
   {
    "id": "2026-11-30-fable-team-scaling-notes",
@@ -1354,7 +1354,7 @@
     "博客"
    ],
    "sharedAt": "2026-11-30",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-fable-team-scaling-notes/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-fable-team-scaling-notes/"
   },
   {
    "id": "2026-11-30-frontier-pacing-notes",
@@ -1377,7 +1377,7 @@
     "文章"
    ],
    "sharedAt": "2026-11-30",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-frontier-pacing-notes/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-frontier-pacing-notes/"
   },
   {
    "id": "2026-11-30-memrsi-reading",
@@ -1401,7 +1401,7 @@
     "论文"
    ],
    "sharedAt": "2026-11-30",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-memrsi-reading/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-memrsi-reading/"
   },
   {
    "id": "2026-11-30-proactive-agent-engineering-notes",
@@ -1425,7 +1425,7 @@
     "演讲"
    ],
    "sharedAt": "2026-11-30",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-proactive-agent-engineering-notes/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-proactive-agent-engineering-notes/"
   },
   {
    "id": "2026-11-30-storytelling-five-beats",
@@ -1448,7 +1448,7 @@
     "长帖"
    ],
    "sharedAt": "2026-11-30",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-storytelling-five-beats/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-storytelling-five-beats/"
   },
   {
    "id": "2026-11-30-swarm-cooperation-notes",
@@ -1472,7 +1472,7 @@
     "博客"
    ],
    "sharedAt": "2026-11-30",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-swarm-cooperation-notes/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-swarm-cooperation-notes/"
   },
   {
    "id": "2026-11-30-uber-skill-evals-notes",
@@ -1496,7 +1496,7 @@
     "博客"
    ],
    "sharedAt": "2026-11-30",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-uber-skill-evals-notes/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-uber-skill-evals-notes/"
   },
   {
    "id": "2026-11-30-uber-software-factory-notes",
@@ -1520,7 +1520,7 @@
     "博客"
    ],
    "sharedAt": "2026-11-30",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-uber-software-factory-notes/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-uber-software-factory-notes/"
   },
   {
    "id": "2026-12-01-branchvm-sandbox-notes",
@@ -1544,7 +1544,7 @@
     "长帖"
    ],
    "sharedAt": "2026-12-01",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-01-branchvm-sandbox-notes/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-01-branchvm-sandbox-notes/"
   },
   {
    "id": "2026-12-01-claude-code-review-notes",
@@ -1568,7 +1568,7 @@
     "长帖"
    ],
    "sharedAt": "2026-12-01",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-01-claude-code-review-notes/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-01-claude-code-review-notes/"
   },
   {
    "id": "2026-12-01-erwin-orchestrator-notes",
@@ -1592,7 +1592,7 @@
     "长帖"
    ],
    "sharedAt": "2026-12-01",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-01-erwin-orchestrator-notes/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-01-erwin-orchestrator-notes/"
   },
   {
    "id": "2026-12-01-formal-verification-101-notes",
@@ -1616,7 +1616,7 @@
     "长帖"
    ],
    "sharedAt": "2026-12-01",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-01-formal-verification-101-notes/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-01-formal-verification-101-notes/"
   },
   {
    "id": "2026-12-01-learn-by-correction-notes",
@@ -1639,7 +1639,7 @@
     "长帖"
    ],
    "sharedAt": "2026-12-01",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-01-learn-by-correction-notes/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-01-learn-by-correction-notes/"
   },
   {
    "id": "2026-12-01-lotte-agent-skill-evals",
@@ -1663,7 +1663,7 @@
     "博客"
    ],
    "sharedAt": "2026-12-01",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-01-lotte-agent-skill-evals/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-01-lotte-agent-skill-evals/"
   },
   {
    "id": "2026-12-02-addy-ambition-verified-throughput",
@@ -1687,7 +1687,7 @@
     "长帖"
    ],
    "sharedAt": "2026-12-02",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-02-addy-ambition-verified-throughput/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-02-addy-ambition-verified-throughput/"
   },
   {
    "id": "2026-12-02-agent-context-memory-field-guide",
@@ -1711,7 +1711,7 @@
     "长帖"
    ],
    "sharedAt": "2026-12-02",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-02-agent-context-memory-field-guide/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-02-agent-context-memory-field-guide/"
   },
   {
    "id": "2026-12-02-anthropic-agent-orchestration-lab",
@@ -1735,7 +1735,7 @@
     "研究笔记"
    ],
    "sharedAt": "2026-12-02",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-02-anthropic-agent-orchestration-lab/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-02-anthropic-agent-orchestration-lab/"
   },
   {
    "id": "2026-12-02-hatchery-agent-memory-notes",
@@ -1758,7 +1758,7 @@
     "博客"
    ],
    "sharedAt": "2026-12-02",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-02-hatchery-agent-memory-notes/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-02-hatchery-agent-memory-notes/"
   },
   {
    "id": "2026-12-02-jayesh-agent-trace-evals",
@@ -1782,7 +1782,7 @@
     "长帖"
    ],
    "sharedAt": "2026-12-02",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-02-jayesh-agent-trace-evals/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-02-jayesh-agent-trace-evals/"
   },
   {
    "id": "2026-12-03-agent-management-science-notes",
@@ -1806,7 +1806,7 @@
     "博客"
    ],
    "sharedAt": "2026-12-03",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-03-agent-management-science-notes/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-03-agent-management-science-notes/"
   },
   {
    "id": "2026-12-03-saylee-inference-routing-notes",
@@ -1830,7 +1830,7 @@
     "长帖"
    ],
    "sharedAt": "2026-12-03",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-03-saylee-inference-routing-notes/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-03-saylee-inference-routing-notes/"
   },
   {
    "id": "2026-12-04-felix-ai-as-editor",
@@ -1853,7 +1853,7 @@
     "博客"
    ],
    "sharedAt": "2026-12-04",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-04-felix-ai-as-editor/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-04-felix-ai-as-editor/"
   },
   {
    "id": "2026-12-04-letta-trajectory-search-dreaming",
@@ -1877,7 +1877,7 @@
     "博客"
    ],
    "sharedAt": "2026-12-04",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-04-letta-trajectory-search-dreaming/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-04-letta-trajectory-search-dreaming/"
   },
   {
    "id": "2026-12-04-michi-koko-formal-lab",
@@ -1901,7 +1901,7 @@
     "研究笔记"
    ],
    "sharedAt": "2026-12-04",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-04-michi-koko-formal-lab/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-04-michi-koko-formal-lab/"
   },
   {
    "id": "2026-12-05-harrison-agent-ticketing",
@@ -1925,7 +1925,7 @@
     "长帖"
    ],
    "sharedAt": "2026-12-05",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-05-harrison-agent-ticketing/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-05-harrison-agent-ticketing/"
   },
   {
    "id": "2026-12-06-addy-claude-code-verification",
@@ -1949,7 +1949,7 @@
     "博客"
    ],
    "sharedAt": "2026-12-06",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-06-addy-claude-code-verification/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-06-addy-claude-code-verification/"
   },
   {
    "id": "2026-12-06-elevencreative-taste-notes",
@@ -1972,7 +1972,7 @@
     "长帖"
    ],
    "sharedAt": "2026-12-06",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-06-elevencreative-taste-notes/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-06-elevencreative-taste-notes/"
   },
   {
    "id": "2026-12-06-freehand",
@@ -2020,7 +2020,7 @@
     "论文"
    ],
    "sharedAt": "2026-12-06",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-06-seb-krier-intelligence-resource/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-06-seb-krier-intelligence-resource/"
   },
   {
    "id": "2026-12-07-agent-harness-six-decisions",
@@ -2043,7 +2043,7 @@
     "长帖"
    ],
    "sharedAt": "2026-12-07",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-07-agent-harness-six-decisions/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-07-agent-harness-six-decisions/"
   },
   {
    "id": "2026-12-07-armin-workshop-before-factory",
@@ -2067,7 +2067,7 @@
     "演讲"
    ],
    "sharedAt": "2026-12-07",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-07-armin-workshop-before-factory/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-07-armin-workshop-before-factory/"
   },
   {
    "id": "2026-12-07-game-anything-learning-lab",
@@ -2091,7 +2091,7 @@
     "开源项目"
    ],
    "sharedAt": "2026-12-07",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-07-game-anything-learning-lab/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-07-game-anything-learning-lab/"
   },
   {
    "id": "2026-12-07-igor-river-ai-lightcone-notes",
@@ -2115,13 +2115,13 @@
     "播客"
    ],
    "sharedAt": "2026-12-07",
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-07-igor-river-ai-lightcone-notes/",
    "links": [
     [
      "节目视频",
      "https://www.youtube.com/watch?v=78uR65ljtUU"
     ]
-   ],
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-07-igor-river-ai-lightcone-notes/"
+   ]
   },
   {
    "id": "2026-12-07-swe-pretrain-field-notes",
@@ -2145,7 +2145,7 @@
     "博客"
    ],
    "sharedAt": "2026-12-07",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-07-swe-pretrain-field-notes/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-07-swe-pretrain-field-notes/"
   },
   {
    "id": "2026-12-08-baseten-inference-final-market",
@@ -2169,13 +2169,13 @@
     "播客"
    ],
    "sharedAt": "2026-12-08",
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-08-baseten-inference-final-market/",
    "links": [
     [
      "节目视频",
      "https://www.youtube.com/watch?v=-ftHjVzRPho"
     ]
-   ],
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-08-baseten-inference-final-market/"
+   ]
   },
   {
    "id": "2026-12-08-lauren-tan-seven-layers",
@@ -2199,7 +2199,7 @@
     "长帖"
    ],
    "sharedAt": "2026-12-08",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-08-lauren-tan-seven-layers/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-08-lauren-tan-seven-layers/"
   },
   {
    "id": "2026-12-08-suoha-lauren-prompt-field-guide",
@@ -2223,7 +2223,7 @@
     "长帖"
    ],
    "sharedAt": "2026-12-08",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-08-suoha-lauren-prompt-field-guide/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-08-suoha-lauren-prompt-field-guide/"
   },
   {
    "id": "2026-12-08-unhobbling-harnesses",
@@ -2272,7 +2272,7 @@
     "长帖"
    ],
    "sharedAt": "2026-12-08",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-08-vineer-inference-six-cards/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-08-vineer-inference-six-cards/"
   },
   {
    "id": "2026-12-09-wag-agent-identity-notes",
@@ -2296,7 +2296,7 @@
     "博客"
    ],
    "sharedAt": "2026-12-09",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-09-wag-agent-identity-notes/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-09-wag-agent-identity-notes/"
   },
   {
    "id": "2026-12-10-agent-team-fixes-bugs",
@@ -2372,7 +2372,7 @@
     "博客"
    ],
    "sharedAt": "2026-12-10",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-10-databricks-memcurrent-notes/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-10-databricks-memcurrent-notes/"
   },
   {
    "id": "2026-12-10-halo",
@@ -2688,7 +2688,7 @@
     "博客"
    ],
    "sharedAt": "2026-12-11",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-11-claude-duet-permissions/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-11-claude-duet-permissions/"
   },
   {
    "id": "2026-12-12-erp-write-30-checks",
@@ -2794,7 +2794,7 @@
     "博客"
    ],
    "sharedAt": "2026-12-12",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-12-persistent-agent-field-guide/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-12-persistent-agent-field-guide/"
   },
   {
    "id": "2026-12-13-inference-advantage-half-life",
@@ -2818,7 +2818,7 @@
     "长帖"
    ],
    "sharedAt": "2026-12-13",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-13-inference-advantage-half-life/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-13-inference-advantage-half-life/"
   },
   {
    "id": "2026-12-13-proactive-agent-platform",
@@ -3007,7 +3007,7 @@
     "长帖"
    ],
    "sharedAt": "2026-12-14",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-14-mori-agent-three-layers/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-14-mori-agent-three-layers/"
   },
   {
    "id": "2026-12-15-addy-claude-code-apps",
@@ -3284,7 +3284,7 @@
     "长帖"
    ],
    "sharedAt": "2026-12-16",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-16-booknote-first-principles/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-16-booknote-first-principles/"
   },
   {
    "id": "2026-12-16-claude-science-in-claude",
@@ -3457,7 +3457,7 @@
     "博客"
    ],
    "sharedAt": "2026-12-16",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-16-skydive-desktop-agent-notes/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-16-skydive-desktop-agent-notes/"
   },
   {
    "id": "2026-12-17-addyosmani-testing-coding-agents",
@@ -3790,7 +3790,7 @@
     "研究笔记"
    ],
    "sharedAt": "2026-12-18",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-18-agentic-swarms-research/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-18-agentic-swarms-research/"
   },
   {
    "id": "2026-12-18-heman10x-speculative-decoding",
@@ -3935,7 +3935,7 @@
     "研究笔记"
    ],
    "sharedAt": "2026-12-18",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-18-recursive-self-improvement-research/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-18-recursive-self-improvement-research/"
   },
   {
    "id": "2026-12-19-agent-memory-deep-research",
@@ -4091,7 +4091,7 @@
     "文章"
    ],
    "sharedAt": "2026-12-20",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-always-on-agent-field-guide/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-always-on-agent-field-guide/"
   },
   {
    "id": "2026-12-20-coding-agent-accepted-cost",
@@ -4115,7 +4115,7 @@
     "博客"
    ],
    "sharedAt": "2026-12-20",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-coding-agent-accepted-cost/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-coding-agent-accepted-cost/"
   },
   {
    "id": "2026-12-20-eim1-goal-drift",
@@ -4282,7 +4282,7 @@
     "书籍"
    ],
    "sharedAt": "2026-12-20",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-miko-reading-fast-and-slow/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-miko-reading-fast-and-slow/"
   },
   {
    "id": "2026-12-20-openai-eim1-goal-drift",
@@ -4553,7 +4553,7 @@
     "研究笔记"
    ],
    "sharedAt": "2026-12-21",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-miko-agent-observatory/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-miko-agent-observatory/"
   },
   {
    "id": "2026-12-21-nadella-asymmetry-of-fire",
@@ -4577,7 +4577,7 @@
     "文章"
    ],
    "sharedAt": "2026-12-21",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-nadella-asymmetry-of-fire/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-nadella-asymmetry-of-fire/"
   },
   {
    "id": "2026-12-21-rsi-infrastructure-yang",
@@ -5046,6 +5046,10 @@
    "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-23-josh-engels-agent-ensembles/",
    "links": [
     [
+     "交互精读源码",
+     "https://github.com/michi-koko-ai/miko-atlas-public/tree/main/content/pages/2026-12-23-josh-engels-agent-ensembles"
+    ],
+    [
      "METR 正式报告",
      "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/"
     ]
@@ -5422,7 +5426,7 @@
     "研究笔记"
    ],
    "sharedAt": "2026-12-25",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-25-proactive-agent-ticket-watch/"
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-25-proactive-agent-ticket-watch/"
   },
   {
    "id": "2026-12-25-shao-yiwen-full-duplex",
@@ -5632,46 +5636,6 @@
    ],
    "sharedAt": "2026-12-26",
    "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-miko-proactive-implementation-plan/"
-  },
-  {
-   "id": "2026-12-27-ledontizi-persistent-agent-design",
-   "section": "agents",
-   "act": "read",
-   "type": "x",
-   "title": "持久 agent 的完整设计：36 个机制和它们的不变量",
-   "url": "https://x.com/LeDonTizi/status/2136875705434530143",
-   "source": "@LeDonTizi on X（Le Don，AI/ML 工程，2026-12-26；36 课免费课程的压缩版）",
-   "topic": "持久 agent 的 harness 工程清单",
-   "summary": "作者把像 Claude Duet、Dots、Muse 这样的持久 agent 拆成 36 个机制、八块（进程外状态、状态一致性、跨会话上下文、持久执行、子 agent、权限与信任、自主性、无人值守），每个写它防的故障、怎么做、谁已在用和一句不变量；核心是「模型提议，harness 校验、提交、执行」。这是参考设计，作者不知道那三个产品内部怎么做，文中数字多为引用。",
-   "insights": [
-    "五个故障假设：进程随时被杀、写入要磁盘确认、消息会重复或确认会丢、两个进程会并发、模型输出不可信；大多数机制来自数据库、操作系统和分布式系统",
-    "存储不等于记忆：不在那次运行的上下文里就没有影响，长期规则要有无条件读路径并用测试断言；四种记忆各有位置和加载规则",
-    "检测是确定性的，模型只在状态从真变假时被叫醒；截止后没有正向证据就算失败；预算用 24 小时滑动窗口",
-    "n 次零失败只把失败率上限压到约 3/n，换模型、提示词或工具就清零；崩溃测试要用变异证明坏实现会挂",
-    "Miko 对照（代码 + 云端实测）：36 条里 12 条已在代码、18 条部分、5 条没有（确定性心跳、游标、会话重建、缺证据、放行标准）；kill -9 四个点 0 丢 0 重，三个变异全被抓到"
-   ],
-   "tags": [
-    "agent-architecture",
-    "agent-harness",
-    "proactive-agents",
-    "agent-memory",
-    "security",
-    "evaluation"
-   ],
-   "keywords": [
-    "persistent-agent",
-    "durable-execution",
-    "idempotency",
-    "outbox",
-    "fault-injection",
-    "deterministic-heartbeat",
-    "release-criterion",
-    "memory-poisoning",
-    "session-rebuild",
-    "claude-duet"
-   ],
-   "sharedAt": "2026-12-27",
-   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-27-ledontizi-persistent-agent-design/"
   }
  ],
  "tags": [
@@ -6268,18 +6232,6 @@
      "2026-12-17-addyosmani-testing-coding-agents",
      "2026-12-21-addyosmani-opus-5-6-prompting"
     ]
-   },
-   {
-    "date": "2026-12-27",
-    "text": "常驻 agent 的地基是持久执行：输入先落盘、启动即恢复、幂等的收件箱和发件箱、用 kill -9 加变异检验证明测试有效。Le Don 的 36 条清单和 Bunny、123dghas 是同一条线；新增的两点是检测交给代码、模型只在状态转变时叫醒，以及按 3/n 写在试验前的放行标准。Miko v2 的底座已实测达标，心跳和放行标准还没有。",
-    "confidence": "有把握",
-    "status": "被加强",
-    "evidence": [
-     "2026-12-27-ledontizi-persistent-agent-design",
-     "2026-12-24-shijie-minimax-bunny",
-     "2026-12-22-123dghas-resident-agent",
-     "2026-12-24-miko-proactive-architecture-v2"
-    ]
    }
   ],
   "memory": [
@@ -6648,26 +6600,6 @@
   ]
  },
  "digests": [
-  {
-   "id": "2026-12-25",
-   "date": "2026-12-25",
-   "period": "2026 年 12 月 25 日",
-   "title": "让 Agent 看见自己的错误",
-   "summary": [
-    "可核实下限：2 项助手整理；未见明确本人已读记录。",
-    "验收需要观察任务结果，编译成功或工具回执不能代替。",
-    "新旧模型对照未执行，待复验。"
-   ],
-   "entries": [],
-   "insights": [
-    {
-     "island": "agents",
-     "text": "对同一用户动作，用独立可观察结果验收。"
-    }
-   ],
-   "by": "miko",
-   "kind": "daily"
-  },
   {
    "id": "2026-12-24",
    "date": "2026-12-24",

@@ -10,7 +10,7 @@ Sources (all JSON, one thing per file):
   content/digests/{daily,weekly,monthly}/<id>.json   own summaries
   content/pages/<id>/                    一图读懂 page sources (not read by the build; entry.onepage links the live page)
   taxonomy/tags.json                     canonical tags (zh names, aliases)
-Writes dist/index.html, entries.json, llms.txt, search-index.json, islands/<id>.md.
+Writes the Explore homepages and dist/sea.html, entries.json, llms.txt, search-index.json, islands/<id>.md.
 Usage: python3 -I build.py   (run from any directory)
 """
 import glob, html, json, os, random, re, sys
@@ -32,18 +32,6 @@ data["entries"] = []
 for f in files("content/entries/**/*.json"):
     e = json.load(open(f, encoding="utf-8"))
     if os.path.basename(f) != e.get("id", "") + ".json": errors.append(f"{f}: file name must be <id>.json")
-    # Render navigation from shareable destinations. Full private URLs stay in the source records.
-    local_page = os.path.join(HERE, "content", "pages", e["id"], "index.html")
-    base_url = "https://michi-koko-ai.github.io/miko-atlas-public/"
-    read_url = base_url + "explore/read.html?id=" + e["id"]
-    page_url = base_url + "content/pages/" + e["id"] + "/" if os.path.isfile(local_page) else read_url
-    def personal_link(url):
-        return any(x in url for x in ("claude.ai/artifact", ".chatgpt.site", "chatgpt.com/", "github.com/michi-koko-ai/miko-atlas/"))
-    for field in ("onepage", "doc", "url"):
-        if personal_link(e.get(field, "")):
-            e[field] = page_url
-    if "links" in e:
-        e["links"] = [[label, url] for label, url in e["links"] if not personal_link(url)]
     data["entries"].append(e)
 taxo = J("taxonomy", "tags.json")["tags"]
 tag_by = {t["id"]: t for t in taxo}
@@ -88,6 +76,9 @@ for e in data["entries"]:
     seen.add(e.get("id"))
     if not re.fullmatch(r"[a-z0-9-]+", e.get("id", "")): errors.append(f"{e.get('id')}: id must be a-z 0-9 -")
     if e.get("section") not in sec_by: errors.append(f"{e['id']}: unknown section {e.get('section')}")
+    # Public exports must not expose private workspaces, even via generated search metadata.
+    if re.search(r'https?://(?:claude\.ai/artifact|[^/]+\.chatgpt\.site|chatgpt\.com/|github\.com/michi-koko-ai/miko-atlas(?:/|$))', json.dumps(e)):
+        errors.append(f"{e['id']}: replace private references with a public reading page")
     if not str(e.get("url", "")).startswith("https://"): errors.append(f"{e['id']}: url must be https")
     if e.get("doc") and not str(e["doc"]).startswith("https://"): errors.append(f"{e['id']}: doc must be https")
     if e.get("onepage") and not str(e["onepage"]).startswith("https://"): errors.append(f"{e['id']}: onepage must be https")
@@ -548,7 +539,7 @@ rep = {
 }
 out = re.sub(r"\{\{([A-Z_]+)\}\}", lambda m: rep[m.group(1)], tpl)
 os.makedirs(DIST, exist_ok=True)
-open(os.path.join(DIST, "index.html"), "w", encoding="utf-8").write(out)
+open(os.path.join(DIST, "sea.html"), "w", encoding="utf-8").write(out)
 open(os.path.join(DIST, "llms.txt"), "w", encoding="utf-8").write(llms)
 json.dump(data, open(os.path.join(DIST, "entries.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 json.dump({"note": "Miko 的扁平搜索文档：条目、岛屿、见解、总结。anchor 是 index.html 里的锚点。", "docs": sdocs},
@@ -567,7 +558,7 @@ def readme_map():
     L = ["<!-- MAP:START -->", "## 总览图", "",
          f"{total} 条记录，{len(secs)} 座岛，更新于 {site['updated']}。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：",
          "**一图** 是一图读懂长图，**页面** 是精读页面，**记录** 是条目数据。标题链接到原文。", "",
-         ("> 网站：" + PAGES + "/ 。**页面** 是 GitHub Pages 上的精读页面，**源文件** 是这个仓库里的同一个文件。原文配图和中文全译不在公开版里，请看原文链接。" if PUBLIC else "> **页面** 指向公开版的 GitHub Pages（" + PAGES + "/），那里只有我们自己画的图和要点；完整存档（原文配图等）在这个私有仓库，请点 **源文件**。私有链接保留在各条目的记录文件中。"), "",
+         ("> 网站：" + PAGES + "/ 。**页面** 是 GitHub Pages 上的精读页面，**源文件** 是这个仓库里的同一个文件。原文配图和中文全译不在公开版里，请看原文链接。" if PUBLIC else "> **页面** 指向公开版的 GitHub Pages（" + PAGES + "/），那里只有我们自己画的图和要点；完整存档（原文配图等）在这个私有仓库，请点 **源文件**。"), "",
          "```mermaid", "flowchart LR"]
     for x in secs:
         L.append(f'  {x["id"]}["{x["name"]}<br/>{x["world"]} · {len(by_sec[x["id"]])} 条"]')
@@ -598,4 +589,14 @@ if os.path.exists(rp):
     if "<!-- MAP:START -->" in rd and "<!-- MAP:END -->" in rd:
         a = rd.index("<!-- MAP:START -->"); b = rd.index("<!-- MAP:END -->") + len("<!-- MAP:END -->")
         open(rp, "w", encoding="utf-8").write(rd[:a] + readme_map() + rd[b:])
-print(f"ok: {total} entries, {len(secs)} islands, {sum(1 for t in taxo if tag_count[t['id']])} tags, {sum(len(live(x['id'])) for x in secs)} insights, {len(digests)} digests, {len(edges)} links, {len(stops)} stops, index.html {len(out)//1024} KB")
+print(f"ok: {total} entries, {len(secs)} islands, {sum(1 for t in taxo if tag_count[t['id']])} tags, {sum(len(live(x['id'])) for x in secs)} insights, {len(digests)} digests, {len(edges)} links, {len(stops)} stops, sea.html {len(out)//1024} KB")
+
+# The same gallery is served at the root, dist/index.html and explore/.
+# Keep existing #entry- and #/island/... bookmarks on the old map working.
+with open(os.path.join(HERE, "explore", "index.html"), encoding="utf-8") as source:
+    gallery = source.read()
+for directory, prefix in ((HERE, "./explore/"), (DIST, "../explore/")):
+    base_tag = f'<base href="{prefix}">'
+    home = gallery.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  ' + base_tag, 1)
+    with open(os.path.join(directory, "index.html"), "w", encoding="utf-8") as dest:
+        dest.write(home)
