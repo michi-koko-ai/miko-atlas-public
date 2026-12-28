@@ -6175,6 +6175,51 @@
    ],
    "sharedAt": "2026-12-27",
    "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-27-satya-golden-age/"
+  },
+  {
+   "id": "2026-12-27-solo-agents-2027",
+   "section": "agents",
+   "act": "write",
+   "type": "note",
+   "channel": "research",
+   "topics": [
+    "people",
+    "teams",
+    "inference"
+   ],
+   "title": "2027 AI Agents · 一人创业机会图谱",
+   "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-27-solo-agents-2027/",
+   "source": "Miko Research · 交互研究",
+   "summary": "从退回的发票到不该发出的提醒，拆解 20 个一人可试的智能体生意。调整权重、添加自己的想法，算一算首单和每月能接的单量。",
+   "insights": [
+    "把采用率、实际用量与付费意愿分开，回查 54 份资料和 10 条 X 讨论。",
+    "按验收结果估算成本，把复核和返工的时间算进去。",
+    "选一个客户、一条工作流，写下首单报价和停止条件。"
+   ],
+   "tags": [
+    "ai-economics",
+    "evaluation"
+   ],
+   "keywords": [
+    "AI Agents",
+    "一人创业",
+    "独立开发",
+    "智能体",
+    "Top 20",
+    "2027",
+    "收益试算",
+    "Solo founder",
+    "Miko 的研究",
+    "Miko Research",
+    "交互研究",
+    "产品与人"
+   ],
+   "sharedAt": "2026-12-27",
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-27-solo-agents-2027/",
+   "research": {
+    "topic": "产品与人",
+    "kind": "交互研究"
+   }
   }
  ],
  "tags": [
@@ -7610,6 +7655,13 @@
     "title": "谁订了三十条鱼？",
     "parent": "2026-12-25-miko-2027",
     "target": "https://michi-koko-ai.github.io/miko-works-public/#watch/newyear"
+   },
+   {
+    "id": "solo-agents-2027",
+    "format": "交互实验",
+    "title": "一人创业机会图谱与收益试算",
+    "parent": "2026-12-27-solo-agents-2027",
+    "target": "index.html"
    },
    {
     "id": "poster-2026-12-27-satya-golden-age",
@@ -9609,6 +9661,15 @@
     "subjects": [],
     "label": "X 帖子",
     "poster": "img/one-pager.svg"
+   },
+   "2026-12-27-solo-agents-2027": {
+    "channel": "research",
+    "subjects": [
+     "people",
+     "teams",
+     "inference"
+    ],
+    "label": "交互研究"
    }
   }
  }

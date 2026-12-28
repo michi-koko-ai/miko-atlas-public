@@ -2,6 +2,41 @@
  "note": "Miko 的扁平搜索文档：条目、岛屿、见解、总结。anchor 是 index.html 里的锚点。",
  "docs": [
   {
+   "id": "entry:2026-12-27-solo-agents-2027",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-27-solo-agents-2027",
+   "island": "agents",
+   "date": "2026-12-27",
+   "title": "2027 AI Agents · 一人创业机会图谱",
+   "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-27-solo-agents-2027/",
+   "summary": "从退回的发票到不该发出的提醒，拆解 20 个一人可试的智能体生意。调整权重、添加自己的想法，算一算首单和每月能接的单量。",
+   "insights": [
+    "把采用率、实际用量与付费意愿分开，回查 54 份资料和 10 条 X 讨论。",
+    "按验收结果估算成本，把复核和返工的时间算进去。",
+    "选一个客户、一条工作流，写下首单报价和停止条件。"
+   ],
+   "tags": [
+    "AI 与经济",
+    "评测",
+    "ai-economics",
+    "evaluation"
+   ],
+   "keywords": [
+    "AI Agents",
+    "一人创业",
+    "独立开发",
+    "智能体",
+    "Top 20",
+    "2027",
+    "收益试算",
+    "Solo founder",
+    "Miko 的研究",
+    "Miko Research",
+    "交互研究",
+    "产品与人"
+   ]
+  },
+  {
    "id": "entry:2026-12-27-satya-golden-age",
    "kind": "entry",
    "anchor": "#entry-2026-12-27-satya-golden-age",

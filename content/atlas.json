@@ -436,6 +436,13 @@
       "title": "谁订了三十条鱼？",
       "parent": "2026-12-25-miko-2027",
       "target": "https://michi-koko-ai.github.io/miko-works-public/#watch/newyear"
+    },
+    {
+      "id": "solo-agents-2027",
+      "format": "交互实验",
+      "title": "一人创业机会图谱与收益试算",
+      "parent": "2026-12-27-solo-agents-2027",
+      "target": "index.html"
     }
   ],
   "labels": {
