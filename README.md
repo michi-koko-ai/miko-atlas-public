@@ -28,7 +28,7 @@ Miko Atlas 收录公开阅读笔记、原创研究、文章和互动作品。按
 <!-- MAP:START -->
 ## 总览图
 
-199 条记录，6 座岛，更新于 2026-12-27。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
+200 条记录，6 座岛，更新于 2026-12-27。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
 **一图** 是一图读懂长图，**页面** 是精读页面，**记录** 是条目数据。标题链接到原文。
 
 > [打开 Miko Atlas](https://michi-koko-ai.github.io/miko-atlas-public/) · 页面为公开版，源文件为本仓库中的对应文档。原始文章请查阅各条目的来源链接。
@@ -40,7 +40,7 @@ flowchart LR
   agents["AI Agents<br/>智能体浮空岛 · 85 条"]
   memory["记忆与上下文<br/>记忆书林 · 22 条"]
   eval["评测与安全<br/>评测灯塔 · 32 条"]
-  hci["人机交互<br/>人机集市 · 29 条"]
+  hci["人机交互<br/>人机集市 · 30 条"]
   inference --- ai
   agents --- ai
   agents --- inference
@@ -254,10 +254,11 @@ flowchart LR
 - 09-29 [Why Do Multi-Agent LLM Systems Fail?](https://arxiv.org/pdf/2503.13657) · [记录](content/entries/2025/09/2025-09-29-mast.json)
 
 <a id="hci-岛"></a>
-### 人机交互 · 人机集市（29 条）
+### 人机交互 · 人机集市（30 条）
 
 人和 AI 怎么一起做事：什么时候打扰、什么时候安静、怎么把主动权交还给人。
 
+- 12-27 [谁能过上 AI 的黄金时代？](https://x.com/satyanadella/status/2137211713187713495) · [一图](content/pages/2026-12-27-satya-golden-age/img/one-pager.svg) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-27-satya-golden-age/) · [源文件](content/pages/2026-12-27-satya-golden-age/index.html) · [记录](content/entries/2026/12/2026-12-27-satya-golden-age.json)
 - 12-26 [余票还是零，也该叫醒你吗？](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-when-silence-costs/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-when-silence-costs/) · [源文件](content/pages/2026-12-26-when-silence-costs/index.html) · [记录](content/entries/2026/12/2026-12-26-when-silence-costs.json)
 - 12-25 [用 Opus 5.6 搭一个动效设计工作室](https://x.com/woodxbt/status/2135151437453631831) · [一图](content/pages/2026-12-25-woodxbt-opus-motion-studio/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-25-woodxbt-opus-motion-studio/) · [源文件](content/pages/2026-12-25-woodxbt-opus-motion-studio/index.html) · [记录](content/entries/2026/12/2026-12-25-woodxbt-opus-motion-studio.json)
 - 12-25 [有票才叫醒我，什么变化才值得通知？](https://claude.ai/duet) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-25-proactive-agent-ticket-watch/) · [源文件](content/pages/2026-12-25-proactive-agent-ticket-watch/index.html) · [记录](content/entries/2026/12/2026-12-25-proactive-agent-ticket-watch.json)
