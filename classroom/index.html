@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#7ccafa">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="和 Michi、Koko 登上猫岛。在动漫放映厅猜台词，在神社查公告，在食堂煮拉面，在海边赶电车，轻松学会四个 AI 概念。">
+  <meta property="og:title" content="Miko AI Classroom · 猫岛小课堂">
+  <meta property="og:description" content="点亮四座地标，收集旅行印章，和 Michi、Koko 一起学 AI。">
+  <meta property="og:image" content="https://michi-koko-ai.github.io/miko-atlas-public/classroom/island.webp">
+  <meta property="og:url" content="https://michi-koko-ai.github.io/miko-atlas-public/classroom/">
+  <title>Miko AI Classroom · 猫岛小课堂 | Miko Atlas</title>
+  <link rel="icon" href="../dist/img/michi-face.webp">
+  <link rel="stylesheet" href="classroom.css">
+  <script src="classroom.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#courses">跳到课程目录</a>
+  <main>
+    <section id="island" aria-label="猫岛互动地图">
+      <picture>
+        <source media="(max-width: 700px) and (orientation: portrait), (max-aspect-ratio: 4/5)" srcset="island-portrait.webp" width="941" height="1672">
+        <img class="scenery" src="island.webp" width="1672" height="941" alt="Michi 和 Koko 趴在旅行地图前。越过海边的小桥，能找到胶片屋顶的放映厅、樱花间的神社、拉面店和一辆薄荷绿电车。" fetchpriority="high">
+      </picture>
+      <nav aria-label="猫岛导航">
+        <a class="tool back" href="../"><svg class="icon" aria-hidden="true"><use href="icons.svg#arrow"></use></svg><img src="../dist/img/michi-face.webp" width="33" height="33" alt="">Miko Atlas</a>
+        <a class="tool course-link" href="#courses"><svg class="icon" aria-hidden="true"><use href="icons.svg#list"></use></svg>课程目录</a>
+        <a class="tool passport" href="#passport" data-open="passport"><svg class="icon" aria-hidden="true"><use href="icons.svg#passport"></use></svg>集章册 <span id="total">0/4</span></a>
+      </nav>
+      <header>
+        <h1><img src="wordmark.svg" width="660" height="110" alt="Miko AI Classroom"></h1>
+        <p>跟着 Michi 和 Koko，逛猫岛学 AI</p>
+      </header>
+      <div class="glints" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="stations" role="group" aria-label="选择一站，答对小题就能盖章">
+        <a class="pin anime" href="#anime" data-open="anime" data-station="anime" aria-label="动漫 · 动漫放映厅，贪心解码">
+          <span class="plaque"><span class="seal"><svg class="icon" aria-hidden="true"><use href="icons.svg#anime"></use></svg></span>动漫放映厅<svg class="arrow" aria-hidden="true"><use href="icons.svg#arrow"></use></svg><span class="visually-hidden status"></span></span>
+        </a>
+        <a class="pin culture" href="#culture" data-open="culture" data-station="culture" aria-label="文化 · 夏祭神社，检索增强生成">
+          <span class="plaque"><span class="seal"><svg class="icon" aria-hidden="true"><use href="icons.svg#culture"></use></svg></span>夏祭神社<svg class="arrow" aria-hidden="true"><use href="icons.svg#arrow"></use></svg><span class="visually-hidden status"></span></span>
+        </a>
+        <a class="pin food" href="#food" data-open="food" data-station="food" aria-label="美食 · 拉面食堂，批处理">
+          <span class="plaque"><span class="seal"><svg class="icon" aria-hidden="true"><use href="icons.svg#food"></use></svg></span>拉面食堂<svg class="arrow" aria-hidden="true"><use href="icons.svg#arrow"></use></svg><span class="visually-hidden status"></span></span>
+        </a>
+        <a class="pin travel" href="#travel" data-open="travel" data-station="travel" aria-label="旅行 · 海风电车，工具调用">
+          <span class="plaque"><span class="seal"><svg class="icon" aria-hidden="true"><use href="icons.svg#travel"></use></svg></span>海风电车<svg class="arrow" aria-hidden="true"><use href="icons.svg#arrow"></use></svg><span class="visually-hidden status"></span></span>
+        </a>
+      </div>
+      <button class="roll" id="random" type="button"><svg class="icon" aria-hidden="true"><use href="icons.svg#dice"></use></svg>随机逛一站</button>
+    </section>
+    <section id="courses" aria-labelledby="directory" tabindex="-1">
+      <div class="intro">
+        <div>
+          <span class="upper"><svg class="icon" aria-hidden="true"><use href="icons.svg#paw"></use></svg> MICHI &amp; KOKO</span>
+          <h2 id="directory">猫岛课程目录</h2>
+          <p>点一站，解一道小题。集齐四枚章，拆开两只猫寄来的明信片。</p>
+        </div>
+        <a href="#passport" data-open="passport" class="pocket" aria-label="打开集章册">
+          <span id="mini-stamps"></span><svg class="icon" aria-hidden="true"><use href="icons.svg#arrow"></use></svg>
+        </a>
+      </div>
+      <div class="toolbar" hidden id="filterbar">
+        <div role="group" aria-label="按日本主题筛选" id="categories">
+          <button type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button type="button" data-filter="anime" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="icons.svg#anime"></use></svg>动漫</button>
+          <button type="button" data-filter="culture" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="icons.svg#culture"></use></svg>文化</button>
+          <button type="button" data-filter="food" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="icons.svg#food"></use></svg>美食</button>
+          <button type="button" data-filter="travel" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="icons.svg#travel"></use></svg>旅行</button>
+        </div>
+        <label for="search" class="visually-hidden">搜索视频和互动题</label>
+        <input id="search" type="search" placeholder="搜问题或 AI 概念" maxlength="100">
+      </div>
+      <div id="videos" hidden>
+        <h3>动画放映室 <span id="video-count"></span></h3>
+        <div id="episodes"></div>
+      </div>
+      <div id="exercises">
+        <h3>互动小课堂 <span id="exercise-count">4 站</span></h3>
+        <div class="lessons">
+          <a class="lesson anime" href="#anime" data-open="anime" data-station="anime">
+            <span class="snapshot" aria-hidden="true"></span>
+            <span class="lesson-body"><small>动漫 · 动漫放映厅</small><strong>下一格，Koko 会说什么？</strong><span>贪心解码</span></span>
+            <span class="done"><svg class="icon" aria-hidden="true"><use href="icons.svg#arrow"></use></svg></span>
+          </a>
+          <a class="lesson culture" href="#culture" data-open="culture" data-station="culture">
+            <span class="snapshot" aria-hidden="true"></span>
+            <span class="lesson-body"><small>文化 · 夏祭神社</small><strong>夏祭到底几点亮灯？</strong><span>检索增强生成</span></span>
+            <span class="done"><svg class="icon" aria-hidden="true"><use href="icons.svg#arrow"></use></svg></span>
+          </a>
+          <a class="lesson food" href="#food" data-open="food" data-station="food">
+            <span class="snapshot" aria-hidden="true"></span>
+            <span class="lesson-body"><small>美食 · 拉面食堂</small><strong>五碗拉面，要煮几锅？</strong><span>批处理</span></span>
+            <span class="done"><svg class="icon" aria-hidden="true"><use href="icons.svg#arrow"></use></svg></span>
+          </a>
+          <a class="lesson travel" href="#travel" data-open="travel" data-station="travel">
+            <span class="snapshot" aria-hidden="true"></span>
+            <span class="lesson-body"><small>旅行 · 海风电车</small><strong>下一班车，赶得上吗？</strong><span>工具调用</span></span>
+            <span class="done"><svg class="icon" aria-hidden="true"><use href="icons.svg#arrow"></use></svg></span>
+          </a>
+        </div>
+      </div>
+      <p id="notice" role="status"></p>
+      <div id="screening-note" hidden><svg class="icon" aria-hidden="true"><use href="icons.svg#play"></use></svg><div><b>动画放映室</b><p>第一集上线后，就能在这里选择 YouTube、小红书或 TikTok 观看。</p></div></div>
+      <noscript>启用 JavaScript 后可以在地图上答题、盖章。也可以先看<a href="https://github.com/michi-koko-ai/miko-atlas-public/tree/main/classroom#readme">公开的图文目录</a>。</noscript>
+    </section>
+  </main>
+  <footer><a href="../">← Miko Atlas</a><span>Miko AI Classroom　·　猫岛小课堂</span><a href="#island">回到地图 ↑</a></footer>
+  <dialog id="window" aria-labelledby="window-title">
+    <form method="dialog"><button class="close" aria-label="关闭，返回上一页" autofocus><svg class="icon" aria-hidden="true"><use href="icons.svg#close"></use></svg></button></form>
+    <div id="window-body"></div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 110" role="img" aria-label="Miko AI Classroom">
+  <defs>
+    <path id="miko" d="M42 79l2-53 21 34 20-35 3 53 M109 47v30 M131 23v55 M158 43l-25 20 M145 56l16 21 M205 60a16 18 0 1 1-32 0 16 18 0 1 1 32 0"/>
+    <path id="ai" d="M237 77l20-51 20 51 M244 62h26 M295 28v47 M288 27h14 M288 76h14"/>
+    <path id="room" d="M373 32C356 17 334 29 334 52s21 35 40 19 M390 22v54 M436 45v32 M435 61a15 17 0 1 0-30 0 15 17 0 1 0 30 0 M473 47c-13-9-29 2-17 10 4 3 22 3 17 15-3 7-16 7-23 2 M509 47c-13-9-29 2-17 10 4 3 22 3 17 15-3 7-16 7-23 2 M526 45v32 M526 59q5-16 15-15 M580 61a15 17 0 1 1-30 0 15 17 0 1 1 30 0 M624 61a15 17 0 1 1-30 0 15 17 0 1 1 30 0"/>
+    <path id="end" d="M640 44v33 M640 60c0-20 24-22 24-4v21 M664 60c0-20 24-22 24-4v21"/>
+    <g id="words"><use href="#miko"/><use href="#ai"/><use href="#room"/><use href="#end"/></g>
+    <path id="spark" d="M0-14Q3-3 12 0 2 3 0 14-2 3-12 0-2-2 0-14Z"/>
+    <path id="ear" d="M39 31 40 9l20 12M72 19 89 9l1 27"/>
+  </defs>
+  <g transform="translate(0 4) scale(.9 .97)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <g stroke="#28506c" stroke-width="28" opacity=".6" transform="translate(0 6)"><use href="#words"/></g>
+    <use href="#ear" stroke="#fffdf0" stroke-width="14" fill="#fffdf0"/>
+    <use href="#words" stroke="#fffdf0" stroke-width="28"/>
+    <use href="#ear" stroke="#124764" stroke-width="5" fill="#ffab82"/>
+    <use href="#words" transform="translate(0 2.5)" stroke="#133f5b" stroke-width="15"/>
+    <use href="#miko" stroke="#247597" stroke-width="13"/>
+    <use href="#ai" stroke="#ff7849" stroke-width="14.5"/>
+    <use href="#room" stroke="#185673" stroke-width="12.8"/>
+    <use href="#end" stroke="#185673" stroke-width="12.8"/>
+    <circle cx="109" cy="24" r="10.8" fill="#ffc94b" stroke="#fffdf0" stroke-width="5"/>
+    <g stroke="#fffdf0" stroke-width="5" fill="#ffbc36" paint-order="stroke fill">
+      <use href="#spark" transform="translate(18 61) rotate(-9)"/>
+      <use href="#spark" transform="translate(710 30) rotate(9) scale(1.26)"/>
+      <use href="#spark" transform="translate(718 61) scale(.61)"/>
+    </g>
+  </g>
+</svg>

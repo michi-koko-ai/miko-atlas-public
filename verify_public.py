@@ -1,5 +1,6 @@
 """Check the staged public catalogue, generated files and interactive guides before publishing."""
 import html
+from datetime import date
 import json
 from pathlib import Path
 import re
@@ -31,10 +32,62 @@ def check_reading_editions():
     assert f'href="../content/pages/{slug}/"' in legacy and f'href="{original}"' in legacy
     assert "不是之前的完整译文页面" in legacy
 
+def check_classroom():
+    """Only public post permalinks go in the video directory."""
+    for page in ("index.html", "dist/index.html", "explore/index.html"):
+        if 'href="../classroom/"' not in (root / page).read_text(encoding="utf-8"):
+            raise ValueError(f"Missing classroom entrance in {page}")
+    for asset in ("index.html", "classroom.css", "classroom.js", "wordmark.svg",
+                  "icons.svg", "island.webp", "island-portrait.webp", "hanabi.webp"):
+        if not (root / "classroom" / asset).is_file():
+            raise ValueError(f"Missing island asset: {asset}")
+    patterns = {
+        "youtube": r"https://www\.youtube\.com/(?:watch\?v=|shorts/)([A-Za-z0-9_-]{11})",
+        "xiaohongshu": r"https://www\.xiaohongshu\.com/explore/([0-9a-f]{24})",
+        "tiktok": r"https://www\.tiktok\.com/@[A-Za-z0-9._]{1,32}/video/([0-9]{10,25})",
+    }
+    catalog = json.loads((root / "classroom/episodes.json").read_text(encoding="utf-8"))
+    if not isinstance(catalog, list):
+        raise ValueError("Video directory must be an array")
+    guide = (root / "classroom/README.md").read_text(encoding="utf-8")
+    ids, posts = set(), set()
+    for item in catalog:
+        if not isinstance(item, dict) or set(item) != {"id","title","summary","station","published","links"}:
+            raise ValueError("Unexpected fields on a classroom entry")
+        key = item["id"]
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key) or key in ids:
+            raise ValueError("Invalid or duplicate classroom id")
+        ids.add(key)
+        if item["station"] not in ("anime", "culture", "food", "travel"):
+            raise ValueError(f"Unknown station on {key}")
+        if date.fromisoformat(item["published"]).isoformat() != item["published"]:
+            raise ValueError(f"Invalid date on {key}")
+        for field in ("title", "summary"):
+            value = item[field]
+            if (not isinstance(value,str) or not value.strip() or
+                    re.search(r"[\x00-\x1f<>]|://|@|\[待填\]",value)):
+                raise ValueError(f"Expected public plain text on {key}")
+        links = item["links"]
+        if not isinstance(links,dict) or not links or not links.keys() <= patterns.keys():
+            raise ValueError(f"Expected at least one public platform on {key}")
+        for platform, urls in links.items():
+            if not isinstance(urls,list) or not urls:
+                raise ValueError(f"Missing public URL on {key}")
+            for url in urls:
+                match = re.fullmatch(patterns[platform],url)
+                if not match or (platform,match[1]) in posts:
+                    raise ValueError(f"Invalid or duplicate public link on {key}")
+                if guide.count(f"]({url})") != 1:
+                    raise ValueError(f"Rebuild the classroom guide for {key}")
+                posts.add((platform,match[1]))
+    if guide.count("/classroom/#episode-") != len(catalog):
+        raise ValueError("Public classroom guide is out of date")
+    return len(catalog)
+
 def main():
     staged = git("diff", "--cached", "--name-only", "-z").decode().split("\0")[:-1]
     targets = {p for p in staged if p}
-    targets |= {str(f.relative_to(root)) for area in ("content/entries", "dist", "explore", "podcasts", "read")
+    targets |= {str(f.relative_to(root)) for area in ("content/entries", "dist", "explore", "podcasts", "read", "classroom")
                 for f in (root / area).rglob("*") if f.is_file()}
     forbidden = re.compile(
         r"claude\.ai/(?:artifact|chat|project)|chatgpt\.com/|[\w.-]+\.chatgpt\.site|"
@@ -48,6 +101,7 @@ def main():
     if 'href="../explore/?s=reading"' not in bridge or not (root / "explore/index.html").is_file():
         raise ValueError("Legacy /read/ must link to the current Explore reading view")
     check_reading_editions()
+    nclassroom = check_classroom()
     ntext = 0
     for path in sorted(targets):
         f = root / path
@@ -77,7 +131,7 @@ def main():
                 assert (root / subpath).exists() and subpath != dest.path, e["id"]
     if git("diff", "--name-only"):
         raise ValueError("Unstaged changes detected, recheck the staged version")
-    print(f"Verified {len(entries)} public records, {ntext} text files, {len(staged)} staged paths")
+    print(f"Verified {len(entries)} public records, {nclassroom} classroom videos, {ntext} text files, {len(staged)} staged paths")
     print("Staged tree", git("write-tree").decode().strip())
 
 if __name__ == "__main__":

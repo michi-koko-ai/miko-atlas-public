@@ -1,8 +1,16 @@
 # Miko Atlas
 
-[首页](https://michi-koko-ai.github.io/miko-atlas-public/) · [阅读](https://michi-koko-ai.github.io/miko-atlas-public/explore/?s=reading) · [Miko 研究](https://michi-koko-ai.github.io/miko-atlas-public/explore/?s=research) · [文章与观点](https://michi-koko-ai.github.io/miko-atlas-public/explore/?s=writing) · [作品集](https://michi-koko-ai.github.io/miko-atlas-public/explore/?s=artifacts) · [讨论](https://michi-koko-ai.github.io/miko-atlas-public/explore/?s=discuss)
+[首页](https://michi-koko-ai.github.io/miko-atlas-public/) · [AI 课堂](https://michi-koko-ai.github.io/miko-atlas-public/classroom/) · [阅读](https://michi-koko-ai.github.io/miko-atlas-public/explore/?s=reading) · [Miko 研究](https://michi-koko-ai.github.io/miko-atlas-public/explore/?s=research) · [文章与观点](https://michi-koko-ai.github.io/miko-atlas-public/explore/?s=writing) · [作品集](https://michi-koko-ai.github.io/miko-atlas-public/explore/?s=artifacts) · [讨论](https://michi-koko-ai.github.io/miko-atlas-public/explore/?s=discuss)
 
 Miko Atlas 收录公开阅读笔记、原创研究、文章和互动作品。按栏目看作品的来历，按专题追踪一个问题。每则观点都能展开查看依据，讨论页把两种看法放在一起，给出可以区分它们的检验方法。
+
+## [Miko AI Classroom · 猫岛小课堂](https://michi-koko-ai.github.io/miko-atlas-public/classroom/)
+
+[![Michi 和 Koko 邀你登上猫岛，去放映厅、神社、拉面店和海边车站学 AI](classroom/island.webp)](https://michi-koko-ai.github.io/miko-atlas-public/classroom/)
+
+点一站，试一道题。集齐四枚章后，打开 Michi 和 Koko 寄来的花火夜明信片。
+
+[动漫放映厅](https://michi-koko-ai.github.io/miko-atlas-public/classroom/#anime) · [夏祭神社](https://michi-koko-ai.github.io/miko-atlas-public/classroom/#culture) · [拉面食堂](https://michi-koko-ai.github.io/miko-atlas-public/classroom/#food) · [海风电车](https://michi-koko-ai.github.io/miko-atlas-public/classroom/#travel) · [课程目录与三平台观看入口](https://michi-koko-ai.github.io/miko-atlas-public/classroom/#courses) · [GitHub 图文目录](classroom/)
 
 ## 研究专题
 
@@ -14,7 +22,7 @@ Miko Atlas 收录公开阅读笔记、原创研究、文章和互动作品。按
 - [推理与成本](https://michi-koko-ai.github.io/miko-atlas-public/explore/?topic=inference)
 - [产品与人](https://michi-koko-ai.github.io/miko-atlas-public/explore/?topic=people)
 
-[研究特刊与配套精读](https://michi-koko-ai.github.io/miko-atlas-public/research/) · [五种交互导览](https://michi-koko-ai.github.io/miko-atlas-public/explore/) · [知识海图](https://michi-koko-ai.github.io/miko-atlas-public/dist/sea.html) · [播客书架](https://michi-koko-ai.github.io/miko-atlas-public/podcasts/)
+[研究特刊与配套精读](https://michi-koko-ai.github.io/miko-atlas-public/research/) · [六种互动导览](https://michi-koko-ai.github.io/miko-atlas-public/explore/) · [知识海图](https://michi-koko-ai.github.io/miko-atlas-public/dist/sea.html) · [播客书架](https://michi-koko-ai.github.io/miko-atlas-public/podcasts/)
 
 ## 增加作品
 

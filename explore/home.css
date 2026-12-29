@@ -271,3 +271,20 @@ details summary{padding-block:6px}
 #scope:not(.topic-cards) a{white-space:nowrap}
 @media(max-width:760px){#scope:not(.topic-cards){column-gap:12px}#scope:not(.topic-cards) a{font-size:12px}#headline p{max-width:70%}}
 @media(max-width:374px){#scope:not(.topic-cards){column-gap:8px}}
+
+/* Keep the sixth guide reachable from the static and hydrated menus. */
+#menu .classroom-link{color:#126457;font-weight:750;white-space:nowrap}
+.classroom-result{display:grid;gap:7px;background:#e6f1e6;padding:18px 22px;margin:14px 0;border-radius:14px;font-size:15px}
+.classroom-result b{font-size:18px}.classroom-result:hover b{text-decoration:underline;text-underline-offset:4px}
+@media(min-width:961px) and (max-width:1180px){
+  #menu{gap:clamp(10px,1.35vw,16px);font-size:13px}
+  .exhibits h2{font-size:18px}.exhibits .desc{font-size:12px}
+}
+@media(min-width:621px) and (max-width:960px){
+  .exhibits a:nth-child(n+4){grid-column:span 2}
+}
+@media(max-width:620px){
+  .exhibits a.island-guide:last-child{grid-column:span 2}
+  .island-guide img{object-position:50% 78%!important}
+}
+@media(max-width:374px){#menu{gap:3px;font-size:11.5px}}

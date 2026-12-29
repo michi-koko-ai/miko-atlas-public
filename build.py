@@ -3,6 +3,7 @@
 
 Sources (all JSON, one thing per file):
   content/atlas.json                     channels, topic guides, discussions and linked artifacts
+  classroom/episodes.json                public video links for the interactive map and GitHub guide
   site.json                              public branding, acts, themes
   content/islands/<id>/island.json       one knowledge island (+ overview: learning path, open questions)
   content/islands/<id>/insights.json     dated insight log for that island
@@ -702,3 +703,41 @@ subset = {"entries": [dict(e, **meta[e["id"]]) for e in data["entries"] if e.get
           "destinations": edition["destinations"], "topics": collection["topics"]}
 with open(research_page, "w", encoding="utf-8") as f:
     f.write(gallery_html[:start] + js(subset) + gallery_html[end:])
+
+# The island and the GitHub directory share one public list of video links.
+def classroom_guide(items):
+    base = PAGES.rstrip("/") + "/classroom/"
+    stops = {
+        "anime": ("动漫放映厅", "下一格，Koko 会说什么？", "贪心解码"),
+        "culture": ("夏祭神社", "夏祭到底几点亮灯？", "检索增强生成"),
+        "food": ("拉面食堂", "五碗拉面，要煮几锅？", "批处理"),
+        "travel": ("海风电车", "下一班车，赶得上吗？", "工具调用"),
+    }
+    channels = {"youtube": "YouTube", "xiaohongshu": "小红书", "tiktok": "TikTok"}
+    lines = ["<!-- Generated from classroom/episodes.json by build.py -->",
+             f"# [Miko AI Classroom · 猫岛小课堂]({base})", "",
+             f"[![与 Michi、Koko 一起去猫岛](island.webp)]({base})", "",
+             "点一座地标，替两只猫做个决定。四站都盖了章，就能收到一张花火夜明信片。", "",
+             "| 选一站 | 先猜猜看 | 学到什么 |", "|---|---|---|"]
+    for slug, (name, question, concept) in stops.items():
+        lines.append(f"| [{name}]({base}#{slug}) | {question} | {concept} |")
+    lines.extend(["", f"## [动画放映室]({base}#courses)", ""])
+    if not items:
+        lines.append("第一集上线后，这里会收录 YouTube、小红书和 TikTok 上的观看链接。")
+    def clean(value):
+        return re.sub(r"([\\\[\]*_!|])", r"\\\1", html.escape(value, quote=False))
+    for entry in sorted(items, key=lambda x: x["published"], reverse=True):
+        name = stops[entry["station"]][0]
+        lines.extend([f'### [{clean(entry["title"])}]({base}#episode-{entry["id"]})', "",
+                      f'{entry["published"]} · {name}　{clean(entry["summary"])}', ""])
+        watch = []
+        for platform, label in channels.items():
+            urls = entry["links"].get(platform, [])
+            for num, url in enumerate(urls, 1):
+                suffix = f" {num}/{len(urls)}" if len(urls) > 1 else ""
+                watch.append(f"[{label}{suffix}]({url})")
+        lines.extend([" · ".join(watch), ""])
+    return "\n".join(lines).rstrip() + "\n"
+
+with open(os.path.join(HERE, "classroom", "README.md"), "w", encoding="utf-8") as guide:
+    guide.write(classroom_guide(J("classroom", "episodes.json")))

@@ -39,7 +39,9 @@
       ...e.tags,...e.tags.map(label),...e.keywords||[],...e.insights||[],names(e),meta[e.id].label,channels[meta[e.id].channel]];
     const index=new Map(entries.map(e=>[e.id,corpus(e).join(' ')]));
     const navigation=Object.entries(channels);
+    const classroom=$('menu').querySelector('.classroom-link');
     $('menu').innerHTML=navigation.map(([id,name])=>`<a data-section="${id}" href="${path({s:id})}">${h(name)}</a>`).join('');
+    if(classroom)$('menu').append(classroom);
     $('count').textContent=entries.length+' 篇资料　·　'+points.length+' 则观点';
     subject.innerHTML=options(topicList.map(([id,t])=>[id,t.title]),'全部专题');
     $('fields').innerHTML=sections.map(s=>`<button type="button" data-area="${h(s.id)}" style="--tone:${h(s.color)}" aria-pressed="false">${h(short[s.id]||s.name)} <span></span></button>`).join('');
@@ -174,7 +176,9 @@
         scope.hidden=true;
         scope.innerHTML='';
       }
-      const total=docs.length+notes.length+objects.length+debates.length;
+      const classroomHit=word.trim()&&(!s||s==='artifacts')&&!topic&&!area&&!medium&&
+        matches(word,'Miko AI Classroom Mico 猫岛小课堂 AI课堂 AI 课堂 动漫 美食 文化 旅行 动画 互动 集章 贪心解码 检索增强生成 批处理 工具调用');
+      const total=docs.length+notes.length+objects.length+debates.length+Number(!!classroomHit);
       $('result-count').textContent=total+' 项';
       const take=(arr,n=3)=>hub?arr.slice(0,n):arr;
       let html='';
@@ -198,6 +202,7 @@
         group('观点','writing',notes,arr=>grid(arr.map(point).join(''),'opinions'));
         if(debates.length)html+=(!s?subtitle('讨论 · '+debates.length):'')+debates.map(discussion).join('');
       }
+      if(classroomHit)html='<a class="classroom-result" href="../classroom/"><b>Miko AI Classroom · 猫岛小课堂 ↗</b><span>跟着 Michi 和 Koko 逛四站，学 AI、答题、集章。</span></a>'+html;
       $('matches').innerHTML=html||'<p class="no-results">没有符合条件的内容。试试别的关键词，或清除筛选。</p>';
     }
     function set(changes,replace=false){
