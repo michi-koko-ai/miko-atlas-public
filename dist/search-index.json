@@ -87,6 +87,48 @@
    ]
   },
   {
+   "id": "entry:2026-12-29-claude-projects",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-29-claude-projects",
+   "island": "agents",
+   "date": "2026-12-29",
+   "title": "Claude 的「项目」到底是哪一个？四种 Project 一次讲清",
+   "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-claude-projects/",
+   "summary": "2026 年 12 月的 Projects 是四样东西：经典 claude.ai 项目、新版 Projects beta（协调者加并行云端线程）、本地 Claude Code 工作区、Cowork 项目；Duet 没有自己的项目容器。跨项目通信只在新版里 opt-in 开放，经典项目彼此隔离。",
+   "insights": [
+    "先分清四种含义再谈最佳实践：经典项目解决重复交代背景，新版 beta 解决并行派活，本地工作区解决仓库级约定，Cowork 项目解决文件夹级任务组织。",
+    "CLAUDE.md 层级是拼接不是覆盖，写超过 200 行先想想哪条该变成 hook、skill 或删掉；确定性要求用 hook/deny，不靠 prompt 自觉。",
+    "云端线程读仓库的 CLAUDE.md、skills、agents，但不读 .mcp.json、settings hooks、权限和本地环境；本地配置搬上云要靠账号 connectors、skills、plugins。",
+    "Boris Cherny 2026-12-23 原话：95% 的工作在 Projects 里做；给目标不给步骤、verify skill、routines、PRODUCT/DESIGN/SECURITY.md 是他的高频动作。"
+   ],
+   "tags": [
+    "编程智能体",
+    "Harness",
+    "编排与长任务",
+    "上下文工程",
+    "智能体记忆",
+    "coding-agents",
+    "agent-harness",
+    "orchestration",
+    "context-engineering",
+    "agent-memory"
+   ],
+   "keywords": [
+    "claude-projects",
+    "claude-code",
+    "cowork",
+    "claude-duet",
+    "boris-cherny",
+    "claude-md",
+    "coordinator",
+    "cross-project-messaging",
+    "Miko 的研究",
+    "Miko Research",
+    "专题研究",
+    "文件与调度"
+   ]
+  },
+  {
    "id": "entry:2026-12-27-solo-agents-2027",
    "kind": "entry",
    "anchor": "#entry-2026-12-27-solo-agents-2027",

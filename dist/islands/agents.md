@@ -42,12 +42,15 @@
 - 无人值守的软件工厂能不能成立？
 
 ## 标签
-Harness（29）、多智能体（24）、主动式智能体（21）、评测（20）、智能体架构（19）、编排与长任务（17）、编程智能体（17）、Agent 基础设施（12）、智能体记忆（11）、人在回路（10）、安全与权限（7）、上下文工程（7）、成本（6）、可观测性（6）、注意力与打扰（5）、企业智能体（4）、MCP 与工具（4）、学习路线与综述（4）、代码审查与验证（3）、人与 AI 协作（3）、自我改进（3）、AI 产品与发布（3）、AI 与经济（2）、提示词（2）、上下文压缩（2）、模型路由（2）、提示缓存（2）、推理服务（1）、KV 缓存（1）、大模型（1）、可复现（1）
+Harness（30）、多智能体（24）、主动式智能体（21）、评测（20）、智能体架构（19）、编排与长任务（18）、编程智能体（18）、智能体记忆（12）、Agent 基础设施（12）、人在回路（10）、上下文工程（8）、安全与权限（7）、成本（6）、可观测性（6）、注意力与打扰（5）、企业智能体（4）、MCP 与工具（4）、学习路线与综述（4）、代码审查与验证（3）、人与 AI 协作（3）、自我改进（3）、AI 产品与发布（3）、AI 与经济（2）、提示词（2）、上下文压缩（2）、模型路由（2）、提示缓存（2）、推理服务（1）、KV 缓存（1）、大模型（1）、可复现（1）
 
-## 条目（87）
+## 条目（88）
 - [蜂群怎么组织，决定强模型能跑多远？](https://www.letta.com/blog/studying-swarm-architectures/) — Letta 用同一批模型比较 Message Board、Metaharness 与 Dynamic Workflows：同模型只换 harness，vLLM 优化加速从 +12.6% 到 +42.3%；Message Board 平均最强，Dynamic Workflows 更省成本，隔离 worker 的 Metaharness 明显最弱。蜂群没有抹平模型差距，反而把前沿模型优势放大。（博客 · 2026-12-29）
   - 收获：组织方式是一阶变量：同一模型换 harness，结果差三倍多；只比模型、不比协作拓扑，会把 harness 的功劳记到模型头上。；Message Board 的 peer-to-peer 消息让 worker 能快速报 bug、及时止损；共享状态和横向通信比各干各的隔离并行更重要。；Dynamic Workflows 把成本控制做得最好，但上限取决于 orchestrator 写出的 workflow 代码质量，强模型也可能在这一步失手。；蜂群放大而非缩小前沿差距：单 Flash +6.8%、Flash 蜂群 +11.3%、单 Astra +13.7%、Astra 蜂群 +33.6%，协调能力本身吃模型智力。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-letta-swarm-architectures/
+- [Claude 的「项目」到底是哪一个？四种 Project 一次讲清](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-claude-projects/) — 2026 年 12 月的 Projects 是四样东西：经典 claude.ai 项目、新版 Projects beta（协调者加并行云端线程）、本地 Claude Code 工作区、Cowork 项目；Duet 没有自己的项目容器。跨项目通信只在新版里 opt-in 开放，经典项目彼此隔离。（笔记 · 2026-12-29）
+  - 收获：先分清四种含义再谈最佳实践：经典项目解决重复交代背景，新版 beta 解决并行派活，本地工作区解决仓库级约定，Cowork 项目解决文件夹级任务组织。；CLAUDE.md 层级是拼接不是覆盖，写超过 200 行先想想哪条该变成 hook、skill 或删掉；确定性要求用 hook/deny，不靠 prompt 自觉。；云端线程读仓库的 CLAUDE.md、skills、agents，但不读 .mcp.json、settings hooks、权限和本地环境；本地配置搬上云要靠账号 connectors、skills、plugins。；Boris Cherny 2026-12-23 原话：95% 的工作在 Projects 里做；给目标不给步骤、verify skill、routines、PRODUCT/DESIGN/SECURITY.md 是他的高频动作。
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-claude-projects/
 - [2027 AI Agents · 一人创业机会图谱](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-27-solo-agents-2027/) — 从退回的发票到不该发出的提醒，拆解 20 个一人可试的智能体生意。调整权重、添加自己的想法，算一算首单和每月能接的单量。（笔记 · 2026-12-27）
   - 收获：把采用率、实际用量与付费意愿分开，回查 54 份资料和 10 条 X 讨论。；按验收结果估算成本，把复核和返工的时间算进去。；选一个客户、一条工作流，写下首单报价和停止条件。
   - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-27-solo-agents-2027/

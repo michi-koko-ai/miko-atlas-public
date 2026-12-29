@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Claude Projects 终极版 · 项目机制与最佳实践</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f1ec; --panel:#fffdf9; --panel2:#ece7dd; --ink:#1d1a16; --muted:#6b6257;
+  --line:#ddd3c3; --accent:#c2512f; --accent2:#1f6f6b; --accent3:#b07d10; --accent4:#4a5fa5;
+  --dark:#171310; --darkpanel:#241d18; --cream:#f7ead9;
+  --good:#1f7a4d; --bad:#b03a2e; --warn:#9a6b00;
+  --radius:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#14110e;--panel:#1e1a16;--panel2:#28211b;--ink:#f0e8dc;--muted:#b3a693;--line:#3a322a;
+  --accent:#e07a52;--accent2:#4db8b0;--accent3:#e0aa3e;--accent4:#8fa3e0;--dark:#0e0b09;--darkpanel:#1c1712;--cream:#f7ead9;
+  --good:#5cc98a;--bad:#e07a6a;--warn:#e0aa3e;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,sans-serif;line-height:1.75;font-size:16px;
+ padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,[role="button"],select,summary,input{min-height:40px}
+a{color:var(--accent2);text-underline-offset:3px}
+code,.mono{font-family:"IBM Plex Mono",monospace;font-size:.86em;background:var(--panel2);padding:.08em .38em;border-radius:6px;word-break:break-word}
+h1,h2,h3{font-family:"Noto Serif SC",serif;line-height:1.3;margin:0}
+h2{font-size:clamp(1.55rem,4.5vw,2.3rem);font-weight:900;margin-bottom:.35em}
+h3{font-size:1.12rem;font-weight:900}
+p{margin:.55em 0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+section{padding:52px 0 10px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px}
+.lede{color:var(--muted);max-width:760px;font-size:1.02rem}
+.en{color:var(--muted);font-size:.88em}
+/* hero */
+.hero{background:var(--dark);color:var(--cream);padding:54px 0 46px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -120px -190px auto;width:460px;height:460px;border-radius:50%;
+ background:radial-gradient(circle,rgba(194,81,47,.5),transparent 65%)}
+.hero h1{font-size:clamp(2rem,6.5vw,3.6rem);font-weight:900;max-width:820px;position:relative;z-index:1}
+.hero h1 .hl{color:#e8916d}
+.hero .sub{max-width:780px;color:#d8c9b4;font-size:1.05rem;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;position:relative;z-index:1}
+.chip{border:1px solid #57493a;border-radius:999px;padding:5px 13px;font-size:.82rem;color:#e8dbc6}
+.chip b{color:#fff}
+.quote-hero{margin-top:26px;border-left:4px solid var(--accent);background:rgba(255,255,255,.05);padding:16px 20px;border-radius:0 14px 14px 0;max-width:780px;position:relative;z-index:1}
+.quote-hero q{font-family:"Noto Serif SC",serif;font-size:1.18rem;font-weight:600}
+.quote-hero .who{color:#c9b797;font-size:.85rem;margin-top:6px}
+/* nav */
+nav.toc{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+nav.toc a{white-space:nowrap;text-decoration:none;color:var(--ink);font-size:.86rem;font-weight:700;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);display:inline-flex;align-items:center;min-height:40px}
+nav.toc a:hover{border-color:var(--accent);color:var(--accent)}
+/* evidence labels */
+.ev{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:600;letter-spacing:.05em;
+ padding:2px 8px;border-radius:999px;vertical-align:middle;white-space:nowrap}
+.ev-official{background:color-mix(in srgb,var(--accent2) 16%,transparent);color:var(--accent2);border:1px solid var(--accent2)}
+.ev-boris{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);border:1px solid var(--accent)}
+.ev-secondary{background:color-mix(in srgb,var(--accent3) 16%,transparent);color:var(--accent3);border:1px solid var(--accent3)}
+.ev-unverified{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad);border:1px solid var(--bad)}
+.ev-independent{background:color-mix(in srgb,var(--accent4) 16%,transparent);color:var(--accent4);border:1px solid var(--accent4)}
+/* cards & grids */
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card h3{margin-bottom:6px}
+.num{font-family:"IBM Plex Mono",monospace;font-size:1.9rem;font-weight:600;color:var(--accent);line-height:1}
+.callout{background:color-mix(in srgb,var(--accent) 8%,var(--panel));border:1px solid var(--accent);border-radius:var(--radius);padding:18px 20px;margin:18px 0}
+.callout.teal{background:color-mix(in srgb,var(--accent2) 8%,var(--panel));border-color:var(--accent2)}
+.callout.warn{background:color-mix(in srgb,var(--warn) 9%,var(--panel));border-color:var(--warn)}
+ul.tight{margin:.4em 0;padding-left:1.25em}
+ul.tight li{margin:.3em 0}
+small.note{color:var(--muted);font-size:.85rem}
+/* meaning map */
+.meanings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:12px;margin:22px 0 14px}
+.meaning-btn{text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);padding:16px;cursor:pointer;color:var(--ink);font-family:inherit;transition:border-color .15s,transform .15s}
+.meaning-btn:hover{transform:translateY(-2px)}
+.meaning-btn .tag{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.08em}
+.meaning-btn .name{font-family:"Noto Serif SC",serif;font-weight:900;font-size:1.08rem;display:block;margin:4px 0 2px}
+.meaning-btn .desc{font-size:.85rem;color:var(--muted);display:block;line-height:1.55}
+.meaning-btn[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--panel))}
+.meaning-btn.c2[aria-pressed="true"]{border-color:var(--accent2);background:color-mix(in srgb,var(--accent2) 7%,var(--panel))}
+.meaning-btn.c3[aria-pressed="true"]{border-color:var(--accent3);background:color-mix(in srgb,var(--accent3) 8%,var(--panel))}
+.meaning-btn.c4[aria-pressed="true"]{border-color:var(--accent4);background:color-mix(in srgb,var(--accent4) 8%,var(--panel))}
+.detail{background:var(--dark);color:var(--cream);border-radius:20px;padding:26px}
+.detail h3{color:#fff;font-size:1.35rem}
+.detail .en{color:#c9b797}
+.detail code{background:#33291f;color:#f0d9b8}
+.detail a{color:#8fd8d2}
+.detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px;margin-top:14px}
+.detail-grid h4{margin:0 0 6px;font-size:.85rem;letter-spacing:.1em;color:#e8916d;font-family:"IBM Plex Mono",monospace}
+.detail ul{margin:0;padding-left:1.2em}
+.detail li{margin:.35em 0}
+/* timeline */
+.timeline{position:relative;margin:26px 0 6px;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:3px;border-radius:3px;background:linear-gradient(var(--accent2),var(--accent),var(--accent3))}
+.tl-item{position:relative;padding:0 0 20px}
+.tl-item::before{content:"";position:absolute;left:-26px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.tl-date{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.85rem;color:var(--accent)}
+.tl-item p{margin:2px 0;max-width:820px}
+/* coordinator diagram */
+.diagram{background:var(--dark);border-radius:20px;padding:26px 20px;color:var(--cream);margin:20px 0;overflow:hidden}
+.diagram .cap{font-family:"IBM Plex Mono",monospace;font-size:.75rem;letter-spacing:.12em;color:#c9b797;text-transform:uppercase;margin-bottom:16px}
+.coord-flow{display:flex;flex-direction:column;align-items:center;gap:0}
+.node{background:var(--darkpanel);border:1.5px solid #57493a;border-radius:14px;padding:13px 18px;text-align:center;max-width:460px;width:100%}
+.node b{color:#fff;display:block}
+.node span{font-size:.85rem;color:#c9b797}
+.node.hero-node{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,var(--darkpanel))}
+.arrow{color:#e8916d;font-size:1.25rem;line-height:1.5}
+.threads{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px;width:100%}
+.thread{background:var(--darkpanel);border:1.5px dashed #6b5844;border-radius:14px;padding:14px}
+.thread b{color:#fff;display:block;font-size:.95rem}
+.thread span{font-size:.82rem;color:#c9b797;display:block;line-height:1.55}
+.thread .st{font-family:"IBM Plex Mono",monospace;font-size:.7rem;padding:2px 8px;border-radius:999px;display:inline-block;margin-top:8px}
+.st-work{background:rgba(77,184,176,.2);color:#8fd8d2}
+.st-wait{background:rgba(224,170,62,.2);color:#eec97e}
+.st-review{background:rgba(224,122,82,.22);color:#f2ab8d}
+.overview-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.overview-bar span{border:1px solid #57493a;border-radius:999px;padding:5px 12px;font-size:.8rem;color:#e8dbc6}
+/* hierarchy stack */
+.stack{display:flex;flex-direction:column;gap:8px;margin:20px 0}
+.layer{text-align:left;font-family:inherit;cursor:pointer;color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:14px 18px;display:flex;gap:14px;align-items:baseline;background:var(--panel);width:100%}
+.layer .lv{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--accent);white-space:nowrap}
+.layer .lt{font-weight:900}
+.layer .ld{color:var(--muted);font-size:.88rem}
+.layer[aria-pressed="true"]{border-color:var(--accent2);background:color-mix(in srgb,var(--accent2) 8%,var(--panel))}
+.layer-detail{background:var(--panel2);border-radius:14px;padding:18px 20px;min-height:96px}
+/* file tree */
+.tree{background:var(--dark);color:#e8dbc6;border-radius:16px;padding:20px 22px;font-family:"IBM Plex Mono",monospace;font-size:.86rem;line-height:2;white-space:pre-wrap;word-break:break-word}
+@media(max-width:680px){.tree{font-size:.76rem;padding:16px}nav.toc{position:static}nav.toc .wrap{flex-wrap:wrap;overflow-x:visible}}
+.tree .cm{color:#9c8a72}.tree .hot{color:#f2ab8d;font-weight:600}.tree .teal{color:#8fd8d2}
+/* simulator */
+.sim{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin:20px 0}
+.toggle-row{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.toggle-row:last-child{border-bottom:none}
+.toggle-row .tt{font-weight:700}
+.toggle-row .td{font-size:.85rem;color:var(--muted);line-height:1.55}
+.switch{flex:none;width:58px;height:34px;border-radius:999px;border:2px solid var(--line);background:var(--panel2);cursor:pointer;position:relative;padding:0}
+.switch::after{content:"";position:absolute;top:3px;left:4px;width:24px;height:24px;border-radius:50%;background:var(--muted);transition:left .18s,background .18s}
+.switch[aria-checked="true"]{background:color-mix(in srgb,var(--accent2) 30%,var(--panel));border-color:var(--accent2)}
+.switch[aria-checked="true"]::after{left:26px;background:var(--accent2)}
+.sim-out{background:var(--dark);color:var(--cream);border-radius:var(--radius);padding:22px}
+.sim-out h3{color:#fff}
+.sim-out li{margin:.45em 0}
+.sim-out ul{padding-left:1.2em;margin:.4em 0}
+.yes{color:var(--good);font-weight:900}.no{color:var(--bad);font-weight:900}.mid{color:var(--warn);font-weight:900}
+/* tables -> stacked on mobile */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);margin:18px 0}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.92rem}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.06em;background:var(--panel2)}
+tr:last-child td{border-bottom:none}
+@media (max-width:680px){
+  .tablewrap{overflow-x:visible;border:none;background:none}
+  table{min-width:0}
+  thead{display:none}
+  tr{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;padding:8px 4px}
+  td{display:block;border-bottom:none;padding:7px 14px}
+  td::before{content:attr(data-h);display:block;font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.08em;color:var(--accent);font-weight:600}
+  td:first-child{font-weight:900;font-size:1rem}
+  td:first-child::before{content:""}
+}
+/* segmented */
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.seg button{font-family:inherit;font-weight:700;font-size:.9rem;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.seg.teal button[aria-pressed="true"]{background:var(--accent2);border-color:var(--accent2)}
+/* deterministic scale */
+.scale{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:0;margin:20px 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.scale div{padding:18px;color:#fff}
+.scale b{display:block;font-size:1.02rem}
+.scale span{font-size:.85rem;opacity:.92;line-height:1.6;display:block}
+.s1{background:#7a9e7e}.s2{background:#4a8a7a}.s3{background:#2f6f6b}.s4{background:#8a4a2f}.s5{background:#6e2f1d}
+@media (prefers-color-scheme: dark){.s1{background:#3f5c42}.s2{background:#2c5548}.s3{background:#1f4a47}.s4{background:#5c3220}.s5{background:#471f13}}
+/* boris tips */
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px;margin:20px 0}
+.tip{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.tip .n{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-weight:600;font-size:.85rem}
+.tip h3{margin:4px 0 6px}
+.tip p{font-size:.93rem;color:var(--muted);margin:0}
+/* debate */
+.debate{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:14px;margin:18px 0}
+.side{border-radius:var(--radius);padding:20px;border:1.5px solid var(--line);background:var(--panel)}
+.side.a{border-top:6px solid var(--accent2)}.side.b{border-top:6px solid var(--accent)}
+.side h3{margin-bottom:8px}
+/* faq */
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 20px;margin:10px 0}
+summary{cursor:pointer;font-weight:900;font-family:"Noto Serif SC",serif;padding:12px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"＋ ";color:var(--accent);font-family:"IBM Plex Mono",monospace}
+details[open] summary::before{content:"－ "}
+details .ans{padding:0 0 16px;color:var(--muted)}
+details .ans b{color:var(--ink)}
+/* glossary */
+.search{width:100%;font-family:inherit;font-size:1rem;padding:13px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink)}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:12px;margin-top:16px}
+.term{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px 17px}
+.term b{font-family:"Noto Serif SC",serif}
+.term .en-term{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--accent2);display:block}
+.term p{font-size:.88rem;color:var(--muted);margin:.35em 0 0}
+.hidden{display:none!important}
+/* steps */
+.steps{counter-reset:step;margin:18px 0;padding:0;list-style:none}
+.steps li{counter-increment:step;position:relative;padding:0 0 16px 52px}
+.steps li::before{content:counter(step);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;
+ background:var(--accent);color:#fff;font-family:"IBM Plex Mono",monospace;font-weight:600;display:flex;align-items:center;justify-content:center}
+.steps li b{display:block}
+.steps li span{color:var(--muted);font-size:.94rem}
+footer{margin-top:64px;background:var(--dark);color:#c9b797;padding:44px 0 56px}
+footer h3{color:#fff;margin-bottom:12px}
+footer a{color:#8fd8d2}
+.src-list{columns:2;column-gap:36px;font-size:.9rem;padding-left:1.2em}
+@media(max-width:680px){.src-list{columns:1}}
+.src-list li{margin:.45em 0;break-inside:avoid}
+.legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0;font-size:.86rem;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker" style="color:#e8916d">Deep Research · 2026-12-29 · 终极版</div>
+    <h1>Claude “Projects” 不是一个东西，<span class="hl">是四种东西</span></h1>
+    <p class="sub">先纠正前提：2026 年 12 月，“project” 同时指经典版 claude.ai 项目、新版 Projects beta（协调者 + 并行云端线程）、本地 Claude Code 工作区、以及 Cowork 项目。而 <b>Claude Duet 没有自己的项目容器</b>——它是一个能去“拜访”这些项目的常驻主动智能体。分不清这四种，后面所有最佳实践都会串台。</p>
+    <div class="quote-hero">
+      <q>I do 95% of my work in Projects, and 5% in Tag</q>
+      <div class="who">— Boris Cherny（Claude Code 创造者，拼写 Cherny 不是 Cheny），2026-12-23 的 12 条 tips 开篇 <span class="ev ev-boris">BORIS FIRSTHAND</span><br>
+      他说的 Projects 是新版 beta，不是经典版，也不是本地终端——这正是他 2026 年 1 月“5 个终端标签页”工作流的反转。</div>
+    </div>
+    <div class="meta">
+      <span class="chip">证据标签 <b>Official / Boris firsthand / Secondary / Unverified</b></span>
+      <span class="chip">术语 <b>中英双语</b></span>
+      <span class="chip">图解 <b>全部交互重绘</b>（不热链官方/X 图片）</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="目录">
+  <div class="wrap">
+    <a href="#meanings">四种含义</a><a href="#why">为什么需要</a><a href="#timeline">时间线</a>
+    <a href="#newprojects">新版 Projects</a><a href="#local">本地工作区</a><a href="#cross">跨项目通信</a>
+    <a href="#surfaces">四界面对照</a><a href="#controls">确定性控制</a><a href="#practices">最佳实践</a>
+    <a href="#boris">Boris 的 tips</a><a href="#debate">正反两面</a><a href="#qa">教授问答</a>
+    <a href="#glossary">术语表</a><a href="#sources">来源</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- 1 meanings -->
+<section id="meanings">
+  <div class="kicker">01 · What are projects</div>
+  <h2>四种含义，一张地图 <span class="en">Four meanings, one map</span></h2>
+  <p class="lede">点任意一张卡看它的机制。记住一条主线：<b>经典版 = 装上下文的盒子；新版 = 派活的协调者；本地版 = 文件系统里的约定；Cowork 版 = 带文件夹的任务盒子；Duet = 没有盒子，只有访客权限。</b></p>
+  <div class="legend">证据标签：
+    <span class="ev ev-official">OFFICIAL 官方文档</span>
+    <span class="ev ev-boris">BORIS FIRSTHAND 本人原话</span>
+    <span class="ev ev-secondary">SECONDARY 二手转述</span>
+    <span class="ev ev-unverified">UNVERIFIED 未核实</span>
+  </div>
+  <div class="meanings" role="group" aria-label="四种 project 含义">
+    <button class="meaning-btn" data-m="classic" aria-pressed="true">
+      <span class="tag" style="color:var(--accent)">1A · 2024-06-25 上线</span>
+      <span class="name">经典 Claude Project</span>
+      <span class="desc">claude.ai 聊天里的自包含工作区：聊天 + 知识文件 + 项目指令 + 项目记忆。</span>
+    </button>
+    <button class="meaning-btn c2" data-m="newbeta" aria-pressed="false">
+      <span class="tag" style="color:var(--accent2)">1B/2B/3A · 2026 下半年 BETA</span>
+      <span class="name">新版 Projects（协调者）</span>
+      <span class="desc">一个协调者对话，派生并行云端线程；横跨 chat / Cowork / Claude Code。</span>
+    </button>
+    <button class="meaning-btn c3" data-m="local" aria-pressed="false">
+      <span class="tag" style="color:var(--accent3)">2A · 本地 GA</span>
+      <span class="name">Claude Code 本地工作区</span>
+      <span class="desc">你运行 <code>claude</code> 的那个目录：CLAUDE.md、.claude/、.mcp.json、会话。</span>
+    </button>
+    <button class="meaning-btn c4" data-m="cowork" aria-pressed="false">
+      <span class="tag" style="color:var(--accent4)">3B · 2026-03-20</span>
+      <span class="name">Cowork 项目</span>
+      <span class="desc">经典式工作区 + 文件夹/文件、指令、记忆、定时任务；正与 chat 合并。</span>
+    </button>
+    <button class="meaning-btn" data-m="duet" aria-pressed="false">
+      <span class="tag" style="color:var(--bad)">3C · 无项目容器</span>
+      <span class="name">Claude Duet</span>
+      <span class="desc">常驻主动智能体 app：主线程 + 频道 + Tasks + Make；能拜访项目，自己没有项目。</span>
+    </button>
+  </div>
+  <div class="detail" id="meaning-detail" aria-live="polite"></div>
+  <div class="callout warn">
+    <b>一句话判别法：</b>有人说“在 Projects 里工作”——先问：是 claude.ai 侧边栏的盒子（经典）、有协调者派线程的 beta（新版）、还是终端里 cd 进去的目录（本地）？Boris 2026-12-23 说的 95% 是<b>新版 beta</b>；他 2026 年 1 月的 5 个终端标签 + 5–10 个 web 会话，说的是<b>本地 + 云端会话</b>。同一个人、同一个词、十一个月、两种架构。
+  </div>
+</section>
+
+<!-- 2 why -->
+<section id="why">
+  <div class="kicker">02 · Why projects</div>
+  <h2>项目到底解决什么问题 <span class="en">The problem: every session starts cold</span></h2>
+  <p class="lede">底层事实：<b>每个会话都从新鲜上下文开始</b>（a session is tied to a directory / conversation and starts with fresh context）。项目是给“冷启动”打的四种补丁。拿 Michi 和 Koko 打比方：没有项目，等于每天早上都要重新向猫解释一遍“罐头在哪个柜子、Koko 不吃鱼”；项目就是把这些写在冰箱贴上、并把猫活动范围圈在一个房间里。</p>
+  <div class="grid g2" style="margin-top:20px">
+    <div class="card"><div class="num">01</div><h3>冷启动 · Cold start</h3>
+      <p>重复喂背景：代码库约定、产品文档、客户资料。解法：项目知识（knowledge files）、<code>CLAUDE.md</code>、项目记忆（project memory）——写一次，每次会话自动进上下文。<span class="ev ev-official">OFFICIAL</span></p></div>
+    <div class="card"><div class="num">02</div><h3>重复指令 · Repeated instructions</h3>
+      <p>每次都要说“用中文回复、跑单测用这个命令、PR 命名这样”。解法：项目指令（project instructions，新版 ≤16,000 字符）/ <code>CLAUDE.md</code> 层级。</p></div>
+    <div class="card"><div class="num">03</div><h3>注意力碎片化 · Attention fragmentation</h3>
+      <p>2026 年的新问题：同时盯 10 个会话，人成了调度器。解法：新版 Projects 的协调者（coordinator）替你派线程、收汇报，只把“等你拍板”的事顶上来。</p></div>
+    <div class="card"><div class="num">04</div><h3>隔离与共享 · Isolation &amp; sharing</h3>
+      <p>客户 A 的资料不能串到客户 B；但团队又要共享同一套约定。解法：项目级记忆隔离 + Team/Enterprise 的 Can view / Can edit 共享；本地则靠 git 提交 <code>.claude/</code>。</p></div>
+  </div>
+  <div class="callout teal"><b>反过来说，项目不解决什么：</b>它不让模型“更聪明”，不保证指令被执行（<code>CLAUDE.md</code> 是上下文、不是强制配置），也不自动让两个项目互通——跨项目通信默认关闭、需要显式授权（见第 06 节模拟器）。把项目当“长期记忆 + 调度层”，而不是“第二个大脑”，预期就对了。</div>
+</section>
+
+<!-- 3 timeline -->
+<section id="timeline">
+  <div class="kicker">03 · Timeline</div>
+  <h2>两年半，从盒子到协调者</h2>
+  <p class="lede">二手时间线与官方日期混排，每条都标了证据等级；日期有出入的地方明说，不装确定。</p>
+  <div class="timeline">
+    <div class="tl-item"><span class="tl-date">2024-06-25</span><p><b>经典 Claude Projects 上线</b>（Pro/Team，200K 上下文、自定义指令、共享动态流；Anthropic 称未经明确同意不用项目数据训练）。<span class="ev ev-official">ANTHROPIC BLOG</span></p></div>
+    <div class="tl-item"><span class="tl-date">2024</span><p>Boris Cherny 做出 Claude Code 原型。<span class="ev ev-boris">BORIS FIRSTHAND</span></p></div>
+    <div class="tl-item"><span class="tl-date">2025-02-24 → 05-22</span><p>Claude Code 研究预览 → GA。<code>CLAUDE.md</code> 从早期版本就在（确切首发日期未核实）。<span class="ev ev-secondary">SECONDARY</span> <span class="ev ev-unverified">CLAUDE.MD 日期 UNVERIFIED</span></p></div>
+    <div class="tl-item"><span class="tl-date">2025-06-30 / 07-24 / 10-09 / 10-16 / 10-20</span><p>hooks → 自定义 subagents → plugins → Skills 进 Code → Code on web。本地工作区的“约定层”逐件补齐。<span class="ev ev-secondary">SECONDARY</span></p></div>
+    <div class="tl-item"><span class="tl-date">2026-01-02</span><p><b>Boris 个人 setup 帖</b>：5 个编号终端标签 + 5–10 个 claude.ai/code 会话、plan mode、allowlist。这是“人当调度器”时代的巅峰配置。<span class="ev ev-secondary">SECONDARY 转述本人帖</span></p></div>
+    <div class="tl-item"><span class="tl-date">2026-01-12 / 01-31–02-01</span><p>Cowork 研究预览；Boris 团队 tips 帖（3–5 个 worktrees 并行是最大解锁点等）。<span class="ev ev-secondary">SECONDARY</span></p></div>
+    <div class="tl-item"><span class="tl-date">2026-02-05 / 2026-02</span><p>agent teams 研究预览；auto memory（自动记忆）默认开启。<span class="ev ev-secondary">SECONDARY</span></p></div>
+    <div class="tl-item"><span class="tl-date">2026-03-20</span><p><b>Cowork Projects</b> 出现：任务分组 + 文件夹/指令/记忆/定时任务。<span class="ev ev-secondary">SECONDARY 公告</span></p></div>
+    <div class="tl-item"><span class="tl-date">2026-09-16/17</span><p>chat + Cowork 开始合并为统一 Claude；新版 Projects beta 先给部分 Pro/Max（Code 内）。<span class="ev ev-secondary">SECONDARY</span></p></div>
+    <div class="tl-item"><span class="tl-date">2026-10-21 / 11-13 / 11-30</span><p>Duet 研究预览；Projects 公开 beta（Pro/Max）；Team/Enterprise beta。<span class="ev ev-secondary">SECONDARY</span></p></div>
+    <div class="tl-item"><span class="tl-date">2026-12-09 vs 12-17</span><p>Team 默认开启日期报道不一致（符合条件的组织；帮助页写 12-17）——<b>两说并存，不裁决</b>。<span class="ev ev-official">OFFICIAL</span> <span class="ev ev-secondary">SECONDARY</span></p></div>
+    <div class="tl-item"><span class="tl-date">2026-12-10 / 12-23</span><p>Duet GA；<b>Boris 12 条 tips</b>：95% 工作在（新版）Projects。调度权从人移交给了协调者。<span class="ev ev-boris">BORIS FIRSTHAND</span></p></div>
+  </div>
+</section>
+
+<!-- 4 new projects -->
+<section id="newprojects">
+  <div class="kicker">04 · How the new Projects work</div>
+  <h2>新版 Projects：一个协调者，一群线程 <span class="en">Coordinator + parallel cloud threads</span></h2>
+  <p class="lede">官方定义对照很直白：经典项目“把对话和参考文件分组，但没有线程”；新版是一个持续对话当协调者，你随手扔活，它为每件活开一条线程（thread），线程在云端并行跑——合上笔记本也不停。<span class="ev ev-official">OFFICIAL</span> 下图为交互重绘（官方原图见来源链接，授权不清故不热链）。</p>
+
+  <div class="diagram" role="img" aria-label="协调者派生并行线程图解：你把任务发给协调者对话，协调者派生多条云端线程并行执行，Overview 面板按状态分组，汇报回到协调者">
+    <div class="cap">Fig.1 · Coordinator → Threads → Overview（重绘）</div>
+    <div class="coord-flow">
+      <div class="node"><b>你 You</b><span>活来了随手发，不用先想“开哪个会话”</span></div>
+      <div class="arrow">↓</div>
+      <div class="node hero-node"><b>协调者对话 Coordinator</b><span>只看线程的汇报（reports），不看每一步；负责拆活、派活、汇总、顶出需要你拍板的事</span></div>
+      <div class="arrow">↓ 派生 spawn ↓</div>
+      <div class="threads">
+        <div class="thread"><b>线程 A · 修 flaky 测试</b><span>独立会话/上下文，克隆 repo 到自己的沙箱+分支，开 PR，盯 CI 自动修</span><span class="st st-work">WORKING</span></div>
+        <div class="thread"><b>线程 B · 迁移 repo 2</b><span>多 repo 改造：一 repo 一线程一 PR，互不踩脚</span><span class="st st-review">READY FOR REVIEW</span></div>
+        <div class="thread"><b>线程 C · 写设计文档</b><span>非代码活也行：文档、调研、整理</span><span class="st st-wait">WAITING ON YOU</span></div>
+      </div>
+      <div class="overview-bar" aria-label="Overview 面板状态分组">
+        <span>Ready for review 待审</span><span>Waiting on you 等你</span><span>Working 进行中</span>
+        <span>Landing 落地中</span><span>Idle 空闲</span><span>Resolved 已解决</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card"><h3>适合 ✓</h3><ul class="tight">
+      <li>目标活得比一个会话久（goal outlasting one session）</li>
+      <li>多 repo 改造、持续涌入的 bug 流、大型迁移</li>
+      <li>非代码的文档类工作</li></ul></div>
+    <div class="card"><h3>不适合 ✗</h3><ul class="tight">
+      <li>一个会话能搞定的小活 → 用普通云端会话</li>
+      <li>每件活都要本地机器/VPN/模拟器 → 本地 / agent view</li>
+      <li>单个定时任务；多人 Slack 指挥 → Claude Tag</li>
+      <li>注意：比单会话烧额度快，Pro 尤其明显</li></ul></div>
+  </div>
+
+  <h3 style="margin-top:30px">怎么建（step by step）<span class="ev ev-official">OFFICIAL</span></h3>
+  <ol class="steps">
+    <li><b>先确认资格</b><span>Pro/Max/Ultra，或 Team，或 Enterprise 非 Lite 席位；Team/Enterprise 需 owner 依次开启 Cloud sessions → Chat and Cowork unified → Project coordinator。代码活需要 github.com 仓库 + push 权限 + Claude GitHub App（不支持 GitHub Enterprise Server / GitLab / Bitbucket）。</span></li>
+    <li><b>入口</b><span>claude.ai/code 或桌面端 Code 标签 → Projects → New project。注意：<b>不在终端 CLI / VS Code / JetBrains 里</b>。填名字、可选一句话目标、可选 Context（repos/文件/文件夹/Drive），Project coordinator 开关保持开 → Create。</span></li>
+    <li><b>先写项目指令，再派第一批活</b><span>Project settings &gt; General &gt; Project instructions（≤16,000 字符）：目的、repos/分支/PR 命名、怎么验证、缺权限时怎么办、什么需要批准。</span></li>
+    <li><b>先扔一件小活试水</b><span>可以交代“先提议线程、等我确认”或“最多同时跑 N 条”——这是记在记忆里的偏好，不是硬上限。</span></li>
+    <li><b>也能从已有会话长出来</b><span>已有云端/本地会话可 Continue / Move to project；chat/云端会话可移入当线程（原会话归档，chat 至少 14 天后自动删除）。</span></li>
+  </ol>
+
+  <h3 style="margin-top:26px">线程启动时带什么、不带什么 <span class="en">What a cloud thread loads — and what it doesn't</span></h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>类别</th><th>云端线程 Cloud thread</th><th>本地线程 Local (Remote Control)</th></tr></thead>
+    <tbody>
+      <tr><td data-h="">带入 ✓</td><td data-h="云端线程">项目指令+记忆+文件/repos；每个 repo 的 <code>CLAUDE.md</code> / <code>.claude/CLAUDE.md</code> / 无作用域 <code>.claude/rules/</code>；repo 内 <code>.claude/</code> 的 skills/agents/commands；环境网络允许的账号 connectors；云端环境（网络/密钥/环境变量/初始化脚本）</td>
+      <td data-h="本地线程">本地文件/工具/MCP/settings/hooks；项目指令（但<b>不带</b>记忆文件）</td></tr>
+      <tr><td data-h="">不带 ✗</td><td data-h="云端线程">repo 的 <code>.mcp.json</code>；<code>.claude/settings.json</code> 里的 hooks/权限规则/环境变量；你本地 Claude Code 的任何配置——改用账号级 connectors/skills/plugins + 云端环境</td>
+      <td data-h="本地线程">电脑休眠即暂停（云端线程不会）</td></tr>
+      <tr><td data-h="">记忆</td><td data-h="云端线程">项目记忆 <code>MEMORY.md</code> 索引被每条云端线程读取；与本地 auto memory 是两套。协调者靠近期消息/线程/记忆工作，不读全历史——<b>耐久事实写进项目记忆</b></td>
+      <td data-h="本地线程">线程自动压缩（auto-compact）；设置变更只影响新线程，不影响跑着的</td></tr>
+    </tbody>
+  </table></div>
+  <p><small class="note">上传上限：一次 ≤1,000 文件 / 2 GB，单文件 ≤480 MB，≤10 个文件夹+Drive 文件夹；上传是副本，更新要重传。删除项目会删线程/记忆/文件，但不删已 push 的分支/PR。HIPAA、Zero Data Retention、CMEK 等组织被排除。<span class="ev ev-official">OFFICIAL</span></small></p>
+  <div class="callout"><b>迁移提醒：</b>部分 Pro/Max/Ultra 经典项目在自动迁移（指令/文件/历史/定时任务保留，近 30 天用过的会收到邮件）；Team/Enterprise 经典项目除非创建者主动升级否则不动；升级是复制指令/文件/记忆、原项目归档，并生成 <code>UPGRADE-NOTES.md</code> 列出跳过项；共享/已归档项目可能升不了。<span class="ev ev-official">OFFICIAL</span></div>
+</section>
+
+<!-- 5 local -->
+<section id="local">
+  <div class="kicker">05 · Local Claude Code workspace</div>
+  <h2>本地工作区：约定都写在文件里 <span class="en">The directory is the project</span></h2>
+  <p class="lede">本地没有“创建项目”按钮——你在哪个目录跑 <code>claude</code>，哪个目录就是项目。持久化全靠文件：你写的 <code>CLAUDE.md</code> + Claude 写的 auto memory。大多数项目文件提交 git 共享，带 <code>local</code> 的留本机。<span class="ev ev-official">OFFICIAL</span></p>
+
+  <div class="tree" aria-label="本地项目文件结构">my-repo/
+├─ <span class="hot">CLAUDE.md</span>            <span class="cm"># 你写的团队约定 → 提交 git</span>
+├─ CLAUDE.local.md      <span class="cm"># 个人偏好 → gitignore</span>
+├─ <span class="hot">.mcp.json</span>            <span class="cm"># 团队 MCP servers → 提交 git</span>
+└─ <span class="teal">.claude/</span>
+   ├─ settings.json    <span class="cm"># 权限/hooks → 提交 git（需信任确认）</span>
+   ├─ settings.local.json <span class="cm"># 本机覆盖 → gitignore</span>
+   ├─ rules/*.md       <span class="cm"># 可按 paths: 限定作用域</span>
+   ├─ skills/  agents/  workflows/  output-styles/
+~/.claude/              <span class="cm"># 用户级：对所有项目生效</span>
+└─ projects/&lt;project&gt;/ <span class="cm"># 会话 JSONL + memory/MEMORY.md（自动记忆）</span></div>
+
+  <h3 style="margin-top:30px">CLAUDE.md 层级栈 <span class="en">Memory hierarchy — concatenated, none overrides</span></h3>
+  <p>点每一层看细节。最反直觉的一点：<b>各层是拼接（concatenated）的，没有谁覆盖谁</b>；它以 user message 形式在 system prompt 之后送达，是<b>上下文、不是强制配置</b>——冲突时可能任意裁决。官方原图（load-order / context-loading）链接在来源区，这里交互重绘。</p>
+  <div class="stack" id="stack" role="group" aria-label="CLAUDE.md 层级"></div>
+  <div class="layer-detail" id="layer-detail" aria-live="polite"></div>
+
+  <div class="grid g2" style="margin-top:22px">
+    <div class="card"><h3>Settings 优先级（与记忆不同！）</h3>
+      <p class="mono" style="line-height:2">managed &gt; --settings &gt; settings.local.json &gt; settings.json &gt; ~/.claude/settings.json</p>
+      <p>单值最高者胜；多数列表（如 permissions）是合并。项目 settings <b>不</b>像 CLAUDE.md 那样从父目录继承。同名冲突：skills 个人 &gt; 项目（plugin 带命名空间）；subagents 项目 &gt; 个人；MCP 本地项目 &gt; 共享项目 &gt; 用户；managed 压一切；CLAUDE.md 与 hooks 全部叠加生效。<span class="ev ev-official">OFFICIAL</span></p></div>
+    <div class="card"><h3>会话、压缩、缓存</h3>
+      <ul class="tight">
+        <li>记录是明文 JSONL：<code>~/.claude/projects/&lt;project&gt;/&lt;session&gt;.jsonl</code>（含工具 I/O、system prompt、已加载指令——<b>按敏感数据对待</b>）；默认 30 天清理，记忆除外。</li>
+        <li>恢复：<code>claude --continue</code> / <code>--resume</code> / <code>/resume</code> / <code>/rename</code>；<code>/clear</code> 开新会话（旧的保留）；<code>/rewind</code> 检查点只回滚文件工具的编辑，不回滚 Bash。</li>
+        <li>自动压缩（auto-compaction）：根 CLAUDE.md + auto memory 会重读存活，早期口头指令可能丢——用 Compact Instructions 小节或 <code>/compact &lt;focus&gt;</code>。</li>
+        <li>Prompt cache 约 1 小时（订阅）/ 5 分钟（API）；每请求重发全对话——无关任务的历史是要花钱的。</li>
+      </ul></div>
+  </div>
+
+  <h3 style="margin-top:28px">权限模式 <span class="en">Permission modes</span> <span class="ev ev-official">OFFICIAL</span></h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>模式 Mode</th><th>行为</th><th>什么时候用</th></tr></thead>
+    <tbody>
+      <tr><td data-h="">Manual (default)</td><td data-h="行为">只读自动放行，其余逐个问</td><td data-h="场景">陌生 repo、敏感操作</td></tr>
+      <tr><td data-h="">acceptEdits</td><td data-h="行为">文件编辑自动接受</td><td data-h="场景">自己盯着改代码</td></tr>
+      <tr><td data-h="">plan</td><td data-h="行为">只读 + 分类器批准的动作；先出计划</td><td data-h="场景">探索、冒险/含糊的活</td></tr>
+      <tr><td data-h="">auto</td><td data-h="行为">第二个模型当分类器把关（v2.1.283+ 新终端/VS Code 会话默认）</td><td data-h="场景">日常主力；注意它是判断、不是保证</td></tr>
+      <tr><td data-h="">dontAsk</td><td data-h="行为">不弹窗，未许可的直接拒</td><td data-h="场景">无人值守脚本 <code>claude -p</code></td></tr>
+      <tr><td data-h="">bypassPermissions</td><td data-h="行为">全放行</td><td data-h="场景">仅限隔离容器/VM</td></tr>
+    </tbody>
+  </table></div>
+  <p><small class="note">deny 规则在所有模式下都成立；ask 规则强制弹窗；<code>/sandbox</code>（strict mode）用 OS 层限制 shell 的文件系统/网络。</small></p>
+</section>
+
+<!-- 6 cross -->
+<section id="cross">
+  <div class="kicker">06 · Cross-project communication</div>
+  <h2>项目之间能互通吗？<span class="en">Default: no. Opt-in: yes.</span></h2>
+  <p class="lede">这是最容易被想当然的问题。答案分四层：<b>经典项目彼此完全隔离；新版项目可以显式授权互发消息/互读；本地工作区靠文件系统和 git 天然互通；跨界面靠复制/迁移/账号级同步桥接。</b>拨动下面开关，模拟授权组合的结果。</p>
+
+  <div class="sim">
+    <div class="card">
+      <h3>授权开关模拟器</h3>
+      <div class="toggle-row"><div><div class="tt">Message another project</div><div class="td">新版项目间发消息：首次 Allow once / Always allow（成对授权）/ Deny；Team/Enterprise 需 owner 开启</div></div>
+        <button class="switch" id="sw-msg" role="switch" aria-checked="false" aria-label="项目间发消息"></button></div>
+      <div class="toggle-row"><div><div class="tt">Let Claude access this project from elsewhere</div><div class="td">读访问：默认关；开后其他项目（含 Duet）可读对话/线程/文件/指令（有时含记忆），还能停/改名/归档线程</div></div>
+        <button class="switch" id="sw-read" role="switch" aria-checked="false" aria-label="跨项目读访问"></button></div>
+      <div class="toggle-row"><div><div class="tt">Use account memory（经典/Cowork）</div><div class="td">账号记忆桥：项目内同时用项目记忆+账号记忆（永不用其他项目的记忆）；关掉即隔离</div></div>
+        <button class="switch" id="sw-acct" role="switch" aria-checked="true" aria-label="账号记忆桥"></button></div>
+      <div class="toggle-row"><div><div class="tt">Duet「Access all my projects」</div><div class="td">一键打开全部（显式关掉的除外）；事后关掉这个开关，不会把已打开的重新关上</div></div>
+        <button class="switch" id="sw-duet" role="switch" aria-checked="false" aria-label="Duet 访问全部项目"></button></div>
+    </div>
+    <div class="sim-out" aria-live="polite">
+      <h3>当前组合下会发生什么</h3>
+      <ul id="sim-list"></ul>
+      <p style="color:#c9b797;font-size:.88rem;margin-bottom:0">永远不行（新版）：合并两个项目、在项目间移动/复制线程、把新版项目分享给另一个用户。<span class="ev ev-official">OFFICIAL</span></p>
+    </div>
+  </div>
+
+  <h3>本地工作区之间：机制最丰富</h3>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><h3>共享文件 / git</h3><p>提交 <code>CLAUDE.md</code>、<code>.claude/</code>、<code>.mcp.json</code> 即共享；symlink 的 rules 需外部导入批准；用户级 <code>~/.claude</code> 对所有项目生效。</p></div>
+    <div class="card"><h3>--add-dir</h3><p><code>--add-dir</code> / <code>/add-dir</code> / <code>additionalDirectories</code> 给文件访问权；附加目录的 CLAUDE.md 需 <code>CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1</code> 才加载，其 <code>.claude/</code> 多数不被发现。</p></div>
+    <div class="card"><h3>Git worktrees</h3><p><code>claude -w name</code>（<code>.claude/worktrees/</code>、<code>.worktreeinclude</code>）隔离并行会话；auto memory 按 repo 共享、跨 worktree 通用。</p></div>
+    <div class="card"><h3>Subagents / Agent teams</h3><p>Subagent：隔离上下文、只回摘要、可带 worktree/记忆。Agent teams（实验性）：lead + teammates、共享任务表、互发消息，但无 worktree 隔离。</p></div>
+    <div class="card"><h3>跨会话消息</h3><p>ListAgents / SendMessage 可跨本地/异机/云端会话通信；可关闭入站。</p></div>
+    <div class="card"><h3>MCP / Plugins</h3><p>MCP server 是共享的外部上下文与工具；plugin 把一整套配置打包分发到多个 repo。</p></div>
+  </div>
+
+  <h3 style="margin-top:28px">跨界面桥接 <span class="en">Between surfaces</span></h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>从 → 到</th><th>方式</th><th>是同步还是复制？</th></tr></thead>
+    <tbody>
+      <tr><td data-h="">新版项目 ↔ chat/Cowork/Code/手机</td><td data-h="方式">同一个对象，在任一处建、任一处用（Team/Enterprise 按创建标签计费）</td><td data-h="性质"><span class="yes">同一对象</span></td></tr>
+      <tr><td data-h="">经典 chat 项目 → Cowork</td><td data-h="方式">导入（import）：复制文件+指令，不能批量</td><td data-h="性质"><span class="mid">复制</span>（账号保存的 Cowork 项目可跨设备）</td></tr>
+      <tr><td data-h="">经典 → 新版</td><td data-h="方式">升级/迁移：复制指令/文件/记忆，原项目归档</td><td data-h="性质"><span class="mid">复制</span></td></tr>
+      <tr><td data-h="">本地 Code 会话 → 新版项目</td><td data-h="方式">Continue / Move to project（部分复制；记得 push 分支并命名）</td><td data-h="性质"><span class="mid">部分复制</span></td></tr>
+      <tr><td data-h="">项目云端线程 → 本地配置</td><td data-h="方式">读 repo 的 CLAUDE.md/skills，但不读本地 settings/hooks/MCP；桥：账号 connectors/skills/plugins、云端环境、或 Remote Control 本地线程</td><td data-h="性质"><span class="no">不直通</span></td></tr>
+      <tr><td data-h="">Duet → 项目</td><td data-h="方式">继承账号记忆/skills/connectors；可开 Code 会话、在新版项目发更新、查 Cowork 任务；默认先问再发。<b>不能给经典项目发消息</b>；不继承本地 CLAUDE.md/auto-memory 文件</td><td data-h="性质"><span class="mid">访客权限</span></td></tr>
+      <tr><td data-h="">claude.ai skills/plugins → Code/云端线程</td><td data-h="方式">启用的 skills/plugins 同步过去（组织可禁用）</td><td data-h="性质"><span class="yes">同步</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 7 surfaces -->
+<section id="surfaces">
+  <div class="kicker">07 · Surface comparison</div>
+  <h2>四界面对照：chat / Cowork / Code / Duet</h2>
+  <p class="lede">点一个界面，看它“项目”到底是什么、记忆怎么走、能不能被别人拜访。</p>
+  <div class="seg teal" id="surface-seg" role="group" aria-label="选择界面">
+    <button data-s="chat" aria-pressed="true">Chat（经典）</button>
+    <button data-s="newp" aria-pressed="false">新版 Projects</button>
+    <button data-s="cowork" aria-pressed="false">Cowork</button>
+    <button data-s="code" aria-pressed="false">Code 本地</button>
+    <button data-s="duet" aria-pressed="false">Duet</button>
+  </div>
+  <div class="detail" id="surface-detail" aria-live="polite"></div>
+</section>
+
+<!-- 8 controls -->
+<section id="controls">
+  <div class="kicker">08 · Deterministic vs non-deterministic</div>
+  <h2>先分清：哪些是“请求”，哪些是“执法”</h2>
+  <p class="lede">2026 年 12 月官方最佳实践的轴心转变：2025 年的工程帖讲上下文稀缺、explore→plan→code→commit；现在默认配置/auto mode/1M 上下文/压缩处理了大半，<b>配置的收益集中在 repo 自己展示不出来的知识、规则和检查上</b>。而所有控制手段排成一条确定性光谱：<span class="ev ev-official">OFFICIAL 2026-12-28</span></p>
+  <div class="scale" role="img" aria-label="确定性光谱：从提示词、CLAUDE.md、skill（模型决定）到 hook、deny 规则、managed 策略（harness 强制）">
+    <div class="s1"><b>Prompt 提示词</b><span>模型决定 · 这一次</span></div>
+    <div class="s2"><b>CLAUDE.md</b><span>模型决定 · 每次会话自动带入</span></div>
+    <div class="s3"><b>Skill 技能</b><span>模型决定 · 按需加载流程</span></div>
+    <div class="s4"><b>Hook 钩子</b><span>harness 强制 · 每次必跑</span></div>
+    <div class="s5"><b>Deny / Managed</b><span>harness 强制 · 所有模式成立</span></div>
+  </div>
+  <p><b>判别法则：</b>同一条强调反复失效 → 从 CLAUDE.md 搬进 hook；只是偏好的 hook → 删掉。把“必须”写进请求层，是最常见的配置浪费。</p>
+
+  <h3 style="margin-top:24px">小测验：这条需求该放哪一层？</h3>
+  <div class="seg" id="quiz-seg" role="group" aria-label="选择场景">
+    <button data-q="0" aria-pressed="true">“每次提交前必须跑格式化”</button>
+    <button data-q="1" aria-pressed="false">“部署流程有 12 步，偶尔用”</button>
+    <button data-q="2" aria-pressed="false">“单测命令是 pnpm test:unit”</button>
+    <button data-q="3" aria-pressed="false">“永远不许碰 prod 数据库”</button>
+    <button data-q="4" aria-pressed="false">“帮我并行审查这 5 个模块”</button>
+    <button data-q="5" aria-pressed="false">“要查 Datadog 日志”</button>
+  </div>
+  <div class="layer-detail" id="quiz-out" aria-live="polite"></div>
+</section>
+
+<!-- 9 practices -->
+<section id="practices">
+  <div class="kicker">09 · Best practices</div>
+  <h2>最佳实践十条 <span class="en">Official, Dec 2026</span></h2>
+  <p class="lede">来源核心：官方 best-practices（2026-12-28 更新）、memory、features-overview。<span class="ev ev-official">OFFICIAL</span></p>
+  <div class="grid g2" style="margin-top:20px">
+    <div class="card"><div class="num">1</div><h3>确定性分层</h3><p>prompt/CLAUDE.md/skill = 模型决定；hook/deny/managed = harness 执法。强调失效就升级层级，偏好型 hook 就删除。</p></div>
+    <div class="card"><div class="num">2</div><h3>CLAUDE.md 只写推导不出的</h3><p>确切的 test/typecheck/lint 与单测命令、误导性的旧代码模式、repo 外的决策、被纠正过两次的事。每文件 &lt;200 行、具体可验证、标题+条目、不自相矛盾、不复述架构/目录结构、不用 IMPORTANT/全大写。<code>/init</code> 生成后狠删；<code>/doctor</code> 瘦身、<code>/doctor prompt-audit</code> 查过期冲突；<code>/context all</code> 验证真加载了什么。个人偏好 → <code>CLAUDE.local.md</code>；代码局部规则 → <code>.claude/rules/</code> 的 paths；流程 → skill。</p></div>
+    <div class="card"><div class="num">3</div><h3>五件套各就其位</h3><p>CLAUDE.md 常开；skill 按需流程（描述常驻、正文调用时加载；有副作用的流程设 <code>disable-model-invocation:true</code>）；subagent 隔离并行/新鲜审查/噪音输出（费 token，不更聪明）；hook 每次必做；MCP 外部数据与动作（<code>gh</code> 这类 CLI 往往更简单；不用的 server 关掉）；plugin 分发。按触发顺序逐步加，不要一上来全配。</p></div>
+    <div class="card"><div class="num">4</div><h3>给验证，不给希望</h3><p>给 pass/fail 检查（test/build/lint/fixture diff/截图），要求出示证据（命令+输出）。升级链：prompt → <code>/goal</code> → Stop hook（exit 2）→ 新鲜会话 <code>/code-review</code> / <code>/verify</code>。审查者永远能挑出东西——把范围限定在正确性/规格，跳过风格。</p></div>
+    <div class="card"><div class="num">5</div><h3>Plan mode 用在刀刃上</h3><p>探索/冒险/含糊的活先 plan（只读），改计划再实现；一句话能说清的 diff 跳过。现行文档更强调 brainstorm/interview → <code>SPEC.md</code> → 新鲜会话实现；prompt 要具体；想扩范围说 “be ambitious”；思考深度由 effort level 控制，不是喊 “think hard”；<code>ultrathink</code> 只管一轮。</p></div>
+    <div class="card"><div class="num">6</div><h3>上下文卫生</h3><p>无关任务之间 <code>/clear</code>（先给会话起名方便 resume）；<code>/compact &lt;focus&gt;</code>；<code>/btw</code> 问旁支问题；早按 Esc；用 rewind；同一错误纠正两次还不行 → clear + 更好的 prompt 重开。Subagent 是为并行/隔离，不是为上下文焦虑。</p></div>
+    <div class="card"><div class="num">7</div><h3>权限与沙箱</h3><p>auto 为默认 + ask/deny 管“永远/总是”；要 OS 级限制用 sandbox strict；bypass 只在一次性环境。执法集合保持小；提交进 git 的 <code>.claude/settings.json</code> 里 allow/hooks 需信任确认，deny 立即生效。</p></div>
+    <div class="card"><div class="num">8</div><h3>并行的方式</h3><p>一会话一 worktree；<code>.worktreeinclude</code> 带少量 gitignored 文件；安装命令写进 CLAUDE.md；<code>/batch</code> 拆 5–30 个单元；第二个会话当独立审查者；按协调需求选 Projects / agent view / teams。</p></div>
+    <div class="card"><div class="num">9</div><h3>无人值守先立规矩</h3><p>定义 done、检查方法、可触碰范围、轮次/花费上限、人工签核点。<code>claude -p</code> 常用旗标：<code>--bare</code>（跳过配置/登录）、<code>--allowedTools</code>、dontAsk、JSON 输出；会话内循环 <code>/loop</code> vs 云端 <code>/schedule</code>。</p></div>
+    <div class="card"><div class="num">10</div><h3>官方“别再做”清单</h3><p>激进囤上下文、全大写强调、指望 subagent 给更好答案、魔法短语、“keep going / don't be lazy”、复述 repo 布局、40 个 hooks/deny 规则、超长 CLAUDE.md、含糊 prompt、没有检查（那你就是测试套件）。</p></div>
+  </div>
+  <div class="callout teal"><b>新版 Projects 的对应实践：</b>项目指令写清目的/repos/分支/PR 命名/验证方法/缺权限行为/批准边界；先小活试水；用“先提议线程等确认”“最多同时 N 条”调协调者节奏；耐久事实进项目记忆（协调者不读全历史）；记住设置变更只影响新线程。Michi 当协调者派活、Koko 们当线程并行跑——你只看 Overview 里 Waiting on you 那一栏。</div>
+</section>
+
+<!-- 10 boris -->
+<section id="boris">
+  <div class="kicker">10 · Boris Cherny's tips</div>
+  <h2>Boris Cherny 的 12 条（2026-12-23）</h2>
+  <p class="lede">原文经 Threads 存档核实（X 原帖抓取被拦，由多家二手嵌入佐证）；下面只引短标题式原话，其余为转述。百分比是他个人自述，不是 Anthropic 全员统计；帖子里没有谈成本/额度，这一点有独立评论指出。<span class="ev ev-boris">BORIS FIRSTHAND</span> <span class="ev ev-independent">INDEPENDENT 提醒</span></p>
+  <div class="tips">
+    <div class="tip"><span class="n">TIP 01</span><h3>95% 在 Projects，5% 在 Tag</h3><p>同时只开少数几个项目，让 Claude 编排 subagents/线程、把要紧事顶上来；从桌面端 Code 标签创建。没有万能解——他的同事里也有人偏爱 CLI。</p></div>
+    <div class="tip"><span class="n">TIP 02</span><h3>一切上云</h3><p>约六个月了；本地只留本地活（如 wifi/磁盘）。无人值守可跑数小时到数周。</p></div>
+    <div class="tip"><span class="n">TIP 03</span><h3>全程 auto mode</h3><p>第二个 Claude 把关工具调用；被误拦时用 <code>/permissions</code> 纠正。</p></div>
+    <div class="tip"><span class="n">TIP 04</span><h3>验证，验证</h3><p>“still as relevant today as it was a year ago”（短引）。端到端验证：iOS 模拟器 / Chrome / Docker；嵌套的 <code>.claude/skills/verify</code> 技能。</p></div>
+    <div class="tip"><span class="n">TIP 05</span><h3>每周例行任务 Routines</h3><p>清死代码、fuzzing、内联实验、CI 提速、bundle、文档——定期自动跑。</p></div>
+    <div class="tip"><span class="n">TIP 06</span><h3>给目标，不给步骤</h3><p>好 prompt 的例子（转述）：基于 CI 数据修掉所有 flaky、要穷尽、每周跑。确切 prompt 文本为二手广泛转载。</p></div>
+    <div class="tip"><span class="n">TIP 07</span><h3>工具/MCP 无处不在</h3><p>GitHub、Datadog、Slack、BigQuery、Google Docs；事后反问 Claude：当时缺了什么上下文？</p></div>
+    <div class="tip"><span class="n">TIP 08</span><h3>文档进 repo</h3><p><code>docs/PRODUCT.md</code>、<code>docs/DESIGN.md</code>、<code>docs/SECURITY.md</code>（含威胁模型）——让上下文随代码走。</p></div>
+    <div class="tip"><span class="n">TIP 09</span><h3>自动化审查与托管</h3><p>review/stewarding/approvals 自动化；<code>/code-review medium</code>，他自己的跑在 CI 里。</p></div>
+    <div class="tip"><span class="n">TIP 10</span><h3>优化到可测量的目标</h3><p>例：p90 CI &lt;5 分钟、页面加载 &lt;500 ms——数字化的靶子。</p></div>
+    <div class="tip"><span class="n">TIP 11</span><h3>给新代码配讲解视频/artifact</h3><p>附在 review 上，让审查者先看懂再挑错。</p></div>
+    <div class="tip"><span class="n">TIP 12</span><h3>问更大的版本</h3><p>提出太难/更大的版本；做不到就一两个月后再试——模型在进步。</p></div>
+  </div>
+
+  <h3>同一个人，十一个月，两种架构 <span class="en">January vs December</span></h3>
+  <div class="seg" id="boris-seg" role="group" aria-label="Boris 工作流对照">
+    <button data-b="jan" aria-pressed="true">2026-01：人当调度器</button>
+    <button data-b="dec" aria-pressed="false">2026-12：协调者当调度器</button>
+  </div>
+  <div class="layer-detail" id="boris-out" aria-live="polite"></div>
+  <div class="callout warn"><b>证据警示：</b>1 月/2 月两帖（个人 setup + 团队 tips）的确切措辞、Threads 账号/链接、8–9M 浏览等传播数字、以及“58 tips”合集，均为 <span class="ev ev-secondary">SECONDARY</span> / <span class="ev ev-unverified">UNVERIFIED</span>——X 原帖本次无法直接抓取核实，不要当已核实原话引用。1 月帖里“Opus 4.5 thinking 做一切”是过时模型建议，已被后续取代。</div>
+</section>
+
+<!-- 11 debate -->
+<section id="debate">
+  <div class="kicker">11 · Both sides</div>
+  <h2>三组真争论</h2>
+
+  <h3 style="margin-top:18px">争论一：云端协调者 vs 本地 CLI</h3>
+  <div class="debate">
+    <div class="side a"><h3>云端 Projects 派</h3><ul class="tight">
+      <li>合盖不停、数小时–数周无人值守；注意力只花在 Waiting on you</li>
+      <li>多 repo 一线程一 PR，沙箱隔离天然干净</li>
+      <li>Boris 自述 95% 工作已迁过去 <span class="ev ev-boris">FIRSTHAND</span></li></ul></div>
+    <div class="side b"><h3>本地 CLI 派</h3><ul class="tight">
+      <li>本地工具/VPN/模拟器/未提交状态只有本地有；云端线程不读你的 settings/hooks/.mcp.json</li>
+      <li>额度烧得更快（官方明说，Pro 尤其）；成本讨论在 Boris 帖中缺席 <span class="ev ev-independent">INDEPENDENT</span></li>
+      <li>Boris 自己也说没有万能解，同事有人偏爱 CLI</li></ul></div>
+  </div>
+
+  <h3>争论二：auto mode 全开 vs 逐个批准</h3>
+  <div class="debate">
+    <div class="side a"><h3>全开派</h3><ul class="tight">
+      <li>第二个模型把关 + deny 规则兜底 + sandbox OS 限制，摩擦大幅下降</li>
+      <li>已是新终端/VS Code 会话默认（v2.1.283+）<span class="ev ev-official">OFFICIAL</span></li></ul></div>
+    <div class="side b"><h3>谨慎派</h3><ul class="tight">
+      <li>官方原话定位：auto 是判断、不是保证</li>
+      <li>执法集合越小越可审计；bypassPermissions 只配一次性环境</li>
+      <li>1 月的 Boris 还在强调 allowlist 而非 skip-permissions——立场随分类器成熟而移动</li></ul></div>
+  </div>
+
+  <h3>争论三：CLAUDE.md 写多长</h3>
+  <div class="debate">
+    <div class="side a"><h3>极简派（现行官方）</h3><ul class="tight">
+      <li>&lt;200 行、只写推导不出的；长文件稀释注意力、还容易自相矛盾</li>
+      <li>流程进 skill、局部规则进 rules、必须执行进 hook</li></ul></div>
+    <div class="side b"><h3>详尽派（早期实践）</h3><ul class="tight">
+      <li>团队共享 CLAUDE.md 进 git、每次纠正后更新——1 月 Boris 团队帖的核心建议之一</li>
+      <li>但注意：那是 1M 上下文/压缩/auto memory 成熟之前的经验；官方 12 月文档已明确转向</li></ul></div>
+  </div>
+  <p><small class="note">三组争论的共同点：答案随模型与 harness 成熟度漂移。把任何一条 tips 标上日期再用——这是读 Boris 帖最重要的方法论。</small></p>
+</section>
+
+<!-- 12 QA -->
+<section id="qa">
+  <div class="kicker">12 · Professor Q&amp;A</div>
+  <h2>教授问答</h2>
+  <details><summary>Q1. CLAUDE.md 和项目指令（project instructions）是一回事吗？</summary>
+    <div class="ans">不是。<b>CLAUDE.md</b> 是本地/repo 里的文件，层级拼接、进 git、云端线程也会读 repo 里的那份；<b>项目指令</b>是经典/新版 Projects 在产品界面里填的文本（新版 ≤16,000 字符），存在账号侧。两者可以同时存在、同时进上下文——所以更要避免互相矛盾。经典项目里还有个坑：<b>项目名和描述 Claude 根本不读</b>，规则必须写进指令区。</div></details>
+  <details><summary>Q2. 为什么说 CLAUDE.md “不是强制配置”？那写它有什么用？</summary>
+    <div class="ans">它以 user message 形式在 system prompt 之后送达，模型“参考”而非“服从”；多层冲突时裁决任意。它的价值是<b>省冷启动</b>：把推导不出的事实（命令、雷区、决策）稳定地放进每次上下文。凡是“必须/永远”的，用 hook/deny/managed 执法——这正是确定性光谱的意义。</div></details>
+  <details><summary>Q3. 经典项目的 RAG 是怎么回事？知识文件有上限吗？</summary>
+    <div class="ans">付费计划下，知识接近上下文上限时自动启用 RAG，官方称容量可扩展至约 10 倍：改为用项目知识搜索工具检索相关片段，而非全量加载；体积降下来会自动切回，并有指示器。文件名写得有描述性、在对话里点名文档都有帮助。<span class="ev ev-official">OFFICIAL</span> 具体限额（单文件 30 MB、无固定文件数、Free 无 RAG/最多 5 个项目等）来自二手转述官方文档，产品内为准。<span class="ev ev-secondary">SECONDARY</span></div></details>
+  <details><summary>Q4. 两个新版项目能合并吗？线程能搬家吗？</summary>
+    <div class="ans"><b>都不能。</b>官方明确：无合并、无项目间移动/复制线程、新版项目不能分享给其他用户。能做的只有显式授权的发消息（成对 Always allow）和读访问开关。本地工作区则完全不同——文件系统 + git + worktrees + --add-dir，想怎么通怎么通，代价是隔离要靠自己维护。</div></details>
+  <details><summary>Q5. Duet 和 Projects 是什么关系？它会“接管”我的项目吗？</summary>
+    <div class="ans">Duet 是常驻主动智能体（晨间简报、check-ins、Tasks/Make、共享记忆的频道、自有云端电脑/浏览器，发送/付款前先问）。它<b>没有自己的项目</b>，但继承账号记忆/skills/connectors，能开 Code 会话、在新版项目里发更新、查 Cowork 任务——默认先问你再给会话/任务/项目发消息，除非你设 always-allow；访问范围由你选，Team owner 可按界面管控。<b>它不能给经典项目发消息。</b><span class="ev ev-official">OFFICIAL</span></div></details>
+  <details><summary>Q6. Boris 说 95% 在 Projects——我该立刻全迁吗？</summary>
+    <div class="ans">先看他的前提：一切上云约六个月、auto mode 全开、验证体系成熟（verify skills + CI 审查）、工具/MCP 全接通。缺了这些前提，协调者只是把碎片化从“10 个会话”变成“10 条没人验的线程”。官方也提醒新版比单会话烧额度快。稳妥路径：先按十条最佳实践把本地工作区治好（CLAUDE.md 瘦身、验证检查、hook 执法），再拿一个长目标项目试新版，先小活、看 Overview 的 Waiting on you 是否真的只剩拍板题。</div></details>
+  <details><summary>Q7. 内部实现（协调者路由、RAG 索引、记忆抽取、缓存键）公开了吗？</summary>
+    <div class="ans"><b>没有。</b>本次查阅的来源里，协调者如何路由、RAG 的 embedding/索引细节、记忆如何抽取、prompt cache 的键设计均未公开文档化。凡声称知道这些的二手文章，都应按 <span class="ev ev-unverified">UNVERIFIED</span> 对待。</div></details>
+</section>
+
+<!-- 13 glossary -->
+<section id="glossary">
+  <div class="kicker">13 · Glossary</div>
+  <h2>双语术语表 <span class="en">Searchable</span></h2>
+  <input class="search" id="gloss-search" type="search" placeholder="搜索术语：如 协调者 / coordinator / worktree / 记忆…" aria-label="搜索术语">
+  <div class="gloss" id="gloss"></div>
+  <p><small class="note" id="gloss-count"></small></p>
+</section>
+
+<!-- sources -->
+<section id="sources">
+  <div class="kicker">14 · Sources &amp; open questions</div>
+  <h2>来源与未核实清单</h2>
+  <div class="callout warn"><b>未能核实（明说）：</b>X 原帖无法直接抓取——12 月引文经 Threads 存档 + 多家嵌入核实，1/2 月确切措辞、Threads 账号、传播数字未核实；经典项目文件类型清单、付费项目上限（“无限”）、Free 是否有项目指令（帮助页据报互相矛盾）、缓存折扣细节均为二手；CLAUDE.md / RAG / 新版 beta 首日 / Cowork GA 的确切日期二手时间线不一致；协调者路由、RAG 索引、记忆抽取、缓存键等内部实现未公开。官方图解（Projects overview、CLAUDE.md load-order、context-loading）授权不清，本页全部交互重绘，原图见下方官方文档页。</div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h3>来源 Sources</h3>
+    <ul class="src-list">
+      <li><a href="https://support.claude.com/en/articles/9517075-what-are-projects">What are projects?</a> — Anthropic Help Center，2026-12-22 更新</li>
+      <li><a href="https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects">How can I create and manage projects?</a> — Help Center，2026-12-22</li>
+      <li><a href="https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects">RAG for projects</a> — Help Center，2026-10-30</li>
+      <li><a href="https://support.claude.com/en/articles/14116274-organize-your-tasks-with-projects-in-claude-cowork">Organize tasks with projects in Cowork</a> — Help Center，2026-12-19</li>
+      <li><a href="https://support.claude.com/en/articles/17631495">Get started with Claude Duet</a> — Help Center，2026-12-22</li>
+      <li><a href="https://code.claude.com/docs/en/claude-projects">Let Claude coordinate ongoing work with Projects</a> — Claude Code Docs（含官方图解）</li>
+      <li><a href="https://code.claude.com/docs/en/memory">How Claude remembers your project</a> — Claude Code Docs（含层级图）</li>
+      <li><a href="https://code.claude.com/docs/en/best-practices">Best practices for Claude Code</a> — 2026-12-28 更新</li>
+      <li><a href="https://code.claude.com/docs/en/claude-directory">Explore the .claude directory</a></li>
+      <li><a href="https://code.claude.com/docs/en/features-overview">Extend Claude Code</a> — 2026-12-23 更新（含 context-loading 图）</li>
+      <li><a href="https://code.claude.com/docs/en/settings">Settings files and precedence</a></li>
+      <li><a href="https://code.claude.com/docs/en/permission-modes">Choose a permission mode</a></li>
+      <li><a href="https://code.claude.com/docs/en/agents">Run agents in parallel</a> — 2026-12-02 更新</li>
+      <li><a href="https://code.claude.com/docs/en/cross-session-messaging.md">Cross-session messaging</a></li>
+      <li><a href="https://code.claude.com/docs/en/sessions">Manage sessions</a></li>
+      <li><a href="https://www.anthropic.com/news/projects">Collaborate with Claude on Projects</a> — Anthropic，2024-06-25</li>
+      <li><a href="http://social-archive.org/gravesen/W9oXgKC4M4">Boris Cherny 12 tips（Threads 存档）</a> — 2026-12-23；X 原帖 <a href="https://x.com/bcherny/status/2135821781680509089">x.com/bcherny/status/2135821781680509089</a></li>
+      <li>Boris 1 月帖（二手合集）：<a href="https://x.com/bcherny/status/2007179832300581177">2007179832300581177</a> · <a href="https://x.com/bcherny/status/2017742741636321619">2017742741636321619</a></li>
+      <li><a href="https://news.sulat.com/2026/12/24/boris-cherny-claude-code-workflow/">Sulat: How Boris Cherny uses Claude Code</a> — 2026-12-24（独立评论）</li>
+      <li><a href="https://i10x.ai/news/boris-cherny-claude-code-projects-95-percent-workflow-habits">i10X: Boris Cherny Projects habits</a> — 2026-12（二手）</li>
+      <li><a href="https://kipt.me/guides/claude-projects">Kipt: Claude Projects limits</a>（二手转述官方，2026-12-09 核查）</li>
+      <li><a href="https://www.aiagentsinfo.com/blog/claude-code-release-date-version-history">Claude Code release timeline</a>（二手）</li>
+    </ul>
+    <p style="font-size:.88rem">研究日期 2026-12-29；官方文档为当日索引版本。引文均为短引；Boris 12 条中除标注短引外均为转述。产品在快速迭代，beta 功能与限额以产品内显示为准。</p>
+  </div>
+</footer>
+
+<script>
+var MEANINGS={
+ classic:{title:"经典 Claude Project",en:"Classic Project · claude.ai chat · 2024-06-25",
+  what:"“自包含工作区，各有自己的聊天历史与知识库”（self-contained workspaces with their own chat histories and knowledge bases）。解决冷启动、重复指令、团队共享与隔离。",
+  how:["侧边栏 Projects（或 claude.ai 的 Projects 入口）→ + New Project → 名字/描述（<b>Claude 不读名字和描述</b>，规则写进指令）","Set project instructions → Save；知识面板（右侧）点 + 上传文档/文本/代码；然后在项目内开聊天","Team/Enterprise 选 private/shared；若出现 Project coordinator 开关：关=经典，开=新版 beta","聊天可经“···”→ Add to project 移入/移出；Projects 页可归档/删除/置顶"],
+  limits:["Free：最多 5 个、无 RAG、无组织共享；付费：帮助中心未写项目上限，有 RAG，Team/Enterprise 可共享 <span class='ev ev-secondary'>SECONDARY 转述官方</span>","知识文件：单文件 30 MB、无固定文件数、RAG 前总量须塞进上下文窗 <span class='ev ev-secondary'>SECONDARY</span>","付费计划知识接近上限时自动开 RAG，容量扩展至约 10 倍，改为检索片段；体积降下自动切回 <span class='ev ev-official'>OFFICIAL</span>","每项目独立记忆；项目内用项目记忆+账号记忆，<b>永不用其他项目的记忆</b>；关 Use account memory 即隔离；单聊天可在 + 菜单关 Memory","项目内聊天<b>不会自动互看</b>，除非内容进了知识/记忆；共享仅 Team/Enterprise（Can view/Can edit）"]},
+ newbeta:{title:"新版 Projects（beta）",en:"New Projects · coordinator + parallel cloud threads · Dec 2026 headline",
+  what:"一个持续的协调者对话：你随手发活，它为每件活开一条线程，线程在云端并行跑（合盖不停），Overview 按 Ready for review / Waiting on you / Working / Landing / Idle / Resolved 分组。横跨 chat、Cowork、Claude Code（claude.ai/code、桌面 Code 标签、手机）——<b>不在终端 CLI / VS Code / JetBrains</b>。公开 beta：Pro/Max/Ultra 渐进+候补，Team/Enterprise 由 owner 控制。",
+  how:["claude.ai/code 或桌面 Code 标签 → Projects → New project → 名字/可选目标/可选 Context（repos/文件/文件夹/Drive），coordinator 保持开","先写项目指令（≤16,000 字符）：目的、分支/PR 命名、验证方法、缺权限行为、批准边界","先扔一件小活；可交代“先提议线程等确认”/“最多同时 N 条”（记忆偏好，非硬上限）","也可从已有会话 Continue/Move to project 长出来"],
+  limits:["协调者只看线程汇报；每线程独立会话/上下文，云端线程克隆 repo 到自有沙箱+分支、开 PR、盯 CI 自动修","云端线程<b>不读</b> .mcp.json、settings.json 的 hooks/权限/环境变量、本地任何配置","<b>不能分享给其他用户、不能合并、线程不能跨项目搬</b>；跨项目发消息/读访问需显式授权","比单会话烧额度快，Pro 尤其；HIPAA/ZDR/CMEK 等组织排除"]},
+ local:{title:"Claude Code 本地工作区",en:"Local workspace · the directory you run claude in",
+  what:"没有创建按钮：会话绑定当前目录，每次新鲜上下文；持久化靠文件——你写的 CLAUDE.md + Claude 写的 auto memory。.claude/ 放 settings/rules/skills/subagents/workflows/output styles，根目录 .mcp.json 放团队 MCP，~/.claude/ 是用户级+会话记录。",
+  how:["cd 进 repo 跑 claude；/init 生成 CLAUDE.md 后狠删到 &lt;200 行","提交 CLAUDE.md、.claude/、.mcp.json 到 git 共享；settings.local.json、CLAUDE.local.md 留本机 gitignore","--continue/--resume 恢复会话；/clear 开新局；worktrees 并行"],
+  limits:["CLAUDE.md 层级拼接、无覆盖、是上下文不是强制配置；&gt;4 MiB 直接跳过","会话明文 JSONL（含工具 I/O 与指令），默认 30 天清理——按敏感数据对待","auto memory：~/.claude/projects/&lt;project&gt;/memory/MEMORY.md，按 git repo 跨 worktree 共享，前 200 行/25 KB 加载，/memory 审计"]},
+ cowork:{title:"Cowork 项目",en:"Cowork project · since 2026-03-20",
+  what:"经典式工作区 + 文件夹/文件、指令、记忆、定时任务；正并入统一的 chat+Cowork，也在并入新版 Projects。付费计划；本地功能需最新桌面端，web/手机可用性随计划而异。",
+  how:["Projects → + ：从零建（新文件夹）、导入 chat 项目（复制文件+指令，不能批量）、或用已有文件夹","新 Cowork 项目存账号（跨设备），文件夹/文件留在本地；桌面端自动把本地文件夹项目迁到账号"],
+  limits:["每项目独立记忆，不带到其他项目；默认共享账号记忆，可关","共享 Can view/Can edit，同经典版"]},
+ duet:{title:"Claude Duet（没有自己的项目）",en:"Duet · proactive agent app · no native projects container",
+  what:"常驻主动智能体：晨间简报、check-ins、Tasks/Make 标签、共享记忆的频道、自有云端电脑/浏览器，发送/付款前先问。跑在你的 Claude 账号上：记忆/skills/connectors 第一条消息就在；同额度；Pro/Max/Ultra/Team，无额外费用。",
+  how:["它去“拜访”项目：开 Code 会话、在新版项目发更新、查 Cowork 任务","默认先问再给会话/任务/项目发消息，除非设 always-allow；访问范围你选，Team owner 按界面管控"],
+  limits:["<b>不能给经典项目发消息</b>，只能消息新版项目","不继承本地 CLAUDE.md / auto-memory 文件（账号级记忆/skills/connectors 则继承）","预览 2026-10-21、GA 2026-12-10 <span class='ev ev-secondary'>SECONDARY</span>"]}
+};
+function renderMeaning(k){
+ var m=MEANINGS[k];
+ document.getElementById('meaning-detail').innerHTML=
+  '<h3>'+m.title+' <span class="en">'+m.en+'</span></h3><p>'+m.what+'</p>'+
+  '<div class="detail-grid"><div><h4>HOW · 怎么用</h4><ul>'+m.how.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'+
+  '<div><h4>LIMITS · 边界</h4><ul>'+m.limits.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div></div>';
+ document.querySelectorAll('.meaning-btn').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.m===k?'true':'false')});
+}
+document.querySelectorAll('.meaning-btn').forEach(function(b){b.addEventListener('click',function(){renderMeaning(b.dataset.m)})});
+renderMeaning('classic');
+
+var LAYERS=[
+ {lv:"L0",t:"Managed policy 托管策略",d:"组织级，最宽",detail:"<b>Managed policy</b>：macOS <code>/Library/Application Support/ClaudeCode/CLAUDE.md</code>、Linux/WSL <code>/etc/claude-code/CLAUDE.md</code>、Windows <code>C:\\Program Files\\ClaudeCode\\CLAUDE.md</code>，或托管配置的 <code>claudeMd</code> 键。组织统一口径，个人改不了。"},
+ {lv:"L1",t:"User 用户级",d:"~/.claude/CLAUDE.md + ~/.claude/rules/",detail:"<b>User</b>：<code>~/.claude/CLAUDE.md</code> 与 <code>~/.claude/rules/</code>，对你所有项目生效。个人习惯放这里，别污染团队 repo。"},
+ {lv:"L2",t:"Project 项目级",d:"./CLAUDE.md 或 ./.claude/CLAUDE.md + .claude/rules/",detail:"<b>Project</b>：从祖先目录一路走到 cwd，每层先 <code>CLAUDE.md</code> 后 <code>CLAUDE.local.md</code>；<code>.claude/rules/*.md</code> 无作用域的启动即加载，带 <code>paths:</code> 的在碰到匹配文件时加载。没有 CLAUDE.md 时可读 <code>AGENTS.md</code> 替代（v2.1.277+，可由 Project instructions 设置调整）。"},
+ {lv:"L3",t:"Subdirectory 子目录",d:"懒加载 lazy-loaded",detail:"<b>Subdirectory</b>：子目录里的 CLAUDE.md 在 Claude 触碰该目录文件时才懒加载——大 monorepo 靠这个省上下文。"},
+ {lv:"＋",t:"@imports 与 Auto memory",d:"@path 展开 · MEMORY.md 自动记忆",detail:"<b>@path imports</b> 内联展开、最多 4 跳、<b>不省上下文</b>，外部导入需批准。<b>Auto memory</b>：<code>~/.claude/projects/&lt;project&gt;/memory/MEMORY.md</code>，按 git repo 跨 worktree 共享，前 200 行/25 KB 启动加载，主题文件按需读；本地默认开，<code>/memory</code> 审计/开关。全部层级<b>拼接不覆盖</b>，以 user message 送达——是上下文，不是执法。"}
+];
+var stackEl=document.getElementById('stack');
+LAYERS.forEach(function(L,i){
+ var b=document.createElement('button');b.className='layer';b.setAttribute('aria-pressed',i===2?'true':'false');
+ b.style.marginLeft=(i*10)+'px';b.style.width='calc(100% - '+(i*10)+'px)';
+ b.innerHTML='<span class="lv">'+L.lv+'</span><span><span class="lt">'+L.t+'</span> <span class="ld">'+L.d+'</span></span>';
+ b.addEventListener('click',function(){
+   document.querySelectorAll('.layer').forEach(function(x){x.setAttribute('aria-pressed','false')});
+   b.setAttribute('aria-pressed','true');
+   document.getElementById('layer-detail').innerHTML=L.detail;
+ });
+ stackEl.appendChild(b);
+});
+document.getElementById('layer-detail').innerHTML=LAYERS[2].detail;
+
+function simState(id){return document.getElementById(id).getAttribute('aria-checked')==='true'}
+function renderSim(){
+ var msg=simState('sw-msg'),read=simState('sw-read'),acct=simState('sw-acct'),duet=simState('sw-duet'),out=[];
+ out.push(msg?'<span class="yes">✓ 新版项目间可发消息</span>：告诉协调者目标+内容，回复回到发送方对话（成对授权；Team/Enterprise 需 owner 开启 Messages between projects，每项目开关默认开）'
+             :'<span class="no">✗ 新版项目间不能发消息</span>：默认隔离，需首次授权 Allow once / Always allow');
+ out.push(read?'<span class="yes">✓ 跨项目读访问开</span>：其他项目与 Duet 可读本项目对话/线程/文件/指令（有时含记忆），并可停/改名/归档/恢复线程'
+              :'<span class="no">✗ 跨项目读访问关（默认）</span>：别的项目看不见本项目内容');
+ out.push(acct?'<span class="mid">◐ 账号记忆桥开</span>：经典/Cowork 项目内可用项目记忆+账号记忆，但<b>永不</b>用其他项目的记忆；新记忆存项目、可能在项目外被引用'
+              :'<span class="yes">✓ 账号记忆桥关</span>：经典/Cowork 项目完全隔离；单聊天也可在 + 菜单关 Memory');
+ out.push(duet?'<span class="mid">◐ Duet 可访问全部项目</span>（显式关掉的除外）；事后关此开关不会重新关闭已打开的；Duet 仍<b>不能</b>给经典项目发消息'
+              :'<span class="no">✗ Duet 未获全开</span>：只能按你逐项允许的范围拜访新版项目/Cowork/Code');
+ out.push('<span class="no">✗ 经典项目彼此永远不直通</span>：只能复制内容进知识、移动聊天、Team/Enterprise 共享项目，或靠账号记忆桥');
+ document.getElementById('sim-list').innerHTML=out.map(function(x){return '<li>'+x+'</li>'}).join('');
+}
+['sw-msg','sw-read','sw-acct','sw-duet'].forEach(function(id){
+ document.getElementById(id).addEventListener('click',function(){
+  this.setAttribute('aria-checked',this.getAttribute('aria-checked')==='true'?'false':'true');renderSim();
+ });
+});
+renderSim();
+
+var SURFACES={
+ chat:{t:"Chat · 经典项目",rows:[["项目是什么","自包含盒子：聊天+知识文件+指令+项目记忆"],["记忆","项目记忆+账号记忆；不用其他项目记忆；可关账号记忆隔离"],["共享","Team/Enterprise Can view/Can edit；新版 beta 项目不可共享"],["被拜访","Duet 不能给它发消息；Cowork 可导入复制"]],
+  note:"适合：围绕一份资料长期聊。2024 年的答案，解决冷启动。"},
+ newp:{t:"新版 Projects · 协调者",rows:[["项目是什么","协调者对话+并行云端线程+Overview 状态面板"],["记忆","项目记忆 MEMORY.md 索引每条云端线程都读；协调者不读全历史"],["共享","不能分享给其他用户；跨项目消息/读访问显式授权"],["入口","claude.ai/code、桌面 Code 标签、手机；不在 CLI/VS Code/JetBrains"]],
+  note:"适合：活得比一个会话久的目标。2026 年的答案，解决注意力碎片化。"},
+ cowork:{t:"Cowork 项目",rows:[["项目是什么","任务盒子：文件夹/文件+指令+记忆+定时任务"],["记忆","每项目独立；默认共享账号记忆，可关"],["共享","Can view/Can edit，同经典版"],["迁移","可导入经典 chat 项目（复制）；正并入统一 chat+Cowork 与新版"]],
+  note:"适合：带本地文件的非代码/混合任务。"},
+ code:{t:"Claude Code · 本地工作区",rows:[["项目是什么","你运行 claude 的目录：CLAUDE.md/.claude/.mcp.json/会话"],["记忆","CLAUDE.md 层级拼接 + auto memory（按 repo 跨 worktree）"],["共享","靠 git 提交约定文件；settings.local/CLAUDE.local 留本机"],["互通","worktrees、--add-dir、subagents、teams、跨会话消息、MCP、plugins"]],
+  note:"适合：要本地工具链、VPN、模拟器、未提交状态的工程活。"},
+ duet:{t:"Claude Duet · 访客",rows:[["项目是什么","<b>没有</b>。主线程+频道+Tasks+Make 的常驻主动智能体"],["记忆","继承账号记忆/skills/connectors；不继承本地 CLAUDE.md/auto memory"],["能做什么","开 Code 会话、在新版项目发更新、查 Cowork 任务；默认先问再发"],["不能什么","不能给经典项目发消息；访问范围由你/owner 控制"]],
+  note:"适合：让一个常驻智能体盯着所有项目，只把要紧事顶给你。"}
+};
+function renderSurface(k){
+ var s=SURFACES[k];
+ document.getElementById('surface-detail').innerHTML='<h3>'+s.t+'</h3><div class="detail-grid">'+
+  s.rows.map(function(r){return '<div><h4>'+r[0]+'</h4><p style="margin:0">'+r[1]+'</p></div>'}).join('')+
+  '</div><p style="color:#e8916d;margin-bottom:0">'+s.note+'</p>';
+ document.querySelectorAll('#surface-seg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.s===k?'true':'false')});
+}
+document.querySelectorAll('#surface-seg button').forEach(function(b){b.addEventListener('click',function(){renderSurface(b.dataset.s)})});
+renderSurface('chat');
+
+var QUIZ=[
+ "<b>Hook。</b>“每次必须”是执法语言：PostToolUse 格式化 hook（Boris 1 月团队帖同款）。写进 CLAUDE.md 只能算请求，模型忙起来就忘。",
+ "<b>Skill。</b>偶尔用的多步流程：描述常驻、正文调用时才加载，不占日常上下文；有副作用的设 <code>disable-model-invocation:true</code>，只许你手动触发。",
+ "<b>CLAUDE.md。</b>推导不出的确切命令正是它的本职（连单测命令一起写）。具体、可验证、&lt;200 行。",
+ "<b>Deny 规则 / managed 策略。</b>“永远不许”必须在所有权限模式下成立——只有 deny/managed 做得到；再加 sandbox 做 OS 级兜底。",
+ "<b>Subagents（或 agent teams / 项目线程）。</b>为隔离与并行而生：各自上下文、只回摘要。注意它不更聪明，只是更并行；审查范围限定正确性/规格。",
+ "<b>MCP server（或 CLI）。</b>外部数据与动作归 MCP；但官方提醒 <code>gh</code> 这类 CLI 往往更简单，不用的 server 关掉省上下文。Boris 的清单：GitHub、Datadog、Slack、BigQuery、Google Docs。"
+];
+function renderQuiz(i){
+ document.getElementById('quiz-out').innerHTML=QUIZ[i];
+ document.querySelectorAll('#quiz-seg button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.q===i?'true':'false')});
+}
+document.querySelectorAll('#quiz-seg button').forEach(function(b){b.addEventListener('click',function(){renderQuiz(+b.dataset.q)})});
+renderQuiz(0);
+
+var BORIS={
+ jan:"<b>2026-01-02 个人 setup + 01-31/02-01 团队 tips</b> <span class='ev ev-secondary'>SECONDARY 转述</span><ul class='tight'>"+
+  "<li>5 个编号终端标签 + 通知；5–10 个 claude.ai/code 会话，teleport/交接，手机也能启动</li>"+
+  "<li>多数会话先 plan mode（Shift+Tab 两次）→ auto-accept → 一击命中；第二 Claude 以 staff engineer 身份审计划</li>"+
+  "<li>团队共享 CLAUDE.md 进 git、纠正后更新；PR 上 @claude；slash commands/skills 提交共享</li>"+
+  "<li>PostToolUse 格式化 hook；不用 skip-permissions，用 allowlist；.mcp.json 进 git</li>"+
+  "<li>3–5 个 worktrees 并行 = 最大解锁点；长任务用 hooks 验证；给验证据称 2–3× 提升 <span class='ev ev-secondary'>SECONDARY</span></li>"+
+  "<li>模型建议（Opus 4.5 thinking 一切）已过时，勿照抄</li></ul><p style='margin-bottom:0'>本质：<b>人是调度器</b>，靠标签编号和通知管理并行。</p>",
+ dec:"<b>2026-12-23 · 12 条 tips</b> <span class='ev ev-boris'>BORIS FIRSTHAND</span><ul class='tight'>"+
+  "<li>95% 工作在（新版）Projects、5% 在 Tag；少数几个项目，Claude 编排 subagents/线程并顶出要紧事</li>"+
+  "<li>一切上云约六个月；无人值守数小时–数周；auto mode 全开，第二个 Claude 把关</li>"+
+  "<li>验证依旧核心：verify skills + 模拟器/Chrome/Docker 端到端；审查自动化进 CI</li>"+
+  "<li>给目标不给步骤；每周 routines；docs/PRODUCT·DESIGN·SECURITY 进 repo；优化到可测量数字</li></ul>"+
+  "<p style='margin-bottom:0'>本质：<b>协调者是调度器</b>，人只处理 Waiting on you。同一人也提醒：没有万能解，同事有人偏爱 CLI。</p>"
+};
+function renderBoris(k){
+ document.getElementById('boris-out').innerHTML=BORIS[k];
+ document.querySelectorAll('#boris-seg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.b===k?'true':'false')});
+}
+document.querySelectorAll('#boris-seg button').forEach(function(b){b.addEventListener('click',function(){renderBoris(b.dataset.b)})});
+renderBoris('jan');
+
+var GLOSS=[
+ ["经典项目","Classic Project","claude.ai 自包含工作区：聊天+知识+指令+项目记忆（2024-06-25）。"],
+ ["新版项目","New Projects (beta)","协调者对话派生并行云端线程，横跨 chat/Cowork/Code（2026 下半年 beta）。"],
+ ["协调者","Coordinator","新版项目的主对话：拆活派活、只看线程汇报、顶出需拍板事项。"],
+ ["线程","Thread","新版项目中一条独立会话/上下文；云端线程自有沙箱+分支+PR。"],
+ ["项目知识","Project knowledge","经典项目上传的文件集；接近上下文上限时付费计划自动转 RAG 检索。"],
+ ["项目指令","Project instructions","产品界面里填的规则文本（新版 ≤16,000 字符）；项目名/描述 Claude 不读。"],
+ ["项目记忆","Project memory","每项目独立记忆；新版以 MEMORY.md 索引被每条云端线程读取。"],
+ ["账号记忆","Account memory","项目外记忆；项目内默认可用（可关），其他项目记忆永不可用。"],
+ ["RAG 检索增强","Retrieval-Augmented Generation","知识超限时改为检索相关片段，官方称容量扩展约 10 倍。"],
+ ["本地工作区","Local workspace","运行 claude 的目录；约定全在 CLAUDE.md/.claude/.mcp.json 文件里。"],
+ ["记忆层级","Memory hierarchy","managed→user→project→子目录，拼接不覆盖，是上下文非执法。"],
+ ["自动记忆","Auto memory","Claude 自己写的 MEMORY.md，按 git repo 跨 worktree 共享。"],
+ ["技能","Skill","按需加载的流程/知识：描述常驻、正文调用时进上下文。"],
+ ["子智能体","Subagent","隔离上下文的并行执行者，只回摘要；费 token，不更聪明。"],
+ ["智能体团队","Agent teams","实验性 lead+teammates，共享任务表、互发消息，无 worktree 隔离。"],
+ ["钩子","Hook","harness 在固定时点强制执行的自动化，如 PostToolUse 格式化。"],
+ ["计划模式","Plan mode","只读探索先出计划，改完计划再实现；适合冒险/含糊任务。"],
+ ["自动模式","Auto mode","第二个模型分类器把关工具调用；是判断不是保证。"],
+ ["工作树","Git worktree","同一 repo 多个隔离工作目录，claude -w 并行会话标配。"],
+ ["压缩","Compaction","上下文将满时自动摘要；CLAUDE.md 与 auto memory 存活，口头指令可能丢。"],
+ ["提示缓存","Prompt cache","约 1 小时（订阅）/5 分钟（API）；无关历史每请求都要重发付费。"],
+ ["跨会话消息","Cross-session messaging","ListAgents/SendMessage 跨本地/异机/云端会话通信，可关入站。"],
+ ["确定性控制","Deterministic control","hook/deny/managed：harness 执法，每次必成立。"],
+ ["非确定性控制","Non-deterministic control","prompt/CLAUDE.md/skill：模型决定，属请求层。"],
+ ["例行任务","Routines","Boris 的每周自动任务：清死代码、fuzz、CI 提速、文档等。"],
+ ["验证技能","Verify skill","嵌套 .claude/skills/verify，端到端验证的固定流程。"]
+];
+function renderGloss(q){
+ q=(q||'').trim().toLowerCase();
+ var hits=GLOSS.filter(function(g){return !q||(g[0]+g[1]+g[2]).toLowerCase().indexOf(q)>-1});
+ document.getElementById('gloss').innerHTML=hits.map(function(g){
+  return '<div class="term"><b>'+g[0]+'</b><span class="en-term">'+g[1]+'</span><p>'+g[2]+'</p></div>';
+ }).join('')||'<p>没有匹配的术语。</p>';
+ document.getElementById('gloss-count').textContent='共 '+GLOSS.length+' 条，当前显示 '+hits.length+' 条。';
+}
+document.getElementById('gloss-search').addEventListener('input',function(){renderGloss(this.value)});
+renderGloss('');
+</script>
+<nav aria-label="Miko Atlas" style="max-width:1100px;margin:2rem auto;padding:1rem;font:15px/1.7 system-ui,sans-serif"><a href="../../../explore/?s=research">← 返回 Miko Atlas 研究</a> · <a href="../../../explore/?topic=systems">工作区与调度专题</a></nav></body>
+</html>
