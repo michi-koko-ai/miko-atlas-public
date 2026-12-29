@@ -6220,6 +6220,59 @@
     "topic": "产品与人",
     "kind": "交互研究"
    }
+  },
+  {
+   "id": "2026-12-29-letta-swarm-architectures",
+   "section": "agents",
+   "act": "read",
+   "type": "blog",
+   "channel": "reading",
+   "topics": [
+    "teams"
+   ],
+   "title": "蜂群怎么组织，决定强模型能跑多远？",
+   "url": "https://www.letta.com/blog/studying-swarm-architectures/",
+   "source": "Letta Blog · 2026-12-29",
+   "topic": "多智能体架构",
+   "summary": "Letta 用同一批模型比较 Message Board、Metaharness 与 Dynamic Workflows：同模型只换 harness，vLLM 优化加速从 +12.6% 到 +42.3%；Message Board 平均最强，Dynamic Workflows 更省成本，隔离 worker 的 Metaharness 明显最弱。蜂群没有抹平模型差距，反而把前沿模型优势放大。",
+   "insights": [
+    "组织方式是一阶变量：同一模型换 harness，结果差三倍多；只比模型、不比协作拓扑，会把 harness 的功劳记到模型头上。",
+    "Message Board 的 peer-to-peer 消息让 worker 能快速报 bug、及时止损；共享状态和横向通信比各干各的隔离并行更重要。",
+    "Dynamic Workflows 把成本控制做得最好，但上限取决于 orchestrator 写出的 workflow 代码质量，强模型也可能在这一步失手。",
+    "蜂群放大而非缩小前沿差距：单 Flash +6.8%、Flash 蜂群 +11.3%、单 Astra +13.7%、Astra 蜂群 +33.6%，协调能力本身吃模型智力。"
+   ],
+   "tags": [
+    "multi-agent",
+    "orchestration",
+    "agent-harness",
+    "evaluation",
+    "inference"
+   ],
+   "keywords": [
+    "letta",
+    "swarm-architectures",
+    "message-board",
+    "metaharness",
+    "dynamic-workflows",
+    "vllm",
+    "frontier-memory",
+    "agent-as-judge",
+    "Miko 的研究",
+    "Miko Research",
+    "配套精读",
+    "协作与验证"
+   ],
+   "sharedAt": "2026-12-29",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-letta-swarm-architectures/",
+   "evidence": [
+    "2026-12-16-letta-swarm-harness",
+    "2026-12-22-anthropic-multi-agent-research",
+    "2026-12-18-agentic-swarms-research"
+   ],
+   "research": {
+    "topic": "协作与验证",
+    "kind": "配套精读"
+   }
   }
  ],
  "tags": [
@@ -9670,6 +9723,13 @@
      "inference"
     ],
     "label": "交互研究"
+   },
+   "2026-12-29-letta-swarm-architectures": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "配套精读"
    }
   }
  }

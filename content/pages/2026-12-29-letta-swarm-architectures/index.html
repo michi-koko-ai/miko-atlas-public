@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Letta Swarm Architectures 精读</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f5;--paper:#fff;--ink:#14202b;--mut:#5b6b7a;--line:#d7e0e8;--teal:#078a74;--tealbg:#e2f4ef;--amber:#b96a00;--amberbg:#fdf0dc;--vio:#5b4bc4;--viobg:#ebe8fb;--red:#c0392b;--chip:#e7edf2}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1219;--paper:#141e29;--ink:#e8eff5;--mut:#9db0c0;--line:#263646;--teal:#2fd3b3;--tealbg:#0f2e2a;--amber:#f2a93b;--amberbg:#33250e;--vio:#a99aff;--viobg:#241f45;--red:#ff7a6b;--chip:#1d2b3a}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,sans-serif;line-height:1.75;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{min-height:40px;font:inherit;cursor:pointer}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 70px}
+a{color:var(--teal);font-weight:700}
+.hero{padding:38px 0 8px}
+.src{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--mut)}
+h1{font-family:"Noto Serif SC",serif;font-size:clamp(30px,6vw,52px);line-height:1.22;margin:10px 0 6px}
+h1 .en{display:block;font-size:.52em;color:var(--mut);letter-spacing:.01em}
+.verdict{font-size:clamp(17px,2.6vw,21px);font-weight:700;border-left:5px solid var(--teal);padding:6px 0 6px 16px;margin:20px 0}
+.verdict b{color:var(--teal)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}
+.stat .n{font-family:"JetBrains Mono",monospace;font-size:clamp(22px,4.5vw,34px);font-weight:700;line-height:1.15}
+.stat .d{font-size:13.5px;color:var(--mut);line-height:1.55;margin-top:4px}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+nav.toc a{background:var(--chip);color:var(--ink);text-decoration:none;font-size:13.5px;padding:8px 14px;border-radius:999px;min-height:36px;display:inline-flex;align-items:center}
+section{margin-top:46px}
+h2{font-family:"Noto Serif SC",serif;font-size:clamp(23px,4vw,32px);margin:0 0 6px;line-height:1.35}
+h2 .en{color:var(--mut);font-size:.62em;font-family:"JetBrains Mono",monospace;font-weight:500}
+.lead{color:var(--mut);max-width:760px;margin:4px 0 18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px}
+.arch{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.arch .card{padding:18px;display:flex;flex-direction:column}
+.tag{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.06em;padding:3px 10px;border-radius:999px}
+.t-teal{background:var(--tealbg);color:var(--teal)}.t-amber{background:var(--amberbg);color:var(--amber)}.t-vio{background:var(--viobg);color:var(--vio)}
+.arch h3{margin:10px 0 2px;font-size:20px}.arch h3 span{display:block;font-size:13px;color:var(--mut);font-family:"JetBrains Mono",monospace;font-weight:500}
+.arch p{font-size:14.5px;margin:8px 0}
+.arch ul{margin:6px 0;padding-left:18px;font-size:14px}
+.ex{margin-top:auto;padding-top:12px;font-size:13px;color:var(--mut);border-top:1px dashed var(--line)}
+svg.topo{width:100%;height:auto;margin:8px 0 2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.task .big{font-family:"JetBrains Mono",monospace;font-size:26px;font-weight:700}
+.task h3{margin:4px 0}.task p{font-size:14.5px;margin:6px 0}
+.kv{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.kv span{background:var(--chip);border-radius:8px;padding:4px 10px;font-size:13px;font-family:"JetBrains Mono",monospace}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:11px 10px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mut)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 18px;font-weight:700}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar-row{display:grid;grid-template-columns:190px 1fr 84px;gap:12px;align-items:center;margin:14px 0;font-size:14px}
+.bar-track{background:var(--chip);border-radius:8px;height:30px;overflow:hidden}
+.bar{height:100%;width:var(--w,0%);border-radius:8px}
+.bar-val{font-family:"JetBrains Mono",monospace;font-weight:700;text-align:right}
+.note{font-size:13.5px;color:var(--mut)}
+.callout{border-radius:16px;padding:18px 20px;margin:16px 0;font-size:15.5px}
+.callout.teal{background:var(--tealbg)}.callout.amber{background:var(--amberbg)}.callout.vio{background:var(--viobg)}
+.replay-msgs{min-height:230px;display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.msg{max-width:88%;padding:10px 14px;border-radius:16px;font-size:14.5px;opacity:0;transform:translateY(8px);transition:.45s}
+.msg.show{opacity:1;transform:none}
+.msg .who{font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:700;opacity:.75;display:block}
+.msg.a{background:var(--tealbg);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.b{background:var(--viobg);align-self:flex-end;border-bottom-right-radius:4px}
+.msg.c{background:var(--amberbg);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.sys{background:var(--chip);align-self:center;text-align:center;font-family:"JetBrains Mono",monospace;font-size:13px}
+.btn{background:var(--teal);color:#fff;border:none;border-radius:12px;padding:10px 22px;font-weight:900}
+.btn.ghost{background:var(--paper);color:var(--ink);border:1.5px solid var(--line)}
+@media(prefers-color-scheme:dark){.btn{color:#06231d}}
+details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin:10px 0}
+summary{font-weight:700;cursor:pointer;padding:12px 0;min-height:40px}
+details p{font-size:14.5px;margin:0 0 14px}
+input[type=search]{width:100%;padding:12px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;min-height:44px}
+.gloss{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.gloss div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:14px}
+.gloss b{display:block}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--mut);font-size:13.5px}
+@media(max-width:820px){.arch,.grid2,.gloss{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stat{padding:12px}}
+@media(max-width:560px){.stats{grid-template-columns:1fr}.bar-row{grid-template-columns:1fr;gap:4px}.bar-val{text-align:left}table,thead,tbody,tr,td,th{display:block}thead{display:none}tr{border-bottom:2px solid var(--line);padding:8px 0}td{border:none;padding:4px 2px}td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mut);font-weight:700}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body><div class="wrap">
+
+<header class="hero">
+<div class="src">LETTA BLOG · 2026-12-29 · <a href="https://www.letta.com/blog/studying-swarm-architectures/">letta.com/blog/studying-swarm-architectures</a></div>
+<h1>三种 Swarm 架构同场竞技<span class="en">Studying Swarm Architectures — 精读</span></h1>
+<p class="verdict">一句话结论：<b>怎么组织 agent，比用哪个模型更重要。</b>同一模型只换协调方式，性能差 <b>3 倍以上</b>；而今天大多数 agent 产品默认的「隔离 worker」模式，恰恰是最弱的。</p>
+<div class="stats">
+<div class="stat"><div class="n" style="color:var(--teal)">+12.6% → +42.3%</div><div class="d">Claude Opus 5.5 只换 harness，vLLM 解码加速均值的变化（&gt;3×）</div></div>
+<div class="stat"><div class="n" style="color:var(--vio)">66.7% @ $65</div><div class="d">FrontierMemory 最高分：Gemini 4 Neon + Dynamic Workflows</div></div>
+<div class="stat"><div class="n" style="color:var(--amber)">6.9 → 22.3 pp</div><div class="d">Swarm 把前沿模型与小模型的差距拉大到 3 倍多，而非抹平</div></div>
+</div>
+<nav class="toc"><a href="#arch">① 三种架构</a><a href="#setup">② 实验设计</a><a href="#results">③ 结果</a><a href="#replay">④ 协作回放</a><a href="#gap">⑤ 前沿差距</a><a href="#analysis">⑥ 证据称重</a><a href="#glossary">术语表</a></nav>
+<p class="note">背景：Swarm harness（蜂群脚手架）同时放大算力与上下文理解，让 agent 攻更难、更吃上下文的长时程任务（long-horizon tasks）。但「agent 如何组织、如何共享上下文」的取舍一直没被量化。这篇就是来测这个的——特意选单 agent 也能跑的长任务，让并行与上下文共享的差异有时间发酵。</p>
+</header>
+
+<section id="arch">
+<h2>① 三种架构 <span class="en">THREE ARCHITECTURES</span></h2>
+<p class="lead">Swarm = 一组协同工作的 agent，通常至少 5–10 个，可达数千。差异在两个轴：<b>管理有多中心化</b>、<b>上下文如何共享</b>。下面三张拓扑图就是全文的主角——注意消息的流向。</p>
+<div class="arch">
+
+<div class="card">
+<span class="tag t-teal">胜者 · 平均最佳</span>
+<h3>消息板<span>Message Board</span></h3>
+<svg class="topo" viewBox="0 0 300 190" role="img" aria-label="消息板拓扑：worker 之间经共享频道互相发消息">
+<rect x="85" y="70" width="130" height="46" rx="10" fill="var(--tealbg)" stroke="var(--teal)" stroke-width="1.5"/>
+<text x="150" y="90" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)"># shared-board</text>
+<text x="150" y="107" text-anchor="middle" font-size="10.5" fill="var(--mut)">channels · threads · DMs</text>
+<g font-size="11.5" font-weight="700" fill="var(--ink)">
+<circle cx="45" cy="35" r="17" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><text x="45" y="39" text-anchor="middle">W1</text>
+<circle cx="255" cy="35" r="17" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><text x="255" y="39" text-anchor="middle">W2</text>
+<circle cx="45" cy="158" r="17" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><text x="45" y="162" text-anchor="middle">W3</text>
+<circle cx="255" cy="158" r="17" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><text x="255" y="162" text-anchor="middle">W4</text>
+<circle cx="150" cy="24" r="15" fill="var(--teal)"/><text x="150" y="28" text-anchor="middle" fill="#fff" font-size="10.5">Orch</text></g>
+<g stroke="var(--teal)" stroke-width="1.4" opacity=".65">
+<path id="mb1" d="M60 45 L100 72" fill="none"/><path id="mb2" d="M240 45 L200 72" fill="none"/>
+<path id="mb3" d="M60 148 L100 114" fill="none"/><path id="mb4" d="M240 148 L200 114" fill="none"/>
+<path id="mb5" d="M150 39 L150 68" fill="none"/><path id="mb6" d="M62 35 Q150 -6 238 35" fill="none" stroke-dasharray="4 4"/></g>
+<circle r="4" fill="var(--teal)"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#mb1"/></animateMotion></circle>
+<circle r="4" fill="var(--teal)"><animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#mb4"/></animateMotion></circle>
+<circle r="4" fill="var(--teal)"><animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#mb6"/></animateMotion></circle>
+<text x="150" y="186" text-anchor="middle" font-size="10.5" fill="var(--mut)">worker ↔ worker 可直接对话（虚线 = DM）</text>
+</svg>
+<p>最像人类团队：agent 独立运行，异步往共享消息板发更新。可有 orchestrator，也可完全去中心化。</p>
+<ul><li>持久 agent，上下文随任务生长</li><li>共享日志 = 全队共同记忆</li><li>无单点故障，模型间波动小</li><li>代价：聊天本身烧推理，成本难控</li></ul>
+<div class="ex">代表：SwarmChat、Moltbook、Slack 式多 agent<br>实验 harness：<b>SwarmChat</b>（开源、agent-first 消息服务器）</div>
+</div>
+
+<div class="card">
+<span class="tag t-amber">垫底 · 显著更差</span>
+<h3>元 Harness<span>Metaharness</span></h3>
+<svg class="topo" viewBox="0 0 300 190" role="img" aria-label="Metaharness 拓扑：所有 worker 只与中心 orchestrator 通信，彼此隔离">
+<circle cx="150" cy="88" r="30" fill="var(--amberbg)" stroke="var(--amber)" stroke-width="2"/>
+<text x="150" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Orchestrator</text>
+<text x="150" y="100" text-anchor="middle" font-size="10" fill="var(--mut)">persistent</text>
+<g font-size="11.5" font-weight="700" fill="var(--ink)">
+<circle cx="42" cy="34" r="17" fill="var(--paper)" stroke="var(--amber)" stroke-width="2"/><text x="42" y="38" text-anchor="middle">W1</text>
+<circle cx="258" cy="34" r="17" fill="var(--paper)" stroke="var(--amber)" stroke-width="2"/><text x="258" y="38" text-anchor="middle">W2</text>
+<circle cx="42" cy="150" r="17" fill="var(--paper)" stroke="var(--amber)" stroke-width="2"/><text x="42" y="154" text-anchor="middle">W3</text>
+<circle cx="258" cy="150" r="17" fill="var(--paper)" stroke="var(--amber)" stroke-width="2"/><text x="258" y="154" text-anchor="middle">W4</text></g>
+<g stroke="var(--amber)" stroke-width="1.4" opacity=".7">
+<path id="mh1" d="M56 44 L126 70" fill="none"/><path id="mh2" d="M244 44 L174 70" fill="none"/>
+<path id="mh3" d="M56 140 L126 106" fill="none"/><path id="mh4" d="M244 140 L174 106" fill="none"/></g>
+<circle r="4" fill="var(--amber)"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#mh1"/></animateMotion></circle>
+<circle r="4" fill="var(--amber)"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#mh4"/></animateMotion></circle>
+<text x="150" y="24" text-anchor="middle" font-size="11" fill="var(--red)" font-weight="700">✕ worker 之间不说话 ✕</text>
+<text x="150" y="186" text-anchor="middle" font-size="10.5" fill="var(--mut)">一切经 orchestrator 中转与汇总</text>
+</svg>
+<p>你只跟一个「总管」对话，它用固定的一组 delegation tools（委派工具）调度一池隔离的 worker 会话：拆任务、派活、汇总。</p>
+<ul><li>worker 彼此隔离（独立目录/会话）</li><li>协调全压在 orchestrator 身上</li><li>无清晰的全局成本视图</li></ul>
+<div class="ex">代表：DeepSeek SuperAgent、GrokBot、DevinBot、OpenAI Dots、Claude/Cursor Projects<br>实验 harness：<b>DeepSeek Harness SuperAgent</b></div>
+</div>
+
+<div class="card">
+<span class="tag t-vio">成本最可控</span>
+<h3>动态工作流<span>Dynamic Workflows</span></h3>
+<svg class="topo" viewBox="0 0 300 190" role="img" aria-label="动态工作流拓扑：orchestrator 写代码，流水线式生成临时 worker">
+<rect x="88" y="8" width="124" height="40" rx="10" fill="var(--viobg)" stroke="var(--vio)" stroke-width="1.5"/>
+<text x="150" y="25" text-anchor="middle" font-size="11.5" font-family="JetBrains Mono" fill="var(--ink)">workflow.js</text>
+<text x="150" y="40" text-anchor="middle" font-size="10" fill="var(--mut)">loop · if · retry · fan-out</text>
+<g font-size="11" font-weight="700" fill="var(--ink)">
+<circle cx="55" cy="92" r="16" fill="var(--paper)" stroke="var(--vio)" stroke-width="2"/><text x="55" y="96" text-anchor="middle">w</text>
+<circle cx="122" cy="92" r="16" fill="var(--paper)" stroke="var(--vio)" stroke-width="2"/><text x="122" y="96" text-anchor="middle">w</text>
+<circle cx="189" cy="92" r="16" fill="var(--paper)" stroke="var(--vio)" stroke-width="2"/><text x="189" y="96" text-anchor="middle">w</text>
+<circle cx="255" cy="92" r="16" fill="var(--paper)" stroke="var(--vio)" stroke-width="2" stroke-dasharray="4 3"/><text x="255" y="96" text-anchor="middle">w</text></g>
+<g stroke="var(--vio)" stroke-width="1.4" opacity=".7">
+<path d="M120 48 L70 78" fill="none"/><path d="M145 48 L128 74" fill="none"/><path d="M175 48 L195 74" fill="none"/>
+<path id="dw1" d="M71 92 L104 92" fill="none"/><path id="dw2" d="M138 92 L171 92" fill="none"/><path id="dw3" d="M205 92 L237 92" fill="none"/></g>
+<circle r="4" fill="var(--vio)"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#dw1"/></animateMotion></circle>
+<circle r="4" fill="var(--vio)"><animateMotion dur="1.8s" begin=".6s" repeatCount="indefinite"><mpath href="#dw2"/></animateMotion></circle>
+<circle r="4" fill="var(--vio)"><animateMotion dur="1.8s" begin="1.2s" repeatCount="indefinite"><mpath href="#dw3"/></animateMotion></circle>
+<text x="150" y="132" text-anchor="middle" font-size="11" fill="var(--mut)">ephemeral workers · 状态 = 程序变量</text>
+<text x="150" y="156" text-anchor="middle" font-size="11" fill="var(--red)" font-weight="700">运行中途 worker 不能互聊（除非脚本接线）</text>
+<text x="150" y="186" text-anchor="middle" font-size="10.5" fill="var(--mut)">失败要等阶段结束、经 orchestrator 回传</text>
+</svg>
+<p>Orchestrator <b>写代码</b>来定义 swarm：任意控制流（循环、条件、重试、并行 fan-out、流水线），执行时拉起临时 worker，状态以程序变量在阶段间传递。</p>
+<ul><li>成本由程序结构限定，最可控</li><li>上限取决于 orchestrator 写代码的水平</li><li>RLM 变体：REPL 里递归 spawn 子 agent</li></ul>
+<div class="ex">代表：Claude Code、Letta Code、Codex「ultracode」、RLMs<br>实验 harness：<b>Letta Code Dynamic Workflows</b>（JS 脚本）</div>
+</div>
+</div>
+</section>
+
+<section id="setup">
+<h2>② 实验设计 <span class="en">SETUP</span></h2>
+<p class="lead">控制变量做得干净：三个 harness 都是开源、model-agnostic（与模型无关）；每轮 orchestrator 与所有 worker 用同一个模型；三种架构共用 orchestrator–worker 结构，只差「能不能、怎么沟通」。</p>
+<div class="grid2">
+<div class="card task"><span class="tag t-teal">任务 A · 6 小时</span><h3>LLM 推理优化 <span style="color:var(--mut);font-size:14px">Inference Optimization</span></h3>
+<p>改 vLLM 源码，让它服务 DeepSeek-V4.1-Flash 时解码（decoding）更快。只能改引擎代码（git 分支），不能动权重与精度。</p>
+<div class="kv"><span>8× B300 GPU</span><span>6 h / run</span><span>指标：解码加速 %</span><span>170 条 AgentX 请求回放</span></div></div>
+<div class="card task"><span class="tag t-vio">任务 B · 60 分钟</span><h3>FrontierMemory v1.2 <span style="color:var(--mut);font-size:14px">记忆合成</span></h3>
+<p>把过去的 agent 交互轨迹（trajectories）合成 memory files（记忆文件），再让一个<b>独立的</b> agent 只靠这些文件去解新任务——测的是 swarm 沉淀共享记忆的能力。</p>
+<div class="kv"><span>60 min 合成</span><span>指标：新任务 pass rate</span><span>成本–分数前沿</span></div></div>
+</div>
+<div class="card" style="margin-top:14px">
+<table>
+<thead><tr><th>架构 Architecture</th><th>实验 Harness</th><th>沟通方式</th><th>Worker 形态</th></tr></thead>
+<tbody>
+<tr><td data-l="架构"><b style="color:var(--teal)">Message Board</b></td><td data-l="Harness">SwarmChat</td><td data-l="沟通">Slack 式频道/线程/DM，共享日志（本实验配了 orchestrator）</td><td data-l="Worker">持久 persistent</td></tr>
+<tr><td data-l="架构"><b style="color:var(--amber)">Metaharness</b></td><td data-l="Harness">DeepSeek SuperAgent</td><td data-l="沟通">Orchestrator 跟踪 work items、派活、转述报告</td><td data-l="Worker">隔离会话、独立目录</td></tr>
+<tr><td data-l="架构"><b style="color:var(--vio)">Dynamic Workflows</b></td><td data-l="Harness">Letta Code</td><td data-l="沟通">JS 工作流脚本传结构化状态</td><td data-l="Worker">临时 ephemeral</td></tr>
+</tbody></table>
+<p class="note" style="margin:12px 0 0">参测模型：<b>Claude Opus 5.5</b>（max reasoning）、<b>GPT-6.3 Astra</b>（max）、<b>Gemini 4 Neon</b>（xhigh）。</p>
+</div>
+</section>
+
+<section id="results">
+<h2>③ 结果：架构 vs 模型，谁更重要看任务 <span class="en">RESULTS</span></h2>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-tab="infer">任务 A · 推理优化</button>
+<button role="tab" aria-selected="false" data-tab="memory">任务 B · FrontierMemory</button>
+<button role="tab" aria-selected="false" data-tab="cost">成本账</button>
+</div>
+
+<div class="card" id="tab-infer">
+<h3 style="margin-top:0">只换 harness，同一模型差 3 倍多</h3>
+<p class="note">Claude Opus 5.5 在推理优化任务上的平均解码加速——模型不变，只换协调架构：</p>
+<div class="bar-row"><span>最弱架构</span><div class="bar-track"><div class="bar" style="--w:29.8%;background:var(--amber)"></div></div><span class="bar-val">+12.6%</span></div>
+<div class="bar-row"><span>最强架构（Message Board）</span><div class="bar-track"><div class="bar" style="--w:100%;background:var(--teal)"></div></div><span class="bar-val">+42.3%</span></div>
+<p><b>Message Board 在这个任务上不论配哪个模型都赢。</b>Metaharness 在两个任务、三个模型上全面显著更差。结论：长时程、强耦合的工程任务里，架构是 first-order（一阶）设计选择。</p>
+</div>
+
+<div class="card" id="tab-memory" hidden>
+<h3 style="margin-top:0">FrontierMemory：Gemini 4 Neon 统治成本–分数前沿</h3>
+<svg viewBox="0 0 640 300" style="width:100%;height:auto" role="img" aria-label="成本分数散点：Message Board 57.8% 花费32美元，Dynamic Workflows 66.7% 花费65美元">
+<g stroke="var(--line)" fill="none"><path d="M70 30V250H600"/><path d="M70 85H600" stroke-dasharray="3 5"/><path d="M70 140H600" stroke-dasharray="3 5"/><path d="M70 195H600" stroke-dasharray="3 5"/></g>
+<g font-size="12" fill="var(--mut)" font-family="JetBrains Mono">
+<text x="62" y="34" text-anchor="end">75%</text><text x="62" y="89" text-anchor="end">65%</text><text x="62" y="144" text-anchor="end">55%</text><text x="62" y="199" text-anchor="end">45%</text>
+<text x="70" y="272">$0</text><text x="290" y="272">$32</text><text x="510" y="272">$65</text><text x="560" y="292">cost →</text></g>
+<path d="M290 118 L510 69" stroke="var(--mut)" stroke-dasharray="5 5" fill="none"/>
+<circle cx="290" cy="118" r="11" fill="var(--teal)"/>
+<text x="290" y="94" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">57.8% · $32</text>
+<text x="290" y="150" text-anchor="middle" font-size="12.5" fill="var(--mut)">Gemini + Message Board</text>
+<circle cx="510" cy="69" r="11" fill="var(--vio)"/>
+<text x="510" y="45" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">66.7% · $65</text>
+<text x="510" y="101" text-anchor="middle" font-size="12.5" fill="var(--mut)">Gemini + Dynamic Workflows</text>
+</svg>
+<p>这个任务上模型更关键：Gemini 4 Neon 占据整条前沿。Dynamic Workflows 拿下最高分，但<b>极度依赖 orchestrator 写工作流代码的水平</b>——GPT-6.3 Astra 就写砸了，没把轨迹分发给所有 worker。Message Board 没有这个单点故障，跨模型波动小得多。</p>
+</div>
+
+<div class="card" id="tab-cost" hidden>
+<h3 style="margin-top:0">便宜的协调不存在，只有可控与不可控</h3>
+<div class="grid2">
+<div class="callout amber" style="margin:0"><b>Message Board：长跑显著更贵。</b>agent 之间聊天 = 大量不直接指向任务的推理；持久 agent 的上下文还随时间膨胀。Metaharness 同样没有全局成本视图。</div>
+<div class="callout vio" style="margin:0"><b>Dynamic Workflows：成本可控。</b>中心 orchestrator 写程序定义子 agent 的数量与结构，预算被代码结构框住。</div>
+</div>
+<p>一句话权衡：<b>Message Board 用钱买协作质量，Dynamic Workflows 用程序结构买成本确定性</b>——但把成败押在 orchestrator 的代码能力上。</p>
+</div>
+</section>
+
+<section id="replay">
+<h2>④ 为什么消息板赢：跨 Worker 协作回放 <span class="en">PEER COLLABORATION</span></h2>
+<p class="lead">SwarmChat 是唯一让 worker <b>彼此</b>发消息的 harness——这是对「peer-to-peer 协作到底值多少」的一次干净测试。持久 agent 主动分享 profiling traces（性能剖析轨迹）和失败假设，队友据此 pivot（转向）。点开三段真实记录回放：</p>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-ep="0">跨文件共设计</button>
+<button role="tab" aria-selected="false" data-ep="1">36 秒拦下 bug</button>
+<button role="tab" aria-selected="false" data-ep="2">9 秒快速失败</button>
+</div>
+<div class="card">
+<div class="replay-msgs" id="msgs"></div>
+<button class="btn" id="playBtn">▶ 回放这段协作</button>
+<button class="btn ghost" id="stepBtn">单步 →</button>
+<p class="note" id="epNote" style="margin-bottom:0"></p>
+</div>
+<div class="callout teal">对照组：Dynamic Workflows 的 worker 运行中途不能互聊，失败的优化必须等阶段结束、经 orchestrator 中转才传到别人手里——永远追不上消息板的实时反馈环。收益随时间<b>复利累积</b>，消息板就这样拉开差距。</div>
+</section>
+
+<section id="gap">
+<h2>⑤ Swarm 拉大前沿差距，而非抹平 <span class="en">WIDENING THE GAP</span></h2>
+<p class="lead">直觉说：小模型组队能追上大模型。数据说反了——推理优化任务的解码加速：</p>
+<div class="card">
+<div class="bar-row"><span>单 agent · DeepSeek-V4.1-Flash</span><div class="bar-track"><div class="bar" style="--w:20.2%;background:var(--mut)"></div></div><span class="bar-val">+6.8%</span></div>
+<div class="bar-row"><span>Flash swarm · Dynamic Workflows</span><div class="bar-track"><div class="bar" style="--w:33.6%;background:var(--vio);opacity:.55"></div></div><span class="bar-val">+11.3%</span></div>
+<div class="bar-row"><span>单 agent · GPT-6.3 Astra</span><div class="bar-track"><div class="bar" style="--w:40.8%;background:var(--amber)"></div></div><span class="bar-val">+13.7%</span></div>
+<div class="bar-row"><span>Astra swarm · Dynamic Workflows</span><div class="bar-track"><div class="bar" style="--w:100%;background:var(--vio)"></div></div><span class="bar-val">+33.6%</span></div>
+<p>Flash 组队（+11.3%）还差单打独斗的 Astra（+13.7%）一截；而 Astra 组队直接冲到 +33.6%。增益：Astra <b>+19.9 pp</b> vs Flash <b>+4.5 pp</b>，差距从 6.9 pp 拉大到 22.3 pp——<b>三倍多</b>。强模型更会利用 swarm（长时程协调、整合并行成果），swarm 是放大器，不是均衡器。</p>
+</div>
+</section>
+
+<section>
+<h2>三架构对照总表 <span class="en">SIDE BY SIDE</span></h2>
+<div class="card">
+<table>
+<thead><tr><th>维度</th><th style="color:var(--teal)">Message Board</th><th style="color:var(--amber)">Metaharness</th><th style="color:var(--vio)">Dynamic Workflows</th></tr></thead>
+<tbody>
+<tr><td data-l="维度"><b>协调方式</b></td><td data-l="Message Board">共享消息板异步更新，可去中心化</td><td data-l="Metaharness">持久 orchestrator + 固定委派工具</td><td data-l="Dynamic Workflows">Orchestrator 写可执行工作流代码</td></tr>
+<tr><td data-l="维度"><b>Worker 互聊</b></td><td data-l="Message Board">✅ 频道/线程/DM，实时</td><td data-l="Metaharness">基本不能，经总管中转</td><td data-l="Dynamic Workflows">不能，除非脚本显式接线</td></tr>
+<tr><td data-l="维度"><b>Worker 形态</b></td><td data-l="Message Board">持久，上下文生长</td><td data-l="Metaharness">隔离会话</td><td data-l="Dynamic Workflows">临时，状态=程序变量</td></tr>
+<tr><td data-l="维度"><b>成绩</b></td><td data-l="Message Board">平均最佳；推理任务全模型第一</td><td data-l="Metaharness">两任务三模型全面显著更差</td><td data-l="Dynamic Workflows">FrontierMemory 最高分（配 Gemini）</td></tr>
+<tr><td data-l="维度"><b>成本</b></td><td data-l="Message Board">长跑贵：聊天推理+上下文膨胀</td><td data-l="Metaharness">无全局成本视图</td><td data-l="Dynamic Workflows">最可控，程序结构框定</td></tr>
+<tr><td data-l="维度"><b>风险</b></td><td data-l="Message Board">成本失控、噪音</td><td data-l="Metaharness">协调瓶颈、信息孤岛</td><td data-l="Dynamic Workflows">单点故障：orchestrator 代码写砸全盘输</td></tr>
+<tr><td data-l="维度"><b>代表产品</b></td><td data-l="Message Board">SwarmChat、Moltbook</td><td data-l="Metaharness">Dots、GrokBot、DevinBot、Projects</td><td data-l="Dynamic Workflows">Claude Code、Codex ultracode、RLM</td></tr>
+</tbody></table>
+</div>
+</section>
+
+<section id="analysis">
+<h2>⑥ 精读分析：证据称重 <span class="en">READING CRITICALLY</span></h2>
+<div class="grid2">
+<div class="card"><h3 style="margin-top:0;color:var(--teal)">为什么可信</h3>
+<ul style="padding-left:18px;margin:0">
+<li><b>利益相关方输了：</b>Letta 自家的 Letta Code 是 Dynamic Workflows 代表，却没赢下平均最佳——赢的是 SwarmChat。这种「自家产品没拿第一」的 vendor blog，可信度加分。</li>
+<li><b>控制变量干净：</b>开源 model-agnostic harness × 三个前沿模型 × 同模型组队，架构效应被单独隔离出来。</li>
+<li><b>机制有证据：</b>不只报分数，还给出 9 秒/36 秒/37 秒的协作日志，解释了「为什么」赢。</li>
+</ul></div>
+<div class="card"><h3 style="margin-top:0;color:var(--amber)">局限在哪</h3>
+<ul style="padding-left:18px;margin:0">
+<li><b>只有两个任务</b>，且都偏工程/记忆合成；读多写少的并行调研类任务结论可能不同。</li>
+<li><b>同模型组队：</b>真实系统常混模型，原文也承认混搭更好——多模型 × 架构的交互未测。</li>
+<li><b>拓扑固定：</b>三种架构都用了 orchestrator–worker 结构，层级 vs 去中心化之争没被回答（留给下一篇）。</li>
+<li><b>成本数据不完整：</b>只给了 FrontierMemory 的两个前沿点，推理任务 6 小时烧了多少没披露。</li>
+</ul></div>
+</div>
+
+<div class="callout amber"><b>最刺眼的一句潜台词：</b>Metaharness 的「隔离 worker」正是今天大多数 agent 产品默认的形态（Dots、Projects 们）——而它在两个任务上都垫底。产品形态的收敛方向，和实验数据指向的方向，并不一致。</div>
+
+<h3 style="margin:26px 0 8px">对 agent 平台设计的启示</h3>
+<div class="grid2">
+<div class="card"><b>给 worker 一条 peer 通道</b><p class="note" style="color:var(--ink)">共享日志/频道不是社交功能，是纠错基础设施：失败假设、profiling 轨迹的实时共享，让全队 fail fast。设计时优先「可观察的共享上下文」，而非更聪明的总管。</p></div>
+<div class="card"><b>成本治理要内建</b><p class="note" style="color:var(--ink)">消息板的账单来自聊天与上下文膨胀。需要预算感知：频道摘要、上下文压缩、发言节流，或把 Dynamic Workflows 的程序化预算与消息板混合。</p></div>
+<div class="card"><b>别指望 swarm 救小模型</b><p class="note" style="color:var(--ink)">Swarm 放大模型差距。预算有限时，「一个强模型 + 好架构」大概率胜过「一群弱模型」。开源模型需要 swarm-native training（面向蜂群的训练）才能补协调短板。</p></div>
+<div class="card"><b>架构选型看任务耦合度</b><p class="note" style="color:var(--ink)">强耦合、需实时纠错的长任务 → Message Board；可分解成流水线、预算敏感 → Dynamic Workflows；纯隔离委派只适合彼此无关的子任务。</p></div>
+</div>
+
+<h3 style="margin:26px 0 8px">原文留下的三个开放问题</h3>
+<details><summary>1 · Swarm topology 蜂群拓扑：层级还是去中心化？</summary><p>本实验三种架构共用 orchestrator–worker 结构，只变沟通方式。学界对 hierarchical（层级）vs decentralized（去中心化）尚无共识；Letta 下一篇专门研究 Message Board 的拓扑与设计选择。</p></details>
+<details><summary>2 · Multi-model co-optimization 多模型与 harness 协同优化</summary><p>不同模型擅长不同 harness（Gemini 写工作流代码强，Astra 弱），且先前研究显示混模型优于单模型。如何按任务优化「模型 × harness」组合，是开放问题。</p></details>
+<details><summary>3 · Swarm-native training 面向蜂群的训练</summary><p>前沿模型更会利用 swarm，开源小模型在长时程协调与整合并行成果上吃亏。把开源权重专门为 swarm 场景训练，是自然的下一步。</p></details>
+
+<h3 style="margin:26px 0 8px">教授问答 · 自测</h3>
+<details><summary>Q：为什么说架构是「一阶」设计选择？</summary><p>A：同一模型（Opus 5.5）只换 harness，推理优化加速从 +12.6% 变到 +42.3%，&gt;3×——量级超过通常换一代模型的收益。</p></details>
+<details><summary>Q：Message Board 赢的机制是什么？代价是什么？</summary><p>A：机制是 peer-to-peer 实时协作——共享失败假设与 profiling 轨迹，9–37 秒级互相纠错，收益复利累积。代价是聊天推理 + 持久上下文膨胀，长跑显著更贵且无全局成本视图。</p></details>
+<details><summary>Q：Dynamic Workflows 的阿喀琉斯之踵？</summary><p>A：单点故障在 orchestrator 的工作流代码。写得好（Gemini）拿 FrontierMemory 最高分 66.7%；写砸（Astra 没分发完轨迹）全盘受损。</p></details>
+<details><summary>Q：「小模型组队追上大模型」为什么不成立？</summary><p>A：Flash swarm +11.3% 仍输单 Astra +13.7%；Astra 组队增益 +19.9pp vs Flash +4.5pp，差距 6.9→22.3pp。协调能力本身随模型变强，swarm 是放大器。</p></details>
+</section>
+
+<section id="glossary">
+<h2>术语表 <span class="en">GLOSSARY · 中英双语</span></h2>
+<input type="search" id="gq" placeholder="搜索术语，如 harness / 拓扑 / fan-out…" aria-label="搜索术语"/>
+<div class="gloss" id="gloss"></div>
+</section>
+
+<footer>
+原文：Letta, <i>Studying Swarm Architectures</i>, 2026-12-29 · <a href="https://www.letta.com/blog/studying-swarm-architectures/">https://www.letta.com/blog/studying-swarm-architectures/</a><br>
+本页为中文精读与分析，数据均出自原文；协作回放为基于原文记录的场景化复述。延伸阅读见原文脚注：SwarmChat、FrontierMemory、RLMs（Recursive Language Models）等。
+</footer>
+</div>
+
+<script>
+// tabs
+document.querySelectorAll('[data-tab]').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('[data-tab]').forEach(function(x){x.setAttribute('aria-selected','false')});
+  b.setAttribute('aria-selected','true');
+  ['infer','memory','cost'].forEach(function(t){document.getElementById('tab-'+t).hidden = t!==b.dataset.tab});
+})});
+// replay
+var eps=[
+ {note:'跨文件共设计：一次提醒触发连锁优化，最后还提前预警了时序 bug。',msgs:[
+  ['a','Worker A','你那块有冗余计算在白烧——看看这段 profiling trace。'],
+  ['b','Worker B','收到，已修。顺手加了个共享 flag，你那边可以再删一层冗余。'],
+  ['a','Worker A','删了。'],
+  ['sys','','⏱ 3 分钟后'],
+  ['b','Worker B','⚠️ 等等——这个 flag 有个微妙的 timing bug，先别跑。']]},
+ {note:'在烧 GPU 之前拦下 bug：发现 → 修复 → 复查 → DM 补丁，全程以秒计。',msgs:[
+  ['a','Worker A','频道里报一下：某处优化是坏的（不在我负责的区域）。'],
+  ['b','Worker B','我来修。'],
+  ['c','Worker C','复查了补丁——有个 edge case 还漏着，修复发你 DM 了。'],
+  ['sys','','⏱ DM 在 36 秒内送达，赶在昂贵的 GPU 运行之前']]},
+ {note:'快速失败：一个想法 37 秒被证伪，重复劳动 9 秒被叫停。',msgs:[
+  ['a','Worker A','提个想法：优化这条代码路径怎么样？'],
+  ['b','Worker B','那条路径根本不会被执行——证据在这。'],
+  ['sys','','⏱ 37 秒证伪'],
+  ['c','Worker C','而且那块我已经用别的方法加速过了，别重复做。'],
+  ['sys','','⏱ 9 秒叫停重复劳动']]}
+];
+var curEp=0,step=0,timer=null;
+var msgsEl=document.getElementById('msgs'),noteEl=document.getElementById('epNote');
+function renderEp(){clearInterval(timer);step=0;msgsEl.innerHTML='';noteEl.textContent=eps[curEp].note;
+  eps[curEp].msgs.forEach(function(m){var d=document.createElement('div');d.className='msg '+m[0];
+    d.innerHTML=(m[1]?'<span class="who">'+m[1]+'</span>':'')+m[2];msgsEl.appendChild(d);});}
+function showNext(){var kids=msgsEl.children;if(step<kids.length){kids[step].classList.add('show');step++;return true}return false}
+document.getElementById('playBtn').addEventListener('click',function(){renderEp();timer=setInterval(function(){if(!showNext())clearInterval(timer)},950);});
+document.getElementById('stepBtn').addEventListener('click',function(){clearInterval(timer);showNext();});
+document.querySelectorAll('[data-ep]').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('[data-ep]').forEach(function(x){x.setAttribute('aria-selected','false')});
+  b.setAttribute('aria-selected','true');curEp=+b.dataset.ep;renderEp();showNext();});});
+renderEp();showNext();
+// glossary
+var terms=[
+['Swarm 蜂群','一组协同工作的 agent，通常 5–10 个起步，可达数千。'],
+['Harness 脚手架','包裹模型、决定 agent 如何运行/沟通/用工具的系统层；本文的主角。'],
+['Orchestrator 编排者','负责拆任务、调度 worker、汇总结果的中心 agent。'],
+['Message Board 消息板','共享频道/线程/DM，agent 异步发更新、彼此可见可回复。'],
+['Metaharness 元 Harness','单个持久总管用固定委派工具调度隔离 worker 的模式。'],
+['Dynamic Workflows 动态工作流','Orchestrator 写可执行代码（循环/条件/重试/fan-out）定义 swarm。'],
+['Ephemeral Worker 临时 Worker','为单个阶段拉起、用完即弃的 worker；状态靠程序变量传递。'],
+['Persistent Agent 持久 Agent','跨任务存活、上下文持续生长的 agent。'],
+['Long-horizon 长时程','持续数十分钟到数小时、需多步推进的任务。'],
+['Fan-out 扇出','把任务并行分发给多个 worker 同时处理。'],
+['RLM 递归语言模型','Recursive Language Models：在 REPL 中编程调用并递归 spawn 子 agent。'],
+['Topology 拓扑','Swarm 的组织结构：层级 hierarchical vs 去中心化 decentralized。'],
+['Profiling Trace 性能剖析轨迹','记录代码热点与耗时的测量数据，worker 间共享以定位优化点。'],
+['FrontierMemory','Letta 的记忆基准：合成历史轨迹为记忆文件，供独立 agent 解新任务。'],
+['Cost–Score Frontier 成本–分数前沿','给定预算下能达到的最高分数曲线；本文由 Gemini 统治。'],
+['Swarm-native Training 蜂群原生训练','专门为 swarm 协作场景训练模型，补小模型的协调短板。'],
+['pp 百分点','Percentage points，两个百分比之差的单位。'],
+['Model-agnostic 与模型无关','Harness 不绑定特定模型，可换模型公平对比。']
+];
+var glossEl=document.getElementById('gloss');
+function renderGloss(q){glossEl.innerHTML='';terms.filter(function(t){return !q||(t[0]+t[1]).toLowerCase().indexOf(q.toLowerCase())>-1})
+ .forEach(function(t){var d=document.createElement('div');d.innerHTML='<b>'+t[0]+'</b>'+t[1];glossEl.appendChild(d)});
+ if(!glossEl.children.length)glossEl.innerHTML='<div>没有匹配的术语。</div>';}
+document.getElementById('gq').addEventListener('input',function(e){renderGloss(e.target.value)});
+renderGloss('');
+</script>
+<nav aria-label="Miko Atlas" style="max-width:1100px;margin:2rem auto;padding:1rem;font:15px/1.7 system-ui,sans-serif"><a href="../../../explore/?s=reading">← 返回 Miko Atlas 阅读</a> · <a href="../../../explore/?topic=teams">协作与验证专题</a> · 本页为 Miko 中文精读和自制图解，不是全文译本。</nav></body></html>
