@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Manus 模型评估体系精读 · 一次只测一个维度</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f5; --panel:#ffffff; --panel2:#e7edf2; --ink:#12202f; --muted:#5b6d7d;
+  --line:#cfdbe4; --teal:#0e7c86; --teal-soft:#d9eef0; --coral:#e4572e; --coral-soft:#fbe4da;
+  --amber:#b97d10; --amber-soft:#f6e8c8; --violet:#5b4bc4; --violet-soft:#e3e0f7;
+  --green:#1e7a46; --green-soft:#d9efdf; --red:#b3261e; --red-soft:#f9dcd9;
+  --shadow:0 10px 30px rgba(18,32,47,.08);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0c141d;--panel:#14202d;--panel2:#1b2a3a;--ink:#e8f0f6;--muted:#9db0c0;--line:#2b3f52;
+  --teal:#3fc1cc;--teal-soft:#12333a;--coral:#ff8a5c;--coral-soft:#3d2115;--amber:#e6b84c;--amber-soft:#3a2f12;
+  --violet:#a79bf0;--violet-soft:#262052;--green:#5cc98a;--green-soft:#123324;--red:#ff8f88;--red-soft:#3d1714;
+  --shadow:0 10px 30px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,sans-serif;line-height:1.75;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button{min-height:40px;font:inherit;cursor:pointer}
+a{color:var(--teal)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 70px}
+.mono{font-family:"JetBrains Mono",monospace}
+h1,h2,h3{font-family:"Noto Serif SC",serif;line-height:1.3;margin:0}
+h2{font-size:clamp(24px,4.5vw,34px);font-weight:900;margin-bottom:8px}
+h3{font-size:19px;font-weight:900}
+p{margin:8px 0}
+.lede{color:var(--muted);font-size:16.5px;max-width:46em}
+section{margin-top:56px}
+.sec-tag{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.08em;
+  color:var(--teal);border:1.5px solid var(--teal);border-radius:999px;padding:2px 12px;margin-bottom:12px;background:var(--panel)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:820px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;margin:2px 4px 2px 0}
+.chip.judge{background:var(--teal-soft);color:var(--teal)}
+.chip.prog{background:var(--violet-soft);color:var(--violet)}
+.chip.must{background:var(--red-soft);color:var(--red)}
+.chip.amber{background:var(--amber-soft);color:var(--amber)}
+.chip.green{background:var(--green-soft);color:var(--green)}
+.chip.coral{background:var(--coral-soft);color:var(--coral)}
+.small{font-size:13.5px;color:var(--muted)}
+strong.hl{background:linear-gradient(transparent 62%,var(--amber-soft) 62%);padding:0 2px}
+/* hero */
+.hero{padding:44px 0 8px}
+.hero .kicker{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--coral);font-weight:700;letter-spacing:.06em}
+.hero h1{font-size:clamp(32px,6.5vw,54px);font-weight:900;margin:10px 0 6px}
+.hero h1 .accent{color:var(--teal)}
+.hero .en{font-family:"JetBrains Mono",monospace;color:var(--muted);font-size:14px}
+.thesis{font-size:clamp(17px,2.6vw,20px);max-width:44em;margin-top:16px}
+.srcbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.srcbar a.btn{background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;border-radius:10px;padding:10px 18px;display:inline-block}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+@media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:12px;padding:14px 16px}
+.stat:nth-child(2){border-top-color:var(--coral)} .stat:nth-child(3){border-top-color:var(--amber)} .stat:nth-child(4){border-top-color:var(--violet)}
+.stat .num{font-family:"JetBrains Mono",monospace;font-size:26px;font-weight:700;line-height:1.2}
+.stat .lab{font-size:13px;color:var(--muted);line-height:1.5}
+/* toggle diagram */
+.toggle-row{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.toggle-row button{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 18px;font-weight:700}
+.toggle-row button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.dimbar{display:grid;grid-template-columns:150px 1fr 44px;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+@media(max-width:560px){.dimbar{grid-template-columns:104px 1fr 40px;font-size:13px}}
+.track{height:16px;background:var(--panel2);border-radius:8px;overflow:hidden}
+.fill{height:100%;border-radius:8px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.bigscore{text-align:center;padding:26px 10px}
+.bigscore .n{font-family:"JetBrains Mono",monospace;font-size:84px;font-weight:700;color:var(--muted);line-height:1}
+.blur-note{color:var(--red);font-weight:700}
+/* flow */
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:14px 0}
+.flow .step{flex:1 1 140px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.flow .step b{display:block;font-size:15px}
+.flow .arrow{align-self:center;font-weight:900;color:var(--teal);font-size:18px}
+@media(max-width:640px){.flow{flex-direction:column}.flow .arrow{transform:rotate(90deg)}}
+/* matrix */
+.wf-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:16px 0}
+@media(max-width:900px){.wf-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:560px){.wf-grid{grid-template-columns:repeat(2,1fr)}}
+.wf-btn{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:14px;padding:14px 8px;text-align:center;font-weight:900;font-size:15px;line-height:1.4}
+.wf-btn .en{display:block;font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:500;color:var(--muted)}
+.wf-btn[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft);box-shadow:inset 0 0 0 1.5px var(--teal)}
+.dim-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+@media(max-width:700px){.dim-list{grid-template-columns:1fr}}
+.dim-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel)}
+.dim-item b{font-size:15px}
+/* bars chart */
+.barchart{margin:14px 0}
+.barrow{display:grid;grid-template-columns:170px 1fr 64px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+@media(max-width:560px){.barrow{grid-template-columns:112px 1fr 52px;font-size:12.5px}}
+.barrow .track{height:22px}
+.barrow .val{font-family:"JetBrains Mono",monospace;font-weight:700;text-align:right}
+/* pyramid */
+.pyramid{display:flex;flex-direction:column;align-items:center;gap:5px;margin:16px 0}
+.pyr{color:#fff;text-align:center;font-weight:700;border-radius:8px;padding:9px 10px;font-size:14px;line-height:1.45}
+.pyr small{display:block;font-weight:400;font-size:12px;opacity:.92}
+@media(max-width:560px){.pyr{width:100%!important}}
+/* callout */
+.callout{border:1.5px solid var(--amber);background:var(--amber-soft);border-radius:14px;padding:16px 18px;margin:16px 0}
+.callout.teal{border-color:var(--teal);background:var(--teal-soft)}
+.callout.coral{border-color:var(--coral);background:var(--coral-soft)}
+.callout p{margin:4px 0}
+ul.tight{margin:6px 0;padding-left:20px} ul.tight li{margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+th{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.05em;color:var(--muted)}
+@media(max-width:700px){table,thead,tbody,tr,th,td{display:block}thead{display:none}
+  tr{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:10px;background:var(--panel)}
+  td{border:none;padding:4px 0}}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px 18px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:40px}
+details p{padding-bottom:12px;margin:0}
+.searchbox{width:100%;padding:12px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;min-height:48px}
+.gloss{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+@media(max-width:700px){.gloss{grid-template-columns:1fr}}
+.gloss .g-item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.gloss .g-item b{font-size:15px} .gloss .en{font-family:"JetBrains Mono",monospace;color:var(--teal);font-size:12.5px}
+.quote{font-family:"Noto Serif SC",serif;font-size:19px;font-weight:700;border-left:4px solid var(--coral);padding-left:16px;margin:18px 0}
+footer{margin-top:64px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:14px}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.nav a{text-decoration:none;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 13px;min-height:36px;display:inline-flex;align-items:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">精读 · DEEP READ · MANUS BLOG</div>
+  <h1>Manus 如何评估模型：<br><span class="accent">一次只测一个维度</span></h1>
+  <div class="en">How Manus evaluates models across tasks</div>
+  <p class="thesis">Manus 把每个任务的每个阶段<strong>路由（routing）</strong>给最适合的模型。选模型的依据不是公开排行榜，而是一套自建评估体系：把「用户打开成品时的体验」拆成<strong class="hl">独立、单用途、可验证的维度</strong>，逐项测量，再用匿名聚合的真实生产数据反过来验证指标本身。目标只有一个——模型要<strong>省下用户的返工时间</strong>，交付拿来就能用的成品（ready-to-use deliverable）。</p>
+  <div class="srcbar">
+    <a class="btn" href="https://manus.im/blog/how-manus-evaluates-models-across-tasks" target="_blank" rel="noopener">阅读原文 ↗</a>
+    <span class="small">本文为分析式精读：概括 + 图解 + 证据称重，关键数字均标注出处段落。</span>
+  </div>
+  <nav class="nav" aria-label="目录">
+    <a href="#principle">核心原则</a><a href="#matrix">七大工作流</a><a href="#research">深度研究</a>
+    <a href="#web">网站/App</a><a href="#data">数据分析</a><a href="#docs">文档/幻灯片</a>
+    <a href="#sheet">电子表格</a><a href="#video">视频</a><a href="#verdict">证据称重</a>
+    <a href="#implications">对 Agent 平台的启示</a><a href="#qa">教授问答</a><a href="#glossary">双语术语表</a>
+  </nav>
+  <div class="stats">
+    <div class="stat"><div class="num">7</div><div class="lab">大工作流全覆盖：研究 / 网站 / 数据 / 文档 / 幻灯片 / 表格 / 视频</div></div>
+    <div class="stat"><div class="num">50 · 898</div><div class="lab">多轮网站基准：50 个任务、133 条脚本化追问、898 个检查点</div></div>
+    <div class="stat"><div class="num">117 / 469</div><div class="lab">近 1/4 研究报告正文有事实错误——标题与结论却查不出来</div></div>
+    <div class="stat"><div class="num">2,017</div><div class="lab">条已交付视频任务验证：离线 Elo 高者，48 小时下载率 76.3% vs 66.8%</div></div>
+  </div>
+</header>
+
+<section id="principle">
+  <span class="sec-tag">01 · CORE PRINCIPLE 核心原则</span>
+  <h2>为什么排行榜和「打个 1–10 分」都不行</h2>
+  <p class="lede">公开排行榜（public leaderboard）测的是单轮问答、竞赛数学、固定答案的编程题——能比窄能力，测不出端到端体验：多轮工作流（multi-turn workflow）怎么走、指令跟随（instruction following）稳不稳、成品能不能直接用。更关键的是，<strong>同一个模型在不同任务上表现极不均匀</strong>：擅长多轮改代码的模型可能写出单薄的研究报告；推理强的模型照样能把财务表格的公式格式写错。所以 Manus 按真实任务和真实结果评估，而不是只靠外部基准。</p>
+  <div class="card">
+    <h3>同一个交付物，两种打分方式——点一点看差别</h3>
+    <div class="toggle-row" role="group" aria-label="打分方式切换">
+      <button id="btn-single" aria-pressed="true">✕ 单一总分 1–10</button>
+      <button id="btn-dims" aria-pressed="false">✓ 一次一个维度</button>
+    </div>
+    <div id="view-single">
+      <div class="bigscore"><div class="n">7.4</div>
+      <p class="blur-note">哪里扣的分？该换哪个模型？产品该改哪里？——全被一个数字糊住了。</p>
+      <p class="small">原文判断：宽泛的总评掩盖了输出到底差在哪，既帮不了按场景选模型，也指不出 Manus 自身该改进什么。</p></div>
+    </div>
+    <div id="view-dims" hidden>
+      <p class="small">示意：一份研究报告拆成五个独立维度后，短板立刻定位——问题不在文笔，在准确性与来源。</p>
+      <div id="dim-bars"></div>
+      <p><span class="chip judge">Agent 法官逐项判</span><span class="chip green">每项可与生产数据对照验证</span><span class="chip coral">短板 → 路由或 harness 补位</span></p>
+    </div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>优势一：Agent-as-a-Judge 才可靠</h3>
+      <p>评估者一次只回答一个<strong>窄问题</strong>，裁决在相似案例间保持一致、可复现（consistent &amp; reproducible），而不是随整体印象漂移。维度拆得越单用途，自动评估越能规模化。</p></div>
+    <div class="card"><h3>优势二：指标本身可以被验证</h3>
+      <p>每个维度只隔离质量的一个侧面，于是能拿离线分数去对<strong>匿名聚合的生产数据</strong>（anonymized, aggregated production data）：真实交付结果与用户反馈。分数高是否真的等于体验好——可证伪。</p></div>
+  </div>
+  <div class="callout teal"><p><strong>出发点是用户打开成品的那一刻。</strong>报告要好读、来源可靠、事实经得起核；表格公式要能自动联动重算；文档版式要干净；幻灯片要视觉与实质兼备；网站在桌面和手机上都要顺。每个指标都从这种具体体验倒推出来，而不是从模型能力清单正推。</p></div>
+</section>
+
+<section id="matrix">
+  <span class="sec-tag">02 · DIMENSION MATRIX 维度矩阵</span>
+  <h2>七大工作流 × 评估维度</h2>
+  <p class="lede">原文用一张矩阵总览七个核心工作流，每个维度标注三种判定方式之一：<span class="chip judge">Agent Judge 智能体法官</span><span class="chip prog">Programmatic 程序化检查</span><span class="chip must">Must-pass 必过门槛</span>。点选任意工作流，看它的维度构成（判定方式依据正文描述归类重绘）。</p>
+  <div class="wf-grid" id="wf-grid" role="group" aria-label="工作流选择"></div>
+  <div class="card" id="wf-detail" aria-live="polite"></div>
+</section>
+
+<section id="research">
+  <span class="sec-tag">03 · DEEP RESEARCH 深度研究</span>
+  <h2>报告只回答两个问题：装了什么、怎么组织</h2>
+  <p class="lede">内容决定读者拿不拿得到实质材料，组织决定读不读得进去。由此拆出五个独立维度：<strong>信息密度（information density）、可读性（readability）、准确性（accuracy）、来源质量（source quality）、深度（depth）</strong>。</p>
+  <div class="grid g3">
+    <div class="card"><h3>信息密度 ≠ 深度</h3><p>密度：抽取同题多份报告的事实与数据点横向对比。深度单独打分——罗列几十条要点却不解释彼此关系，密度高、深度低；要看段落有没有把想法展开、连起来。</p></div>
+    <div class="card"><h3>可读性：测可观察信号</h3><p>不给「文风」打印象分，而是追踪与阅读负担直接挂钩的信号：超长句占比、一句塞 4+ 项的密集并列、比喻频率；机器腔信号——LLM 高频词与套话、文内重复、跨提示的口头禅；还有防御性免责声明的重复（「无法证明 / 不意味着 / 仍需验证」说一次就够）。</p></div>
+    <div class="card"><h3>准确性：连正文一起查</h3><p>核标题、摘要、主要结论的数字与主张，并对正文<strong>均匀抽样</strong>；带引用的主张打开原网页确认。只查门面会漏掉大头——见下方 469 份报告的数据。</p></div>
+  </div>
+
+  <div class="callout coral">
+    <p><strong>全篇最值得划线的一幕：评估诊断出了 harness 的病，而不只是模型的病。</strong></p>
+    <div class="flow">
+      <div class="step"><b>现象</b>某模型搜索更多、行文更丰满，信息密度却很低</div><div class="arrow">→</div>
+      <div class="step"><b>查日志</b>瓶颈不在搜索，在中间研究笔记：每个来源被压成简短散文摘要，原始细节一路丢弃</div><div class="arrow">→</div>
+      <div class="step"><b>改 harness</b>改变 Manus 记录研究笔记的方式</div><div class="arrow">→</div>
+      <div class="step"><b>结果</b>最终报告的信息密度立刻上升</div>
+    </div>
+    <p class="small">这正是维度化评估的复利：指标足够具体时，它不只帮你选模型，还帮你定位自家流水线哪一环在漏信息。</p>
+  </div>
+
+  <div class="card">
+    <h3>比喻堆叠检测：标注规则里内嵌质量检查</h3>
+    <p>长文模型爱堆比喻。好比喻把陌生概念拉近；堆叠的比喻把简单意思抽象化，逼读者反向翻译，还挤占具体事实。原文举例（此处意译）：</p>
+    <div class="toggle-row" role="group" aria-label="比喻示例切换">
+      <button id="btn-meta" aria-pressed="true">堆叠比喻版</button>
+      <button id="btn-plain" aria-pressed="false">平实版</button>
+    </div>
+    <p class="quote" id="meta-text">「全栈 AI 帝国率领评估军团与标注大军，向全球顶级俱乐部发起冲锋，踏上又一场马拉松。」</p>
+    <p class="small" id="meta-note">帝国、军团、大军、俱乐部、马拉松——五个意象，没有一条新信息。</p>
+    <p>防误杀规则同样精巧：日常用语与标准术语（如 run、field）不算；法官<strong>每标记一处比喻，必须给出更简单的字面替代表述</strong>——给不出，说明它多半不是空洞装饰。质检被写进了标注动作本身。</p>
+  </div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <h3>469 份报告：错误藏在正文里</h3>
+      <div class="barchart" data-chart>
+        <div class="barrow"><span>正文含事实错误</span><div class="track"><div class="fill" data-w="25" style="background:var(--red)"></div></div><span class="val">117</span></div>
+        <div class="barrow"><span>正文未发现错误</span><div class="track"><div class="fill" data-w="75" style="background:var(--green)"></div></div><span class="val">352</span></div>
+      </div>
+      <p class="small">近 1/4（117/469 ≈ 24.9%）的报告正文有事实错误，而它们的标题、摘要、主要结论检查<strong>一个都没报</strong>。只验门面 = 系统性漏检，这就是均匀抽样正文的理由。</p>
+    </div>
+    <div class="card">
+      <h3>来源质量：离原始出处越近越好</h3>
+      <div class="pyramid">
+        <div class="pyr" style="width:52%;background:var(--green)">一级来源 Primary<small>用户亲述问题的 Reddit 帖（产品研究）· 季报原文（营收）</small></div>
+        <div class="pyr" style="width:66%;background:var(--teal)">专家分析 Expert analysis</div>
+        <div class="pyr" style="width:80%;background:var(--amber)">行业报道 Industry coverage</div>
+        <div class="pyr" style="width:92%;background:var(--coral)">转载 / 聚合 Reposts &amp; aggregators</div>
+        <div class="pyr" style="width:100%;background:var(--red)">无效引用 Invalid = 0 分<small>链接失效或与主张无关，直接归零</small></div>
+      </div>
+      <p class="small">先问「这条引用要证明什么」，再按与原始出处的距离定级——同一来源在不同问题下等级不同。</p>
+    </div>
+  </div>
+</section>
+
+<section id="web">
+  <span class="sec-tag">04 · WEBSITES &amp; APPS 网站与应用</span>
+  <h2>真实用户从不一句话建站：多轮基准 + 双法官</h2>
+  <p class="lede">用户先要初稿，再连环改需求、追 bug，偶尔停下来只讨论方案。只测单轮生成、构建成功或 HTTP 200，恰好漏掉最影响体验的问题。匿名生产任务归纳出三类反复出现的失败：<span class="chip coral">核心功能未完成</span><span class="chip coral">跨轮指令跟随差（含擅自改动）</span><span class="chip coral">工程脆弱（回归、移动端布局崩塌）</span></p>
+  <div class="grid g3">
+    <div class="card"><h3>50 个任务</h3><p>约 70% 需要多轮迭代：从零搭建、照参考站迁移、修存量代码库的 bug。全栈（带数据库）与纯前端各占一半。</p></div>
+    <div class="card"><h3>133 条脚本化追问</h3><p>把真实协作节奏写进基准——包括「只讨论、先别改代码」这类最容易被模型自作主张的轮次。</p></div>
+    <div class="card"><h3>898 个检查点</h3><p>全部轮次跑完后由两位专职法官验收（见下）。全栈应用另有 1,087 个功能检查点的分布统计。</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>133 条追问的构成</h3>
+      <div class="barchart" data-chart>
+        <div class="barrow"><span>改设计 / 文案</span><div class="track"><div class="fill" data-w="100" style="background:var(--teal)"></div></div><span class="val">49</span></div>
+        <div class="barrow"><span>加功能 / 页面</span><div class="track"><div class="fill" data-w="73" style="background:var(--violet)"></div></div><span class="val">36</span></div>
+        <div class="barrow"><span>只讨论不改</span><div class="track"><div class="fill" data-w="49" style="background:var(--amber)"></div></div><span class="val">24</span></div>
+        <div class="barrow"><span>修改已有功能</span><div class="track"><div class="fill" data-w="39" style="background:var(--coral)"></div></div><span class="val">19</span></div>
+        <div class="barrow"><span>找并修 bug</span><div class="track"><div class="fill" data-w="10" style="background:var(--red)"></div></div><span class="val">5</span></div>
+      </div>
+      <p class="small">「只讨论」占近两成——基准在刻意给「克制」留考题。</p>
+    </div>
+    <div class="card"><h3>1,087 个全栈检查点的分布</h3>
+      <div class="barchart" data-chart>
+        <div class="barrow"><span>账号 / 数据 / 可靠性</span><div class="track"><div class="fill" data-w="100" style="background:var(--teal)"></div></div><span class="val">460</span></div>
+        <div class="barrow"><span>核心功能 / 交互</span><div class="track"><div class="fill" data-w="80" style="background:var(--violet)"></div></div><span class="val">366</span></div>
+        <div class="barrow"><span>业务 / 生产力</span><div class="track"><div class="fill" data-w="33" style="background:var(--amber)"></div></div><span class="val">150</span></div>
+        <div class="barrow"><span>媒体 / 集成</span><div class="track"><div class="fill" data-w="24" style="background:var(--coral)"></div></div><span class="val">111</span></div>
+      </div>
+      <p class="small">覆盖 18 个功能领域：登录与权限、计算、存储、错误处理、支付、上传、实时同步、AI 集成……</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>双法官：一个验成品，一个验过程</h3>
+    <div class="toggle-row" role="group" aria-label="法官切换">
+      <button id="btn-deliverable" aria-pressed="true">Deliverable Judge 交付法官</button>
+      <button id="btn-session" aria-pressed="false">Session Judge 会话法官</button>
+    </div>
+    <div id="view-deliverable">
+      <p>打开<strong>已发布的真实 URL</strong>，只给浏览器里真正能用的东西打分，像真实用户一样在桌面与移动端操作，以<strong>功能通过率</strong>（通过检查点 ÷ 总检查点）计完成度。手法很「黑盒对抗」：</p>
+      <ul class="tight">
+        <li>提交数据后<strong>刷新页面</strong>确认保存成功；核心流程再开<strong>全新窗口</strong>验数据库持久化；</li>
+        <li>搜索/筛选至少试两个输入，含一个应无结果的——两次返回同一批商品即判失败；</li>
+        <li>计算至少试两组输入核结果；移动端实测页面宽度抓横向溢出；</li>
+        <li>权限测试：无权用户直接敲私有页 URL，能不能打开。</li>
+      </ul>
+    </div>
+    <div id="view-session" hidden>
+      <p>逐轮审查<strong>工具日志与代码 diff</strong>，验指令跟随。典型判例：用户说「先讨论方案，别改代码」——此时改文件、动数据库、触发重新部署都算违规，<strong>哪怕立刻回滚</strong>。多轮改功能时还要查编辑范围，无关模块不得被误伤。</p>
+      <div class="callout" style="margin-bottom:0"><p>这一刀切得准：成品法官回答「东西好不好用」，会话法官回答「它有没有听话」。很多 agent 事故（擅自改动、越权执行）只在过程里留痕，成品上看不出来。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="data">
+  <span class="sec-tag">05 · DATA ANALYSIS 数据分析</span>
+  <h2>严谨优先：声称做过却拿不出证据，零分加罚</h2>
+  <p class="lede">销售复盘、财务审查、实验统计、量化回测——这些报告支撑真实决策。四维度：<strong>方法严谨性、代码可复现性、图表质量、结论与洞察</strong>。</p>
+  <div class="grid g2">
+    <div class="card"><h3>清单随任务自适应</h3>
+      <table>
+        <tr><th>任务类型</th><th>必查项</th></tr>
+        <tr><td>统计推断</td><td>假设检验 + 置信区间（confidence interval）</td></tr>
+        <tr><td>机器学习</td><td>干净的训练/测试划分，防数据泄漏（data leakage）</td></tr>
+        <tr><td>量化回测</td><td>前视偏差（look-ahead bias）：偷看未来数据</td></tr>
+      </table>
+      <p><span class="chip must">声称完成某步却无证据：0 分 + 额外罚分</span></p>
+      <p class="small">还要验实际影响：样本够大时 0.02% 的转化率提升可以统计显著、业务上毫无意义。显著性 ≠ 值得行动。</p>
+    </div>
+    <div class="card"><h3>可复现性：真跑一遍对账</h3>
+      <div class="flow">
+        <div class="step"><b>隔离重跑</b>限时环境执行交付代码</div><div class="arrow">→</div>
+        <div class="step"><b>抽取数字</b>从正文提取报告数值</div><div class="arrow">→</div>
+        <div class="step"><b>与实跑输出比对</b>对不上即扣分</div>
+      </div>
+      <p>顺带标记：硬编码本地路径、缺随机种子、缺依赖、以及<strong>只会打印固定数字的假脚本</strong>。</p>
+      <h3 style="margin-top:14px">图表与洞察</h3>
+      <p>必备图表齐全且风格一致，重点细看支撑主结论的最密图表。扣分项：缺刻度/单位、图例重叠、饼图不合计 100%、双轴未标注、图注只复述数字不解释成因。<span class="chip must">结论与图表矛盾或无数据支撑：洞察维度直接判负</span>——其余写得再全也没用。</p>
+    </div>
+  </div>
+</section>
+
+<section id="docs">
+  <span class="sec-tag">06 · DOCUMENTS &amp; SLIDES 文档与幻灯片</span>
+  <h2>用户最恼火的两件事：版式崩坏、数字被改</h2>
+  <div class="grid g2">
+    <div class="card"><h3>文档：视觉 + 结构双验</h3>
+      <p><strong>视觉验：</strong>每页渲染成高清图逐页看——文字重叠、表格列把词挤成竖条、标题孤悬页底、半页以上空白、图片拉伸、图表与标题被分页拆开、残留的 <span class="mono">**</span> 标记。</p>
+      <p><strong>结构验：</strong>脚本直接解析 Word/PDF：样式、编号、页眉页脚、域代码、字号、间距。<span class="chip must">严重版式缺陷 = 自动判负</span></p>
+      <p><strong>RTL 专项：</strong>阿拉伯语等从右到左语言单独评估，渲染布局与可编辑文本方向分开查。</p>
+    </div>
+    <div class="card"><h3>幻灯片：防「顺手改数字」</h3>
+      <p>把长材料压成十几页时，模型常为顺句子微调源数据、甚至编一个貌似合理的增长率。对策：用匿名真实任务，<strong>逐行比对每页文案与源材料</strong>，清点每一处捏造与改数；同时验版式清晰度与原生 PPTX 可编辑性。</p>
+      <p>评分标准（rubric）一收紧，就用<strong>完全相同的新规重评历史输出</strong>，保证跨版本分数可比——评估体系自己的版本管理。</p>
+      <div class="barchart" data-chart>
+        <div class="barrow"><span>与 Design Arena 排名一致</span><div class="track"><div class="fill" data-w="81" style="background:var(--green)"></div></div><span class="val">74/91</span></div>
+        <div class="barrow"><span>不一致</span><div class="track"><div class="fill" data-w="19" style="background:var(--panel2)"></div></div><span class="val">17/91</span></div>
+      </div>
+      <p class="small">外部校验：14 个共同模型上，Manus 设计分与 Design Arena 公众投票排名在 91 对模型比较中一致 74 对（81.3%）。</p>
+    </div>
+  </div>
+</section>
+
+<section id="sheet">
+  <span class="sec-tag">07 · SPREADSHEETS 电子表格</span>
+  <h2>数字全对，公式却可能是死的</h2>
+  <p class="lede">财务预测、预算、经营报表、多表清洗、可视化看板。五维度：<strong>文件可用性、公式完整性、信息密度、数据准确性、呈现质量</strong>。</p>
+  <div class="grid g2">
+    <div class="card"><h3>逐格验公式</h3>
+      <ul class="tight">
+        <li><strong>可用性（脚本）：</strong>能干净打开；必备工作表/字段/图表齐全；下拉框与条件格式按要求存在。</li>
+        <li><strong>公式完整性：</strong>检查每个单元格的底层公式——<span class="mono">#REF!</span>、<span class="mono">#DIV/0!</span>、不兼容函数；汇总与计算格必须是<strong>活公式</strong>而非硬编码数字；改输入时联动格要自动重算。</li>
+        <li><strong>密度与准确性：</strong>外部数据回源抽查；基于附件的逐项对账。<span class="chip must">多处捏造条目 = 准确性自动判负</span></li>
+        <li><strong>呈现：</strong>表名清晰、数字格式一致、长表冻结窗格；手工输入与公式输出一眼可分——拿到就能转发给团队。</li>
+      </ul>
+    </div>
+    <div class="card"><h3>224 本满分准确，149 本公式扣分</h3>
+      <div class="barchart" data-chart>
+        <div class="barrow"><span>数据准确性满分</span><div class="track"><div class="fill" data-w="100" style="background:var(--green)"></div></div><span class="val">224</span></div>
+        <div class="barrow"><span>其中公式完整性被扣</span><div class="track"><div class="fill" data-w="67" style="background:var(--coral)"></div></div><span class="val">149</span></div>
+      </div>
+      <p>同一批需计算的工作簿，两位评估者都给数据准确性满分，却在其中 149 本（约 2/3）扣了公式完整性分。</p>
+      <div class="callout" style="margin-bottom:0"><p>这正是维度拆分的价值演示：合成一个总分，这批表看起来「很好」；拆开看，<strong>它们是不可维护的</strong>——数字对，但改一个输入不会联动，团队接手即踩雷。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="video">
+  <span class="sec-tag">08 · VIDEO 视频创作</span>
+  <h2>拍对了镜头，拍错了手表</h2>
+  <p class="lede">覆盖 AI 生成、剪辑、代码生成与混合工作流。五维度：<strong>提示跟随、素材保真、内容与叙事、视觉质量、音频质量</strong>。原文的例子一针见血：用户上传一块手表的照片要表盘特写——特写了、但不是那块表，提示跟随过关、素材保真挂科。维度不拆，这个错误无处安放。</p>
+  <div class="card">
+    <h3>VLM 法官流水线：模仿人类审片</h3>
+    <div class="flow">
+      <div class="step"><b>拆检查点</b>提示词 → 具体审查项</div><div class="arrow">→</div>
+      <div class="step"><b>转码匿名</b>720p，抹去模型身份</div><div class="arrow">→</div>
+      <div class="step"><b>全程观看</b>VLM 以 4 fps 看完整片 + 听音轨</div><div class="arrow">→</div>
+      <div class="step"><b>结构化笔记</b>记录观看观察</div><div class="arrow">→</div>
+      <div class="step"><b>盲测两两对决</b>同题不同模型并排比</div>
+    </div>
+    <div class="grid g2">
+      <div><p><strong>防位置偏差：</strong>每对判两次、顺序互换，既抵消位置偏好，又能查正反裁决是否一致，最终汇成全局排名（Elo）。</p></div>
+      <div><p><strong>法官也要被评估：</strong>定期与盲测人类排名对比；判错就复盘、修 rubric，再在<strong>全新测试集</strong>上复查一致性——防止对着旧题调参。</p></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>指标验证的硬证据：Elo 预测了真实下载行为</h3>
+    <p class="small">2,017 条已交付视频任务，同一视频生成器、两个主模型（匿名聚合生产数据）：</p>
+    <div class="barchart" data-chart>
+      <div class="barrow"><span>模型 A · Elo 1,676.5</span><div class="track"><div class="fill" data-w="76" style="background:var(--green)"></div></div><span class="val">76.3%</span></div>
+      <div class="barrow"><span>模型 B · Elo 1,599.5</span><div class="track"><div class="fill" data-w="67" style="background:var(--amber)"></div></div><span class="val">66.8%</span></div>
+    </div>
+    <p class="small">纵轴为 48 小时下载率。离线盲评高 77 个 Elo 点，线上下载率高 9.5 个百分点——「分数高 = 体验好」在这里不是口号，是可核对的对应关系。这也是全篇<strong>最强的证据</strong>（见证据称重）。</p>
+  </div>
+</section>
+
+<section id="loop">
+  <span class="sec-tag">09 · THE LOOP 闭环</span>
+  <h2>整套体系如何咬合</h2>
+  <div class="card">
+    <div class="flow">
+      <div class="step"><b>① 从成品体验倒推</b>用户打开交付物时在意什么</div><div class="arrow">→</div>
+      <div class="step"><b>② 拆单用途维度</b>独立、可验证、含必过门槛</div><div class="arrow">→</div>
+      <div class="step"><b>③ 三种判定</b>Agent 法官 / 程序检查 / 必过门</div><div class="arrow">→</div>
+      <div class="step"><b>④ 双向产出</b>按场景路由模型 + 定位 harness 短板</div><div class="arrow">→</div>
+      <div class="step"><b>⑤ 生产数据回验</b>匿名聚合反馈校验指标本身</div>
+    </div>
+    <p>新模型几乎每周到。Manus 的收束句是：关键不在模型多强，而在<strong>交回用户手里的工作是否更有用</strong>——报告好读、扎实、准确、来源可靠；公式自动重算；版式不用返工；网站上线即能用。评估结果一头指导选模型（用其长），一头指导 harness 补位（补其短）。</p>
+  </div>
+</section>
+
+<section id="verdict">
+  <span class="sec-tag">10 · EVIDENCE 证据称重</span>
+  <h2>这篇该信几分？</h2>
+  <div class="card">
+    <table>
+      <tr><th style="width:26%">主张</th><th style="width:18%">证据强度</th><th>理由</th></tr>
+      <tr><td>维度化评估优于单一总分</td><td><span class="chip green">强 · 有演示</span></td><td>224/149 表格案例与手表特写案例具体展示了总分如何掩盖可行动的短板，逻辑自洽。</td></tr>
+      <tr><td>离线指标能预测真实体验</td><td><span class="chip green">强 · 有生产数据</span></td><td>2,017 条视频任务 Elo↔下载率、Design Arena 81.3% 外部一致性，都是可证伪的对应关系——全篇最硬的部分。</td></tr>
+      <tr><td>评估能诊断 harness 问题</td><td><span class="chip amber">中 · 单案例</span></td><td>研究笔记压缩案例生动且机制清楚，但只给了一个实例，无前后密度数值。</td></tr>
+      <tr><td>Agent 法官本身可靠</td><td><span class="chip coral">弱 · 未给数</span></td><td>只说窄问题让裁决一致、可复现，未公布法官一致性/与人类一致率的具体数字（视频部分提了流程，没给结果）。</td></tr>
+      <tr><td>各模型实际表现如何</td><td><span class="chip coral">未披露</span></td><td>厂商博客：不点名模型、不公布分数、基准任务不公开。方法论可借鉴，结论无法外部复核。</td></tr>
+    </table>
+    <div class="callout" style="margin-bottom:0"><p><strong>定位：</strong>这是一篇方法论披露而非成绩单。它的方法细节具体到可照抄（均匀抽样、双向盲测、rubric 变更后重评历史输出），且主动给出指标验证环节——在厂商博客里属于诚意较高的一档；但所有数字均为自报，法官可靠性与任务集代表性仍是黑箱。</p></div>
+  </div>
+</section>
+
+<section id="implications">
+  <span class="sec-tag">11 · IMPLICATIONS 启示</span>
+  <h2>搬到 Agent 平台 / PinClaw 式评估上，怎么用</h2>
+  <div class="grid g2">
+    <div class="card"><h3>四条可直接落地的设计</h3>
+      <ul class="tight">
+        <li><strong>维度分解先行：</strong>每个场景先写「用户打开成品在意什么」，再拆单用途维度；总分只做展示，不做决策。</li>
+        <li><strong>必过门槛（must-pass gate）单列：</strong>严重版式缺陷、多处捏造、结论与图表矛盾——这类一票否决项不要被平均分稀释。</li>
+        <li><strong>成品 + 会话双法官：</strong>黑盒验交付物（真打开、真刷新、真换窗口），白盒验过程日志与 diff（有没有擅自改动、越权执行）。对 agent 平台尤其关键——事故常只在过程留痕。</li>
+        <li><strong>指标验证回路：</strong>离线维度分定期与线上信号（下载、返工轮次、用户改动量）对账；对不上的维度修 rubric，并在新测试集复查。</li>
+      </ul>
+    </div>
+    <div class="card"><h3>三个容易漏的细节</h3>
+      <ul class="tight">
+        <li><strong>给「克制」留考题：</strong>133 条追问里 24 条是「只讨论不改」。你的基准里有没有「不该动手时不动手」的轮次？</li>
+        <li><strong>标注规则内嵌质检：</strong>标记比喻必须给字面替代——让法官的每条负面裁决自带可核查的证据形态。</li>
+        <li><strong>rubric 版本化：</strong>标准一变，历史输出同规重评，否则趋势图全是假象。</li>
+      </ul>
+      <p class="small">与 Letta swarm 架构研究互补：那篇测「架构如何改变同模型表现」，这篇测「如何把表现测准」——评估体系本身就是 harness 的一部分。</p>
+    </div>
+  </div>
+</section>
+
+<section id="qa">
+  <span class="sec-tag">12 · PROFESSOR Q&amp;A 教授问答</span>
+  <h2>被问到时这样答</h2>
+  <details><summary>Q1：为什么单一 1–10 分不行，维度分就行？</summary><p>总分把不同性质的失败平均掉：数字全对但公式是死的表格、拍对镜头拍错手表的视频，总分都「还行」，却分别对应完全不同的修复动作（换模型、改 harness、加门槛）。维度分保留了失败的位置信息，才能支撑按场景路由与产品改进；同时窄问题让 Agent 法官裁决一致、可复现。</p></details>
+  <details><summary>Q2：这套体系最强的证据是什么？</summary><p>指标与生产行为的对应：2,017 条已交付视频任务中，离线 Elo 1,676.5 的模型 48 小时下载率 76.3%，Elo 1,599.5 的为 66.8%；幻灯片设计分与 Design Arena 公众投票在 74/91 对比较中一致（81.3%）。这证明分数不是自说自话。</p></details>
+  <details><summary>Q3：评估怎么反过来改进产品，而不只是选模型？</summary><p>信息密度案例：模型搜得更多、写得更满，密度却低；查日志发现中间研究笔记把来源压成散文摘要、丢了原始细节。改笔记记录方式后密度立刻上升。维度足够具体时，指标能定位流水线哪一环漏信息。</p></details>
+  <details><summary>Q4：双法官各自防什么？</summary><p>Deliverable Judge 防「看起来完成、实际不能用」：真打开 URL、提交后刷新、新窗口验持久化、双输入测搜索、实测移动端宽度。Session Judge 防「成品没问题、过程越界」：逐轮查工具日志与 diff，「先讨论别改代码」时动手即违规，哪怕回滚。</p></details>
+  <details><summary>Q5：这篇的局限在哪？</summary><p>厂商自报：不点名模型、不公布分数、基准任务集不公开；Agent 法官的一致性数字未披露（只给了视频法官的校验流程）；harness 诊断只有一个案例。方法可借鉴，效果结论无法外部复核。</p></details>
+  <details><summary>Q6：一句话总结 Manus 的评估哲学？</summary><p>从用户打开成品的体验倒推，把质量拆成独立、可验证的单项维度逐个测，用真实生产数据回验指标本身，然后一头按场景路由模型、一头用 harness 补模型短板——目标是省下用户的返工时间。</p></details>
+</section>
+
+<section id="glossary">
+  <span class="sec-tag">13 · GLOSSARY 双语术语表</span>
+  <h2>术语速查</h2>
+  <input class="searchbox" id="gloss-search" type="search" placeholder="搜索术语（中文 / English）…" aria-label="搜索术语">
+  <div class="gloss" id="gloss-list"></div>
+  <p class="small" id="gloss-empty" hidden>没有匹配的术语。</p>
+</section>
+
+<footer>
+  <p><strong>原文：</strong><a href="https://manus.im/blog/how-manus-evaluates-models-across-tasks" target="_blank" rel="noopener">How Manus evaluates models across tasks — manus.im</a>。本文为中文精读与分析，图表依原文数据重绘；维度矩阵的判定方式依据正文描述归类。所有数字为 Manus 自报（vendor-reported）。</p>
+  <p>精读于 2026-12-29 · 与《Letta Swarm 架构研究》精读互为姊妹篇：一个测架构，一个测测量本身。</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  /* --- hero dimension bars --- */
+  var dims=[["信息密度 Density",86,"var(--teal)"],["深度 Depth",72,"var(--violet)"],
+            ["可读性 Readability",78,"var(--amber)"],["准确性 Accuracy",41,"var(--red)"],
+            ["来源质量 Source quality",48,"var(--coral)"]];
+  var box=document.getElementById("dim-bars");
+  dims.forEach(function(d){
+    var row=document.createElement("div");row.className="dimbar";
+    row.innerHTML='<span>'+d[0]+'</span><div class="track"><div class="fill" data-w="'+d[1]+'" style="background:'+d[2]+'"></div></div><span class="mono">'+d[1]+'</span>';
+    box.appendChild(row);
+  });
+  function toggle(btnA,btnB,viewA,viewB){
+    function set(aOn){
+      btnA.setAttribute("aria-pressed",aOn?"true":"false");
+      btnB.setAttribute("aria-pressed",aOn?"false":"true");
+      viewA.hidden=!aOn; viewB.hidden=aOn;
+      animateFills(aOn?viewA:viewB);
+    }
+    btnA.addEventListener("click",function(){set(true);});
+    btnB.addEventListener("click",function(){set(false);});
+  }
+  function animateFills(scope){
+    var fills=(scope||document).querySelectorAll(".fill[data-w]");
+    fills.forEach(function(f){f.style.width="0";});
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      fills.forEach(function(f){f.style.width=f.getAttribute("data-w")+"%";});
+    });});
+  }
+  toggle(document.getElementById("btn-single"),document.getElementById("btn-dims"),
+         document.getElementById("view-single"),document.getElementById("view-dims"));
+  toggle(document.getElementById("btn-deliverable"),document.getElementById("btn-session"),
+         document.getElementById("view-deliverable"),document.getElementById("view-session"));
+
+  /* --- metaphor toggle --- */
+  var metaBtn=document.getElementById("btn-meta"),plainBtn=document.getElementById("btn-plain");
+  var metaText=document.getElementById("meta-text"),metaNote=document.getElementById("meta-note");
+  function setMeta(plain){
+    metaBtn.setAttribute("aria-pressed",plain?"false":"true");
+    plainBtn.setAttribute("aria-pressed",plain?"true":"false");
+    metaText.textContent=plain
+      ?"「这套全栈 AI 系统依靠评估与大规模标注团队进入顶级行列，并做长期竞争。」"
+      :"「全栈 AI 帝国率领评估军团与标注大军，向全球顶级俱乐部发起冲锋，踏上又一场马拉松。」";
+    metaNote.textContent=plain
+      ?"信息零损失，阅读成本大幅下降——这正是法官标记比喻时必须给出的字面替代。"
+      :"帝国、军团、大军、俱乐部、马拉松——五个意象，没有一条新信息。";
+  }
+  metaBtn.addEventListener("click",function(){setMeta(false);});
+  plainBtn.addEventListener("click",function(){setMeta(true);});
+
+  /* --- workflow matrix --- */
+  var WF=[
+    {name:"深度研究",en:"Deep research",desc:"装了什么 + 怎么组织",dims:[
+      ["信息密度 Information density","judge","同题抽取事实/数据点横向对比"],
+      ["深度 Depth","judge","段落是否展开并连接想法，而非罗列"],
+      ["可读性 Readability","prog","长句占比、并列密度、比喻频率、套话与免责重复等可观察信号"],
+      ["准确性 Accuracy","judge","标题/摘要/结论全查 + 正文均匀抽样，引用开原页核"],
+      ["来源质量 Source quality","judge","离原始出处越近越好；无效链接 0 分"]]},
+    {name:"网站 / App",en:"Websites & apps",desc:"多轮协作的成品与过程",dims:[
+      ["功能完成度 Functional pass rate","judge","Deliverable Judge 真打开 URL，桌面+移动实测"],
+      ["指令跟随 Instruction following","judge","Session Judge 查逐轮日志与 diff，含「别改代码」克制测试"],
+      ["数据持久化 Persistence","must","提交→刷新→新窗口，数据库真存住才算过"],
+      ["权限与安全 Permissions","must","无权用户敲 URL 打不开私有页"],
+      ["移动端布局 Mobile layout","prog","实测页面宽度，横向溢出即扣"]]},
+    {name:"数据分析",en:"Data analysis",desc:"严谨优先，支撑真实决策",dims:[
+      ["方法严谨性 Methodological rigor","judge","清单随任务变：检验+CI / 防泄漏 / 防前视偏差；无证据声称 0 分加罚"],
+      ["代码可复现性 Reproducibility","prog","隔离环境限时重跑，正文数字与实跑输出对账"],
+      ["图表质量 Chart quality","judge","刻度单位、图例、饼图合计、双轴标注、图注解释力"],
+      ["结论与洞察 Insights","must","与图表矛盾或无支撑，洞察直接判负"]]},
+    {name:"办公文档",en:"Office documents",desc:"版式干净、数字不改",dims:[
+      ["视觉版式 Visual layout","judge","逐页高清渲染检查：重叠、竖条、孤标题、大片空白"],
+      ["结构完整性 Structure","prog","脚本解析样式/编号/页眉页脚/域代码/字号间距"],
+      ["严重缺陷 Severe defects","must","妨碍阅读或使用的版式缺陷自动判负"],
+      ["RTL 专项 Right-to-left","judge","阿拉伯语等：渲染布局与可编辑方向分开查"]]},
+    {name:"幻灯片",en:"Slides",desc:"视觉与实质兼备",dims:[
+      ["版式清晰 Layout clarity","judge","设计分与 Design Arena 公众投票 81.3% 一致"],
+      ["原生可编辑 Native PPTX editability","prog","交付的是能继续改的 PPTX，不是图片"],
+      ["数字保真 Figure fidelity","must","逐行对源材料，清点捏造与改数"]]},
+    {name:"电子表格",en:"Spreadsheets",desc:"数字对，还要活",dims:[
+      ["文件可用性 File usability","prog","脚本查打开、必备表/字段/图表、下拉与条件格式"],
+      ["公式完整性 Formula integrity","prog","逐格查公式：错误值、兼容性、活公式 vs 硬编码、联动重算"],
+      ["信息密度 Information density","judge","工作簿装了多少有用信息"],
+      ["数据准确性 Data accuracy","must","外部回源抽查、附件逐项对账；多处捏造自动判负"],
+      ["呈现质量 Presentation","judge","表名、数字格式、冻结窗格、输入/输出可区分"]]},
+    {name:"视频创作",en:"Video creation",desc:"生成 / 剪辑 / 代码 / 混合",dims:[
+      ["提示跟随 Prompt adherence","judge","提示拆成具体检查点逐项核"],
+      ["素材保真 Asset fidelity","judge","拍的是不是用户那块表"],
+      ["内容与叙事 Content & narrative","judge","VLM 4fps 全程观看 + 结构化笔记"],
+      ["视觉质量 Visual quality","judge","720p 匿名盲测两两对决，双向判防位置偏差"],
+      ["音频质量 Audio quality","judge","音轨一并听审；法官定期与人类盲评对账"]]}
+  ];
+  var chipLabel={judge:"Agent Judge",prog:"程序化检查",must:"Must-pass 必过"};
+  var grid=document.getElementById("wf-grid"),detail=document.getElementById("wf-detail");
+  WF.forEach(function(w,i){
+    var b=document.createElement("button");b.className="wf-btn";b.type="button";
+    b.setAttribute("aria-pressed",i===0?"true":"false");
+    b.innerHTML=w.name+'<span class="en">'+w.en+'</span>';
+    b.addEventListener("click",function(){select(i);});
+    grid.appendChild(b);
+  });
+  function select(i){
+    Array.prototype.forEach.call(grid.children,function(c,j){
+      c.setAttribute("aria-pressed",j===i?"true":"false");});
+    var w=WF[i];
+    var html="<h3>"+w.name+" <span class='small mono'>"+w.en+"</span></h3><p class='small'>"+w.desc+" · 共 "+w.dims.length+" 个维度</p><div class='dim-list'>";
+    w.dims.forEach(function(d){
+      html+="<div class='dim-item'><b>"+d[0]+"</b> <span class='chip "+d[1]+"'>"+chipLabel[d[1]]+"</span><div class='small'>"+d[2]+"</div></div>";
+    });
+    detail.innerHTML=html+"</div>";
+  }
+  select(0);
+
+  /* --- charts animate on scroll --- */
+  var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){animateFills(e.target);io.unobserve(e.target);}});
+  },{threshold:.25}):null;
+  document.querySelectorAll("[data-chart]").forEach(function(c){
+    if(io){io.observe(c);}else{animateFills(c);}
+  });
+
+  /* --- glossary --- */
+  var GLOSS=[
+    ["一次只测一个维度","Measuring one dimension at a time","核心原则：把质量拆成独立单用途维度逐项测，替代单一总分。"],
+    ["智能体法官","Agent-as-a-Judge","用 agent 做自动化评估；问题越窄，裁决越一致可复现。"],
+    ["成品法官","Deliverable Judge","打开已发布 URL 黑盒实测交付物，只给真正能用的功能打分。"],
+    ["会话法官","Session Judge","逐轮审查工具日志与代码 diff，验指令跟随与编辑范围。"],
+    ["必过门槛","Must-pass criteria","一票否决项：严重版式缺陷、多处捏造等不被平均分稀释。"],
+    ["程序化检查","Programmatic check","脚本确定性验证：解析文件结构、逐格查公式、实测宽度。"],
+    ["信息密度","Information density","同题对比抽取的事实与数据点多少；与深度分开测。"],
+    ["来源质量分级","Source quality tiers","一级来源 > 专家分析 > 行业报道 > 转载聚合 > 无效=0。"],
+    ["功能通过率","Functional pass rate","通过的功能检查点 ÷ 总检查点，网站完成度的度量。"],
+    ["多轮基准","Multi-turn benchmark","把真实协作节奏（改需求、追 bug、只讨论）写进测试任务。"],
+    ["方法严谨性","Methodological rigor","清单随任务自适应；声称做过却无证据，零分加罚。"],
+    ["代码可复现性","Code reproducibility","隔离环境重跑交付代码，正文数字与实跑输出对账。"],
+    ["数据泄漏 / 前视偏差","Data leakage / Look-ahead bias","ML 训练测试不干净、回测偷看未来——严谨性必查项。"],
+    ["公式完整性","Formula integrity","活公式 vs 硬编码、错误值、联动重算——数字对不等于表能用。"],
+    ["素材保真","Asset fidelity","视频里出现的是不是用户给的那件东西，与提示跟随分开测。"],
+    ["两两盲测 / Elo","Pairwise blind comparison / Elo","同题并排盲判、双向顺序防位置偏差，汇成全局排名。"],
+    ["评分标准","Rubric","判定规则集；一收紧就用新规重评历史输出保可比。"],
+    ["指标验证","Metric validation","拿离线维度分对匿名聚合生产数据，验分数是否等于体验。"],
+    ["模型路由","Model routing","按任务阶段把工作分给最适合的模型，harness 补其短板。"],
+    ["返工时间","Revision time","Manus 的终极目标函数：模型省下用户多少返工。"]
+  ];
+  var list=document.getElementById("gloss-list"),empty=document.getElementById("gloss-empty");
+  function renderGloss(q){
+    q=(q||"").trim().toLowerCase();list.innerHTML="";var n=0;
+    GLOSS.forEach(function(g){
+      if(q && (g[0]+g[1]+g[2]).toLowerCase().indexOf(q)===-1)return;
+      n++;var d=document.createElement("div");d.className="g-item";
+      d.innerHTML="<b>"+g[0]+"</b> <span class='en'>"+g[1]+"</span><div class='small'>"+g[2]+"</div>";
+      list.appendChild(d);
+    });
+    empty.hidden=n>0;
+  }
+  renderGloss("");
+  document.getElementById("gloss-search").addEventListener("input",function(e){renderGloss(e.target.value);});
+})();
+</script>
+<nav aria-label="Miko Atlas" style="max-width:1100px;margin:2rem auto;padding:1rem;font:15px/1.7 system-ui,sans-serif"><a href="../../../explore/?s=reading">← 返回 Miko Atlas 阅读</a> · <a href="../../../explore/?topic=teams">协作与验证专题</a> · 本页为 Miko 中文精读和自制图解，不是全文译本。</nav></body>
+</html>

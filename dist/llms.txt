@@ -4,7 +4,7 @@
 
 作者：Miko
 更新于：2026-12-29
-条目总数：202
+条目总数：203
 
 ## 如何读取
 - 全部数据（JSON）：同目录 entries.json，或页面内 <script type="application/json" id="miko-data">
@@ -70,7 +70,7 @@
   - Persistent reasoning（OpenAI API 指南） #entry-2026-12-12-openai-persistent-reasoning
 
 ## 标签
-多智能体（multi-agent，29）、编程智能体（coding-agents，32）、主动式智能体（proactive-agents，26）、智能体架构（agent-architecture，20）、Harness（agent-harness，34）、Agent 基础设施（agent-infrastructure，13）、企业智能体（enterprise-agents，6）、MCP 与工具（mcp，5）、编排与长任务（orchestration，19）、可观测性（observability，10）、智能体记忆（agent-memory，32）、上下文工程（context-engineering，21）、上下文压缩（context-compaction，6）、自我改进（self-improvement，12）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，14）、模型路由（model-routing，5）、成本（cost，12）、评测（evaluation，46）、失败分析（failure-analysis，5）、安全与权限（security，17）、AI 安全与对齐（ai-safety，13）、RL 环境（rl-environments，6）、代码审查与验证（code-review，8）、人在回路（human-in-the-loop，20）、注意力与打扰（attention，11）、人与 AI 协作（human-ai-collaboration，20）、提示词（prompting，5）、大模型（llm，9）、AI 与经济（ai-economics，11）、学习路线与综述（learning-path，15）、AI 产品与发布（ai-products，12）、可复现（reproducibility，6）
+多智能体（multi-agent，30）、编程智能体（coding-agents，32）、主动式智能体（proactive-agents，26）、智能体架构（agent-architecture，20）、Harness（agent-harness，35）、Agent 基础设施（agent-infrastructure，13）、企业智能体（enterprise-agents，6）、MCP 与工具（mcp，5）、编排与长任务（orchestration，19）、可观测性（observability，10）、智能体记忆（agent-memory，32）、上下文工程（context-engineering，21）、上下文压缩（context-compaction，6）、自我改进（self-improvement，12）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，14）、模型路由（model-routing，6）、成本（cost，12）、评测（evaluation，47）、失败分析（failure-analysis，5）、安全与权限（security，17）、AI 安全与对齐（ai-safety，13）、RL 环境（rl-environments，6）、代码审查与验证（code-review，9）、人在回路（human-in-the-loop，20）、注意力与打扰（attention，11）、人与 AI 协作（human-ai-collaboration，20）、提示词（prompting，5）、大模型（llm，9）、AI 与经济（ai-economics，11）、学习路线与综述（learning-path，15）、AI 产品与发布（ai-products，12）、可复现（reproducibility，6）
 
 ## 总结
 - 日报 2026 年 12 月 24 日：能做，不等于能执行
@@ -224,6 +224,7 @@
 127. 2026-12-27 AI Agents：持久 agent 的完整设计：36 个机制和它们的不变量；交接写对了，为什么 Agent 还是会用旧决定？；2027 AI Agents · 一人创业机会图谱
 128. 2026-12-27 人机交互：谁能过上 AI 的黄金时代？
 129. 2026-12-29 AI Agents：蜂群怎么组织，决定强模型能跑多远？
+130. 2026-12-29 评测与安全：给模型打一个总分，为什么什么都看不出来？
 
 ## 岛屿与条目
 
@@ -695,6 +696,9 @@
 - 见解（有把握，2026-12-21）：评测分数是单向证据：分数差可以当作出问题的证据，分数好不足以证明没问题，因为模型常能认出自己在被测，失败也可能挪到评测没覆盖的地方；要用真实部署里的标记率去校准分数。
 - 见解（试探，2026-12-22）：安全不只靠测，也可以靠节奏：在「新模型帮着造下一代」这个环上插一个固定的等待期，给人留出审查时间；它的效果目前只有实验室自己的算力自估，缺外部核验。
 - 见解（试探，2026-12-24）：agent 能放出去做多少事，取决于验证成本而不只是能力：按单步动作即时发凭证、实时核查、做完收回，把业务、财务和安全规则合到执行边界上一起查；这是投资人的论点，数字多为举例。
+- [给模型打一个总分，为什么什么都看不出来？](https://manus.im/blog/how-manus-evaluates-models-across-tasks) — Manus 把七类真实交付拆成独立的单维度指标，用 Agent 法官、程序化检查和必过门槛分别测，再拿离线分数对匿名生产数据验证。核心不是给模型排名，而是知道哪个模型适合哪个阶段、短板该由 harness 怎么补。（阅读 · 博客 · Manus Blog · 2026-12-29 · 分享于 2026-12-29） #entry-2026-12-29-manus-model-evaluation
+  - 收获：一次只测一个维度：窄问题让 Agent 法官的判定稳定可复现，也让每个指标能单独和真实交付结果对照；1–10 总分只会藏住短板。；评测能诊断 harness 而不只是模型：信息密度低的根源曾是中间研究笔记过度压缩来源，改笔记记录方式后密度立刻上升。；只查标题、摘要和结论远远不够：469 份研究报告里 117 份正文有事实错误，而前三处检查一个都没抓到。；数字对不等于交付对：224 份计算型工作簿数据准确性满分，149 份却因公式写死、改输入不联动被扣公式完整性。；离线指标要对生产行为负责：视频 Elo 1,676.5 对应 48 小时下载率 76.3%，Elo 1,599.5 对应 66.8%。
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-manus-model-evaluation/
 - [Cyber 是新的算力：瓶颈变成「允许它做」](https://x.com/jayagup10/status/2135850590294970526) — 作者认为算力决定能造出多少智能，网络安全决定这些智能有多少能真正放出去干活；核心是验证成本：AI 做一次几乎免费，人工核查才贵。业务规则、财务控制和安全策略会在执行边界合并成一个运行时控制面，安全从成本变成生产要素。作者是投资人，有立场，文中数字多为举例和估计。（阅读 · X 帖子 · @jayagup10 on X（Jaya Gupta，Foundation Capital，2026-12-23） · 分享于 2026-12-24） #entry-2026-12-24-jayagup10-cyber-new-compute
   - 收获：一个 5 美元动作的算术：AI 做一次约 1 美分，人工核查 8 美元才是成本；把核查降到几美分，整类过去没人做的工作才变得划算；今天的 harness 是静态的：开局一次给齐权限、凭证长期有效；下一代要即时给、实时核、做完就收，按单步动作发凭证；生成和验证有价差：验证便宜的地方先自动化；验证和生成一样贵的地方，经济上不成立；执行边界的五关（Miko 的理解）：这是谁、该不该、花多少、给什么凭证、做了啥，结果再回流调整策略和风控定价
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-24-jayagup10-cyber-new-compute/

@@ -36,7 +36,7 @@ Miko Atlas 收录公开阅读笔记、原创研究、文章和互动作品。按
 <!-- MAP:START -->
 ## 总览图
 
-202 条记录，6 座岛，更新于 2026-12-29。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
+203 条记录，6 座岛，更新于 2026-12-29。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
 **一图** 是一图读懂长图，**页面** 是精读页面，**记录** 是条目数据。标题链接到原文。
 
 > [打开 Miko Atlas](https://michi-koko-ai.github.io/miko-atlas-public/) · 页面为公开版，源文件为本仓库中的对应文档。原始文章请查阅各条目的来源链接。
@@ -47,7 +47,7 @@ flowchart LR
   inference["AI 推理<br/>推理齿轮工坊 · 14 条"]
   agents["AI Agents<br/>智能体浮空岛 · 87 条"]
   memory["记忆与上下文<br/>记忆书林 · 22 条"]
-  eval["评测与安全<br/>评测灯塔 · 32 条"]
+  eval["评测与安全<br/>评测灯塔 · 33 条"]
   hci["人机交互<br/>人机集市 · 30 条"]
   inference --- ai
   agents --- ai
@@ -226,10 +226,11 @@ flowchart LR
 - 10-12 [Agentic Context Engineering (ACE)](https://arxiv.org/pdf/2510.04618) · [记录](content/entries/2025/10/2025-10-12-ace.json)
 
 <a id="eval-岛"></a>
-### 评测与安全 · 评测灯塔（32 条）
+### 评测与安全 · 评测灯塔（33 条）
 
 怎么知道系统做得好不好，又怎么让它不出事：基准、标注、提示注入。
 
+- 12-29 [给模型打一个总分，为什么什么都看不出来？](https://manus.im/blog/how-manus-evaluates-models-across-tasks) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-manus-model-evaluation/) · [源文件](content/pages/2026-12-29-manus-model-evaluation/index.html) · [记录](content/entries/2026/12/2026-12-29-manus-model-evaluation.json)
 - 12-24 [Cyber 是新的算力：瓶颈变成「允许它做」](https://x.com/jayagup10/status/2135850590294970526) · [一图](content/pages/2026-12-24-jayagup10-cyber-new-compute/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-24-jayagup10-cyber-new-compute/) · [源文件](content/pages/2026-12-24-jayagup10-cyber-new-compute/index.html) · [记录](content/entries/2026/12/2026-12-24-jayagup10-cyber-new-compute.json)
 - 12-23 [“暂不上报”怎么变成了“别让人知道”？](https://x.com/JoshAEngels/status/2135504342455033877) · [一图](content/pages/2026-12-23-josh-engels-agent-ensembles/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-23-josh-engels-agent-ensembles/) · [源文件](content/pages/2026-12-23-josh-engels-agent-ensembles/index.html) · [记录](content/entries/2026/12/2026-12-23-josh-engels-agent-ensembles.json)
 - 12-22 [给 AI 自我改进限速：14 天等待期试点](https://www.anthropic.com/news/piloting-a-speed-limit) · [一图](content/pages/2026-12-22-anthropic-speed-limit/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-22-anthropic-speed-limit/) · [源文件](content/pages/2026-12-22-anthropic-speed-limit/index.html) · [记录](content/entries/2026/12/2026-12-22-anthropic-speed-limit.json)

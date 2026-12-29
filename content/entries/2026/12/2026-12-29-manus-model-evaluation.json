@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-29-manus-model-evaluation",
+  "section": "eval",
+  "act": "read",
+  "type": "blog",
+  "channel": "reading",
+  "topics": [
+    "teams"
+  ],
+  "title": "给模型打一个总分，为什么什么都看不出来？",
+  "url": "https://manus.im/blog/how-manus-evaluates-models-across-tasks",
+  "source": "Manus Blog · 2026-12-29",
+  "topic": "模型评测",
+  "summary": "Manus 把七类真实交付拆成独立的单维度指标，用 Agent 法官、程序化检查和必过门槛分别测，再拿离线分数对匿名生产数据验证。核心不是给模型排名，而是知道哪个模型适合哪个阶段、短板该由 harness 怎么补。",
+  "insights": [
+    "一次只测一个维度：窄问题让 Agent 法官的判定稳定可复现，也让每个指标能单独和真实交付结果对照；1–10 总分只会藏住短板。",
+    "评测能诊断 harness 而不只是模型：信息密度低的根源曾是中间研究笔记过度压缩来源，改笔记记录方式后密度立刻上升。",
+    "只查标题、摘要和结论远远不够：469 份研究报告里 117 份正文有事实错误，而前三处检查一个都没抓到。",
+    "数字对不等于交付对：224 份计算型工作簿数据准确性满分，149 份却因公式写死、改输入不联动被扣公式完整性。",
+    "离线指标要对生产行为负责：视频 Elo 1,676.5 对应 48 小时下载率 76.3%，Elo 1,599.5 对应 66.8%。"
+  ],
+  "tags": [
+    "evaluation",
+    "agent-harness",
+    "model-routing",
+    "code-review",
+    "multi-agent"
+  ],
+  "keywords": [
+    "manus",
+    "agent-as-judge",
+    "deliverable-judge",
+    "session-judge",
+    "information-density",
+    "formula-integrity",
+    "metric-validation",
+    "elo"
+  ],
+  "sharedAt": "2026-12-29",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-manus-model-evaluation/",
+  "evidence": [
+    "2026-12-22-rhe-behavioral-rubrics",
+    "2026-12-22-anthropic-multi-agent-research",
+    "2026-12-29-letta-swarm-architectures"
+  ]
+}
