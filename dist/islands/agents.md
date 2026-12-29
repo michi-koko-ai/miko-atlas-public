@@ -42,15 +42,20 @@
 - 无人值守的软件工厂能不能成立？
 
 ## 标签
-Harness（30）、多智能体（24）、主动式智能体（22）、评测（21）、智能体架构（20）、编排与长任务（18）、编程智能体（18）、智能体记忆（13）、Agent 基础设施（12）、人在回路（10）、安全与权限（8）、上下文工程（8）、成本（6）、可观测性（6）、注意力与打扰（5）、企业智能体（4）、MCP 与工具（4）、学习路线与综述（4）、代码审查与验证（3）、人与 AI 协作（3）、自我改进（3）、AI 产品与发布（3）、AI 与经济（2）、提示词（2）、上下文压缩（2）、模型路由（2）、提示缓存（2）、推理服务（1）、KV 缓存（1）、大模型（1）、可复现（1）
+Harness（30）、多智能体（24）、主动式智能体（22）、评测（22）、智能体架构（20）、编排与长任务（18）、编程智能体（18）、智能体记忆（14）、Agent 基础设施（12）、人在回路（10）、上下文工程（9）、安全与权限（8）、成本（6）、可观测性（6）、学习路线与综述（5）、注意力与打扰（5）、企业智能体（4）、MCP 与工具（4）、代码审查与验证（3）、人与 AI 协作（3）、自我改进（3）、AI 产品与发布（3）、AI 与经济（2）、提示词（2）、上下文压缩（2）、模型路由（2）、提示缓存（2）、推理服务（1）、KV 缓存（1）、大模型（1）、可复现（1）
 
-## 条目（89）
+## 条目（90）
 - [一直在线、主动开口的智能体，到底怎么造？](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-persistent-proactive-agents/) — 2026 年秋天三家收敛到同一形态：Meta Muse（9 月 8 日）、OpenAI dots（9 月 29 日）、Claude Duet（10 月 21 日 preview、12 月 10 日全面开放），加上 Gemini Tasks/agent、Microsoft Autopilot、MiniMax Mavis/MaxClaw。共同骨架是常驻云端电脑、连接器信号、长期记忆、定时/事件触发、审批门和蒸馏通知；差别在权限模型、主动研究是否只读、地理与价格。（笔记 · 2026-12-29）
   - 收获：maximum input / minimum output 方向对，但今天的 input 仍是 opt-in、每几小时、只读为主；theory of mind 目前是未验证的用户模型，真正的瓶颈是打扰校准——什么时候开口、开口多响。；权限是分水岭：Duet 发送/付款/删除要问且有硬禁区，dots 主动研究只读靠 Custom Rules + auto-review，Muse 用 Allow once / Always / Deny，Autopilot 交给企业管理员策略。；证据强在存在、价格、架构，弱在省时、留存、ROI；ChatGPT Pulse 2026 年 6 月 17 日下线和 OpenClaw 的安全问题是反面证据，PRISM 显示误报可降 22.78% 但校准远未解决。；Gemini Spark 已改名 Tasks，12 月 14 日另有新的 Gemini agent；Microsoft Autopilot 原名 Scout，是带 Agent 365 身份的企业版——名字先核实再比较。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-persistent-proactive-agents/
 - [蜂群怎么组织，决定强模型能跑多远？](https://www.letta.com/blog/studying-swarm-architectures/) — Letta 用同一批模型比较 Message Board、Metaharness 与 Dynamic Workflows：同模型只换 harness，vLLM 优化加速从 +12.6% 到 +42.3%；Message Board 平均最强，Dynamic Workflows 更省成本，隔离 worker 的 Metaharness 明显最弱。蜂群没有抹平模型差距，反而把前沿模型优势放大。（博客 · 2026-12-29）
   - 收获：组织方式是一阶变量：同一模型换 harness，结果差三倍多；只比模型、不比协作拓扑，会把 harness 的功劳记到模型头上。；Message Board 的 peer-to-peer 消息让 worker 能快速报 bug、及时止损；共享状态和横向通信比各干各的隔离并行更重要。；Dynamic Workflows 把成本控制做得最好，但上限取决于 orchestrator 写出的 workflow 代码质量，强模型也可能在这一步失手。；蜂群放大而非缩小前沿差距：单 Flash +6.8%、Flash 蜂群 +11.3%、单 Astra +13.7%、Astra 蜂群 +33.6%，协调能力本身吃模型智力。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-letta-swarm-architectures/
+- [CS329Z Lecture 3：RAG 从 BM25 到 Agentic RAG](https://www.youtube.com/watch?v=psLc-46GqY0) — Lecture 3 是 CS329Z 的第一个 building block：把证据填进 context。从 BM25 关键词检索、DPR 语义检索、原版 RAG、hybrid + rerank、chunking、GraphRAG，一路到 Self-RAG/CRAG/Search-R1 的 Agentic RAG；每一阶段解决了什么、又带来什么新问题，用一个 office-hour 例子贯穿讲清。（课程 · 2026-12-29）
+  - 收获：RAG 的第一性原理：模型参数记忆有限、会过期、看不到私有数据；检索把证据放进 context，答案才有出处。；BM25 精确词强、换说法就漏；DPR 语义强（NQ top-20 78.4 vs 59.1）；生产默认是 hybrid + cross-encoder rerank，不是二选一。；Agentic RAG 把检索变成循环：计划、检索、反思、再检索；代价是延迟、成本和错误 compounding，评测要分开看 retrieval 与 generation。；课程关系：L1 什么是 agentic systems → L2 LLMs for builders → L3 RAG 填证据 → L4 Tool Use → L5 Frameworks，之后记忆、多智能体、评估。
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-cs329z-lecture3-rag/
+  - Stanford 官方课程：https://cs329z.stanford.edu/
+  - Lecture 3 讲义：https://web.stanford.edu/class/cs329z/slides/lecture03.pdf
 - [Claude 的「项目」到底是哪一个？四种 Project 一次讲清](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-claude-projects/) — 2026 年 12 月的 Projects 是四样东西：经典 claude.ai 项目、新版 Projects beta（协调者加并行云端线程）、本地 Claude Code 工作区、Cowork 项目；Duet 没有自己的项目容器。跨项目通信只在新版里 opt-in 开放，经典项目彼此隔离。（笔记 · 2026-12-29）
   - 收获：先分清四种含义再谈最佳实践：经典项目解决重复交代背景，新版 beta 解决并行派活，本地工作区解决仓库级约定，Cowork 项目解决文件夹级任务组织。；CLAUDE.md 层级是拼接不是覆盖，写超过 200 行先想想哪条该变成 hook、skill 或删掉；确定性要求用 hook/deny，不靠 prompt 自觉。；云端线程读仓库的 CLAUDE.md、skills、agents，但不读 .mcp.json、settings hooks、权限和本地环境；本地配置搬上云要靠账号 connectors、skills、plugins。；Boris Cherny 2026-12-23 原话：95% 的工作在 Projects 里做；给目标不给步骤、verify skill、routines、PRODUCT/DESIGN/SECURITY.md 是他的高频动作。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-claude-projects/

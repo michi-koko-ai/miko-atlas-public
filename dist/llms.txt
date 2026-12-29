@@ -4,7 +4,7 @@
 
 作者：Miko
 更新于：2026-12-29
-条目总数：205
+条目总数：206
 
 ## 如何读取
 - 全部数据（JSON）：同目录 entries.json，或页面内 <script type="application/json" id="miko-data">
@@ -70,7 +70,7 @@
   - Persistent reasoning（OpenAI API 指南） #entry-2026-12-12-openai-persistent-reasoning
 
 ## 标签
-多智能体（multi-agent，30）、编程智能体（coding-agents，33）、主动式智能体（proactive-agents，27）、智能体架构（agent-architecture，21）、Harness（agent-harness，36）、Agent 基础设施（agent-infrastructure，13）、企业智能体（enterprise-agents，6）、MCP 与工具（mcp，5）、编排与长任务（orchestration，20）、可观测性（observability，10）、智能体记忆（agent-memory，34）、上下文工程（context-engineering，22）、上下文压缩（context-compaction，6）、自我改进（self-improvement，12）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，14）、模型路由（model-routing，6）、成本（cost，12）、评测（evaluation，48）、失败分析（failure-analysis，5）、安全与权限（security，18）、AI 安全与对齐（ai-safety，13）、RL 环境（rl-environments，6）、代码审查与验证（code-review，9）、人在回路（human-in-the-loop，20）、注意力与打扰（attention，11）、人与 AI 协作（human-ai-collaboration，20）、提示词（prompting，5）、大模型（llm，9）、AI 与经济（ai-economics，11）、学习路线与综述（learning-path，15）、AI 产品与发布（ai-products，12）、可复现（reproducibility，6）
+多智能体（multi-agent，30）、编程智能体（coding-agents，33）、主动式智能体（proactive-agents，27）、智能体架构（agent-architecture，21）、Harness（agent-harness，36）、Agent 基础设施（agent-infrastructure，13）、企业智能体（enterprise-agents，6）、MCP 与工具（mcp，5）、编排与长任务（orchestration，20）、可观测性（observability，10）、智能体记忆（agent-memory，35）、上下文工程（context-engineering，23）、上下文压缩（context-compaction，6）、自我改进（self-improvement，12）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，14）、模型路由（model-routing，6）、成本（cost，12）、评测（evaluation，49）、失败分析（failure-analysis，5）、安全与权限（security，18）、AI 安全与对齐（ai-safety，13）、RL 环境（rl-environments，6）、代码审查与验证（code-review，9）、人在回路（human-in-the-loop，20）、注意力与打扰（attention，11）、人与 AI 协作（human-ai-collaboration，20）、提示词（prompting，5）、大模型（llm，9）、AI 与经济（ai-economics，11）、学习路线与综述（learning-path，16）、AI 产品与发布（ai-products，12）、可复现（reproducibility，6）
 
 ## 总结
 - 日报 2026 年 12 月 24 日：能做，不等于能执行
@@ -223,7 +223,7 @@
 126. 2026-12-26 人机交互：余票还是零，也该叫醒你吗？
 127. 2026-12-27 AI Agents：持久 agent 的完整设计：36 个机制和它们的不变量；交接写对了，为什么 Agent 还是会用旧决定？；2027 AI Agents · 一人创业机会图谱
 128. 2026-12-27 人机交互：谁能过上 AI 的黄金时代？
-129. 2026-12-29 AI Agents：Claude 的「项目」到底是哪一个？四种 Project 一次讲清；蜂群怎么组织，决定强模型能跑多远？；一直在线、主动开口的智能体，到底怎么造？
+129. 2026-12-29 AI Agents：Claude 的「项目」到底是哪一个？四种 Project 一次讲清；CS329Z Lecture 3：RAG 从 BM25 到 Agentic RAG；蜂群怎么组织，决定强模型能跑多远？；一直在线、主动开口的智能体，到底怎么造？
 130. 2026-12-29 评测与安全：给模型打一个总分，为什么什么都看不出来？
 
 ## 岛屿与条目
@@ -363,6 +363,11 @@
 - [蜂群怎么组织，决定强模型能跑多远？](https://www.letta.com/blog/studying-swarm-architectures/) — Letta 用同一批模型比较 Message Board、Metaharness 与 Dynamic Workflows：同模型只换 harness，vLLM 优化加速从 +12.6% 到 +42.3%；Message Board 平均最强，Dynamic Workflows 更省成本，隔离 worker 的 Metaharness 明显最弱。蜂群没有抹平模型差距，反而把前沿模型优势放大。（阅读 · 博客 · Letta Blog · 2026-12-29 · 分享于 2026-12-29） #entry-2026-12-29-letta-swarm-architectures
   - 收获：组织方式是一阶变量：同一模型换 harness，结果差三倍多；只比模型、不比协作拓扑，会把 harness 的功劳记到模型头上。；Message Board 的 peer-to-peer 消息让 worker 能快速报 bug、及时止损；共享状态和横向通信比各干各的隔离并行更重要。；Dynamic Workflows 把成本控制做得最好，但上限取决于 orchestrator 写出的 workflow 代码质量，强模型也可能在这一步失手。；蜂群放大而非缩小前沿差距：单 Flash +6.8%、Flash 蜂群 +11.3%、单 Astra +13.7%、Astra 蜂群 +33.6%，协调能力本身吃模型智力。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-letta-swarm-architectures/
+- [CS329Z Lecture 3：RAG 从 BM25 到 Agentic RAG](https://www.youtube.com/watch?v=psLc-46GqY0) — Lecture 3 是 CS329Z 的第一个 building block：把证据填进 context。从 BM25 关键词检索、DPR 语义检索、原版 RAG、hybrid + rerank、chunking、GraphRAG，一路到 Self-RAG/CRAG/Search-R1 的 Agentic RAG；每一阶段解决了什么、又带来什么新问题，用一个 office-hour 例子贯穿讲清。（学习 · 课程 · Stanford CS329Z · Diyi Yang · 分享于 2026-12-29） #entry-2026-12-29-cs329z-lecture3-rag
+  - 收获：RAG 的第一性原理：模型参数记忆有限、会过期、看不到私有数据；检索把证据放进 context，答案才有出处。；BM25 精确词强、换说法就漏；DPR 语义强（NQ top-20 78.4 vs 59.1）；生产默认是 hybrid + cross-encoder rerank，不是二选一。；Agentic RAG 把检索变成循环：计划、检索、反思、再检索；代价是延迟、成本和错误 compounding，评测要分开看 retrieval 与 generation。；课程关系：L1 什么是 agentic systems → L2 LLMs for builders → L3 RAG 填证据 → L4 Tool Use → L5 Frameworks，之后记忆、多智能体、评估。
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-cs329z-lecture3-rag/
+  - Stanford 官方课程：https://cs329z.stanford.edu/
+  - Lecture 3 讲义：https://web.stanford.edu/class/cs329z/slides/lecture03.pdf
 - [Claude 的「项目」到底是哪一个？四种 Project 一次讲清](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-claude-projects/) — 2026 年 12 月的 Projects 是四样东西：经典 claude.ai 项目、新版 Projects beta（协调者加并行云端线程）、本地 Claude Code 工作区、Cowork 项目；Duet 没有自己的项目容器。跨项目通信只在新版里 opt-in 开放，经典项目彼此隔离。（写作 · 笔记 · Miko Research · 交互研究 · 分享于 2026-12-29） #entry-2026-12-29-claude-projects
   - 收获：先分清四种含义再谈最佳实践：经典项目解决重复交代背景，新版 beta 解决并行派活，本地工作区解决仓库级约定，Cowork 项目解决文件夹级任务组织。；CLAUDE.md 层级是拼接不是覆盖，写超过 200 行先想想哪条该变成 hook、skill 或删掉；确定性要求用 hook/deny，不靠 prompt 自觉。；云端线程读仓库的 CLAUDE.md、skills、agents，但不读 .mcp.json、settings hooks、权限和本地环境；本地配置搬上云要靠账号 connectors、skills、plugins。；Boris Cherny 2026-12-23 原话：95% 的工作在 Projects 里做；给目标不给步骤、verify skill、routines、PRODUCT/DESIGN/SECURITY.md 是他的高频动作。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-claude-projects/

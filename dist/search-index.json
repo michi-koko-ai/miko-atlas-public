@@ -131,6 +131,47 @@
    ]
   },
   {
+   "id": "entry:2026-12-29-cs329z-lecture3-rag",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-29-cs329z-lecture3-rag",
+   "island": "agents",
+   "date": "2026-12-29",
+   "title": "CS329Z Lecture 3：RAG 从 BM25 到 Agentic RAG",
+   "url": "https://www.youtube.com/watch?v=psLc-46GqY0",
+   "summary": "Lecture 3 是 CS329Z 的第一个 building block：把证据填进 context。从 BM25 关键词检索、DPR 语义检索、原版 RAG、hybrid + rerank、chunking、GraphRAG，一路到 Self-RAG/CRAG/Search-R1 的 Agentic RAG；每一阶段解决了什么、又带来什么新问题，用一个 office-hour 例子贯穿讲清。",
+   "insights": [
+    "RAG 的第一性原理：模型参数记忆有限、会过期、看不到私有数据；检索把证据放进 context，答案才有出处。",
+    "BM25 精确词强、换说法就漏；DPR 语义强（NQ top-20 78.4 vs 59.1）；生产默认是 hybrid + cross-encoder rerank，不是二选一。",
+    "Agentic RAG 把检索变成循环：计划、检索、反思、再检索；代价是延迟、成本和错误 compounding，评测要分开看 retrieval 与 generation。",
+    "课程关系：L1 什么是 agentic systems → L2 LLMs for builders → L3 RAG 填证据 → L4 Tool Use → L5 Frameworks，之后记忆、多智能体、评估。"
+   ],
+   "tags": [
+    "学习路线与综述",
+    "智能体记忆",
+    "上下文工程",
+    "评测",
+    "learning-path",
+    "agent-memory",
+    "context-engineering",
+    "evaluation"
+   ],
+   "keywords": [
+    "cs329z",
+    "stanford",
+    "lecture-3",
+    "rag",
+    "bm25",
+    "dpr",
+    "colbert",
+    "graphrag",
+    "self-rag",
+    "crag",
+    "search-r1",
+    "agentic-rag",
+    "retrieval"
+   ]
+  },
+  {
    "id": "entry:2026-12-29-claude-projects",
    "kind": "entry",
    "anchor": "#entry-2026-12-29-claude-projects",
