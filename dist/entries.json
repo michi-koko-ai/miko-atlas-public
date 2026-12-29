@@ -6382,6 +6382,63 @@
     "topic": "协作与验证",
     "kind": "配套精读"
    }
+  },
+  {
+   "id": "2026-12-29-persistent-proactive-agents",
+   "section": "agents",
+   "act": "write",
+   "type": "note",
+   "channel": "research",
+   "topics": [
+    "ambient",
+    "systems"
+   ],
+   "title": "一直在线、主动开口的智能体，到底怎么造？",
+   "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-persistent-proactive-agents/",
+   "source": "Miko Research · 交互研究",
+   "topic": "Persistent Proactive Agents",
+   "summary": "2026 年秋天三家收敛到同一形态：Meta Muse（9 月 8 日）、OpenAI dots（9 月 29 日）、Claude Duet（10 月 21 日 preview、12 月 10 日全面开放），加上 Gemini Tasks/agent、Microsoft Autopilot、MiniMax Mavis/MaxClaw。共同骨架是常驻云端电脑、连接器信号、长期记忆、定时/事件触发、审批门和蒸馏通知；差别在权限模型、主动研究是否只读、地理与价格。",
+   "insights": [
+    "maximum input / minimum output 方向对，但今天的 input 仍是 opt-in、每几小时、只读为主；theory of mind 目前是未验证的用户模型，真正的瓶颈是打扰校准——什么时候开口、开口多响。",
+    "权限是分水岭：Duet 发送/付款/删除要问且有硬禁区，dots 主动研究只读靠 Custom Rules + auto-review，Muse 用 Allow once / Always / Deny，Autopilot 交给企业管理员策略。",
+    "证据强在存在、价格、架构，弱在省时、留存、ROI；ChatGPT Pulse 2026 年 6 月 17 日下线和 OpenClaw 的安全问题是反面证据，PRISM 显示误报可降 22.78% 但校准远未解决。",
+    "Gemini Spark 已改名 Tasks，12 月 14 日另有新的 Gemini agent；Microsoft Autopilot 原名 Scout，是带 Agent 365 身份的企业版——名字先核实再比较。"
+   ],
+   "tags": [
+    "proactive-agents",
+    "agent-architecture",
+    "agent-memory",
+    "security",
+    "evaluation"
+   ],
+   "keywords": [
+    "persistent-proactive-agents",
+    "claude-duet",
+    "openai-dots",
+    "meta-muse",
+    "gemini-tasks",
+    "microsoft-autopilot",
+    "ambient-agents",
+    "interruption-calibration",
+    "approval",
+    "memory-graph",
+    "Miko 的研究",
+    "Miko Research",
+    "专题研究",
+    "常驻助手"
+   ],
+   "sharedAt": "2026-12-29",
+   "doc": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-persistent-proactive-agents/",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-persistent-proactive-agents/",
+   "evidence": [
+    "2026-12-11-claude-duet-permissions",
+    "2026-12-24-miko-proactive-architecture-v2",
+    "2026-12-14-future-is-proactive"
+   ],
+   "research": {
+    "topic": "常驻助手",
+    "kind": "专题研究"
+   }
   }
  ],
  "tags": [
@@ -9854,6 +9911,14 @@
      "teams"
     ],
     "label": "配套精读"
+   },
+   "2026-12-29-persistent-proactive-agents": {
+    "channel": "research",
+    "subjects": [
+     "ambient",
+     "systems"
+    ],
+    "label": "专题研究"
    }
   }
  }

@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><link rel="icon" href="data:,">
+<title>Persistent Proactive Agent 终极版 · 持续主动智能体</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+:root{--bg:#eef2f4;--panel:#fff;--panel2:#e6edf0;--ink:#10202b;--mut:#5a6d78;--line:#cbd8de;--teal:#0b7a83;--tealbg:#dff3f2;--amber:#b45309;--amberbg:#fef0d6;--coral:#c2413a;--coralbg:#fde8e5;--violet:#5b4bc4;--violetbg:#e8e5fb;--green:#18794e;--shadow:0 10px 30px rgba(16,32,43,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#0a1219;--panel:#121e29;--panel2:#182837;--ink:#e8f0f4;--mut:#9db2be;--line:#2a3f4f;--teal:#3ec6cf;--tealbg:#12333a;--amber:#f2b04a;--amberbg:#3a2a10;--coral:#ff8a7a;--coralbg:#3d1f1c;--violet:#a99cff;--violetbg:#28234d;--green:#4ade9e;--shadow:none}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--teal)}button{min-height:40px;cursor:pointer;font:inherit}
+.wrap{max-width:1120px;margin:auto;padding:0 18px 70px}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1120px;margin:auto;display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px}
+nav a{white-space:nowrap;color:var(--mut);text-decoration:none;font-size:13px;font-weight:650;padding:8px 11px;border-radius:999px}nav a:hover{background:var(--panel2);color:var(--ink)}
+.hero{padding:52px 0 28px}.kicker{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.14em;color:var(--teal);text-transform:uppercase}
+h1{font-family:"Noto Serif SC",serif;font-size:clamp(34px,6vw,62px);line-height:1.12;margin:14px 0}h1 em{font-style:normal;color:var(--teal)}
+.lede{font-size:clamp(17px,2.4vw,21px);color:var(--mut);max-width:840px}
+.formula{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:26px 0;font-weight:750}
+.formula span{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;box-shadow:var(--shadow)}.formula b{color:var(--teal);font-size:20px}
+section{padding:42px 0 8px}h2{font-family:"Noto Serif SC",serif;font-size:clamp(26px,4vw,38px);line-height:1.25;margin:6px 0 10px}h3{font-size:19px;margin:0 0 8px}.sub{color:var(--mut);max-width:820px;margin:0 0 22px}
+.tag{display:inline-block;font:600 11px "IBM Plex Mono",monospace;padding:3px 8px;border-radius:999px;background:var(--tealbg);color:var(--teal);vertical-align:2px}.tag.a{background:var(--amberbg);color:var(--amber)}.tag.c{background:var(--coralbg);color:var(--coral)}.tag.v{background:var(--violetbg);color:var(--violet)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}.card p{color:var(--mut);margin:6px 0}.card .big{font-size:30px;font-weight:850;line-height:1.15}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700}.btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* funnel */
+.funnel{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}@media(max-width:760px){.funnel{grid-template-columns:1fr}}
+.frow{display:flex;align-items:center;gap:12px;margin:10px 0}.fbar{min-height:38px;padding-top:8px;padding-bottom:8px;border-radius:10px;background:linear-gradient(90deg,var(--teal),var(--violet));transition:width .4s;min-width:44px;display:flex;align-items:center;padding:0 12px;color:#fff;font-weight:800;font-size:13px;line-height:1.35}
+input[type=range]{width:100%;accent-color:var(--teal);height:40px}
+.callout{border-radius:18px;padding:20px;background:var(--amberbg);border:1px solid color-mix(in srgb,var(--amber) 35%,transparent)}.callout p{margin:6px 0}
+table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);font-size:14px}th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--panel2)}tr:last-child td{border-bottom:0}
+@media(max-width:700px){table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{border-bottom:2px solid var(--line);padding:10px 0}td{border:0;padding:5px 14px}td::before{content:attr(data-l)" ";font-weight:800;color:var(--teal)}}
+/* timeline */
+.tl{position:relative;margin-left:10px;padding-left:26px;border-left:3px solid var(--line)}.ev{position:relative;padding:0 0 22px}.ev::before{content:"";position:absolute;left:-35px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--panel);border:4px solid var(--teal)}.ev.hot::before{border-color:var(--coral)}.ev .d{font:600 12px "IBM Plex Mono",monospace;color:var(--teal)}.ev p{color:var(--mut);margin:3px 0;max-width:780px}
+/* arch */
+.arch{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}@media(max-width:820px){.arch{grid-template-columns:1fr}}
+.layer{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:8px}.node{border:1.5px solid var(--line);background:var(--panel);border-radius:13px;padding:12px;text-align:left;color:var(--ink)}.node small{display:block;color:var(--mut);line-height:1.4}.node.on{border-color:var(--teal);background:var(--tealbg)}.arrow{text-align:center;color:var(--mut);font-size:18px;line-height:1;margin:2px}
+.detail{position:sticky;top:70px}@media(max-width:820px){.detail{position:static}}
+blockquote{margin:0;font-family:"Noto Serif SC",serif;font-size:19px;line-height:1.55}.src{font-size:12.5px;color:var(--mut);margin-top:10px}
+.meter{height:10px;background:var(--panel2);border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;background:var(--teal);transition:width .35s}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 18px;margin:10px 0}summary{cursor:pointer;font-weight:750;padding:12px 0}details p{color:var(--mut)}
+.steps{display:flex;gap:6px;flex-wrap:wrap}.stepdot{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font-weight:800}.stepdot.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+ul{padding-left:20px;color:var(--mut)}li{margin:5px 0}li b{color:var(--ink)}
+.foot{color:var(--mut);font-size:13px;border-top:1px solid var(--line);margin-top:50px;padding-top:20px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.vs{grid-template-columns:1fr}}
+</style></head><body>
+<nav><div class="in"><a href="#what">是什么</a><a href="#types">类型</a><a href="#history">历史</a><a href="#arch">架构</a><a href="#day">一天</a><a href="#products">产品对比</a><a href="#problems">解决问题</a><a href="#features">功能矩阵</a><a href="#deep">组件深挖</a><a href="#quotes">原话与论文</a><a href="#debate">正反辩论</a><a href="#qa">教授问答</a></div></nav>
+<div class="wrap">
+<header class="hero">
+<div class="kicker">Deep Research · 2026-12-29 · 证据分级 [primary/vendor] [secondary] [unverified]</div>
+<h1>不用你开口，<br>它已经把事<em>做了一半</em>。</h1>
+<p class="lede"><b>Persistent Proactive Agent（持续主动智能体）</b>：Claude Duet、OpenAI dots、Meta Muse 在 2026 年秋冬相继落地——一个有名字、有自己的云电脑、连着你的邮箱日历、记得你的承诺、每天早上交简报、做事前先请示的长期智能体。这页把定义、类型、历史、架构、产品、证据与争议一次讲透。</p>
+<div class="formula"><span>长期身份 Identity</span><b>+</b><span>持久记忆 Memory</span><b>+</b><span>主动触发 Trigger</span><b>+</b><span>多步执行 Execution</span><b>+</b><span>审批门 Approval</span></div>
+<div class="grid">
+<div class="card"><div class="big">6 个名字</div><p>全部真实，但两个要纠正：Gemini Spark 已改名 <b>Tasks in Gemini</b>；Microsoft 是 Copilot 里的 <b>Autopilot</b>（原 Scout），不是 Windows Autopilot。MiniMax 的 Mavis 与 MaxClaw 是两个不同产品。</p></div>
+<div class="card"><div class="big">一个公式</div><p>2026 年 12 月品类已收敛：命名智能体 + 自有云电脑/浏览器 + 连接应用 + 持久记忆 + 晨间简报 + 后台检查 + 先起草 + 发送/付款/删除前审批 + 活动日志。</p></div>
+<div class="card"><div class="big">差异不在概念</div><p>而在分发、是否默认开启、价格/免费层、地理可用性、审批严格度与信任。稀缺资源不是信息，而是<b>校准过的打扰（calibrated interruption）</b>。</p></div>
+</div>
+</header>
+
+<section id="what"><div class="kicker">01 · Definition 定义</div><h2>什么叫「持续主动」？五条硬标准</h2>
+<p class="sub">精确定义（综合）：一个长寿命、有身份、绑定单一主体（人/团队/组织）的软件智能体——(a) 跨会话持久保存状态/记忆/目标；(b) 无需当下提示即可主动发起工作或联系（定时、事件或自主判断）；(c) 观察相连的信号流；(d) 用工具/浏览器/电脑多步规划执行；(e) 在权限策略下回来请示与接收反馈。</p>
+<div class="grid" id="criteria"></div>
+<h3 style="margin:28px 0 12px">和邻居们划清界限</h3>
+<table><thead><tr><th>类型</th><th>主动发起？</th><th>持久？</th><th>在真实世界行动？</th><th>例子</th></tr></thead><tbody>
+<tr><td data-l="类型"><b>Chatbot 聊天机器人</b></td><td data-l="主动">否</td><td data-l="持久">仅会话/记忆</td><td data-l="行动">否</td><td data-l="例子">ChatGPT 对话</td></tr>
+<tr><td data-l="类型"><b>Reactive Assistant 反应式助手</b></td><td data-l="主动">否</td><td data-l="持久">用户画像</td><td data-l="行动">单步</td><td data-l="例子">2026 年前的 Siri、Alexa 例程调用</td></tr>
+<tr><td data-l="类型"><b>Task Agent 任务智能体</b></td><td data-l="主动">否（受托任务）</td><td data-l="持久">任务时长</td><td data-l="行动">是，有边界</td><td data-l="例子">Deep Research、Operator、Devin 任务</td></tr>
+<tr><td data-l="类型"><b>Scheduled Automation 定时自动化</b></td><td data-l="主动">仅时钟</td><td data-l="持久">规则</td><td data-l="行动">确定性</td><td data-l="例子">IFTTT、cron、ChatGPT Scheduled Tasks</td></tr>
+<tr><td data-l="类型"><b>Persistent Proactive 持续主动</b></td><td data-l="主动"><b>是：定时+事件+判断</b></td><td data-l="持久"><b>目标、记忆、身份</b></td><td data-l="行动"><b>是，策略门控</b></td><td data-l="例子"><b>Duet、dots、Muse</b></td></tr>
+<tr><td data-l="类型"><b>Agent Swarm 智能体蜂群</b></td><td data-l="主动">内部</td><td data-l="持久">任务/团队</td><td data-l="行动">并行子智能体</td><td data-l="例子">Mavis Agent Teams；未来的「teams of dots」</td></tr>
+</tbody></table>
+<p class="src">概念源头：LangChain 的 Harrison Chase 于 2025-01-14 推广「ambient agents（环境智能体）」——「listen to an event stream and act on it accordingly」，含 notify / question / review 三种人在回路模式，明确不必完全自主。<span class="tag a">secondary</span> <a href="https://parallel.ai/learn/proactive-agent">parallel.ai</a></p>
+
+<h3 style="margin:30px 0 6px">检验你的框架：Maximum Input / Minimum Output（最大输入 / 最小输出）</h3>
+<p class="sub">方向完全正确，而且正是厂商话术——Duet「tells you what's urgent and what can wait」；Gemini agent「stays quiet unless something is worth the nudge」；dots 目标是把「time and attention back」还给你。但三处要修正，拖动滑杆看漏斗：</p>
+<div class="funnel"><div class="card">
+<div class="frow"><div class="fbar" id="f1" style="width:100%">信号 Signals · 邮件/日历/聊天/文件/网页</div></div>
+<div class="frow"><div class="fbar" id="f2" style="width:72%">过滤 Filter · 连接器是 opt-in 且不完整</div></div>
+<div class="frow"><div class="fbar" id="f3" style="width:46%">蒸馏 Distill · 简报 / 草稿 / 静默日志</div></div>
+<div class="frow"><div class="fbar" id="f4" style="width:24%">打扰 Interrupt · 只剩关键项</div></div>
+<label style="font-weight:700">主动程度 Proactivity <span id="fval">50</span></label>
+<input type="range" id="frange" min="0" max="100" value="50" aria-label="主动程度">
+<p id="fnote" style="color:var(--mut)"></p></div>
+<div>
+<div class="callout"><h3>三处修正</h3>
+<p><b>1. 输入从不是真 24/7 全上下文。</b>Duet「every few hours」检查一次 <span class="tag a">secondary</span>；dots 的主动研究是只读的 <span class="tag">primary</span>；连接器需逐个授权。</p>
+<p><b>2.「心智理论」今天只是用户模型</b>（目标、承诺、偏好、标准），由记忆+反馈推断，并非经验证的心理状态建模；显式信念/意图建模仍是概念性研究框架。</p>
+<p><b>3. 最小输出与审批负荷冲突。</b>晨间简报本身就是新文体，早期用户已报告通知混乱（见辩论节）。</p></div>
+<p class="src">🐱 Michi/Koko 版：Michi 老师盯着全屋信号（食盆、水碗、窗外鸟），但只在 Koko 真要打翻杯子时出声——其余时间安静记账。这就是校准过的打扰。</p>
+</div></div>
+</section>
+
+<section id="types"><div class="kicker">02 · Taxonomy 分类学</div><h2>八种类型，按「为谁、在哪、管多宽」分</h2>
+<div class="btns" id="typeBtns"></div><div class="grid" id="typeGrid"></div>
+</section>
+
+<section id="history"><div class="kicker">03 · History 历史</div><h2>从 Clippy 的讨厌，到 2026 的大爆发</h2>
+<p class="sub">三十年只解决一个问题：<b>什么时候该开口</b>。Clippy 证明了无校准的主动是灾难；Google Now 证明了卡片有用但撑不起行动；AutoGPT 证明了无门控的自主会烧钱打转；2026 年的答案是「主动 + 审批门 + 活动日志」。</p>
+<div class="btns"><button class="btn on" data-era="all">全部</button><button class="btn" data-era="pre">前史 1997–2022</button><button class="btn" data-era="loop">自主循环 2023–2025</button><button class="btn" data-era="boom">2026 大爆发</button></div>
+<div class="tl" id="tl"></div>
+</section>
+
+<section id="arch"><div class="kicker">04 · Architecture 架构设计</div><h2>参考架构：一条流水线，两个回路</h2>
+<p class="sub">点任意组件看它做什么、怎么选型、怎么坏掉。主流水线自上而下；反馈回路（批准/编辑/忽略→偏好与阈值）与自改进回路（技能/规则演化，必须门控+版本化）横切全程。</p>
+<div class="arch"><div id="archBox"></div>
+<div class="card detail" id="archDetail"></div></div>
+</section>
+
+<section id="day"><div class="kicker">05 · How It Works 工作方式</div><h2>跟 Michi 过一天 <span class="tag v">illustrative 示意 · 由已记录能力合成，非真实个案</span></h2>
+<p class="sub">Snow 的持续主动智能体（示意）：信号进来、草稿先行、关键处请示、其余静默。点步骤走一遍。</p>
+<div class="steps" id="stepBtns"></div>
+<div class="card" style="margin-top:14px" id="stepCard"></div>
+<h3 style="margin:26px 0 12px">已记录的真实例子（厂商演示/证言，非独立验证）</h3>
+<div class="grid">
+<div class="card"><span class="tag">primary · Duet</span><h3 style="margin-top:8px">会议撞上机场行程</h3><p>Duet 标出与机场行程冲突的会议，并起草你答应经理的更新。</p></div>
+<div class="card"><span class="tag">primary · dots</span><h3 style="margin-top:8px">被遗忘的发票</h3><p>早期测试者：dot 备好一张被遗忘的发票，批准后才发送。</p></div>
+<div class="card"><span class="tag">primary · Gemini</span><h3 style="margin-top:8px">隐藏费用与学校邮件</h3><p>信用卡账单里的隐藏收费被挑出；学校邮件被蒸馏成摘要。</p></div>
+<div class="card"><span class="tag">primary demo · Autopilot</span><h3 style="margin-top:8px">报销单与 PO 截止</h3><p>演示中自动填报销表、标记采购单截止日——演示，非独立实测。</p></div>
+<div class="card"><span class="tag a">secondary · Muse</span><h3 style="margin-top:8px">重复扣款等启动演示</h3><p>发布演示含重复扣款、训练/睡眠、许可证办理。</p></div>
+<div class="card"><span class="tag v">illustrative 示意</span><h3 style="margin-top:8px">创始人的流失信号</h3><p>智能体注意到流失信号邮件+日历空档+CRM 陈旧，起草挽回方案、约内部评审，只带着建议来敲门。由已记录能力合成。</p></div>
+</div></section>
+
+<section id="products"><div class="kicker">06 · Products 产品实况</div><h2>六家同台：点开看每一家</h2>
+<div class="btns" id="prodBtns"></div><div class="card" id="prodCard"></div>
+<h3 style="margin:28px 0 12px">横向对比表（2026 年 12 月）</h3>
+<table><thead><tr><th>维度</th><th>Duet</th><th>dots</th><th>Muse</th><th>Gemini Tasks/agent</th><th>Autopilot</th><th>Mavis/MaxClaw</th></tr></thead><tbody id="cmpBody"></tbody></table>
+<p class="src">价格/可用性为 2026-12-29 读取的厂商页与二手汇总，见各产品卡内标注；厂商能力宣称 ≠ 独立质量验证。</p>
+</section>
+
+<section id="problems"><div class="kicker">07 · Problems Solved 解决问题</div><h2>六个痛点，同一个解法结构</h2>
+<div class="grid" id="probGrid"></div>
+</section>
+
+<section id="features"><div class="kicker">08 · Features 功能矩阵</div><h2>谁有什么：● 已记录 ◐ 部分/路线图 ○ 未记录</h2>
+<table><thead><tr><th>功能</th><th>情况</th></tr></thead><tbody id="featBody"></tbody></table>
+</section>
+
+<section id="deep"><div class="kicker">09 · Components Deep Dive 组件深挖</div><h2>真正难的五件事</h2>
+<div class="grid2">
+<div class="card"><h3>记忆 Memory</h3><p>继承账号记忆（Duet/dots）冷启动快，但会导入陈旧上下文；自有笔记（dots）有「无形积累」风险——断开应用<b>不会</b>删除已获取的信息 <span class="tag">primary help</span>。设计要点：出处 provenance、TTL 过期、选择性遗忘、防记忆投毒。</p></div>
+<div class="card"><h3>触发 Triggers</h3><p>轮询 polling（Duet 每几小时）以延迟换成本；事件/MCP 触发（dots、Gemini）延迟低，但扩大注入面。触发器决定了「主动」是分钟级还是小时级。</p></div>
+<div class="card"><h3>权限阶梯 Permission Tiers</h3><ul>
+<li><b>只读主动</b>（dots 主动研究）— 最安全</li>
+<li><b>仅起草 draft-only</b> — 风险可控</li>
+<li><b>常设规则 standing rules</b>（Duet）</li>
+<li><b>永久允许 allow-always</b>（Muse/Gemini）— 方便但危险</li>
+<li><b>管理员策略</b>（Autopilot）— 治理最强</li>
+<li><b>硬禁令 hard bans</b>（Duet 禁证券交易/挪钱）— 最清晰</li></ul></div>
+<div class="card"><h3>安全与隐私 Safety</h3><p>提示注入是<b>结构性</b>的：智能体读不可信的邮件/网页、握有私密数据、还能行动——OpenClaw 的安全记录与 Muse 被报道的事件（据二手报道，Reuters 测试中读 Signal 消息、披露地址）都是例证。正确心智模型：<b>把它当有凭证的初级员工</b>——最小权限、独立身份、审计、可撤销。训练：dots 企业版默认不训练、个人版可控、主动笔记不直接用于训练 <span class="tag">primary</span>。</p></div>
+<div class="card"><h3>成本与延迟 Cost</h3><p>「永远在线」是计量的：Duet 后台工作消耗共享周限额，dots Plus 有未公布的每日上限，Autopilot 按 credits 计费。所以才有「每几小时检查一次」——主动性有电表。</p></div>
+<div class="card"><h3>评估：打扰的精确率/召回率</h3><p>Precision = 有用打扰/全部打扰；Recall = 抓到的需求/全部需求；再加审批负担、静默失败率、每个已解决承诺的成本。拖动阈值感受权衡 <span class="tag v">illustrative 示意模型</span>：</p>
+<label style="font-weight:700">打扰阈值 Interrupt threshold <span id="evalVal">50</span></label>
+<input type="range" id="evalRange" min="0" max="100" value="50" aria-label="打扰阈值">
+<p>精确率 Precision</p><div class="meter"><i id="mP"></i></div>
+<p>召回率 Recall</p><div class="meter"><i id="mR" style="background:var(--coral)"></i></div>
+<p id="evalNote" style="color:var(--mut)"></p></div>
+</div></section>
+
+<section id="quotes"><div class="kicker">10 · Quotes & Papers 原话与论文</div><h2>他们自己怎么说，研究怎么测</h2>
+<div class="grid2" id="quoteGrid"></div>
+<h3 style="margin:28px 0 12px">权威研究</h3>
+<div class="grid">
+<div class="card"><span class="tag">ICLR 2026</span><h3 style="margin-top:8px">PRISM</h3><p>成本敏感的选择性干预；在 PROACTIVEBENCH 上误报减少 <b>22.78%</b>、F1 提升 <b>20.14%</b>（vs 基线）。</p><p class="src"><a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/ba1293b663ddd4a29c6854e4d3bf766a-Paper-Conference.pdf">proceedings.iclr.cc</a></p></div>
+<div class="card"><span class="tag a">2026 preprint</span><h3 style="margin-top:8px">Coco / Deep Personalization</h3><p>观察者/执行者分离：F1 0.483 vs 0.186（vanilla），但误报率 0.047→0.249——<b>主动性收益伴随更多打扰</b>；合成人格，非真实用户。</p><p class="src"><a href="https://www.alphaxiv.org/abs/2611.13457">alphaxiv.org</a></p></div>
+<div class="card"><span class="tag a">2026</span><h3 style="margin-top:8px">EgoProactive</h3><p>打扰/沉默 macro-F1 最佳约 0.72；把「时机决策」与「话术生成」分离至关重要。</p><p class="src"><a href="https://ai.info/paper/ambient-egoproactive-2026-proactive-egocentric-assistance-with-visually-2609.07099">ai.info</a></p></div>
+</div></section>
+
+<section id="debate"><div class="kicker">11 · Debate & Evidence 正反与证据审计</div><h2>最强正方 vs 最强反方</h2>
+<div class="vs">
+<div class="card"><h3 style="color:var(--green)">正方 For</h3><ul><li>多数人请不起的人力覆盖与跟进 follow-through</li><li>异步杠杆：你睡觉它干活</li><li>一份简报替代在十个 app 间跳来跳去</li><li>先起草+审批让风险可管理</li><li>免费层（Muse/Gemini）证明分发成立</li></ul></div>
+<div class="card"><h3 style="color:var(--coral)">反方 Against</h3><ul><li>烦扰与审批疲劳——Duet 用户：「added more to the mess, to the chaos of notifications」<span class="tag a">secondary · 单一用户</span></li><li>信任/隐私：前所未有的收件箱+支付权限；Meta 不信任与 Muse 被报道事件</li><li>可靠性：所有厂商都警告会出错，<b>静默遗漏</b>是主导失败模式</li><li>成本：共享限额/每日上限/credits 封顶了真 24/7</li><li>平台封锁（Amazon 对 Muse，二手报道）与地理碎片化</li></ul></div>
+</div>
+<div class="callout" style="margin-top:14px"><h3>证据审计 Evidence Audit</h3>
+<p><b>强证据：</b>产品存在、价格/可用性、架构模式。<b>弱/无独立证据：</b>节省的时间、真实使用中的打扰精确率/召回率、留存、企业 ROI。多数例子是厂商演示/证言。Pulse 下线是罕见的负面证据；OpenClaw 安全记录是最强的真实世界风险证据。</p></div>
+<h3 style="margin:26px 0 12px">2027 展望（标注置信度）</h3>
+<div class="grid">
+<div class="card"><span class="tag">高置信 High</span><p>默认开启扩张；Duet/Gemini agent 登陆 EEA/英国；智能体团队；智能体身份/治理标准化。</p></div>
+<div class="card"><span class="tag a">中置信 Medium</span><p>免费层作为获客手段持续，付费=容量/速度；电话/语音成主渠道。</p></div>
+<div class="card"><span class="tag c">低置信 Low</span><p>真正的持续全上下文感知；经验证的心智理论用户模型；消费级智能体间谈判。</p></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>未能核实 Could Not Verify</h3><p>Autopilot 确切模型与每任务 credit 消耗；Muse 12 月各档确切模型与 Confidential VM GA 日期；Mavis 价格/主动节奏（一手来源）；Duet Opus 5.6/Sonnet 5.6 选择器（二手，12 月 21 日）；任何产品的独立使用/留存/质量指标；Muse 确切国家数（来源 30+ 至 51 不等）。</p></div>
+</section>
+
+<section id="qa"><div class="kicker">12 · Professor Q&A 教授问答</div><h2>答辩现场</h2><div id="qaBox"></div></section>
+
+<div class="foot">来源（2026-12-29 读取）：<a href="https://claude.com/resources/articles/claude-duet-waitlist-lifted">Anthropic Duet</a> · <a href="https://openai.com/index/introducing-dots/?country=US">OpenAI dots</a> · <a href="https://help.openai.com/en/articles/20001530-getting-started-with-your-dot">dots Help</a> · <a href="https://ai.meta.com/muse/">Meta Muse</a> · <a href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/">Gemini agent</a> · <a href="https://techcommunity.microsoft.com/blog/microsoftmechanicsblog/introducing-autopilot-your-personal-and-proactive-agent/4575030">Microsoft Autopilot</a> · <a href="https://agent.minimax.io/activity/max-claw">MaxClaw</a>。厂商能力宣称未经独立验证；价格与可用性以各厂商页面为准。</div>
+</div>
+<script>
+var $=function(s){return document.querySelector(s)},$$=function(s){return document.querySelectorAll(s)};
+/* criteria */
+var crit=[["a · 持久 Persistence","跨会话保存状态、记忆、目标——关掉 app 它还记得你答应过什么。"],["b · 主动 Initiation","定时、事件或自主判断触发，不等你开口。"],["c · 观察 Observation","持续看相连的信号流：邮件、日历、聊天、文件、网页。"],["d · 执行 Execution","多步规划，用工具/浏览器/云电脑真正把事推进。"],["e · 治理 Governance","权限策略下请示、被纠正、留活动日志——主动但有缰绳。"]];
+$("#criteria").innerHTML=crit.map(function(c){return '<div class="card"><h3>'+c[0]+'</h3><p>'+c[1]+'</p></div>'}).join("");
+/* funnel */
+function funnel(v){$("#fval").textContent=v;$("#f2").style.width=(55+v*.4)+"%";$("#f3").style.width=(25+v*.45)+"%";$("#f4").style.width=(8+v*.35)+"%";
+$("#fnote").textContent=v<30?"太安静：漏掉关键项——静默遗漏是主导失败模式。":v>75?"太吵：审批疲劳、通知混乱——Clippy 问题复活。":"校准区：简报蒸馏大部，紧急才敲门。这正是各厂商宣称的目标位。";}
+$("#frange").oninput=function(){funnel(+this.value)};funnel(50);
+/* types */
+var types=[
+["cloud","云端个人智能体 Cloud Personal","个人账号、跑腿/购物/打电话、免费或低价。","Muse、Gemini agent/Tasks、Grok Bot"],
+["work","云端工作智能体 Cloud Work","邮件/日历/文档、幕僚长式简报、团队界面。","Duet、dots（个人+Business）、Autopilot"],
+["ent","企业专家智能体 Enterprise Specialist","自有身份/凭证、管理员治理、审计。","OpenAI specialist dots、带 Entra 身份的 Autopilot、Gemini minis（Workspace，12 月，二手）"],
+["os","设备/OS 环境智能体 On-device Ambient","设备传感器/屏幕、私有云、OS 级动作。","Siri AI、Alexa+、Gemini Live/Android Halo"],
+["self","自托管/开源智能体 Self-hosted","用户控制网关、技能、消息渠道，安全负担更高。","OpenClaw、Hermes；托管版 MaxClaw"],
+["code","编程主动智能体 Coding","盯反馈/CI、开 PR。","dots/Codex、Duet→Claude Code、Devin 类"],
+["res","研究/监测智能体 Research/Monitoring","以读为主、摘要输出。","ChatGPT Pulse（2025–26）、Daily Brief、定时监测"],
+["team","多智能体团队 Multi-agent Team","领导/工人/验证者分解。","Mavis Agent Teams；承诺中的 teams of dots"]];
+var cats=[["all","全部"],["cloud","个人"],["work","工作"],["ent","企业"],["os","设备"],["self","自托管"],["code","编程"],["res","监测"],["team","团队"]];
+$("#typeBtns").innerHTML=cats.map(function(c,i){return '<button class="btn'+(i?"":" on")+'" data-c="'+c[0]+'">'+c[1]+'</button>'}).join("");
+function renderTypes(c){$("#typeGrid").innerHTML=types.filter(function(t){return c=="all"||t[0]==c}).map(function(t){return '<div class="card"><h3>'+t[1]+'</h3><p>'+t[2]+'</p><p><b>例：</b>'+t[3]+'</p></div>'}).join("")}
+renderTypes("all");
+$$("#typeBtns .btn").forEach(function(b){b.onclick=function(){$$("#typeBtns .btn").forEach(function(x){x.classList.remove("on")});b.classList.add("on");renderTypes(b.dataset.c)}});
+/* timeline */
+var evs=[
+["pre","1997","Clippy / Office Assistant","主动打扰的反模式鼻祖——无校准的主动等于讨厌。",0],
+["pre","2011-10-04 起","Siri；2012 Google Now","主动卡片（Gmail/日历/位置→航班/交通卡），后来退化为 Discover，约 2017 被取代；2014 Cortana、Alexa。",0],
+["pre","IFTTT / Alexa 例程时代","确定性触发","只有规则，没有判断。",0],
+["loop","2023-03-28–30","BabyAGI / AutoGPT","自主循环爆火，随即暴露打转、成本与可靠性失败。",0],
+["loop","2024-01","Rabbit R1（$199）；Humane AI Pin（$699+$24/月）","Pin 服务于 2025-02-28 在 HP $116M 资产交易后关闭；Limitless/Rewind 于 2025 年 12 月被 Meta 收购（二手）。",0],
+["loop","2025-01-14 / 2025-09-25","ChatGPT 定时任务；Pulse 预览","Pulse 于 2026-06-17 宣布下线、并入定时任务——关键证据：纯主动「发现」不如用户自定义任务。",1],
+["boom","2026-01 底","OpenClaw 爆火","2 月安全记录：CVE-2026-25253、恶意技能、心跳提示注入演示。",1],
+["boom","2026-02-04","Amazon Alexa+ 全美上线","OS/家居线的主动助手。",0],
+["boom","2026-05-19","Gemini Spark + Daily Brief（I/O）","Gemini 3.5 Flash、Antigravity。后来改名 Tasks。",0],
+["boom","2026-05-27","MiniMax Mavis","原 MiniMax Agent 改名，Agent Teams（Leader/Worker/Verifier）。",0],
+["boom","2026-06-02","Microsoft Scout","后改名 Autopilot。",0],
+["boom","2026-08-11","xAI Grok Bot beta","11 月 11 日 1.0。",0],
+["boom","2026-09-08","Meta Muse 美国上线","18+，免费层 + Power $20/月 + Maximum $100/月。",1],
+["boom","2026-09-14","Apple Siri AI beta","随 iOS 27。",0],
+["boom","2026-09-25","Copilot Autopilot 改名","Scout→Autopilot。",0],
+["boom","2026-09-29","OpenAI dots（DevDay）","基于 GPT-6 Astra；11 月 3 日加 GPT-6.1 Terra。",1],
+["boom","2026-10-21","Claude Duet 研究预览","候补制；10 月 Gemini Spark→Task。",1],
+["boom","2026-11-17","Autopilot Frontier 推出；Gemini Tasks 免费","Tasks 先六国免费，后扩大。",0],
+["boom","2026-12-10","Duet 正式开放","取消候补，Pro/Max/Ultra/Team，150+（帮助页 153）国家，不含 EEA/英国/瑞士；默认 Opus 5.5。",1],
+["boom","2026-12-14","dots 全局更新；新 Gemini agent","dots 扩至 Plus/Pro/全部 Business 含 EEA/英国/瑞士；Gemini agent 免费登陆美/加/澳/韩。",1]];
+function renderTl(e){$("#tl").innerHTML=evs.filter(function(x){return e=="all"||x[0]==e}).map(function(x){return '<div class="ev'+(x[4]?" hot":"")+'"><div class="d">'+x[1]+'</div><h3>'+x[2]+'</h3><p>'+x[3]+'</p></div>'}).join("")}
+renderTl("all");
+$$("[data-era]").forEach(function(b){b.onclick=function(){$$("[data-era]").forEach(function(x){x.classList.remove("on")});b.classList.add("on");renderTl(b.dataset.era)}});
+/* architecture */
+var arch=[
+[["信号 Signals","邮件/日历/聊天/文件/网页/传感器/事件","一切主动性的原料。失败：陈旧、重复、被投毒的输入，缺上下文。"],["接入 Connectors","OAuth/MCP/插件，轮询 vs webhook，去重","决定它能看见什么。失败：连接器不完整=盲区；轮询延迟 vs webhook 复杂度。"]],
+[["身份与权限 Identity","智能体身份、范围化令牌、代理凭证","用自己的身份而非冒充你。缓解：代理令牌（Muse Sentinel、dots/Duet 密码不暴露）。失败：过度授权、凭证泄漏。"],["记忆图谱 Memory Graph","情景/语义/承诺/偏好；出处、TTL、删除","长期记忆是护城河也是雷区。失败：错误/陈旧记忆、注入笔记投毒、无法选择性遗忘。"],["用户模型 User Model","目标、标准、可打扰性、心智理论假设（带置信度）","今天是推断的用户模型，非验证过的心智建模。失败：刻板印象、谄媚、紧急度判错。"]],
+[["触发 Trigger Bus","cron、心跳轮询、事件、自我提醒","主动性的心脏。失败：轮询成本/延迟（Duet 每几小时）。"],["规划 Planner","目标→任务、成本/风险估计、子智能体委派","失败：打转、目标漂移、静默遗漏。"]],
+[["执行 Execution","工具、浏览器、云 VM/电脑、代码、电话、支付","真正改变世界的一层。失败：浏览器脆弱、站点封锁、不可逆动作。"],["策略/审批 Policy","分类器/自动审查/Sentinel，允许/请示/拒绝，硬禁令","缰绳所在。失败：审批疲劳、分类器误放/误拦。"]],
+[["蒸馏/通知 Distillation","简报、摘要、紧急敲门、静默日志；时机","最小输出的实现层。失败：Clippy 问题、简报臃肿。"],["反馈学习 Feedback","批准/编辑/忽略→偏好与阈值更新","越用越懂你的回路。失败：从稀疏/有偏的批准里学错。"]],
+[["评估/可观测 Evals","轨迹、活动视图、精确率/召回率、成本","「本该打扰却没打扰」没有真值——最难测的一层。"],["自改进 Self-improvement","技能、提示/规则演化、验证者回路——门控、版本化","失败：漂移、技能供应链恶意软件（OpenClaw ClawHub）。"]]];
+var flat=[];arch.forEach(function(l){l.forEach(function(n){flat.push(n)})});
+$("#archBox").innerHTML=arch.map(function(l,li){return (li?'<div class="arrow">↓</div>':"")+'<div class="layer">'+l.map(function(n){return '<button class="node" data-n="'+n[0]+'"><b>'+n[0]+'</b><small>'+n[1]+'</small></button>'}).join("")+"</div>"}).join("");
+function showNode(name){var n=flat.filter(function(x){return x[0]==name})[0];$$(".node").forEach(function(x){x.classList.toggle("on",x.dataset.n==name)});
+$("#archDetail").innerHTML='<h3>'+n[0]+'</h3><p><b>构成：</b>'+n[1]+'</p><p>'+n[2]+'</p>'}
+$$(".node").forEach(function(b){b.onclick=function(){showNode(b.dataset.n)}});showNode("触发 Trigger Bus");
+/* day steps */
+var steps=[
+["07:30 晨间简报","Michi 汇总昨夜信号：Koko 的兽医复诊在周四、一条发票到期、一封需要回复的合作邮件。只给三件，其余进静默日志。对应：Duet/Gemini 的 morning brief。"],
+["09:00 事件触发","新邮件说会议改期，与下午行程冲突——Michi 标出冲突并起草改期回复，等你点头。对应已记录的 Duet 例子。"],
+["11:00 后台研究（只读）","Michi 主动研究你关注的主题，写进私人笔记，不打扰。对应 dots 的只读主动研究。"],
+["14:00 草稿先行","答应经理的更新已起草好，附上依据链接；发送前请示。对应 draft-first + approval。"],
+["17:00 硬禁令","涉及付款/挪钱的请求被拦下交还给你——有些事智能体永远不做。对应 Duet/dots 的 hard bans。"],
+["22:00 学习回路","你忽略了两条提醒、批准了一条——Michi 调低同类打扰阈值，活动日志可查。对应 feedback→threshold。"]];
+$("#stepBtns").innerHTML=steps.map(function(s,i){return '<button class="stepdot'+(i?"":" on")+'" data-i="'+i+'">'+(i+1)+'</button>'}).join("");
+function showStep(i){$$(".stepdot").forEach(function(x,j){x.classList.toggle("on",i==j)});$("#stepCard").innerHTML="<h3>"+steps[i][0]+"</h3><p>"+steps[i][1]+"</p>"}
+$$(".stepdot").forEach(function(b){b.onclick=function(){showStep(+b.dataset.i)}});showStep(0);
+/* products */
+var prods={
+"Duet":{t:"Anthropic Claude Duet",b:"独立 app（iOS/Android/Mac/web），自有云电脑/浏览器可观看/接管；继承 Claude 记忆/技能/连接器；2026 年 12 月宣称 15,000+ 连接器/插件（10 月上线时 6,000+，二手）；晨间简报+每几小时检查；常设规则；付款/删除前请示；硬禁证券交易/挪钱（二手/帮助）；分类器审查重要动作；与套餐共享限额，后台计入周限额而非 5 小时限额（二手）。Pro $20（年付 $17）、Max $100、Ultra $200、Team $25/席起（二手价格汇总）。2026-10-21 候补预览→12-10 正式开放，150+（153）国家，不含 EEA/英国/瑞士，Enterprise 私有 beta，默认 Opus 5.5。",s:'<span class="tag">primary/vendor</span> <a href="https://claude.com/resources/articles/claude-duet-waitlist-lifted">claude.com</a>'},
+"dots":{t:"OpenAI dots（小写；一个智能体=a dot）",b:"在 ChatGPT 内 + Slack/Teams、语音；一个个人 dot（团队为未来），可命名/头像；自有云电脑/浏览器，可选本地电脑（默认关）；上线 4,000+ 插件应用（12 月宣称 10,000+，二手）；主动研究只读、私人笔记；Custom Rules 允许/请示/阻止/交还；自动审查；改密码/挪钱交还；Activity View；自有邮箱地址 12 月推出中（帮助页）。Plus $20、Pro $100/$200/$500、Business Standard 年付 $20/月付 $25、Premium $100/$125（二手）；Plus 每日工作上限未公布、临时上调（primary help）；Enterprise 免费至 2027-01-13，01-14 起计费。2026-09-29 DevDay 上线（GPT-6 Astra），12-14 更新扩至 Plus/Pro/全部 Business 含 EEA/英国/瑞士，Enterprise 默认开启。",s:'<span class="tag">primary/vendor</span> <a href="https://openai.com/index/introducing-dots/?country=US">openai.com</a> · <a href="https://help.openai.com/en/articles/20001530-getting-started-with-your-dot">help.openai.com</a>'},
+"Muse":{t:"Meta Muse（与 Muse Spark/Wonder 模型不同）",b:"app/web/WhatsApp，眼镜将至，Muse Charm 设备 $299（二手/博客）；每用户 Secure VM + 容器外 Sentinel、代理凭证、审批允许一次/永久/拒绝（primary FAQ）；免费层（上线报道 100M tokens/周，二手），Power $20=500M tokens/周+10 通电话/天，Maximum $100=3B/周+20 通/天（primary 订阅页）；Muse Spark 家族，11 月 6 日起 Wonder 训练的专用模型（二手，各档确切模型未核实）；EU 12 月 7 日、印度 12 月 15 日等（二手，日期各源差 ±1 天）。2026-09-08 美国上线，18+。",s:'<span class="tag">primary/vendor</span> <a href="https://ai.meta.com/muse/">ai.meta.com/muse</a> · <a href="https://www.meta.com/help/subscriptions/1021145227643680/">订阅帮助</a>'},
+"Gemini":{t:"Google Gemini Spark → Tasks + 新 Gemini agent",b:"Workspace 原生（Gmail/Docs/Sheets/Calendar），MCP 第三方；专用 Cloud VM/Agent Compute Engine；周期任务/触发器、技能、子智能体路线图；花钱/发送前请示（primary，5 月）；Tasks 免费、最多 15 个并发（二手）；12 月 agent：单一对话线、晨间概览、安静提醒、Google Pay（美国）、给商家打电话、Password Manager 登录、Activity/接管（primary，12 月）；模型上线 Gemini 3.5 Flash→夏季 3.6/3.7 Flash（primary 博客）→12 月 Gemini 4 Hydrogen（二手）。Spark 2026-05-19 I/O 宣布，10–11 月改名 Task/Tasks，11-17 六国免费后扩大；新 agent 12-14 在美/加/澳/韩免费上线。",s:'<span class="tag">primary/vendor</span> <a href="https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/">blog.google（5 月）</a> · <a href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/">新 agent（12 月）</a>'},
+"Autopilot":{t:"Microsoft Autopilot（Copilot 内）",b:"Copilot app、Teams @提及、Outlook；自有 Entra/Agent 365 身份、租户边界、Work IQ、插件/技能、Remote Computer 浏览器、跨周的例程/目标；管理员控制访问/云端或托管会话/自动审批，按用量计费（primary）；Frontier 阶段，初期符合条件的美国客户（二手）；成本=M365 Copilot 许可（约 $18–30/用户/月视套餐）+ Agent 365 $15 或 E7 $99 + Copilot Credits $0.01/credit 按量 / $200 每 25k 包（二手）；所读一手页面未命名模型——未核实。血统：Scout 2026-06-02→09-25 改名 Autopilot→11-17 Ignite Frontier 推出。仅企业/工作。",s:'<span class="tag">primary/vendor</span> <a href="https://techcommunity.microsoft.com/blog/microsoftmechanicsblog/introducing-autopilot-your-personal-and-proactive-agent/4575030">techcommunity.microsoft.com</a>'},
+"Mavis/MaxClaw":{t:"MiniMax Mavis 与 MaxClaw（两个产品）",b:"Mavis=原 MiniMax Agent 改名（2026-05-27），桌面 Agent Teams，Team Engine 状态机，合并 Token/Agent 计划（二手）。MaxClaw=MiniMax 官方云托管 OpenClaw，一键部署、50GB 存储、Telegram/Discord/Slack、宣称 16,000+ 技能，页面价 $19/月，FAQ 称由 MiniMax M2.7 驱动（primary）。两者主动深度（晨间简报/打扰策略）一手来源未核实。",s:'<span class="tag">primary · MaxClaw</span> <a href="https://agent.minimax.io/activity/max-claw">agent.minimax.io</a> · <span class="tag a">secondary · Mavis</span> <a href="https://www.kdnuggets.com/does-minimax-agent-actually-make-work-easier">kdnuggets.com</a>'}};
+$("#prodBtns").innerHTML=Object.keys(prods).map(function(k,i){return '<button class="btn'+(i?"":" on")+'" data-k="'+k+'">'+k+'</button>'}).join("");
+function showProd(k){$$("#prodBtns .btn").forEach(function(x){x.classList.toggle("on",x.dataset.k==k)});var p=prods[k];$("#prodCard").innerHTML="<h3>"+p.t+"</h3><p>"+p.b+'</p><p class="src">'+p.s+"</p>"}
+$$("#prodBtns .btn").forEach(function(b){b.onclick=function(){showProd(b.dataset.k)}});showProd("Duet");
+var cmp=[["运行 Runs","云 VM+浏览器","云电脑","Secure VM","云 VM/Agent Compute","租户云","云（MaxClaw）"],
+["节奏 Cadence","简报+每几小时检查","主动研究+定时/事件","后台监测","定时/触发+简报","例程、频道监听","定时监测（MaxClaw 宣称）"],
+["记忆 Memory","继承 Claude 记忆","ChatGPT 记忆+自有笔记","VM 记忆/文件","Personal Intelligence/History","Work IQ+记忆","长期记忆宣称"],
+["审批 Approvals","发送/付款/删除请示；常设规则","Custom Rules+自动审查","允许一次/永久/拒绝","发送/预订/付款请示","管理员自动审批策略","未核实"],
+["渠道 Channels","自有 app/web","ChatGPT/Slack/Teams/语音/邮箱","App/WhatsApp/眼镜","Gemini app/Live","Copilot/Teams/Outlook","Telegram/Discord/Slack（MaxClaw）"],
+["最低价 Cheapest","$20 Pro","$20 Plus","免费","免费","许可+credits，约 $45+","$19 MaxClaw"],
+["地理（12 月）","无 EEA/英国/瑞士","全球含 EEA/英国/瑞士","美/EU/英国/印度+","Tasks 190 国，agent 4 国","Frontier/美国优先","未核实"]];
+$("#cmpBody").innerHTML=cmp.map(function(r){return "<tr>"+r.map(function(c,i){return '<td data-l="'+["维度","Duet","dots","Muse","Gemini","Autopilot","Mavis"][i]+'">'+(i?"":"<b>")+c+(i?"":"</b>")+"</td>"}).join("")+"</tr>"}).join("");
+/* problems */
+var probs=[["注意力过载 Attention Overload","简报/分诊：十个收件箱蒸馏成三件事。"],["上下文碎片化 Fragmentation","跨应用合成：邮件+日历+文档拼成完整图景。"],["跟进 Follow-through","承诺追踪：你答应过的事不再烂在聊天记录里。"],["监测 Monitoring","价格/发票/航班盯梢，有变化才出声。"],["协调 Coordination","会议准备、催办相关方、冲突预警。"],["研究 Research","过夜合成：你睡觉，它把资料读完写成笔记。"]];
+$("#probGrid").innerHTML=probs.map(function(p){return '<div class="card"><h3>'+p[0]+'</h3><p>'+p[1]+'</p></div>'}).join("");
+/* features */
+var feats=[["晨间简报","● Duet/Gemini；dots 工作日（二手）；◐ Muse/Autopilot"],["主动检查","● 四大厂商全有"],["自有云电脑","● 全部"],["浏览器接管","● Duet/dots/Gemini；◐ Muse"],["打电话","● Muse/Gemini/Grok；○ Duet"],["经审批购物","● Muse/dots/Gemini；◐ Duet"],["自有邮箱身份","● dots 推出中；◐ 其他"],["Slack/Teams","● dots/Autopilot"],["WhatsApp","● Muse"],["本地电脑","● dots 可选、Duet Mac 可选、Gemini Mac"],["子智能体","● Mavis；◐ Gemini/dots 未来"],["硬禁令","● Duet/dots"],["凭证不暴露","● Duet/dots/Muse/Gemini"],["活动日志","● 全部"],["免费层","● 仅 Muse/Gemini"]];
+$("#featBody").innerHTML=feats.map(function(f){return '<tr><td data-l="功能"><b>'+f[0]+'</b></td><td data-l="情况">'+f[1]+"</td></tr>"}).join("");
+/* eval */
+function evalSim(v){$("#evalVal").textContent=v;var p=Math.round(20+v*.75),r=Math.round(98-v*.8);$("#mP").style.width=p+"%";$("#mR").style.width=r+"%";
+$("#evalNote").textContent=v<30?"阈值太低：召回高但误报淹没你——Coco 论文的误报率 0.047→0.249 就是警告。":v>75?"阈值太高：很安静，但静默遗漏——本该提醒的没提醒，且无从察觉。":"平衡区：PRISM 式成本敏感干预追求的正是这条曲线上的最优点。";}
+$("#evalRange").oninput=function(){evalSim(+this.value)};evalSim(50);
+/* quotes */
+var quotes=[
+["“Dots are remarkably capable, always-on agents built to handle everything.”","OpenAI，2026-09-29","https://openai.com/index/introducing-dots/?country=US","primary"],
+["“The magic of dots is when they bring you work done the way you would do it, sometimes before you even think to ask.”","OpenAI，2026-09-29","https://openai.com/index/introducing-dots/?country=US","primary"],
+["“the closest thing I've had to a chief of staff who never clocks out.”","Curtis Salinas（Harvey），Anthropic 客户证言，2026-12-10","https://claude.com/resources/articles/claude-duet-waitlist-lifted","primary/vendor testimonial"],
+["“Your agent will work 24/7 on your behalf to improve your relationships, health, career, finances, home management, hobbies, and more.”","Mark Zuckerberg，2026-09-08（经二手报道）","https://techxplore.com/news/2026-09-meta-personal-ai-agent-muse.html","secondary"],
+["Gemini Spark 是 “your personal AI agent in Gemini app that helps you navigate your digital life, taking action on your behalf and under your direction.”","Sundar Pichai，I/O 2026-05-19","https://blog.google/intl/en-in/company-news/technology/sundar-pichai-io-2026/","primary"],
+["“Ambient agents listen to an event stream and act on it accordingly.”","Harrison Chase（LangChain），2025 年 1 月","https://parallel.ai/learn/proactive-agent","secondary"]];
+$("#quoteGrid").innerHTML=quotes.map(function(q){return '<div class="card"><blockquote>'+q[0]+'</blockquote><p class="src">'+q[1]+' <span class="tag'+(q[3]=="secondary"?" a":"")+'">'+q[3]+'</span><br><a href="'+q[2]+'">'+q[2].split("/")[2]+'</a></p></div>'}).join("");
+/* QA */
+var qa=[
+["它和 ChatGPT 定时任务到底差在哪？","定时任务是时钟+规则（确定性）；持续主动智能体有身份、记忆、目标，能被事件和自主判断触发，能多步执行并在策略下请示。Pulse 下线并入定时任务恰好说明：纯发现型主动不如用户定义任务——2026 年产品把两者合并了。"],
+["为什么不能真 24/7 全上下文？","三重封顶：连接器 opt-in 且不完整；轮询成本使 Duet 只能每几小时检查；后台工作计量（共享限额/每日上限/credits）。「永远在线」是营销词，工程现实是「周期性醒来+事件唤醒」。"],
+["心智理论是真的吗？","今天是用户模型（目标/承诺/偏好/标准的推断），不是经验证的心理状态建模。显式信念/意图建模仍是概念框架。把它当「带置信度的假设」而非读心术。"],
+["最危险的失败模式是什么？","静默遗漏（该提醒没提醒，你无从知道）与提示注入（读不可信内容+握私密数据+能行动的三合一）。对策：活动日志、最小权限、独立身份、硬禁令、审批门。"],
+["免费层能持续吗？","Muse/Gemini 免费是分发武器；中置信判断：免费层持续获客，付费卖容量/速度。但后台算力有电表，免费额度必然有上限。"],
+["下一步看什么？","高置信：默认开启、EEA/英国扩张、智能体团队、身份/治理标准化。低置信：真持续感知、验证过的心智模型、消费级智能体间谈判。"]];
+$("#qaBox").innerHTML=qa.map(function(x){return "<details><summary>"+x[0]+"</summary><p>"+x[1]+"</p></details>"}).join("");
+</script><footer style="max-width:880px;margin:48px auto;padding:24px;font-family:sans-serif;font-size:14px;line-height:1.7"><hr><p>Miko Atlas 知识之海 · <a href="../../research/">Miko 研究</a> · 常驻助手专题。本页为原创交互研究，引用为短摘并链接一手来源。</p></footer></body></html>

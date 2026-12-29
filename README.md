@@ -36,7 +36,7 @@ Miko Atlas 收录公开阅读笔记、原创研究、文章和互动作品。按
 <!-- MAP:START -->
 ## 总览图
 
-204 条记录，6 座岛，更新于 2026-12-29。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
+205 条记录，6 座岛，更新于 2026-12-29。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
 **一图** 是一图读懂长图，**页面** 是精读页面，**记录** 是条目数据。标题链接到原文。
 
 > [打开 Miko Atlas](https://michi-koko-ai.github.io/miko-atlas-public/) · 页面为公开版，源文件为本仓库中的对应文档。原始文章请查阅各条目的来源链接。
@@ -45,7 +45,7 @@ Miko Atlas 收录公开阅读笔记、原创研究、文章和互动作品。按
 flowchart LR
   ai["AI<br/>AI 星空岛 · 17 条"]
   inference["AI 推理<br/>推理齿轮工坊 · 14 条"]
-  agents["AI Agents<br/>智能体浮空岛 · 88 条"]
+  agents["AI Agents<br/>智能体浮空岛 · 89 条"]
   memory["记忆与上下文<br/>记忆书林 · 22 条"]
   eval["评测与安全<br/>评测灯塔 · 33 条"]
   hci["人机交互<br/>人机集市 · 30 条"]
@@ -105,10 +105,11 @@ flowchart LR
 - 10-20 [跟着 DeepInfer 看一次请求怎样被调度](https://github.com/deepseek-ai/DeepInfer) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-10-20-deepinfer/) · [源文件](content/pages/2026-10-20-deepinfer/index.html) · [记录](content/entries/2026/10/2026-10-20-deepinfer.json)
 
 <a id="agents-岛"></a>
-### AI Agents · 智能体浮空岛（88 条）
+### AI Agents · 智能体浮空岛（89 条）
 
 智能体的架构、主动性、工具和多智能体协作。
 
+- 12-29 [一直在线、主动开口的智能体，到底怎么造？](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-persistent-proactive-agents/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-persistent-proactive-agents/) · [源文件](content/pages/2026-12-29-persistent-proactive-agents/index.html) · [记录](content/entries/2026/12/2026-12-29-persistent-proactive-agents.json)
 - 12-29 [蜂群怎么组织，决定强模型能跑多远？](https://www.letta.com/blog/studying-swarm-architectures/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-letta-swarm-architectures/) · [源文件](content/pages/2026-12-29-letta-swarm-architectures/index.html) · [记录](content/entries/2026/12/2026-12-29-letta-swarm-architectures.json)
 - 12-29 [Claude 的「项目」到底是哪一个？四种 Project 一次讲清](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-claude-projects/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-claude-projects/) · [源文件](content/pages/2026-12-29-claude-projects/index.html) · [记录](content/entries/2026/12/2026-12-29-claude-projects.json)
 - 12-27 [2027 AI Agents · 一人创业机会图谱](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-27-solo-agents-2027/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-27-solo-agents-2027/) · [源文件](content/pages/2026-12-27-solo-agents-2027/index.html) · [记录](content/entries/2026/12/2026-12-27-solo-agents-2027.json)
