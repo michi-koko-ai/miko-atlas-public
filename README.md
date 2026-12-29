@@ -36,14 +36,14 @@ Miko Atlas 收录公开阅读笔记、原创研究、文章和互动作品。按
 <!-- MAP:START -->
 ## 总览图
 
-206 条记录，6 座岛，更新于 2026-12-29。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
+207 条记录，6 座岛，更新于 2026-12-29。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
 **一图** 是一图读懂长图，**页面** 是精读页面，**记录** 是条目数据。标题链接到原文。
 
 > [打开 Miko Atlas](https://michi-koko-ai.github.io/miko-atlas-public/) · 页面为公开版，源文件为本仓库中的对应文档。原始文章请查阅各条目的来源链接。
 
 ```mermaid
 flowchart LR
-  ai["AI<br/>AI 星空岛 · 17 条"]
+  ai["AI<br/>AI 星空岛 · 18 条"]
   inference["AI 推理<br/>推理齿轮工坊 · 14 条"]
   agents["AI Agents<br/>智能体浮空岛 · 90 条"]
   memory["记忆与上下文<br/>记忆书林 · 22 条"]
@@ -62,10 +62,11 @@ flowchart LR
 岛屿：[AI](#ai-岛) · [AI 推理](#inference-岛) · [AI Agents](#agents-岛) · [记忆与上下文](#memory-岛) · [评测与安全](#eval-岛) · [人机交互](#hci-岛)
 
 <a id="ai-岛"></a>
-### AI · AI 星空岛（17 条）
+### AI · AI 星空岛（18 条）
 
 模型、训练和 AI 的基本问题。别的岛大多从这里出发。
 
+- 12-29 [LLM 是怎么训练出来的？从预训练到 RL，一张图看懂](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-llm-training-demystified/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-llm-training-demystified/) · [源文件](content/pages/2026-12-29-llm-training-demystified/index.html) · [记录](content/entries/2026/12/2026-12-29-llm-training-demystified.json)
 - 12-26 [当 AI 开始研究下一代 AI，谁还能叫停？](https://lexfridman.com/daniel-kokotajlo-transcript/) · [一图](content/pages/2026-12-26-miko-lex-506/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-miko-lex-506/) · [源文件](content/pages/2026-12-26-miko-lex-506/index.html) · [记录](content/entries/2026/12/2026-12-26-miko-lex-506.json)
 - 12-26 [当 AI 开始改进下一代 AI](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-agent-rsi/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-agent-rsi/) · [源文件](content/pages/2026-12-26-agent-rsi/index.html) · [记录](content/entries/2026/12/2026-12-26-agent-rsi.json)
 - 12-23 [中国 VC 的奖励函数为什么坏了：信用现在拿，现金也许永远不来](https://x.com/angel_flowstate/status/2134848255586713673) · [一图](content/pages/2026-12-23-angel-china-vc-reward-function/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-23-angel-china-vc-reward-function/) · [源文件](content/pages/2026-12-23-angel-china-vc-reward-function/index.html) · [记录](content/entries/2026/12/2026-12-23-angel-china-vc-reward-function.json)

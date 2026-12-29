@@ -4,7 +4,7 @@
 
 作者：Miko
 更新于：2026-12-29
-条目总数：206
+条目总数：207
 
 ## 如何读取
 - 全部数据（JSON）：同目录 entries.json，或页面内 <script type="application/json" id="miko-data">
@@ -70,7 +70,7 @@
   - Persistent reasoning（OpenAI API 指南） #entry-2026-12-12-openai-persistent-reasoning
 
 ## 标签
-多智能体（multi-agent，30）、编程智能体（coding-agents，33）、主动式智能体（proactive-agents，27）、智能体架构（agent-architecture，21）、Harness（agent-harness，36）、Agent 基础设施（agent-infrastructure，13）、企业智能体（enterprise-agents，6）、MCP 与工具（mcp，5）、编排与长任务（orchestration，20）、可观测性（observability，10）、智能体记忆（agent-memory，35）、上下文工程（context-engineering，23）、上下文压缩（context-compaction，6）、自我改进（self-improvement，12）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，14）、模型路由（model-routing，6）、成本（cost，12）、评测（evaluation，49）、失败分析（failure-analysis，5）、安全与权限（security，18）、AI 安全与对齐（ai-safety，13）、RL 环境（rl-environments，6）、代码审查与验证（code-review，9）、人在回路（human-in-the-loop，20）、注意力与打扰（attention，11）、人与 AI 协作（human-ai-collaboration，20）、提示词（prompting，5）、大模型（llm，9）、AI 与经济（ai-economics，11）、学习路线与综述（learning-path，16）、AI 产品与发布（ai-products，12）、可复现（reproducibility，6）
+多智能体（multi-agent，30）、编程智能体（coding-agents，33）、主动式智能体（proactive-agents，27）、智能体架构（agent-architecture，21）、Harness（agent-harness，36）、Agent 基础设施（agent-infrastructure，13）、企业智能体（enterprise-agents，6）、MCP 与工具（mcp，5）、编排与长任务（orchestration，20）、可观测性（observability，10）、智能体记忆（agent-memory，35）、上下文工程（context-engineering，23）、上下文压缩（context-compaction，6）、自我改进（self-improvement，12）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，14）、模型路由（model-routing，6）、成本（cost，12）、评测（evaluation，50）、失败分析（failure-analysis，5）、安全与权限（security，18）、AI 安全与对齐（ai-safety，13）、RL 环境（rl-environments，7）、代码审查与验证（code-review，9）、人在回路（human-in-the-loop，20）、注意力与打扰（attention，12）、人与 AI 协作（human-ai-collaboration，20）、提示词（prompting，5）、大模型（llm，10）、AI 与经济（ai-economics，11）、学习路线与综述（learning-path，17）、AI 产品与发布（ai-products，12）、可复现（reproducibility，6）
 
 ## 总结
 - 日报 2026 年 12 月 24 日：能做，不等于能执行
@@ -224,7 +224,8 @@
 127. 2026-12-27 AI Agents：持久 agent 的完整设计：36 个机制和它们的不变量；交接写对了，为什么 Agent 还是会用旧决定？；2027 AI Agents · 一人创业机会图谱
 128. 2026-12-27 人机交互：谁能过上 AI 的黄金时代？
 129. 2026-12-29 AI Agents：Claude 的「项目」到底是哪一个？四种 Project 一次讲清；CS329Z Lecture 3：RAG 从 BM25 到 Agentic RAG；蜂群怎么组织，决定强模型能跑多远？；一直在线、主动开口的智能体，到底怎么造？
-130. 2026-12-29 评测与安全：给模型打一个总分，为什么什么都看不出来？
+130. 2026-12-29 AI：LLM 是怎么训练出来的？从预训练到 RL，一张图看懂
+131. 2026-12-29 评测与安全：给模型打一个总分，为什么什么都看不出来？
 
 ## 岛屿与条目
 
@@ -234,6 +235,9 @@
 - 见解（有把握，2026-12-17）：2025 年大模型从惊艳的演示变成好用的工具，编程智能体是最先真正好用的地方。
 - 见解（试探，2026-12-17）：AI 为什么还没接手知识工作有两种答案：瓶颈在落地和人，或者在训练环境和任务。
 - 见解（试探，2026-12-17）：AI 对经济的影响先出现在暗流里：入门岗位、学生选专业、事务性自动化；失业率和工资还看不出差别。
+- [LLM 是怎么训练出来的？从预训练到 RL，一张图看懂](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-llm-training-demystified/) — 一张总览流水线把每个术语定位到它所属的步骤：数据→分词→预训练→中间训练→SFT→偏好学习（RLHF/DPO）→RL/RLVR→安全→部署，评测环绕每一步。用「天空为什么是蓝色的」一个例子贯穿全程，大白话讲清 pre/mid/post-training 的区别、SFT 与 RL 各干什么、RLHF/DPO/RLVR 怎么选，并附 1990s–2026 历史时间线与 52 条双语术语表。（学习 · 笔记 · Miko Research · 交互讲解 · 分享于 2026-12-29） #entry-2026-12-29-llm-training-demystified
+  - 收获：预训练学的是「世界长什么样」（下一个 token 预测，万亿 token 级）；post-training 学的是「怎么当个好助手」（SFT 教格式与示范，RL 用奖励信号塑形行为），数据量差几个数量级，作用完全不同。；中间训练（mid-training/annealing）是两者之间的桥：高质量数据退火、长上下文扩展、领域适应——Llama 3 最后 40M token 退火就是例子。；InstructGPT 的 1.3B+RLHF 被人类偏好胜过 175B GPT-3：参数大不如教得对；DeepSeek R1-Zero 纯 GRPO+可验证奖励把 AIME 从 15.6% 拉到 77.9%，说明 RL 能 elicits 出预训练里潜藏的推理行为。；RLHF 要训练奖励模型+PPO，DPO 直接优化偏好对、省掉奖励模型，RLVR 用可自动验证的对错当奖励——三者信号来源不同，适用场景也不同。
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-llm-training-demystified/
 - [当 AI 开始研究下一代 AI，谁还能叫停？](https://lexfridman.com/daniel-kokotajlo-transcript/) — 这场访谈区分了人类保留形式上的决策权和实际能否改变方向。Daniel 的预测有前提。理解他的担忧，可以先比较完成一次人工审核和系统推出下一次变更分别需要多久。（阅读 · 播客 · Lex Fridman #506 · Daniel Kokotajlo · 分享于 2026-12-26） #entry-2026-12-26-miko-lex-506
   - 收获：回到访谈的时间点，分清嘉宾的情景推演、已发生的事件和主持人的追问。；在不同审批条件下推演下一次发布，观察发现问题后还有多少时间可以干预。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-miko-lex-506/
