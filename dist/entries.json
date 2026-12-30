@@ -6136,9 +6136,15 @@
    "insights": [
     "交接时的完整快照不能告诉下游之后发生了什么。",
     "内联 diff 在作者实验里减少了回查，但没有提高新值采纳率。",
-    "对外执行仍需自己做权限、版本校验和副作用控制。"
+    "对外执行仍需自己做权限、版本校验和副作用控制。",
+    "插件在读取时记下谁读了哪一版；来源一变，就在接手方下一步推理前把差异追加到请求末尾，交付前再核对一次版本",
+    "作者实验：54 次该送达的更正全部送达，十轮作答费用比来源自己发通知低 12%–58%（作者自测，3 个模型）"
    ],
-   "tags": [],
+   "tags": [
+    "context-engineering",
+    "multi-agent",
+    "agent-memory"
+   ],
    "keywords": [
     "Proactive Context Engineering",
     "context propagation",
@@ -7405,6 +7411,15 @@
     "evidence": [
      "2026-12-24-shijie-minimax-bunny",
      "2026-12-16-context-compaction"
+    ]
+   },
+   {
+    "date": "2026-12-30",
+    "text": "多 Agent 交接后的上下文会过期：交接时的快照不知道之后的更正，接手方也不会回头看。可行的做法是把读取记成带版本的读集，来源变化时只推差异、交付前再核对；作者实验里更正全部送达但采纳率没有因此提高，送达和采纳要分开看。",
+    "confidence": "试探",
+    "status": "新提出",
+    "evidence": [
+     "2026-12-27-proactive-context-engineering"
     ]
    }
   ],
@@ -10145,7 +10160,10 @@
    },
    "2026-12-27-proactive-context-engineering": {
     "channel": "reading",
-    "subjects": [],
+    "subjects": [
+     "memory",
+     "teams"
+    ],
     "label": "博客",
     "poster": "img/one-pager.svg"
    },
