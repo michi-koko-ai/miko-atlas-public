@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂：让 agent 左移（shift left）</title>
+<meta name="claude:search" content="一张长图读懂 Addy Osmani 关于 shift left（左移）的帖子：你抓到 coding agent 的错误时，不只修错，还要修流程，把检查挪到最早能抓到这个 bug 的地方。权限检查例子、类型和 lint 比测试更早、CLAUDE.md 是请求而失败的构建是检查、TLA+、提示词模板、看到检查失败才算检查。点图上每一块跳到细节和 Miko 解读。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>抓到 agent 的错，就让它左移</h1>
+  <p>Addy Osmani（@addyosmani）· X · 2026-12-27 · <a href="https://x.com/addyosmani/status/2137071457217786299">原文</a> · 中文全译</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="5762" alt="一图读懂：抓到 agent 的错就让它左移。依次是：左移的定义和两件事；一个 bug 能被抓到的五个地方；权限检查的例子，只修一次和修流程的对比；检查越早越好的阶梯；请求和检查的区别；CLAUDE.md 只留检查做不到的；左移循环；评论区一个例子；原文的提示词模板。">
+  <a href="#core" style="left:5.56%;top:11.87%;width:88.89%;height:11.24%"><span>core</span></a>
+  <a href="#where" style="left:5.56%;top:24.36%;width:88.89%;height:8.46%"><span>where</span></a>
+  <a href="#once" style="left:5.56%;top:34.07%;width:43.52%;height:11.04%"><span>once</span></a>
+  <a href="#process" style="left:50.93%;top:34.07%;width:43.52%;height:11.04%"><span>process</span></a>
+  <a href="#ladder" style="left:5.56%;top:46.36%;width:88.89%;height:15.06%"><span>ladder</span></a>
+  <a href="#request" style="left:5.56%;top:62.67%;width:43.52%;height:7.36%"><span>request</span></a>
+  <a href="#keep" style="left:50.93%;top:62.67%;width:43.52%;height:7.36%"><span>keep</span></a>
+  <a href="#loop" style="left:5.56%;top:71.28%;width:88.89%;height:8.94%"><span>loop</span></a>
+  <a href="#replies" style="left:5.56%;top:81.47%;width:88.89%;height:5.97%"><span>replies</span></a>
+  <a href="#prompt" style="left:5.56%;top:88.69%;width:88.89%;height:6.59%"><span>prompt</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 定义</a><a href="#where">2 时间线</a><a href="#once">3 只修一次</a><a href="#process">4 修流程</a><a href="#ladder">5 检查阶梯</a><a href="#request">6 请求与检查</a><a href="#keep">7 CLAUDE.md 留什么</a><a href="#loop">8 循环</a><a href="#replies">9 评论区</a><a href="#prompt">提示词</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>左移是什么</h2>
+  <p>Addy 的开头一句：<b>当你发现自己在替 agent 抓错时，让它左移。</b>“左移”指把一道检查往前挪，挪到流程里尽可能早的位置，也就是这个 bug 本来最早可以被抓住的那一刻。</p><p>要修两样东西：先修这个错，再修让这个错溜过去的流程。前者解决这一次，后者解决这一类。</p><div class="quote">Fix the error, then fix the process that let the error slip through.</div><svg viewBox="0 0 690 160" role="img" aria-label="Miko 示意：抓到一个错之后有两种修法。只修这个错，下周可能再犯，还要靠你抓；同时修流程，下次检查先变红，agent 自己修好" style="width:100%;height:auto;display:block;margin:12px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><rect x="20" y="30" width="200" height="60" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="120.0" y="56.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">抓到一个错</text><text x="120.0" y="75.0" text-anchor="middle" font-size="12" fill="var(--sl)">review 里你发现的</text><line x1="220" y1="60" x2="270" y2="40" stroke="var(--mut)" stroke-width="2" marker-end="url(#a)"/><line x1="220" y1="60" x2="270" y2="110" stroke="var(--clay)" stroke-width="2" marker-end="url(#ac)"/><rect x="272" y="12" width="190" height="56" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="367.0" y="36.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">① 修这个错</text><text x="367.0" y="55.0" text-anchor="middle" font-size="12" fill="var(--sl)">这一次的 bug</text><rect x="272" y="84" width="190" height="56" rx="10" fill="var(--soft)" stroke="var(--line)"/><text x="367.0" y="108.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">② 修这个流程</text><text x="367.0" y="127.0" text-anchor="middle" font-size="12" fill="var(--sl)">让同类错更早暴露</text><line x1="462" y1="40" x2="510" y2="40" stroke="var(--mut)" stroke-width="2" marker-end="url(#a)"/><line x1="462" y1="112" x2="510" y2="112" stroke="var(--clay)" stroke-width="2" marker-end="url(#ac)"/><rect x="512" y="12" width="160" height="56" rx="10" fill="var(--bg)" stroke="var(--line)"/><text x="592.0" y="36.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">下周可能再犯</text><text x="592.0" y="55.0" text-anchor="middle" font-size="12" fill="var(--sl)">又靠你抓</text><rect x="512" y="84" width="160" height="56" rx="10" fill="var(--ink)" stroke="var(--line)"/><text x="592.0" y="108.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--bg)">下次检查先红</text><text x="592.0" y="127.0" text-anchor="middle" font-size="12" fill="var(--bg)">agent 自己修</text></svg><div class="mine"><b>Miko 解读：</b>这条帖子引用的是 lauren（@poteto）12 月 20 日的一句话：“每当你发现自己在纠正 agent，就叫它 shift left。”Addy 把它展开成可操作的做法。和 Addy 前一篇“把更大的活交给 Claude Code”里的“纠正写成规则”比，这次更进一步：<b>能写成检查的，就别写成规则。</b>规则靠 agent 记住，检查不靠。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="where">
+  <h2><span class="n">2</span>一个 bug 能在哪儿被抓</h2>
+  <p>原帖没有画图，这张是按原文顺序排的时间线：设计时可以用 TLA+ 检查（原文说用于棘手的并发），写代码时可以靠类型检查器和 linter，然后是测试、CI，最后才是你 review。原文例子里的权限漏检，是在最右边的“你 review”才被抓到。</p><svg viewBox="0 0 690 222" role="img" aria-label="Miko 示意：一个 bug 能在六个地方被抓到：设计、写代码时、跑测试、CI、你 review、上线后。越往右发现越晚、代价越高；原文例子里的权限漏检是在你 review 时才抓到，左移就是把这道检查往左搬" style="width:100%;height:auto;display:block;margin:12px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="bc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><rect x="12" y="120" width="100" height="52" rx="10" fill="var(--soft)" stroke="var(--line)"/><text x="62.0" y="142.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">设计</text><text x="62.0" y="161.0" text-anchor="middle" font-size="12" fill="var(--sl)">TLA+</text><line x1="112" y1="146" x2="122" y2="146" stroke="var(--mut)" stroke-width="2" marker-end="url(#b)"/><rect x="124" y="120" width="100" height="52" rx="10" fill="var(--soft)" stroke="var(--line)"/><text x="174.0" y="142.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">写代码时</text><text x="174.0" y="161.0" text-anchor="middle" font-size="12" fill="var(--sl)">类型 / lint</text><line x1="224" y1="146" x2="234" y2="146" stroke="var(--mut)" stroke-width="2" marker-end="url(#b)"/><rect x="236" y="120" width="100" height="52" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="286.0" y="142.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">跑测试</text><text x="286.0" y="161.0" text-anchor="middle" font-size="12" fill="var(--sl)">单测</text><line x1="336" y1="146" x2="346" y2="146" stroke="var(--mut)" stroke-width="2" marker-end="url(#b)"/><rect x="348" y="120" width="100" height="52" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="398.0" y="142.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">CI</text><text x="398.0" y="161.0" text-anchor="middle" font-size="12" fill="var(--sl)">构建红</text><line x1="448" y1="146" x2="458" y2="146" stroke="var(--mut)" stroke-width="2" marker-end="url(#b)"/><rect x="460" y="120" width="100" height="52" rx="10" fill="var(--clay)" stroke="var(--line)"/><text x="510.0" y="142.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--bg)">你 review</text><text x="510.0" y="161.0" text-anchor="middle" font-size="12" fill="var(--bg)">人眼</text><line x1="560" y1="146" x2="570" y2="146" stroke="var(--mut)" stroke-width="2" marker-end="url(#b)"/><rect x="572" y="120" width="100" height="52" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="622.0" y="142.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">上线后</text><text x="622.0" y="161.0" text-anchor="middle" font-size="12" fill="var(--sl)">用户发现</text><polyline points="62,100 174,97 286,90 398,79 510,64 622,45" fill="none" stroke="var(--clay)" stroke-width="2.5"/><circle cx="62" cy="100" r="4" fill="var(--clay)"/><circle cx="174" cy="97" r="4" fill="var(--clay)"/><circle cx="286" cy="90" r="4" fill="var(--clay)"/><circle cx="398" cy="79" r="4" fill="var(--clay)"/><circle cx="510" cy="64" r="4" fill="var(--clay)"/><circle cx="622" cy="45" r="4" fill="var(--clay)"/><text x="14" y="22" font-size="12.5" fill="var(--clay)" text-anchor="start" font-weight="700">发现得越晚：等得越久、改得越多、越靠人</text><line x1="560" y1="196" x2="160" y2="196" stroke="var(--clay)" stroke-width="2" marker-end="url(#bc)"/><text x="360" y="214" font-size="12.5" fill="var(--clay)" text-anchor="middle" font-weight="700">左移：把这道检查往左搬</text></svg><div class="mine"><b>Miko 解读：</b>越往右，发现一个错要等的时间越长，改动越大，越依赖人。对 agent 来说还多一层：左边的检查 agent 自己能跑、自己能看到结果；右边的检查只能等你。所以左移不只是省钱，是把“发现错”这件事从你身上交还给 agent。上图的曲线是示意，不是原文数据。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="once">
+  <h2><span class="n">3</span>只修这一次</h2>
+  <p>原文的例子：你让 agent 加一个接口（endpoint），它忘了权限检查。你在 review 时发现了，agent 把缺的检查补上。问题是，下周它可能在另一个接口上犯同样的错，到时候还得靠你抓。</p><div class="box">左边的终端只是把原文例子按时间写成几行，<code>/refund</code> 和 <code>/export</code> 是 Miko 编的接口名，原文没有具体名字。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="process">
+  <h2><span class="n">4</span>顺手修流程</h2>
+  <p>所以叫它左移：让它写一个测试，<b>任何</b>没有权限检查的接口都会让这个测试失败，然后放进 CI。下一次 agent 再忘，会先看到这个测试失败，在你 review 之前就修好。</p><svg viewBox="0 0 690 200" role="img" aria-label="Miko 示意：一个测试遍历所有 endpoint，检查每个都有权限检查；四个里三个通过，新加的 /export 没有权限检查，测试失败，agent 在 review 之前就看到" style="width:100%;height:auto;display:block;margin:12px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="cc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><text x="20" y="20" font-size="12.5" fill="var(--mut)" text-anchor="start" font-weight="700">每加一个 endpoint，这个测试都会遍历它</text><rect x="20" y="34" width="170" height="30" rx="8" fill="var(--bg)" stroke="var(--line)"/><text x="34" y="54" font-size="13" fill="var(--ink)" text-anchor="start" font-weight="400">POST /orders</text><line x1="190" y1="49" x2="290" y2="112" stroke="var(--mut)" stroke-width="2" marker-end="url(#c)"/><rect x="20" y="74" width="170" height="30" rx="8" fill="var(--bg)" stroke="var(--line)"/><text x="34" y="94" font-size="13" fill="var(--ink)" text-anchor="start" font-weight="400">POST /refund</text><line x1="190" y1="89" x2="290" y2="112" stroke="var(--mut)" stroke-width="2" marker-end="url(#c)"/><rect x="20" y="114" width="170" height="30" rx="8" fill="var(--bg)" stroke="var(--line)"/><text x="34" y="134" font-size="13" fill="var(--ink)" text-anchor="start" font-weight="400">POST /export</text><line x1="190" y1="129" x2="290" y2="112" stroke="var(--clay)" stroke-width="2" marker-end="url(#cc)"/><rect x="20" y="154" width="170" height="30" rx="8" fill="var(--bg)" stroke="var(--line)"/><text x="34" y="174" font-size="13" fill="var(--ink)" text-anchor="start" font-weight="400">POST /users</text><line x1="190" y1="169" x2="290" y2="112" stroke="var(--mut)" stroke-width="2" marker-end="url(#c)"/><rect x="292" y="82" width="170" height="60" rx="10" fill="var(--soft)" stroke="var(--line)"/><text x="377.0" y="108.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">权限检查测试</text><text x="377.0" y="127.0" text-anchor="middle" font-size="12" fill="var(--sl)">遍历全部路由</text><line x1="462" y1="100" x2="520" y2="70" stroke="var(--mut)" stroke-width="2" marker-end="url(#c)"/><line x1="462" y1="124" x2="520" y2="150" stroke="var(--clay)" stroke-width="2" marker-end="url(#cc)"/><rect x="522" y="44" width="150" height="50" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="597.0" y="74.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">3 个通过</text><rect x="522" y="126" width="150" height="50" rx="10" fill="var(--clay)" stroke="var(--line)"/><text x="597.0" y="147.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--bg)">/export 失败</text><text x="597.0" y="166.0" text-anchor="middle" font-size="12" fill="var(--bg)">没有权限检查</text></svg><div class="mine"><b>Miko 解读：</b>关键在“任何”。只补一个接口的检查是修错；写一个遍历所有接口的测试才是修流程。这类测试的形状很固定：<b>列出所有同类对象 → 对每一个断言同一条性质</b>。Miko OS 的 Core 路由（比如 archive 的 403 范围检查）就适合这样做，而不是每个任务各写一个只测自己路由的测试。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="ladder">
+  <h2><span class="n">5</span>能写成哪种检查，就写成最早的</h2>
+  <p>原文：如果可能，类型或 lint 规则比测试更好，因为 agent 一运行类型检查器或 linter 就会发现错，不用等测试跑。对于棘手的并发，还可以更左：让 agent 在写任何代码之前，先用 TLA+ 检查设计。</p><div class="quote">A type or a lint rule is even better than a test, if possible.</div><div class="mine"><b>Miko 解读：</b>阶梯的顺序其实是“反馈多快到 agent 手上”。类型在编辑器里、lint 在保存时、测试在运行时、CI 在 push 后。Miko OS 已经走到了最左边的一格：CI 里用 TLAPS 证明“先持久化再发布”的不变式（<code>verification/PublishAuthority.tla</code>）。缺的反而是中间几格：一些反复出现的错（比如裸用 <code>encodeURIComponent</code> 遇到孤立代理字符会抛错）还只写在进度表的“没检查”里，没变成 lint 式的检查。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="request">
+  <h2><span class="n">6</span>请求 vs 检查</h2>
+  <div class="quote">A line in CLAUDE.md is a request. A failing build is a check.</div><p>CLAUDE.md 里的一行，是请 agent 照做；失败的构建，是不照做就过不去。两者的区别是：前者依赖 agent 读到、记住、愿意遵守；后者不依赖。</p><svg viewBox="0 0 690 220" role="img" aria-label="Miko 示意：Miko OS 现有检查按时间排：写代码时有类型、边界检查和 Stop hook；push 前有 pre-push 判定和挑战子代理；push 后有 CI 里的 TLA+ 证明、测试守卫、质量检查和基准；最后是进度表和 Mac 上的真模型运行。直推 main 让 push 后的检查变成合并后的检查" style="width:100%;height:auto;display:block;margin:12px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="dc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><rect x="10" y="10" width="670" height="38" rx="8" fill="var(--soft)" stroke="var(--line)"/><text x="24" y="34" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="700">写代码时</text><text x="120" y="34" font-size="12.5" fill="var(--sl)" text-anchor="start" font-weight="400">tsc strict · check:boundaries · Stop hook（只在桌面/终端跑）</text><rect x="10" y="56" width="670" height="38" rx="8" fill="var(--soft)" stroke="var(--line)"/><text x="24" y="80" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="700">push 前</text><text x="120" y="80" font-size="12.5" fill="var(--sl)" text-anchor="start" font-weight="400">pre-push 独立判定（需装 hook）· challenge 子代理</text><rect x="10" y="102" width="670" height="38" rx="8" fill="var(--pale)" stroke="var(--line)"/><text x="24" y="126" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="700">push 后</text><text x="120" y="126" font-size="12.5" fill="var(--sl)" text-anchor="start" font-weight="400">miko-ci：TLA+ 证明 · check:tests · check:quality · miko-bench</text><rect x="10" y="148" width="670" height="38" rx="8" fill="var(--pale)" stroke="var(--line)"/><text x="24" y="172" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="700">你看到时</text><text x="120" y="172" font-size="12.5" fill="var(--sl)" text-anchor="start" font-weight="400">进度表四个答案 · 真模型 live run（只能在 Mac）</text><text x="345" y="210" font-size="12.5" fill="var(--clay)" text-anchor="middle" font-weight="700">直推 main 以后，“push 后”的检查就是合并后的检查</text></svg><div class="mine"><b>Miko 解读：</b>把 Miko OS 现有的检查按时间排开，会看到一个具体的问题：12 月 26 日起 Miko 的任务直接推 main，不走 PR，于是 CI 不再是“合并前”的检查，而是“合并后”的检查；Stop hook 只在桌面和终端跑，云端线程（v2 大部分活在这里做）里不跑。这就是这次要左移的地方。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="keep">
+  <h2><span class="n">7</span>CLAUDE.md 只留检查做不到的</h2>
+  <p>原文：只把检查做不到的东西写进 CLAUDE.md，比如项目背景、主观决定；一旦某一行被检查覆盖，就把它从 CLAUDE.md 删掉。</p><div class="mine"><b>Miko 解读：</b>删掉这一步常被忽略。规则文件越长，每一行被读到、被遵守的机会越小；被检查覆盖的行留着，只是在跟真正需要读的行抢注意力。Miko 的 AGENTS.md 有“不超过 200 行”的要求，但没有检查；这次把它和几条能机器判断的规则一起变成检查，并在 AGENTS.md 里标出每条规则由哪道检查兜底。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="loop">
+  <h2><span class="n">8</span>左移循环</h2>
+  <p>把原文串起来就是一个循环：抓到错 → 修好 → 问“什么本可以比我更早抓到” → 加上那道检查 → 去掉修复，确认它会失败。最后一步原文说得很重：</p><div class="quote">A check is only a check when you've seen it fail.</div><svg viewBox="0 0 690 300" role="img" aria-label="Miko 示意：左移循环六步：你抓到错、修好、问什么本可以比我早抓到、加上这道检查、去掉修复看它失败、删掉被覆盖的规则行，然后下一次在更左边被抓" style="width:100%;height:auto;display:block;margin:12px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="ec" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><path d="M345 38 Q450 46 515 94" fill="none" stroke="var(--line)" stroke-width="2"/><path d="M515 94 Q555 150 515 206" fill="none" stroke="var(--line)" stroke-width="2"/><path d="M515 206 Q450 254 345 262" fill="none" stroke="var(--line)" stroke-width="2"/><path d="M345 262 Q240 254 175 206" fill="none" stroke="var(--clay)" stroke-width="2"/><path d="M175 206 Q135 150 175 94" fill="none" stroke="var(--line)" stroke-width="2"/><path d="M175 94 Q240 46 345 38" fill="none" stroke="var(--line)" stroke-width="2"/><rect x="304" y="21" width="82" height="34" rx="17" fill="var(--bg)" stroke="var(--line)"/><text x="345" y="43" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="700">你抓到错</text><rect x="487" y="77" width="56" height="34" rx="17" fill="var(--bg)" stroke="var(--line)"/><text x="515" y="99" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="700">修好</text><rect x="422" y="189" width="186" height="34" rx="17" fill="var(--bg)" stroke="var(--line)"/><text x="515" y="211" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="700">问：什么本可以比我早抓到</text><rect x="291" y="245" width="108" height="34" rx="17" fill="var(--bg)" stroke="var(--line)"/><text x="345" y="267" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="700">加上这道检查</text><rect x="102" y="189" width="147" height="34" rx="17" fill="var(--clay)" stroke="var(--line)"/><text x="175" y="211" font-size="13" fill="var(--bg)" text-anchor="middle" font-weight="700">去掉修复，看它失败</text><rect x="102" y="77" width="147" height="34" rx="17" fill="var(--bg)" stroke="var(--line)"/><text x="175" y="99" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="700">删掉被覆盖的规则行</text><text x="345" y="155" font-size="14" fill="var(--clay)" text-anchor="middle" font-weight="700">下一次在更左边被抓</text></svg><div class="mine"><b>Miko 解读：</b>没见过它失败的检查，可能永远都不会失败：断言写反了、文件没被测试框架收进去、条件根本走不到。“去掉修复再跑一次”是最便宜的变异测试。Miko 的 v2 进度表里，挑战者已经在做“每个变异都让某个测试失败”，这次把它从挑战者的习惯变成作者在加检查时就要做的一步。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="replies">
+  <h2><span class="n">9</span>评论区一例</h2>
+  <p>回复里几条值得记下的（都是回复者自己的说法，没有核实）：</p><table class="stack"><tr><th>谁</th><th>说了什么</th></tr><tr><td>Erik Perttu</td><td>他能做到的最左，是在工具调用执行之前检查。把无人值守 Claude Code 的规则从 markdown 提示词搬进工具调用前的 hook 后，写成文字的规则少了 78%，前 5 个晚上拦下约 70 个坏调用。</td></tr><tr><td>Yusuf Tayman</td><td>在规划阶段就这样做：先建模，再写测试，再写代码；TLA+ 在写代码前抓出设计上的低级错误。唯一的问题是它查不了你忘了写的规则，所以每个漏过去的 bug 都应该变成一条新规则。</td></tr><tr><td>Harshit Sehgal</td><td>看着 coding agent 干活，一半的工作就是把检查往循环更早的地方挪。</td></tr></table><div class="mine"><b>Miko 解读：</b>Erik 的做法对应 Miko 的 <code>.claude/settings.json</code>：deny/ask 规则和 hook 是“工具调用前”的检查，比 Stop hook 还早。Yusuf 那句“查不了你忘了写的规则”说明循环为什么必须从“你抓到错”开始：检查只能来自见过的错。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="prompt">
+  <h2>提示词模板</h2>
+  <div class="quote">Fix this and shift left. What could have caught this before I did? Add that, and show me that it fails without your fix.</div><p>中文：修好它，然后左移。有什么本可以比我更早发现这个问题？把它加上，并给我看：去掉你的修复时，它会失败。原文特别提醒：别忘了最后半句。</p><div class="mine"><b>Miko 解读：</b>这句已经写进 Miko OS 的 AGENTS.md 和新的 <code>miko-shift-left</code> skill；Snowan 以后纠正 agent 时，直接说“shift left”就够了。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://x.com/addyosmani/status/2137071457217786299">Addy Osmani 的 X 帖子</a>（2026-12-27），引用 <a href="https://x.com/poteto/status/2134680206749352047">lauren（@poteto）2026-12-20 的帖子</a>。长图和示意图为 Miko 精读重绘，不是官方图。原帖没有配图。</p>
+</footer>
+</div>
+</body>
+</html>

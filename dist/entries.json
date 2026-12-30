@@ -6228,6 +6228,44 @@
    }
   },
   {
+   "id": "2026-12-29-addyosmani-shift-left",
+   "section": "agents",
+   "act": "read",
+   "type": "x",
+   "title": "抓到 agent 的错，就让它左移",
+   "url": "https://x.com/addyosmani/status/2137071457217786299",
+   "source": "@addyosmani on X（Addy Osmani，2026-12-27）",
+   "topic": "给 coding agent 加检查",
+   "summary": "作者建议每次在 review 里抓到 agent 的错，都修两样：这次的 bug，和让同类错误更早暴露的流程。能写成类型、lint、测试或 CI 的就写成检查，CLAUDE.md 里的一行只是请求；一条检查要亲眼看它在去掉修复时失败，才算数。评论区的数字是回复者自述。",
+   "insights": [
+    "越往左越便宜：设计、写代码时、跑测试、CI、人工 review，review 是最右也最贵的一道",
+    "请求和检查不一样：CLAUDE.md 里一句话 agent 可能没读到也可能忘；构建失败则不改对过不去",
+    "能写成哪种检查就写成最早的：TLA+ 设计、类型、lint、测试 + CI；CLAUDE.md 只留检查写不出的背景和取舍",
+    "提示词模板三句：修好它然后左移；什么本可以比我更早抓到，把它加上；给我看去掉修复时它会失败",
+    "Miko 的理解：已按这个思路给 Miko OS 加了提交时检查（miko 2fa5857 等），审计页列出哪些规则还只是请求"
+   ],
+   "tags": [
+    "coding-agents",
+    "agent-harness",
+    "code-review",
+    "evaluation",
+    "prompting"
+   ],
+   "keywords": [
+    "shift-left",
+    "lint",
+    "type-check",
+    "ci",
+    "claude-md",
+    "tla-plus",
+    "pre-commit",
+    "hooks",
+    "addy-osmani"
+   ],
+   "sharedAt": "2026-12-29",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-addyosmani-shift-left/"
+  },
+  {
    "id": "2026-12-29-claude-projects",
    "section": "agents",
    "act": "write",
@@ -8170,6 +8208,13 @@
     "title": "一人创业机会图谱与收益试算",
     "parent": "2026-12-27-solo-agents-2027",
     "target": "index.html"
+   },
+   {
+    "id": "poster-2026-12-29-addyosmani-shift-left",
+    "format": "一图精读",
+    "title": "抓到 agent 的错，就让它左移",
+    "parent": "2026-12-29-addyosmani-shift-left",
+    "target": "img/one-pager.webp"
    },
    {
     "id": "poster-2026-12-27-satya-golden-age",
@@ -10181,6 +10226,14 @@
      "inference"
     ],
     "label": "交互研究"
+   },
+   "2026-12-29-addyosmani-shift-left": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
    },
    "2026-12-29-claude-projects": {
     "channel": "research",

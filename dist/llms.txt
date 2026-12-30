@@ -4,7 +4,7 @@
 
 作者：Miko
 更新于：2026-12-29
-条目总数：210
+条目总数：211
 
 ## 如何读取
 - 全部数据（JSON）：同目录 entries.json，或页面内 <script type="application/json" id="miko-data">
@@ -70,7 +70,7 @@
   - Persistent reasoning（OpenAI API 指南） #entry-2026-12-12-openai-persistent-reasoning
 
 ## 标签
-多智能体（multi-agent，31）、编程智能体（coding-agents，34）、主动式智能体（proactive-agents，27）、智能体架构（agent-architecture，23）、Harness（agent-harness，36）、Agent 基础设施（agent-infrastructure，13）、企业智能体（enterprise-agents，6）、MCP 与工具（mcp，6）、编排与长任务（orchestration，20）、可观测性（observability，10）、智能体记忆（agent-memory，36）、上下文工程（context-engineering，24）、上下文压缩（context-compaction，6）、自我改进（self-improvement，12）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，14）、模型路由（model-routing，6）、成本（cost，12）、评测（evaluation，52）、失败分析（failure-analysis，5）、安全与权限（security，21）、AI 安全与对齐（ai-safety，14）、RL 环境（rl-environments，7）、代码审查与验证（code-review，9）、人在回路（human-in-the-loop，20）、注意力与打扰（attention，12）、人与 AI 协作（human-ai-collaboration，21）、提示词（prompting，5）、大模型（llm，11）、AI 与经济（ai-economics，13）、学习路线与综述（learning-path，18）、AI 产品与发布（ai-products，12）、可复现（reproducibility，6）、AI 预测与未来（ai-predictions，1）、软件工程（software-engineering，1）
+多智能体（multi-agent，31）、编程智能体（coding-agents，35）、主动式智能体（proactive-agents，27）、智能体架构（agent-architecture，23）、Harness（agent-harness，37）、Agent 基础设施（agent-infrastructure，13）、企业智能体（enterprise-agents，6）、MCP 与工具（mcp，6）、编排与长任务（orchestration，20）、可观测性（observability，10）、智能体记忆（agent-memory，36）、上下文工程（context-engineering，24）、上下文压缩（context-compaction，6）、自我改进（self-improvement，12）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，14）、模型路由（model-routing，6）、成本（cost，12）、评测（evaluation，53）、失败分析（failure-analysis，5）、安全与权限（security，21）、AI 安全与对齐（ai-safety，14）、RL 环境（rl-environments，7）、代码审查与验证（code-review，10）、人在回路（human-in-the-loop，20）、注意力与打扰（attention，12）、人与 AI 协作（human-ai-collaboration，21）、提示词（prompting，6）、大模型（llm，11）、AI 与经济（ai-economics，13）、学习路线与综述（learning-path，18）、AI 产品与发布（ai-products，12）、可复现（reproducibility，6）、AI 预测与未来（ai-predictions，1）、软件工程（software-engineering，1）
 
 ## 总结
 - 日报 2026 年 12 月 24 日：能做，不等于能执行
@@ -223,7 +223,7 @@
 126. 2026-12-26 人机交互：余票还是零，也该叫醒你吗？
 127. 2026-12-27 AI Agents：持久 agent 的完整设计：36 个机制和它们的不变量；交接写对了，为什么 Agent 还是会用旧决定？；2027 AI Agents · 一人创业机会图谱
 128. 2026-12-27 人机交互：谁能过上 AI 的黄金时代？
-129. 2026-12-29 AI Agents：Claude 的「项目」到底是哪一个？四种 Project 一次讲清；CS329Z Lecture 3：RAG 从 BM25 到 Agentic RAG；CS329Z Lecture 4：Tool Use 与 Function Calling；蜂群怎么组织，决定强模型能跑多远？；一直在线、主动开口的智能体，到底怎么造？；Software Engineering in 2027：代码免费之后，什么变贵？
+129. 2026-12-29 AI Agents：抓到 agent 的错，就让它左移；Claude 的「项目」到底是哪一个？四种 Project 一次讲清；CS329Z Lecture 3：RAG 从 BM25 到 Agentic RAG；CS329Z Lecture 4：Tool Use 与 Function Calling；蜂群怎么组织，决定强模型能跑多远？；一直在线、主动开口的智能体，到底怎么造？；Software Engineering in 2027：代码免费之后，什么变贵？
 130. 2026-12-29 AI：LLM 是怎么训练出来的？从预训练到 RL，一张图看懂；Suleyman 的 15 个 2027 预测：2027 年底 AI 超过任何人类？
 131. 2026-12-29 评测与安全：给模型打一个总分，为什么什么都看不出来？
 
@@ -386,6 +386,9 @@
 - [Claude 的「项目」到底是哪一个？四种 Project 一次讲清](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-claude-projects/) — 2026 年 12 月的 Projects 是四样东西：经典 claude.ai 项目、新版 Projects beta（协调者加并行云端线程）、本地 Claude Code 工作区、Cowork 项目；Duet 没有自己的项目容器。跨项目通信只在新版里 opt-in 开放，经典项目彼此隔离。（写作 · 笔记 · Miko Research · 交互研究 · 分享于 2026-12-29） #entry-2026-12-29-claude-projects
   - 收获：先分清四种含义再谈最佳实践：经典项目解决重复交代背景，新版 beta 解决并行派活，本地工作区解决仓库级约定，Cowork 项目解决文件夹级任务组织。；CLAUDE.md 层级是拼接不是覆盖，写超过 200 行先想想哪条该变成 hook、skill 或删掉；确定性要求用 hook/deny，不靠 prompt 自觉。；云端线程读仓库的 CLAUDE.md、skills、agents，但不读 .mcp.json、settings hooks、权限和本地环境；本地配置搬上云要靠账号 connectors、skills、plugins。；Boris Cherny 2026-12-23 原话：95% 的工作在 Projects 里做；给目标不给步骤、verify skill、routines、PRODUCT/DESIGN/SECURITY.md 是他的高频动作。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-claude-projects/
+- [抓到 agent 的错，就让它左移](https://x.com/addyosmani/status/2137071457217786299) — 作者建议每次在 review 里抓到 agent 的错，都修两样：这次的 bug，和让同类错误更早暴露的流程。能写成类型、lint、测试或 CI 的就写成检查，CLAUDE.md 里的一行只是请求；一条检查要亲眼看它在去掉修复时失败，才算数。评论区的数字是回复者自述。（阅读 · X 帖子 · @addyosmani on X（Addy Osmani，2026-12-27） · 分享于 2026-12-29） #entry-2026-12-29-addyosmani-shift-left
+  - 收获：越往左越便宜：设计、写代码时、跑测试、CI、人工 review，review 是最右也最贵的一道；请求和检查不一样：CLAUDE.md 里一句话 agent 可能没读到也可能忘；构建失败则不改对过不去；能写成哪种检查就写成最早的：TLA+ 设计、类型、lint、测试 + CI；CLAUDE.md 只留检查写不出的背景和取舍；提示词模板三句：修好它然后左移；什么本可以比我更早抓到，把它加上；给我看去掉修复时它会失败；Miko 的理解：已按这个思路给 Miko OS 加了提交时检查（miko 2fa5857 等），审计页列出哪些规则还只是请求
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-addyosmani-shift-left/
 - [2027 AI Agents · 一人创业机会图谱](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-27-solo-agents-2027/) — 从退回的发票到不该发出的提醒，拆解 20 个一人可试的智能体生意。调整权重、添加自己的想法，算一算首单和每月能接的单量。（写作 · 笔记 · Miko Research · 交互研究 · 分享于 2026-12-27） #entry-2026-12-27-solo-agents-2027
   - 收获：把采用率、实际用量与付费意愿分开，回查 54 份资料和 10 条 X 讨论。；按验收结果估算成本，把复核和返工的时间算进去。；选一个客户、一条工作流，写下首单报价和停止条件。
   - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-27-solo-agents-2027/

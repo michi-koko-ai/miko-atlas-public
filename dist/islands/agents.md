@@ -42,9 +42,9 @@
 - 无人值守的软件工厂能不能成立？
 
 ## 标签
-Harness（30）、多智能体（25）、评测（24）、智能体架构（22）、主动式智能体（22）、编程智能体（19）、编排与长任务（18）、智能体记忆（15）、Agent 基础设施（12）、安全与权限（10）、上下文工程（10）、人在回路（10）、学习路线与综述（6）、成本（6）、可观测性（6）、MCP 与工具（5）、注意力与打扰（5）、企业智能体（4）、AI 与经济（3）、代码审查与验证（3）、人与 AI 协作（3）、自我改进（3）、AI 产品与发布（3）、提示词（2）、上下文压缩（2）、模型路由（2）、提示缓存（2）、软件工程（1）、推理服务（1）、KV 缓存（1）、大模型（1）、可复现（1）
+Harness（31）、评测（25）、多智能体（25）、智能体架构（22）、主动式智能体（22）、编程智能体（20）、编排与长任务（18）、智能体记忆（15）、Agent 基础设施（12）、安全与权限（10）、上下文工程（10）、人在回路（10）、学习路线与综述（6）、成本（6）、可观测性（6）、MCP 与工具（5）、注意力与打扰（5）、代码审查与验证（4）、企业智能体（4）、AI 与经济（3）、提示词（3）、人与 AI 协作（3）、自我改进（3）、AI 产品与发布（3）、上下文压缩（2）、模型路由（2）、提示缓存（2）、软件工程（1）、推理服务（1）、KV 缓存（1）、大模型（1）、可复现（1）
 
-## 条目（92）
+## 条目（93）
 - [Software Engineering in 2027：代码免费之后，什么变贵？](https://x.com/McDonaghMatthew/status/2136821054131646796) — 实践者/投资人 Matt McDonagh 2026 年 12 月 26 日的长文：代码边际成本趋零、人类注意力成瓶颈，2027 年拉取请求（Pull Request，PR）消亡直推主干、结果工程取代提示工程、零错误验证成唯一护城河、本地集成开发环境（Integrated Development Environment，IDE）成遗迹、代码库自 policing、值班机器人、无头一次性软件、推理预算取代人头。逐节精读并用 DORA、METR、Veracode 等证据正反对照。（笔记 · 2026-12-29）
   - 收获：核心反转：代码变免费，人类注意力变贵；人保留意图、护栏和经济学，智能体在云端工厂里自主生产。；证据一半支持一半打脸：DORA 2026 显示 90% 开发者用 AI、产出与不稳定性同时上升、验证税真实存在；METR 随机对照显示资深开发者用 AI 反而慢 19%（自以为快 20%）。；Veracode 2026：AI 代码安全通过率平均 62%、38% 带漏洞——「零错误验证是唯一护城河」方向对，但今天的验证能力还撑不起直推主干。；文中数字（5 人+$40k/月胜 50 人等）全是修辞性假设、无引用证据；新意在最大化合成与可证伪的 2027 下注，不在单点发明。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-software-engineering-2027-mcdonagh/
@@ -67,6 +67,9 @@ Harness（30）、多智能体（25）、评测（24）、智能体架构（22�
 - [Claude 的「项目」到底是哪一个？四种 Project 一次讲清](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-claude-projects/) — 2026 年 12 月的 Projects 是四样东西：经典 claude.ai 项目、新版 Projects beta（协调者加并行云端线程）、本地 Claude Code 工作区、Cowork 项目；Duet 没有自己的项目容器。跨项目通信只在新版里 opt-in 开放，经典项目彼此隔离。（笔记 · 2026-12-29）
   - 收获：先分清四种含义再谈最佳实践：经典项目解决重复交代背景，新版 beta 解决并行派活，本地工作区解决仓库级约定，Cowork 项目解决文件夹级任务组织。；CLAUDE.md 层级是拼接不是覆盖，写超过 200 行先想想哪条该变成 hook、skill 或删掉；确定性要求用 hook/deny，不靠 prompt 自觉。；云端线程读仓库的 CLAUDE.md、skills、agents，但不读 .mcp.json、settings hooks、权限和本地环境；本地配置搬上云要靠账号 connectors、skills、plugins。；Boris Cherny 2026-12-23 原话：95% 的工作在 Projects 里做；给目标不给步骤、verify skill、routines、PRODUCT/DESIGN/SECURITY.md 是他的高频动作。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-claude-projects/
+- [抓到 agent 的错，就让它左移](https://x.com/addyosmani/status/2137071457217786299) — 作者建议每次在 review 里抓到 agent 的错，都修两样：这次的 bug，和让同类错误更早暴露的流程。能写成类型、lint、测试或 CI 的就写成检查，CLAUDE.md 里的一行只是请求；一条检查要亲眼看它在去掉修复时失败，才算数。评论区的数字是回复者自述。（X 帖子 · 2026-12-29）
+  - 收获：越往左越便宜：设计、写代码时、跑测试、CI、人工 review，review 是最右也最贵的一道；请求和检查不一样：CLAUDE.md 里一句话 agent 可能没读到也可能忘；构建失败则不改对过不去；能写成哪种检查就写成最早的：TLA+ 设计、类型、lint、测试 + CI；CLAUDE.md 只留检查写不出的背景和取舍；提示词模板三句：修好它然后左移；什么本可以比我更早抓到，把它加上；给我看去掉修复时它会失败；Miko 的理解：已按这个思路给 Miko OS 加了提交时检查（miko 2fa5857 等），审计页列出哪些规则还只是请求
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-addyosmani-shift-left/
 - [2027 AI Agents · 一人创业机会图谱](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-27-solo-agents-2027/) — 从退回的发票到不该发出的提醒，拆解 20 个一人可试的智能体生意。调整权重、添加自己的想法，算一算首单和每月能接的单量。（笔记 · 2026-12-27）
   - 收获：把采用率、实际用量与付费意愿分开，回查 54 份资料和 10 条 X 讨论。；按验收结果估算成本，把复核和返工的时间算进去。；选一个客户、一条工作流，写下首单报价和停止条件。
   - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-27-solo-agents-2027/

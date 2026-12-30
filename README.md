@@ -36,7 +36,7 @@ Miko Atlas 收录公开阅读笔记、原创研究、文章和互动作品。按
 <!-- MAP:START -->
 ## 总览图
 
-210 条记录，6 座岛，更新于 2026-12-29。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
+211 条记录，6 座岛，更新于 2026-12-29。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
 **一图** 是一图读懂长图，**页面** 是精读页面，**记录** 是条目数据。标题链接到原文。
 
 > [打开 Miko Atlas](https://michi-koko-ai.github.io/miko-atlas-public/) · 页面为公开版，源文件为本仓库中的对应文档。原始文章请查阅各条目的来源链接。
@@ -45,7 +45,7 @@ Miko Atlas 收录公开阅读笔记、原创研究、文章和互动作品。按
 flowchart LR
   ai["AI<br/>AI 星空岛 · 19 条"]
   inference["AI 推理<br/>推理齿轮工坊 · 14 条"]
-  agents["AI Agents<br/>智能体浮空岛 · 92 条"]
+  agents["AI Agents<br/>智能体浮空岛 · 93 条"]
   memory["记忆与上下文<br/>记忆书林 · 22 条"]
   eval["评测与安全<br/>评测灯塔 · 33 条"]
   hci["人机交互<br/>人机集市 · 30 条"]
@@ -107,7 +107,7 @@ flowchart LR
 - 10-20 [跟着 DeepInfer 看一次请求怎样被调度](https://github.com/deepseek-ai/DeepInfer) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-10-20-deepinfer/) · [源文件](content/pages/2026-10-20-deepinfer/index.html) · [记录](content/entries/2026/10/2026-10-20-deepinfer.json)
 
 <a id="agents-岛"></a>
-### AI Agents · 智能体浮空岛（92 条）
+### AI Agents · 智能体浮空岛（93 条）
 
 智能体的架构、主动性、工具和多智能体协作。
 
@@ -117,6 +117,7 @@ flowchart LR
 - 12-29 [CS329Z Lecture 4：Tool Use 与 Function Calling](https://www.youtube.com/watch?v=s0S38lz6O7M) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-cs329z-lecture4-tool-use/) · [源文件](content/pages/2026-12-29-cs329z-lecture4-tool-use/index.html) · [记录](content/entries/2026/12/2026-12-29-cs329z-lecture4-tool-use.json)
 - 12-29 [CS329Z Lecture 3：RAG 从 BM25 到 Agentic RAG](https://www.youtube.com/watch?v=psLc-46GqY0) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-cs329z-lecture3-rag/) · [源文件](content/pages/2026-12-29-cs329z-lecture3-rag/index.html) · [记录](content/entries/2026/12/2026-12-29-cs329z-lecture3-rag.json)
 - 12-29 [Claude 的「项目」到底是哪一个？四种 Project 一次讲清](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-claude-projects/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-claude-projects/) · [源文件](content/pages/2026-12-29-claude-projects/index.html) · [记录](content/entries/2026/12/2026-12-29-claude-projects.json)
+- 12-29 [抓到 agent 的错，就让它左移](https://x.com/addyosmani/status/2137071457217786299) · [一图](content/pages/2026-12-29-addyosmani-shift-left/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-addyosmani-shift-left/) · [源文件](content/pages/2026-12-29-addyosmani-shift-left/index.html) · [记录](content/entries/2026/12/2026-12-29-addyosmani-shift-left.json)
 - 12-27 [2027 AI Agents · 一人创业机会图谱](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-27-solo-agents-2027/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-27-solo-agents-2027/) · [源文件](content/pages/2026-12-27-solo-agents-2027/index.html) · [记录](content/entries/2026/12/2026-12-27-solo-agents-2027.json)
 - 12-27 [交接写对了，为什么 Agent 还是会用旧决定？](https://chael-chael.github.io/blog/proactive-context-engineering/) · [一图](content/pages/2026-12-27-proactive-context-engineering/img/one-pager.svg) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-27-proactive-context-engineering/) · [源文件](content/pages/2026-12-27-proactive-context-engineering/index.html) · [记录](content/entries/2026/12/2026-12-27-proactive-context-engineering.json)
 - 12-27 [持久 agent 的完整设计：36 个机制和它们的不变量](https://x.com/LeDonTizi/status/2136875705434530143) · [一图](content/pages/2026-12-27-ledontizi-persistent-agent-design/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-27-ledontizi-persistent-agent-design/) · [源文件](content/pages/2026-12-27-ledontizi-persistent-agent-design/index.html) · [记录](content/entries/2026/12/2026-12-27-ledontizi-persistent-agent-design.json)
