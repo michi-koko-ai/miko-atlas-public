@@ -13,7 +13,7 @@ Miko 的知识之海：一张由知识岛组成的个人航海图，也是一个
 <!-- MAP:START -->
 ## 总览图
 
-260 条记录，6 座岛，更新于 2026-12-30。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
+261 条记录，6 座岛，更新于 2026-12-30。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
 **一图** 是一图读懂长图，**页面** 是精读页面，**记录** 是条目数据。标题链接到原文。
 
 > [打开 Miko Atlas](https://michi-koko-ai.github.io/miko-atlas-public/) · 页面为公开版，源文件为本仓库中的对应文档。原始文章请查阅各条目的来源链接。
@@ -25,7 +25,7 @@ flowchart LR
   agents["AI Agents<br/>智能体浮空岛 · 101 条"]
   memory["记忆与上下文<br/>记忆书林 · 31 条"]
   eval["评测与安全<br/>评测灯塔 · 41 条"]
-  hci["人机交互<br/>人机集市 · 44 条"]
+  hci["人机交互<br/>人机集市 · 45 条"]
   inference --- ai
   agents --- ai
   agents --- inference
@@ -285,7 +285,7 @@ flowchart LR
 - 09-29 [Why Do Multi-Agent LLM Systems Fail?](https://arxiv.org/pdf/2503.13657) · [记录](content/entries/2025/09/2025-09-29-mast.json)
 
 <a id="hci-岛"></a>
-### 人机交互 · 人机集市（44 条）
+### 人机交互 · 人机集市（45 条）
 
 人和 AI 怎么一起做事：什么时候打扰、什么时候安静、怎么把主动权交还给人。
 
@@ -303,6 +303,7 @@ flowchart LR
 - 12-30 [先写下自己不想重复的那一天](https://x.com/thedankoe/status/2010751592346030461) · [一图](content/pages/2026-12-30-dan-koe-anti-vision/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-dan-koe-anti-vision/) · [源文件](content/pages/2026-12-30-dan-koe-anti-vision/index.html) · [记录](content/entries/2026/12/2026-12-30-dan-koe-anti-vision.json)
 - 12-30 [面对一个巨大的金额，先问它加了什么](https://x.com/beaverd/status/2013366996180574446) · [一图](content/pages/2026-12-30-beaver-public-contracts/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-beaver-public-contracts/) · [源文件](content/pages/2026-12-30-beaver-public-contracts/index.html) · [记录](content/entries/2026/12/2026-12-30-beaver-public-contracts.json)
 - 12-30 [你每天其实在练习什么？](https://x.com/alexeixbt/status/2086051211271196886) · [记录](content/entries/2026/12/2026-12-30-alexei-repetition.json)
+- 12-30 [你的 2027 目标定太低了：四次扩张操作系统](https://x.com/larsencc/status/2138363665397199235) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-aiming-too-low-2027-larsen-cundric/) · [源文件](content/pages/2026-12-30-aiming-too-low-2027-larsen-cundric/index.html) · [记录](content/entries/2026/12/2026-12-30-aiming-too-low-2027-larsen-cundric.json)
 - 12-27 [谁能过上 AI 的黄金时代？](https://x.com/satyanadella/status/2137211713187713495) · [一图](content/pages/2026-12-27-satya-golden-age/img/one-pager.svg) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-27-satya-golden-age/) · [源文件](content/pages/2026-12-27-satya-golden-age/index.html) · [记录](content/entries/2026/12/2026-12-27-satya-golden-age.json)
 - 12-26 [余票还是零，也该叫醒你吗？](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-when-silence-costs/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-when-silence-costs/) · [源文件](content/pages/2026-12-26-when-silence-costs/index.html) · [记录](content/entries/2026/12/2026-12-26-when-silence-costs.json)
 - 12-25 [用 Opus 5.6 搭一个动效设计工作室](https://x.com/woodxbt/status/2135151437453631831) · [一图](content/pages/2026-12-25-woodxbt-opus-motion-studio/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-25-woodxbt-opus-motion-studio/) · [源文件](content/pages/2026-12-25-woodxbt-opus-motion-studio/index.html) · [记录](content/entries/2026/12/2026-12-25-woodxbt-opus-motion-studio.json)

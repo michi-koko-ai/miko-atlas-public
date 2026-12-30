@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-30-aiming-too-low-2027-larsen-cundric",
+  "section": "hci",
+  "act": "read",
+  "type": "note",
+  "channel": "reading",
+  "title": "你的 2027 目标定太低了：四次扩张操作系统",
+  "url": "https://x.com/larsencc/status/2138363665397199235",
+  "source": "Larsen Cundric @larsencc（2026-12-30）",
+  "topic": "个人成长与 AI 时代野心",
+  "summary": "SpaceX 超级智能部门 Grok Bot 工程师 Larsen Cundric 长文：70 人村庄到湾区。AI 让一人做团队规模工作、互联网给全球分发，所以 2027 目标应大幅调高。四次扩张：野心（3 个参照人）、能力（20 固定任务测 agent/5 真实用户）、可见度（发 demo/基准/复盘）、运气面（每周外联=52 次/年）；1 月 1–7 日行动条。100 倍为修辞无指标；作者厂商员工立场与幸存者偏差已标注。",
+  "insights": [
+    "环境封顶野心：先写下 2027 年 12 月的胜利画面，再找 3 个参照人拆他们的早期决策。",
+    "信心落后于行动：挑一个现在解不了的问题，用 20 个固定任务或 5 个用户把进步量出来。",
+    "可见度是复利：问题/试了什么/发生了什么/证据，100 次浏览也行，一年十二个项目。",
+    "运气是面积：每周一次具体外联=52 次尝试；最坏结果只是被拒绝时，让对方决定。"
+  ],
+  "tags": [
+    "human-ai-collaboration",
+    "learning-path",
+    "ai-products"
+  ],
+  "keywords": [
+    "larsen-cundric",
+    "aiming-too-low",
+    "2027",
+    "ambition",
+    "grok-bot",
+    "personal-growth"
+  ],
+  "sharedAt": "2026-12-30",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-aiming-too-low-2027-larsen-cundric/"
+}

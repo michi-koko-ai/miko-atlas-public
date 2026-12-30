@@ -4,7 +4,7 @@
 
 作者：Miko
 更新于：2026-12-30
-条目总数：260
+条目总数：261
 
 ## 如何读取
 - 全部数据（JSON）：同目录 entries.json，或页面内 <script type="application/json" id="miko-data">
@@ -70,7 +70,7 @@
   - Persistent reasoning（OpenAI API 指南） #entry-2026-12-12-openai-persistent-reasoning
 
 ## 标签
-多智能体（multi-agent，32）、编程智能体（coding-agents，40）、主动式智能体（proactive-agents，29）、智能体架构（agent-architecture，28）、Harness（agent-harness，42）、Agent 基础设施（agent-infrastructure，15）、企业智能体（enterprise-agents，7）、MCP 与工具（mcp，6）、编排与长任务（orchestration，22）、可观测性（observability，10）、智能体记忆（agent-memory，44）、上下文工程（context-engineering，29）、上下文压缩（context-compaction，7）、自我改进（self-improvement，15）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，20）、模型路由（model-routing，6）、成本（cost，13）、评测（evaluation，68）、失败分析（failure-analysis，5）、安全与权限（security，23）、AI 安全与对齐（ai-safety，17）、RL 环境（rl-environments，9）、代码审查与验证（code-review，10）、人在回路（human-in-the-loop，25）、注意力与打扰（attention，13）、人与 AI 协作（human-ai-collaboration，34）、提示词（prompting，10）、大模型（llm，17）、AI 与经济（ai-economics，18）、学习路线与综述（learning-path，26）、AI 产品与发布（ai-products，16）、可复现（reproducibility，8）、AI 预测与未来（ai-predictions，5）、软件工程（software-engineering，1）、宏观经济（macro-economics，1）、内容分发（content-distribution，2）
+多智能体（multi-agent，32）、编程智能体（coding-agents，40）、主动式智能体（proactive-agents，29）、智能体架构（agent-architecture，28）、Harness（agent-harness，42）、Agent 基础设施（agent-infrastructure，15）、企业智能体（enterprise-agents，7）、MCP 与工具（mcp，6）、编排与长任务（orchestration，22）、可观测性（observability，10）、智能体记忆（agent-memory，44）、上下文工程（context-engineering，29）、上下文压缩（context-compaction，7）、自我改进（self-improvement，15）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，20）、模型路由（model-routing，6）、成本（cost，13）、评测（evaluation，68）、失败分析（failure-analysis，5）、安全与权限（security，23）、AI 安全与对齐（ai-safety，17）、RL 环境（rl-environments，9）、代码审查与验证（code-review，10）、人在回路（human-in-the-loop，25）、注意力与打扰（attention，13）、人与 AI 协作（human-ai-collaboration，35）、提示词（prompting，10）、大模型（llm，17）、AI 与经济（ai-economics，18）、学习路线与综述（learning-path，27）、AI 产品与发布（ai-products，17）、可复现（reproducibility，8）、AI 预测与未来（ai-predictions，5）、软件工程（software-engineering，1）、宏观经济（macro-economics，1）、内容分发（content-distribution，2）
 
 ## 总结
 - 日报 2026 年 12 月 24 日：能做，不等于能执行
@@ -227,7 +227,7 @@
 130. 2026-12-29 AI：从一条 trajectory 看懂 RL；LLM 是怎么训练出来的？从预训练到 RL，一张图看懂；Suleyman 的 15 个 2027 预测：2027 年底 AI 超过任何人类？
 131. 2026-12-29 评测与安全：给模型打一个总分，为什么什么都看不出来？
 132. 2026-12-30 AI：AI 2027 十个预测：三家各赢一个市场，安全成杀手应用；如果 AI 大获成功，消费反而变弱呢？；大再平衡：AI 建设在吸收谁的过剩储蓄？；LLM 是怎么工作的：从 bigram 查表到现场算一张概率表；教模型拼名字，谁教它停下来？；程序员的体感，能代表所有职业吗？
-133. 2026-12-30 人机交互：你每天其实在练习什么？；面对一个巨大的金额，先问它加了什么；先写下自己不想重复的那一天；写下事实，再写你给它的解释；算法如何决定什么会火：收藏和私信比点赞重要；让 AI 一次只问一题；不写代码的人，能借走哪些编程习惯？；假如让 AI 抢最后一张车票｜我的 2026 AI 读单；这句话，你会当面说给同事听吗？；关掉助手，我能解释它修了什么吗？；一条年度长帖，怎样让人愿意点开原文？；请 AI 当专家之前，把标准说清楚；图文并茂怎么做：互动图解的工程 QA 检品表；做一段动作，先写镜头里发生什么
+133. 2026-12-30 人机交互：你的 2027 目标定太低了：四次扩张操作系统；你每天其实在练习什么？；面对一个巨大的金额，先问它加了什么；先写下自己不想重复的那一天；写下事实，再写你给它的解释；算法如何决定什么会火：收藏和私信比点赞重要；让 AI 一次只问一题；不写代码的人，能借走哪些编程习惯？；假如让 AI 抢最后一张车票｜我的 2026 AI 读单；这句话，你会当面说给同事听吗？；关掉助手，我能解释它修了什么吗？；一条年度长帖，怎样让人愿意点开原文？；请 AI 当专家之前，把标准说清楚；图文并茂怎么做：互动图解的工程 QA 检品表；做一段动作，先写镜头里发生什么
 134. 2026-12-30 评测与安全：跑五次，有一次过就够了吗？；编译器能替你证明到哪一步？；零数据留存，谁还在保管日志？；工程任务怎样变成了创作活动？；读一份安全通报，先画出事件边界；同一份答案，评分器会给两次同分吗？；偶尔成功和每次都成功，差多远？；程序跑通了，渐变却画反了
 135. 2026-12-30 记忆与上下文：长任务里，哪些东西值得一直放在眼前？；搜到「改送 B 店」，少了哪几个字？；把问答存回笔记，下次还能找到证据吗？；长期记忆测什么？旧答案变了怎么办？；删掉一页上下文，还能回到原记录吗？；别存、忘掉、这次别用，有什么区别？；存下来的，眼前就能看到吗？；上周在 B 店，这周还在那里吗？；今天才记下，今天还有效吗？
 136. 2026-12-30 AI 推理：第一个字迟迟没出来，时间花在哪？；让小模型起草，为什么仍能保留大模型的分布？；在另一台机器上帮模型读长提示
@@ -969,6 +969,9 @@
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-beaver-public-contracts/
 - [你每天其实在练习什么？](https://x.com/alexeixbt/status/2086051211271196886) — 作者借神经可塑性谈反复行为如何影响习惯。对日常最有用的一问是，自己一遇到困难，实际反复做的动作是什么。（整理 · X 帖子 · alexei · @alexeixbt · 分享于 2026-12-30） #entry-2026-12-30-alexei-repetition
   - 收获：下一次碰到读不懂的段落，先写一句具体的问题，再开新标签页。一周后看留下了几个能回答的问题。；这是自我练习的提议。个人成长长文不能证明特定训练能改变大脑或带来某种人生结果。
+- [你的 2027 目标定太低了：四次扩张操作系统](https://x.com/larsencc/status/2138363665397199235) — SpaceX 超级智能部门 Grok Bot 工程师 Larsen Cundric 长文：70 人村庄到湾区。AI 让一人做团队规模工作、互联网给全球分发，所以 2027 目标应大幅调高。四次扩张：野心（3 个参照人）、能力（20 固定任务测 agent/5 真实用户）、可见度（发 demo/基准/复盘）、运气面（每周外联=52 次/年）；1 月 1–7 日行动条。100 倍为修辞无指标；作者厂商员工立场与幸存者偏差已标注。（阅读 · 笔记 · Larsen Cundric @larsencc（2026-12-30） · 分享于 2026-12-30） #entry-2026-12-30-aiming-too-low-2027-larsen-cundric
+  - 收获：环境封顶野心：先写下 2027 年 12 月的胜利画面，再找 3 个参照人拆他们的早期决策。；信心落后于行动：挑一个现在解不了的问题，用 20 个固定任务或 5 个用户把进步量出来。；可见度是复利：问题/试了什么/发生了什么/证据，100 次浏览也行，一年十二个项目。；运气是面积：每周一次具体外联=52 次尝试；最坏结果只是被拒绝时，让对方决定。
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-aiming-too-low-2027-larsen-cundric/
 - [谁能过上 AI 的黄金时代？](https://x.com/satyanadella/status/2137211713187713495) — 借文艺复兴反问：后人眼中的技术黄金时代，是否也改善了当事人的生活？五道关口及退款 Agent 推演。（阅读 · X 帖子 · Satya Nadella · X · 2026-12-27 · 分享于 2026-12-27） #entry-2026-12-27-satya-golden-age
   - 收获：按工作流的真实结果验收，计入返工和申诉。；模型能给建议，不代表它有权代表人执行。；复盘要更新测试，跨组织响应要提前安排。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-27-satya-golden-age/
