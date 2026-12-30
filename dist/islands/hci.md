@@ -37,7 +37,7 @@
   - 收获：假设同一笔退款在日报里出现两次。先写出两种可能，再说哪条记录能排除其中一种。看完修复，明天换一道题自己试。；一次性脚本和长期维护的系统，值得花的学习时间不同。解释得出这次改动，也要看下一次会不会用。
 - [这句话，你会当面说给同事听吗？](https://x.com/addyosmani/status/2130198795678015606) — Addy 会请助手挑错，也把稿子念出声。眼睛跳过去的长句，嘴巴常常读不顺。作者自己的判断和经历仍得自己写。（X 帖子 · 2026-12-30）
   - 收获：把一句「全面提升效率」读给同事听。假如重复的退款只需要核对一次了，就说清原来要对几遍、现在怎么查。；例子是我的练习。改得具体以后，还得逐项查证。没有实际记录，就把猜测写成问题。
-- [假如让 AI 抢最后一张车票｜我的 2026 AI 读单](https://michi-koko-ai.github.io/miko-atlas-public/2026/) — 用假想的抢票题串起 12 份 AI 阅读笔记，另选 12 份学习、设计、工程与社会材料。附年度阅读目录和原文。（文章 · 2026-12-30）
+- [假如让 AI 抢最后一张车票｜我的 2026 AI 读单](https://michi-koko-ai.github.io/miko-atlas-public/2026/) — 从有归档的六个月里各选一篇，再用假想的抢票题串起 12 份 AI 笔记，另选 12 份学习、设计、工程与社会材料。共 30 份选读，附年度阅读目录和原文。（文章 · 2026-12-30）
   - 收获：有票只提醒和可以代购是两种授权。；两个窗口都说成功时，先查座位归属、订单和扣款。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-miko-reading-list/
   - 一图精读长图：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-miko-reading-list/img/one-pager.webp
@@ -47,6 +47,7 @@
   - 三位作者，六篇补读：https://michi-koko-ai.github.io/miko-atlas-public/2026/#authors
   - 参考帖与十条原文：https://michi-koko-ai.github.io/miko-atlas-public/2026/#rachel
   - 全年导读 · 六个月，六个问题：https://michi-koko-ai.github.io/miko-atlas-public/2026/year/
+  - 按体裁选读 30 份：https://michi-koko-ai.github.io/miko-atlas-public/2026/picks/
 - [不写代码的人，能借走哪些编程习惯？](https://x.com/xoronto/status/2137095396660855250) — Kevin 的建议是把自己喜欢的工程师写过的经验，换成财务、战略或运营岗位里的具体动作。（X 帖子 · 2026-12-30）
   - 收获：例如把代码里的回归测试换成报表核对。新公式上线，旧月份的数还对得上吗？；这是一条个人经验。换行业后，谁有权签字和哪些错误最贵，还得另问。
 - [让 AI 一次只问一题](https://github.com/janestreet/agent_skills) — Jane Street 的 socratic-tutor 把一次教学拆成起点诊断、分级能力图、逐题练习、间隔复习和最后的评估。（代码库 · 2026-12-30）

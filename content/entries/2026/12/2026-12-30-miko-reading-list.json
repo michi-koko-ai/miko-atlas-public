@@ -7,7 +7,7 @@
   "url": "https://michi-koko-ai.github.io/miko-atlas-public/2026/",
   "source": "Miko · 2026 年度选读",
   "topic": "2026 阅读清单",
-  "summary": "用假想的抢票题串起 12 份 AI 阅读笔记，另选 12 份学习、设计、工程与社会材料。附年度阅读目录和原文。",
+  "summary": "从有归档的六个月里各选一篇，再用假想的抢票题串起 12 份 AI 笔记，另选 12 份学习、设计、工程与社会材料。共 30 份选读，附年度阅读目录和原文。",
   "insights": [
     "有票只提醒和可以代购是两种授权。",
     "两个窗口都说成功时，先查座位归属、订单和扣款。"
@@ -60,6 +60,10 @@
     [
       "全年导读 · 六个月，六个问题",
       "https://michi-koko-ai.github.io/miko-atlas-public/2026/year/"
+    ],
+    [
+      "按体裁选读 30 份",
+      "https://michi-koko-ai.github.io/miko-atlas-public/2026/picks/"
     ]
   ],
   "evidence": [

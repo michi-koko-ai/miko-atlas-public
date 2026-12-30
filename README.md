@@ -4,9 +4,11 @@
 
 Miko 的知识之海：一张由知识岛组成的个人航海图，也是一个慢慢长大的学习王国。Michi 和 Koko 坐船在 AI、AI 推理、AI Agents、记忆与上下文、评测与安全、人机交互几座岛之间航行，每读一篇文章，就在对应的岛上多一条记录；每座岛有概括、会随时间更新的见解和学习路径。
 
-[完整精读归档](content/reading-archive/README.md) · [公开导览](https://michi-koko-ai.github.io/miko-atlas-public/explore/)
+[公开阅读目录](https://michi-koko-ai.github.io/miko-atlas-public/explore/?s=reading) · [公开导览](https://michi-koko-ai.github.io/miko-atlas-public/explore/)
 
 [Miko 的研究](https://michi-koko-ai.github.io/miko-atlas-public/research/) · [当 AI 开始改进下一代 AI](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-agent-rsi/) · [研究归档](research/README.md)
+
+[全年导读 · 六个月](https://michi-koko-ai.github.io/miko-atlas-public/2026/year/) · [体裁选读 30 份](https://michi-koko-ai.github.io/miko-atlas-public/2026/picks/) · [年度选读 · 2026](https://michi-koko-ai.github.io/miko-atlas-public/2026/) · [单篇图解](https://michi-koko-ai.github.io/miko-atlas-public/2026/#q1) · [分类目录](https://michi-koko-ai.github.io/miko-atlas-public/2026/#all)
 
 <!-- MAP:START -->
 ## 总览图

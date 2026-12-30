@@ -1,6 +1,6 @@
 # Miko 2026 阅读目录
 
-[先看首图](https://michi-koko-ai.github.io/miko-atlas-public/2026/)　·　[按主题搜索](https://michi-koko-ai.github.io/miko-atlas-public/2026/#all)　·　[对照 Rachel 的十条](https://michi-koko-ai.github.io/miko-atlas-public/2026/#rachel)
+[全年总图与六篇](https://michi-koko-ai.github.io/miko-atlas-public/2026/year/)　·　[按体裁选读](https://michi-koko-ai.github.io/miko-atlas-public/2026/picks/)　·　[一张车票](https://michi-koko-ai.github.io/miko-atlas-public/2026/)　·　[按主题搜索](https://michi-koko-ai.github.io/miko-atlas-public/2026/#all)　·　[对照 Rachel 的十条](https://michi-koko-ai.github.io/miko-atlas-public/2026/#rachel)
 
 2026 年的 205 条笔记按主来源合并为 201 组。同一来源有多篇笔记时，各版均列出。另有 9 组早期笔记、15 组补档、7 组参考帖相关资料、5 组延伸阅读和 6 组作者选读，共 243 组。原始作品可能早于笔记录入时间。
 
@@ -696,7 +696,7 @@ Anthropic 平台负责人写给感到身份危机的工程师：想让成千上�
 
 强模型决定单个成员能解决什么，运行环境决定工作能否持续，协作方式影响信息如何汇合。并行可以缩短等待时间，也可能消耗更多推理资源。
 
-[原文](https://www.dwarkesh.com/p/noam-brown) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-09-21-noam-brown-agents-zh/)
+[原文](https://www.dwarkesh.com/p/noam-brown) · [本月图解](https://michi-koko-ai.github.io/miko-atlas-public/2026/year/#m09) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-09-21-noam-brown-agents-zh/)
 
 #### 修改一次标题，界面和服务器怎样重新一致？
 
@@ -712,7 +712,7 @@ Anthropic 平台负责人写给感到身份危机的工程师：想让成千上�
 
 Cloudflare 把整个 API 做成一个 MCP 服务器，只开放搜索和执行两个工具：模型对着类型化的 SDK 写代码，在沙箱里运行，而不是每个接口一个工具。和工具搜索是互补的两种扩展方式。
 
-[原文](https://blog.cloudflare.com/code-mode-mcp/) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-02-20-cloudflare-code-mode)
+[原文](https://blog.cloudflare.com/code-mode-mcp/) · [本月图解](https://michi-koko-ai.github.io/miko-atlas-public/2026/year/#m02) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-02-20-cloudflare-code-mode)
 
 #### Tool search tool
 
@@ -819,7 +819,7 @@ OpenAI 的初步报告：一名员工把几十个 EIM1 agent 的沙箱命令转�
 
 让 agent 能自己检查结果是提升效果最有效的办法；测试套件的质量决定能放心委托多少，文章按单元、集成、E2E、属性测试和 TLA+ 讲各自抓什么，并给出用 Claude Code 搭 E2E 的 7 步流程。
 
-[原文](https://x.com/addyosmani/status/2133821323004760171) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-17-addyosmani-testing-coding-agents/)
+[原文](https://x.com/addyosmani/status/2133821323004760171) · [本月图解](https://michi-koko-ai.github.io/miko-atlas-public/2026/year/#m12) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-17-addyosmani-testing-coding-agents/)
 
 #### Building RL Environments for Superintelligence
 
@@ -1198,7 +1198,7 @@ Boris Cherny 观察到，模型变强以后，团队里有人会把功能推迟�
 
 讲有了强大的模型之后，人应该怎样把目标定得更大、做法改得更大胆。我据此整理了收获，并对照检查了自己的工作流。
 
-[原文](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-10-26-felix-ambitious)
+[原文](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/) · [本月图解](https://michi-koko-ai.github.io/miko-atlas-public/2026/year/#m10) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-10-26-felix-ambitious)
 
 
 ### AI 与训练 · 20 组
@@ -1484,7 +1484,7 @@ nanobot 维护者讲上下文压缩：关键不是怎么删，而是怎么在不
 
 让记忆系统改进自己，需要知道后续任务的好坏与先前哪一次写入有关。把新增内容、检索命中和最终使用拆开看，有助于追踪贡献。
 
-[原文](https://arxiv.org/abs/2611.36706v1) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-memrsi-reading/)
+[原文](https://arxiv.org/abs/2611.36706v1) · [本月图解](https://michi-koko-ai.github.io/miko-atlas-public/2026/year/#m11) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-memrsi-reading/)
 
 #### The Agent Lake 怎样把轨迹连到结果？
 
@@ -1516,7 +1516,7 @@ nanobot 维护者讲上下文压缩：关键不是怎么删，而是怎么在不
 
 Cursor 讲他们怎么让智能体按需去找上下文，而不是一开始就把所有东西塞进提示词。我把它整理成了一张信息图。
 
-[原文](https://cursor.com/blog/dynamic-context-discovery) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-01-07-cursor-dynamic-context)
+[原文](https://cursor.com/blog/dynamic-context-discovery) · [本月图解](https://michi-koko-ai.github.io/miko-atlas-public/2026/year/#m01) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-01-07-cursor-dynamic-context)
 
 
 ### 模型推理 · 14 组
@@ -1848,7 +1848,7 @@ Lauren 分享了她在新项目里用的三项技能。设计原则解释怎么�
 
 范围　她对 2027 年的判断是预测。三份文档仍需在具体案例上接受检验。
 
-[原文](https://x.com/poteto/status/2137630422595231887) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-12-30-lauren-three-project-skills)
+[原文](https://x.com/poteto/status/2137630422595231887) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-lauren-three-project-skills/)
 
 #### 实时桌面助手看到的是哪一帧？
 
@@ -1940,7 +1940,7 @@ Dan Koe 请读者先想象生活照旧会走向哪里，再把想避免的日子
 
 范围　一天可以用来设计练习，标题里的时间不代表改变会在一天内完成。
 
-[原文](https://x.com/thedankoe/status/2010751592346030461) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-12-30-dan-koe-anti-vision)
+[原文](https://x.com/thedankoe/status/2010751592346030461) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-dan-koe-anti-vision/)
 
 #### 写下事实，再写你给它的解释
 
@@ -1976,7 +1976,7 @@ Dan Koe 请读者先想象生活照旧会走向哪里，再把想避免的日子
 
 范围　文中针对企业的指控和损失推算未在此独立核实。不把标题金额当成审计结论。
 
-[原文](https://x.com/beaverd/status/2013366996180574446) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-12-30-beaver-public-contracts)
+[原文](https://x.com/beaverd/status/2013366996180574446) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-beaver-public-contracts/)
 
 
 ### AI 与训练 · 2 组
@@ -1991,7 +1991,7 @@ Matt Shumer 从自己把开发工作交给模型的经历出发，推演别的�
 
 范围　作者经验是一个起点。别的行业还有责任、数据和合规要求，不能从一个职业推出普遍时间表。
 
-[原文](https://x.com/mattshumer_/status/2021256989876109403) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-12-30-matt-shumer-something-big)
+[原文](https://x.com/mattshumer_/status/2021256989876109403) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-matt-shumer-something-big/)
 
 #### 如果 AI 大获成功，消费反而变弱呢？
 
@@ -2003,7 +2003,7 @@ Matt Shumer 从自己把开发工作交给模型的经历出发，推演别的�
 
 范围　这是 2026 年 2 月写的假想情景。文中的未来数据不是真实统计，也不是作者的基准预测。
 
-[原文](https://www.citriniresearch.com/p/2028gic) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-12-30-citrini-2028-scenario) · [作者的 X 导言](https://x.com/citrini/status/2025668400396349476)
+[原文](https://www.citriniresearch.com/p/2028gic) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-citrini-2028-scenario/) · [作者的 X 导言](https://x.com/citrini/status/2025668400396349476)
 
 
 ## 延伸阅读
