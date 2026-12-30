@@ -188,5 +188,16 @@
       "2026-12-22-123dghas-resident-agent",
       "2026-12-24-miko-proactive-architecture-v2"
     ]
+  },
+  {
+    "date": "2026-12-30",
+    "text": "多 agent 的收益更多取决于协调方式而不是 agent 数量：让 worker 能直接交换发现（共享频道）通常比中心经理转述更有效，代价是更贵；用代码编排最省但依赖编排者写对。Letta 的对比和 Harness/Loop/Graph 的分层是同一个问题的两面，目前样本少，且比较对象含作者自家实现。",
+    "confidence": "试探",
+    "status": "被加强",
+    "evidence": [
+      "2026-12-29-letta-swarm-architectures",
+      "2026-12-29-thedelost-harness-loops-graphs",
+      "2026-12-22-anthropic-multi-agent-research"
+    ]
   }
 ]

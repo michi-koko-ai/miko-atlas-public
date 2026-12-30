@@ -24,6 +24,7 @@
 - [试探 · 2026-12-26] 多 agent 分几层不是关键，交接方式才是：Claude Code 的 agent teams 是两层常驻加一层临时、不能嵌套；Google 180 种配置的实验里，可并行的任务多 agent 明显更好，顺序依赖的反而更差；DeepSeek 的多层工单树只往上传产物指针。所以按项目分层可以，但原话要由代码直达每一层，往上只传指针和结构化状态，小事不走多层。（依据：Miko 主动管家架构 v2：从 Bunny 和一百篇阅读里重新设计、面向人类注意力的 Harness 工程：拆解 MiniMax Bunny 的核心机制、Anthropic 怎么搭多智能体研究系统：一个主 agent 拆题，一群子 agent 并行搜、Why Your Multi-Agent System Loses to a Single Agent?）
 - [有把握 · 2026-12-26] 给 coding agent 交大活，关键从写好步骤转到准备好验证：让它自己能启动和测试应用、用测试钩子决定完没完、用另一个不带上下文的 agent 反驳结论，人只看最难撤销的改动和没核实的部分。Addy 三篇（测试、Opus 5.6 提示、交大活）是同一条线，数字都是作者的演示。（依据：怎么把更大的活交给 Claude Code、Testing for coding agents、用好 Opus 5.6：给完整问题，别给步骤）
 - [有把握 · 2026-12-27] 常驻 agent 的地基是持久执行：输入先落盘、启动即恢复、幂等的收件箱和发件箱、用 kill -9 加变异检验证明测试有效。Le Don 的 36 条清单和 Bunny、123dghas 是同一条线；新增的两点是检测交给代码、模型只在状态转变时叫醒，以及按 3/n 写在试验前的放行标准。Miko v2 的底座已实测达标，心跳和放行标准还没有。（依据：持久 agent 的完整设计：36 个机制和它们的不变量、面向人类注意力的 Harness 工程：拆解 MiniMax Bunny 的核心机制、常驻 Agent 的双层会话架构、长期委托与三个取舍、Miko 主动管家架构 v2：从 Bunny 和一百篇阅读里重新设计）
+- [试探 · 2026-12-30] 多 agent 的收益更多取决于协调方式而不是 agent 数量：让 worker 能直接交换发现（共享频道）通常比中心经理转述更有效，代价是更贵；用代码编排最省但依赖编排者写对。Letta 的对比和 Harness/Loop/Graph 的分层是同一个问题的两面，目前样本少，且比较对象含作者自家实现。（依据：蜂群怎么组织，决定强模型能跑多远？、Harness · Loop · Graph：让 agent 真的把活干完、Anthropic 怎么搭多智能体研究系统：一个主 agent 拆题，一群子 agent 并行搜）
 
 ## 学习路径
 - 入门：[Google × Kaggle AI Agents Intensive：五篇智能体白皮书](https://blog.google/technology/developers/ai-agents-intensive-recap/) — 从智能体是什么一路讲到上线，最好的全景
