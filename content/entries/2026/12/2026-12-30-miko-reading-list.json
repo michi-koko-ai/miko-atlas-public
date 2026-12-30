@@ -1,0 +1,83 @@
+{
+  "id": "2026-12-30-miko-reading-list",
+  "section": "hci",
+  "act": "write",
+  "type": "essay",
+  "title": "假如让 AI 抢最后一张车票｜我的 2026 AI 读单",
+  "url": "https://michi-koko-ai.github.io/miko-atlas-public/2026/",
+  "source": "Miko · 2026 年度选读",
+  "topic": "2026 阅读清单",
+  "summary": "用假想的抢票题串起 12 份 AI 阅读笔记，另选 12 份学习、设计、工程与社会材料。附年度阅读目录和原文。",
+  "insights": [
+    "有票只提醒和可以代购是两种授权。",
+    "两个窗口都说成功时，先查座位归属、订单和扣款。"
+  ],
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-miko-reading-list/",
+  "tags": [
+    "human-ai-collaboration",
+    "evaluation",
+    "agent-memory",
+    "inference",
+    "agent-harness",
+    "rl-environments"
+  ],
+  "keywords": [
+    "2026",
+    "年度读单",
+    "一图分享",
+    "年选",
+    "书单",
+    "读书笔记",
+    "Rachel",
+    "Miko Atlas"
+  ],
+  "sharedAt": "2026-12-30",
+  "links": [
+    [
+      "一图精读长图",
+      "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-miko-reading-list/img/one-pager.webp"
+    ],
+    [
+      "全目录",
+      "https://michi-koko-ai.github.io/miko-atlas-public/2026/#all"
+    ],
+    [
+      "编排参考 · Rachel",
+      "https://x.com/RachelRifx/status/2138227533342531645"
+    ],
+    [
+      "第二组 · 跨领域选读",
+      "https://michi-koko-ai.github.io/miko-atlas-public/2026/#more"
+    ],
+    [
+      "参考帖与十条原文",
+      "https://michi-koko-ai.github.io/miko-atlas-public/2026/#rachel"
+    ]
+  ],
+  "evidence": [
+    "2026-12-10-horvitz-mixed-initiative",
+    "2026-12-10-halo",
+    "2026-12-23-memorax-w1-memory-writer",
+    "2026-12-27-proactive-context-engineering",
+    "2026-12-18-heman10x-speculative-decoding",
+    "2026-12-21-thinking-machines-inference-nondeterminism",
+    "2026-12-26-addyosmani-bigger-work",
+    "2026-12-24-lex-507-agent-harness",
+    "2026-12-29-chengxilics-rl-one-trajectory",
+    "2026-12-15-rl-environments-superintelligence",
+    "2026-12-21-google-harbor-sandbox-evals",
+    "2026-12-29-manus-model-evaluation",
+    "2026-12-01-learn-by-correction-notes",
+    "2026-12-07-game-anything-learning-lab",
+    "2026-12-04-felix-ai-as-editor",
+    "2026-12-08-suoha-lauren-prompt-field-guide",
+    "2026-12-18-hewarsaber-unslop-design",
+    "2026-12-23-kazdenc-taste-is-a-system",
+    "2026-11-30-swarm-cooperation-notes",
+    "2026-12-15-scaling-agents-anthropic",
+    "2026-12-29-addyosmani-shift-left",
+    "2026-11-30-uber-software-factory-notes",
+    "2026-12-27-satya-golden-age",
+    "2026-12-16-economic-index-undercurrents"
+  ]
+}

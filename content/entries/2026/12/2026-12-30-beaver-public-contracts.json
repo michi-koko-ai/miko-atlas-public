@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-30-beaver-public-contracts",
+  "section": "hci",
+  "act": "note",
+  "type": "x",
+  "title": "面对一个巨大的金额，先问它加了什么",
+  "url": "https://x.com/beaverd/status/2013366996180574446",
+  "source": "Beaver · @beaverd",
+  "summary": "作者从政府合同和发票记录追踪公共信息系统项目。读这种调查时，要先分清合同上限、实际付款、成本超支和可归责的损失。",
+  "insights": [
+    "取一个项目，按机构、日期、合同号追到原始记录，再把交付结果与付款放到同一条时间线上。",
+    "文中针对企业的指控和损失推算未在此独立核实。不把标题金额当成审计结论。"
+  ],
+  "tags": [
+    "evaluation",
+    "human-in-the-loop"
+  ],
+  "keywords": [
+    "参考帖延伸",
+    "2026 年度选读",
+    "beaver-public-contracts",
+    "Deloitte, a $74 billion cancer metastasized across America"
+  ],
+  "sharedAt": "2026-12-30"
+}

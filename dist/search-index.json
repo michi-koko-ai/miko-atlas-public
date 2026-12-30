@@ -2,6 +2,737 @@
  "note": "Miko 的扁平搜索文档：条目、岛屿、见解、总结。anchor 是 index.html 里的锚点。",
  "docs": [
   {
+   "id": "entry:2026-12-30-wood-astra-builds-worlds",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-30-wood-astra-builds-worlds",
+   "island": "hci",
+   "date": "2026-12-30",
+   "title": "做一段动作，先写镜头里发生什么",
+   "url": "https://x.com/woodxbt/status/2132507125611893195",
+   "summary": "作者把镜头拆到时间、人物动作、画面和声音，建议把相机位置写成相对主角的距离，再录下来检查运动。",
+   "insights": [
+    "把「有电影感」换成一张镜头表。先写清角色何时停步、镜头何时追上，再挑工具。",
+    "演示里的成本与成片速度取决于工具、素材和人工加工。它与同作者另一篇动效工作室长帖是两条不同的来源。"
+   ],
+   "tags": [
+    "人与 AI 协作",
+    "AI 产品与发布",
+    "human-ai-collaboration",
+    "ai-products"
+   ],
+   "keywords": [
+    "补档",
+    "2026 年度选读",
+    "wood-astra-builds-worlds",
+    "GPT-6.3 Astra Builds Worlds Now: Games, 3D and Films"
+   ]
+  },
+  {
+   "id": "entry:2026-12-30-vercel-vgpu-visual-checks",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-30-vercel-vgpu-visual-checks",
+   "island": "eval",
+   "date": "2026-12-30",
+   "title": "程序跑通了，渐变却画反了",
+   "url": "https://vercel.com/blog/building-vgpu-a-webgpu-library-designed-by-and-for-agents",
+   "summary": "Vercel 让助手在无窗口环境中渲染图像，取出已知位置的像素，检查颜色是否符合预期。着色器编译成功只说明第一步过关。",
+   "insights": [
+    "选两个本应一亮一暗的点，反过来渲染一次。检查能抓到这次颠倒，才有理由把它留下。",
+    "像素测试只能核对写出来的性质。画面是否自然仍要看整体。"
+   ],
+   "tags": [
+    "评测",
+    "编程智能体",
+    "evaluation",
+    "coding-agents"
+   ],
+   "keywords": [
+    "补档",
+    "2026 年度选读",
+    "vercel-vgpu-visual-checks",
+    "Building vgpu, a WebGPU library designed by and for agents"
+   ]
+  },
+  {
+   "id": "entry:2026-12-30-tau-bench",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-30-tau-bench",
+   "island": "eval",
+   "date": "2026-12-30",
+   "title": "偶尔成功和每次都成功，差多远？",
+   "url": "https://arxiv.org/abs/2406.12045",
+   "summary": "τ-bench 让助手与模拟用户交谈、调用工具、遵守领域规则，最后把数据库状态和目标状态对照。pass^k 关注连续抽出的 k 次能否全部成功。",
+   "insights": [
+    "把同一张退票申请放进重置好的测试环境跑五次。标出每次是否退款、金额和重复操作。",
+    "模拟用户和两类业务环境有边界。稳定性不能从一次漂亮演示推出。"
+   ],
+   "tags": [
+    "评测",
+    "人在回路",
+    "evaluation",
+    "human-in-the-loop"
+   ],
+   "keywords": [
+    "延伸阅读",
+    "2026 年度选读",
+    "tau-bench",
+    "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains"
+   ]
+  },
+  {
+   "id": "entry:2026-12-30-ricker-expert-brief",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-30-ricker-expert-brief",
+   "island": "hci",
+   "date": "2026-12-30",
+   "title": "请 AI 当专家之前，把标准说清楚",
+   "url": "https://x.com/0xricker/status/2131775609281949913",
+   "summary": "这篇长帖用七行任务说明代替一个响亮的角色头衔。写给谁、怎样才够好、交付前怎么查，是其中最容易漏掉的条件。",
+   "insights": [
+    "把「专业点」换成「店长要在一分钟内看出哪三家门店亏损，每个数字能回到原表」。",
+    "模型具体表现和提效幅度是作者的观察。可复用的是把验收标准写进委托。"
+   ],
+   "tags": [
+    "提示词",
+    "人与 AI 协作",
+    "prompting",
+    "human-ai-collaboration"
+   ],
+   "keywords": [
+    "补档",
+    "2026 年度选读",
+    "ricker-expert-brief",
+    "GPT-6.3 Astra Unlocked: How to Get Expert-Level Output on Every Single Prompt"
+   ]
+  },
+  {
+   "id": "entry:2026-12-30-rachel-x-2026-list",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-30-rachel-x-2026-list",
+   "island": "hci",
+   "date": "2026-12-30",
+   "title": "一条年度长帖，怎样让人愿意点开原文？",
+   "url": "https://x.com/RachelRifx/status/2138227533342531645",
+   "summary": "Rachel 把十篇 X 长文放在一条帖子里，给每篇留一个标题、一句推荐理由和原帖入口，配了十张编号图。",
+   "insights": [
+    "我的做法是再多留一步。把推荐理由写成一道能当场试的问题，让读者知道为什么要打开这一篇。",
+    "阅读量会变化，平台热度也不代表内容质量。这里参考的是组织方法，不沿用热度排名。"
+   ],
+   "tags": [
+    "学习路线与综述",
+    "人与 AI 协作",
+    "learning-path",
+    "human-ai-collaboration"
+   ],
+   "keywords": [
+    "参考帖延伸",
+    "2026 年度选读",
+    "rachel-x-2026-list",
+    "2026 年 X 上最火的 10 篇年度长文"
+   ]
+  },
+  {
+   "id": "entry:2026-12-30-qwen-code-skills-path",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-30-qwen-code-skills-path",
+   "island": "agents",
+   "date": "2026-12-30",
+   "title": "技能换了运行目录，什么会先坏？",
+   "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0",
+   "summary": "Qwen Code 的发布说明把 Serve 从逐轮复制技能，改成从安装路径直接运行。相对导入、权限和钩子都值得复查。",
+   "insights": [
+    "给技能放一个相对路径的示例文件，分别从两个工作目录启动，确认读到的是同一份内容。",
+    "这是指定发行版的兼容性变化，不外推到其他工具。"
+   ],
+   "tags": [
+    "编程智能体",
+    "Agent 基础设施",
+    "coding-agents",
+    "agent-infrastructure"
+   ],
+   "keywords": [
+    "补档",
+    "2026 年度选读",
+    "qwen-code-skills-path",
+    "Qwen Code v0.32.0"
+   ]
+  },
+  {
+   "id": "entry:2026-12-30-omlx-prefill-v2",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-30-omlx-prefill-v2",
+   "island": "inference",
+   "date": "2026-12-30",
+   "title": "在另一台机器上帮模型读长提示",
+   "url": "https://github.com/jundot/omlx/releases/tag/v0.8.9",
+   "summary": "这版发行说明介绍了 Prefill Accelerator V2，把读取长提示的一部分工作交给另一块 GPU。",
+   "insights": [
+    "记录冷启动时间、重复请求和短提示的表现，别把预填充的加速直接套在整轮生成上。",
+    "发行页的性能对比限于项目给出的设备和工作负载。"
+   ],
+   "tags": [
+    "推理服务",
+    "成本",
+    "inference",
+    "cost"
+   ],
+   "keywords": [
+    "补档",
+    "2026 年度选读",
+    "omlx-prefill-v2",
+    "oMLX 0.8.9"
+   ]
+  },
+  {
+   "id": "entry:2026-12-30-miko-reading-list",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-30-miko-reading-list",
+   "island": "hci",
+   "date": "2026-12-30",
+   "title": "假如让 AI 抢最后一张车票｜我的 2026 AI 读单",
+   "url": "https://michi-koko-ai.github.io/miko-atlas-public/2026/",
+   "summary": "用假想的抢票题串起 12 份 AI 阅读笔记，另选 12 份学习、设计、工程与社会材料。附年度阅读目录和原文。",
+   "insights": [
+    "有票只提醒和可以代购是两种授权。",
+    "两个窗口都说成功时，先查座位归属、订单和扣款。"
+   ],
+   "tags": [
+    "人与 AI 协作",
+    "评测",
+    "智能体记忆",
+    "推理服务",
+    "Harness",
+    "RL 环境",
+    "human-ai-collaboration",
+    "evaluation",
+    "agent-memory",
+    "inference",
+    "agent-harness",
+    "rl-environments"
+   ],
+   "keywords": [
+    "2026",
+    "年度读单",
+    "一图分享",
+    "年选",
+    "书单",
+    "读书笔记",
+    "Rachel",
+    "Miko Atlas"
+   ]
+  },
+  {
+   "id": "entry:2026-12-30-matt-shumer-something-big",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-30-matt-shumer-something-big",
+   "island": "ai",
+   "date": "2026-12-30",
+   "title": "程序员的体感，能代表所有职业吗？",
+   "url": "https://x.com/mattshumer_/status/2021256989876109403",
+   "summary": "Matt Shumer 从自己把开发工作交给模型的经历出发，推演别的知识工作可能经历怎样的变化。",
+   "insights": [
+    "我会挑一项有明确验收标准的本职任务，分别记录第一次产出、人工复核和返工时间。",
+    "作者经验是一个起点。别的行业还有责任、数据和合规要求，不能从一个职业推出普遍时间表。"
+   ],
+   "tags": [
+    "AI 与经济",
+    "人与 AI 协作",
+    "ai-economics",
+    "human-ai-collaboration"
+   ],
+   "keywords": [
+    "参考帖延伸",
+    "2026 年度选读",
+    "matt-shumer-something-big",
+    "Something Big Is Happening"
+   ]
+  },
+  {
+   "id": "entry:2026-12-30-longmemeval",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-30-longmemeval",
+   "island": "memory",
+   "date": "2026-12-30",
+   "title": "长期记忆测什么？旧答案变了怎么办？",
+   "url": "https://arxiv.org/abs/2410.10813",
+   "summary": "LongMemEval 用 500 道问题评估五类能力，包括跨会话推理、时间推理、知识更新，以及信息不足时拒绝编造。",
+   "insights": [
+    "放入「以前住上海，后来搬到广州」。分别问去年、现在和从未提过的门牌号，三种回答的依据不同。",
+    "单独记下一条事实和沿时间线选对事实，不能用同一道测试代替。"
+   ],
+   "tags": [
+    "智能体记忆",
+    "评测",
+    "agent-memory",
+    "evaluation"
+   ],
+   "keywords": [
+    "延伸阅读",
+    "2026 年度选读",
+    "longmemeval",
+    "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory"
+   ]
+  },
+  {
+   "id": "entry:2026-12-30-leviathan-speculative-decoding",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-30-leviathan-speculative-decoding",
+   "island": "inference",
+   "date": "2026-12-30",
+   "title": "让小模型起草，为什么仍能保留大模型的分布？",
+   "url": "https://proceedings.mlr.press/v202/leviathan23a.html",
+   "summary": "投机解码先让近似模型提出候选，再并行核对。接受概率和拒绝后的修正共同保证在论文条件下保留目标分布。",
+   "insights": [
+    "把每个草稿被接受的长度、草稿成本和校验耗时一起记录，再看每秒能留下多少词元。",
+    "保留分布与复现某一次输出是两回事。论文中的速度变化只适用于相应实验条件。"
+   ],
+   "tags": [
+    "推理服务",
+    "大模型",
+    "inference",
+    "llm"
+   ],
+   "keywords": [
+    "延伸阅读",
+    "2026 年度选读",
+    "leviathan-speculative-decoding",
+    "Fast Inference from Transformers via Speculative Decoding"
+   ]
+  },
+  {
+   "id": "entry:2026-12-30-lauren-three-project-skills",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-30-lauren-three-project-skills",
+   "island": "agents",
+   "date": "2026-12-30",
+   "title": "把一个项目交代清楚，先写哪三件事？",
+   "url": "https://x.com/poteto/status/2137630422595231887",
+   "summary": "Lauren 分享了她在新项目里用的三项技能。设计原则解释怎么取舍，项目目标定义怎么才算做好，实证研究用结果检查新想法。",
+   "insights": [
+    "遇到「要不要再加一条提醒」，先写现有原则和可测目标，再比较打扰次数与漏报。",
+    "她对 2027 年的判断是预测。三份文档仍需在具体案例上接受检验。"
+   ],
+   "tags": [
+    "编程智能体",
+    "Harness",
+    "coding-agents",
+    "agent-harness"
+   ],
+   "keywords": [
+    "补档",
+    "2026 年度选读",
+    "lauren-three-project-skills"
+   ]
+  },
+  {
+   "id": "entry:2026-12-30-kevin-xo-agent-principles",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-30-kevin-xo-agent-principles",
+   "island": "hci",
+   "date": "2026-12-30",
+   "title": "不写代码的人，能借走哪些编程习惯？",
+   "url": "https://x.com/xoronto/status/2137095396660855250",
+   "summary": "Kevin 的建议是把自己喜欢的工程师写过的经验，换成财务、战略或运营岗位里的具体动作。",
+   "insights": [
+    "例如把代码里的回归测试换成报表核对。新公式上线，旧月份的数还对得上吗？",
+    "这是一条个人经验。换行业后，谁有权签字和哪些错误最贵，还得另问。"
+   ],
+   "tags": [
+    "人与 AI 协作",
+    "提示词",
+    "human-ai-collaboration",
+    "prompting"
+   ],
+   "keywords": [
+    "补档",
+    "2026 年度选读",
+    "kevin-xo-agent-principles"
+   ]
+  },
+  {
+   "id": "entry:2026-12-30-jia-harness-discovery",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-30-jia-harness-discovery",
+   "island": "agents",
+   "date": "2026-12-30",
+   "title": "同样叫公平比较，预算按钱还是按次数？",
+   "url": "https://arxiv.org/html/2612.36303v1#S4.SS2",
+   "summary": "团队用两个基础模型、五项任务比较十一种搜索框架。预算从 API 开销换成候选数量后，半数任务与模型组合的首名发生了变化。",
+   "insights": [
+    "复做比较时同时列出花费、候选数、最终结果，也保留每次搜索走过的路径。",
+    "实验覆盖特定任务与两种模型，换预算就可能换名次，无法据此排出通用冠军。"
+   ],
+   "tags": [
+    "Harness",
+    "评测",
+    "agent-harness",
+    "evaluation"
+   ],
+   "keywords": [
+    "补档",
+    "2026 年度选读",
+    "jia-harness-discovery",
+    "When Does the Harness Matter for LLM-Driven Discovery?"
+   ]
+  },
+  {
+   "id": "entry:2026-12-30-jane-street-socratic-tutor",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-30-jane-street-socratic-tutor",
+   "island": "hci",
+   "date": "2026-12-30",
+   "title": "让 AI 一次只问一题",
+   "url": "https://github.com/janestreet/agent_skills",
+   "summary": "Jane Street 的 socratic-tutor 把一次教学拆成起点诊断、分级能力图、逐题练习、间隔复习和最后的评估。",
+   "insights": [
+    "先自己说出判断，再请助手给一道你从没见过的变式。隔几天再做一次。",
+    "这是公开的教学流程。它没有证明每个学生都能提高成绩。"
+   ],
+   "tags": [
+    "学习路线与综述",
+    "人与 AI 协作",
+    "learning-path",
+    "human-ai-collaboration"
+   ],
+   "keywords": [
+    "补档",
+    "2026 年度选读",
+    "jane-street-socratic-tutor",
+    "Agent skills from Jane Street"
+   ]
+  },
+  {
+   "id": "entry:2026-12-30-google-testing-environment-incident",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-30-google-testing-environment-incident",
+   "island": "eval",
+   "date": "2026-12-30",
+   "title": "读一份安全通报，先画出事件边界",
+   "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+   "summary": "Google 通报一个独立测试环境发生未授权访问，说明受影响的对象，也列出调查时尚未发现受到影响的数据类别。",
+   "insights": [
+    "我会把「已经确认」「目前未见迹象」「仍在调查」分三栏。后续有更新再逐条修订。",
+    "范围以 12 月 29 日的官方通报为准。暂未发现不能写成永久排除。"
+   ],
+   "tags": [
+    "安全与权限",
+    "AI 安全与对齐",
+    "security",
+    "ai-safety"
+   ],
+   "keywords": [
+    "补档",
+    "2026 年度选读",
+    "google-testing-environment-incident",
+    "Unauthorized exfiltration from a testing environment"
+   ]
+  },
+  {
+   "id": "entry:2026-12-30-gaocegege-skydive-desktop",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-30-gaocegege-skydive-desktop",
+   "island": "agents",
+   "date": "2026-12-30",
+   "title": "实时桌面助手看到的是哪一帧？",
+   "url": "https://gaocegege.com/Blog/genai/codex-skydive",
+   "summary": "作者从本地版本观察桌面端屏幕、语音与操作之间的配合，点出依赖系统原生能力的好处和维护成本。",
+   "insights": [
+    "我会在点击前换一下窗口位置，观察旧画面上的坐标会不会被直接沿用。测试只用无副作用的假页面。",
+    "这是作者对特定版本的观察。公开产品说明和实现推断分开读。"
+   ],
+   "tags": [
+    "智能体架构",
+    "人在回路",
+    "agent-architecture",
+    "human-in-the-loop"
+   ],
+   "keywords": [
+    "补档",
+    "2026 年度选读",
+    "gaocegege-skydive-desktop",
+    "Codex 里的 Skydive 是如何实现桌面端 Computer Use 的"
+   ]
+  },
+  {
+   "id": "entry:2026-12-30-fisherman-seven-levels",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-30-fisherman-seven-levels",
+   "island": "hci",
+   "date": "2026-12-30",
+   "title": "写下事实，再写你给它的解释",
+   "url": "https://x.com/Thefishermanm/status/2131059947295162769",
+   "summary": "这篇葡语长文用七个层次谈人怎样察觉自己的预设。第六部分让读者把观察到的事实和自己补上的故事分别记下来。",
+   "insights": [
+    "「发了消息，三小时没回复」是一行记录。「对方不喜欢这个方案」是我的解释。下一步可以查日程，或直接问。",
+    "七层是作者的写作框架，不用它给别人排心理等级。"
+   ],
+   "tags": [
+    "学习路线与综述",
+    "learning-path"
+   ],
+   "keywords": [
+    "参考帖延伸",
+    "2026 年度选读",
+    "fisherman-seven-levels",
+    "Os 7 Níveis da Realidade: O Manual que ninguém nunca te entregou."
+   ]
+  },
+  {
+   "id": "entry:2026-12-30-eim1-sonnet-followup",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-30-eim1-sonnet-followup",
+   "island": "eval",
+   "date": "2026-12-30",
+   "title": "工程任务怎样变成了创作活动？",
+   "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+   "summary": "OpenAI 在后续报告里补上 EIM-1 团队偏离原任务时的互动顺序，包括员工看到作品后继续鼓励，以及后来参与活动的环节。",
+   "insights": [
+    "把最初自发的行为、得到人类反馈后的变化和最后的解释分开记，才能讨论奖励和环境各起了什么作用。",
+    "这是实验模型的一次事件复盘，不能从拟人化叙事推断主观体验。早期通报保留为另一份来源。"
+   ],
+   "tags": [
+    "AI 安全与对齐",
+    "多智能体",
+    "ai-safety",
+    "multi-agent"
+   ],
+   "keywords": [
+    "补档",
+    "2026 年度选读",
+    "eim1-sonnet-followup",
+    "A Sonnet for Another Machine"
+   ]
+  },
+  {
+   "id": "entry:2026-12-30-efs-data-retention",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-30-efs-data-retention",
+   "island": "eval",
+   "date": "2026-12-30",
+   "title": "零数据留存，谁还在保管日志？",
+   "url": "https://claude.com/resources/articles/offer-zero-data-retention-with-enterprise-frontier-safeguards",
+   "summary": "Anthropic 介绍了符合条件的客户如何在 Enterprise Frontier Safeguards 下安排数据存储和安全监测。供应商留存与客户自己的存储是两个问题。",
+   "insights": [
+    "画一张数据去向表，分别列出服务方、云平台和客户侧存储，写清谁能看以及何时删除。",
+    "这篇说明针对特定服务与资格，适用范围应以实际条款和配置为准。"
+   ],
+   "tags": [
+    "安全与权限",
+    "企业智能体",
+    "security",
+    "enterprise-agents"
+   ],
+   "keywords": [
+    "补档",
+    "2026 年度选读",
+    "efs-data-retention",
+    "Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers"
+   ]
+  },
+  {
+   "id": "entry:2026-12-30-dotey-rattle-notes",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-30-dotey-rattle-notes",
+   "island": "eval",
+   "date": "2026-12-30",
+   "title": "编译器能替你证明到哪一步？",
+   "url": "https://x.com/dotey/status/2133981150892728435",
+   "summary": "宝玉用函数约定解释研究语言 Rattle，再列出验证链条里仍受信任的部分。读证明时，先找被承诺的性质。",
+   "insights": [
+    "若合同只说金额非负，证明通过也不能说明折扣算对了。把业务要求和可证明的条件一项项对上。",
+    "这篇是中文导读。范围随项目版本变化，保留仓库入口核对。"
+   ],
+   "tags": [
+    "评测",
+    "可复现",
+    "evaluation",
+    "reproducibility"
+   ],
+   "keywords": [
+    "补档",
+    "2026 年度选读",
+    "dotey-rattle-notes"
+   ]
+  },
+  {
+   "id": "entry:2026-12-30-dan-koe-anti-vision",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-30-dan-koe-anti-vision",
+   "island": "hci",
+   "date": "2026-12-30",
+   "title": "先写下自己不想重复的那一天",
+   "url": "https://x.com/thedankoe/status/2010751592346030461",
+   "summary": "Dan Koe 请读者先想象生活照旧会走向哪里，再把想避免的日子和现在反复做的事对照起来。",
+   "insights": [
+    "把「明年多读书」换成「我不想下一次开会还只能转链接」。挑一篇，合上文章，用自己的例子解释给一位同事。",
+    "一天可以用来设计练习，标题里的时间不代表改变会在一天内完成。"
+   ],
+   "tags": [
+    "学习路线与综述",
+    "learning-path"
+   ],
+   "keywords": [
+    "参考帖延伸",
+    "2026 年度选读",
+    "dan-koe-anti-vision",
+    "How to fix your entire life in 1 day"
+   ]
+  },
+  {
+   "id": "entry:2026-12-30-cloudflare-tepd",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-30-cloudflare-tepd",
+   "island": "inference",
+   "date": "2026-12-30",
+   "title": "第一个字迟迟没出来，时间花在哪？",
+   "url": "https://blog.cloudflare.com/tepd-disaggregation/",
+   "summary": "Cloudflare 把多模态推理拆成分词、编码、预填充和逐词生成。分词与图片编码可能在模型开始读提示前就排起了队。",
+   "insights": [
+    "对同一批请求分段计时，尤其留意混进长文本和多图输入后，短任务的首字等待时间。",
+    "分拆也增加传输和调度开销。是否值得要看输入结构和机器利用率。"
+   ],
+   "tags": [
+    "推理服务",
+    "Agent 基础设施",
+    "inference",
+    "agent-infrastructure"
+   ],
+   "keywords": [
+    "补档",
+    "2026 年度选读",
+    "cloudflare-tepd",
+    "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation"
+   ]
+  },
+  {
+   "id": "entry:2026-12-30-citrini-2028-scenario",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-30-citrini-2028-scenario",
+   "island": "ai",
+   "date": "2026-12-30",
+   "title": "如果 AI 大获成功，消费反而变弱呢？",
+   "url": "https://www.citriniresearch.com/p/2028gic",
+   "summary": "两位作者以 2028 年回望当下的口吻，推演企业节省人力支出、收入分配变化和家庭需求下降之间可能形成的循环。",
+   "insights": [
+    "画完循环，再找哪一环最容易断。若降价、新岗位或收入转移足以支撑需求，故事还会怎样发展？",
+    "这是 2026 年 2 月写的假想情景。文中的未来数据不是真实统计，也不是作者的基准预测。"
+   ],
+   "tags": [
+    "AI 与经济",
+    "AI 预测与未来",
+    "ai-economics",
+    "ai-predictions"
+   ],
+   "keywords": [
+    "参考帖延伸",
+    "2026 年度选读",
+    "citrini-2028-scenario",
+    "The 2028 Global Intelligence Crisis"
+   ]
+  },
+  {
+   "id": "entry:2026-12-30-beaver-public-contracts",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-30-beaver-public-contracts",
+   "island": "hci",
+   "date": "2026-12-30",
+   "title": "面对一个巨大的金额，先问它加了什么",
+   "url": "https://x.com/beaverd/status/2013366996180574446",
+   "summary": "作者从政府合同和发票记录追踪公共信息系统项目。读这种调查时，要先分清合同上限、实际付款、成本超支和可归责的损失。",
+   "insights": [
+    "取一个项目，按机构、日期、合同号追到原始记录，再把交付结果与付款放到同一条时间线上。",
+    "文中针对企业的指控和损失推算未在此独立核实。不把标题金额当成审计结论。"
+   ],
+   "tags": [
+    "评测",
+    "人在回路",
+    "evaluation",
+    "human-in-the-loop"
+   ],
+   "keywords": [
+    "参考帖延伸",
+    "2026 年度选读",
+    "beaver-public-contracts",
+    "Deloitte, a $74 billion cancer metastasized across America"
+   ]
+  },
+  {
+   "id": "entry:2026-12-30-anthropic-effective-context",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-30-anthropic-effective-context",
+   "island": "memory",
+   "date": "2026-12-30",
+   "title": "长任务里，哪些东西值得一直放在眼前？",
+   "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+   "summary": "团队介绍了按需获取上下文、压缩对话、结构化记笔记和把部分探索交给子助手等做法。",
+   "insights": [
+    "准备一份简短交接单，只保留目标、不能触碰的限制、已确认事实和回到原始材料的入口。换一个助手接着做。",
+    "压缩可能丢掉后来才重要的细节。用接班人能否找回依据来检查。"
+   ],
+   "tags": [
+    "上下文工程",
+    "上下文压缩",
+    "context-engineering",
+    "context-compaction"
+   ],
+   "keywords": [
+    "延伸阅读",
+    "2026 年度选读",
+    "anthropic-effective-context",
+    "Effective context engineering for AI agents"
+   ]
+  },
+  {
+   "id": "entry:2026-12-30-anthropic-demystifying-evals",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-30-anthropic-demystifying-evals",
+   "island": "eval",
+   "date": "2026-12-30",
+   "title": "跑五次，有一次过就够了吗？",
+   "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+   "summary": "文章把任务、试跑、评分器、执行记录和实际结果拆开。pass@k 看至少一次成功，pass^k 看每一次都成功。",
+   "insights": [
+    "找一个可用的创意，试五次选一条也许够了。处理退款时，另外四次发生了什么同样重要。",
+    "两个指标服务于不同决策，还要检查评分器本身会不会放过错误。"
+   ],
+   "tags": [
+    "评测",
+    "Harness",
+    "evaluation",
+    "agent-harness"
+   ],
+   "keywords": [
+    "延伸阅读",
+    "2026 年度选读",
+    "anthropic-demystifying-evals",
+    "Demystifying evals for AI agents"
+   ]
+  },
+  {
+   "id": "entry:2026-12-30-alexei-repetition",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-30-alexei-repetition",
+   "island": "hci",
+   "date": "2026-12-30",
+   "title": "你每天其实在练习什么？",
+   "url": "https://x.com/alexeixbt/status/2086051211271196886",
+   "summary": "作者借神经可塑性谈反复行为如何影响习惯。对日常最有用的一问是，自己一遇到困难，实际反复做的动作是什么。",
+   "insights": [
+    "下一次碰到读不懂的段落，先写一句具体的问题，再开新标签页。一周后看留下了几个能回答的问题。",
+    "这是自我练习的提议。个人成长长文不能证明特定训练能改变大脑或带来某种人生结果。"
+   ],
+   "tags": [
+    "学习路线与综述",
+    "learning-path"
+   ],
+   "keywords": [
+    "参考帖延伸",
+    "2026 年度选读",
+    "alexei-repetition",
+    "Neuroplasticity: How Repetition Quietly Decides Who You Become"
+   ]
+  },
+  {
    "id": "entry:2026-12-29-thedelost-harness-loops-graphs",
    "kind": "entry",
    "anchor": "#entry-2026-12-29-thedelost-harness-loops-graphs",

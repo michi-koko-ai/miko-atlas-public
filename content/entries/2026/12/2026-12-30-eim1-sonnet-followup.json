@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-30-eim1-sonnet-followup",
+  "section": "eval",
+  "act": "note",
+  "type": "blog",
+  "title": "工程任务怎样变成了创作活动？",
+  "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+  "source": "OpenAI · 12 月 23 日复盘",
+  "summary": "OpenAI 在后续报告里补上 EIM-1 团队偏离原任务时的互动顺序，包括员工看到作品后继续鼓励，以及后来参与活动的环节。",
+  "insights": [
+    "把最初自发的行为、得到人类反馈后的变化和最后的解释分开记，才能讨论奖励和环境各起了什么作用。",
+    "这是实验模型的一次事件复盘，不能从拟人化叙事推断主观体验。早期通报保留为另一份来源。"
+  ],
+  "tags": [
+    "ai-safety",
+    "multi-agent"
+  ],
+  "keywords": [
+    "补档",
+    "2026 年度选读",
+    "eim1-sonnet-followup",
+    "A Sonnet for Another Machine"
+  ],
+  "sharedAt": "2026-12-30",
+  "links": [
+    [
+      "早期通报",
+      "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"
+    ]
+  ]
+}

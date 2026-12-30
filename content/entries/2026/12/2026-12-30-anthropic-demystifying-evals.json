@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-30-anthropic-demystifying-evals",
+  "section": "eval",
+  "act": "note",
+  "type": "blog",
+  "title": "跑五次，有一次过就够了吗？",
+  "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+  "source": "Anthropic Engineering",
+  "summary": "文章把任务、试跑、评分器、执行记录和实际结果拆开。pass@k 看至少一次成功，pass^k 看每一次都成功。",
+  "insights": [
+    "找一个可用的创意，试五次选一条也许够了。处理退款时，另外四次发生了什么同样重要。",
+    "两个指标服务于不同决策，还要检查评分器本身会不会放过错误。"
+  ],
+  "tags": [
+    "evaluation",
+    "agent-harness"
+  ],
+  "keywords": [
+    "延伸阅读",
+    "2026 年度选读",
+    "anthropic-demystifying-evals",
+    "Demystifying evals for AI agents"
+  ],
+  "sharedAt": "2026-12-30"
+}

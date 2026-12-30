@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-30-tau-bench",
+  "section": "eval",
+  "act": "note",
+  "type": "paper",
+  "title": "偶尔成功和每次都成功，差多远？",
+  "url": "https://arxiv.org/abs/2406.12045",
+  "source": "Shunyu Yao 等 · τ-bench",
+  "summary": "τ-bench 让助手与模拟用户交谈、调用工具、遵守领域规则，最后把数据库状态和目标状态对照。pass^k 关注连续抽出的 k 次能否全部成功。",
+  "insights": [
+    "把同一张退票申请放进重置好的测试环境跑五次。标出每次是否退款、金额和重复操作。",
+    "模拟用户和两类业务环境有边界。稳定性不能从一次漂亮演示推出。"
+  ],
+  "tags": [
+    "evaluation",
+    "human-in-the-loop"
+  ],
+  "keywords": [
+    "延伸阅读",
+    "2026 年度选读",
+    "tau-bench",
+    "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains"
+  ],
+  "sharedAt": "2026-12-30"
+}

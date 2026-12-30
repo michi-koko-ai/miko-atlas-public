@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-30-anthropic-effective-context",
+  "section": "memory",
+  "act": "note",
+  "type": "blog",
+  "title": "长任务里，哪些东西值得一直放在眼前？",
+  "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+  "source": "Anthropic Engineering",
+  "summary": "团队介绍了按需获取上下文、压缩对话、结构化记笔记和把部分探索交给子助手等做法。",
+  "insights": [
+    "准备一份简短交接单，只保留目标、不能触碰的限制、已确认事实和回到原始材料的入口。换一个助手接着做。",
+    "压缩可能丢掉后来才重要的细节。用接班人能否找回依据来检查。"
+  ],
+  "tags": [
+    "context-engineering",
+    "context-compaction"
+  ],
+  "keywords": [
+    "延伸阅读",
+    "2026 年度选读",
+    "anthropic-effective-context",
+    "Effective context engineering for AI agents"
+  ],
+  "sharedAt": "2026-12-30"
+}

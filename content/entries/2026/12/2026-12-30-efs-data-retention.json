@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-30-efs-data-retention",
+  "section": "eval",
+  "act": "note",
+  "type": "blog",
+  "title": "零数据留存，谁还在保管日志？",
+  "url": "https://claude.com/resources/articles/offer-zero-data-retention-with-enterprise-frontier-safeguards",
+  "source": "Anthropic · Claude",
+  "summary": "Anthropic 介绍了符合条件的客户如何在 Enterprise Frontier Safeguards 下安排数据存储和安全监测。供应商留存与客户自己的存储是两个问题。",
+  "insights": [
+    "画一张数据去向表，分别列出服务方、云平台和客户侧存储，写清谁能看以及何时删除。",
+    "这篇说明针对特定服务与资格，适用范围应以实际条款和配置为准。"
+  ],
+  "tags": [
+    "security",
+    "enterprise-agents"
+  ],
+  "keywords": [
+    "补档",
+    "2026 年度选读",
+    "efs-data-retention",
+    "Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers"
+  ],
+  "sharedAt": "2026-12-30"
+}

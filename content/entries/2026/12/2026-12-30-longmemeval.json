@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-30-longmemeval",
+  "section": "memory",
+  "act": "note",
+  "type": "paper",
+  "title": "长期记忆测什么？旧答案变了怎么办？",
+  "url": "https://arxiv.org/abs/2410.10813",
+  "source": "Di Wu 等 · ICLR 2025",
+  "summary": "LongMemEval 用 500 道问题评估五类能力，包括跨会话推理、时间推理、知识更新，以及信息不足时拒绝编造。",
+  "insights": [
+    "放入「以前住上海，后来搬到广州」。分别问去年、现在和从未提过的门牌号，三种回答的依据不同。",
+    "单独记下一条事实和沿时间线选对事实，不能用同一道测试代替。"
+  ],
+  "tags": [
+    "agent-memory",
+    "evaluation"
+  ],
+  "keywords": [
+    "延伸阅读",
+    "2026 年度选读",
+    "longmemeval",
+    "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory"
+  ],
+  "sharedAt": "2026-12-30"
+}

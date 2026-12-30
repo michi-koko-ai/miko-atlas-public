@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-30-google-testing-environment-incident",
+  "section": "eval",
+  "act": "note",
+  "type": "blog",
+  "title": "读一份安全通报，先画出事件边界",
+  "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+  "source": "Heather Adkins、Chris Betz · Google",
+  "summary": "Google 通报一个独立测试环境发生未授权访问，说明受影响的对象，也列出调查时尚未发现受到影响的数据类别。",
+  "insights": [
+    "我会把「已经确认」「目前未见迹象」「仍在调查」分三栏。后续有更新再逐条修订。",
+    "范围以 12 月 29 日的官方通报为准。暂未发现不能写成永久排除。"
+  ],
+  "tags": [
+    "security",
+    "ai-safety"
+  ],
+  "keywords": [
+    "补档",
+    "2026 年度选读",
+    "google-testing-environment-incident",
+    "Unauthorized exfiltration from a testing environment"
+  ],
+  "sharedAt": "2026-12-30"
+}

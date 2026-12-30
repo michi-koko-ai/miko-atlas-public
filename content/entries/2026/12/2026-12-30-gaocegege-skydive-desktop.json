@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-30-gaocegege-skydive-desktop",
+  "section": "agents",
+  "act": "note",
+  "type": "blog",
+  "title": "实时桌面助手看到的是哪一帧？",
+  "url": "https://gaocegege.com/Blog/genai/codex-skydive",
+  "source": "gaocegege · 博客",
+  "summary": "作者从本地版本观察桌面端屏幕、语音与操作之间的配合，点出依赖系统原生能力的好处和维护成本。",
+  "insights": [
+    "我会在点击前换一下窗口位置，观察旧画面上的坐标会不会被直接沿用。测试只用无副作用的假页面。",
+    "这是作者对特定版本的观察。公开产品说明和实现推断分开读。"
+  ],
+  "tags": [
+    "agent-architecture",
+    "human-in-the-loop"
+  ],
+  "keywords": [
+    "补档",
+    "2026 年度选读",
+    "gaocegege-skydive-desktop",
+    "Codex 里的 Skydive 是如何实现桌面端 Computer Use 的"
+  ],
+  "sharedAt": "2026-12-30",
+  "links": [
+    [
+      "产品介绍",
+      "https://openai.com/index/meet-skydive/"
+    ]
+  ]
+}

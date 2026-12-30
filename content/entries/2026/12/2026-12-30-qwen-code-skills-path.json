@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-30-qwen-code-skills-path",
+  "section": "agents",
+  "act": "note",
+  "type": "repo",
+  "title": "技能换了运行目录，什么会先坏？",
+  "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0",
+  "source": "QwenLM · Qwen Code v0.32.0",
+  "summary": "Qwen Code 的发布说明把 Serve 从逐轮复制技能，改成从安装路径直接运行。相对导入、权限和钩子都值得复查。",
+  "insights": [
+    "给技能放一个相对路径的示例文件，分别从两个工作目录启动，确认读到的是同一份内容。",
+    "这是指定发行版的兼容性变化，不外推到其他工具。"
+  ],
+  "tags": [
+    "coding-agents",
+    "agent-infrastructure"
+  ],
+  "keywords": [
+    "补档",
+    "2026 年度选读",
+    "qwen-code-skills-path",
+    "Qwen Code v0.32.0"
+  ],
+  "sharedAt": "2026-12-30"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-30-jane-street-socratic-tutor",
+  "section": "hci",
+  "act": "note",
+  "type": "repo",
+  "title": "让 AI 一次只问一题",
+  "url": "https://github.com/janestreet/agent_skills",
+  "source": "Jane Street · agent_skills",
+  "summary": "Jane Street 的 socratic-tutor 把一次教学拆成起点诊断、分级能力图、逐题练习、间隔复习和最后的评估。",
+  "insights": [
+    "先自己说出判断，再请助手给一道你从没见过的变式。隔几天再做一次。",
+    "这是公开的教学流程。它没有证明每个学生都能提高成绩。"
+  ],
+  "tags": [
+    "learning-path",
+    "human-ai-collaboration"
+  ],
+  "keywords": [
+    "补档",
+    "2026 年度选读",
+    "jane-street-socratic-tutor",
+    "Agent skills from Jane Street"
+  ],
+  "sharedAt": "2026-12-30"
+}

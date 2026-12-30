@@ -43,9 +43,18 @@
 - 无人值守的软件工厂能不能成立？
 
 ## 标签
-Harness（32）、评测（27）、多智能体（25）、智能体架构（23）、主动式智能体（22）、编程智能体（21）、编排与长任务（19）、智能体记忆（15）、Agent 基础设施（12）、人在回路（11）、安全与权限（10）、上下文工程（10）、学习路线与综述（6）、成本（6）、可观测性（6）、MCP 与工具（5）、注意力与打扰（5）、提示词（4）、人与 AI 协作（4）、自我改进（4）、代码审查与验证（4）、企业智能体（4）、AI 与经济（3）、AI 产品与发布（3）、上下文压缩（2）、模型路由（2）、提示缓存（2）、软件工程（1）、推理服务（1）、KV 缓存（1）、大模型（1）、可复现（1）
+Harness（34）、评测（28）、多智能体（25）、智能体架构（24）、编程智能体（23）、主动式智能体（22）、编排与长任务（19）、智能体记忆（15）、Agent 基础设施（13）、人在回路（12）、安全与权限（10）、上下文工程（10）、学习路线与综述（6）、成本（6）、可观测性（6）、MCP 与工具（5）、注意力与打扰（5）、提示词（4）、人与 AI 协作（4）、自我改进（4）、代码审查与验证（4）、企业智能体（4）、AI 与经济（3）、AI 产品与发布（3）、上下文压缩（2）、模型路由（2）、提示缓存（2）、软件工程（1）、推理服务（1）、KV 缓存（1）、大模型（1）、可复现（1）
 
-## 条目（95）
+## 条目（99）
+- [技能换了运行目录，什么会先坏？](https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0) — Qwen Code 的发布说明把 Serve 从逐轮复制技能，改成从安装路径直接运行。相对导入、权限和钩子都值得复查。（代码库 · 2026-12-30）
+  - 收获：给技能放一个相对路径的示例文件，分别从两个工作目录启动，确认读到的是同一份内容。；这是指定发行版的兼容性变化，不外推到其他工具。
+- [把一个项目交代清楚，先写哪三件事？](https://x.com/poteto/status/2137630422595231887) — Lauren 分享了她在新项目里用的三项技能。设计原则解释怎么取舍，项目目标定义怎么才算做好，实证研究用结果检查新想法。（X 帖子 · 2026-12-30）
+  - 收获：遇到「要不要再加一条提醒」，先写现有原则和可测目标，再比较打扰次数与漏报。；她对 2027 年的判断是预测。三份文档仍需在具体案例上接受检验。
+- [同样叫公平比较，预算按钱还是按次数？](https://arxiv.org/html/2612.36303v1#S4.SS2) — 团队用两个基础模型、五项任务比较十一种搜索框架。预算从 API 开销换成候选数量后，半数任务与模型组合的首名发生了变化。（论文 · 2026-12-30）
+  - 收获：复做比较时同时列出花费、候选数、最终结果，也保留每次搜索走过的路径。；实验覆盖特定任务与两种模型，换预算就可能换名次，无法据此排出通用冠军。
+- [实时桌面助手看到的是哪一帧？](https://gaocegege.com/Blog/genai/codex-skydive) — 作者从本地版本观察桌面端屏幕、语音与操作之间的配合，点出依赖系统原生能力的好处和维护成本。（博客 · 2026-12-30）
+  - 收获：我会在点击前换一下窗口位置，观察旧画面上的坐标会不会被直接沿用。测试只用无副作用的假页面。；这是作者对特定版本的观察。公开产品说明和实现推断分开读。
+  - 产品介绍：https://openai.com/index/meet-skydive/
 - [Harness · Loop · Graph：让 agent 真的把活干完](https://x.com/thedelost/status/2130631025994629299) — 作者把 agent 系统拆成模型之外的三层：Harness 管工具、权限和状态边界，Loop 把失败变成具体的缺陷单、只有接受、阻塞、耗尽三种停法，Graph 管依赖和并行，出错只让受影响的分支失效。原文没有实测数据，结论是作者的经验。（X 帖子 · 2026-12-29）
   - 收获：模型只提议动作，系统决定条件：禁止的动作在 harness 这道边界就停下，不靠提示词；下一次尝试需要一个理由：评估要独立，失败退回的是具体缺陷而不是“再写好一点”；重试不等于修复，修复只动没过的部分；Graph 让两路证据（支持和反驳）先汇合再验证；输入变了只让依赖它的产物失效，不全部重来；审批是一个证据包：最终产物、可追溯来源、当前检查结论、还没确定的地方；评估要覆盖缺证据、矛盾、工具失败、重启不重复副作用；Miko 的理解：Miko OS 的 deny/ask、hooks、CI 对应 harness，挑战者最多 3 轮对应 loop，仓库 DAG 对应 graph
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-thedelost-harness-loops-graphs/
@@ -61,6 +70,7 @@ Harness（32）、评测（27）、多智能体（25）、智能体架构（23�
 - [蜂群怎么组织，决定强模型能跑多远？](https://www.letta.com/blog/studying-swarm-architectures/) — Letta 用同一批模型比较 Message Board、Metaharness 与 Dynamic Workflows：同模型只换 harness，vLLM 优化加速从 +12.6% 到 +42.3%；Message Board 平均最强，Dynamic Workflows 更省成本，隔离 worker 的 Metaharness 明显最弱。蜂群没有抹平模型差距，反而把前沿模型优势放大。（博客 · 2026-12-29）
   - 收获：组织方式是一阶变量：同一模型换 harness，结果差三倍多；只比模型、不比协作拓扑，会把 harness 的功劳记到模型头上。；Message Board 的 peer-to-peer 消息让 worker 能快速报 bug、及时止损；共享状态和横向通信比各干各的隔离并行更重要。；Dynamic Workflows 把成本控制做得最好，但上限取决于 orchestrator 写出的 workflow 代码质量，强模型也可能在这一步失手。；蜂群放大而非缩小前沿差距：单 Flash +6.8%、Flash 蜂群 +11.3%、单 Astra +13.7%、Astra 蜂群 +33.6%，协调能力本身吃模型智力。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-letta-swarm-architectures/
+  - Letta 的原始发布帖：https://x.com/letta_ai/status/2137912782268068219
 - [CS329Z Lecture 4：Tool Use 与 Function Calling](https://www.youtube.com/watch?v=s0S38lz6O7M) — Lecture 4 从 RAG 的「把证据填进 context」走到「伸手改变世界」：为什么 LLM 需要工具（算不准、没见过、够不着），function calling 的调用循环，Toolformer/ToolkenGPT/Gorilla/ToolLLM 怎么训练模型用工具并治工具幻觉，接口从 REST 到 function calling 再到 MCP，以及 BFCL/τ-bench 评测里 pass^k 揭示的可靠性鸿沟。用订机票一个例子贯穿并行调用、报错恢复与付款审批。（课程 · 2026-12-29）
   - 收获：工具的第一性原理：LLM 算不准、没见过实时/私有数据、够不着外部世界；工具把「生成文本」变成「产生可验证的行动」，但每一次调用都是新的出错与注入面。；Gorilla 把 API 幻觉从 GPT-4 的 36.55% 降到 6.98%（作者报告）：检索感知训练（RAT）让模型先看文档再调用，而不是凭记忆编 API。；MCP（tools/list + tools/call）把工具接口标准化，2025 年 12 月捐给 Linux Foundation；标准化解决的是生态碎片化，不是可靠性本身。；τ-bench pass^k：GPT-4o 零售 61.2%、航空 35.2%，连做 8 次全对不到 25%——单次成功率会系统性高估 agent 的可部署性。；课程关系：L3 RAG 填证据 → L4 Tool Use 行动 → L5 Frameworks 组装，之后 patterns、memory、multi-agent、evaluation、safety。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-cs329z-lecture4-tool-use/
@@ -104,6 +114,7 @@ Harness（32）、评测（27）、多智能体（25）、智能体架构（23�
 - [用最后一只鲷鱼烧练习 Claude Code 的 12 条技巧](https://x.com/bcherny/status/2135821783450460597) — 两个客人同时下单，只剩最后一只鲷鱼烧。用这次并发冲突串起项目分工、后台执行、授权和验收，就能看到一条开发建议落地时需要哪些证据。（X 帖子 · 2026-12-25）
   - 收获：先让测试稳定重现两张订单，再交给编码助手修复。；重跑测试时同时查订单和库存。两个请求都显示成功，可能恰好说明修复失败。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-25-boris-claude-code-12-tips/
+  - Boris 的完整串首：https://x.com/bcherny/status/2135821781680509089
 - [面向人类注意力的 Harness 工程：拆解 MiniMax Bunny 的核心机制](https://x.com/Shijie_MiniMax/status/2135958034560291222) — 模型可以无限扩展，人的注意力不能：同时开 5–10 个会话时瓶颈变成审阅的人。MiniMax 的常驻管家 Bunny 站在单任务 agent 之上，用持久 Inbox/Outbox 事件底座、0.6E 后台软压缩加窗口外状态层、一层派单和两步验收、克制的主动性，把协调开销从人身上接走。数字多来自 MiniMax 自己的技术报告，注意力节省是模拟用户折算。（X 帖子 · 2026-12-24）
   - 收获：Always-On 指状态和账本常驻，不是模型常驻：没事件时 0 token，所有输入先进 Inbox、过零模型门禁才唤醒，对人只走 Outbox 一个口（L0 静默 / L1 知悉 / L2 打断）；早压缩不掉分：从 60% 拖到 95% 分数几乎不变却多花钱；关掉原文检索才掉分（0.65 → 0.47），跨段不能丢的东西进七节事项简报和工作状态账本；硬规则写成代码：只派一层、用户原话一字不改带给任务、交卷先机检再对照原话验实物，判断才交给只占约 10% token 的旗舰模型；代码核对（开源仓库 @83d6ef8）：一层派单、原话必填、2 秒合批、0.6E 换段都在代码里；打扰分级、主动简报、额度熔断、技能沉淀在开源仓库里找不到，独立复核默认关
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-24-shijie-minimax-bunny/

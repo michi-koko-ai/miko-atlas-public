@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-30-jia-harness-discovery",
+  "section": "agents",
+  "act": "note",
+  "type": "paper",
+  "title": "同样叫公平比较，预算按钱还是按次数？",
+  "url": "https://arxiv.org/html/2612.36303v1#S4.SS2",
+  "source": "Furong Jia 等 · arXiv:2612.36303v1",
+  "summary": "团队用两个基础模型、五项任务比较十一种搜索框架。预算从 API 开销换成候选数量后，半数任务与模型组合的首名发生了变化。",
+  "insights": [
+    "复做比较时同时列出花费、候选数、最终结果，也保留每次搜索走过的路径。",
+    "实验覆盖特定任务与两种模型，换预算就可能换名次，无法据此排出通用冠军。"
+  ],
+  "tags": [
+    "agent-harness",
+    "evaluation"
+  ],
+  "keywords": [
+    "补档",
+    "2026 年度选读",
+    "jia-harness-discovery",
+    "When Does the Harness Matter for LLM-Driven Discovery?"
+  ],
+  "sharedAt": "2026-12-30"
+}

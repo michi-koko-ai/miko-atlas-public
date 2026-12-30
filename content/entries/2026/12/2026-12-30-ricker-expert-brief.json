@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-30-ricker-expert-brief",
+  "section": "hci",
+  "act": "note",
+  "type": "x",
+  "title": "请 AI 当专家之前，把标准说清楚",
+  "url": "https://x.com/0xricker/status/2131775609281949913",
+  "source": "Ricker · @0xricker",
+  "summary": "这篇长帖用七行任务说明代替一个响亮的角色头衔。写给谁、怎样才够好、交付前怎么查，是其中最容易漏掉的条件。",
+  "insights": [
+    "把「专业点」换成「店长要在一分钟内看出哪三家门店亏损，每个数字能回到原表」。",
+    "模型具体表现和提效幅度是作者的观察。可复用的是把验收标准写进委托。"
+  ],
+  "tags": [
+    "prompting",
+    "human-ai-collaboration"
+  ],
+  "keywords": [
+    "补档",
+    "2026 年度选读",
+    "ricker-expert-brief",
+    "GPT-6.3 Astra Unlocked: How to Get Expert-Level Output on Every Single Prompt"
+  ],
+  "sharedAt": "2026-12-30"
+}

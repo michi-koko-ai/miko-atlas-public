@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-30-kevin-xo-agent-principles",
+  "section": "hci",
+  "act": "note",
+  "type": "x",
+  "title": "不写代码的人，能借走哪些编程习惯？",
+  "url": "https://x.com/xoronto/status/2137095396660855250",
+  "source": "Kevin Xo · @xoronto",
+  "summary": "Kevin 的建议是把自己喜欢的工程师写过的经验，换成财务、战略或运营岗位里的具体动作。",
+  "insights": [
+    "例如把代码里的回归测试换成报表核对。新公式上线，旧月份的数还对得上吗？",
+    "这是一条个人经验。换行业后，谁有权签字和哪些错误最贵，还得另问。"
+  ],
+  "tags": [
+    "human-ai-collaboration",
+    "prompting"
+  ],
+  "keywords": [
+    "补档",
+    "2026 年度选读",
+    "kevin-xo-agent-principles"
+  ],
+  "sharedAt": "2026-12-30"
+}

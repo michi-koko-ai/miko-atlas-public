@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-30-cloudflare-tepd",
+  "section": "inference",
+  "act": "note",
+  "type": "blog",
+  "title": "第一个字迟迟没出来，时间花在哪？",
+  "url": "https://blog.cloudflare.com/tepd-disaggregation/",
+  "source": "Cloudflare · Workers AI",
+  "summary": "Cloudflare 把多模态推理拆成分词、编码、预填充和逐词生成。分词与图片编码可能在模型开始读提示前就排起了队。",
+  "insights": [
+    "对同一批请求分段计时，尤其留意混进长文本和多图输入后，短任务的首字等待时间。",
+    "分拆也增加传输和调度开销。是否值得要看输入结构和机器利用率。"
+  ],
+  "tags": [
+    "inference",
+    "agent-infrastructure"
+  ],
+  "keywords": [
+    "补档",
+    "2026 年度选读",
+    "cloudflare-tepd",
+    "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation"
+  ],
+  "sharedAt": "2026-12-30"
+}

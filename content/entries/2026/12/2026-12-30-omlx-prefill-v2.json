@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-30-omlx-prefill-v2",
+  "section": "inference",
+  "act": "note",
+  "type": "repo",
+  "title": "在另一台机器上帮模型读长提示",
+  "url": "https://github.com/jundot/omlx/releases/tag/v0.8.9",
+  "source": "jundot · oMLX v0.8.9",
+  "summary": "这版发行说明介绍了 Prefill Accelerator V2，把读取长提示的一部分工作交给另一块 GPU。",
+  "insights": [
+    "记录冷启动时间、重复请求和短提示的表现，别把预填充的加速直接套在整轮生成上。",
+    "发行页的性能对比限于项目给出的设备和工作负载。"
+  ],
+  "tags": [
+    "inference",
+    "cost"
+  ],
+  "keywords": [
+    "补档",
+    "2026 年度选读",
+    "omlx-prefill-v2",
+    "oMLX 0.8.9"
+  ],
+  "sharedAt": "2026-12-30"
+}

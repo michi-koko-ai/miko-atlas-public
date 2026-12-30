@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-30-vercel-vgpu-visual-checks",
+  "section": "eval",
+  "act": "note",
+  "type": "blog",
+  "title": "程序跑通了，渐变却画反了",
+  "url": "https://vercel.com/blog/building-vgpu-a-webgpu-library-designed-by-and-for-agents",
+  "source": "Vercel · vgpu",
+  "summary": "Vercel 让助手在无窗口环境中渲染图像，取出已知位置的像素，检查颜色是否符合预期。着色器编译成功只说明第一步过关。",
+  "insights": [
+    "选两个本应一亮一暗的点，反过来渲染一次。检查能抓到这次颠倒，才有理由把它留下。",
+    "像素测试只能核对写出来的性质。画面是否自然仍要看整体。"
+  ],
+  "tags": [
+    "evaluation",
+    "coding-agents"
+  ],
+  "keywords": [
+    "补档",
+    "2026 年度选读",
+    "vercel-vgpu-visual-checks",
+    "Building vgpu, a WebGPU library designed by and for agents"
+  ],
+  "sharedAt": "2026-12-30"
+}

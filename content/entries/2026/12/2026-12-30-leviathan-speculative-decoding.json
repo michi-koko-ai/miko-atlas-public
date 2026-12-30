@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-30-leviathan-speculative-decoding",
+  "section": "inference",
+  "act": "note",
+  "type": "paper",
+  "title": "让小模型起草，为什么仍能保留大模型的分布？",
+  "url": "https://proceedings.mlr.press/v202/leviathan23a.html",
+  "source": "Yaniv Leviathan、Matan Kalman、Yossi Matias · ICML 2023",
+  "summary": "投机解码先让近似模型提出候选，再并行核对。接受概率和拒绝后的修正共同保证在论文条件下保留目标分布。",
+  "insights": [
+    "把每个草稿被接受的长度、草稿成本和校验耗时一起记录，再看每秒能留下多少词元。",
+    "保留分布与复现某一次输出是两回事。论文中的速度变化只适用于相应实验条件。"
+  ],
+  "tags": [
+    "inference",
+    "llm"
+  ],
+  "keywords": [
+    "延伸阅读",
+    "2026 年度选读",
+    "leviathan-speculative-decoding",
+    "Fast Inference from Transformers via Speculative Decoding"
+  ],
+  "sharedAt": "2026-12-30",
+  "links": [
+    [
+      "论文 PDF",
+      "https://proceedings.mlr.press/v202/leviathan23a/leviathan23a.pdf"
+    ]
+  ]
+}

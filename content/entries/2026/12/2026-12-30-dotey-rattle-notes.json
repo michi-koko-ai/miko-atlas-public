@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-30-dotey-rattle-notes",
+  "section": "eval",
+  "act": "note",
+  "type": "x",
+  "title": "编译器能替你证明到哪一步？",
+  "url": "https://x.com/dotey/status/2133981150892728435",
+  "source": "宝玉 · @dotey",
+  "summary": "宝玉用函数约定解释研究语言 Rattle，再列出验证链条里仍受信任的部分。读证明时，先找被承诺的性质。",
+  "insights": [
+    "若合同只说金额非负，证明通过也不能说明折扣算对了。把业务要求和可证明的条件一项项对上。",
+    "这篇是中文导读。范围随项目版本变化，保留仓库入口核对。"
+  ],
+  "tags": [
+    "evaluation",
+    "reproducibility"
+  ],
+  "keywords": [
+    "补档",
+    "2026 年度选读",
+    "dotey-rattle-notes"
+  ],
+  "sharedAt": "2026-12-30",
+  "links": [
+    [
+      "项目仓库",
+      "https://github.com/anthropics/rattle"
+    ]
+  ]
+}
