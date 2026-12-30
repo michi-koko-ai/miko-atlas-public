@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-30-karpathy-microgpt",
+  "section": "ai",
+  "act": "note",
+  "type": "blog",
+  "title": "教模型拼名字，谁教它停下来？",
+  "url": "https://karpathy.github.io/2026/02/12/microgpt/",
+  "source": "Andrej Karpathy · 2026-02-12",
+  "summary": "microgpt 用约两百行 Python 串起训练和生成。每个名字前后都有相同的边界标记。预测完最后一个字母，还要学会预测这个标记。",
+  "insights": [
+    "在纸上写下「边界、a、n、a、边界」。遮住右边，每次只露出下一个符号。数一数，要猜几次才能拼完并知道该停了？",
+    "答案是四次。这里按字符拆分名字，并共用首尾标记，其他模型可以用不同的词元和停止规则。"
+  ],
+  "tags": [
+    "llm",
+    "learning-path"
+  ],
+  "keywords": [
+    "作者选读",
+    "2026 年度选读",
+    "karpathy-microgpt",
+    "microgpt"
+  ],
+  "sharedAt": "2026-12-30"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-30-martin-eval-design",
+  "section": "eval",
+  "act": "note",
+  "type": "blog",
+  "title": "同一份答案，评分器会给两次同分吗？",
+  "url": "https://claude.dev/blog/automating-eval-design-and-hillclimbing/",
+  "source": "Lance Martin · claude.dev · 2026-09-28",
+  "summary": "Lance 在改进助手前先诊断评测。把同一个输出交给评分器两次，看判定是否一致。调试用的案例与最终检查也要分开。",
+  "insights": [
+    "交两份数字相同的退款表。一份保留公式，另一份把公式换成常数。先让评分器重复判，再看它有没有查公式。",
+    "两次判得一样，只能说明这两次一致。如果奖励目标写错了，评分器每次都能稳定地判错。"
+  ],
+  "tags": [
+    "evaluation",
+    "reproducibility"
+  ],
+  "keywords": [
+    "作者选读",
+    "2026 年度选读",
+    "martin-eval-design",
+    "Automating eval design and hillclimbing with Claude"
+  ],
+  "sharedAt": "2026-12-30"
+}

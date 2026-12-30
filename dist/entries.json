@@ -7262,6 +7262,56 @@
    "sharedAt": "2026-12-30"
   },
   {
+   "id": "2026-12-30-karpathy-knowledge-bases",
+   "section": "memory",
+   "act": "note",
+   "type": "x",
+   "title": "把问答存回笔记，下次还能找到证据吗？",
+   "url": "https://x.com/karpathy/status/2039805659525644595",
+   "source": "Andrej Karpathy · X · 2026-04-02",
+   "summary": "Karpathy 把原始材料和模型整理的笔记分开保存，用反向链接连起来。有价值的问答会回到笔记库，他也让模型寻找其中的冲突。",
+   "insights": [
+    "给一句「退款已经到账」加一条原始凭据。隔天只打开笔记，看看能否找到那笔流水，并分清申请时间和到账时间。",
+    "这是作者的个人工作流。重复引用同一条回答，不会多出一份独立证据。"
+   ],
+   "tags": [
+    "context-engineering",
+    "agent-memory"
+   ],
+   "keywords": [
+    "作者选读",
+    "2026 年度选读",
+    "karpathy-knowledge-bases",
+    "LLM Knowledge Bases"
+   ],
+   "sharedAt": "2026-12-30"
+  },
+  {
+   "id": "2026-12-30-karpathy-microgpt",
+   "section": "ai",
+   "act": "note",
+   "type": "blog",
+   "title": "教模型拼名字，谁教它停下来？",
+   "url": "https://karpathy.github.io/2026/02/12/microgpt/",
+   "source": "Andrej Karpathy · 2026-02-12",
+   "summary": "microgpt 用约两百行 Python 串起训练和生成。每个名字前后都有相同的边界标记。预测完最后一个字母，还要学会预测这个标记。",
+   "insights": [
+    "在纸上写下「边界、a、n、a、边界」。遮住右边，每次只露出下一个符号。数一数，要猜几次才能拼完并知道该停了？",
+    "答案是四次。这里按字符拆分名字，并共用首尾标记，其他模型可以用不同的词元和停止规则。"
+   ],
+   "tags": [
+    "llm",
+    "learning-path"
+   ],
+   "keywords": [
+    "作者选读",
+    "2026 年度选读",
+    "karpathy-microgpt",
+    "microgpt"
+   ],
+   "sharedAt": "2026-12-30"
+  },
+  {
    "id": "2026-12-30-kevin-xo-agent-principles",
    "section": "hci",
    "act": "note",
@@ -7366,6 +7416,56 @@
    "sharedAt": "2026-12-30"
   },
   {
+   "id": "2026-12-30-martin-agent-patterns",
+   "section": "memory",
+   "act": "note",
+   "type": "blog",
+   "title": "删掉一页上下文，还能回到原记录吗？",
+   "url": "https://rlancemartin.github.io/2026/01/09/agent_design/",
+   "source": "Lance Martin · 2026-01-09",
+   "summary": "Lance 梳理了几种长任务中的信息管理办法。有的助手把工具返回的长内容另存为文件，需要时再读回来，给当前工作留出空间。",
+   "insights": [
+    "把两次退款的长日志换成一行摘要和两个记录编号。找一个没看过日志的人，试试能否靠编号找出原始时间。",
+    "文件会过期，接手的人也可能没有权限。保留入口以后，要实际试一次回查。"
+   ],
+   "tags": [
+    "context-engineering",
+    "agent-architecture"
+   ],
+   "keywords": [
+    "作者选读",
+    "2026 年度选读",
+    "martin-agent-patterns",
+    "Agent design patterns"
+   ],
+   "sharedAt": "2026-12-30"
+  },
+  {
+   "id": "2026-12-30-martin-eval-design",
+   "section": "eval",
+   "act": "note",
+   "type": "blog",
+   "title": "同一份答案，评分器会给两次同分吗？",
+   "url": "https://claude.dev/blog/automating-eval-design-and-hillclimbing/",
+   "source": "Lance Martin · claude.dev · 2026-09-28",
+   "summary": "Lance 在改进助手前先诊断评测。把同一个输出交给评分器两次，看判定是否一致。调试用的案例与最终检查也要分开。",
+   "insights": [
+    "交两份数字相同的退款表。一份保留公式，另一份把公式换成常数。先让评分器重复判，再看它有没有查公式。",
+    "两次判得一样，只能说明这两次一致。如果奖励目标写错了，评分器每次都能稳定地判错。"
+   ],
+   "tags": [
+    "evaluation",
+    "reproducibility"
+   ],
+   "keywords": [
+    "作者选读",
+    "2026 年度选读",
+    "martin-eval-design",
+    "Automating eval design and hillclimbing with Claude"
+   ],
+   "sharedAt": "2026-12-30"
+  },
+  {
    "id": "2026-12-30-matt-shumer-something-big",
    "section": "ai",
    "act": "note",
@@ -7442,6 +7542,10 @@
      "https://michi-koko-ai.github.io/miko-atlas-public/2026/#more"
     ],
     [
+     "三位作者，六篇补读",
+     "https://michi-koko-ai.github.io/miko-atlas-public/2026/#authors"
+    ],
+    [
      "参考帖与十条原文",
      "https://michi-koko-ai.github.io/miko-atlas-public/2026/#rachel"
     ]
@@ -7495,6 +7599,56 @@
     "2026 年度选读",
     "omlx-prefill-v2",
     "oMLX 0.8.9"
+   ],
+   "sharedAt": "2026-12-30"
+  },
+  {
+   "id": "2026-12-30-osmani-good-writing",
+   "section": "hci",
+   "act": "note",
+   "type": "x",
+   "title": "这句话，你会当面说给同事听吗？",
+   "url": "https://x.com/addyosmani/status/2130198795678015606",
+   "source": "Addy Osmani · X · 2026-12-08",
+   "summary": "Addy 会请助手挑错，也把稿子念出声。眼睛跳过去的长句，嘴巴常常读不顺。作者自己的判断和经历仍得自己写。",
+   "insights": [
+    "把一句「全面提升效率」读给同事听。假如重复的退款只需要核对一次了，就说清原来要对几遍、现在怎么查。",
+    "例子是我的练习。改得具体以后，还得逐项查证。没有实际记录，就把猜测写成问题。"
+   ],
+   "tags": [
+    "human-ai-collaboration",
+    "prompting"
+   ],
+   "keywords": [
+    "作者选读",
+    "2026 年度选读",
+    "osmani-good-writing",
+    "Good writing, with or without an agent"
+   ],
+   "sharedAt": "2026-12-30"
+  },
+  {
+   "id": "2026-12-30-osmani-learning",
+   "section": "hci",
+   "act": "note",
+   "type": "blog",
+   "title": "关掉助手，我能解释它修了什么吗？",
+   "url": "https://addyosmani.com/blog/dont-outsource-learning/",
+   "source": "Addy Osmani · 2026-05-16",
+   "summary": "Addy 把交付和学习分开看。他建议在求助前写一个猜测，遇到陌生问题先问原理和取舍，再看代码。",
+   "insights": [
+    "假设同一笔退款在日报里出现两次。先写出两种可能，再说哪条记录能排除其中一种。看完修复，明天换一道题自己试。",
+    "一次性脚本和长期维护的系统，值得花的学习时间不同。解释得出这次改动，也要看下一次会不会用。"
+   ],
+   "tags": [
+    "learning-path",
+    "coding-agents"
+   ],
+   "keywords": [
+    "作者选读",
+    "2026 年度选读",
+    "osmani-learning",
+    "Don't Outsource the Learning"
    ],
    "sharedAt": "2026-12-30"
   },
@@ -11379,6 +11533,18 @@
     ],
     "label": "论文"
    },
+   "2026-12-30-karpathy-knowledge-bases": {
+    "channel": "reading",
+    "subjects": [
+     "memory"
+    ],
+    "label": "X 帖子"
+   },
+   "2026-12-30-karpathy-microgpt": {
+    "channel": "reading",
+    "subjects": [],
+    "label": "博客"
+   },
    "2026-12-30-kevin-xo-agent-principles": {
     "channel": "reading",
     "subjects": [
@@ -11406,6 +11572,18 @@
     ],
     "label": "论文"
    },
+   "2026-12-30-martin-agent-patterns": {
+    "channel": "reading",
+    "subjects": [],
+    "label": "博客"
+   },
+   "2026-12-30-martin-eval-design": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "博客"
+   },
    "2026-12-30-matt-shumer-something-big": {
     "channel": "reading",
     "subjects": [
@@ -11430,6 +11608,18 @@
      "inference"
     ],
     "label": "代码库"
+   },
+   "2026-12-30-osmani-good-writing": {
+    "channel": "reading",
+    "subjects": [
+     "people"
+    ],
+    "label": "X 帖子"
+   },
+   "2026-12-30-osmani-learning": {
+    "channel": "reading",
+    "subjects": [],
+    "label": "博客"
    },
    "2026-12-30-qwen-code-skills-path": {
     "channel": "reading",

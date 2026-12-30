@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-30-karpathy-knowledge-bases",
+  "section": "memory",
+  "act": "note",
+  "type": "x",
+  "title": "把问答存回笔记，下次还能找到证据吗？",
+  "url": "https://x.com/karpathy/status/2039805659525644595",
+  "source": "Andrej Karpathy · X · 2026-04-02",
+  "summary": "Karpathy 把原始材料和模型整理的笔记分开保存，用反向链接连起来。有价值的问答会回到笔记库，他也让模型寻找其中的冲突。",
+  "insights": [
+    "给一句「退款已经到账」加一条原始凭据。隔天只打开笔记，看看能否找到那笔流水，并分清申请时间和到账时间。",
+    "这是作者的个人工作流。重复引用同一条回答，不会多出一份独立证据。"
+  ],
+  "tags": [
+    "context-engineering",
+    "agent-memory"
+  ],
+  "keywords": [
+    "作者选读",
+    "2026 年度选读",
+    "karpathy-knowledge-bases",
+    "LLM Knowledge Bases"
+  ],
+  "sharedAt": "2026-12-30"
+}

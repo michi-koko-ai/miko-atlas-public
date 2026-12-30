@@ -2,9 +2,9 @@
 
 [先看首图](https://michi-koko-ai.github.io/miko-atlas-public/2026/)　·　[按主题搜索](https://michi-koko-ai.github.io/miko-atlas-public/2026/#all)　·　[对照 Rachel 的十条](https://michi-koko-ai.github.io/miko-atlas-public/2026/#rachel)
 
-2026 年的 205 条笔记按主来源合并为 201 组。同一来源有多篇笔记时，各版均列出。另有 9 组早期笔记、15 组补档、7 组参考帖相关资料和 5 组延伸阅读，共 237 组。原始作品可能早于笔记录入时间。
+2026 年的 205 条笔记按主来源合并为 201 组。同一来源有多篇笔记时，各版均列出。另有 9 组早期笔记、15 组补档、7 组参考帖相关资料、5 组延伸阅读和 6 组作者选读，共 243 组。原始作品可能早于笔记录入时间。
 
-[年度目录](#年度目录) · [早期归档](#早期归档) · [补档](#补档) · [参考帖延伸](#参考帖延伸) · [延伸阅读](#延伸阅读)
+[年度目录](#年度目录) · [早期归档](#早期归档) · [补档](#补档) · [参考帖延伸](#参考帖延伸) · [延伸阅读](#延伸阅读) · [作者选读](#作者选读)
 
 ## 年度目录
 
@@ -2075,3 +2075,89 @@ LongMemEval 用 500 道问题评估五类能力，包括跨会话推理、时间
 范围　保留分布与复现某一次输出是两回事。论文中的速度变化只适用于相应实验条件。
 
 [原文](https://proceedings.mlr.press/v202/leviathan23a.html) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-12-30-leviathan-speculative-decoding) · [论文 PDF](https://proceedings.mlr.press/v202/leviathan23a/leviathan23a.pdf)
+
+
+## 作者选读
+
+### 人机交互 · 2 组
+
+#### 关掉助手，我能解释它修了什么吗？
+
+2026-12-30　/　博客　/　Addy Osmani · 2026-05-16
+
+Addy 把交付和学习分开看。他建议在求助前写一个猜测，遇到陌生问题先问原理和取舍，再看代码。
+
+可以试试　假设同一笔退款在日报里出现两次。先写出两种可能，再说哪条记录能排除其中一种。看完修复，明天换一道题自己试。
+
+范围　一次性脚本和长期维护的系统，值得花的学习时间不同。解释得出这次改动，也要看下一次会不会用。
+
+[原文](https://addyosmani.com/blog/dont-outsource-learning/) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-12-30-osmani-learning)
+
+#### 这句话，你会当面说给同事听吗？
+
+2026-12-30　/　X 帖　/　Addy Osmani · X · 2026-12-08
+
+Addy 会请助手挑错，也把稿子念出声。眼睛跳过去的长句，嘴巴常常读不顺。作者自己的判断和经历仍得自己写。
+
+可以试试　把一句「全面提升效率」读给同事听。假如重复的退款只需要核对一次了，就说清原来要对几遍、现在怎么查。
+
+范围　例子是我的练习。改得具体以后，还得逐项查证。没有实际记录，就把猜测写成问题。
+
+[原文](https://x.com/addyosmani/status/2130198795678015606) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-12-30-osmani-good-writing)
+
+
+### 记忆与上下文 · 2 组
+
+#### 删掉一页上下文，还能回到原记录吗？
+
+2026-12-30　/　博客　/　Lance Martin · 2026-01-09
+
+Lance 梳理了几种长任务中的信息管理办法。有的助手把工具返回的长内容另存为文件，需要时再读回来，给当前工作留出空间。
+
+可以试试　把两次退款的长日志换成一行摘要和两个记录编号。找一个没看过日志的人，试试能否靠编号找出原始时间。
+
+范围　文件会过期，接手的人也可能没有权限。保留入口以后，要实际试一次回查。
+
+[原文](https://rlancemartin.github.io/2026/01/09/agent_design/) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-12-30-martin-agent-patterns)
+
+#### 把问答存回笔记，下次还能找到证据吗？
+
+2026-12-30　/　X 帖　/　Andrej Karpathy · X · 2026-04-02
+
+Karpathy 把原始材料和模型整理的笔记分开保存，用反向链接连起来。有价值的问答会回到笔记库，他也让模型寻找其中的冲突。
+
+可以试试　给一句「退款已经到账」加一条原始凭据。隔天只打开笔记，看看能否找到那笔流水，并分清申请时间和到账时间。
+
+范围　这是作者的个人工作流。重复引用同一条回答，不会多出一份独立证据。
+
+[原文](https://x.com/karpathy/status/2039805659525644595) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-12-30-karpathy-knowledge-bases)
+
+
+### 评测与安全 · 1 组
+
+#### 同一份答案，评分器会给两次同分吗？
+
+2026-12-30　/　博客　/　Lance Martin · claude.dev · 2026-09-28
+
+Lance 在改进助手前先诊断评测。把同一个输出交给评分器两次，看判定是否一致。调试用的案例与最终检查也要分开。
+
+可以试试　交两份数字相同的退款表。一份保留公式，另一份把公式换成常数。先让评分器重复判，再看它有没有查公式。
+
+范围　两次判得一样，只能说明这两次一致。如果奖励目标写错了，评分器每次都能稳定地判错。
+
+[原文](https://claude.dev/blog/automating-eval-design-and-hillclimbing/) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-12-30-martin-eval-design)
+
+
+### AI 与训练 · 1 组
+
+#### 教模型拼名字，谁教它停下来？
+
+2026-12-30　/　博客　/　Andrej Karpathy · 2026-02-12
+
+microgpt 用约两百行 Python 串起训练和生成。每个名字前后都有相同的边界标记。预测完最后一个字母，还要学会预测这个标记。
+
+可以试试　在纸上写下「边界、a、n、a、边界」。遮住右边，每次只露出下一个符号。数一数，要猜几次才能拼完并知道该停了？
+
+范围　答案是四次。这里按字符拆分名字，并共用首尾标记，其他模型可以用不同的词元和停止规则。
+
+[原文](https://karpathy.github.io/2026/02/12/microgpt/) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-12-30-karpathy-microgpt)

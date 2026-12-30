@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-30-osmani-learning",
+  "section": "hci",
+  "act": "note",
+  "type": "blog",
+  "title": "关掉助手，我能解释它修了什么吗？",
+  "url": "https://addyosmani.com/blog/dont-outsource-learning/",
+  "source": "Addy Osmani · 2026-05-16",
+  "summary": "Addy 把交付和学习分开看。他建议在求助前写一个猜测，遇到陌生问题先问原理和取舍，再看代码。",
+  "insights": [
+    "假设同一笔退款在日报里出现两次。先写出两种可能，再说哪条记录能排除其中一种。看完修复，明天换一道题自己试。",
+    "一次性脚本和长期维护的系统，值得花的学习时间不同。解释得出这次改动，也要看下一次会不会用。"
+  ],
+  "tags": [
+    "learning-path",
+    "coding-agents"
+  ],
+  "keywords": [
+    "作者选读",
+    "2026 年度选读",
+    "osmani-learning",
+    "Don't Outsource the Learning"
+  ],
+  "sharedAt": "2026-12-30"
+}

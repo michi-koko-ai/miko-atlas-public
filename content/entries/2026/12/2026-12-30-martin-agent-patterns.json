@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-30-martin-agent-patterns",
+  "section": "memory",
+  "act": "note",
+  "type": "blog",
+  "title": "删掉一页上下文，还能回到原记录吗？",
+  "url": "https://rlancemartin.github.io/2026/01/09/agent_design/",
+  "source": "Lance Martin · 2026-01-09",
+  "summary": "Lance 梳理了几种长任务中的信息管理办法。有的助手把工具返回的长内容另存为文件，需要时再读回来，给当前工作留出空间。",
+  "insights": [
+    "把两次退款的长日志换成一行摘要和两个记录编号。找一个没看过日志的人，试试能否靠编号找出原始时间。",
+    "文件会过期，接手的人也可能没有权限。保留入口以后，要实际试一次回查。"
+  ],
+  "tags": [
+    "context-engineering",
+    "agent-architecture"
+  ],
+  "keywords": [
+    "作者选读",
+    "2026 年度选读",
+    "martin-agent-patterns",
+    "Agent design patterns"
+  ],
+  "sharedAt": "2026-12-30"
+}
