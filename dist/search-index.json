@@ -1085,6 +1085,42 @@
    ]
   },
   {
+   "id": "entry:2026-12-30-cs329z-lecture5-frameworks",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-30-cs329z-lecture5-frameworks",
+   "island": "agents",
+   "date": "2026-12-30",
+   "title": "CS329Z Lecture 5：框架与编排 DSPy vs LangGraph",
+   "url": "https://www.youtube.com/watch?v=q0Q-Hy8TTps",
+   "summary": "Lecture 5 从工具走到框架与编排：三支柱（数据/系统/评估）、控制流谱系（模型→工作流→智能体）、同一邮件→日历例子四种写法。DSPy 签名=做什么、模块=怎么做、GEPA 优化器把 Gemma 3 12B 从 55% 提到 100%；LangGraph 状态/节点/边显式图；harness 车库（mini-SWE-agent/OpenHands/Pi/OpenClaw）与 HarnessTax；Temporal 可靠编排与可观测性。讲者为 DSPy 贡献者，立场已标注。",
+   "insights": [
+    "框架的本质是抽象：像 PyTorch 之于反向传播，DSPy/LangGraph 抽象提示与控制流，但要能回答 show me the prompt。",
+    "三支柱缺一不可：没有数据和评估的 agent 只是演示；指标可被 hack，优化器会过拟合。",
+    "DSPy≈Python 控制流+提示优化，LangGraph≈显式健壮的图；两者可组合，DSPy 节点放进 LangGraph。",
+    "harness 本身是变量：同一模型不同 harness 分数差可达两位数；先简单、工作流可能胜过智能体。"
+   ],
+   "tags": [
+    "Harness",
+    "编排与长任务",
+    "评测",
+    "编程智能体",
+    "agent-harness",
+    "orchestration",
+    "evaluation",
+    "coding-agents"
+   ],
+   "keywords": [
+    "cs329z",
+    "lecture5",
+    "dspy",
+    "langgraph",
+    "frameworks",
+    "harness",
+    "temporal",
+    "gepa"
+   ]
+  },
+  {
    "id": "entry:2026-12-30-contextual-retrieval",
    "kind": "entry",
    "anchor": "#entry-2026-12-30-contextual-retrieval",

@@ -4,7 +4,7 @@
 
 作者：Miko
 更新于：2026-12-30
-条目总数：261
+条目总数：262
 
 ## 如何读取
 - 全部数据（JSON）：同目录 entries.json，或页面内 <script type="application/json" id="miko-data">
@@ -70,7 +70,7 @@
   - Persistent reasoning（OpenAI API 指南） #entry-2026-12-12-openai-persistent-reasoning
 
 ## 标签
-多智能体（multi-agent，32）、编程智能体（coding-agents，40）、主动式智能体（proactive-agents，29）、智能体架构（agent-architecture，28）、Harness（agent-harness，42）、Agent 基础设施（agent-infrastructure，15）、企业智能体（enterprise-agents，7）、MCP 与工具（mcp，6）、编排与长任务（orchestration，22）、可观测性（observability，10）、智能体记忆（agent-memory，44）、上下文工程（context-engineering，29）、上下文压缩（context-compaction，7）、自我改进（self-improvement，15）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，20）、模型路由（model-routing，6）、成本（cost，13）、评测（evaluation，68）、失败分析（failure-analysis，5）、安全与权限（security，23）、AI 安全与对齐（ai-safety，17）、RL 环境（rl-environments，9）、代码审查与验证（code-review，10）、人在回路（human-in-the-loop，25）、注意力与打扰（attention，13）、人与 AI 协作（human-ai-collaboration，35）、提示词（prompting，10）、大模型（llm，17）、AI 与经济（ai-economics，18）、学习路线与综述（learning-path，27）、AI 产品与发布（ai-products，17）、可复现（reproducibility，8）、AI 预测与未来（ai-predictions，5）、软件工程（software-engineering，1）、宏观经济（macro-economics，1）、内容分发（content-distribution，2）
+多智能体（multi-agent，32）、编程智能体（coding-agents，41）、主动式智能体（proactive-agents，29）、智能体架构（agent-architecture，28）、Harness（agent-harness，43）、Agent 基础设施（agent-infrastructure，15）、企业智能体（enterprise-agents，7）、MCP 与工具（mcp，6）、编排与长任务（orchestration，23）、可观测性（observability，10）、智能体记忆（agent-memory，44）、上下文工程（context-engineering，29）、上下文压缩（context-compaction，7）、自我改进（self-improvement，15）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，20）、模型路由（model-routing，6）、成本（cost，13）、评测（evaluation，69）、失败分析（failure-analysis，5）、安全与权限（security，23）、AI 安全与对齐（ai-safety，17）、RL 环境（rl-environments，9）、代码审查与验证（code-review，10）、人在回路（human-in-the-loop，25）、注意力与打扰（attention，13）、人与 AI 协作（human-ai-collaboration，35）、提示词（prompting，10）、大模型（llm，17）、AI 与经济（ai-economics，18）、学习路线与综述（learning-path，27）、AI 产品与发布（ai-products，17）、可复现（reproducibility，8）、AI 预测与未来（ai-predictions，5）、软件工程（software-engineering，1）、宏观经济（macro-economics，1）、内容分发（content-distribution，2）
 
 ## 总结
 - 日报 2026 年 12 月 24 日：能做，不等于能执行
@@ -231,7 +231,7 @@
 134. 2026-12-30 评测与安全：跑五次，有一次过就够了吗？；编译器能替你证明到哪一步？；零数据留存，谁还在保管日志？；工程任务怎样变成了创作活动？；读一份安全通报，先画出事件边界；同一份答案，评分器会给两次同分吗？；偶尔成功和每次都成功，差多远？；程序跑通了，渐变却画反了
 135. 2026-12-30 记忆与上下文：长任务里，哪些东西值得一直放在眼前？；搜到「改送 B 店」，少了哪几个字？；把问答存回笔记，下次还能找到证据吗？；长期记忆测什么？旧答案变了怎么办？；删掉一页上下文，还能回到原记录吗？；别存、忘掉、这次别用，有什么区别？；存下来的，眼前就能看到吗？；上周在 B 店，这周还在那里吗？；今天才记下，今天还有效吗？
 136. 2026-12-30 AI 推理：第一个字迟迟没出来，时间花在哪？；让小模型起草，为什么仍能保留大模型的分布？；在另一台机器上帮模型读长提示
-137. 2026-12-30 AI Agents：实时桌面助手看到的是哪一帧？；同样叫公平比较，预算按钱还是按次数？；把一个项目交代清楚，先写哪三件事？；让 Muse 每天自己刷 X 进化：100 分筛选的养成回路；技能换了运行目录，什么会先坏？；说了「先问我」，它就会停下吗？
+137. 2026-12-30 AI Agents：CS329Z Lecture 5：框架与编排 DSPy vs LangGraph；实时桌面助手看到的是哪一帧？；同样叫公平比较，预算按钱还是按次数？；把一个项目交代清楚，先写哪三件事？；让 Muse 每天自己刷 X 进化：100 分筛选的养成回路；技能换了运行目录，什么会先坏？；说了「先问我」，它就会停下吗？
 
 ## 岛屿与条目
 
@@ -414,6 +414,11 @@
 - [实时桌面助手看到的是哪一帧？](https://gaocegege.com/Blog/genai/codex-skydive) — 作者从本地版本观察桌面端屏幕、语音与操作之间的配合，点出依赖系统原生能力的好处和维护成本。（整理 · 博客 · gaocegege · 博客 · 分享于 2026-12-30） #entry-2026-12-30-gaocegege-skydive-desktop
   - 收获：我会在点击前换一下窗口位置，观察旧画面上的坐标会不会被直接沿用。测试只用无副作用的假页面。；这是作者对特定版本的观察。公开产品说明和实现推断分开读。
   - 产品介绍：https://openai.com/index/meet-skydive/
+- [CS329Z Lecture 5：框架与编排 DSPy vs LangGraph](https://www.youtube.com/watch?v=q0Q-Hy8TTps) — Lecture 5 从工具走到框架与编排：三支柱（数据/系统/评估）、控制流谱系（模型→工作流→智能体）、同一邮件→日历例子四种写法。DSPy 签名=做什么、模块=怎么做、GEPA 优化器把 Gemma 3 12B 从 55% 提到 100%；LangGraph 状态/节点/边显式图；harness 车库（mini-SWE-agent/OpenHands/Pi/OpenClaw）与 HarnessTax；Temporal 可靠编排与可观测性。讲者为 DSPy 贡献者，立场已标注。（学习 · 课程 · Stanford CS329Z · Michael Ryan · 分享于 2026-12-30） #entry-2026-12-30-cs329z-lecture5-frameworks
+  - 收获：框架的本质是抽象：像 PyTorch 之于反向传播，DSPy/LangGraph 抽象提示与控制流，但要能回答 show me the prompt。；三支柱缺一不可：没有数据和评估的 agent 只是演示；指标可被 hack，优化器会过拟合。；DSPy≈Python 控制流+提示优化，LangGraph≈显式健壮的图；两者可组合，DSPy 节点放进 LangGraph。；harness 本身是变量：同一模型不同 harness 分数差可达两位数；先简单、工作流可能胜过智能体。
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-cs329z-lecture5-frameworks/
+  - 幻灯片：https://web.stanford.edu/class/cs329z/slides/lecture05.pdf
+  - 代码：https://github.com/cs329z/lecture5-frameworks
 - [Harness · Loop · Graph：让 agent 真的把活干完](https://x.com/thedelost/status/2130631025994629299) — 作者把 agent 系统拆成模型之外的三层：Harness 管工具、权限和状态边界，Loop 把失败变成具体的缺陷单、只有接受、阻塞、耗尽三种停法，Graph 管依赖和并行，出错只让受影响的分支失效。原文没有实测数据，结论是作者的经验。（阅读 · X 帖子 · @thedelost on X（delost，2026-12-09） · 分享于 2026-12-29） #entry-2026-12-29-thedelost-harness-loops-graphs
   - 收获：模型只提议动作，系统决定条件：禁止的动作在 harness 这道边界就停下，不靠提示词；下一次尝试需要一个理由：评估要独立，失败退回的是具体缺陷而不是“再写好一点”；重试不等于修复，修复只动没过的部分；Graph 让两路证据（支持和反驳）先汇合再验证；输入变了只让依赖它的产物失效，不全部重来；审批是一个证据包：最终产物、可追溯来源、当前检查结论、还没确定的地方；评估要覆盖缺证据、矛盾、工具失败、重启不重复副作用；Miko 的理解：Miko OS 的 deny/ask、hooks、CI 对应 harness，挑战者最多 3 轮对应 loop，仓库 DAG 对应 graph
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-thedelost-harness-loops-graphs/
