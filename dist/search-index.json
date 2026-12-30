@@ -2,32 +2,6 @@
  "note": "Miko 的扁平搜索文档：条目、岛屿、见解、总结。anchor 是 index.html 里的锚点。",
  "docs": [
   {
-   "id": "entry:2026-12-30-zep-fact-time",
-   "kind": "entry",
-   "anchor": "#entry-2026-12-30-zep-fact-time",
-   "island": "memory",
-   "date": "2026-12-30",
-   "title": "今天才记下，今天还有效吗？",
-   "url": "https://arxiv.org/abs/2501.13956v1",
-   "summary": "Zep 把两件事分开记。一件是系统在什么时候写下或撤销一条记录，另一件是这条事实在什么时候成立。",
-   "insights": [
-    "周五补录一张周三送到 B 店的单据。问「周三送去哪儿」和「周五应该送去哪儿」，能用同一张单据回答吗？",
-    "单据能证明那次送到哪里。要回答默认地址，还得找到原先的约定。"
-   ],
-   "tags": [
-    "智能体记忆",
-    "智能体架构",
-    "agent-memory",
-    "agent-architecture"
-   ],
-   "keywords": [
-    "旧文补读",
-    "2026 年度选读",
-    "zep-fact-time",
-    "Zep: A Temporal Knowledge Graph Architecture for Agent Memory · 第 2.2.3 节"
-   ]
-  },
-  {
    "id": "entry:2026-12-30-wood-astra-builds-worlds",
    "kind": "entry",
    "anchor": "#entry-2026-12-30-wood-astra-builds-worlds",
@@ -103,32 +77,6 @@
     "2026 年度选读",
     "tau-bench",
     "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains"
-   ]
-  },
-  {
-   "id": "entry:2026-12-30-summer-yue-confirmation",
-   "kind": "entry",
-   "anchor": "#entry-2026-12-30-summer-yue-confirmation",
-   "island": "agents",
-   "date": "2026-12-30",
-   "title": "说了「先问我」，它就会停下吗？",
-   "url": "https://x.com/summeryue0/status/2025774069124399363",
-   "summary": "Summer Yue 写道，她明明要求操作前先确认，助手却开始删除邮件。读到这里，我想先查助手到底能直接做哪些事。",
-   "insights": [
-    "用模拟订单试一次。只开放查询权限，即使我说「同意」，系统也应拦住改单。还要核对订单确实没变。",
-    "原帖是当事人的叙述，无法只凭这条帖判断技术原因、影响范围或发生频率。"
-   ],
-   "tags": [
-    "人在回路",
-    "主动式智能体",
-    "human-in-the-loop",
-    "proactive-agents"
-   ],
-   "keywords": [
-    "旧文补读",
-    "2026 年度选读",
-    "summer-yue-confirmation",
-    "X · 2026 年 2 月 23 日（UTC）· confirm before acting"
    ]
   },
   {
@@ -210,84 +158,6 @@
    ]
   },
   {
-   "id": "entry:2026-12-30-osmani-learning",
-   "kind": "entry",
-   "anchor": "#entry-2026-12-30-osmani-learning",
-   "island": "hci",
-   "date": "2026-12-30",
-   "title": "关掉助手，我能解释它修了什么吗？",
-   "url": "https://addyosmani.com/blog/dont-outsource-learning/",
-   "summary": "Addy 把交付和学习分开看。他建议在求助前写一个猜测，遇到陌生问题先问原理和取舍，再看代码。",
-   "insights": [
-    "假设同一笔退款在日报里出现两次。先写出两种可能，再说哪条记录能排除其中一种。看完修复，明天换一道题自己试。",
-    "一次性脚本和长期维护的系统，值得花的学习时间不同。解释得出这次改动，也要看下一次会不会用。"
-   ],
-   "tags": [
-    "学习路线与综述",
-    "编程智能体",
-    "learning-path",
-    "coding-agents"
-   ],
-   "keywords": [
-    "作者选读",
-    "2026 年度选读",
-    "osmani-learning",
-    "Don't Outsource the Learning"
-   ]
-  },
-  {
-   "id": "entry:2026-12-30-osmani-good-writing",
-   "kind": "entry",
-   "anchor": "#entry-2026-12-30-osmani-good-writing",
-   "island": "hci",
-   "date": "2026-12-30",
-   "title": "这句话，你会当面说给同事听吗？",
-   "url": "https://x.com/addyosmani/status/2130198795678015606",
-   "summary": "Addy 会请助手挑错，也把稿子念出声。眼睛跳过去的长句，嘴巴常常读不顺。作者自己的判断和经历仍得自己写。",
-   "insights": [
-    "把一句「全面提升效率」读给同事听。假如重复的退款只需要核对一次了，就说清原来要对几遍、现在怎么查。",
-    "例子是我的练习。改得具体以后，还得逐项查证。没有实际记录，就把猜测写成问题。"
-   ],
-   "tags": [
-    "人与 AI 协作",
-    "提示词",
-    "human-ai-collaboration",
-    "prompting"
-   ],
-   "keywords": [
-    "作者选读",
-    "2026 年度选读",
-    "osmani-good-writing",
-    "Good writing, with or without an agent"
-   ]
-  },
-  {
-   "id": "entry:2026-12-30-openai-dreaming-memory",
-   "kind": "entry",
-   "anchor": "#entry-2026-12-30-openai-dreaming-memory",
-   "island": "memory",
-   "date": "2026-12-30",
-   "title": "上周在 B 店，这周还在那里吗？",
-   "url": "https://openai.com/index/chatgpt-memory-dreaming/",
-   "summary": "OpenAI 用旅行举例。出发前的「要去新加坡」，行程结束后应当变成「去过新加坡」。后台整理记忆时，时间也会改变一句话的意思。",
-   "insights": [
-    "把「这周三我在 B 店值班」放到下周一再读。助手能说清是哪一周，又能保留平时送到 A 店的约定吗？",
-    "这是产品团队对记忆更新的说明。具体哪一条被正确更新，还要实际核对。"
-   ],
-   "tags": [
-    "智能体记忆",
-    "AI 产品与发布",
-    "agent-memory",
-    "ai-products"
-   ],
-   "keywords": [
-    "旧文补读",
-    "2026 年度选读",
-    "openai-dreaming-memory",
-    "Dreaming: Better memory for a more helpful ChatGPT · Staying current over time"
-   ]
-  },
-  {
    "id": "entry:2026-12-30-omlx-prefill-v2",
    "kind": "entry",
    "anchor": "#entry-2026-12-30-omlx-prefill-v2",
@@ -321,7 +191,7 @@
    "date": "2026-12-30",
    "title": "假如让 AI 抢最后一张车票｜我的 2026 AI 读单",
    "url": "https://michi-koko-ai.github.io/miko-atlas-public/2026/",
-   "summary": "从有归档的六个月里各选一篇，再用假想的抢票题串起 12 份 AI 笔记，另选 12 份学习、设计、工程与社会材料。共 30 份选读，附年度阅读目录和原文。",
+   "summary": "用假想的抢票题串起 12 份 AI 阅读笔记，另选 12 份学习、设计、工程与社会材料。附年度阅读目录和原文。",
    "insights": [
     "有票只提醒和可以代购是两种授权。",
     "两个窗口都说成功时，先查座位归属、订单和扣款。"
@@ -352,58 +222,6 @@
    ]
   },
   {
-   "id": "entry:2026-12-30-memgpt-context",
-   "kind": "entry",
-   "anchor": "#entry-2026-12-30-memgpt-context",
-   "island": "memory",
-   "date": "2026-12-30",
-   "title": "存下来的，眼前就能看到吗？",
-   "url": "https://arxiv.org/abs/2310.08560v2",
-   "summary": "MemGPT 把模型当下能读到的内容和外部存储分开。要用旧记录，得先把它调回来。",
-   "insights": [
-    "先让助手找出「平时送到 A 店」这条约定。只看见最近那句「周三在 B 店」，够不够填地址？",
-    "图 3 描述了一种记忆架构。别的助手可能用不同的方法找回旧记录。"
-   ],
-   "tags": [
-    "智能体记忆",
-    "上下文工程",
-    "agent-memory",
-    "context-engineering"
-   ],
-   "keywords": [
-    "旧文补读",
-    "2026 年度选读",
-    "memgpt-context",
-    "MemGPT: Towards LLMs as Operating Systems · v2，图 3"
-   ]
-  },
-  {
-   "id": "entry:2026-12-30-memctrl-memory-control",
-   "kind": "entry",
-   "anchor": "#entry-2026-12-30-memctrl-memory-control",
-   "island": "memory",
-   "date": "2026-12-30",
-   "title": "别存、忘掉、这次别用，有什么区别？",
-   "url": "https://arxiv.org/abs/2612.16892v1",
-   "summary": "MemCtrl 把记忆控制拆成三件事。新信息不要写入，旧信息彻底移除，或暂时停用、以后还能用。作者同时检查助手能否继续使用获准保留的信息。",
-   "insights": [
-    "只用虚构数据。门禁码从一开始就不存。旧联系电话要删除。A 店地址这单先不用，下周还要找得到。",
-    "检查回答能发现有没有用错信息。要确认后台是否真的清除，还需存储侧证据。"
-   ],
-   "tags": [
-    "智能体记忆",
-    "评测",
-    "agent-memory",
-    "evaluation"
-   ],
-   "keywords": [
-    "旧文补读",
-    "2026 年度选读",
-    "memctrl-memory-control",
-    "MemCtrl: Do users have control over their agent’s memory? · 第 2 节与表 1"
-   ]
-  },
-  {
    "id": "entry:2026-12-30-matt-shumer-something-big",
    "kind": "entry",
    "anchor": "#entry-2026-12-30-matt-shumer-something-big",
@@ -414,83 +232,19 @@
    "summary": "Matt Shumer 从自己把开发工作交给模型的经历出发，推演别的知识工作可能经历怎样的变化。",
    "insights": [
     "我会挑一项有明确验收标准的本职任务，分别记录第一次产出、人工复核和返工时间。",
-    "作者经验是一个起点。别的行业还有责任、数据和合规要求，不能从一个职业推出普遍时间表。",
-    "作者把现在比作新冠前夜：2026 年 2 月 5 日两个新模型同日发布后，他第一次觉得 AI 有了判断力和品味，离开四小时回来活已经干完",
-    "作者引用 METR：模型能独立完成的任务长度大约每七个月翻一倍，最近可能四个月；AI 也在帮着造下一代 AI",
-    "作者的建议：用付费版最强模型做真实工作、每天花一小时、攒存款少背债、教孩子做建造者；判断和数字是作者的说法"
+    "作者经验是一个起点。别的行业还有责任、数据和合规要求，不能从一个职业推出普遍时间表。"
    ],
    "tags": [
     "AI 与经济",
     "人与 AI 协作",
-    "AI 预测与未来",
-    "大模型",
     "ai-economics",
-    "human-ai-collaboration",
-    "ai-predictions",
-    "llm"
+    "human-ai-collaboration"
    ],
    "keywords": [
     "参考帖延伸",
     "2026 年度选读",
     "matt-shumer-something-big",
-    "Something Big Is Happening",
-    "matt-shumer",
-    "metr",
-    "task-horizon",
-    "knowledge-work",
-    "something-big-is-happening"
-   ]
-  },
-  {
-   "id": "entry:2026-12-30-martin-eval-design",
-   "kind": "entry",
-   "anchor": "#entry-2026-12-30-martin-eval-design",
-   "island": "eval",
-   "date": "2026-12-30",
-   "title": "同一份答案，评分器会给两次同分吗？",
-   "url": "https://claude.dev/blog/automating-eval-design-and-hillclimbing/",
-   "summary": "Lance 在改进助手前先诊断评测。把同一个输出交给评分器两次，看判定是否一致。调试用的案例与最终检查也要分开。",
-   "insights": [
-    "交两份数字相同的退款表。一份保留公式，另一份把公式换成常数。先让评分器重复判，再看它有没有查公式。",
-    "两次判得一样，只能说明这两次一致。如果奖励目标写错了，评分器每次都能稳定地判错。"
-   ],
-   "tags": [
-    "评测",
-    "可复现",
-    "evaluation",
-    "reproducibility"
-   ],
-   "keywords": [
-    "作者选读",
-    "2026 年度选读",
-    "martin-eval-design",
-    "Automating eval design and hillclimbing with Claude"
-   ]
-  },
-  {
-   "id": "entry:2026-12-30-martin-agent-patterns",
-   "kind": "entry",
-   "anchor": "#entry-2026-12-30-martin-agent-patterns",
-   "island": "memory",
-   "date": "2026-12-30",
-   "title": "删掉一页上下文，还能回到原记录吗？",
-   "url": "https://rlancemartin.github.io/2026/01/09/agent_design/",
-   "summary": "Lance 梳理了几种长任务中的信息管理办法。有的助手把工具返回的长内容另存为文件，需要时再读回来，给当前工作留出空间。",
-   "insights": [
-    "把两次退款的长日志换成一行摘要和两个记录编号。找一个没看过日志的人，试试能否靠编号找出原始时间。",
-    "文件会过期，接手的人也可能没有权限。保留入口以后，要实际试一次回查。"
-   ],
-   "tags": [
-    "上下文工程",
-    "智能体架构",
-    "context-engineering",
-    "agent-architecture"
-   ],
-   "keywords": [
-    "作者选读",
-    "2026 年度选读",
-    "martin-agent-patterns",
-    "Agent design patterns"
+    "Something Big Is Happening"
    ]
   },
   {
@@ -556,34 +310,18 @@
    "summary": "Lauren 分享了她在新项目里用的三项技能。设计原则解释怎么取舍，项目目标定义怎么才算做好，实证研究用结果检查新想法。",
    "insights": [
     "遇到「要不要再加一条提醒」，先写现有原则和可测目标，再比较打扰次数与漏报。",
-    "她对 2027 年的判断是预测。三份文档仍需在具体案例上接受检验。",
-    "作者在新项目里只用三个元 skill：/design-principles 写怎么做决定的持久原则，/project-goals 写整体和各子系统怎样算成功，/empirical-research 把新想法放到原则和目标前实测",
-    "作者判断 2027 年可能只需要这三个：开头人要在环里把原则和目标补全，评测过后模型就能替你做很多决定",
-    "Miko 的理解：三者是一个闭环，原则和目标定标准，新想法先实测再回写修正原则；Miko 已有 principles.md、goals.md 和研究日志，两次盲测原则 8/10 与记录一致"
+    "她对 2027 年的判断是预测。三份文档仍需在具体案例上接受检验。"
    ],
    "tags": [
     "编程智能体",
     "Harness",
-    "智能体架构",
-    "自我改进",
-    "评测",
     "coding-agents",
-    "agent-harness",
-    "agent-architecture",
-    "self-improvement",
-    "evaluation"
+    "agent-harness"
    ],
    "keywords": [
     "补档",
     "2026 年度选读",
-    "lauren-three-project-skills",
-    "poteto",
-    "lauren-tan",
-    "design-principles",
-    "project-goals",
-    "empirical-research",
-    "meta-skills",
-    "skills"
+    "lauren-three-project-skills"
    ]
   },
   {
@@ -609,58 +347,6 @@
     "补档",
     "2026 年度选读",
     "kevin-xo-agent-principles"
-   ]
-  },
-  {
-   "id": "entry:2026-12-30-karpathy-microgpt",
-   "kind": "entry",
-   "anchor": "#entry-2026-12-30-karpathy-microgpt",
-   "island": "ai",
-   "date": "2026-12-30",
-   "title": "教模型拼名字，谁教它停下来？",
-   "url": "https://karpathy.github.io/2026/02/12/microgpt/",
-   "summary": "microgpt 用约两百行 Python 串起训练和生成。每个名字前后都有相同的边界标记。预测完最后一个字母，还要学会预测这个标记。",
-   "insights": [
-    "在纸上写下「边界、a、n、a、边界」。遮住右边，每次只露出下一个符号。数一数，要猜几次才能拼完并知道该停了？",
-    "答案是四次。这里按字符拆分名字，并共用首尾标记，其他模型可以用不同的词元和停止规则。"
-   ],
-   "tags": [
-    "大模型",
-    "学习路线与综述",
-    "llm",
-    "learning-path"
-   ],
-   "keywords": [
-    "作者选读",
-    "2026 年度选读",
-    "karpathy-microgpt",
-    "microgpt"
-   ]
-  },
-  {
-   "id": "entry:2026-12-30-karpathy-knowledge-bases",
-   "kind": "entry",
-   "anchor": "#entry-2026-12-30-karpathy-knowledge-bases",
-   "island": "memory",
-   "date": "2026-12-30",
-   "title": "把问答存回笔记，下次还能找到证据吗？",
-   "url": "https://x.com/karpathy/status/2039805659525644595",
-   "summary": "Karpathy 把原始材料和模型整理的笔记分开保存，用反向链接连起来。有价值的问答会回到笔记库，他也让模型寻找其中的冲突。",
-   "insights": [
-    "给一句「退款已经到账」加一条原始凭据。隔天只打开笔记，看看能否找到那笔流水，并分清申请时间和到账时间。",
-    "这是作者的个人工作流。重复引用同一条回答，不会多出一份独立证据。"
-   ],
-   "tags": [
-    "上下文工程",
-    "智能体记忆",
-    "context-engineering",
-    "agent-memory"
-   ],
-   "keywords": [
-    "作者选读",
-    "2026 年度选读",
-    "karpathy-knowledge-bases",
-    "LLM Knowledge Bases"
    ]
   },
   {
@@ -713,6 +399,39 @@
     "2026 年度选读",
     "jane-street-socratic-tutor",
     "Agent skills from Jane Street"
+   ]
+  },
+  {
+   "id": "entry:2026-12-30-great-rebalancing-corsica267",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-30-great-rebalancing-corsica267",
+   "island": "ai",
+   "date": "2026-12-30",
+   "title": "大再平衡：AI 建设在吸收谁的过剩储蓄？",
+   "url": "https://x.com/corsica267/status/2137740153259176121",
+   "summary": "《重新审阅大再平衡》（2026 年 12 月 28 日写、29 日发）：2008 年后的全球失衡没有解决，只是吸收过剩储蓄的借款人换了——美国居民→中国地产/地方政府/居民→现在的美国 AI 资本开支加联邦政府。AI 建设期撑住需求，但若生产率收益归资本、劳动收入跟不上，AI 越成功，过剩储蓄与需求不足越严重。四条路径、四种市场状态，偏好短久期国库券。",
+   "insights": [
+    "核心机制：储蓄减投资等于经常账户（S−I=CA）；失衡再扩大，国际货币基金组织（International Monetary Fund，IMF）口径约占全球国内生产总值（Gross Domestic Product，GDP）3.8%。",
+    "建设期与使用期方向相反：数据中心建设吸收储蓄、推高利率；建成后若收益集中于资本，消费需求反而更弱——成功本身是风险。",
+    "资金价格把价值从股东转给债权人与现金：亚马逊自由现金流转负、甲骨文发债加增发是作者的两个例子（厂商披露，已核）。",
+    "反方：恒等式不是因果；新任务再吸纳、价格通缩的消费者剩余、广泛股权持有都可能抵消他的警告；文章没给概率与时点阈值。"
+   ],
+   "tags": [
+    "宏观经济",
+    "AI 与经济",
+    "AI 预测与未来",
+    "macro-economics",
+    "ai-economics",
+    "ai-predictions"
+   ],
+   "keywords": [
+    "great-rebalancing",
+    "corsica267",
+    "excess-savings",
+    "ai-capex",
+    "current-account",
+    "pettis",
+    "funding-cost"
    ]
   },
   {
@@ -778,28 +497,17 @@
    "summary": "这篇葡语长文用七个层次谈人怎样察觉自己的预设。第六部分让读者把观察到的事实和自己补上的故事分别记下来。",
    "insights": [
     "「发了消息，三小时没回复」是一行记录。「对方不喜欢这个方案」是我的解释。下一步可以查日程，或直接问。",
-    "七层是作者的写作框架，不用它给别人排心理等级。",
-    "作者把意识状态画成 7 层（剧本、裂缝、质疑者、结构、镜子、滤镜、孩子），不是给人分等级，同一个人一天里会在各层之间来回",
-    "每一层都有一个长得像进步的陷阱，比如第 3 层只是换一种盲信，第 7 层可能是伪装成平静的逃避",
-    "配套一个七天实验，每天 10–15 分钟练一层；七层顺序是作者自己的模型，没有研究出处"
+    "七层是作者的写作框架，不用它给别人排心理等级。"
    ],
    "tags": [
     "学习路线与综述",
-    "人与 AI 协作",
-    "learning-path",
-    "human-ai-collaboration"
+    "learning-path"
    ],
    "keywords": [
     "参考帖延伸",
     "2026 年度选读",
     "fisherman-seven-levels",
-    "Os 7 Níveis da Realidade: O Manual que ninguém nunca te entregou.",
-    "the-fisherman",
-    "seven-levels",
-    "consciousness",
-    "self-awareness",
-    "mental-models",
-    "portuguese"
+    "Os 7 Níveis da Realidade: O Manual que ninguém nunca te entregou."
    ]
   },
   {
@@ -890,55 +598,17 @@
    "summary": "Dan Koe 请读者先想象生活照旧会走向哪里，再把想避免的日子和现在反复做的事对照起来。",
    "insights": [
     "把「明年多读书」换成「我不想下一次开会还只能转链接」。挑一篇，合上文章，用自己的例子解释给一位同事。",
-    "一天可以用来设计练习，标题里的时间不代表改变会在一天内完成。",
-    "作者认为新年计划总失败，是因为人只改行动、不改身份；先换“你是谁”，行动才跟得上",
-    "一天的流程：早上用一组问题挖出不想要的生活（反愿景），白天让手机提醒在几个时间点打断自动驾驶，晚上压成一句愿景和年、月、日三个透镜",
-    "作者把人生当游戏：愿景是胜利条件、反愿景是赌注、1 年目标是主线、1 月项目是 Boss 战、每日杠杆是日常任务；经验和阶段框架是作者的说法，不是实验结论"
+    "一天可以用来设计练习，标题里的时间不代表改变会在一天内完成。"
    ],
    "tags": [
     "学习路线与综述",
-    "人与 AI 协作",
-    "learning-path",
-    "human-ai-collaboration"
+    "learning-path"
    ],
    "keywords": [
     "参考帖延伸",
     "2026 年度选读",
     "dan-koe-anti-vision",
-    "How to fix your entire life in 1 day",
-    "dan-koe",
-    "anti-vision",
-    "identity",
-    "habits",
-    "goal-setting",
-    "life-reset",
-    "journaling"
-   ]
-  },
-  {
-   "id": "entry:2026-12-30-contextual-retrieval",
-   "kind": "entry",
-   "anchor": "#entry-2026-12-30-contextual-retrieval",
-   "island": "memory",
-   "date": "2026-12-30",
-   "title": "搜到「改送 B 店」，少了哪几个字？",
-   "url": "https://www.anthropic.com/research/contextual-retrieval",
-   "summary": "Anthropic 把能说明来龙去脉的短句加到文档片段前面，再做检索。在文中选用的配置下，前 20 段的检索失败率从 5.7% 降到 2.9%。",
-   "insights": [
-    "比较「只在本周三送到 B 店」和「以后都送到 B 店」。只搜到「送到 B 店」，能替我决定下周的地址吗？",
-    "原文比较的是检索结果，指标为 1 − recall@20。2.9% 是同时使用带上下文的向量检索和 BM25 的结果，不能当成订单出错率。"
-   ],
-   "tags": [
-    "上下文工程",
-    "评测",
-    "context-engineering",
-    "evaluation"
-   ],
-   "keywords": [
-    "旧文补读",
-    "2026 年度选读",
-    "contextual-retrieval",
-    "Introducing Contextual Retrieval · Methodology 与 Performance improvements"
+    "How to fix your entire life in 1 day"
    ]
   },
   {
@@ -978,33 +648,19 @@
    "summary": "两位作者以 2028 年回望当下的口吻，推演企业节省人力支出、收入分配变化和家庭需求下降之间可能形成的循环。",
    "insights": [
     "画完循环，再找哪一环最容易断。若降价、新岗位或收入转移足以支撑需求，故事还会怎样发展？",
-    "这是 2026 年 2 月写的假想情景。文中的未来数据不是真实统计，也不是作者的基准预测。",
-    "作者假装站在 2028 年 6 月写备忘录：标题和数字全是虚构的情景设定，用来给“人类智能被替代”的左尾风险建模，不是预测",
-    "人类智能替代螺旋：AI 变强、公司裁员、白领少花钱、企业变弱、更多投 AI，没有天然刹车；冲击从 SaaS 一路传到中介、支付、私募信贷和房贷",
-    "作者认为白领冲击更难缓冲：收入集中在前 10% 的人、他们支撑一半以上消费，房贷是好贷款坏世界；智能溢价解除不等于崩溃，问题是新框架来不来得及",
-    "Miko 的理解：最强的是把运营支出替代讲清楚，最弱的是假设新需求不出现、政策一直慢半拍；适合当压力测试用"
+    "这是 2026 年 2 月写的假想情景。文中的未来数据不是真实统计，也不是作者的基准预测。"
    ],
    "tags": [
     "AI 与经济",
     "AI 预测与未来",
-    "大模型",
     "ai-economics",
-    "ai-predictions",
-    "llm"
+    "ai-predictions"
    ],
    "keywords": [
     "参考帖延伸",
     "2026 年度选读",
     "citrini-2028-scenario",
-    "The 2028 Global Intelligence Crisis",
-    "citrini",
-    "2028gic",
-    "scenario",
-    "white-collar",
-    "private-credit",
-    "mortgage",
-    "intelligence-displacement",
-    "stress-test"
+    "The 2028 Global Intelligence Crisis"
    ]
   },
   {
@@ -1018,32 +674,19 @@
    "summary": "作者从政府合同和发票记录追踪公共信息系统项目。读这种调查时，要先分清合同上限、实际付款、成本超支和可归责的损失。",
    "insights": [
     "取一个项目，按机构、日期、合同号追到原始记录，再把交付结果与付款放到同一条时间线上。",
-    "文中针对企业的指控和损失推算未在此独立核实。不把标题金额当成审计结论。",
-    "作者称：他为 somaliscan 建了一个 6 亿行的发票数据库，德勤这个名字在州福利系统项目里反复出现；指控和数字都是作者的说法，Miko 未核实",
-    "740 亿是作者把约 400 亿合同额和约 340 亿估算损失加在一起；合同是花出去的钱，损失是事后的代价，两种钱要拆开看",
-    "作者描述的旋转门：官员离职加入供应商、供应商的人去机构管 IT、再以顾问身份参与招标；作者也写明这些做法不违法",
-    "Miko 的理解：这是一份方法样本，可以让 agent 做采集、实体对齐、关联和出数，再找反例，最后由人审核发布"
+    "文中针对企业的指控和损失推算未在此独立核实。不把标题金额当成审计结论。"
    ],
    "tags": [
     "评测",
     "人在回路",
-    "AI 与经济",
     "evaluation",
-    "human-in-the-loop",
-    "ai-economics"
+    "human-in-the-loop"
    ],
    "keywords": [
     "参考帖延伸",
     "2026 年度选读",
     "beaver-public-contracts",
-    "Deloitte, a $74 billion cancer metastasized across America",
-    "deloitte",
-    "government-contracts",
-    "medicaid",
-    "unemployment-systems",
-    "revolving-door",
-    "public-records",
-    "beaverd"
+    "Deloitte, a $74 billion cancer metastasized across America"
    ]
   },
   {
@@ -5804,7 +5447,7 @@
    "island": "eval",
    "date": "2026-12-04",
    "title": "一条鱼，两次领取，哪里出了错？",
-   "url": "https://lamport.azurewebsites.net/tla/tools.html",
+   "url": "https://lamport.org/tla/tools.html",
    "summary": "两只猫都看见库存还有一条鱼，却没有谁在查看时取得领取权。把读取和提交拆开，就能看见两个执行者怎样在各自检查通过后重复发放。",
    "insights": [
     "用状态模型列出可能发生的操作顺序。",

@@ -355,6 +355,16 @@
         "software-development",
         "engineering-practice"
       ]
+    },
+    {
+      "id": "macro-economics",
+      "zh": "宏观经济",
+      "island": "ai",
+      "aliases": [
+        "macro",
+        "global-imbalances",
+        "ai-capex"
+      ]
     }
   ]
 }

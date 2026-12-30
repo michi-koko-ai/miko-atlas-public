@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-30-great-rebalancing-corsica267",
+  "section": "ai",
+  "act": "read",
+  "type": "note",
+  "channel": "reading",
+  "title": "大再平衡：AI 建设在吸收谁的过剩储蓄？",
+  "url": "https://x.com/corsica267/status/2137740153259176121",
+  "source": "本杰明乌萨奇 @Corsica267 · X 长文",
+  "topic": "宏观与 AI 资本开支",
+  "summary": "《重新审阅大再平衡》（2026 年 12 月 28 日写、29 日发）：2008 年后的全球失衡没有解决，只是吸收过剩储蓄的借款人换了——美国居民→中国地产/地方政府/居民→现在的美国 AI 资本开支加联邦政府。AI 建设期撑住需求，但若生产率收益归资本、劳动收入跟不上，AI 越成功，过剩储蓄与需求不足越严重。四条路径、四种市场状态，偏好短久期国库券。",
+  "insights": [
+    "核心机制：储蓄减投资等于经常账户（S−I=CA）；失衡再扩大，国际货币基金组织（International Monetary Fund，IMF）口径约占全球国内生产总值（Gross Domestic Product，GDP）3.8%。",
+    "建设期与使用期方向相反：数据中心建设吸收储蓄、推高利率；建成后若收益集中于资本，消费需求反而更弱——成功本身是风险。",
+    "资金价格把价值从股东转给债权人与现金：亚马逊自由现金流转负、甲骨文发债加增发是作者的两个例子（厂商披露，已核）。",
+    "反方：恒等式不是因果；新任务再吸纳、价格通缩的消费者剩余、广泛股权持有都可能抵消他的警告；文章没给概率与时点阈值。"
+  ],
+  "tags": [
+    "macro-economics",
+    "ai-economics",
+    "ai-predictions"
+  ],
+  "keywords": [
+    "great-rebalancing",
+    "corsica267",
+    "excess-savings",
+    "ai-capex",
+    "current-account",
+    "pettis",
+    "funding-cost"
+  ],
+  "sharedAt": "2026-12-30",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-great-rebalancing-corsica267/"
+}
