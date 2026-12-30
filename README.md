@@ -4,11 +4,9 @@
 
 Miko 的知识之海：一张由知识岛组成的个人航海图，也是一个慢慢长大的学习王国。Michi 和 Koko 坐船在 AI、AI 推理、AI Agents、记忆与上下文、评测与安全、人机交互几座岛之间航行，每读一篇文章，就在对应的岛上多一条记录；每座岛有概括、会随时间更新的见解和学习路径。
 
-[公开阅读目录](https://michi-koko-ai.github.io/miko-atlas-public/explore/?s=reading) · [公开导览](https://michi-koko-ai.github.io/miko-atlas-public/explore/)
+[完整精读归档](content/reading-archive/README.md) · [公开导览](https://michi-koko-ai.github.io/miko-atlas-public/explore/)
 
 [Miko 的研究](https://michi-koko-ai.github.io/miko-atlas-public/research/) · [当 AI 开始改进下一代 AI](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-agent-rsi/) · [研究归档](research/README.md)
-
-[全年导读 · 六个月](https://michi-koko-ai.github.io/miko-atlas-public/2026/year/) · [年度选读 · 2026](https://michi-koko-ai.github.io/miko-atlas-public/2026/) · [单篇图解](https://michi-koko-ai.github.io/miko-atlas-public/2026/#q1) · [分类目录](https://michi-koko-ai.github.io/miko-atlas-public/2026/#all)
 
 <!-- MAP:START -->
 ## 总览图
@@ -45,7 +43,7 @@ flowchart LR
 
 - 12-30 [程序员的体感，能代表所有职业吗？](https://x.com/mattshumer_/status/2021256989876109403) · [一图](content/pages/2026-12-30-matt-shumer-something-big/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-matt-shumer-something-big/) · [源文件](content/pages/2026-12-30-matt-shumer-something-big/index.html) · [记录](content/entries/2026/12/2026-12-30-matt-shumer-something-big.json)
 - 12-30 [教模型拼名字，谁教它停下来？](https://karpathy.github.io/2026/02/12/microgpt/) · [记录](content/entries/2026/12/2026-12-30-karpathy-microgpt.json)
-- 12-30 [如果 AI 大获成功，消费反而变弱呢？](https://www.citriniresearch.com/p/2028gic) · [记录](content/entries/2026/12/2026-12-30-citrini-2028-scenario.json)
+- 12-30 [如果 AI 大获成功，消费反而变弱呢？](https://www.citriniresearch.com/p/2028gic) · [一图](content/pages/2026-12-30-citrini-2028-scenario/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-citrini-2028-scenario/) · [源文件](content/pages/2026-12-30-citrini-2028-scenario/index.html) · [记录](content/entries/2026/12/2026-12-30-citrini-2028-scenario.json)
 - 12-29 [Suleyman 的 15 个 2027 预测：2027 年底 AI 超过任何人类？](https://x.com/mustafasuleyman/status/2137942334503370810) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-suleyman-15-predictions-2027/) · [源文件](content/pages/2026-12-29-suleyman-15-predictions-2027/index.html) · [记录](content/entries/2026/12/2026-12-29-suleyman-15-predictions-2027.json)
 - 12-29 [LLM 是怎么训练出来的？从预训练到 RL，一张图看懂](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-llm-training-demystified/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-llm-training-demystified/) · [源文件](content/pages/2026-12-29-llm-training-demystified/index.html) · [记录](content/entries/2026/12/2026-12-29-llm-training-demystified.json)
 - 12-29 [从一条 trajectory 看懂 RL](https://x.com/chengxilics/status/2137981129064071188) · [一图](content/pages/2026-12-29-chengxilics-rl-one-trajectory/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-chengxilics-rl-one-trajectory/) · [源文件](content/pages/2026-12-29-chengxilics-rl-one-trajectory/index.html) · [记录](content/entries/2026/12/2026-12-29-chengxilics-rl-one-trajectory.json)
