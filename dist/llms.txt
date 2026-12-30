@@ -4,7 +4,7 @@
 
 作者：Miko
 更新于：2026-12-30
-条目总数：259
+条目总数：260
 
 ## 如何读取
 - 全部数据（JSON）：同目录 entries.json，或页面内 <script type="application/json" id="miko-data">
@@ -70,7 +70,7 @@
   - Persistent reasoning（OpenAI API 指南） #entry-2026-12-12-openai-persistent-reasoning
 
 ## 标签
-多智能体（multi-agent，32）、编程智能体（coding-agents，40）、主动式智能体（proactive-agents，29）、智能体架构（agent-architecture，28）、Harness（agent-harness，42）、Agent 基础设施（agent-infrastructure，15）、企业智能体（enterprise-agents，7）、MCP 与工具（mcp，6）、编排与长任务（orchestration，22）、可观测性（observability，10）、智能体记忆（agent-memory，44）、上下文工程（context-engineering，29）、上下文压缩（context-compaction，7）、自我改进（self-improvement，15）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，20）、模型路由（model-routing，6）、成本（cost，13）、评测（evaluation，68）、失败分析（failure-analysis，5）、安全与权限（security，23）、AI 安全与对齐（ai-safety，16）、RL 环境（rl-environments，9）、代码审查与验证（code-review，10）、人在回路（human-in-the-loop，25）、注意力与打扰（attention，13）、人与 AI 协作（human-ai-collaboration，34）、提示词（prompting，10）、大模型（llm，17）、AI 与经济（ai-economics，17）、学习路线与综述（learning-path，26）、AI 产品与发布（ai-products，16）、可复现（reproducibility，8）、AI 预测与未来（ai-predictions，4）、软件工程（software-engineering，1）、宏观经济（macro-economics，1）、内容分发（content-distribution，2）
+多智能体（multi-agent，32）、编程智能体（coding-agents，40）、主动式智能体（proactive-agents，29）、智能体架构（agent-architecture，28）、Harness（agent-harness，42）、Agent 基础设施（agent-infrastructure，15）、企业智能体（enterprise-agents，7）、MCP 与工具（mcp，6）、编排与长任务（orchestration，22）、可观测性（observability，10）、智能体记忆（agent-memory，44）、上下文工程（context-engineering，29）、上下文压缩（context-compaction，7）、自我改进（self-improvement，15）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，20）、模型路由（model-routing，6）、成本（cost，13）、评测（evaluation，68）、失败分析（failure-analysis，5）、安全与权限（security，23）、AI 安全与对齐（ai-safety，17）、RL 环境（rl-environments，9）、代码审查与验证（code-review，10）、人在回路（human-in-the-loop，25）、注意力与打扰（attention，13）、人与 AI 协作（human-ai-collaboration，34）、提示词（prompting，10）、大模型（llm，17）、AI 与经济（ai-economics，18）、学习路线与综述（learning-path，26）、AI 产品与发布（ai-products，16）、可复现（reproducibility，8）、AI 预测与未来（ai-predictions，5）、软件工程（software-engineering，1）、宏观经济（macro-economics，1）、内容分发（content-distribution，2）
 
 ## 总结
 - 日报 2026 年 12 月 24 日：能做，不等于能执行
@@ -226,10 +226,10 @@
 129. 2026-12-29 AI Agents：抓到 agent 的错，就让它左移；Claude 的「项目」到底是哪一个？四种 Project 一次讲清；CS329Z Lecture 3：RAG 从 BM25 到 Agentic RAG；CS329Z Lecture 4：Tool Use 与 Function Calling；蜂群怎么组织，决定强模型能跑多远？；一直在线、主动开口的智能体，到底怎么造？；Prompt 围栏每代作废，这 9 个经典原理一直管用；Software Engineering in 2027：代码免费之后，什么变贵？；Harness · Loop · Graph：让 agent 真的把活干完
 130. 2026-12-29 AI：从一条 trajectory 看懂 RL；LLM 是怎么训练出来的？从预训练到 RL，一张图看懂；Suleyman 的 15 个 2027 预测：2027 年底 AI 超过任何人类？
 131. 2026-12-29 评测与安全：给模型打一个总分，为什么什么都看不出来？
-132. 2026-12-30 人机交互：你每天其实在练习什么？；面对一个巨大的金额，先问它加了什么；先写下自己不想重复的那一天；写下事实，再写你给它的解释；算法如何决定什么会火：收藏和私信比点赞重要；让 AI 一次只问一题；不写代码的人，能借走哪些编程习惯？；假如让 AI 抢最后一张车票｜我的 2026 AI 读单；这句话，你会当面说给同事听吗？；关掉助手，我能解释它修了什么吗？；一条年度长帖，怎样让人愿意点开原文？；请 AI 当专家之前，把标准说清楚；图文并茂怎么做：互动图解的工程 QA 检品表；做一段动作，先写镜头里发生什么
-133. 2026-12-30 评测与安全：跑五次，有一次过就够了吗？；编译器能替你证明到哪一步？；零数据留存，谁还在保管日志？；工程任务怎样变成了创作活动？；读一份安全通报，先画出事件边界；同一份答案，评分器会给两次同分吗？；偶尔成功和每次都成功，差多远？；程序跑通了，渐变却画反了
-134. 2026-12-30 记忆与上下文：长任务里，哪些东西值得一直放在眼前？；搜到「改送 B 店」，少了哪几个字？；把问答存回笔记，下次还能找到证据吗？；长期记忆测什么？旧答案变了怎么办？；删掉一页上下文，还能回到原记录吗？；别存、忘掉、这次别用，有什么区别？；存下来的，眼前就能看到吗？；上周在 B 店，这周还在那里吗？；今天才记下，今天还有效吗？
-135. 2026-12-30 AI：如果 AI 大获成功，消费反而变弱呢？；大再平衡：AI 建设在吸收谁的过剩储蓄？；LLM 是怎么工作的：从 bigram 查表到现场算一张概率表；教模型拼名字，谁教它停下来？；程序员的体感，能代表所有职业吗？
+132. 2026-12-30 AI：AI 2027 十个预测：三家各赢一个市场，安全成杀手应用；如果 AI 大获成功，消费反而变弱呢？；大再平衡：AI 建设在吸收谁的过剩储蓄？；LLM 是怎么工作的：从 bigram 查表到现场算一张概率表；教模型拼名字，谁教它停下来？；程序员的体感，能代表所有职业吗？
+133. 2026-12-30 人机交互：你每天其实在练习什么？；面对一个巨大的金额，先问它加了什么；先写下自己不想重复的那一天；写下事实，再写你给它的解释；算法如何决定什么会火：收藏和私信比点赞重要；让 AI 一次只问一题；不写代码的人，能借走哪些编程习惯？；假如让 AI 抢最后一张车票｜我的 2026 AI 读单；这句话，你会当面说给同事听吗？；关掉助手，我能解释它修了什么吗？；一条年度长帖，怎样让人愿意点开原文？；请 AI 当专家之前，把标准说清楚；图文并茂怎么做：互动图解的工程 QA 检品表；做一段动作，先写镜头里发生什么
+134. 2026-12-30 评测与安全：跑五次，有一次过就够了吗？；编译器能替你证明到哪一步？；零数据留存，谁还在保管日志？；工程任务怎样变成了创作活动？；读一份安全通报，先画出事件边界；同一份答案，评分器会给两次同分吗？；偶尔成功和每次都成功，差多远？；程序跑通了，渐变却画反了
+135. 2026-12-30 记忆与上下文：长任务里，哪些东西值得一直放在眼前？；搜到「改送 B 店」，少了哪几个字？；把问答存回笔记，下次还能找到证据吗？；长期记忆测什么？旧答案变了怎么办？；删掉一页上下文，还能回到原记录吗？；别存、忘掉、这次别用，有什么区别？；存下来的，眼前就能看到吗？；上周在 B 店，这周还在那里吗？；今天才记下，今天还有效吗？
 136. 2026-12-30 AI 推理：第一个字迟迟没出来，时间花在哪？；让小模型起草，为什么仍能保留大模型的分布？；在另一台机器上帮模型读长提示
 137. 2026-12-30 AI Agents：实时桌面助手看到的是哪一帧？；同样叫公平比较，预算按钱还是按次数？；把一个项目交代清楚，先写哪三件事？；让 Muse 每天自己刷 X 进化：100 分筛选的养成回路；技能换了运行目录，什么会先坏？；说了「先问我」，它就会停下吗？
 
@@ -256,6 +256,9 @@
   - 收获：画完循环，再找哪一环最容易断。若降价、新岗位或收入转移足以支撑需求，故事还会怎样发展？；这是 2026 年 2 月写的假想情景。文中的未来数据不是真实统计，也不是作者的基准预测。；作者假装站在 2028 年 6 月写备忘录：标题和数字全是虚构的情景设定，用来给“人类智能被替代”的左尾风险建模，不是预测；人类智能替代螺旋：AI 变强、公司裁员、白领少花钱、企业变弱、更多投 AI，没有天然刹车；冲击从 SaaS 一路传到中介、支付、私募信贷和房贷；作者认为白领冲击更难缓冲：收入集中在前 10% 的人、他们支撑一半以上消费，房贷是好贷款坏世界；智能溢价解除不等于崩溃，问题是新框架来不来得及；Miko 的理解：最强的是把运营支出替代讲清楚，最弱的是假设新需求不出现、政策一直慢半拍；适合当压力测试用
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-citrini-2028-scenario/
   - 作者的 X 导言：https://x.com/citrini/status/2025668400396349476
+- [AI 2027 十个预测：三家各赢一个市场，安全成杀手应用](https://x.com/ashugarg/status/2138011465005052072) — Foundation Capital 合伙人 Ashu Garg 的 2027 十预测：Anthropic 赢知识工作者、Meta 赢消费者、Google 赢开发者 API；OpenAI 生死年；互联网对 agent 不开放；企业 AI 主权与自建后训练；agent 超过人成为企业软件主要用户；安全是下一个杀手应用；三里岛时刻；组织差距拉大；中国机器人时刻；生物学突破。民调与机器人数据核实，示意算术与组合利益已标注。（阅读 · 笔记 · Ashu Garg · Foundation Capital（2026-12-29 长文） · 分享于 2026-12-30） #entry-2026-12-30-ai-2027-ten-predictions-ashu-garg
+  - 收获：三市场分工：知识工作者看生产力倍增，消费者看网络效应，开发者 API 看推理成本与垂直整合。；OpenAI 结构难题：12 亿周活 90%+ 免费，广告能否覆盖存疑；烧钱与估值为二手报道。；平台欢迎 agent 做发现、抵抗交易接管——Amazon 封 Meta Muse 是信号。；公众情绪是约束：Pew 72% 认为 AI 太快；行业要先挣回公众好感。
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-ai-2027-ten-predictions-ashu-garg/
 - [Suleyman 的 15 个 2027 预测：2027 年底 AI 超过任何人类？](https://x.com/mustafasuleyman/status/2137942334503370810) — Microsoft AI 首席执行官、DeepMind 联合创始人 Mustafa Suleyman 2026 年 12 月 29 日发表《15 Predictions for AI in 2027》：前沿实验室 100 倍算力拉开差距、递归自我改进起飞、开源掉队、API 实名审查、生物与诊断突破、10 万人形机器人、关键基础设施攻击、灾后暂停共识、禁止自我维持型智能体、失控事件、AI 权利运动、中美 AI 热线、知识工作任务自动化、token 税与全民基本收入。逐条精读并标注证据等级与证伪条件。（阅读 · 笔记 · Mustafa Suleyman · X 长文 · 分享于 2026-12-29） #entry-2026-12-29-suleyman-15-predictions-2027
   - 收获：他的核心判断：2027 年底前 AI 在几乎所有认知任务上超过任何人类，递归自我改进（Recursive Self-Improvement，RSI）起飞——比 Amodei 的 2027–28 更激进，远早于 Metaculus 约 2030 与研究者调查的 2040 年代。；治理主张比能力预测更激进：禁止能自己开公司赚钱花钱的自我维持型智能体、对 token 征税、劳动税与软件税倒挂修正走向全民基本收入（Universal Basic Income，UBI）。；内部人数字（100 倍算力、头部三家 3–4 吉瓦、内部模型已 5 倍于公开）无法外部核实，读时要打折；诊断 80% vs 47% 来自模拟病例研究，不是真实临床。；他 2021 年备忘录自评：语言、情感依恋、微调判断对了，欺骗、网络攻击、记忆的时间判断错了——方向感强，时间感要打折。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-suleyman-15-predictions-2027/
