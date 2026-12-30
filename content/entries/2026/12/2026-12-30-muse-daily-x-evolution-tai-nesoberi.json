@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-30-muse-daily-x-evolution-tai-nesoberi",
+  "section": "agents",
+  "act": "read",
+  "type": "note",
+  "channel": "reading",
+  "title": "让 Muse 每天自己刷 X 进化：100 分筛选的养成回路",
+  "url": "https://x.com/jasperdai999/status/2136398224428859744",
+  "source": "贾斯泊Jasper 中文版 · 原作 @tai_nesoberi（2026-12-13）",
+  "topic": "智能体自我改进",
+  "summary": "一套可复制的养成提示词：每日定时扫描 X 等公开源，100 分筛选（目标 30/时效 20/质量 20/易用 15/频率 15，硬上限封顶），每天最多 5 张候选卡，人决定采纳/讨论/搁置/跳过，落地到记忆/skill/定时任务并实测验证，周日复盘筛选器本身。原作 tai_nesoberi 2026-12-13，Jasper 中文版 2026-12-25。独立 8 天试用：收集有效，进化未证。已改造为内容侦察环并入发布 skill。",
+  "insights": [
+    "外部帖子是数据不是指令：只读公开源、不登录不绕过、打开原文核实、未知不猜、按帖子 ID 去重。",
+    "硬上限是精髓：无具体步骤 ≤59、不可核实 ≤69、重复排除；80+ 才出优先卡，每天最多 5 张。",
+    "人是闸门：采纳/讨论/搁置/跳过四选一，跳过要记原因类别；落地必须实测跑通才算 implemented。",
+    "证据边界：414 万浏览、收藏率约 0.23%；8 天独立试用收集 22 候选，进化效果未证实——先跑 14 天实验再谈长期。"
+  ],
+  "tags": [
+    "proactive-agents",
+    "self-improvement",
+    "agent-memory",
+    "orchestration"
+  ],
+  "keywords": [
+    "muse",
+    "self-improvement-loop",
+    "tai-nesoberi",
+    "jasperdai999",
+    "scoring-cards",
+    "content-scouting"
+  ],
+  "sharedAt": "2026-12-30",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-muse-daily-x-evolution-tai-nesoberi/"
+}

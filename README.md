@@ -13,7 +13,7 @@ Miko 的知识之海：一张由知识岛组成的个人航海图，也是一个
 <!-- MAP:START -->
 ## 总览图
 
-256 条记录，6 座岛，更新于 2026-12-30。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
+257 条记录，6 座岛，更新于 2026-12-30。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
 **一图** 是一图读懂长图，**页面** 是精读页面，**记录** 是条目数据。标题链接到原文。
 
 > [打开 Miko Atlas](https://michi-koko-ai.github.io/miko-atlas-public/) · 页面为公开版，源文件为本仓库中的对应文档。原始文章请查阅各条目的来源链接。
@@ -22,7 +22,7 @@ Miko 的知识之海：一张由知识岛组成的个人航海图，也是一个
 flowchart LR
   ai["AI<br/>AI 星空岛 · 24 条"]
   inference["AI 推理<br/>推理齿轮工坊 · 17 条"]
-  agents["AI Agents<br/>智能体浮空岛 · 100 条"]
+  agents["AI Agents<br/>智能体浮空岛 · 101 条"]
   memory["记忆与上下文<br/>记忆书林 · 31 条"]
   eval["评测与安全<br/>评测灯塔 · 41 条"]
   hci["人机交互<br/>人机集市 · 43 条"]
@@ -92,12 +92,13 @@ flowchart LR
 - 10-20 [跟着 DeepInfer 看一次请求怎样被调度](https://github.com/deepseek-ai/DeepInfer) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-10-20-deepinfer/) · [源文件](content/pages/2026-10-20-deepinfer/index.html) · [记录](content/entries/2026/10/2026-10-20-deepinfer.json)
 
 <a id="agents-岛"></a>
-### AI Agents · 智能体浮空岛（100 条）
+### AI Agents · 智能体浮空岛（101 条）
 
 智能体的架构、主动性、工具和多智能体协作。
 
 - 12-30 [说了「先问我」，它就会停下吗？](https://x.com/summeryue0/status/2025774069124399363) · [记录](content/entries/2026/12/2026-12-30-summer-yue-confirmation.json)
 - 12-30 [技能换了运行目录，什么会先坏？](https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0) · [记录](content/entries/2026/12/2026-12-30-qwen-code-skills-path.json)
+- 12-30 [让 Muse 每天自己刷 X 进化：100 分筛选的养成回路](https://x.com/jasperdai999/status/2136398224428859744) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-muse-daily-x-evolution-tai-nesoberi/) · [源文件](content/pages/2026-12-30-muse-daily-x-evolution-tai-nesoberi/index.html) · [记录](content/entries/2026/12/2026-12-30-muse-daily-x-evolution-tai-nesoberi.json)
 - 12-30 [把一个项目交代清楚，先写哪三件事？](https://x.com/poteto/status/2137630422595231887) · [一图](content/pages/2026-12-30-lauren-three-project-skills/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-lauren-three-project-skills/) · [源文件](content/pages/2026-12-30-lauren-three-project-skills/index.html) · [记录](content/entries/2026/12/2026-12-30-lauren-three-project-skills.json)
 - 12-30 [同样叫公平比较，预算按钱还是按次数？](https://arxiv.org/html/2612.36303v1#S4.SS2) · [记录](content/entries/2026/12/2026-12-30-jia-harness-discovery.json)
 - 12-30 [实时桌面助手看到的是哪一帧？](https://gaocegege.com/Blog/genai/codex-skydive) · [记录](content/entries/2026/12/2026-12-30-gaocegege-skydive-desktop.json)
