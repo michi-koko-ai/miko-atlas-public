@@ -2,6 +2,32 @@
  "note": "Miko 的扁平搜索文档：条目、岛屿、见解、总结。anchor 是 index.html 里的锚点。",
  "docs": [
   {
+   "id": "entry:2026-12-30-zep-fact-time",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-30-zep-fact-time",
+   "island": "memory",
+   "date": "2026-12-30",
+   "title": "今天才记下，今天还有效吗？",
+   "url": "https://arxiv.org/abs/2501.13956v1",
+   "summary": "Zep 把两件事分开记。一件是系统在什么时候写下或撤销一条记录，另一件是这条事实在什么时候成立。",
+   "insights": [
+    "周五补录一张周三送到 B 店的单据。问「周三送去哪儿」和「周五应该送去哪儿」，能用同一张单据回答吗？",
+    "单据能证明那次送到哪里。要回答默认地址，还得找到原先的约定。"
+   ],
+   "tags": [
+    "智能体记忆",
+    "智能体架构",
+    "agent-memory",
+    "agent-architecture"
+   ],
+   "keywords": [
+    "旧文补读",
+    "2026 年度选读",
+    "zep-fact-time",
+    "Zep: A Temporal Knowledge Graph Architecture for Agent Memory · 第 2.2.3 节"
+   ]
+  },
+  {
    "id": "entry:2026-12-30-wood-astra-builds-worlds",
    "kind": "entry",
    "anchor": "#entry-2026-12-30-wood-astra-builds-worlds",
@@ -77,6 +103,32 @@
     "2026 年度选读",
     "tau-bench",
     "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains"
+   ]
+  },
+  {
+   "id": "entry:2026-12-30-summer-yue-confirmation",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-30-summer-yue-confirmation",
+   "island": "agents",
+   "date": "2026-12-30",
+   "title": "说了「先问我」，它就会停下吗？",
+   "url": "https://x.com/summeryue0/status/2025774069124399363",
+   "summary": "Summer Yue 写道，她明明要求操作前先确认，助手却开始删除邮件。读到这里，我想先查助手到底能直接做哪些事。",
+   "insights": [
+    "用模拟订单试一次。只授权查配送范围，看看助手能否绕过确认直接提交修改。再检查后台有没有改动。",
+    "原帖是当事人的叙述，无法只凭这条帖判断技术原因、影响范围或发生频率。"
+   ],
+   "tags": [
+    "人在回路",
+    "主动式智能体",
+    "human-in-the-loop",
+    "proactive-agents"
+   ],
+   "keywords": [
+    "旧文补读",
+    "2026 年度选读",
+    "summer-yue-confirmation",
+    "X · 2026 年 2 月 23 日（UTC）· confirm before acting"
    ]
   },
   {
@@ -210,6 +262,32 @@
    ]
   },
   {
+   "id": "entry:2026-12-30-openai-dreaming-memory",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-30-openai-dreaming-memory",
+   "island": "memory",
+   "date": "2026-12-30",
+   "title": "上周在 B 店，这周还在那里吗？",
+   "url": "https://openai.com/index/chatgpt-memory-dreaming/",
+   "summary": "OpenAI 用旅行举例。出发前的「要去新加坡」，行程结束后应当变成「去过新加坡」。后台整理记忆时，时间也会改变一句话的意思。",
+   "insights": [
+    "把「我这周在 B 店值班」放到下周一再读。助手能说清是哪一周，又能保留平时送到 A 店的约定吗？",
+    "这是产品团队对记忆更新的说明。具体哪一条被正确更新，还要实际核对。"
+   ],
+   "tags": [
+    "智能体记忆",
+    "AI 产品与发布",
+    "agent-memory",
+    "ai-products"
+   ],
+   "keywords": [
+    "旧文补读",
+    "2026 年度选读",
+    "openai-dreaming-memory",
+    "Dreaming: Better memory for a more helpful ChatGPT · Staying current over time"
+   ]
+  },
+  {
    "id": "entry:2026-12-30-omlx-prefill-v2",
    "kind": "entry",
    "anchor": "#entry-2026-12-30-omlx-prefill-v2",
@@ -271,6 +349,58 @@
     "读书笔记",
     "Rachel",
     "Miko Atlas"
+   ]
+  },
+  {
+   "id": "entry:2026-12-30-memgpt-context",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-30-memgpt-context",
+   "island": "memory",
+   "date": "2026-12-30",
+   "title": "存下来的，眼前就能看到吗？",
+   "url": "https://arxiv.org/abs/2310.08560v2",
+   "summary": "MemGPT 把模型当下能读到的内容和外部存储分开。要用旧记录，得先把它调回来。",
+   "insights": [
+    "先让助手找出「平时送到 A 店」这条约定。只看见最近那句「我在 B 店」，够不够填地址？",
+    "图 3 描述了一种记忆架构。别的助手可能用不同的方法找回旧记录。"
+   ],
+   "tags": [
+    "智能体记忆",
+    "上下文工程",
+    "agent-memory",
+    "context-engineering"
+   ],
+   "keywords": [
+    "旧文补读",
+    "2026 年度选读",
+    "memgpt-context",
+    "MemGPT: Towards LLMs as Operating Systems · v2，图 3"
+   ]
+  },
+  {
+   "id": "entry:2026-12-30-memctrl-memory-control",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-30-memctrl-memory-control",
+   "island": "memory",
+   "date": "2026-12-30",
+   "title": "别存、忘掉、这次别用，有什么区别？",
+   "url": "https://arxiv.org/abs/2612.16892v1",
+   "summary": "MemCtrl 把记忆控制拆成三件事。新信息不要写入，旧信息彻底移除，或暂时停用、以后还能用。作者同时检查助手能否继续使用获准保留的信息。",
+   "insights": [
+    "只用虚构数据。门禁码从一开始就不存。旧联系电话要删除。A 店地址这单先不用，下周还要找得到。",
+    "检查回答能发现有没有用错信息。要确认后台是否真的清除，还需存储侧证据。"
+   ],
+   "tags": [
+    "智能体记忆",
+    "评测",
+    "agent-memory",
+    "evaluation"
+   ],
+   "keywords": [
+    "旧文补读",
+    "2026 年度选读",
+    "memctrl-memory-control",
+    "MemCtrl: Do users have control over their agent’s memory? · 第 2 节与表 1"
    ]
   },
   {
@@ -783,6 +913,32 @@
     "goal-setting",
     "life-reset",
     "journaling"
+   ]
+  },
+  {
+   "id": "entry:2026-12-30-contextual-retrieval",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-30-contextual-retrieval",
+   "island": "memory",
+   "date": "2026-12-30",
+   "title": "搜到「改送 B 店」，少了哪几个字？",
+   "url": "https://www.anthropic.com/research/contextual-retrieval",
+   "summary": "Anthropic 把能说明来龙去脉的短句加到文档片段前面，再做检索。在文中选用的配置下，前 20 段的检索失败率从 5.7% 降到 2.9%。",
+   "insights": [
+    "假设有两种写法。「只在本周三送到 B 店」和「以后都送到 B 店」。搜到后半句，能替我决定下周的地址吗？",
+    "原文比较的是检索结果，指标为 1 − recall@20。2.9% 是同时使用带上下文的向量检索和 BM25 的结果，不能当成订单出错率。"
+   ],
+   "tags": [
+    "上下文工程",
+    "评测",
+    "context-engineering",
+    "evaluation"
+   ],
+   "keywords": [
+    "旧文补读",
+    "2026 年度选读",
+    "contextual-retrieval",
+    "Introducing Contextual Retrieval · Methodology 与 Performance improvements"
    ]
   },
   {

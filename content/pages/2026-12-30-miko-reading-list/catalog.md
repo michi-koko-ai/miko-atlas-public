@@ -1,10 +1,10 @@
 # Miko 2026 阅读目录
 
-[全年总图与六篇](https://michi-koko-ai.github.io/miko-atlas-public/2026/year/)　·　[按体裁选读](https://michi-koko-ai.github.io/miko-atlas-public/2026/picks/)　·　[一张车票](https://michi-koko-ai.github.io/miko-atlas-public/2026/)　·　[按主题搜索](https://michi-koko-ai.github.io/miko-atlas-public/2026/#all)　·　[对照 Rachel 的十条](https://michi-koko-ai.github.io/miko-atlas-public/2026/#rachel)
+[全年总图与六篇](https://michi-koko-ai.github.io/miko-atlas-public/2026/year/)　·　[按体裁选读](https://michi-koko-ai.github.io/miko-atlas-public/2026/picks/)　·　[一张车票](https://michi-koko-ai.github.io/miko-atlas-public/2026/)　·　[按主题搜索](https://michi-koko-ai.github.io/miko-atlas-public/2026/#all)　·　[配送题补读](https://michi-koko-ai.github.io/miko-atlas-public/2026/#memory)　·　[对照 Rachel 的十条](https://michi-koko-ai.github.io/miko-atlas-public/2026/#rachel)
 
-2026 年的 205 条笔记按主来源合并为 201 组。同一来源有多篇笔记时，各版均列出。另有 9 组早期笔记、15 组补档、7 组参考帖相关资料、5 组延伸阅读和 6 组作者选读，共 243 组。原始作品可能早于笔记录入时间。
+2026 年的 205 条笔记按主来源合并为 201 组。同一来源有多篇笔记时，各版均列出。另有 9 组早期笔记、15 组补档、7 组参考帖相关资料、5 组延伸阅读、6 组作者选读和 6 组从旧文里补读的资料，共 249 组。原始作品可能早于笔记录入时间。
 
-[年度目录](#年度目录) · [早期归档](#早期归档) · [补档](#补档) · [参考帖延伸](#参考帖延伸) · [延伸阅读](#延伸阅读) · [作者选读](#作者选读)
+[年度目录](#年度目录) · [早期归档](#早期归档) · [补档](#补档) · [参考帖延伸](#参考帖延伸) · [延伸阅读](#延伸阅读) · [作者选读](#作者选读) · [旧文补读](#旧文补读)
 
 ## 年度目录
 
@@ -1952,7 +1952,7 @@ Dan Koe 请读者先想象生活照旧会走向哪里，再把想避免的日子
 
 范围　七层是作者的写作框架，不用它给别人排心理等级。
 
-[原文](https://x.com/Thefishermanm/status/2131059947295162769) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-12-30-fisherman-seven-levels)
+[原文](https://x.com/Thefishermanm/status/2131059947295162769) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-fisherman-seven-levels/)
 
 #### 你每天其实在练习什么？
 
@@ -2161,3 +2161,83 @@ microgpt 用约两百行 Python 串起训练和生成。每个名字前后都有
 范围　答案是四次。这里按字符拆分名字，并共用首尾标记，其他模型可以用不同的词元和停止规则。
 
 [原文](https://karpathy.github.io/2026/02/12/microgpt/) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-12-30-karpathy-microgpt)
+
+
+## 旧文补读
+
+### 记忆与上下文 · 5 组
+
+#### 存下来的，眼前就能看到吗？
+
+2026-12-30　/　论文　/　Charles Packer 等 · MemGPT
+
+MemGPT 把模型当下能读到的内容和外部存储分开。要用旧记录，得先把它调回来。
+
+可以试试　先让助手找出「平时送到 A 店」这条约定。只看见最近那句「我在 B 店」，够不够填地址？
+
+范围　图 3 描述了一种记忆架构。别的助手可能用不同的方法找回旧记录。
+
+[原文](https://arxiv.org/abs/2310.08560v2) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-12-30-memgpt-context)
+
+#### 搜到「改送 B 店」，少了哪几个字？
+
+2026-12-30　/　博客　/　Anthropic · Contextual Retrieval
+
+Anthropic 把能说明来龙去脉的短句加到文档片段前面，再做检索。在文中选用的配置下，前 20 段的检索失败率从 5.7% 降到 2.9%。
+
+可以试试　假设有两种写法。「只在本周三送到 B 店」和「以后都送到 B 店」。搜到后半句，能替我决定下周的地址吗？
+
+范围　原文比较的是检索结果，指标为 1 − recall@20。2.9% 是同时使用带上下文的向量检索和 BM25 的结果，不能当成订单出错率。
+
+[原文](https://www.anthropic.com/research/contextual-retrieval) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-12-30-contextual-retrieval)
+
+#### 今天才记下，今天还有效吗？
+
+2026-12-30　/　论文　/　Preston Rasmussen 等 · Zep
+
+Zep 把两件事分开记。一件是系统在什么时候写下或撤销一条记录，另一件是这条事实在什么时候成立。
+
+可以试试　周五补录一张周三送到 B 店的单据。问「周三送去哪儿」和「周五应该送去哪儿」，能用同一张单据回答吗？
+
+范围　单据能证明那次送到哪里。要回答默认地址，还得找到原先的约定。
+
+[原文](https://arxiv.org/abs/2501.13956v1) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-12-30-zep-fact-time)
+
+#### 上周在 B 店，这周还在那里吗？
+
+2026-12-30　/　博客　/　OpenAI · Dreaming
+
+OpenAI 用旅行举例。出发前的「要去新加坡」，行程结束后应当变成「去过新加坡」。后台整理记忆时，时间也会改变一句话的意思。
+
+可以试试　把「我这周在 B 店值班」放到下周一再读。助手能说清是哪一周，又能保留平时送到 A 店的约定吗？
+
+范围　这是产品团队对记忆更新的说明。具体哪一条被正确更新，还要实际核对。
+
+[原文](https://openai.com/index/chatgpt-memory-dreaming/) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-12-30-openai-dreaming-memory)
+
+#### 别存、忘掉、这次别用，有什么区别？
+
+2026-12-30　/　论文　/　Yao Tong 等 · MemCtrl
+
+MemCtrl 把记忆控制拆成三件事。新信息不要写入，旧信息彻底移除，或暂时停用、以后还能用。作者同时检查助手能否继续使用获准保留的信息。
+
+可以试试　只用虚构数据。门禁码从一开始就不存。旧联系电话要删除。A 店地址这单先不用，下周还要找得到。
+
+范围　检查回答能发现有没有用错信息。要确认后台是否真的清除，还需存储侧证据。
+
+[原文](https://arxiv.org/abs/2612.16892v1) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-12-30-memctrl-memory-control)
+
+
+### AI 智能体 · 1 组
+
+#### 说了「先问我」，它就会停下吗？
+
+2026-12-30　/　X 帖　/　Summer Yue · @summeryue0
+
+Summer Yue 写道，她明明要求操作前先确认，助手却开始删除邮件。读到这里，我想先查助手到底能直接做哪些事。
+
+可以试试　用模拟订单试一次。只授权查配送范围，看看助手能否绕过确认直接提交修改。再检查后台有没有改动。
+
+范围　原帖是当事人的叙述，无法只凭这条帖判断技术原因、影响范围或发生频率。
+
+[原文](https://x.com/summeryue0/status/2025774069124399363) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-12-30-summer-yue-confirmation)

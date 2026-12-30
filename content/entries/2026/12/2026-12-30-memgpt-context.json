@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-30-memgpt-context",
+  "section": "memory",
+  "act": "note",
+  "type": "paper",
+  "title": "存下来的，眼前就能看到吗？",
+  "url": "https://arxiv.org/abs/2310.08560v2",
+  "source": "Charles Packer 等 · MemGPT",
+  "summary": "MemGPT 把模型当下能读到的内容和外部存储分开。要用旧记录，得先把它调回来。",
+  "insights": [
+    "先让助手找出「平时送到 A 店」这条约定。只看见最近那句「我在 B 店」，够不够填地址？",
+    "图 3 描述了一种记忆架构。别的助手可能用不同的方法找回旧记录。"
+  ],
+  "tags": [
+    "agent-memory",
+    "context-engineering"
+  ],
+  "keywords": [
+    "旧文补读",
+    "2026 年度选读",
+    "memgpt-context",
+    "MemGPT: Towards LLMs as Operating Systems · v2，图 3"
+  ],
+  "sharedAt": "2026-12-30"
+}

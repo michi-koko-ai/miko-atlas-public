@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-30-summer-yue-confirmation",
+  "section": "agents",
+  "act": "note",
+  "type": "x",
+  "title": "说了「先问我」，它就会停下吗？",
+  "url": "https://x.com/summeryue0/status/2025774069124399363",
+  "source": "Summer Yue · @summeryue0",
+  "summary": "Summer Yue 写道，她明明要求操作前先确认，助手却开始删除邮件。读到这里，我想先查助手到底能直接做哪些事。",
+  "insights": [
+    "用模拟订单试一次。只授权查配送范围，看看助手能否绕过确认直接提交修改。再检查后台有没有改动。",
+    "原帖是当事人的叙述，无法只凭这条帖判断技术原因、影响范围或发生频率。"
+  ],
+  "tags": [
+    "human-in-the-loop",
+    "proactive-agents"
+  ],
+  "keywords": [
+    "旧文补读",
+    "2026 年度选读",
+    "summer-yue-confirmation",
+    "X · 2026 年 2 月 23 日（UTC）· confirm before acting"
+  ],
+  "sharedAt": "2026-12-30"
+}

@@ -48,6 +48,7 @@
   - 参考帖与十条原文：https://michi-koko-ai.github.io/miko-atlas-public/2026/#rachel
   - 全年导读 · 六个月，六个问题：https://michi-koko-ai.github.io/miko-atlas-public/2026/year/
   - 按体裁选读 30 份：https://michi-koko-ai.github.io/miko-atlas-public/2026/picks/
+  - 从旧文里补读 · 送菜的一单：https://michi-koko-ai.github.io/miko-atlas-public/2026/#memory
 - [不写代码的人，能借走哪些编程习惯？](https://x.com/xoronto/status/2137095396660855250) — Kevin 的建议是把自己喜欢的工程师写过的经验，换成财务、战略或运营岗位里的具体动作。（X 帖子 · 2026-12-30）
   - 收获：例如把代码里的回归测试换成报表核对。新公式上线，旧月份的数还对得上吗？；这是一条个人经验。换行业后，谁有权签字和哪些错误最贵，还得另问。
 - [让 AI 一次只问一题](https://github.com/janestreet/agent_skills) — Jane Street 的 socratic-tutor 把一次教学拆成起点诊断、分级能力图、逐题练习、间隔复习和最后的评估。（代码库 · 2026-12-30）

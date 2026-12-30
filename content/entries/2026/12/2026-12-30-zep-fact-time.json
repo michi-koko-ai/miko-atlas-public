@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-30-zep-fact-time",
+  "section": "memory",
+  "act": "note",
+  "type": "paper",
+  "title": "今天才记下，今天还有效吗？",
+  "url": "https://arxiv.org/abs/2501.13956v1",
+  "source": "Preston Rasmussen 等 · Zep",
+  "summary": "Zep 把两件事分开记。一件是系统在什么时候写下或撤销一条记录，另一件是这条事实在什么时候成立。",
+  "insights": [
+    "周五补录一张周三送到 B 店的单据。问「周三送去哪儿」和「周五应该送去哪儿」，能用同一张单据回答吗？",
+    "单据能证明那次送到哪里。要回答默认地址，还得找到原先的约定。"
+  ],
+  "tags": [
+    "agent-memory",
+    "agent-architecture"
+  ],
+  "keywords": [
+    "旧文补读",
+    "2026 年度选读",
+    "zep-fact-time",
+    "Zep: A Temporal Knowledge Graph Architecture for Agent Memory · 第 2.2.3 节"
+  ],
+  "sharedAt": "2026-12-30"
+}

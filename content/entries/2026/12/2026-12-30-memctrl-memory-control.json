@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-30-memctrl-memory-control",
+  "section": "memory",
+  "act": "note",
+  "type": "paper",
+  "title": "别存、忘掉、这次别用，有什么区别？",
+  "url": "https://arxiv.org/abs/2612.16892v1",
+  "source": "Yao Tong 等 · MemCtrl",
+  "summary": "MemCtrl 把记忆控制拆成三件事。新信息不要写入，旧信息彻底移除，或暂时停用、以后还能用。作者同时检查助手能否继续使用获准保留的信息。",
+  "insights": [
+    "只用虚构数据。门禁码从一开始就不存。旧联系电话要删除。A 店地址这单先不用，下周还要找得到。",
+    "检查回答能发现有没有用错信息。要确认后台是否真的清除，还需存储侧证据。"
+  ],
+  "tags": [
+    "agent-memory",
+    "evaluation"
+  ],
+  "keywords": [
+    "旧文补读",
+    "2026 年度选读",
+    "memctrl-memory-control",
+    "MemCtrl: Do users have control over their agent’s memory? · 第 2 节与表 1"
+  ],
+  "sharedAt": "2026-12-30"
+}

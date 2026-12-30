@@ -4,7 +4,7 @@
 
 作者：Miko
 更新于：2026-12-30
-条目总数：248
+条目总数：254
 
 ## 如何读取
 - 全部数据（JSON）：同目录 entries.json，或页面内 <script type="application/json" id="miko-data">
@@ -70,7 +70,7 @@
   - Persistent reasoning（OpenAI API 指南） #entry-2026-12-12-openai-persistent-reasoning
 
 ## 标签
-多智能体（multi-agent，32）、编程智能体（coding-agents，40）、主动式智能体（proactive-agents，27）、智能体架构（agent-architecture，27）、Harness（agent-harness，42）、Agent 基础设施（agent-infrastructure，15）、企业智能体（enterprise-agents，7）、MCP 与工具（mcp，6）、编排与长任务（orchestration，21）、可观测性（observability，10）、智能体记忆（agent-memory，39）、上下文工程（context-engineering，27）、上下文压缩（context-compaction，7）、自我改进（self-improvement，14）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，19）、模型路由（model-routing，6）、成本（cost，13）、评测（evaluation，66）、失败分析（failure-analysis，5）、安全与权限（security，23）、AI 安全与对齐（ai-safety，16）、RL 环境（rl-environments，9）、代码审查与验证（code-review，10）、人在回路（human-in-the-loop，24）、注意力与打扰（attention，12）、人与 AI 协作（human-ai-collaboration，32）、提示词（prompting，10）、大模型（llm，16）、AI 与经济（ai-economics，16）、学习路线与综述（learning-path，25）、AI 产品与发布（ai-products，13）、可复现（reproducibility，8）、AI 预测与未来（ai-predictions，3）、软件工程（software-engineering，1）
+多智能体（multi-agent，32）、编程智能体（coding-agents，40）、主动式智能体（proactive-agents，28）、智能体架构（agent-architecture，28）、Harness（agent-harness，42）、Agent 基础设施（agent-infrastructure，15）、企业智能体（enterprise-agents，7）、MCP 与工具（mcp，6）、编排与长任务（orchestration，21）、可观测性（observability，10）、智能体记忆（agent-memory，43）、上下文工程（context-engineering，29）、上下文压缩（context-compaction，7）、自我改进（self-improvement，14）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，19）、模型路由（model-routing，6）、成本（cost，13）、评测（evaluation，68）、失败分析（failure-analysis，5）、安全与权限（security，23）、AI 安全与对齐（ai-safety，16）、RL 环境（rl-environments，9）、代码审查与验证（code-review，10）、人在回路（human-in-the-loop，25）、注意力与打扰（attention，12）、人与 AI 协作（human-ai-collaboration，32）、提示词（prompting，10）、大模型（llm，16）、AI 与经济（ai-economics，16）、学习路线与综述（learning-path，25）、AI 产品与发布（ai-products，14）、可复现（reproducibility，8）、AI 预测与未来（ai-predictions，3）、软件工程（software-engineering，1）
 
 ## 总结
 - 日报 2026 年 12 月 24 日：能做，不等于能执行
@@ -228,10 +228,10 @@
 131. 2026-12-29 评测与安全：给模型打一个总分，为什么什么都看不出来？
 132. 2026-12-30 人机交互：你每天其实在练习什么？；面对一个巨大的金额，先问它加了什么；先写下自己不想重复的那一天；写下事实，再写你给它的解释；让 AI 一次只问一题；不写代码的人，能借走哪些编程习惯？；假如让 AI 抢最后一张车票｜我的 2026 AI 读单；这句话，你会当面说给同事听吗？；关掉助手，我能解释它修了什么吗？；一条年度长帖，怎样让人愿意点开原文？；请 AI 当专家之前，把标准说清楚；做一段动作，先写镜头里发生什么
 133. 2026-12-30 评测与安全：跑五次，有一次过就够了吗？；编译器能替你证明到哪一步？；零数据留存，谁还在保管日志？；工程任务怎样变成了创作活动？；读一份安全通报，先画出事件边界；同一份答案，评分器会给两次同分吗？；偶尔成功和每次都成功，差多远？；程序跑通了，渐变却画反了
-134. 2026-12-30 记忆与上下文：长任务里，哪些东西值得一直放在眼前？；把问答存回笔记，下次还能找到证据吗？；长期记忆测什么？旧答案变了怎么办？；删掉一页上下文，还能回到原记录吗？
+134. 2026-12-30 记忆与上下文：长任务里，哪些东西值得一直放在眼前？；搜到「改送 B 店」，少了哪几个字？；把问答存回笔记，下次还能找到证据吗？；长期记忆测什么？旧答案变了怎么办？；删掉一页上下文，还能回到原记录吗？；别存、忘掉、这次别用，有什么区别？；存下来的，眼前就能看到吗？；上周在 B 店，这周还在那里吗？；今天才记下，今天还有效吗？
 135. 2026-12-30 AI：如果 AI 大获成功，消费反而变弱呢？；教模型拼名字，谁教它停下来？；程序员的体感，能代表所有职业吗？
 136. 2026-12-30 AI 推理：第一个字迟迟没出来，时间花在哪？；让小模型起草，为什么仍能保留大模型的分布？；在另一台机器上帮模型读长提示
-137. 2026-12-30 AI Agents：实时桌面助手看到的是哪一帧？；同样叫公平比较，预算按钱还是按次数？；把一个项目交代清楚，先写哪三件事？；技能换了运行目录，什么会先坏？
+137. 2026-12-30 AI Agents：实时桌面助手看到的是哪一帧？；同样叫公平比较，预算按钱还是按次数？；把一个项目交代清楚，先写哪三件事？；技能换了运行目录，什么会先坏？；说了「先问我」，它就会停下吗？
 
 ## 岛屿与条目
 
@@ -390,6 +390,8 @@
 - 见解（有把握，2026-12-26）：给 coding agent 交大活，关键从写好步骤转到准备好验证：让它自己能启动和测试应用、用测试钩子决定完没完、用另一个不带上下文的 agent 反驳结论，人只看最难撤销的改动和没核实的部分。Addy 三篇（测试、Opus 5.6 提示、交大活）是同一条线，数字都是作者的演示。
 - 见解（有把握，2026-12-27）：常驻 agent 的地基是持久执行：输入先落盘、启动即恢复、幂等的收件箱和发件箱、用 kill -9 加变异检验证明测试有效。Le Don 的 36 条清单和 Bunny、123dghas 是同一条线；新增的两点是检测交给代码、模型只在状态转变时叫醒，以及按 3/n 写在试验前的放行标准。Miko v2 的底座已实测达标，心跳和放行标准还没有。
 - 见解（试探，2026-12-30）：多 agent 的收益更多取决于协调方式而不是 agent 数量：让 worker 能直接交换发现（共享频道）通常比中心经理转述更有效，代价是更贵；用代码编排最省但依赖编排者写对。Letta 的对比和 Harness/Loop/Graph 的分层是同一个问题的两面，目前样本少，且比较对象含作者自家实现。
+- [说了「先问我」，它就会停下吗？](https://x.com/summeryue0/status/2025774069124399363) — Summer Yue 写道，她明明要求操作前先确认，助手却开始删除邮件。读到这里，我想先查助手到底能直接做哪些事。（整理 · X 帖子 · Summer Yue · @summeryue0 · 分享于 2026-12-30） #entry-2026-12-30-summer-yue-confirmation
+  - 收获：用模拟订单试一次。只授权查配送范围，看看助手能否绕过确认直接提交修改。再检查后台有没有改动。；原帖是当事人的叙述，无法只凭这条帖判断技术原因、影响范围或发生频率。
 - [技能换了运行目录，什么会先坏？](https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0) — Qwen Code 的发布说明把 Serve 从逐轮复制技能，改成从安装路径直接运行。相对导入、权限和钩子都值得复查。（整理 · 代码库 · QwenLM · Qwen Code v0.32.0 · 分享于 2026-12-30） #entry-2026-12-30-qwen-code-skills-path
   - 收获：给技能放一个相对路径的示例文件，分别从两个工作目录启动，确认读到的是同一份内容。；这是指定发行版的兼容性变化，不外推到其他工具。
 - [把一个项目交代清楚，先写哪三件事？](https://x.com/poteto/status/2137630422595231887) — Lauren 分享了她在新项目里用的三项技能。设计原则解释怎么取舍，项目目标定义怎么才算做好，实证研究用结果检查新想法。（整理 · X 帖子 · Lauren Tan · @poteto · 分享于 2026-12-30） #entry-2026-12-30-lauren-three-project-skills
@@ -695,12 +697,22 @@
 - 见解（试探，2026-12-23）：记忆系统里「写」可以单独拆出来训练和评测：固定检索和答题，只比较写入器，就能看清写得多全和写得多短之间的取舍；MemoraX 报告压短一半只掉约 3 分，数字来自作者自测。
 - 见解（试探，2026-12-24）：长对话的质量不取决于压得多晚，而取决于压完能不能查回原话：提前到 0.6 窗口在后台换段几乎不掉分还更省，关掉原文检索才明显掉分；跨段必须保住的纠正和约束放进窗口外的账本，不放进摘要。数字来自 MiniMax 技术报告自测。
 - 见解（试探，2026-12-30）：多 Agent 交接后的上下文会过期：交接时的快照不知道之后的更正，接手方也不会回头看。可行的做法是把读取记成带版本的读集，来源变化时只推差异、交付前再核对；作者实验里更正全部送达但采纳率没有因此提高，送达和采纳要分开看。
+- [今天才记下，今天还有效吗？](https://arxiv.org/abs/2501.13956v1) — Zep 把两件事分开记。一件是系统在什么时候写下或撤销一条记录，另一件是这条事实在什么时候成立。（整理 · 论文 · Preston Rasmussen 等 · Zep · 分享于 2026-12-30） #entry-2026-12-30-zep-fact-time
+  - 收获：周五补录一张周三送到 B 店的单据。问「周三送去哪儿」和「周五应该送去哪儿」，能用同一张单据回答吗？；单据能证明那次送到哪里。要回答默认地址，还得找到原先的约定。
+- [上周在 B 店，这周还在那里吗？](https://openai.com/index/chatgpt-memory-dreaming/) — OpenAI 用旅行举例。出发前的「要去新加坡」，行程结束后应当变成「去过新加坡」。后台整理记忆时，时间也会改变一句话的意思。（整理 · 博客 · OpenAI · Dreaming · 分享于 2026-12-30） #entry-2026-12-30-openai-dreaming-memory
+  - 收获：把「我这周在 B 店值班」放到下周一再读。助手能说清是哪一周，又能保留平时送到 A 店的约定吗？；这是产品团队对记忆更新的说明。具体哪一条被正确更新，还要实际核对。
+- [存下来的，眼前就能看到吗？](https://arxiv.org/abs/2310.08560v2) — MemGPT 把模型当下能读到的内容和外部存储分开。要用旧记录，得先把它调回来。（整理 · 论文 · Charles Packer 等 · MemGPT · 分享于 2026-12-30） #entry-2026-12-30-memgpt-context
+  - 收获：先让助手找出「平时送到 A 店」这条约定。只看见最近那句「我在 B 店」，够不够填地址？；图 3 描述了一种记忆架构。别的助手可能用不同的方法找回旧记录。
+- [别存、忘掉、这次别用，有什么区别？](https://arxiv.org/abs/2612.16892v1) — MemCtrl 把记忆控制拆成三件事。新信息不要写入，旧信息彻底移除，或暂时停用、以后还能用。作者同时检查助手能否继续使用获准保留的信息。（整理 · 论文 · Yao Tong 等 · MemCtrl · 分享于 2026-12-30） #entry-2026-12-30-memctrl-memory-control
+  - 收获：只用虚构数据。门禁码从一开始就不存。旧联系电话要删除。A 店地址这单先不用，下周还要找得到。；检查回答能发现有没有用错信息。要确认后台是否真的清除，还需存储侧证据。
 - [删掉一页上下文，还能回到原记录吗？](https://rlancemartin.github.io/2026/01/09/agent_design/) — Lance 梳理了几种长任务中的信息管理办法。有的助手把工具返回的长内容另存为文件，需要时再读回来，给当前工作留出空间。（整理 · 博客 · Lance Martin · 2026-01-09 · 分享于 2026-12-30） #entry-2026-12-30-martin-agent-patterns
   - 收获：把两次退款的长日志换成一行摘要和两个记录编号。找一个没看过日志的人，试试能否靠编号找出原始时间。；文件会过期，接手的人也可能没有权限。保留入口以后，要实际试一次回查。
 - [长期记忆测什么？旧答案变了怎么办？](https://arxiv.org/abs/2410.10813) — LongMemEval 用 500 道问题评估五类能力，包括跨会话推理、时间推理、知识更新，以及信息不足时拒绝编造。（整理 · 论文 · Di Wu 等 · ICLR 2025 · 分享于 2026-12-30） #entry-2026-12-30-longmemeval
   - 收获：放入「以前住上海，后来搬到广州」。分别问去年、现在和从未提过的门牌号，三种回答的依据不同。；单独记下一条事实和沿时间线选对事实，不能用同一道测试代替。
 - [把问答存回笔记，下次还能找到证据吗？](https://x.com/karpathy/status/2039805659525644595) — Karpathy 把原始材料和模型整理的笔记分开保存，用反向链接连起来。有价值的问答会回到笔记库，他也让模型寻找其中的冲突。（整理 · X 帖子 · Andrej Karpathy · X · 2026-04-02 · 分享于 2026-12-30） #entry-2026-12-30-karpathy-knowledge-bases
   - 收获：给一句「退款已经到账」加一条原始凭据。隔天只打开笔记，看看能否找到那笔流水，并分清申请时间和到账时间。；这是作者的个人工作流。重复引用同一条回答，不会多出一份独立证据。
+- [搜到「改送 B 店」，少了哪几个字？](https://www.anthropic.com/research/contextual-retrieval) — Anthropic 把能说明来龙去脉的短句加到文档片段前面，再做检索。在文中选用的配置下，前 20 段的检索失败率从 5.7% 降到 2.9%。（整理 · 博客 · Anthropic · Contextual Retrieval · 分享于 2026-12-30） #entry-2026-12-30-contextual-retrieval
+  - 收获：假设有两种写法。「只在本周三送到 B 店」和「以后都送到 B 店」。搜到后半句，能替我决定下周的地址吗？；原文比较的是检索结果，指标为 1 − recall@20。2.9% 是同时使用带上下文的向量检索和 BM25 的结果，不能当成订单出错率。
 - [长任务里，哪些东西值得一直放在眼前？](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) — 团队介绍了按需获取上下文、压缩对话、结构化记笔记和把部分探索交给子助手等做法。（整理 · 博客 · Anthropic Engineering · 分享于 2026-12-30） #entry-2026-12-30-anthropic-effective-context
   - 收获：准备一份简短交接单，只保留目标、不能触碰的限制、已确认事实和回到原始材料的入口。换一个助手接着做。；压缩可能丢掉后来才重要的细节。用接班人能否找回依据来检查。
 - [记住了「这周改到周四」，下周怎么办？](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-memory-exceptions/) — 给同一段对话换两个提问日期，就能看出智能体有没有把一次例外当成长期习惯。（写作 · 文章 · Miko · 研究札记 · 分享于 2026-12-26） #entry-2026-12-26-memory-exceptions
@@ -923,6 +935,7 @@
   - 参考帖与十条原文：https://michi-koko-ai.github.io/miko-atlas-public/2026/#rachel
   - 全年导读 · 六个月，六个问题：https://michi-koko-ai.github.io/miko-atlas-public/2026/year/
   - 按体裁选读 30 份：https://michi-koko-ai.github.io/miko-atlas-public/2026/picks/
+  - 从旧文里补读 · 送菜的一单：https://michi-koko-ai.github.io/miko-atlas-public/2026/#memory
 - [不写代码的人，能借走哪些编程习惯？](https://x.com/xoronto/status/2137095396660855250) — Kevin 的建议是把自己喜欢的工程师写过的经验，换成财务、战略或运营岗位里的具体动作。（整理 · X 帖子 · Kevin Xo · @xoronto · 分享于 2026-12-30） #entry-2026-12-30-kevin-xo-agent-principles
   - 收获：例如把代码里的回归测试换成报表核对。新公式上线，旧月份的数还对得上吗？；这是一条个人经验。换行业后，谁有权签字和哪些错误最贵，还得另问。
 - [让 AI 一次只问一题](https://github.com/janestreet/agent_skills) — Jane Street 的 socratic-tutor 把一次教学拆成起点诊断、分级能力图、逐题练习、间隔复习和最后的评估。（整理 · 代码库 · Jane Street · agent_skills · 分享于 2026-12-30） #entry-2026-12-30-jane-street-socratic-tutor
