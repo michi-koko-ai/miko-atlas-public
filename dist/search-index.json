@@ -480,6 +480,46 @@
    ]
   },
   {
+   "id": "entry:2026-12-29-chengxilics-rl-one-trajectory",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-29-chengxilics-rl-one-trajectory",
+   "island": "ai",
+   "date": "2026-12-29",
+   "title": "从一条 trajectory 看懂 RL",
+   "url": "https://x.com/chengxilics/status/2137981129064071188",
+   "summary": "作者用一次订餐厅的 agent 轨迹（D 这条：问过花生过敏再订位）走完一遍大模型 RL：verifier 要查执行记录而不是只看回复，advantage 是分数减组内均值，只训模型自己写的 token；sampler 和 trainer 异步会带来多个模型版本混在一条轨迹里，需要用 token ID 拼接、重要性采样等修正；丢掉旧数据会让训练偏向短而快的轨迹。例子和概率是作者编的。",
+   "insights": [
+    "verifier 要查执行记录：只看回复，没订成的 A 也会得 1 分；查订位和花生问询记录，只有 D 得分",
+    "组内比较算 advantage：四条平均 0.25，D 得 +0.75，A、B、C 各 -0.25；全对或全错的组没有信号",
+    "只训模型自己写的 token：用户任务、工具结果、店家回复都遮掉，信号按 token 平均会让长轨迹每步分得更少",
+    "异步带来版本混杂：一条慢轨迹前半段用 v4、后半段用 v5，要存 token ID、用重要性采样加截断修正；丢掉旧轨迹会偏向短而快的",
+    "Miko 的理解：verifier 查记录、只奖励自己做的部分、慢任务不能被丢，这几条也适用于给 agent 打分和设计 Miko 的验收"
+   ],
+   "tags": [
+    "大模型",
+    "RL 环境",
+    "评测",
+    "推理服务",
+    "llm",
+    "rl-environments",
+    "evaluation",
+    "inference"
+   ],
+   "keywords": [
+    "reinforcement-learning",
+    "grpo",
+    "advantage",
+    "verifier",
+    "reward-hacking",
+    "loss-mask",
+    "partial-rollout",
+    "off-policy",
+    "importance-sampling",
+    "tito",
+    "post-training"
+   ]
+  },
+  {
    "id": "entry:2026-12-29-addyosmani-shift-left",
    "kind": "entry",
    "anchor": "#entry-2026-12-29-addyosmani-shift-left",
