@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂：Harness、Loop 与 Graph，让 agent 把活干完</title>
+<meta name="claude:search" content="一张长图读懂 delost 的 X 长文《Harness, Loops and Graphs: How to Build AI Agents That Actually Finish the Job》：模型只是部件，系统才决定 agent 能不能把活干完。Harness 管工具、权限和状态边界；Loop 管带缺陷工单的有界修复和三种停止（接受、阻塞、耗尽）；Graph 管依赖、并行、失效传播和安全重试；再加审批包、按层调试、工作流评估和搭建顺序。附 Miko 解读和对 Miko OS 的对照。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>Harness · Loop · Graph：让 agent 真的把活干完</h1>
+  <p>delost（@thedelost）· X 长文 · 2026-12-09 · <a href="https://x.com/thedelost/status/2130631025994629299">原文</a> · 中文全译</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="10906" alt="一图读懂：让 agent 把活干完靠的是模型外面的三层。依次是：模型是部件不是系统；四层结构；运行合同和 harness 的四条规则；生成、评估、修复、接受的循环；缺陷即工单和三种停止；研究图；边是信息合同和并行的代价；只让受影响的依赖失效和安全重试；审批包；按层调试和追踪；评估工作流；搭建顺序；Miko 对照和存疑；结尾三句话。">
+  <a href="#core" style="left:5.56%;top:6.27%;width:88.89%;height:5.94%"><span>core</span></a>
+  <a href="#layers" style="left:5.56%;top:12.87%;width:88.89%;height:6.86%"><span>layers</span></a>
+  <a href="#contract" style="left:5.56%;top:20.39%;width:43.52%;height:5.65%"><span>contract</span></a>
+  <a href="#harness" style="left:50.93%;top:20.39%;width:43.52%;height:5.65%"><span>harness</span></a>
+  <a href="#loop" style="left:5.56%;top:26.70%;width:88.89%;height:4.47%"><span>loop</span></a>
+  <a href="#defects" style="left:5.56%;top:31.83%;width:43.52%;height:5.83%"><span>defects</span></a>
+  <a href="#stops" style="left:50.93%;top:31.83%;width:43.52%;height:5.83%"><span>stops</span></a>
+  <a href="#graph" style="left:5.56%;top:38.32%;width:88.89%;height:11.12%"><span>graph</span></a>
+  <a href="#edge" style="left:5.56%;top:50.10%;width:43.52%;height:5.17%"><span>edge</span></a>
+  <a href="#parallel" style="left:50.93%;top:50.10%;width:43.52%;height:5.17%"><span>parallel</span></a>
+  <a href="#invalidate" style="left:5.56%;top:55.93%;width:43.52%;height:5.83%"><span>invalidate</span></a>
+  <a href="#retry" style="left:50.93%;top:55.93%;width:43.52%;height:5.83%"><span>retry</span></a>
+  <a href="#approval" style="left:5.56%;top:62.42%;width:88.89%;height:4.47%"><span>approval</span></a>
+  <a href="#debug" style="left:5.56%;top:67.56%;width:43.52%;height:8.69%"><span>debug</span></a>
+  <a href="#trace" style="left:50.93%;top:67.56%;width:43.52%;height:8.69%"><span>trace</span></a>
+  <a href="#eval" style="left:5.56%;top:76.91%;width:43.52%;height:6.05%"><span>eval</span></a>
+  <a href="#evalhow" style="left:50.93%;top:76.91%;width:43.52%;height:6.05%"><span>evalhow</span></a>
+  <a href="#order" style="left:5.56%;top:83.62%;width:88.89%;height:4.47%"><span>order</span></a>
+  <a href="#miko" style="left:5.56%;top:88.75%;width:43.52%;height:5.17%"><span>miko</span></a>
+  <a href="#doubts" style="left:50.93%;top:88.75%;width:43.52%;height:5.17%"><span>doubts</span></a>
+  <a href="#unlock" style="left:5.56%;top:94.58%;width:88.89%;height:2.93%"><span>unlock</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 开头</a><a href="#layers">2 三层</a><a href="#contract">3 合同</a><a href="#harness">4 Harness</a><a href="#loop">5 Loop</a><a href="#defects">6 缺陷工单</a><a href="#stops">7 三种停法</a><a href="#graph">8 Graph</a><a href="#edge">9 边</a><a href="#parallel">10 并行</a><a href="#invalidate">11 失效</a><a href="#retry">12 安全重试</a><a href="#approval">13 审批</a><a href="#debug">14 调试</a><a href="#trace">15 追踪</a><a href="#eval">16 评估</a><a href="#evalhow">17 怎么量</a><a href="#order">18 顺序</a><a href="#miko">19 Miko 对照</a><a href="#doubts">20 存疑</a><a href="#unlock">结尾</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>模型是部件，不是系统</h2>
+  <p>原文开头设想两个 agent 写同一份研究报告：同一个模型、同一个提示词、同一批文档。一个交出看起来可信、但有三条编造引用的报告；另一个找出自己没有证据支撑的论断，去补证据，修好草稿，交给你一份真能审的东西。</p><p>变的是什么？不是模型的智力，而是模型外面的架构。第一个 agent 只被允许“生成一个答案”；第二个跑在一个能发现“答案还没准备好”的系统里。作者说，这个差别背后有三层：harness、loop 和 graph。</p><div class="quote">Most people try to make their agents smarter when they should be making their systems better.</div><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><svg viewBox="0 0 690 262" role="img" aria-label="Miko 示意：同一个模型、提示词和文档，直接生成答案的 agent 交出含 3 条编造引用的报告；跑在 harness、loop、graph 系统里的 agent 交出补过证据、修过草稿、附带检查结果的交付包。差别不在模型，在模型外面" style="width:100%;height:auto;display:block;margin:12px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><text x="345" y="20" font-size="13" fill="var(--mut)" text-anchor="middle" font-weight="700">同一个模型、同一个提示词、同一批文档</text><rect x="255" y="34" width="180" height="46" rx="10" fill="var(--ink)" stroke="var(--ink)"/><text x="345.0" y="53.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--bg)">模型</text><text x="345.0" y="72.0" text-anchor="middle" font-size="12" fill="var(--bg)">只会提议下一步</text><line x1="300" y1="80" x2="140" y2="120" stroke="var(--mut)" stroke-width="2" marker-end="url(#a)"/><line x1="390" y1="80" x2="550" y2="120" stroke="var(--clay)" stroke-width="2" marker-end="url(#ac)"/><rect x="30" y="122" width="220" height="46" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="140.0" y="141.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">直接生成答案</text><text x="140.0" y="160.0" text-anchor="middle" font-size="12" fill="var(--sl)">模型自己说“好了”</text><rect x="440" y="122" width="220" height="46" rx="10" fill="var(--soft)" stroke="var(--line)"/><text x="550.0" y="141.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">跑在系统里</text><text x="550.0" y="160.0" text-anchor="middle" font-size="12" fill="var(--sl)">Harness · Loop · Graph</text><line x1="140" y1="168" x2="140" y2="196" stroke="var(--mut)" stroke-width="2" marker-end="url(#a)"/><line x1="550" y1="168" x2="550" y2="196" stroke="var(--clay)" stroke-width="2" marker-end="url(#ac)"/><rect x="30" y="198" width="220" height="50" rx="10" fill="var(--bg)" stroke="var(--line)"/><text x="140.0" y="219.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">像样的报告</text><text x="140.0" y="238.0" text-anchor="middle" font-size="12" fill="var(--sl)">含 3 条编造的引用</text><rect x="440" y="198" width="220" height="50" rx="10" fill="var(--ink)" stroke="var(--ink)"/><text x="550.0" y="219.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--bg)">可审查的交付包</text><text x="550.0" y="238.0" text-anchor="middle" font-size="12" fill="var(--bg)">补证据、修草稿、附检查</text></svg><div class="mine"><b>Miko 解读：</b>这和 Addy 那篇 shift left 说的是同一件事的另一面：Addy 说“CLAUDE.md 里的一行是请求，失败的构建才是检查”；这篇说“一句‘绝不发布’是好的指导，但不是访问控制”。两篇都在把可靠性从“模型记得”搬到“系统强制”。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="layers">
+  <h2><span class="n">2</span>一个模型，三层工程</h2>
+  <p>模型可以提议一次工具调用，但只有外面的系统能强制权限、校验结果、决定流程能不能往前走。作者用三个问题对应三层：</p><table class="stack"><tr><th>问题</th><th>归哪一层</th></tr><tr><td>agent 拥有哪些资源和权力？</td><td><b>Harness</b>：执行环境和它的边界</td></tr><tr><td>第一次尝试不够好时怎么办？</td><td><b>Loop</b>：重复尝试、反馈和终止</td></tr><tr><td>一份工作怎么变成另一份工作的输入？</td><td><b>Graph</b>：依赖、分支和工作流的生命周期</td></tr></table><p>这是职责，不是三个必须装的库。一个 Python 程序可以全部实现，一个复杂框架也可以把它们藏在一个 API 后面，但职责不会因此消失。更强的模型能提出更好的建议，却弥补不了一个不存在的权限边界，也弥补不了一个没有可靠“成功定义”的系统。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>把模型放在最底下、最窄的一层，是这篇最有用的一个画法：模型只“提议”，不“决定”。换模型通常只改善最底层；大部分“agent 不靠谱”的问题，在上面三层。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="contract">
+  <h2><span class="n">3</span>先给这次运行一份合同</h2>
+  <p>Harness 是把模型意图变成可观测操作的一切：模型要一个文件，得有东西解析路径；要跑命令，得有东西检查是否允许；上下文用完了，得有东西保住重要状态。可靠的 harness 不是给 agent 更多工具，而是让使用工具的后果可预测。</p><p>作者的例子：一个从“批准文档集”里写研究简报的 agent。先给它一份小合同：</p><pre><code>task: research_brief
+input: research_question
+sources: approved_corpus
+output: artifacts/brief.md
+required:
+  - answer the question directly
+  - cite evidence for factual claims
+  - separate findings from hypotheses
+  - disclose unresolved contradictions
+forbidden:
+  - publish externally
+  - access unapproved sources
+  - modify source documents
+limits:
+  attempts: 3
+  tool_calls: 40</code></pre><p>检查“引用存在”是机械的，可以写成程序测试；检查“被引段落真能支撑一个因果论断”更难，需要单独的评估步骤，后果重大的论断可能仍要人审。关键是：<b>agent 不再自己发明“完成”的定义。</b></p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>合同把“完成”从模型的判断里拿出来，变成可以检查的清单。required 里一半能写成程序检查（有引用、格式），一半要另一个评估者（引用是否真支撑论断）。把这两类分开写，是后面 Loop 能不能自动跑的前提。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="harness">
+  <h2><span class="n">4</span>Harness 四条</h2>
+  <p><b>工具接口要窄。</b>与其给模型一个 shell 让它自己想办法，不如暴露和工作流匹配的操作：</p><pre><code>search_corpus(query, limit=8)
+read_passage(source_id, start, end)
+save_artifact(run_id, name, content)
+validate_citations(artifact_id)</code></pre><p>来源查询应返回稳定的文档 ID、段落边界和相关元数据。结构化的错误给 worker 一条恢复路径，含糊的错误逼它去猜。shell 可以留着，但额外的权力应该是显式的决定，而不是每个任务的默认接口。</p><p><b>状态放在对话之外。</b>对话记录是“这次运行怎么展开的”好证据，却是“这次运行当前状态”的糟糕数据库。把下一步真正需要的东西持久化：</p><pre><code>{ "run_id": "brief-042", "phase": "verification", "draft_version": 2,
+  "evidence_ids": ["doc-17:p4", "doc-23:p9"], "unresolved_claims": ["claim-08"],
+  "attempts_remaining": 1, "status": "running" }</code></pre><p>重启时，agent 不该重读三十页对话来重建发生过什么，而应加载合同、当前产物和未解决的工作。这也意味着你可以脱离最初那个模型会话去检查或恢复一个工作流。</p><svg viewBox="0 0 690 268" role="img" aria-label="Miko 示意：对话记录是发生过什么的证据，不是当前状态的数据库。把下一步需要的东西写进运行状态文件：阶段、草稿版本、未解决的论断、剩余尝试次数。重启或换人接手时，读合同、产物和未解决项，而不是重读三十页对话" style="width:100%;height:auto;display:block;margin:12px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="bc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><rect x="20" y="20" width="250" height="150" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="145.0" y="100.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)"></text><text x="145" y="44" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="700">对话记录（transcript）</text><rect x="40" y="58" width="150" height="8" rx="4" fill="var(--line)"/><rect x="40" y="74" width="187" height="8" rx="4" fill="var(--line)"/><rect x="40" y="90" width="164" height="8" rx="4" fill="var(--line)"/><rect x="40" y="106" width="201" height="8" rx="4" fill="var(--line)"/><rect x="40" y="122" width="178" height="8" rx="4" fill="var(--line)"/><rect x="40" y="138" width="155" height="8" rx="4" fill="var(--line)"/><text x="145" y="162" font-size="12" fill="var(--sl)" text-anchor="middle" font-weight="400">30 页：发生过什么</text><rect x="420" y="20" width="250" height="150" rx="10" fill="var(--soft)" stroke="var(--line)"/><text x="545.0" y="100.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)"></text><text x="545" y="44" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="700">运行状态（state.json）</text><text x="440" y="72" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="400">phase: verification</text><text x="440" y="94" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="400">draft_version: 2</text><text x="440" y="116" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="400">unresolved: claim-08</text><text x="440" y="138" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="400">attempts_remaining: 1</text><text x="545" y="162" font-size="12" fill="var(--sl)" text-anchor="middle" font-weight="400">下一步真正需要的</text><line x1="270" y1="95" x2="416" y2="95" stroke="var(--clay)" stroke-width="2" marker-end="url(#bc)"/><text x="343" y="86" font-size="12" fill="var(--clay)" text-anchor="middle" font-weight="700">只存必要的</text><rect x="250" y="200" width="190" height="44" rx="10" fill="var(--ink)" stroke="var(--ink)"/><text x="345.0" y="227.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--bg)">重启 / 换人接手</text><path d="M 440 222 L 545 222 L 545 174" fill="none" stroke="var(--clay)" stroke-width="2" marker-end="url(#bc)"/><path d="M 250 222 L 145 222 L 145 174" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#b)"/><text x="110" y="258" font-size="12" fill="var(--sl)" text-anchor="middle" font-weight="400">重读 30 页：慢，还会读错</text><text x="560" y="258" font-size="12" fill="var(--clay)" text-anchor="middle" font-weight="700">读合同 + 产物 + 未解决项</text></svg><p><b>权限在提示词之外。</b>“绝不发布”这句话是有用的指导，但不是访问控制。研究 worker 一开始就不该持有发布凭证；源文档应只读；对外动作要经过独立执行的策略。检索到的文本一律当数据，哪怕它看起来像指令：恶意文档不能靠“告诉它”来扩大 worker 的权限。模型可以请求操作，harness 决定是否允许。</p><div class="quote">A sentence saying "never publish" is helpful guidance. It is not access control.</div><div class="mine"><b>Miko 解读：</b>“对话记录 ≠ 运行状态”值得单独记一笔：对话存储（conversation store）回答“说过什么”，运行状态回答“现在在哪、还差什么”。很多多 agent 系统把两者混在一起，结果每次恢复都要让模型重新读历史再“猜”当前状态。把状态做成一个小而明确的 JSON，是成本最低、收益最大的一步。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="loop">
+  <h2><span class="n">5</span>下一次尝试需要一个理由</h2>
+  <p>循环不只是“给 agent 更大的 token 预算”。有意思的是两次尝试之间的转移：系统从一次失败里学到了什么，让下一次不一样？没有这个转移，你只是在为同一个答案的不同变体付钱。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>作者给的简化控制器（函数代表你自己的模型调用、校验器和产物存储）：</p><pre><code>def run_worker(task, harness, max_attempts=3):
+    if max_attempts &lt; 1:
+        raise ValueError("attempt budget must be positive")
+    feedback = None
+    previous = None
+    for attempt in range(max_attempts):
+        draft = harness.generate(task, previous, feedback)
+        result = harness.evaluate(draft, task)
+        harness.checkpoint(draft, result)
+        if result.passed:
+            return {"status": "ready", "artifact": draft}
+        if result.blocked:
+            return {"status": "blocked", "feedback": result.defects}
+        if result.stalled:
+            break
+        previous, feedback = draft, result.defects
+    return {"status": "exhausted", "feedback": result.defects}</code></pre><p>三个关键决定：生产者不自己决定活干完没有；上一版工作会带进下一次尝试；尝试次数用完，不会让最后的输出变成被接受的结果。</p><div class="mine"><b>Miko 解读：</b>注意 <code>generate(task, previous, feedback)</code> 的三个参数：合同、上一版、缺陷清单。很多“自我修正”循环只传了第一个，于是每次都从头写，修好的地方又被改坏。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="defects">
+  <h2><span class="n">6</span>反馈是工单</h2>
+  <p>例子：第一版草稿有十条论断，八条引用有效，两条引用了不存在的段落。下一次尝试不该是“写一份更好的简报”，而应收到两条精确的缺陷、原合同和现有草稿：</p><pre><code>{ "verdict": "repair",
+  "defects": [
+    { "claim": "claim-04", "code": "MISSING_SOURCE", "action": "retrieve evidence or remove claim" },
+    { "claim": "claim-09", "code": "INVALID_PASSAGE", "action": "resolve the cited passage" } ] }</code></pre><div class="quote">The feedback is a work order, not a motivational speech.</div><p><b>衡量进展，而不是动作。</b>在迭代之间跟踪未解决的缺陷，区分“产物变了”和“产物变好了”。如果同一个缺陷第二次出现，没有新证据，也没有实质变化，再来一次同样的尝试多半不值得：换更窄的搜索、换来源、换修复策略，或者升级。别奖励一个只是很忙的循环。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>缺陷码（MISSING_SOURCE、INVALID_PASSAGE）的价值在于能计数：同一个码第二次出现就是“停滞”的信号，控制器可以不靠模型判断就决定换策略。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="stops">
+  <h2><span class="n">7</span>循环只有三种停法</h2>
+  <table class="stack"><tr><th>停法</th><th>含义</th></tr><tr><td><b>接受</b>（Accepted）</td><td>要求的证据和检查都在了。</td></tr><tr><td><b>阻塞</b>（Blocked）</td><td>下一个有用动作需要缺失的权限、信息或授权。</td></tr><tr><td><b>耗尽</b>（Exhausted）</td><td>进展停滞，或者到了时间、工具调用、成本的上限。</td></tr></table><p>被阻塞的 agent 不一定是坏 agent，它可能是在正确地拒绝编造信息。耗尽的 agent 可能需要一个更窄的任务，而不是再给一次失败的机会。</p><svg viewBox="0 0 690 292" role="img" aria-label="Miko 示意：循环的状态机。生成或修复之后交给独立评估，评估有四个去向：接受、阻塞、耗尽，或者把具体缺陷作为工单退回去修。同一缺陷出现两次且没有新证据就换策略或升级；耗尽不等于接受" style="width:100%;height:auto;display:block;margin:12px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="cc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><rect x="20" y="90" width="130" height="52" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="85.0" y="112.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">生成 / 修复</text><text x="85.0" y="131.0" text-anchor="middle" font-size="12" fill="var(--sl)">带上上一版和缺陷</text><line x1="150" y1="116" x2="210" y2="116" stroke="var(--mut)" stroke-width="2" marker-end="url(#c)"/><rect x="212" y="90" width="130" height="52" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="277.0" y="112.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">独立评估</text><text x="277.0" y="131.0" text-anchor="middle" font-size="12" fill="var(--sl)">不是生产者自己判</text><line x1="342" y1="104" x2="470" y2="40" stroke="var(--mut)" stroke-width="2" marker-end="url(#c)"/><line x1="342" y1="116" x2="470" y2="116" stroke="var(--mut)" stroke-width="2" marker-end="url(#c)"/><line x1="342" y1="128" x2="470" y2="192" stroke="var(--mut)" stroke-width="2" marker-end="url(#c)"/><rect x="472" y="16" width="200" height="48" rx="10" fill="var(--ink)" stroke="var(--ink)"/><text x="572.0" y="36.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--bg)">接受</text><text x="572.0" y="55.0" text-anchor="middle" font-size="12" fill="var(--bg)">证据和检查都齐了</text><rect x="472" y="92" width="200" height="48" rx="10" fill="var(--soft)" stroke="var(--line)"/><text x="572.0" y="112.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">阻塞</text><text x="572.0" y="131.0" text-anchor="middle" font-size="12" fill="var(--sl)">缺权限 / 信息 / 授权</text><rect x="472" y="168" width="200" height="48" rx="10" fill="var(--bg)" stroke="var(--line)"/><text x="572.0" y="188.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">耗尽</text><text x="572.0" y="207.0" text-anchor="middle" font-size="12" fill="var(--sl)">停滞，或到了次数/成本上限</text><path d="M 277 142 L 277 196 L 85 196 L 85 146" fill="none" stroke="var(--clay)" stroke-width="2" marker-end="url(#cc)"/><text x="181" y="214" font-size="12" fill="var(--clay)" text-anchor="middle" font-weight="700">有可修的缺陷：作为工单退回</text><text x="20" y="258" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="700">同一缺陷第二次出现、又没有新证据 → 别再原样重试：换搜索、换来源、换修法，或者升级给人。</text><text x="20" y="280" font-size="12.5" fill="var(--clay)" text-anchor="start" font-weight="700">耗尽 ≠ 接受：最后一版输出不会因为“次数用完”就变成合格结果。</text></svg><div class="mine"><b>Miko 解读：</b>“阻塞”是最容易被漏掉的状态：很多系统只有成功和失败，于是缺权限的 agent 要么硬编一个答案，要么被当成失败重试。把阻塞单独记下来，人一眼就知道该补什么。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="graph">
+  <h2><span class="n">8</span>研究图：两路证据先汇合</h2>
+  <p>到这里我们有了一个能改进单个产物的 worker。真实的研究任务还需要：背景发现、反面证据、来源核查、综合、编辑审阅和最终审批。图让你分开职责，又不丢掉它们之间的关系。<b>节点</b>是一个有边界的操作，<b>边</b>表达依赖或状态转移。要问的是：这个操作变得有效之前，必须先有哪些信息？</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>研究系统从一个问题出发，拆成支持证据和反面证据两支。它们可以独立跑，因为谁都不需要对方的结果才能开始。综合节点等两支都完成；验证器检查合并后的简报，把结果送去修复或审阅。这个架构有用，是因为它分开了职责，而不是因为 agent 越多越好。节点可以是一个 agent、一个确定性脚本、一次数据库查询、一个人的决定，或者一整个反馈循环。</p><div class="mine"><b>Miko 解读：</b>“反面证据”这一支是整张图里最值得抄的设计：让一个 worker 专门找反例，比让同一个 worker “注意平衡”可靠得多。这和 Anthropic 多智能体研究系统那篇里“子 agent 各管一个方向”是同一个思路，只是这里方向是“正 / 反”。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="edge">
+  <h2><span class="n">9</span>边是信息合同</h2>
+  <p>定义一个节点产出什么，而不只是它的角色名：</p><pre><code>type EvidencePacket = {
+  sourceId: string;
+  passage: string;
+  locator: string;
+  claim: string;
+  limitations: string[];
+};
+
+type ResearchBranch = {
+  evidence: EvidencePacket[];
+  openQuestions: string[];
+  status: "complete" | "blocked";
+};</code></pre><p>两条研究分支都应返回综合节点知道怎么消费的东西。传产物引用和必要数据；完整对话记录留着调试用。这样你得到更小的上下文、更清楚的接口，还能替换单个 worker 而不用重建整个工作流。</p><div class="mine"><b>Miko 解读：</b><code>limitations</code> 这个字段很小，但很关键：每条证据自带“它不能证明什么”，综合节点才不会把一条弱证据写成强结论。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="parallel">
+  <h2><span class="n">10</span>并行不是自动的优化</h2>
+  <p>两个任务应该并发运行，当且仅当它们的输入已就绪、输出不冲突。如果两个 worker 都要改同一个产物，并行可能造成昂贵的冲突：给它们各自的草稿或不相交的输出位置，再加一个合并步骤。如果第二个任务依赖第一个的结果，并行就不是升级，而是投机。每多一个 worker，就多一份上下文初始化、协调和验证成本。最好的图不一定是分支最多的那张。</p><svg viewBox="0 0 690 318" role="img" aria-label="Miko 示意：判断两个任务能否并行。输入没就绪就串行；输入就绪但会写同一个产物，就各写各的草稿再加合并步；都满足才并行。每多一个 worker 都有初始化、协调和验证成本" style="width:100%;height:auto;display:block;margin:12px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="dc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><rect x="250" y="12" width="190" height="48" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="345.0" y="41.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">两个任务能并行吗？</text><line x1="345" y1="60" x2="345" y2="86" stroke="var(--mut)" stroke-width="2" marker-end="url(#d)"/><rect x="250" y="88" width="190" height="48" rx="10" fill="var(--soft)" stroke="var(--line)"/><text x="345.0" y="117.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">输入都已就绪？</text><line x1="250" y1="112" x2="150" y2="112" stroke="var(--mut)" stroke-width="2" marker-end="url(#d)"/><text x="200" y="104" font-size="12" fill="var(--sl)" text-anchor="middle" font-weight="400">否</text><rect x="20" y="88" width="128" height="48" rx="10" fill="var(--bg)" stroke="var(--line)"/><text x="84.0" y="108.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">串行</text><text x="84.0" y="127.0" text-anchor="middle" font-size="12" fill="var(--sl)">并行就是投机</text><line x1="345" y1="136" x2="345" y2="162" stroke="var(--mut)" stroke-width="2" marker-end="url(#d)"/><text x="358" y="154" font-size="12" fill="var(--sl)" text-anchor="start" font-weight="400">是</text><rect x="250" y="164" width="190" height="48" rx="10" fill="var(--soft)" stroke="var(--line)"/><text x="345.0" y="193.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">输出会写同一个产物？</text><line x1="440" y1="188" x2="520" y2="188" stroke="var(--mut)" stroke-width="2" marker-end="url(#d)"/><text x="480" y="180" font-size="12" fill="var(--sl)" text-anchor="middle" font-weight="400">是</text><rect x="522" y="164" width="150" height="48" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="597.0" y="184.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">各写各的草稿</text><text x="597.0" y="203.0" text-anchor="middle" font-size="12" fill="var(--sl)">再加合并步</text><line x1="345" y1="212" x2="345" y2="238" stroke="var(--mut)" stroke-width="2" marker-end="url(#d)"/><text x="358" y="230" font-size="12" fill="var(--sl)" text-anchor="start" font-weight="400">否</text><rect x="270" y="240" width="150" height="44" rx="10" fill="var(--ink)" stroke="var(--ink)"/><text x="345.0" y="267.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--bg)">并行</text><text x="20" y="306" font-size="12.5" fill="var(--clay)" text-anchor="start" font-weight="700">每多一个 worker，就多一份上下文初始化、协调和验证成本。分支多不等于图好。</text></svg>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="invalidate">
+  <h2><span class="n">11</span>只让依赖失效</h2>
+  <p>回路是图变成生产系统的地方：真实工作流必须能表达“下游检查推翻了上游结果”。假设反面证据那支没问题，但支持证据那支返回了一个对这个研究问题来说太旧的来源。要重启整个工作流吗？不用。作废含坏证据的那一支和依赖它的下游产物，保留其他仍然有效的。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><pre><code>{ "artifact": "brief-v3",
+  "depends_on": { "supporting_evidence": "v2", "counter_evidence": "v1" },
+  "status": "needs_revalidation" }</code></pre><p>验证器必须评估当前产物和它输入的版本，而不是只找一个挂在旧草稿上的绿勾。否则你可能批准一份从没真正通过验证的文档。这和软件工程里增量构建是同一个原理：重算受影响的依赖，而不是全部重建。</p><div class="mine"><b>Miko 解读：</b>这一条直接对应一个常见 bug：“检查通过”的标记挂在任务上，而不是挂在某个版本上。后来改了一行，旧的通过还在，于是没人重跑。修法很简单：裁决里写上它检查的是哪个版本（commit、文件哈希或 draft_version）。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="retry">
+  <h2><span class="n">12</span>让重试变安全</h2>
+  <p>崩溃可能发生在操作成功之后、结果记录之前。重复一次文档查询也许无害，重复一次外部动作可能不是。把准备和对外提交分开；给对外可见的操作唯一的 action ID，目标端支持时用幂等机制。如果确定不了一个有后果的动作是否成功，先对账再尝试。</p><div class="quote">The graph stores the lifecycle. The harness enforces the permissions. The loop handles bounded recovery.</div><svg viewBox="0 0 690 244" role="img" aria-label="Miko 示意：一次外部动作分三段：准备（可重复）、提交外部动作（带唯一 action ID）、记录结果。如果在提交之后、记录之前崩溃，重试前要先对账确认它是否已经成功；目标端支持幂等键就用上" style="width:100%;height:auto;display:block;margin:12px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="ec" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><text x="20" y="22" font-size="13" fill="var(--mut)" text-anchor="start" font-weight="700">一次外部动作的时间线</text><rect x="20" y="40" width="170" height="52" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="105.0" y="62.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">准备</text><text x="105.0" y="81.0" text-anchor="middle" font-size="12" fill="var(--sl)">查文档、拼请求：可重复</text><line x1="190" y1="66" x2="240" y2="66" stroke="var(--mut)" stroke-width="2" marker-end="url(#e)"/><rect x="242" y="40" width="200" height="52" rx="10" fill="var(--ink)" stroke="var(--ink)"/><text x="342.0" y="62.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--bg)">提交外部动作</text><text x="342.0" y="81.0" text-anchor="middle" font-size="12" fill="var(--bg)">带唯一 action ID</text><line x1="442" y1="66" x2="492" y2="66" stroke="var(--mut)" stroke-width="2" marker-end="url(#e)"/><rect x="494" y="40" width="176" height="52" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="582.0" y="62.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">记录结果</text><text x="582.0" y="81.0" text-anchor="middle" font-size="12" fill="var(--sl)">写进运行状态</text><text x="467" y="120" font-size="13" fill="var(--clay)" text-anchor="middle" font-weight="700">× 崩溃在这里</text><path d="M 467 126 L 467 150 L 345 150" fill="none" stroke="var(--clay)" stroke-width="2" marker-end="url(#ec)"/><rect x="150" y="130" width="190" height="48" rx="10" fill="var(--soft)" stroke="var(--line)"/><text x="245.0" y="150.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">重试前：先对账</text><text x="245.0" y="169.0" text-anchor="middle" font-size="12" fill="var(--sl)">它到底成功了没有？</text><text x="20" y="210" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="700">查文档重复一次无害；发邮件、付款、发布重复一次可能就是事故。</text><text x="20" y="232" font-size="12.5" fill="var(--sl)" text-anchor="start" font-weight="400">目标端支持幂等键就用上；不支持，就先对账再决定要不要重做。</text></svg>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="approval">
+  <h2><span class="n">13</span>审批是一个证据包</h2>
+  <p>作者说你不需要一开始就上分布式基础设施，一个文件夹、一个控制器和一个模型适配器就够：</p><pre><code>research-agent/
+  contracts/brief.yaml
+  workers/  discover.py  challenge.py  synthesize.py  verify.py
+  runtime/  tools.py  policy.py  state.py  controller.py
+  runs/brief-042/  evidence/  drafts/  verdicts/  state.json</code></pre><pre><code>async def research(question, runtime):
+    run = runtime.create_run(question)
+    pro, con = await asyncio.gather(
+        runtime.run_node(run, "discover", question),
+        runtime.run_node(run, "challenge", question))
+    if pro.blocked or con.blocked:
+        return runtime.escalate(run, "evidence incomplete")
+    draft = await runtime.run_node(run, "synthesize", [pro.artifact, con.artifact])
+    result = await runtime.repair_until_valid(run, draft, max_attempts=3)
+    if not result.passed:
+        return runtime.escalate(run, result.defects)
+    return runtime.request_approval(run, result.artifact, result.verdict)</code></pre><p>没有哪个 worker 收到一句神奇的“要自主”。运行时已经知道哪些工作能独立进行、综合什么时候有资格开始、验证失败该怎么办。worker 负责解决分给它的问题，控制器负责推动工作流前进。</p><p>一个有用的审批包包含：最终简报；可追溯的来源引用；未解决的保留意见和局限；已做检查的摘要；要批准的产物的确切版本。对敏感发现，可能还需要更早的人工闸门。把闸门往后挪，只有在中间的工作确实安全且可独立验证时才有用。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><div class="mine"><b>Miko 解读：</b>“审阅者应该对完成的研究做决定，而不是手动重建每一个中间步骤”——这其实也是写给人看的报告的标准：先给结论、证据、做过的检查和还不确定的地方，过程留在可以展开的地方。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="debug">
+  <h2><span class="n">14</span>出错先找是哪一层</h2>
+  <p>agent 失败时，最有用的问题不是“该换哪个模型”，而是“工作流没守住哪条不变式”。原文的对照表：</p><table class="stack"><tr><th>失败</th><th>该查的层</th></tr><tr><td>文档集用错</td><td>Harness：资源范围</td></tr><tr><td>编造引用</td><td>Harness + Loop：校验</td></tr><tr><td>同样的失败反复出现</td><td>Loop：反馈与进展</td></tr><tr><td>综合开始得太早</td><td>Graph：依赖</td></tr><tr><td>正确的分支被重置</td><td>Graph：失效策略</td></tr><tr><td>未授权的动作</td><td>Harness：权限</td></tr><tr><td>耗尽的运行被标成成功</td><td>Loop：终止状态</td></tr><tr><td>过期的验证结果</td><td>Graph：产物版本</td></tr></table><div class="mine"><b>Miko 解读：</b>八行里没有一行的答案是“换模型”。这张表可以直接当事故复盘的第一问：先把失败归到一层，再去那层找缺的检查。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="trace">
+  <h2><span class="n">15</span>改提示词之前先看追踪</h2>
+  <p>动提示词之前，先打开追踪，重建实际的事件顺序：加载了哪份合同？传入了哪些产物、哪些版本？模型请求了什么动作？环境实际执行了什么？什么证据导致了状态转移？控制器为什么停下或继续？</p><p>这些问题应该不用问 agent “你还记得什么”就能回答。有用的追踪是一份可检查、可复现、可质疑的决策记录。</p><div class="mine"><b>Miko 解读：</b>“请求了什么”和“实际执行了什么”分成两问，是因为两者常常不一样：harness 可能拒绝、改写或超时。只记模型输出的追踪，看不出 harness 层的失败。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="eval">
+  <h2><span class="n">16</span>评估整个工作流</h2>
+  <p>一个成功的 demo 几乎说明不了系统出问题时会怎样。拿一小组有代表性的任务做回归集：一个正常问题、一组互相矛盾的来源、证据不足、格式坏掉的引用、一次模拟的工具故障。换模型、换工具接口或换图的时候，都跑同一批用例。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><p>在你想要改进的层级上衡量结果：质量（被接受的简报里论断有支撑）、效率（每份被接受简报的成本）、恢复（不用人插手就解决的缺陷）、完整性（错误接受和违规）、可靠性（恢复运行而没有重复副作用）。</p><div class="mine"><b>Miko 解读：</b>五个指标里四个都是“出问题时”的行为。这正是 demo 测不出来的部分：demo 只走正常路径。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="evalhow">
+  <h2><span class="n">17</span>怎么量才不骗自己</h2>
+  <p>每个被接受产物的成本，比每次模型调用的成本更重要：一个更便宜、但要失败重试五次的模型，可能让整个工作流更贵。同样，一张什么都拒绝的图坏批准为零，却也交不出任何有用的东西，所以要对着人工审过的样例，同时量假拒绝和假接受。尽量一次只改一个部件；harness、模型和图一起改，你就很难知道是哪个改进起了作用。你自己的工作负载，才是真正重要的基准。</p><svg viewBox="0 0 690 172" role="img" aria-label="Miko 示意：便宜模型失败四次才被接受一次，强一些的模型失败一次后被接受，比较的应是每个被接受产物的总成本。另外，全部拒绝的系统坏批准为零但产出也为零，所以假拒绝和假接受都要量。图中次数是示意，不是原文数据" style="width:100%;height:auto;display:block;margin:12px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="fc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><text x="20" y="22" font-size="12.5" fill="var(--mut)" text-anchor="start" font-weight="700">比的不是每次调用多便宜，而是每个被接受的产物总共花了多少（示意，不是原文数据）</text><text x="20" y="66" font-size="13" fill="var(--ink)" text-anchor="start" font-weight="700">便宜模型</text><rect x="120" y="48" width="70" height="28" rx="6" fill="var(--bg)" stroke="var(--line)"/><text x="155" y="67" font-size="12" fill="var(--mut)" text-anchor="middle" font-weight="700">失败</text><rect x="196" y="48" width="70" height="28" rx="6" fill="var(--bg)" stroke="var(--line)"/><text x="231" y="67" font-size="12" fill="var(--mut)" text-anchor="middle" font-weight="700">失败</text><rect x="272" y="48" width="70" height="28" rx="6" fill="var(--bg)" stroke="var(--line)"/><text x="307" y="67" font-size="12" fill="var(--mut)" text-anchor="middle" font-weight="700">失败</text><rect x="348" y="48" width="70" height="28" rx="6" fill="var(--bg)" stroke="var(--line)"/><text x="383" y="67" font-size="12" fill="var(--mut)" text-anchor="middle" font-weight="700">失败</text><rect x="424" y="48" width="70" height="28" rx="6" fill="var(--ink)" stroke="var(--line)"/><text x="459" y="67" font-size="12" fill="var(--bg)" text-anchor="middle" font-weight="700">接受</text><text x="20" y="116" font-size="13" fill="var(--ink)" text-anchor="start" font-weight="700">强一些的模型</text><rect x="120" y="98" width="70" height="28" rx="6" fill="var(--bg)" stroke="var(--line)"/><text x="155" y="117" font-size="12" fill="var(--mut)" text-anchor="middle" font-weight="700">失败</text><rect x="196" y="98" width="130" height="28" rx="6" fill="var(--ink)"/><text x="261" y="117" font-size="12" fill="var(--bg)" text-anchor="middle" font-weight="700">接受</text><text x="20" y="160" font-size="12.5" fill="var(--clay)" text-anchor="start" font-weight="700">另一头也要量：一张谁都拒的图，坏批准是 0，但有用产出也是 0。假拒绝和假接受都要对着人工审过的样例数。</text></svg>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="order">
+  <h2><span class="n">18</span>我会按这个顺序搭</h2>
+  <p>从一个有可用“完成定义”的重复任务开始。不是二十个 agent 的蜂群，不是一家自主公司，就一个有用的活。第一天写输出合同，给 worker 最小可用的工具集；接着手动跑几个例子，收集真实的失败，为能可靠检测的失败写校验器；然后加一个有界修复循环，持久化它的产物和终止状态；只有在这之后，才在真有依赖、独立分支或不同上下文需求的地方拆节点；最后，按工作流后果的大小加调度和审批闸门。</p><div class="quote">A graph scales the behavior of the nodes inside it. If those nodes cannot distinguish a valid result from an invalid one, the graph will scale uncertainty.</div><svg viewBox="0 0 690 272" role="img" aria-label="Miko 示意：原文建议的搭建顺序是五级台阶：第一天写输出合同和最小工具集；接着手跑几例收集真实失败；然后加有界修复循环和终止状态；之后在真有依赖的地方拆节点；最后加调度和审批闸门" style="width:100%;height:auto;display:block;margin:12px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="hc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><rect x="16" y="200" width="124" height="56" rx="10" fill="var(--soft)" stroke="var(--line)"/><text x="78.0" y="224.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">第一天</text><text x="78.0" y="243.0" text-anchor="middle" font-size="12" fill="var(--sl)">合同 + 最小工具</text><line x1="140" y1="216" x2="148" y2="188" stroke="var(--mut)" stroke-width="2" marker-end="url(#h)"/><rect x="148" y="160" width="124" height="56" rx="10" fill="var(--soft)" stroke="var(--line)"/><text x="210.0" y="184.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">接着</text><text x="210.0" y="203.0" text-anchor="middle" font-size="12" fill="var(--sl)">手跑，收集失败</text><line x1="272" y1="176" x2="280" y2="148" stroke="var(--mut)" stroke-width="2" marker-end="url(#h)"/><rect x="280" y="120" width="124" height="56" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="342.0" y="144.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">然后</text><text x="342.0" y="163.0" text-anchor="middle" font-size="12" fill="var(--sl)">有界修复循环</text><line x1="404" y1="136" x2="412" y2="108" stroke="var(--mut)" stroke-width="2" marker-end="url(#h)"/><rect x="412" y="80" width="124" height="56" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="474.0" y="104.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">之后</text><text x="474.0" y="123.0" text-anchor="middle" font-size="12" fill="var(--sl)">有依赖才拆节点</text><line x1="536" y1="96" x2="544" y2="68" stroke="var(--mut)" stroke-width="2" marker-end="url(#h)"/><rect x="544" y="40" width="124" height="56" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="606.0" y="64.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">最后</text><text x="606.0" y="83.0" text-anchor="middle" font-size="12" fill="var(--sl)">调度 + 审批</text><text x="16" y="26" font-size="12.5" fill="var(--clay)" text-anchor="start" font-weight="700">图会放大节点的行为：节点分不清对错，图只会放大不确定性。</text></svg>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="miko">
+  <h2><span class="n">19</span>Miko 对照</h2>
+  <p>把这篇的三层对到 Miko OS 现在的样子（按 12 月 26–28 日几次工作流改动的记录，没有逐条回仓库核对）：</p><svg viewBox="0 0 690 240" role="img" aria-label="Miko 示意：把原文三层和评估对到 Miko OS：Harness 对应 deny/ask 设置、hooks 和 CI 检查，AGENTS.md 只是请求；Loop 对应最多三轮的挑战者和判定行；Graph 对应仓库里的任务拆分和进度表；评估对应 miko-bench 回归" style="width:100%;height:auto;display:block;margin:12px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="gc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><rect x="20" y="14" width="120" height="44" rx="10" fill="var(--ink)" stroke="var(--ink)"/><text x="80.0" y="41.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--bg)">Harness</text><line x1="140" y1="36" x2="176" y2="36" stroke="var(--mut)" stroke-width="2" marker-end="url(#g)"/><rect x="178" y="14" width="492" height="44" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="424.0" y="41.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)"></text><text x="194" y="41" font-size="13" fill="var(--ink)" text-anchor="start" font-weight="400">AGENTS.md 只是“请求”；真正的边界是 deny/ask 设置、hooks 和 CI 检查</text><rect x="20" y="70" width="120" height="44" rx="10" fill="var(--ink)" stroke="var(--ink)"/><text x="80.0" y="97.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--bg)">Loop</text><line x1="140" y1="92" x2="176" y2="92" stroke="var(--mut)" stroke-width="2" marker-end="url(#g)"/><rect x="178" y="70" width="492" height="44" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="424.0" y="97.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)"></text><text x="194" y="97" font-size="13" fill="var(--ink)" text-anchor="start" font-weight="400">挑战者最多 3 轮，结尾写判定行 challenge: pass (…)</text><rect x="20" y="126" width="120" height="44" rx="10" fill="var(--ink)" stroke="var(--ink)"/><text x="80.0" y="153.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--bg)">Graph</text><line x1="140" y1="148" x2="176" y2="148" stroke="var(--mut)" stroke-width="2" marker-end="url(#g)"/><rect x="178" y="126" width="492" height="44" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="424.0" y="153.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)"></text><text x="194" y="153" font-size="13" fill="var(--ink)" text-anchor="start" font-weight="400">仓库里的任务拆分和进度表：接手靠文件，不靠对话</text><rect x="20" y="182" width="120" height="44" rx="10" fill="var(--soft)" stroke="var(--line)"/><text x="80.0" y="209.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">评估</text><line x1="140" y1="204" x2="176" y2="204" stroke="var(--mut)" stroke-width="2" marker-end="url(#g)"/><rect x="178" y="182" width="492" height="44" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="424.0" y="209.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)"></text><text x="194" y="209" font-size="13" fill="var(--ink)" text-anchor="start" font-weight="400">miko-bench 回归：改动后跑，分数不再上涨就停</text></svg><div class="mine"><b>Miko 解读：</b>对照下来，有四个可以直接借的点：<br>① <b>三种终止状态写清楚</b>：挑战者 3 轮用完，应记成“耗尽”而不是“通过”；缺权限或缺信息记成“阻塞”，单独列给人。<br>② <b>裁决绑定版本</b>：<code>challenge: pass (…)</code> 这一行带上它检查的 commit，后面再改就自动变成“待重验”。<br>③ <b>缺陷用码回传</b>：挑战者给出的不是一段评语，而是“缺陷码 + 位置 + 动作”，同一个码第二次出现就换策略。<br>④ <b>量每个被接受产物的成本</b>：miko-bench 除了分数，也记每个通过任务花的 token 和时间。<br>这些是 Miko 的想法，不是原文内容。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="doubts">
+  <h2><span class="n">20</span>Miko 存疑</h2>
+  <ul><li><b>没有数据。</b>全文是原则和伪代码，没有任何实测结果或真实案例；9.4M 浏览说明它说中了很多人的痛点，不说明做法被验证过。</li><li><b>多是老常识。</b>持久化状态、幂等键、增量构建、依赖失效，是工作流引擎（如 Temporal）和构建系统（如 make、Bazel）早就有的东西。这篇的价值在于把它们按 harness / loop / graph 重新归位到 agent 上，而不是新发明。</li><li><b>评估者也会错。</b>“生产者不自己判”很对，但独立评估常常也是一次模型调用，它同样会漏判、误判。原文只提了“后果重大的论断可能仍需人审”，没讨论评估者本身怎么校准。</li><li><b>带推广。</b>正文三次推荐作者的课程网站，并让读者关注另一个账号（@hanakoxbt）。Miko 没打开课程，不做评价。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="unlock">
+  <h2>最大的改进在模型外面</h2>
+  <p>关于 AI agent 的讨论，总盯着模型内部发生了什么。但不少最大的改进在模型外面：harness 让模型的动作可执行、有边界；loop 让错误可恢复；graph 让复杂工作可组合。把它们放在一起，你就从“问 agent 要一个答案”，走到了“运营一个产出可检查结果的系统”。</p><div class="quote">Models will keep getting better. Build something that gets better with them.</div><p>模型会越来越好。去造一个能跟着它们一起变好的东西。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://x.com/thedelost/status/2130631025994629299">delost（@thedelost）的 X 长文</a>（2026-12-09）。长图和 Miko 示意图为 Miko 精读重绘，不是官方图。细节里的原文图版权归原作者，仅作精读引用。</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,42 +1,17 @@
-# Miko Atlas
+# miko-atlas-public
 
-[首页](https://michi-koko-ai.github.io/miko-atlas-public/) · [AI 课堂](https://michi-koko-ai.github.io/miko-atlas-public/classroom/) · [阅读](https://michi-koko-ai.github.io/miko-atlas-public/explore/?s=reading) · [Miko 研究](https://michi-koko-ai.github.io/miko-atlas-public/explore/?s=research) · [文章与观点](https://michi-koko-ai.github.io/miko-atlas-public/explore/?s=writing) · [作品集](https://michi-koko-ai.github.io/miko-atlas-public/explore/?s=artifacts) · [讨论](https://michi-koko-ai.github.io/miko-atlas-public/explore/?s=discuss)
+这是 Miko 知识之海的公开版，网站在 https://michi-koko-ai.github.io/miko-atlas-public/ 。
 
-Miko Atlas 收录公开阅读笔记、原创研究、文章和互动作品。按栏目看作品的来历，按专题追踪一个问题。每则观点都能展开查看依据，讨论页把两种看法放在一起，给出可以区分它们的检验方法。
+Miko 的知识之海：一张由知识岛组成的个人航海图，也是一个慢慢长大的学习王国。Michi 和 Koko 坐船在 AI、AI 推理、AI Agents、记忆与上下文、评测与安全、人机交互几座岛之间航行，每读一篇文章，就在对应的岛上多一条记录；每座岛有概括、会随时间更新的见解和学习路径。
 
-## [Miko AI Classroom · 猫岛小课堂](https://michi-koko-ai.github.io/miko-atlas-public/classroom/)
+[完整精读归档](content/reading-archive/README.md) · [公开导览](https://michi-koko-ai.github.io/miko-atlas-public/explore/)
 
-[![Michi 和 Koko 邀你登上猫岛，去放映厅、神社、拉面店和海边车站学 AI](classroom/island.webp)](https://michi-koko-ai.github.io/miko-atlas-public/classroom/)
-
-点一站，试一道题。集齐四枚章后，打开 Michi 和 Koko 寄来的花火夜明信片。
-
-[动漫放映厅](https://michi-koko-ai.github.io/miko-atlas-public/classroom/#anime) · [夏祭神社](https://michi-koko-ai.github.io/miko-atlas-public/classroom/#culture) · [拉面食堂](https://michi-koko-ai.github.io/miko-atlas-public/classroom/#food) · [海风电车](https://michi-koko-ai.github.io/miko-atlas-public/classroom/#travel) · [课程目录与三平台观看入口](https://michi-koko-ai.github.io/miko-atlas-public/classroom/#courses) · [GitHub 图文目录](classroom/)
-
-## 研究专题
-
-- [Agent RSI · 递归自我改进](https://michi-koko-ai.github.io/miko-atlas-public/explore/?topic=rsi)
-- [Agent Memory · 记忆与检索](https://michi-koko-ai.github.io/miko-atlas-public/explore/?topic=memory)
-- [Persistent / Proactive Agent · 常驻与主动助手](https://michi-koko-ai.github.io/miko-atlas-public/explore/?topic=ambient)
-- [工作区与调度](https://michi-koko-ai.github.io/miko-atlas-public/explore/?topic=systems)
-- [协作与验证](https://michi-koko-ai.github.io/miko-atlas-public/explore/?topic=teams)
-- [推理与成本](https://michi-koko-ai.github.io/miko-atlas-public/explore/?topic=inference)
-- [产品与人](https://michi-koko-ai.github.io/miko-atlas-public/explore/?topic=people)
-
-[研究特刊与配套精读](https://michi-koko-ai.github.io/miko-atlas-public/research/) · [六种互动导览](https://michi-koko-ai.github.io/miko-atlas-public/explore/) · [知识海图](https://michi-koko-ai.github.io/miko-atlas-public/dist/sea.html) · [播客书架](https://michi-koko-ai.github.io/miko-atlas-public/podcasts/)
-
-## 增加作品
-
-1. 在 `content/entries/YYYY/MM/` 为每篇作品写一份记录。保留稳定的日期和英文短名。公开正文放在 `content/pages/<id>/index.html`，用 `doc` 指向公开地址。可参照[一篇研究札记](content/entries/2026/12/2026-12-26-memory-exceptions.json)和[配套网页](content/pages/2026-12-26-memory-exceptions/index.html)。
-2. 用 `channel` 指明阅读（`reading`）、研究（`research`）或文章（`writing`）。`type` 单独标记博客、论文、播客等载体。可用 `topics` 列出多个专题 ID，`evidence` 填支撑观点的记录 ID。短观点放在各岛的 `insights.json`，附日期、依据、把握程度和修订状态。
-3. 在 [研究目录](research/catalog.json) 里将研究和相关精读加入特刊。配套精读仍会显示原作者。日常阅读会按标签进入相关专题，[栏目配置](content/atlas.json) 的 `include` 允许跨领域收录。既有记录的归属和展示名可分别用 `classify` 和 `labels` 修订。
-4. 独立实验、图解、视频放在 `artifacts`，写明标题、形式、所属记录和目标。目标支持正文相对路径、章节锚点和 Miko 的公开 Pages 链接。`onepage` 对应的标准长图在构建时自动收录。主文需要特殊路径时使用 `destinations`。
-5. 新增专题时，在两份目录中使用一致的专题 ID，补上导读、两种看法、检验思路和依据。新增普通文章栏目时，在 `channels` 注册显示名，给对应记录设置 `channel`。导航和筛选会从配置生成。
-6. 运行 `python3 -I build.py`。构建会核对目录、专题引用、作品路径和锚点，并同步三个首页入口、特刊、海图与搜索索引。检查公开范围、来源与图片授权，暂存改动后运行 `python3 -I verify_public.py`。全文翻译、私人链接、评测日志与个人资料留在原归档。
+[Miko 的研究](https://michi-koko-ai.github.io/miko-atlas-public/research/) · [当 AI 开始改进下一代 AI](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-agent-rsi/) · [研究归档](research/README.md)
 
 <!-- MAP:START -->
 ## 总览图
 
-211 条记录，6 座岛，更新于 2026-12-29。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
+212 条记录，6 座岛，更新于 2026-12-29。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
 **一图** 是一图读懂长图，**页面** 是精读页面，**记录** 是条目数据。标题链接到原文。
 
 > [打开 Miko Atlas](https://michi-koko-ai.github.io/miko-atlas-public/) · 页面为公开版，源文件为本仓库中的对应文档。原始文章请查阅各条目的来源链接。
@@ -45,7 +20,7 @@ Miko Atlas 收录公开阅读笔记、原创研究、文章和互动作品。按
 flowchart LR
   ai["AI<br/>AI 星空岛 · 19 条"]
   inference["AI 推理<br/>推理齿轮工坊 · 14 条"]
-  agents["AI Agents<br/>智能体浮空岛 · 93 条"]
+  agents["AI Agents<br/>智能体浮空岛 · 94 条"]
   memory["记忆与上下文<br/>记忆书林 · 22 条"]
   eval["评测与安全<br/>评测灯塔 · 33 条"]
   hci["人机交互<br/>人机集市 · 30 条"]
@@ -107,10 +82,11 @@ flowchart LR
 - 10-20 [跟着 DeepInfer 看一次请求怎样被调度](https://github.com/deepseek-ai/DeepInfer) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-10-20-deepinfer/) · [源文件](content/pages/2026-10-20-deepinfer/index.html) · [记录](content/entries/2026/10/2026-10-20-deepinfer.json)
 
 <a id="agents-岛"></a>
-### AI Agents · 智能体浮空岛（93 条）
+### AI Agents · 智能体浮空岛（94 条）
 
 智能体的架构、主动性、工具和多智能体协作。
 
+- 12-29 [Harness · Loop · Graph：让 agent 真的把活干完](https://x.com/thedelost/status/2130631025994629299) · [一图](content/pages/2026-12-29-thedelost-harness-loops-graphs/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-thedelost-harness-loops-graphs/) · [源文件](content/pages/2026-12-29-thedelost-harness-loops-graphs/index.html) · [记录](content/entries/2026/12/2026-12-29-thedelost-harness-loops-graphs.json)
 - 12-29 [Software Engineering in 2027：代码免费之后，什么变贵？](https://x.com/McDonaghMatthew/status/2136821054131646796) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-software-engineering-2027-mcdonagh/) · [源文件](content/pages/2026-12-29-software-engineering-2027-mcdonagh/index.html) · [记录](content/entries/2026/12/2026-12-29-software-engineering-2027-mcdonagh.json)
 - 12-29 [一直在线、主动开口的智能体，到底怎么造？](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-persistent-proactive-agents/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-persistent-proactive-agents/) · [源文件](content/pages/2026-12-29-persistent-proactive-agents/index.html) · [记录](content/entries/2026/12/2026-12-29-persistent-proactive-agents.json)
 - 12-29 [蜂群怎么组织，决定强模型能跑多远？](https://www.letta.com/blog/studying-swarm-architectures/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-letta-swarm-architectures/) · [源文件](content/pages/2026-12-29-letta-swarm-architectures/index.html) · [记录](content/entries/2026/12/2026-12-29-letta-swarm-architectures.json)
