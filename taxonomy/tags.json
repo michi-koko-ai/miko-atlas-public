@@ -335,6 +335,26 @@
         "determinism",
         "nondeterminism"
       ]
+    },
+    {
+      "id": "ai-predictions",
+      "zh": "AI 预测与未来",
+      "island": "ai",
+      "aliases": [
+        "predictions",
+        "forecasting",
+        "ai-future"
+      ]
+    },
+    {
+      "id": "software-engineering",
+      "zh": "软件工程",
+      "island": "agents",
+      "aliases": [
+        "swe",
+        "software-development",
+        "engineering-practice"
+      ]
     }
   ]
 }

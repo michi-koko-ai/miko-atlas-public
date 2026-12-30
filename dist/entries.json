@@ -6616,6 +6616,7 @@
     "文中数字（5 人+$40k/月胜 50 人等）全是修辞性假设、无引用证据；新意在最大化合成与可证伪的 2027 下注，不在单点发明。"
    ],
    "tags": [
+    "software-engineering",
     "coding-agents",
     "agent-architecture",
     "evaluation",
@@ -6662,6 +6663,7 @@
     "他 2021 年备忘录自评：语言、情感依恋、微调判断对了，欺骗、网络攻击、记忆的时间判断错了——方向感强，时间感要打折。"
    ],
    "tags": [
+    "ai-predictions",
     "llm",
     "ai-safety",
     "security",
@@ -7027,6 +7029,26 @@
     "batch-invariance",
     "determinism",
     "nondeterminism"
+   ]
+  },
+  {
+   "id": "ai-predictions",
+   "zh": "AI 预测与未来",
+   "island": "ai",
+   "aliases": [
+    "predictions",
+    "forecasting",
+    "ai-future"
+   ]
+  },
+  {
+   "id": "software-engineering",
+   "zh": "软件工程",
+   "island": "agents",
+   "aliases": [
+    "swe",
+    "software-development",
+    "engineering-practice"
    ]
   }
  ],
