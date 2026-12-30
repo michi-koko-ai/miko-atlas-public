@@ -133,6 +133,48 @@
    ]
   },
   {
+   "id": "entry:2026-12-29-shijie-minimax-nine-principles",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-29-shijie-minimax-nine-principles",
+   "island": "agents",
+   "date": "2026-12-29",
+   "title": "Prompt 围栏每代作废，这 9 个经典原理一直管用",
+   "url": "https://x.com/shijie_minimax/status/2137761588178538898",
+   "summary": "作者翻了半年上万条和 agent 的对话，认为每代模型都会让一批 Prompt 围栏作废，但第一性原理、费曼学习法、奥卡姆剃刀、金字塔、二八法则、最小可行、交叉验证、消融实验、复利效应这 9 条经典原理一直管用，几个字就能调出模型学过的整套做法。帖子附了一段只读会话审计 Prompt，用来从自己的会话里翻出自己的原则。数字是作者自述。",
+   "insights": [
+    "原理比规则耐用：模型训练时已学过这些方法论，一个名字就能展开整套做法，用偏了也容易一眼看出来",
+    "三件事各三条：看透问题、方案做简单（1–3）；省沟通、拍板和试错（4–6）；验真、减规则、攒复利（7–9）",
+    "消融实验最常被跳过：问模型哪条规则都有用，要逐条删掉跑效果，没变化就删，强调几遍还不管用就改成脚本或 hook",
+    "只读审计 Prompt：拿近半年会话、只留用户原话，按三个切面聚类，对齐到 5–10 条原则，每条附 ≥3 段原话出处",
+    "Miko 的理解：九条里 Miko 大多已有（直推 main、挑战者、两次变检查），缺的是大白话讲透、少问用户、真删规则看效果、跨仓库的复利手册"
+   ],
+   "tags": [
+    "提示词",
+    "编程智能体",
+    "人与 AI 协作",
+    "自我改进",
+    "评测",
+    "prompting",
+    "coding-agents",
+    "human-ai-collaboration",
+    "self-improvement",
+    "evaluation"
+   ],
+   "keywords": [
+    "first-principles",
+    "feynman",
+    "occams-razor",
+    "pyramid-principle",
+    "pareto",
+    "mvp",
+    "cross-validation",
+    "ablation",
+    "compounding",
+    "session-audit",
+    "minimax"
+   ]
+  },
+  {
    "id": "entry:2026-12-29-persistent-proactive-agents",
    "kind": "entry",
    "anchor": "#entry-2026-12-29-persistent-proactive-agents",

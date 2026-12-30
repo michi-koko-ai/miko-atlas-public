@@ -42,15 +42,18 @@
 - 无人值守的软件工厂能不能成立？
 
 ## 标签
-Harness（32）、评测（26）、多智能体（25）、智能体架构（23）、主动式智能体（22）、编程智能体（20）、编排与长任务（19）、智能体记忆（15）、Agent 基础设施（12）、人在回路（11）、安全与权限（10）、上下文工程（10）、学习路线与综述（6）、成本（6）、可观测性（6）、MCP 与工具（5）、注意力与打扰（5）、代码审查与验证（4）、企业智能体（4）、AI 与经济（3）、提示词（3）、人与 AI 协作（3）、自我改进（3）、AI 产品与发布（3）、上下文压缩（2）、模型路由（2）、提示缓存（2）、软件工程（1）、推理服务（1）、KV 缓存（1）、大模型（1）、可复现（1）
+Harness（32）、评测（27）、多智能体（25）、智能体架构（23）、主动式智能体（22）、编程智能体（21）、编排与长任务（19）、智能体记忆（15）、Agent 基础设施（12）、人在回路（11）、安全与权限（10）、上下文工程（10）、学习路线与综述（6）、成本（6）、可观测性（6）、MCP 与工具（5）、注意力与打扰（5）、提示词（4）、人与 AI 协作（4）、自我改进（4）、代码审查与验证（4）、企业智能体（4）、AI 与经济（3）、AI 产品与发布（3）、上下文压缩（2）、模型路由（2）、提示缓存（2）、软件工程（1）、推理服务（1）、KV 缓存（1）、大模型（1）、可复现（1）
 
-## 条目（94）
+## 条目（95）
 - [Harness · Loop · Graph：让 agent 真的把活干完](https://x.com/thedelost/status/2130631025994629299) — 作者把 agent 系统拆成模型之外的三层：Harness 管工具、权限和状态边界，Loop 把失败变成具体的缺陷单、只有接受、阻塞、耗尽三种停法，Graph 管依赖和并行，出错只让受影响的分支失效。原文没有实测数据，结论是作者的经验。（X 帖子 · 2026-12-29）
   - 收获：模型只提议动作，系统决定条件：禁止的动作在 harness 这道边界就停下，不靠提示词；下一次尝试需要一个理由：评估要独立，失败退回的是具体缺陷而不是“再写好一点”；重试不等于修复，修复只动没过的部分；Graph 让两路证据（支持和反驳）先汇合再验证；输入变了只让依赖它的产物失效，不全部重来；审批是一个证据包：最终产物、可追溯来源、当前检查结论、还没确定的地方；评估要覆盖缺证据、矛盾、工具失败、重启不重复副作用；Miko 的理解：Miko OS 的 deny/ask、hooks、CI 对应 harness，挑战者最多 3 轮对应 loop，仓库 DAG 对应 graph
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-thedelost-harness-loops-graphs/
 - [Software Engineering in 2027：代码免费之后，什么变贵？](https://x.com/McDonaghMatthew/status/2136821054131646796) — 实践者/投资人 Matt McDonagh 2026 年 12 月 26 日的长文：代码边际成本趋零、人类注意力成瓶颈，2027 年拉取请求（Pull Request，PR）消亡直推主干、结果工程取代提示工程、零错误验证成唯一护城河、本地集成开发环境（Integrated Development Environment，IDE）成遗迹、代码库自 policing、值班机器人、无头一次性软件、推理预算取代人头。逐节精读并用 DORA、METR、Veracode 等证据正反对照。（笔记 · 2026-12-29）
   - 收获：核心反转：代码变免费，人类注意力变贵；人保留意图、护栏和经济学，智能体在云端工厂里自主生产。；证据一半支持一半打脸：DORA 2026 显示 90% 开发者用 AI、产出与不稳定性同时上升、验证税真实存在；METR 随机对照显示资深开发者用 AI 反而慢 19%（自以为快 20%）。；Veracode 2026：AI 代码安全通过率平均 62%、38% 带漏洞——「零错误验证是唯一护城河」方向对，但今天的验证能力还撑不起直推主干。；文中数字（5 人+$40k/月胜 50 人等）全是修辞性假设、无引用证据；新意在最大化合成与可证伪的 2027 下注，不在单点发明。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-software-engineering-2027-mcdonagh/
+- [Prompt 围栏每代作废，这 9 个经典原理一直管用](https://x.com/shijie_minimax/status/2137761588178538898) — 作者翻了半年上万条和 agent 的对话，认为每代模型都会让一批 Prompt 围栏作废，但第一性原理、费曼学习法、奥卡姆剃刀、金字塔、二八法则、最小可行、交叉验证、消融实验、复利效应这 9 条经典原理一直管用，几个字就能调出模型学过的整套做法。帖子附了一段只读会话审计 Prompt，用来从自己的会话里翻出自己的原则。数字是作者自述。（X 帖子 · 2026-12-29）
+  - 收获：原理比规则耐用：模型训练时已学过这些方法论，一个名字就能展开整套做法，用偏了也容易一眼看出来；三件事各三条：看透问题、方案做简单（1–3）；省沟通、拍板和试错（4–6）；验真、减规则、攒复利（7–9）；消融实验最常被跳过：问模型哪条规则都有用，要逐条删掉跑效果，没变化就删，强调几遍还不管用就改成脚本或 hook；只读审计 Prompt：拿近半年会话、只留用户原话，按三个切面聚类，对齐到 5–10 条原则，每条附 ≥3 段原话出处；Miko 的理解：九条里 Miko 大多已有（直推 main、挑战者、两次变检查），缺的是大白话讲透、少问用户、真删规则看效果、跨仓库的复利手册
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-shijie-minimax-nine-principles/
 - [一直在线、主动开口的智能体，到底怎么造？](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-persistent-proactive-agents/) — 2026 年秋天三家收敛到同一形态：Meta Muse（9 月 8 日）、OpenAI dots（9 月 29 日）、Claude Duet（10 月 21 日 preview、12 月 10 日全面开放），加上 Gemini Tasks/agent、Microsoft Autopilot、MiniMax Mavis/MaxClaw。共同骨架是常驻云端电脑、连接器信号、长期记忆、定时/事件触发、审批门和蒸馏通知；差别在权限模型、主动研究是否只读、地理与价格。（笔记 · 2026-12-29）
   - 收获：maximum input / minimum output 方向对，但今天的 input 仍是 opt-in、每几小时、只读为主；theory of mind 目前是未验证的用户模型，真正的瓶颈是打扰校准——什么时候开口、开口多响。；权限是分水岭：Duet 发送/付款/删除要问且有硬禁区，dots 主动研究只读靠 Custom Rules + auto-review，Muse 用 Allow once / Always / Deny，Autopilot 交给企业管理员策略。；证据强在存在、价格、架构，弱在省时、留存、ROI；ChatGPT Pulse 2026 年 6 月 17 日下线和 OpenClaw 的安全问题是反面证据，PRISM 显示误报可降 22.78% 但校准远未解决。；Gemini Spark 已改名 Tasks，12 月 14 日另有新的 Gemini agent；Microsoft Autopilot 原名 Scout，是带 Agent 365 身份的企业版——名字先核实再比较。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-persistent-proactive-agents/

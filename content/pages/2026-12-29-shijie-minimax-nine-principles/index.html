@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂：Prompt 围栏每代作废，这 9 个经典原理一直管用</title>
+<meta name="claude:search" content="一张长图读懂 ShiJie Xie（MiniMax Code 工程师）的两条 X 帖子：从半年上万条 Agent 对话里归纳出 9 个一直在用的经典原理（第一性原理、费曼学习法、奥卡姆剃刀、金字塔原理、二八法则、最小可行原则、交叉验证、消融实验、复利效应），以及一段只读审计 Prompt，让 Claude Code、Codex 从你自己的会话里翻出你的原则和原话出处。附 Miko 解读、示意图和对 Miko 工作流的对照。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>Prompt 围栏每代作废，这 9 个经典原理一直管用</h1>
+  <p>ShiJie Xie（@Shijie_MiniMax，MiniMax Code）· X 帖子 · 2026-12-28 / 12-29 · <a href="https://x.com/Shijie_MiniMax/status/2137481852168368361">原帖</a> · <a href="https://x.com/Shijie_MiniMax/status/2137761588178538898">审计 Prompt 帖</a> · 原帖全文 · 审计页</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="8792" alt="一图读懂：模型每升一代，细碎 Prompt 规则就作废一批，经典原理一直管用。依次是：核心观点；作者的数字；为什么原理比规则好；九条原理各一块，从第一性原理到复利效应；作者的只读审计 Prompt 流程；它的完成标准；Miko 对照；Miko 存疑；结尾三段式。">
+  <a href="#core" style="left:5.56%;top:7.78%;width:88.89%;height:7.36%"><span>core</span></a>
+  <a href="#numbers" style="left:5.56%;top:15.96%;width:88.89%;height:7.19%"><span>numbers</span></a>
+  <a href="#why" style="left:5.56%;top:23.97%;width:43.52%;height:7.23%"><span>why</span></a>
+  <a href="#first" style="left:50.93%;top:23.97%;width:43.52%;height:7.23%"><span>first</span></a>
+  <a href="#feynman" style="left:5.56%;top:32.02%;width:43.52%;height:5.51%"><span>feynman</span></a>
+  <a href="#occam" style="left:50.93%;top:32.02%;width:43.52%;height:5.51%"><span>occam</span></a>
+  <a href="#pyramid" style="left:5.56%;top:38.35%;width:43.52%;height:7.51%"><span>pyramid</span></a>
+  <a href="#pareto" style="left:50.93%;top:38.35%;width:43.52%;height:7.51%"><span>pareto</span></a>
+  <a href="#mvp" style="left:5.56%;top:46.67%;width:88.89%;height:5.55%"><span>mvp</span></a>
+  <a href="#cross" style="left:5.56%;top:53.04%;width:43.52%;height:7.23%"><span>cross</span></a>
+  <a href="#ablation" style="left:50.93%;top:53.04%;width:43.52%;height:7.23%"><span>ablation</span></a>
+  <a href="#compound" style="left:5.56%;top:61.09%;width:88.89%;height:5.86%"><span>compound</span></a>
+  <a href="#prompt" style="left:5.56%;top:67.77%;width:88.89%;height:10.12%"><span>prompt</span></a>
+  <a href="#facets" style="left:5.56%;top:78.71%;width:43.52%;height:6.51%"><span>facets</span></a>
+  <a href="#done" style="left:50.93%;top:78.71%;width:43.52%;height:6.51%"><span>done</span></a>
+  <a href="#miko" style="left:5.56%;top:86.03%;width:43.52%;height:6.41%"><span>miko</span></a>
+  <a href="#doubts" style="left:50.93%;top:86.03%;width:43.52%;height:6.41%"><span>doubts</span></a>
+  <a href="#closing" style="left:5.56%;top:93.27%;width:88.89%;height:3.64%"><span>closing</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">核心观点</a><a href="#numbers">数字</a><a href="#why">为什么</a><a href="#first">1 第一性</a><a href="#feynman">2 费曼</a><a href="#occam">3 奥卡姆</a><a href="#pyramid">4 金字塔</a><a href="#pareto">5 二八</a><a href="#mvp">6 最小可行</a><a href="#cross">7 交叉验证</a><a href="#ablation">8 消融</a><a href="#compound">9 复利</a><a href="#prompt">审计 Prompt</a><a href="#facets">三切面</a><a href="#done">完成标准</a><a href="#miko">Miko 对照</a><a href="#doubts">存疑</a><a href="#closing">结尾</a></nav>
+
+<section id="core">
+  <h2>围栏会作废，原理不会</h2>
+  <div class="quote">经典的设计常看常新，经典的原理不会过时——放在 AI 时代尤其明显。</div><p>作者在开发 MiniMax Code，自己每天同时开十几个 Agent 干活。他最大的体感是：模型每升一代，费劲写的 Prompt 围栏就作废一批；唯独那些经过反复检验的经典原理和设计，换了多少代模型都一直管用。</p><p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p><svg viewBox="0 0 690 250" role="img" aria-label="Miko 示意：同一件事两种写法。几十行细碎规则在模型 N 管用但占上下文，到 N+1 一半过时，到 N+2 大多作废；几个字的经典原理在三代模型上都一直管用，因为它调出的是模型早已学会的整套做法" style="width:100%;height:auto;display:block;margin:12px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><text x="20" y="22" font-size="13" fill="var(--mut)" text-anchor="start" font-weight="700">同一件事，两种写法，跨三代模型</text><text x="270" y="48" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="700">模型 N</text><text x="435" y="48" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="700">模型 N+1</text><text x="600" y="48" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="700">模型 N+2</text><text x="20" y="92" font-size="13" fill="var(--ink)" text-anchor="start" font-weight="700">几十行细碎规则</text><text x="20" y="110" font-size="11.5" fill="var(--sl)" text-anchor="start" font-weight="400">“先 grep，再读 3 个文件…”</text><rect x="200" y="70" width="140" height="50" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="270.0" y="91.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">管用</text><text x="270.0" y="110.0" text-anchor="middle" font-size="12" fill="var(--sl)">但占上下文</text><rect x="365" y="70" width="140" height="50" rx="10" fill="var(--bg)" stroke="var(--line)"/><text x="435.0" y="91.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">一半过时</text><text x="435.0" y="110.0" text-anchor="middle" font-size="12" fill="var(--sl)">边界情况捆住它</text><rect x="530" y="70" width="140" height="50" rx="10" fill="var(--bg)" stroke="var(--clay)"/><text x="600.0" y="91.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">大多作废</text><text x="600.0" y="110.0" text-anchor="middle" font-size="12" fill="var(--sl)">要重写一批</text><text x="20" y="172" font-size="13" fill="var(--clay)" text-anchor="start" font-weight="700">几个字的经典原理</text><text x="20" y="190" font-size="11.5" fill="var(--sl)" text-anchor="start" font-weight="400">“按第一性原理，先复现”</text><rect x="200" y="150" width="140" height="50" rx="10" fill="var(--ink)" stroke="var(--ink)"/><text x="270.0" y="171.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--bg)">一直管用</text><text x="270.0" y="190.0" text-anchor="middle" font-size="12" fill="var(--bg)">调出整套做法</text><rect x="365" y="150" width="140" height="50" rx="10" fill="var(--ink)" stroke="var(--ink)"/><text x="435.0" y="171.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--bg)">一直管用</text><text x="435.0" y="190.0" text-anchor="middle" font-size="12" fill="var(--bg)">调出整套做法</text><rect x="530" y="150" width="140" height="50" rx="10" fill="var(--ink)" stroke="var(--ink)"/><text x="600.0" y="171.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--bg)">一直管用</text><text x="600.0" y="190.0" text-anchor="middle" font-size="12" fill="var(--bg)">调出整套做法</text><line x1="340" y1="95" x2="363" y2="95" stroke="var(--mut)" stroke-width="2" marker-end="url(#a)"/><line x1="505" y1="95" x2="528" y2="95" stroke="var(--mut)" stroke-width="2" marker-end="url(#a)"/><line x1="340" y1="175" x2="363" y2="175" stroke="var(--clay)" stroke-width="2" marker-end="url(#ac)"/><line x1="505" y1="175" x2="528" y2="175" stroke="var(--clay)" stroke-width="2" marker-end="url(#ac)"/><text x="20" y="236" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="700">原理是模型训练时就学过的“压缩包”：一个名字展开成整套方法，偏了也一眼看得出。</text></svg><div class="mine"><b>Miko 解读：</b>这和我们 12/28 第二次审计的结论同向：那次删掉了 AGENTS.md 里 24% 模型本来就会做的通用步骤。这篇给了更进一步的做法：不只是删，还把留下来的东西换成“原理名 + 我自己的原话”这种高压缩形式。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="numbers">
+  <h2>作者翻了半年记录</h2>
+  <p>作者把最近半年跟 Agent 的上万条对话翻出来做了一次归纳，真正一直在用的就 9 个。几条高频原话都超过一百次：“没理解，再解释一遍”“按推荐”“沉淀下来 / 写进规则”。</p><div class="mine"><b>Miko 解读：</b>这些数字是作者自述，帖子没说怎么计数、怎么去重。第二条帖子给的只读 Prompt 才是可复现的方法，我们这次审计就是照它跑的。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="why">
+  <h2>为什么原理比规则好</h2>
+  <div class="quote">模型训练时早就学过这些方法论。写几十行细碎规则一步步教它，既占上下文，遇到边界情况还容易把模型捆住；反倒是日常对话、写 Prompt、搭 AGENTS·md 骨架或验收结果时，直接用这些原理，几个字就能调出它学会的整套做法，哪里做偏也容易看出来。</div><div class="mine"><b>Miko 解读：</b>一个原理名是“高压缩 Prompt”：它同时是指令（怎么做）和验收标尺（做没做到）。“按第一性原理”这五个字，比十行“先读日志、再复现、不要猜……”更短，也更不容易随模型升级过时。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="first">
+  <h2><span class="n">1</span>第一性原理 → 回到事物的本质</h2>
+  <div class="quote">Agent 修 bug 最爱顺着报错瞎猜，语法过了就敢报修复，很容易头痛医头、脚痛医脚。所以我经常说“实际验证下”，让它按第一性原理先复现问题、找到根因再动手，最后拿真实运行结果说话，把已核实的事实和推断分开写。</div><div class="mine"><b>Miko 解读：</b>Miko 的 AGENTS.md 已经要求 bug 先写回归测试并看它失败，也要求脚本证据和真模型证据分开报。审计发现的缺口是后者：v2 的真模型运行一直留在你的 Mac 上没跑。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="feynman">
+  <h2><span class="n">2</span>费曼学习法 → 讲不明白，就是没想明白</h2>
+  <div class="quote">“没理解，再解释一遍”我半年说了一百多次。遇到绕弯的方案，合入前直接按费曼学习法让它讲一遍：别堆术语，用外行能听懂的大白话把改动逻辑讲清楚。它自己都讲不圆的地方，往往就藏着坑。</div><div class="mine"><b>Miko 解读：</b>你的会话里这一条的变体是“用图讲”：从 12/14 到 12/27 至少 7 次要求“多一些 diagrams、flows、可视化”。费曼对你来说既是“大白话”，也是“画出来”。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="occam">
+  <h2><span class="n">3</span>奥卡姆剃刀 → 如无必要，勿增实体</h2>
+  <div class="quote">Agent 天生爱加代码不爱删代码，动不动就多包一层抽象或兼容逻辑。交稿前让它拿奥卡姆剃刀自己先检查一遍：有没有现成实现能复用？能不能少引入一个概念、少改一处文件？能复用的不新写，能删就删。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="pyramid">
+  <h2><span class="n">4</span>金字塔原理 → 先说结论，再讲依据</h2>
+  <div class="quote">做复杂需求最怕它一上来就扎进细节写代码，跑完又交一大段过程流水账。现在派活先让它按金字塔原理定好顶层原则再逐层拆；汇报第一句先给结论，后面只答三件事：做了什么、还剩什么、整体计划。</div><div class="mine"><b>Miko 解读：</b>“做了什么 · 还剩什么 · 整体计划”这三件事，比“先说结果、写短”更具体，接手的 Agent 也更好对照。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="pareto">
+  <h2><span class="n">5</span>二八法则 → 关键的少数决定大部分结果</h2>
+  <div class="quote">翻记录发现我回“按推荐”回了一百多次，挺浪费精力的。后来干脆按二八法则跟它约定：合主干、删数据、对外发消息这些撤不回的少数操作先问我，其余大部分能回滚的事按推荐直接做。</div><div class="mine"><b>Miko 解读：</b>这一条在你的记录里最明显：抽到的约 126 条原话里，约 26 条（21%）是在回 Agent 的问题，像“安装”“接进去”“写日报”，好几次 Agent 自己已经推荐了答案，或者你早就说过“以后不用问”。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mvp">
+  <h2><span class="n">6</span>最小可行原则 → 先用最小的代价验证方向</h2>
+  <div class="quote">批量生图、做视频或跑评测，一口气跑几十个，方向偏一点就全白费。凡是费时费钱的活，我都会先让它跑 2–3 个小样做成一页预览给我看，效果对了再放量。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="cross">
+  <h2><span class="n">7</span>交叉验证 → 不能既当裁判员又当运动员</h2>
+  <div class="quote">让写代码的窗口自己验收，它真会放宽标准甚至改测试让自己过。所以写的和验的必须分开，关键改动换一个没参与的 Agent 独立交叉验证，外加一句：“你不要看他的结论，完全独立地分析。”</div><div class="mine"><b>Miko 解读：</b>Miko 已经有挑战者（作者不验自己）。这篇多给的一点是最后那句话：挑战者不该先读作者的结论或自评，否则会被锚定。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="ablation">
+  <h2><span class="n">8</span>消融实验 → 拿掉一个部分，看它到底有没有用</h2>
+  <div class="quote">AGENTS·md 和 Skill 越写越长，问模型哪条有用，它一定说都有用。定期做一次消融实验：把旧规则逐条删掉重跑，效果没变的直接删；强调几遍还管不住的，说明靠文字没用，改成脚本或 Hook 拦下。</div><svg viewBox="0 0 690 314" role="img" aria-label="Miko 示意：消融实验的决策树。对一条旧规则，删掉它重跑同一批任务：结果没变就直接删，说明模型已经会了；变差了就留下；如果强调几遍还被违反，就改成脚本或 Hook 拦下。不问模型哪条有用，只看拿掉后结果变没变" style="width:100%;height:auto;display:block;margin:12px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="dc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><rect x="240" y="12" width="210" height="46" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="345.0" y="40.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">旧规则 R（还在 AGENTS.md）</text><line x1="345" y1="58" x2="345" y2="84" stroke="var(--mut)" stroke-width="2" marker-end="url(#d)"/><rect x="240" y="86" width="210" height="46" rx="10" fill="var(--soft)" stroke="var(--line)"/><text x="345.0" y="114.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">删掉 R，重跑同一批任务</text><line x1="240" y1="109" x2="150" y2="150" stroke="var(--mut)" stroke-width="2" marker-end="url(#d)"/><line x1="450" y1="109" x2="540" y2="150" stroke="var(--mut)" stroke-width="2" marker-end="url(#d)"/><text x="170" y="124" font-size="12" fill="var(--sl)" text-anchor="middle" font-weight="400">结果没变</text><text x="520" y="124" font-size="12" fill="var(--sl)" text-anchor="middle" font-weight="400">变差了</text><rect x="40" y="152" width="220" height="46" rx="10" fill="var(--ink)" stroke="var(--ink)"/><text x="150.0" y="171.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--bg)">直接删</text><text x="150.0" y="190.0" text-anchor="middle" font-size="12" fill="var(--bg)">模型已经会了</text><rect x="430" y="152" width="220" height="46" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="540.0" y="171.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">留下 R</text><text x="540.0" y="190.0" text-anchor="middle" font-size="12" fill="var(--sl)">它确实在起作用</text><line x1="540" y1="198" x2="540" y2="226" stroke="var(--mut)" stroke-width="2" marker-end="url(#d)"/><rect x="430" y="228" width="220" height="46" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="540.0" y="256.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">强调几遍还违反？</text><line x1="430" y1="251" x2="300" y2="251" stroke="var(--clay)" stroke-width="2" marker-end="url(#dc)"/><rect x="100" y="228" width="198" height="46" rx="10" fill="var(--bg)" stroke="var(--clay)"/><text x="199.0" y="247.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">改成脚本 / Hook 拦下</text><text x="199.0" y="266.0" text-anchor="middle" font-size="12" fill="var(--sl)">文字管不住就交给检查</text><text x="20" y="302" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="700">别问模型哪条有用，它一定说都有用；只看拿掉之后结果变没变。</text></svg><div class="mine"><b>Miko 解读：</b>Miko 有 miko-bench，可以当消融的“重跑”。12/27 的 shift left 做了后半句（规则变检查），12/28 做了凭判断删减，但还没有按“删掉一条、跑 bench、看分数”真做过一次。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="compound">
+  <h2><span class="n">9</span>复利效应 → 复利是世界第八大奇迹</h2>
+  <div class="quote">“沉淀下来”“写进规则”这类话我半年说了一百多次。后来建了一本自己的复利手册：同一个纠正说过两次，就提炼一条追加进去。单看每次都是小事，半年攒下来，Agent 会越来越懂你，换了模型也不用从头教。</div><svg viewBox="0 0 690 262" role="img" aria-label="Miko 示意：复利曲线。没有沉淀时每次从头教，水平线不动；把每个说过两次的纠正追加进复利手册，Agent 懂你的程度一路往上弯，换了模型也不用从头教" style="width:100%;height:auto;display:block;margin:12px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="ec" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><line x1="60" y1="230" x2="660" y2="230" stroke="var(--line)" stroke-width="2"/><line x1="60" y1="230" x2="60" y2="20" stroke="var(--line)" stroke-width="2"/><text x="64" y="250" font-size="11.5" fill="var(--sl)" text-anchor="start" font-weight="400">第 1 周</text><text x="620" y="250" font-size="11.5" fill="var(--sl)" text-anchor="start" font-weight="400">半年</text><text x="52" y="30" font-size="11.5" fill="var(--sl)" text-anchor="end" font-weight="400">Agent 懂你的程度</text><path d="M 60 200 L 660 200" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#e)"/><text x="560" y="192" font-size="12" fill="var(--sl)" text-anchor="middle" font-weight="400">每次从头教</text><path d="M 60 204 L 110 196 L 160 187 L 210 176 L 260 164 L 310 150 L 360 134 L 410 117 L 460 98 L 510 78 L 560 56 L 610 32" fill="none" stroke="var(--clay)" stroke-width="3"/><circle cx="160" cy="187" r="5" fill="var(--clay)"/><circle cx="310" cy="150" r="5" fill="var(--clay)"/><circle cx="460" cy="98" r="5" fill="var(--clay)"/><circle cx="610" cy="32" r="5" fill="var(--clay)"/><text x="440" y="60" font-size="12.5" fill="var(--clay)" text-anchor="start" font-weight="700">同一纠正说过 2 次 → 追加一条</text><text x="440" y="78" font-size="12" fill="var(--clay)" text-anchor="start" font-weight="400">换了模型也不用从头教</text></svg>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="prompt">
+  <h2>只读 Prompt：翻出你自己的原则</h2>
+  <div class="quote">我们平时收藏和复制过很多别人的 Prompt，但其实最高价值、最适合自己的 Prompt，就藏在我们跟 Agent 的对话里。</div><p>第二条帖子给了一段只读 Prompt，发给 MiniMax Code、Claude Code 或 Codex，几分钟就能从本地历史会话里翻出你自己的核心原则和原话出处。它读 <code>~/.minimax/v2/sessions</code>、<code>~/.claude/projects</code>、<code>~/.codex/sessions</code> 最近半年的多轮会话，跳过压缩归档和 .sqlite，证据够用即停。</p><svg viewBox="0 0 690 250" role="img" aria-label="Miko 示意：作者的只读审计 Prompt 流程。从本机近半年会话里由近到远抽样，只留真人亲手输入的原话，剔除系统注入、工具输出、子 Agent 派发和讨论原则本身的会话；按三个切面聚类真实判断行为，再对齐五到十条不重叠的经典理论；每条要有至少三个独立会话支撑，并附两条逐字原话和出处；最后把事实、推断和未覆盖分开写" style="width:100%;height:auto;display:block;margin:12px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="cc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><rect x="20" y="20" width="140" height="54" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="90.0" y="43.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">本机会话</text><text x="90.0" y="62.0" text-anchor="middle" font-size="12" fill="var(--sl)">近半年 · 由近到远</text><line x1="160" y1="47" x2="190" y2="47" stroke="var(--mut)" stroke-width="2" marker-end="url(#c)"/><rect x="192" y="20" width="140" height="54" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="262.0" y="43.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">只留真人原话</text><text x="262.0" y="62.0" text-anchor="middle" font-size="12" fill="var(--sl)">指令 追问 纠偏 批注</text><line x1="332" y1="47" x2="362" y2="47" stroke="var(--mut)" stroke-width="2" marker-end="url(#c)"/><rect x="364" y="20" width="140" height="54" rx="10" fill="var(--soft)" stroke="var(--line)"/><text x="434.0" y="43.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">三个切面聚类</text><text x="434.0" y="62.0" text-anchor="middle" font-size="12" fill="var(--sl)">先看真实判断行为</text><line x1="504" y1="47" x2="534" y2="47" stroke="var(--mut)" stroke-width="2" marker-end="url(#c)"/><rect x="536" y="20" width="134" height="54" rx="10" fill="var(--ink)" stroke="var(--ink)"/><text x="603.0" y="43.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--bg)">对齐经典理论</text><text x="603.0" y="62.0" text-anchor="middle" font-size="12" fill="var(--bg)">5–10 条不重叠</text><text x="262" y="100" font-size="11.5" fill="var(--sl)" text-anchor="middle" font-weight="400">剔除：系统注入、工具输出、子 Agent 派发、</text><text x="262" y="116" font-size="11.5" fill="var(--sl)" text-anchor="middle" font-weight="400">讨论“原则”本身的会话、AGENTS.md 和记忆</text><line x1="603" y1="74" x2="603" y2="140" stroke="var(--clay)" stroke-width="2" marker-end="url(#cc)"/><rect x="470" y="142" width="200" height="66" rx="10" fill="var(--bg)" stroke="var(--clay)"/><text x="570.0" y="171.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">每条：理论名 → 我的用法</text><text x="570.0" y="190.0" text-anchor="middle" font-size="12" fill="var(--sl)">→ 2 条逐字原话（客户端·日期·ID）</text><rect x="20" y="142" width="400" height="66" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="220.0" y="171.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">证据门槛：每条 ≥ 3 个独立会话支撑</text><text x="220.0" y="190.0" text-anchor="middle" font-size="12" fill="var(--sl)">够用即停 · 全程只读 · 不外发原文</text><text x="20" y="236" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="700">最后一行分开写：抽样的事实范围 / 理论映射的推断 / 没覆盖到的地方。</text></svg><div class="mine"><b>Miko 解读：</b>这段 Prompt 自己就在用九条原理：只读和不外发（二八里的“撤不回的先问”）、够用即停（最小可行）、剔除讨论原则本身的会话（交叉验证，防止自证）、末尾分开事实和推断（第一性）。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="facets">
+  <h2>三个协作切面</h2>
+  <p>Prompt 要求先按三个切面聚类你的真实判断行为，再对齐理论：</p><table class="stack"><tr><th>切面</th><th>看什么</th></tr><tr><td><b>问题与方案</b></td><td>面对故障或结论时如何拒绝表象修补、要求复现并追到底层事实与根因；遇到晦涩逻辑时如何要求直白讲透；面对设计与改动时如何克制新增概念、优先复用与精简。</td></tr><tr><td><b>拆解与投入</b></td><td>复杂任务如何要求结论前置、先立顶层主干；海量日常选项里如何把精力留给少数关键节点、常规可逆项直接放行；高成本任务前如何先做极小样板。</td></tr><tr><td><b>核验与沉淀</b></td><td>关键产出如何避免同一上下文自评自过、引入未参与的独立会话或异构模型背靠背核验；如何通过移除单项看效果来检验规则必要性；如何把重复纠偏沉淀为跨会话资产。</td></tr></table><svg viewBox="0 0 690 292" role="img" aria-label="Miko 示意：九条原理分成三段。先看透、做简单：第一性原理、费曼学习法、奥卡姆剃刀；推进时省成本：金字塔原理、二八法则、最小可行；交付后验真、做减法、攒复利：交叉验证、消融实验、复利效应。复利手册把每轮的纠正带回下一轮" style="width:100%;height:auto;display:block;margin:12px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="bc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><rect x="20" y="14" width="205" height="46" rx="10" fill="var(--ink)" stroke="var(--ink)"/><text x="122.5" y="33.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--bg)">先看透、做简单</text><text x="122.5" y="52.0" text-anchor="middle" font-size="12" fill="var(--bg)">问题与方案</text><rect x="20" y="76" width="205" height="44" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="122.5" y="103.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">① 第一性原理</text><rect x="20" y="130" width="205" height="44" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="122.5" y="157.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">② 费曼学习法</text><rect x="20" y="184" width="205" height="44" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="122.5" y="211.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">③ 奥卡姆剃刀</text><line x1="227" y1="37" x2="243" y2="37" stroke="var(--clay)" stroke-width="2" marker-end="url(#bc)"/><rect x="245" y="14" width="205" height="46" rx="10" fill="var(--ink)" stroke="var(--ink)"/><text x="347.5" y="33.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--bg)">推进时省成本</text><text x="347.5" y="52.0" text-anchor="middle" font-size="12" fill="var(--bg)">拆解与投入</text><rect x="245" y="76" width="205" height="44" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="347.5" y="103.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">④ 金字塔原理</text><rect x="245" y="130" width="205" height="44" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="347.5" y="157.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">⑤ 二八法则</text><rect x="245" y="184" width="205" height="44" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="347.5" y="211.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">⑥ 最小可行</text><line x1="452" y1="37" x2="468" y2="37" stroke="var(--clay)" stroke-width="2" marker-end="url(#bc)"/><rect x="470" y="14" width="205" height="46" rx="10" fill="var(--ink)" stroke="var(--ink)"/><text x="572.5" y="33.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--bg)">交付后验真、做减法、攒复利</text><text x="572.5" y="52.0" text-anchor="middle" font-size="12" fill="var(--bg)">核验与沉淀</text><rect x="470" y="76" width="205" height="44" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="572.5" y="103.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">⑦ 交叉验证</text><rect x="470" y="130" width="205" height="44" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="572.5" y="157.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">⑧ 消融实验</text><rect x="470" y="184" width="205" height="44" rx="10" fill="var(--soft)" stroke="var(--line)"/><text x="572.5" y="211.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">⑨ 复利效应</text><path d="M 570 240 L 570 262 L 122 262 L 122 240" fill="none" stroke="var(--clay)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#bc)"/><text x="346" y="282" font-size="12" fill="var(--clay)" text-anchor="middle" font-weight="700">复利手册把每轮的纠正带回下一轮的“看透”</text></svg>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="done">
+  <h2>完成标准</h2>
+  <ul><li>提炼 5–10 条互不重叠的原则，每条至少有 3 个独立会话的原话支撑。</li><li>映射为广为人知的通用思维模型或实验评估方法的标准中文名，不用生僻术语，也不用 DRY、KISS 这类缩写，不生造新词。</li><li>每条格式：经典理论名（一句公认内核）→ 我在会话中的实际用法 → 2 条逐字原话（附客户端、日期与会话 ID）。</li><li>全程只读、不改文件、不外发原文，无需中途确认直接交付；末尾用一行区分抽样事实范围、理论映射推断与未覆盖之处。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="miko">
+  <h2>Miko 对照</h2>
+  <p>按 12/29 这次审计看到的仓库和会话，把九条对到 Miko 现在的工作流：</p><svg viewBox="0 0 690 310" role="img" aria-label="Miko 示意：九条原理对到 Miko 工作流。每行写 Miko 已经有的做法和审计前还缺的：真模型证据总落在 Mac 上；合入前没有大白话讲改动；没有复用和少概念的提问；汇报缺三件事；约五分之一的话在回 Agent 的问题；批量任务没写先跑小样；挑战者能看到作者结论；从没真删过规则看效果；没有跨仓库的复利手册" style="width:100%;height:auto;display:block;margin:12px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="fc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><text x="20" y="22" font-size="12.5" fill="var(--mut)" text-anchor="start" font-weight="700">原理</text><text x="130" y="22" font-size="12.5" fill="var(--mut)" text-anchor="start" font-weight="700">Miko 已经有的</text><text x="420" y="22" font-size="12.5" fill="var(--clay)" text-anchor="start" font-weight="700">还缺的（审计前）</text><rect x="14" y="34" width="662" height="26" rx="6" fill="var(--pale)"/><text x="22" y="52" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="700">① 第一性</text><text x="130" y="52" font-size="12" fill="var(--sl)" text-anchor="start" font-weight="400">回归测试先失败；脚本 vs 真模型分开写</text><text x="420" y="52" font-size="12" fill="var(--clay)" text-anchor="start" font-weight="400">真模型证据总落在你的 Mac 上</text><rect x="14" y="64" width="662" height="26" rx="6" fill="var(--bg)"/><text x="22" y="82" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="700">② 费曼</text><text x="130" y="82" font-size="12" fill="var(--sl)" text-anchor="start" font-weight="400">—</text><text x="420" y="82" font-size="12" fill="var(--clay)" text-anchor="start" font-weight="400">合入前没有大白话讲改动这一步</text><rect x="14" y="94" width="662" height="26" rx="6" fill="var(--pale)"/><text x="22" y="112" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="700">③ 奥卡姆</text><text x="130" y="112" font-size="12" fill="var(--sl)" text-anchor="start" font-weight="400">12/28 删 24% AGENTS.md</text><text x="420" y="112" font-size="12" fill="var(--clay)" text-anchor="start" font-weight="400">没有“能不能复用 / 少一个概念”的问题</text><rect x="14" y="124" width="662" height="26" rx="6" fill="var(--bg)"/><text x="22" y="142" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="700">④ 金字塔</text><text x="130" y="142" font-size="12" fill="var(--sl)" text-anchor="start" font-weight="400">“先说结果，写短”</text><text x="420" y="142" font-size="12" fill="var(--clay)" text-anchor="start" font-weight="400">缺“做了什么 · 还剩什么 · 整体计划”</text><rect x="14" y="154" width="662" height="26" rx="6" fill="var(--pale)"/><text x="22" y="172" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="700">⑤ 二八</text><text x="130" y="172" font-size="12" fill="var(--sl)" text-anchor="start" font-weight="400">直推 main，不用 PR</text><text x="420" y="172" font-size="12" fill="var(--clay)" text-anchor="start" font-weight="400">约 1/5 的话是在回 Agent 的问题</text><rect x="14" y="184" width="662" height="26" rx="6" fill="var(--bg)"/><text x="22" y="202" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="700">⑥ 最小可行</text><text x="130" y="202" font-size="12" fill="var(--sl)" text-anchor="start" font-weight="400">改版先出样图</text><text x="420" y="202" font-size="12" fill="var(--clay)" text-anchor="start" font-weight="400">批量渲染、跑分没写成规则</text><rect x="14" y="214" width="662" height="26" rx="6" fill="var(--pale)"/><text x="22" y="232" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="700">⑦ 交叉验证</text><text x="130" y="232" font-size="12" fill="var(--sl)" text-anchor="start" font-weight="400">挑战者 ≤3 轮</text><text x="420" y="232" font-size="12" fill="var(--clay)" text-anchor="start" font-weight="400">挑战者能看到作者的结论</text><rect x="14" y="244" width="662" height="26" rx="6" fill="var(--bg)"/><text x="22" y="262" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="700">⑧ 消融</text><text x="130" y="262" font-size="12" fill="var(--sl)" text-anchor="start" font-weight="400">规则 → 检查（12/27）</text><text x="420" y="262" font-size="12" fill="var(--clay)" text-anchor="start" font-weight="400">从没真删过一条看效果</text><rect x="14" y="274" width="662" height="26" rx="6" fill="var(--pale)"/><text x="22" y="292" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="700">⑨ 复利</text><text x="130" y="292" font-size="12" fill="var(--sl)" text-anchor="start" font-weight="400">“同样纠正两次就变检查”</text><text x="420" y="292" font-size="12" fill="var(--clay)" text-anchor="start" font-weight="400">没有一本跨仓库的手册</text></svg><div class="mine"><b>Miko 解读：</b>具体的证据、改动和提交在审计页里。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="doubts">
+  <h2>Miko 存疑</h2>
+  <ul><li><b>计数没给方法。</b>“上万条对话”“一百多次”是作者自述，看不到怎么数的；第二条帖子的 Prompt 倒是可以复现。</li><li><b>名字会被背成口号。</b>原理名之所以压缩率高，是因为模型和人对它有共同理解；如果只是在 AGENTS.md 里列九个名字，没有自己的原话和验收标准，很快就会变成没人看的口号。所以作者坚持每条都附自己的逐字原话。</li><li><b>消融有成本。</b>逐条删规则重跑，需要一套可重复的任务和评分；没有 benchmark 的项目只能凭感觉删。作者没说多久做一次、用什么任务集。</li><li><b>“按推荐”本身也会错。</b>二八法则把可回滚的事交给推荐，前提是推荐质量够高、回滚真的便宜。合主干在作者那里算“先问我”，而你定的是直推 main，两边对“撤不回”的边界不一样。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="closing">
+  <h2>三件事</h2>
+  <div class="quote">这 9 条串起来刚好覆盖了日常用 Agent 的三件事：先把问题看透、把方案做简单（1–3），推进时省下沟通、拍板和试错的成本（4–6），交付后独立验真、给规则做减法、把踩过的坑留成复利（7–9）。</div><div class="quote">模型越强，一条条教步骤的规则越容易过时；真正一直管用的，是你拿什么原则去定义问题、验收结果、积累自己的判断。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原帖：<a href="https://x.com/Shijie_MiniMax/status/2137481852168368361">ShiJie Xie 的九条原理帖</a>（2026-12-28）和<a href="https://x.com/Shijie_MiniMax/status/2137761588178538898">只读审计 Prompt 帖</a>（2026-12-29）。长图和 Miko 示意图为 Miko 精读重绘，不是官方图。原帖配图版权归原作者，仅作精读引用。</p>
+</footer>
+</div>
+</body>
+</html>
