@@ -862,7 +862,7 @@
 - [能委托多少工作，取决于能独立检查多少](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/) — 给编码助手一个可复现的问题和明确的结果判据，让它能反复执行、观察和纠正。越容易独立验证，就越容易扩大委托范围。（阅读 · 博客 · Claude Code 团队 · 验证实践 · 分享于 2026-12-06） #entry-2026-12-06-addy-claude-code-verification
   - 收获：先让测试在旧版本失败，再在修复后通过。；对用户界面改动，再从真实入口走一次关键操作。
   - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-06-addy-claude-code-verification/
-- [一条鱼，两次领取，哪里出了错？](https://lamport.org/tla/tools.html) — 两只猫都看见库存还有一条鱼，却没有谁在查看时取得领取权。把读取和提交拆开，就能看见两个执行者怎样在各自检查通过后重复发放。（阅读 · 笔记 · Michi 与 Koko 的形式验证实验 · 分享于 2026-12-04） #entry-2026-12-04-michi-koko-formal-lab
+- [一条鱼，两次领取，哪里出了错？](https://lamport.azurewebsites.net/tla/tools.html) — 两只猫都看见库存还有一条鱼，却没有谁在查看时取得领取权。把读取和提交拆开，就能看见两个执行者怎样在各自检查通过后重复发放。（阅读 · 笔记 · Michi 与 Koko 的形式验证实验 · 分享于 2026-12-04） #entry-2026-12-04-michi-koko-formal-lab
   - 收获：用状态模型列出可能发生的操作顺序。；把“最多一张有效领取凭证”写成可检查的不变量，再看修改提交规则是否消除了反例。
   - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-04-michi-koko-formal-lab/
 - [Agent 的执行轨迹里，哪些证据能证明完成？](https://x.com/wjayesh/status/2127801451254845826) — 最后一句回复只说明模型声称发生了什么。评估时要把用户要求、工具调用、返回状态和外部结果连起来看。（阅读 · X 帖子 · Jayesh Sharma · 分享于 2026-12-02） #entry-2026-12-02-jayesh-agent-trace-evals

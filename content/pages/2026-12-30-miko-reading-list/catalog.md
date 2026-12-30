@@ -907,7 +907,7 @@ Claude Code 和 Claude 应用团队的 PR 每 45 天翻一倍，人工审查却�
 
 两只猫都看见库存还有一条鱼，却没有谁在查看时取得领取权。把读取和提交拆开，就能看见两个执行者怎样在各自检查通过后重复发放。
 
-[原文](https://lamport.org/tla/tools.html) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-04-michi-koko-formal-lab/)
+[原文](https://lamport.azurewebsites.net/tla/tools.html) · [读记](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-04-michi-koko-formal-lab/)
 
 #### Agent 的执行轨迹里，哪些证据能证明完成？
 
