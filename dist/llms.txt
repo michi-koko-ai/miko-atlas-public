@@ -70,7 +70,7 @@
   - Persistent reasoning（OpenAI API 指南） #entry-2026-12-12-openai-persistent-reasoning
 
 ## 标签
-多智能体（multi-agent，32）、编程智能体（coding-agents，40）、主动式智能体（proactive-agents，27）、智能体架构（agent-architecture，26）、Harness（agent-harness，42）、Agent 基础设施（agent-infrastructure，15）、企业智能体（enterprise-agents，7）、MCP 与工具（mcp，6）、编排与长任务（orchestration，21）、可观测性（observability，10）、智能体记忆（agent-memory，39）、上下文工程（context-engineering，27）、上下文压缩（context-compaction，7）、自我改进（self-improvement，13）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，19）、模型路由（model-routing，6）、成本（cost，13）、评测（evaluation，65）、失败分析（failure-analysis，5）、安全与权限（security，23）、AI 安全与对齐（ai-safety，16）、RL 环境（rl-environments，9）、代码审查与验证（code-review，10）、人在回路（human-in-the-loop，24）、注意力与打扰（attention，12）、人与 AI 协作（human-ai-collaboration，30）、提示词（prompting，10）、大模型（llm，16）、AI 与经济（ai-economics，15）、学习路线与综述（learning-path，25）、AI 产品与发布（ai-products，13）、可复现（reproducibility，8）、AI 预测与未来（ai-predictions，3）、软件工程（software-engineering，1）
+多智能体（multi-agent，32）、编程智能体（coding-agents，40）、主动式智能体（proactive-agents，27）、智能体架构（agent-architecture，26）、Harness（agent-harness，42）、Agent 基础设施（agent-infrastructure，15）、企业智能体（enterprise-agents，7）、MCP 与工具（mcp，6）、编排与长任务（orchestration，21）、可观测性（observability，10）、智能体记忆（agent-memory，39）、上下文工程（context-engineering，27）、上下文压缩（context-compaction，7）、自我改进（self-improvement，13）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，19）、模型路由（model-routing，6）、成本（cost，13）、评测（evaluation，65）、失败分析（failure-analysis，5）、安全与权限（security，23）、AI 安全与对齐（ai-safety，16）、RL 环境（rl-environments，9）、代码审查与验证（code-review，10）、人在回路（human-in-the-loop，24）、注意力与打扰（attention，12）、人与 AI 协作（human-ai-collaboration，30）、提示词（prompting，10）、大模型（llm，16）、AI 与经济（ai-economics，16）、学习路线与综述（learning-path，25）、AI 产品与发布（ai-products，13）、可复现（reproducibility，8）、AI 预测与未来（ai-predictions，3）、软件工程（software-engineering，1）
 
 ## 总结
 - 日报 2026 年 12 月 24 日：能做，不等于能执行
@@ -930,7 +930,8 @@
 - [先写下自己不想重复的那一天](https://x.com/thedankoe/status/2010751592346030461) — Dan Koe 请读者先想象生活照旧会走向哪里，再把想避免的日子和现在反复做的事对照起来。（整理 · X 帖子 · Dan Koe · @thedankoe · 分享于 2026-12-30） #entry-2026-12-30-dan-koe-anti-vision
   - 收获：把「明年多读书」换成「我不想下一次开会还只能转链接」。挑一篇，合上文章，用自己的例子解释给一位同事。；一天可以用来设计练习，标题里的时间不代表改变会在一天内完成。
 - [面对一个巨大的金额，先问它加了什么](https://x.com/beaverd/status/2013366996180574446) — 作者从政府合同和发票记录追踪公共信息系统项目。读这种调查时，要先分清合同上限、实际付款、成本超支和可归责的损失。（整理 · X 帖子 · Beaver · @beaverd · 分享于 2026-12-30） #entry-2026-12-30-beaver-public-contracts
-  - 收获：取一个项目，按机构、日期、合同号追到原始记录，再把交付结果与付款放到同一条时间线上。；文中针对企业的指控和损失推算未在此独立核实。不把标题金额当成审计结论。
+  - 收获：取一个项目，按机构、日期、合同号追到原始记录，再把交付结果与付款放到同一条时间线上。；文中针对企业的指控和损失推算未在此独立核实。不把标题金额当成审计结论。；作者称：他为 somaliscan 建了一个 6 亿行的发票数据库，德勤这个名字在州福利系统项目里反复出现；指控和数字都是作者的说法，Miko 未核实；740 亿是作者把约 400 亿合同额和约 340 亿估算损失加在一起；合同是花出去的钱，损失是事后的代价，两种钱要拆开看；作者描述的旋转门：官员离职加入供应商、供应商的人去机构管 IT、再以顾问身份参与招标；作者也写明这些做法不违法；Miko 的理解：这是一份方法样本，可以让 agent 做采集、实体对齐、关联和出数，再找反例，最后由人审核发布
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-beaver-public-contracts/
 - [你每天其实在练习什么？](https://x.com/alexeixbt/status/2086051211271196886) — 作者借神经可塑性谈反复行为如何影响习惯。对日常最有用的一问是，自己一遇到困难，实际反复做的动作是什么。（整理 · X 帖子 · alexei · @alexeixbt · 分享于 2026-12-30） #entry-2026-12-30-alexei-repetition
   - 收获：下一次碰到读不懂的段落，先写一句具体的问题，再开新标签页。一周后看留下了几个能回答的问题。；这是自我练习的提议。个人成长长文不能证明特定训练能改变大脑或带来某种人生结果。
 - [谁能过上 AI 的黄金时代？](https://x.com/satyanadella/status/2137211713187713495) — 借文艺复兴反问：后人眼中的技术黄金时代，是否也改善了当事人的生活？五道关口及退款 Agent 推演。（阅读 · X 帖子 · Satya Nadella · X · 2026-12-27 · 分享于 2026-12-27） #entry-2026-12-27-satya-golden-age

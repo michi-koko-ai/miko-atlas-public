@@ -6951,19 +6951,33 @@
    "summary": "作者从政府合同和发票记录追踪公共信息系统项目。读这种调查时，要先分清合同上限、实际付款、成本超支和可归责的损失。",
    "insights": [
     "取一个项目，按机构、日期、合同号追到原始记录，再把交付结果与付款放到同一条时间线上。",
-    "文中针对企业的指控和损失推算未在此独立核实。不把标题金额当成审计结论。"
+    "文中针对企业的指控和损失推算未在此独立核实。不把标题金额当成审计结论。",
+    "作者称：他为 somaliscan 建了一个 6 亿行的发票数据库，德勤这个名字在州福利系统项目里反复出现；指控和数字都是作者的说法，Miko 未核实",
+    "740 亿是作者把约 400 亿合同额和约 340 亿估算损失加在一起；合同是花出去的钱，损失是事后的代价，两种钱要拆开看",
+    "作者描述的旋转门：官员离职加入供应商、供应商的人去机构管 IT、再以顾问身份参与招标；作者也写明这些做法不违法",
+    "Miko 的理解：这是一份方法样本，可以让 agent 做采集、实体对齐、关联和出数，再找反例，最后由人审核发布"
    ],
    "tags": [
     "evaluation",
-    "human-in-the-loop"
+    "human-in-the-loop",
+    "ai-economics"
    ],
    "keywords": [
     "参考帖延伸",
     "2026 年度选读",
     "beaver-public-contracts",
-    "Deloitte, a $74 billion cancer metastasized across America"
+    "Deloitte, a $74 billion cancer metastasized across America",
+    "deloitte",
+    "government-contracts",
+    "medicaid",
+    "unemployment-systems",
+    "revolving-door",
+    "public-records",
+    "beaverd"
    ],
-   "sharedAt": "2026-12-30"
+   "sharedAt": "2026-12-30",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-beaver-public-contracts/",
+   "topic": "公共信息系统采购（作者说法未核实）"
   },
   {
    "id": "2026-12-30-citrini-2028-scenario",
@@ -9343,6 +9357,13 @@
     "target": "img/one-pager.webp"
    },
    {
+    "id": "poster-2026-12-30-beaver-public-contracts",
+    "format": "一图精读",
+    "title": "面对一个巨大的金额，先问它加了什么",
+    "parent": "2026-12-30-beaver-public-contracts",
+    "target": "img/one-pager.webp"
+   },
+   {
     "id": "poster-2026-12-29-thedelost-harness-loops-graphs",
     "format": "一图精读",
     "title": "Harness · Loop · Graph：让 agent 真的把活干完",
@@ -11512,9 +11533,11 @@
    "2026-12-30-beaver-public-contracts": {
     "channel": "reading",
     "subjects": [
-     "teams"
+     "teams",
+     "people"
     ],
-    "label": "X 帖子"
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
    },
    "2026-12-30-citrini-2028-scenario": {
     "channel": "reading",
