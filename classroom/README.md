@@ -14,4 +14,8 @@
 
 ## [动画放映室](https://michi-koko-ai.github.io/miko-atlas-public/classroom/#courses)
 
-第一集上线后，这里会收录 YouTube、小红书和 TikTok 上的观看链接。
+### [Transformer 的注意力机制｜权重最大，贡献也最大吗？](https://michi-koko-ai.github.io/miko-atlas-public/classroom/#episode-transformer-attention)
+
+2026-12-30 · 夏祭神社　用红纸伞和一杯墨，亲手算出 Transformer 注意力，试试看只换内容会发生什么。
+
+[YouTube](https://www.youtube.com/watch?v=5hoGfOF1fCo) · [TikTok](https://www.tiktok.com/@miko58339/video/7725017461417905438)

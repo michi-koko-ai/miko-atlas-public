@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "id": "transformer-attention",
+    "title": "Transformer 的注意力机制｜权重最大，贡献也最大吗？",
+    "summary": "用红纸伞和一杯墨，亲手算出 Transformer 注意力，试试看只换内容会发生什么。",
+    "station": "culture",
+    "published": "2026-12-30",
+    "links": {
+      "youtube": [
+        "https://www.youtube.com/watch?v=5hoGfOF1fCo"
+      ],
+      "tiktok": [
+        "https://www.tiktok.com/@miko58339/video/7725017461417905438"
+      ]
+    }
+  }
+]
