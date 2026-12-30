@@ -7359,6 +7359,43 @@
    "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-how-algorithms-decide-viral-svitanko/"
   },
   {
+   "id": "2026-12-30-how-llms-work-jonathan-huang",
+   "section": "ai",
+   "act": "read",
+   "type": "note",
+   "channel": "reading",
+   "title": "LLM 是怎么工作的：从 bigram 查表到现场算一张概率表",
+   "url": "https://www.jonathanlhuang.com/llms/",
+   "source": "Jonathan Huang · How LLMs work（2026-12-29）",
+   "topic": "大语言模型原理",
+   "summary": "单页交互式可视化讲解：LLM 本质仍是输出下一个词元的概率表，但不像 bigram 查固定表，而是用学到的权重结合全部上文现场计算。5 词元例子贯穿分词、嵌入、残差流、注意力（Q/K、RoPE、因果掩码）、MLP、反嵌入到 logits/softmax；规模对照 GPT-3 与 Qwen4-35B MoE。玩具数字为作者自承编造；不讲训练与推理模型。",
+   "insights": [
+    "一句话框架：bigram 查表，Transformer 现场算表——每一行都用上全部上文。",
+    "回望爆炸：只回望 3 个词元、词表 12，表就有 20,736 条目；真实词表下查表不可能。",
+    "注意力让每个位置按相关性从上文取信息（例子中 is 从 France 取 64.64%），MLP 做逐位置加工，残差流是主干道。",
+    "四条启示：压缩、幻觉、strawberry 数不清字母、重要指令放提示词末尾；可解释性仍是开放问题。"
+   ],
+   "tags": [
+    "llm",
+    "attention",
+    "inference",
+    "learning-path"
+   ],
+   "keywords": [
+    "how-llms-work",
+    "jonathan-huang",
+    "bigram",
+    "attention",
+    "rope",
+    "moe",
+    "interactive-explainer",
+    "llm-training",
+    "transformer"
+   ],
+   "sharedAt": "2026-12-30",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-how-llms-work-jonathan-huang/"
+  },
+  {
    "id": "2026-12-30-jane-street-socratic-tutor",
    "section": "hci",
    "act": "note",
@@ -11959,6 +11996,13 @@
     "channel": "reading",
     "subjects": [
      "people"
+    ],
+    "label": "笔记"
+   },
+   "2026-12-30-how-llms-work-jonathan-huang": {
+    "channel": "reading",
+    "subjects": [
+     "inference"
     ],
     "label": "笔记"
    },

@@ -13,14 +13,14 @@ Miko 的知识之海：一张由知识岛组成的个人航海图，也是一个
 <!-- MAP:START -->
 ## 总览图
 
-257 条记录，6 座岛，更新于 2026-12-30。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
+258 条记录，6 座岛，更新于 2026-12-30。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
 **一图** 是一图读懂长图，**页面** 是精读页面，**记录** 是条目数据。标题链接到原文。
 
 > [打开 Miko Atlas](https://michi-koko-ai.github.io/miko-atlas-public/) · 页面为公开版，源文件为本仓库中的对应文档。原始文章请查阅各条目的来源链接。
 
 ```mermaid
 flowchart LR
-  ai["AI<br/>AI 星空岛 · 24 条"]
+  ai["AI<br/>AI 星空岛 · 25 条"]
   inference["AI 推理<br/>推理齿轮工坊 · 17 条"]
   agents["AI Agents<br/>智能体浮空岛 · 101 条"]
   memory["记忆与上下文<br/>记忆书林 · 31 条"]
@@ -39,12 +39,13 @@ flowchart LR
 岛屿：[AI](#ai-岛) · [AI 推理](#inference-岛) · [AI Agents](#agents-岛) · [记忆与上下文](#memory-岛) · [评测与安全](#eval-岛) · [人机交互](#hci-岛)
 
 <a id="ai-岛"></a>
-### AI · AI 星空岛（24 条）
+### AI · AI 星空岛（25 条）
 
 模型、训练和 AI 的基本问题。别的岛大多从这里出发。
 
 - 12-30 [程序员的体感，能代表所有职业吗？](https://x.com/mattshumer_/status/2021256989876109403) · [一图](content/pages/2026-12-30-matt-shumer-something-big/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-matt-shumer-something-big/) · [源文件](content/pages/2026-12-30-matt-shumer-something-big/index.html) · [记录](content/entries/2026/12/2026-12-30-matt-shumer-something-big.json)
 - 12-30 [教模型拼名字，谁教它停下来？](https://karpathy.github.io/2026/02/12/microgpt/) · [记录](content/entries/2026/12/2026-12-30-karpathy-microgpt.json)
+- 12-30 [LLM 是怎么工作的：从 bigram 查表到现场算一张概率表](https://www.jonathanlhuang.com/llms/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-how-llms-work-jonathan-huang/) · [源文件](content/pages/2026-12-30-how-llms-work-jonathan-huang/index.html) · [记录](content/entries/2026/12/2026-12-30-how-llms-work-jonathan-huang.json)
 - 12-30 [大再平衡：AI 建设在吸收谁的过剩储蓄？](https://x.com/corsica267/status/2137740153259176121) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-great-rebalancing-corsica267/) · [源文件](content/pages/2026-12-30-great-rebalancing-corsica267/index.html) · [记录](content/entries/2026/12/2026-12-30-great-rebalancing-corsica267.json)
 - 12-30 [如果 AI 大获成功，消费反而变弱呢？](https://www.citriniresearch.com/p/2028gic) · [一图](content/pages/2026-12-30-citrini-2028-scenario/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-citrini-2028-scenario/) · [源文件](content/pages/2026-12-30-citrini-2028-scenario/index.html) · [记录](content/entries/2026/12/2026-12-30-citrini-2028-scenario.json)
 - 12-29 [Suleyman 的 15 个 2027 预测：2027 年底 AI 超过任何人类？](https://x.com/mustafasuleyman/status/2137942334503370810) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-suleyman-15-predictions-2027/) · [源文件](content/pages/2026-12-29-suleyman-15-predictions-2027/index.html) · [记录](content/entries/2026/12/2026-12-29-suleyman-15-predictions-2027.json)

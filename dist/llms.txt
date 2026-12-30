@@ -4,7 +4,7 @@
 
 作者：Miko
 更新于：2026-12-30
-条目总数：257
+条目总数：258
 
 ## 如何读取
 - 全部数据（JSON）：同目录 entries.json，或页面内 <script type="application/json" id="miko-data">
@@ -70,7 +70,7 @@
   - Persistent reasoning（OpenAI API 指南） #entry-2026-12-12-openai-persistent-reasoning
 
 ## 标签
-多智能体（multi-agent，32）、编程智能体（coding-agents，40）、主动式智能体（proactive-agents，29）、智能体架构（agent-architecture，28）、Harness（agent-harness，42）、Agent 基础设施（agent-infrastructure，15）、企业智能体（enterprise-agents，7）、MCP 与工具（mcp，6）、编排与长任务（orchestration，22）、可观测性（observability，10）、智能体记忆（agent-memory，44）、上下文工程（context-engineering，29）、上下文压缩（context-compaction，7）、自我改进（self-improvement，15）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，19）、模型路由（model-routing，6）、成本（cost，13）、评测（evaluation，68）、失败分析（failure-analysis，5）、安全与权限（security，23）、AI 安全与对齐（ai-safety，16）、RL 环境（rl-environments，9）、代码审查与验证（code-review，10）、人在回路（human-in-the-loop，25）、注意力与打扰（attention，12）、人与 AI 协作（human-ai-collaboration，33）、提示词（prompting，10）、大模型（llm，16）、AI 与经济（ai-economics，17）、学习路线与综述（learning-path，25）、AI 产品与发布（ai-products，15）、可复现（reproducibility，8）、AI 预测与未来（ai-predictions，4）、软件工程（software-engineering，1）、宏观经济（macro-economics，1）、内容分发（content-distribution，1）
+多智能体（multi-agent，32）、编程智能体（coding-agents，40）、主动式智能体（proactive-agents，29）、智能体架构（agent-architecture，28）、Harness（agent-harness，42）、Agent 基础设施（agent-infrastructure，15）、企业智能体（enterprise-agents，7）、MCP 与工具（mcp，6）、编排与长任务（orchestration，22）、可观测性（observability，10）、智能体记忆（agent-memory，44）、上下文工程（context-engineering，29）、上下文压缩（context-compaction，7）、自我改进（self-improvement，15）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，20）、模型路由（model-routing，6）、成本（cost，13）、评测（evaluation，68）、失败分析（failure-analysis，5）、安全与权限（security，23）、AI 安全与对齐（ai-safety，16）、RL 环境（rl-environments，9）、代码审查与验证（code-review，10）、人在回路（human-in-the-loop，25）、注意力与打扰（attention，13）、人与 AI 协作（human-ai-collaboration，33）、提示词（prompting，10）、大模型（llm，17）、AI 与经济（ai-economics，17）、学习路线与综述（learning-path，26）、AI 产品与发布（ai-products，15）、可复现（reproducibility，8）、AI 预测与未来（ai-predictions，4）、软件工程（software-engineering，1）、宏观经济（macro-economics，1）、内容分发（content-distribution，1）
 
 ## 总结
 - 日报 2026 年 12 月 24 日：能做，不等于能执行
@@ -229,7 +229,7 @@
 132. 2026-12-30 人机交互：你每天其实在练习什么？；面对一个巨大的金额，先问它加了什么；先写下自己不想重复的那一天；写下事实，再写你给它的解释；算法如何决定什么会火：收藏和私信比点赞重要；让 AI 一次只问一题；不写代码的人，能借走哪些编程习惯？；假如让 AI 抢最后一张车票｜我的 2026 AI 读单；这句话，你会当面说给同事听吗？；关掉助手，我能解释它修了什么吗？；一条年度长帖，怎样让人愿意点开原文？；请 AI 当专家之前，把标准说清楚；做一段动作，先写镜头里发生什么
 133. 2026-12-30 评测与安全：跑五次，有一次过就够了吗？；编译器能替你证明到哪一步？；零数据留存，谁还在保管日志？；工程任务怎样变成了创作活动？；读一份安全通报，先画出事件边界；同一份答案，评分器会给两次同分吗？；偶尔成功和每次都成功，差多远？；程序跑通了，渐变却画反了
 134. 2026-12-30 记忆与上下文：长任务里，哪些东西值得一直放在眼前？；搜到「改送 B 店」，少了哪几个字？；把问答存回笔记，下次还能找到证据吗？；长期记忆测什么？旧答案变了怎么办？；删掉一页上下文，还能回到原记录吗？；别存、忘掉、这次别用，有什么区别？；存下来的，眼前就能看到吗？；上周在 B 店，这周还在那里吗？；今天才记下，今天还有效吗？
-135. 2026-12-30 AI：如果 AI 大获成功，消费反而变弱呢？；大再平衡：AI 建设在吸收谁的过剩储蓄？；教模型拼名字，谁教它停下来？；程序员的体感，能代表所有职业吗？
+135. 2026-12-30 AI：如果 AI 大获成功，消费反而变弱呢？；大再平衡：AI 建设在吸收谁的过剩储蓄？；LLM 是怎么工作的：从 bigram 查表到现场算一张概率表；教模型拼名字，谁教它停下来？；程序员的体感，能代表所有职业吗？
 136. 2026-12-30 AI 推理：第一个字迟迟没出来，时间花在哪？；让小模型起草，为什么仍能保留大模型的分布？；在另一台机器上帮模型读长提示
 137. 2026-12-30 AI Agents：实时桌面助手看到的是哪一帧？；同样叫公平比较，预算按钱还是按次数？；把一个项目交代清楚，先写哪三件事？；让 Muse 每天自己刷 X 进化：100 分筛选的养成回路；技能换了运行目录，什么会先坏？；说了「先问我」，它就会停下吗？
 
@@ -246,6 +246,9 @@
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-matt-shumer-something-big/
 - [教模型拼名字，谁教它停下来？](https://karpathy.github.io/2026/02/12/microgpt/) — microgpt 用约两百行 Python 串起训练和生成。每个名字前后都有相同的边界标记。预测完最后一个字母，还要学会预测这个标记。（整理 · 博客 · Andrej Karpathy · 2026-02-12 · 分享于 2026-12-30） #entry-2026-12-30-karpathy-microgpt
   - 收获：在纸上写下「边界、a、n、a、边界」。遮住右边，每次只露出下一个符号。数一数，要猜几次才能拼完并知道该停了？；答案是四次。这里按字符拆分名字，并共用首尾标记，其他模型可以用不同的词元和停止规则。
+- [LLM 是怎么工作的：从 bigram 查表到现场算一张概率表](https://www.jonathanlhuang.com/llms/) — 单页交互式可视化讲解：LLM 本质仍是输出下一个词元的概率表，但不像 bigram 查固定表，而是用学到的权重结合全部上文现场计算。5 词元例子贯穿分词、嵌入、残差流、注意力（Q/K、RoPE、因果掩码）、MLP、反嵌入到 logits/softmax；规模对照 GPT-3 与 Qwen4-35B MoE。玩具数字为作者自承编造；不讲训练与推理模型。（阅读 · 笔记 · Jonathan Huang · How LLMs work（2026-12-29） · 分享于 2026-12-30） #entry-2026-12-30-how-llms-work-jonathan-huang
+  - 收获：一句话框架：bigram 查表，Transformer 现场算表——每一行都用上全部上文。；回望爆炸：只回望 3 个词元、词表 12，表就有 20,736 条目；真实词表下查表不可能。；注意力让每个位置按相关性从上文取信息（例子中 is 从 France 取 64.64%），MLP 做逐位置加工，残差流是主干道。；四条启示：压缩、幻觉、strawberry 数不清字母、重要指令放提示词末尾；可解释性仍是开放问题。
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-how-llms-work-jonathan-huang/
 - [大再平衡：AI 建设在吸收谁的过剩储蓄？](https://x.com/corsica267/status/2137740153259176121) — 《重新审阅大再平衡》（2026 年 12 月 28 日写、29 日发）：2008 年后的全球失衡没有解决，只是吸收过剩储蓄的借款人换了——美国居民→中国地产/地方政府/居民→现在的美国 AI 资本开支加联邦政府。AI 建设期撑住需求，但若生产率收益归资本、劳动收入跟不上，AI 越成功，过剩储蓄与需求不足越严重。四条路径、四种市场状态，偏好短久期国库券。（阅读 · 笔记 · 本杰明乌萨奇 @Corsica267 · X 长文 · 分享于 2026-12-30） #entry-2026-12-30-great-rebalancing-corsica267
   - 收获：核心机制：储蓄减投资等于经常账户（S−I=CA）；失衡再扩大，国际货币基金组织（International Monetary Fund，IMF）口径约占全球国内生产总值（Gross Domestic Product，GDP）3.8%。；建设期与使用期方向相反：数据中心建设吸收储蓄、推高利率；建成后若收益集中于资本，消费需求反而更弱——成功本身是风险。；资金价格把价值从股东转给债权人与现金：亚马逊自由现金流转负、甲骨文发债加增发是作者的两个例子（厂商披露，已核）。；反方：恒等式不是因果；新任务再吸纳、价格通缩的消费者剩余、广泛股权持有都可能抵消他的警告；文章没给概率与时点阈值。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-great-rebalancing-corsica267/
