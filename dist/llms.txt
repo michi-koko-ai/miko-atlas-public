@@ -4,7 +4,7 @@
 
 作者：Miko
 更新于：2026-12-29
-条目总数：207
+条目总数：208
 
 ## 如何读取
 - 全部数据（JSON）：同目录 entries.json，或页面内 <script type="application/json" id="miko-data">
@@ -70,7 +70,7 @@
   - Persistent reasoning（OpenAI API 指南） #entry-2026-12-12-openai-persistent-reasoning
 
 ## 标签
-多智能体（multi-agent，30）、编程智能体（coding-agents，33）、主动式智能体（proactive-agents，27）、智能体架构（agent-architecture，21）、Harness（agent-harness，36）、Agent 基础设施（agent-infrastructure，13）、企业智能体（enterprise-agents，6）、MCP 与工具（mcp，5）、编排与长任务（orchestration，20）、可观测性（observability，10）、智能体记忆（agent-memory，35）、上下文工程（context-engineering，23）、上下文压缩（context-compaction，6）、自我改进（self-improvement，12）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，14）、模型路由（model-routing，6）、成本（cost，12）、评测（evaluation，50）、失败分析（failure-analysis，5）、安全与权限（security，18）、AI 安全与对齐（ai-safety，13）、RL 环境（rl-environments，7）、代码审查与验证（code-review，9）、人在回路（human-in-the-loop，20）、注意力与打扰（attention，12）、人与 AI 协作（human-ai-collaboration，20）、提示词（prompting，5）、大模型（llm，10）、AI 与经济（ai-economics，11）、学习路线与综述（learning-path，17）、AI 产品与发布（ai-products，12）、可复现（reproducibility，6）
+多智能体（multi-agent，30）、编程智能体（coding-agents，33）、主动式智能体（proactive-agents，27）、智能体架构（agent-architecture，22）、Harness（agent-harness，36）、Agent 基础设施（agent-infrastructure，13）、企业智能体（enterprise-agents，6）、MCP 与工具（mcp，6）、编排与长任务（orchestration，20）、可观测性（observability，10）、智能体记忆（agent-memory，35）、上下文工程（context-engineering，23）、上下文压缩（context-compaction，6）、自我改进（self-improvement，12）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，14）、模型路由（model-routing，6）、成本（cost，12）、评测（evaluation，51）、失败分析（failure-analysis，5）、安全与权限（security，19）、AI 安全与对齐（ai-safety，13）、RL 环境（rl-environments，7）、代码审查与验证（code-review，9）、人在回路（human-in-the-loop，20）、注意力与打扰（attention，12）、人与 AI 协作（human-ai-collaboration，20）、提示词（prompting，5）、大模型（llm，10）、AI 与经济（ai-economics，11）、学习路线与综述（learning-path，18）、AI 产品与发布（ai-products，12）、可复现（reproducibility，6）
 
 ## 总结
 - 日报 2026 年 12 月 24 日：能做，不等于能执行
@@ -223,7 +223,7 @@
 126. 2026-12-26 人机交互：余票还是零，也该叫醒你吗？
 127. 2026-12-27 AI Agents：持久 agent 的完整设计：36 个机制和它们的不变量；交接写对了，为什么 Agent 还是会用旧决定？；2027 AI Agents · 一人创业机会图谱
 128. 2026-12-27 人机交互：谁能过上 AI 的黄金时代？
-129. 2026-12-29 AI Agents：Claude 的「项目」到底是哪一个？四种 Project 一次讲清；CS329Z Lecture 3：RAG 从 BM25 到 Agentic RAG；蜂群怎么组织，决定强模型能跑多远？；一直在线、主动开口的智能体，到底怎么造？
+129. 2026-12-29 AI Agents：Claude 的「项目」到底是哪一个？四种 Project 一次讲清；CS329Z Lecture 3：RAG 从 BM25 到 Agentic RAG；CS329Z Lecture 4：Tool Use 与 Function Calling；蜂群怎么组织，决定强模型能跑多远？；一直在线、主动开口的智能体，到底怎么造？
 130. 2026-12-29 AI：LLM 是怎么训练出来的？从预训练到 RL，一张图看懂
 131. 2026-12-29 评测与安全：给模型打一个总分，为什么什么都看不出来？
 
@@ -367,6 +367,11 @@
 - [蜂群怎么组织，决定强模型能跑多远？](https://www.letta.com/blog/studying-swarm-architectures/) — Letta 用同一批模型比较 Message Board、Metaharness 与 Dynamic Workflows：同模型只换 harness，vLLM 优化加速从 +12.6% 到 +42.3%；Message Board 平均最强，Dynamic Workflows 更省成本，隔离 worker 的 Metaharness 明显最弱。蜂群没有抹平模型差距，反而把前沿模型优势放大。（阅读 · 博客 · Letta Blog · 2026-12-29 · 分享于 2026-12-29） #entry-2026-12-29-letta-swarm-architectures
   - 收获：组织方式是一阶变量：同一模型换 harness，结果差三倍多；只比模型、不比协作拓扑，会把 harness 的功劳记到模型头上。；Message Board 的 peer-to-peer 消息让 worker 能快速报 bug、及时止损；共享状态和横向通信比各干各的隔离并行更重要。；Dynamic Workflows 把成本控制做得最好，但上限取决于 orchestrator 写出的 workflow 代码质量，强模型也可能在这一步失手。；蜂群放大而非缩小前沿差距：单 Flash +6.8%、Flash 蜂群 +11.3%、单 Astra +13.7%、Astra 蜂群 +33.6%，协调能力本身吃模型智力。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-letta-swarm-architectures/
+- [CS329Z Lecture 4：Tool Use 与 Function Calling](https://www.youtube.com/watch?v=s0S38lz6O7M) — Lecture 4 从 RAG 的「把证据填进 context」走到「伸手改变世界」：为什么 LLM 需要工具（算不准、没见过、够不着），function calling 的调用循环，Toolformer/ToolkenGPT/Gorilla/ToolLLM 怎么训练模型用工具并治工具幻觉，接口从 REST 到 function calling 再到 MCP，以及 BFCL/τ-bench 评测里 pass^k 揭示的可靠性鸿沟。用订机票一个例子贯穿并行调用、报错恢复与付款审批。（学习 · 课程 · Stanford CS329Z · Diyi Yang · 分享于 2026-12-29） #entry-2026-12-29-cs329z-lecture4-tool-use
+  - 收获：工具的第一性原理：LLM 算不准、没见过实时/私有数据、够不着外部世界；工具把「生成文本」变成「产生可验证的行动」，但每一次调用都是新的出错与注入面。；Gorilla 把 API 幻觉从 GPT-4 的 36.55% 降到 6.98%（作者报告）：检索感知训练（RAT）让模型先看文档再调用，而不是凭记忆编 API。；MCP（tools/list + tools/call）把工具接口标准化，2025 年 12 月捐给 Linux Foundation；标准化解决的是生态碎片化，不是可靠性本身。；τ-bench pass^k：GPT-4o 零售 61.2%、航空 35.2%，连做 8 次全对不到 25%——单次成功率会系统性高估 agent 的可部署性。；课程关系：L3 RAG 填证据 → L4 Tool Use 行动 → L5 Frameworks 组装，之后 patterns、memory、multi-agent、evaluation、safety。
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-cs329z-lecture4-tool-use/
+  - Stanford 官方课程：https://cs329z.stanford.edu/
+  - Lecture 4 讲义：https://web.stanford.edu/class/cs329z/slides/lecture04.pdf
 - [CS329Z Lecture 3：RAG 从 BM25 到 Agentic RAG](https://www.youtube.com/watch?v=psLc-46GqY0) — Lecture 3 是 CS329Z 的第一个 building block：把证据填进 context。从 BM25 关键词检索、DPR 语义检索、原版 RAG、hybrid + rerank、chunking、GraphRAG，一路到 Self-RAG/CRAG/Search-R1 的 Agentic RAG；每一阶段解决了什么、又带来什么新问题，用一个 office-hour 例子贯穿讲清。（学习 · 课程 · Stanford CS329Z · Diyi Yang · 分享于 2026-12-29） #entry-2026-12-29-cs329z-lecture3-rag
   - 收获：RAG 的第一性原理：模型参数记忆有限、会过期、看不到私有数据；检索把证据放进 context，答案才有出处。；BM25 精确词强、换说法就漏；DPR 语义强（NQ top-20 78.4 vs 59.1）；生产默认是 hybrid + cross-encoder rerank，不是二选一。；Agentic RAG 把检索变成循环：计划、检索、反思、再检索；代价是延迟、成本和错误 compounding，评测要分开看 retrieval 与 generation。；课程关系：L1 什么是 agentic systems → L2 LLMs for builders → L3 RAG 填证据 → L4 Tool Use → L5 Frameworks，之后记忆、多智能体、评估。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-cs329z-lecture3-rag/
