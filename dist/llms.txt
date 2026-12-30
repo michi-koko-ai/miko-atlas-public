@@ -4,7 +4,7 @@
 
 作者：Miko
 更新于：2026-12-30
-条目总数：258
+条目总数：259
 
 ## 如何读取
 - 全部数据（JSON）：同目录 entries.json，或页面内 <script type="application/json" id="miko-data">
@@ -70,7 +70,7 @@
   - Persistent reasoning（OpenAI API 指南） #entry-2026-12-12-openai-persistent-reasoning
 
 ## 标签
-多智能体（multi-agent，32）、编程智能体（coding-agents，40）、主动式智能体（proactive-agents，29）、智能体架构（agent-architecture，28）、Harness（agent-harness，42）、Agent 基础设施（agent-infrastructure，15）、企业智能体（enterprise-agents，7）、MCP 与工具（mcp，6）、编排与长任务（orchestration，22）、可观测性（observability，10）、智能体记忆（agent-memory，44）、上下文工程（context-engineering，29）、上下文压缩（context-compaction，7）、自我改进（self-improvement，15）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，20）、模型路由（model-routing，6）、成本（cost，13）、评测（evaluation，68）、失败分析（failure-analysis，5）、安全与权限（security，23）、AI 安全与对齐（ai-safety，16）、RL 环境（rl-environments，9）、代码审查与验证（code-review，10）、人在回路（human-in-the-loop，25）、注意力与打扰（attention，13）、人与 AI 协作（human-ai-collaboration，33）、提示词（prompting，10）、大模型（llm，17）、AI 与经济（ai-economics，17）、学习路线与综述（learning-path，26）、AI 产品与发布（ai-products，15）、可复现（reproducibility，8）、AI 预测与未来（ai-predictions，4）、软件工程（software-engineering，1）、宏观经济（macro-economics，1）、内容分发（content-distribution，1）
+多智能体（multi-agent，32）、编程智能体（coding-agents，40）、主动式智能体（proactive-agents，29）、智能体架构（agent-architecture，28）、Harness（agent-harness，42）、Agent 基础设施（agent-infrastructure，15）、企业智能体（enterprise-agents，7）、MCP 与工具（mcp，6）、编排与长任务（orchestration，22）、可观测性（observability，10）、智能体记忆（agent-memory，44）、上下文工程（context-engineering，29）、上下文压缩（context-compaction，7）、自我改进（self-improvement，15）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，20）、模型路由（model-routing，6）、成本（cost，13）、评测（evaluation，68）、失败分析（failure-analysis，5）、安全与权限（security，23）、AI 安全与对齐（ai-safety，16）、RL 环境（rl-environments，9）、代码审查与验证（code-review，10）、人在回路（human-in-the-loop，25）、注意力与打扰（attention，13）、人与 AI 协作（human-ai-collaboration，34）、提示词（prompting，10）、大模型（llm，17）、AI 与经济（ai-economics，17）、学习路线与综述（learning-path，26）、AI 产品与发布（ai-products，16）、可复现（reproducibility，8）、AI 预测与未来（ai-predictions，4）、软件工程（software-engineering，1）、宏观经济（macro-economics，1）、内容分发（content-distribution，2）
 
 ## 总结
 - 日报 2026 年 12 月 24 日：能做，不等于能执行
@@ -226,7 +226,7 @@
 129. 2026-12-29 AI Agents：抓到 agent 的错，就让它左移；Claude 的「项目」到底是哪一个？四种 Project 一次讲清；CS329Z Lecture 3：RAG 从 BM25 到 Agentic RAG；CS329Z Lecture 4：Tool Use 与 Function Calling；蜂群怎么组织，决定强模型能跑多远？；一直在线、主动开口的智能体，到底怎么造？；Prompt 围栏每代作废，这 9 个经典原理一直管用；Software Engineering in 2027：代码免费之后，什么变贵？；Harness · Loop · Graph：让 agent 真的把活干完
 130. 2026-12-29 AI：从一条 trajectory 看懂 RL；LLM 是怎么训练出来的？从预训练到 RL，一张图看懂；Suleyman 的 15 个 2027 预测：2027 年底 AI 超过任何人类？
 131. 2026-12-29 评测与安全：给模型打一个总分，为什么什么都看不出来？
-132. 2026-12-30 人机交互：你每天其实在练习什么？；面对一个巨大的金额，先问它加了什么；先写下自己不想重复的那一天；写下事实，再写你给它的解释；算法如何决定什么会火：收藏和私信比点赞重要；让 AI 一次只问一题；不写代码的人，能借走哪些编程习惯？；假如让 AI 抢最后一张车票｜我的 2026 AI 读单；这句话，你会当面说给同事听吗？；关掉助手，我能解释它修了什么吗？；一条年度长帖，怎样让人愿意点开原文？；请 AI 当专家之前，把标准说清楚；做一段动作，先写镜头里发生什么
+132. 2026-12-30 人机交互：你每天其实在练习什么？；面对一个巨大的金额，先问它加了什么；先写下自己不想重复的那一天；写下事实，再写你给它的解释；算法如何决定什么会火：收藏和私信比点赞重要；让 AI 一次只问一题；不写代码的人，能借走哪些编程习惯？；假如让 AI 抢最后一张车票｜我的 2026 AI 读单；这句话，你会当面说给同事听吗？；关掉助手，我能解释它修了什么吗？；一条年度长帖，怎样让人愿意点开原文？；请 AI 当专家之前，把标准说清楚；图文并茂怎么做：互动图解的工程 QA 检品表；做一段动作，先写镜头里发生什么
 133. 2026-12-30 评测与安全：跑五次，有一次过就够了吗？；编译器能替你证明到哪一步？；零数据留存，谁还在保管日志？；工程任务怎样变成了创作活动？；读一份安全通报，先画出事件边界；同一份答案，评分器会给两次同分吗？；偶尔成功和每次都成功，差多远？；程序跑通了，渐变却画反了
 134. 2026-12-30 记忆与上下文：长任务里，哪些东西值得一直放在眼前？；搜到「改送 B 店」，少了哪几个字？；把问答存回笔记，下次还能找到证据吗？；长期记忆测什么？旧答案变了怎么办？；删掉一页上下文，还能回到原记录吗？；别存、忘掉、这次别用，有什么区别？；存下来的，眼前就能看到吗？；上周在 B 店，这周还在那里吗？；今天才记下，今天还有效吗？
 135. 2026-12-30 AI：如果 AI 大获成功，消费反而变弱呢？；大再平衡：AI 建设在吸收谁的过剩储蓄？；LLM 是怎么工作的：从 bigram 查表到现场算一张概率表；教模型拼名字，谁教它停下来？；程序员的体感，能代表所有职业吗？
@@ -925,6 +925,9 @@
 - 见解（试探，2026-12-25）：让 agent 做出有品味的视觉，靠的不是更好的形容词，而是把品味写成可检查的数字和关卡：一处集中的参数表、先审静帧再动画、只读审查者按固定几张图挑错。动效、页面设计和 taste 系统三篇是同一个思路，目前都是作者自述的流程，没有对照数据。
 - [做一段动作，先写镜头里发生什么](https://x.com/woodxbt/status/2132507125611893195) — 作者把镜头拆到时间、人物动作、画面和声音，建议把相机位置写成相对主角的距离，再录下来检查运动。（整理 · X 帖子 · wood · @woodxbt · 分享于 2026-12-30） #entry-2026-12-30-wood-astra-builds-worlds
   - 收获：把「有电影感」换成一张镜头表。先写清角色何时停步、镜头何时追上，再挑工具。；演示里的成本与成片速度取决于工具、素材和人工加工。它与同作者另一篇动效工作室长帖是两条不同的来源。
+- [图文并茂怎么做：互动图解的工程 QA 检品表](https://x.com/samwho/status/2138314134546440269) — 24 帖串：用 AI agent 做交互式可视化文章的实现/QA 规则——动画用 CSS/Web Animation API 不用 rAF 循环、canvas 按 devicePixelRatio 防糊、离屏暂停、零布局跳动、控件放图下、不劫持滚动、色盲/低对比模拟检查、不用库手写原生 Web。已转译为轮播视觉 QA 并入发布 skill：每卡一状态变化、底部固定带、第一帧静止可读、2–3× 导出、不用颜色单独编码。（阅读 · 笔记 · Sam Rose @samwho（2026-12-30） · 分享于 2026-12-30） #entry-2026-12-30-visual-essay-qa-sam-rose
+  - 收获：前提纠正：这不是排版配色教程，是互动图解的工程检品表；配图全是 DevTools 证据截图。；读者控速：不自动播、不劫持滚动，按钮/滑杆启动动画；控件永远在图下方。；清晰度是工程：canvas 按 DPR 缩放、resize 立即重绘、固定 aspect-ratio 防布局跳动。；可达性检查：色盲模拟、低对比/模糊模拟、无障碍树、VoiceOver——不用颜色单独编码。
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-visual-essay-qa-sam-rose/
 - [请 AI 当专家之前，把标准说清楚](https://x.com/0xricker/status/2131775609281949913) — 这篇长帖用七行任务说明代替一个响亮的角色头衔。写给谁、怎样才够好、交付前怎么查，是其中最容易漏掉的条件。（整理 · X 帖子 · Ricker · @0xricker · 分享于 2026-12-30） #entry-2026-12-30-ricker-expert-brief
   - 收获：把「专业点」换成「店长要在一分钟内看出哪三家门店亏损，每个数字能回到原表」。；模型具体表现和提效幅度是作者的观察。可复用的是把验收标准写进委托。
 - [一条年度长帖，怎样让人愿意点开原文？](https://x.com/RachelRifx/status/2138227533342531645) — Rachel 把十篇 X 长文放在一条帖子里，给每篇留一个标题、一句推荐理由和原帖入口，配了十张编号图。（整理 · X 帖子 · Rachel · @RachelRifx · 分享于 2026-12-30） #entry-2026-12-30-rachel-x-2026-list

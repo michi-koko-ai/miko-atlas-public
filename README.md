@@ -13,7 +13,7 @@ Miko 的知识之海：一张由知识岛组成的个人航海图，也是一个
 <!-- MAP:START -->
 ## 总览图
 
-258 条记录，6 座岛，更新于 2026-12-30。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
+259 条记录，6 座岛，更新于 2026-12-30。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
 **一图** 是一图读懂长图，**页面** 是精读页面，**记录** 是条目数据。标题链接到原文。
 
 > [打开 Miko Atlas](https://michi-koko-ai.github.io/miko-atlas-public/) · 页面为公开版，源文件为本仓库中的对应文档。原始文章请查阅各条目的来源链接。
@@ -25,7 +25,7 @@ flowchart LR
   agents["AI Agents<br/>智能体浮空岛 · 101 条"]
   memory["记忆与上下文<br/>记忆书林 · 31 条"]
   eval["评测与安全<br/>评测灯塔 · 41 条"]
-  hci["人机交互<br/>人机集市 · 43 条"]
+  hci["人机交互<br/>人机集市 · 44 条"]
   inference --- ai
   agents --- ai
   agents --- inference
@@ -284,11 +284,12 @@ flowchart LR
 - 09-29 [Why Do Multi-Agent LLM Systems Fail?](https://arxiv.org/pdf/2503.13657) · [记录](content/entries/2025/09/2025-09-29-mast.json)
 
 <a id="hci-岛"></a>
-### 人机交互 · 人机集市（43 条）
+### 人机交互 · 人机集市（44 条）
 
 人和 AI 怎么一起做事：什么时候打扰、什么时候安静、怎么把主动权交还给人。
 
 - 12-30 [做一段动作，先写镜头里发生什么](https://x.com/woodxbt/status/2132507125611893195) · [记录](content/entries/2026/12/2026-12-30-wood-astra-builds-worlds.json)
+- 12-30 [图文并茂怎么做：互动图解的工程 QA 检品表](https://x.com/samwho/status/2138314134546440269) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-visual-essay-qa-sam-rose/) · [源文件](content/pages/2026-12-30-visual-essay-qa-sam-rose/index.html) · [记录](content/entries/2026/12/2026-12-30-visual-essay-qa-sam-rose.json)
 - 12-30 [请 AI 当专家之前，把标准说清楚](https://x.com/0xricker/status/2131775609281949913) · [记录](content/entries/2026/12/2026-12-30-ricker-expert-brief.json)
 - 12-30 [一条年度长帖，怎样让人愿意点开原文？](https://x.com/RachelRifx/status/2138227533342531645) · [记录](content/entries/2026/12/2026-12-30-rachel-x-2026-list.json)
 - 12-30 [关掉助手，我能解释它修了什么吗？](https://addyosmani.com/blog/dont-outsource-learning/) · [记录](content/entries/2026/12/2026-12-30-osmani-learning.json)

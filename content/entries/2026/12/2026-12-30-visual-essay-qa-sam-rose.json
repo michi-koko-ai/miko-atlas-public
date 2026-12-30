@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-30-visual-essay-qa-sam-rose",
+  "section": "hci",
+  "act": "read",
+  "type": "note",
+  "channel": "reading",
+  "title": "图文并茂怎么做：互动图解的工程 QA 检品表",
+  "url": "https://x.com/samwho/status/2138314134546440269",
+  "source": "Sam Rose @samwho（2026-12-30）",
+  "topic": "可视化叙事与前端质量",
+  "summary": "24 帖串：用 AI agent 做交互式可视化文章的实现/QA 规则——动画用 CSS/Web Animation API 不用 rAF 循环、canvas 按 devicePixelRatio 防糊、离屏暂停、零布局跳动、控件放图下、不劫持滚动、色盲/低对比模拟检查、不用库手写原生 Web。已转译为轮播视觉 QA 并入发布 skill：每卡一状态变化、底部固定带、第一帧静止可读、2–3× 导出、不用颜色单独编码。",
+  "insights": [
+    "前提纠正：这不是排版配色教程，是互动图解的工程检品表；配图全是 DevTools 证据截图。",
+    "读者控速：不自动播、不劫持滚动，按钮/滑杆启动动画；控件永远在图下方。",
+    "清晰度是工程：canvas 按 DPR 缩放、resize 立即重绘、固定 aspect-ratio 防布局跳动。",
+    "可达性检查：色盲模拟、低对比/模糊模拟、无障碍树、VoiceOver——不用颜色单独编码。"
+  ],
+  "tags": [
+    "content-distribution",
+    "human-ai-collaboration",
+    "ai-products"
+  ],
+  "keywords": [
+    "sam-rose",
+    "samwho",
+    "visual-essay",
+    "interactive-explainer",
+    "frontend-qa",
+    "accessibility"
+  ],
+  "sharedAt": "2026-12-30",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-visual-essay-qa-sam-rose/"
+}
