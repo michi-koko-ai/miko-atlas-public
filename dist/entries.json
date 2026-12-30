@@ -7375,18 +7375,33 @@
    "summary": "Lauren 分享了她在新项目里用的三项技能。设计原则解释怎么取舍，项目目标定义怎么才算做好，实证研究用结果检查新想法。",
    "insights": [
     "遇到「要不要再加一条提醒」，先写现有原则和可测目标，再比较打扰次数与漏报。",
-    "她对 2027 年的判断是预测。三份文档仍需在具体案例上接受检验。"
+    "她对 2027 年的判断是预测。三份文档仍需在具体案例上接受检验。",
+    "作者在新项目里只用三个元 skill：/design-principles 写怎么做决定的持久原则，/project-goals 写整体和各子系统怎样算成功，/empirical-research 把新想法放到原则和目标前实测",
+    "作者判断 2027 年可能只需要这三个：开头人要在环里把原则和目标补全，评测过后模型就能替你做很多决定",
+    "Miko 的理解：三者是一个闭环，原则和目标定标准，新想法先实测再回写修正原则；Miko 已有 principles.md、goals.md 和研究日志，两次盲测原则 8/10 与记录一致"
    ],
    "tags": [
     "coding-agents",
-    "agent-harness"
+    "agent-harness",
+    "agent-architecture",
+    "self-improvement",
+    "evaluation"
    ],
    "keywords": [
     "补档",
     "2026 年度选读",
-    "lauren-three-project-skills"
+    "lauren-three-project-skills",
+    "poteto",
+    "lauren-tan",
+    "design-principles",
+    "project-goals",
+    "empirical-research",
+    "meta-skills",
+    "skills"
    ],
-   "sharedAt": "2026-12-30"
+   "sharedAt": "2026-12-30",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-lauren-three-project-skills/",
+   "topic": "给 agent 写原则、目标和实证"
   },
   {
    "id": "2026-12-30-leviathan-speculative-decoding",
@@ -9347,6 +9362,13 @@
     "format": "一图精读",
     "title": "程序员的体感，能代表所有职业吗？",
     "parent": "2026-12-30-matt-shumer-something-big",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-30-lauren-three-project-skills",
+    "format": "一图精读",
+    "title": "把一个项目交代清楚，先写哪三件事？",
+    "parent": "2026-12-30-lauren-three-project-skills",
     "target": "img/one-pager.webp"
    },
    {
@@ -11629,8 +11651,12 @@
    },
    "2026-12-30-lauren-three-project-skills": {
     "channel": "reading",
-    "subjects": [],
-    "label": "X 帖子"
+    "subjects": [
+     "rsi",
+     "teams"
+    ],
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
    },
    "2026-12-30-leviathan-speculative-decoding": {
     "channel": "reading",

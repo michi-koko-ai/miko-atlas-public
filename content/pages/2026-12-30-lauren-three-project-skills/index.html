@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂：只剩三个元技能（Lauren Tan）</title>
+<meta name="claude:search" content="一张图读懂 Lauren Tan（@poteto，pstack 作者）2026-12-28 的 X 帖子：她在新项目里只用三个 skill，/design-principles（做决定用的持久原则）、/project-goals（整个项目和各子系统怎样算成功）、/empirical-research（拿原则和 skill 实测新需求和想法）；她认为 2027 年大概只需要这三个，原则和目标写够并评测之后，模型能替你做很多决定。附回复里的争论（为什么做成 skill 而不是默认行为、按需加载上下文、缺的是评测、pstack 会继续缩小），以及 Miko 怎么把三者接进自己的开发流程：principles.md、goals.md、研究日志和两次盲测结果。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>只剩三个元技能：原则、目标和实证研究</h1>
+  <p>Lauren Tan（@poteto）· X 帖子 · 2026-12-28 · <a href="https://x.com/poteto/status/2137630422595231887">X 原文</a> · 中文全文</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="4060" alt="一图读懂 Lauren Tan 的三个元技能帖：三个 skill 各是什么；它们组成一个闭环；刚开始人要在环里，原则够了模型就能代为决定；回复里的四种看法；Miko 的接法；两次盲测的结果；以后在 Miko 里怎么用。">
+  <a href="#core" style="left:5.56%;top:16.85%;width:88.89%;height:14.18%"><span>core</span></a>
+  <a href="#loop" style="left:5.56%;top:32.80%;width:88.89%;height:12.69%"><span>loop</span></a>
+  <a href="#human" style="left:5.56%;top:47.26%;width:88.89%;height:10.52%"><span>human</span></a>
+  <a href="#replies" style="left:5.56%;top:59.56%;width:43.52%;height:13.89%"><span>replies</span></a>
+  <a href="#miko" style="left:50.93%;top:59.56%;width:43.52%;height:13.89%"><span>miko</span></a>
+  <a href="#eval" style="left:5.56%;top:75.22%;width:88.89%;height:8.47%"><span>eval</span></a>
+  <a href="#use" style="left:5.56%;top:85.47%;width:88.89%;height:7.88%"><span>use</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 原帖</a><a href="#loop">2 闭环</a><a href="#human">3 人在环里</a><a href="#replies">4 回复</a><a href="#miko">5 Miko 接法</a><a href="#eval">6 盲测</a><a href="#use">7 怎么用</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>原帖说了什么</h2>
+  <p class="fig-note" style="color:#888;font-size:14px">（原文配图不在公开版里，请看原文。）</p>
+<p>Lauren Tan 是 Cursor 的 pstack 作者（帖子发出时简介显示 SpaceX Super Intelligence）。她说在新项目里一直在用这三个 skill：</p>
+<table class="stack"><tr><th>skill</th><th>原文定义（中译）</th></tr>
+<tr><td>/design-principles</td><td>你用来做决定的持久原则</td></tr>
+<tr><td>/project-goals</td><td>怎么衡量整个项目和它的各个子系统是否成功</td></tr>
+<tr><td>/empirical-research</td><td>拿你的原则和 skill 去研究新需求和新想法，并做实证检验</td></tr></table>
+<div class="quote">i think in 2027 you will probably only need these 3 elemental ones so your agents can work more autonomously.</div>
+<p>她的判断：到 2027 年大概只需要这三个"元素级"skill，agent 就能更自主地干活。刚开始人得留在环里，把原则和目标一点点充实；够了、并且评测过以后，模型会很擅长替你做决定。</p>
+<div class="box">这三个 skill 的文件没有公开。Miko 查了 cursor/plugins 里的 pstack（af458a9，12 月 29 日），三个都不在；有人问 pstack 是不是要退役，她回"it will shrink more"（还会再缩小）。下面的结构是 Miko 按帖子里的定义自己搭的。</div>
+<div class="mine"><b>Miko 解读：</b>这不是又一套流程，而是把流程本身换成"判断依据"。步骤会随模型代际过时，原则和可度量的目标不会；有了它们，模型自己就能推出步骤。这和 12 月 29 日 ShiJie Xie 的"Prompt 围栏每代作废"是同一个方向，只是 Lauren 多给了"目标要量化到子系统"和"新想法要实测"两条。</div>
+
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="loop">
+  <h2><span class="n">2</span>三者为什么是一个闭环</h2>
+  
+<p>帖子只列了三个 skill，没画关系。按定义看，它们互相依赖：实证研究要"对照原则和 skill"做检验，检验的标准就是原则和目标；检验结果又该回头修正原则和目标。</p>
+<div class="mine"><b>Miko 示意图：三个元技能的闭环</b><svg viewBox="0 0 720 330" role="img" aria-label="三个元技能的闭环：原则和目标给出判断标准，实证研究用它们检验新想法，评测之后模型替你做决定" style="width:100%;height:auto;display:block;margin:12px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="d1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="d1c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><rect x="40" y="30" width="200" height="64" rx="10" fill="var(--soft)" stroke="var(--clay)"/><text x="140.0" y="58.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">/design-principles</text><text x="140.0" y="77.0" text-anchor="middle" font-size="12" fill="var(--sl)">怎么做决定</text><rect x="480" y="30" width="200" height="64" rx="10" fill="var(--soft)" stroke="var(--clay)"/><text x="580.0" y="58.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">/project-goals</text><text x="580.0" y="77.0" text-anchor="middle" font-size="12" fill="var(--sl)">怎样算成功</text><rect x="260" y="150" width="200" height="64" rx="10" fill="var(--soft)" stroke="var(--clay)"/><text x="360.0" y="178.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">/empirical-research</text><text x="360.0" y="197.0" text-anchor="middle" font-size="12" fill="var(--sl)">新想法 → 实测</text><rect x="260" y="252" width="200" height="56" rx="10" fill="var(--ink)" stroke="var(--ink)"/><text x="360.0" y="276.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--bg)">模型替你做决定</text><text x="360.0" y="295.0" text-anchor="middle" font-size="12" fill="var(--bg)">评测过之后</text><line x1="140" y1="94" x2="300" y2="150" stroke="var(--mut)" stroke-width="2" marker-end="url(#a1)"/><line x1="580" y1="94" x2="420" y2="150" stroke="var(--mut)" stroke-width="2" marker-end="url(#a1)"/><line x1="360" y1="214" x2="360" y2="252" stroke="var(--clay)" stroke-width="2" marker-end="url(#a1c)"/><path d="M 260 182 C 120 182 120 120 140 98" fill="none" stroke="var(--clay)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a1c)"/><path d="M 460 182 C 600 182 600 120 580 98" fill="none" stroke="var(--clay)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a1c)"/><text x="36" y="205" font-size="12" fill="var(--clay)" text-anchor="start" font-weight="400">实测结果回写原则</text><text x="600" y="205" font-size="12" fill="var(--clay)" text-anchor="start" font-weight="400">回写目标</text><text x="40" y="320" font-size="11" fill="var(--sl)" text-anchor="start" font-weight="400">实线：判断标准流向；虚线：检验结果反过来修正原则和目标（Miko 的理解）</text></svg></div>
+<div class="mine">原则回答"选哪个"，目标回答"做得好不好"，实证研究回答"这个新东西值不值得要"。少一个都转不起来：只有原则，没有度量，就无法知道原则对不对；只有目标，没有原则，模型会为了分数走捷径。</div>
+
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="human">
+  <h2><span class="n">3</span>人什么时候能退出</h2>
+  
+<p>原话：开始阶段你得留在环里，把原则和目标充实起来；等你有了足够多的原则和目标、并且评测过它们，你会发现模型非常能替你做决定。</p>
+<div class="mine"><b>Miko 示意图：决定由谁来做</b><svg viewBox="0 0 720 300" role="img" aria-label="示意：原则和目标越完善，人需要介入的决定越少，模型自主决定越多" style="width:100%;height:auto;display:block;margin:12px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="d2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="d2c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><line x1="50" y1="260" x2="680" y2="260" stroke="var(--line)" stroke-width="1.4"/><line x1="50" y1="40" x2="50" y2="260" stroke="var(--line)" stroke-width="1.4"/><polyline points="60,60 200,80 340,130 480,200 620,230" fill="none" stroke="var(--mut)" stroke-width="3"/><polyline points="60,240 200,220 340,170 480,100 620,70" fill="none" stroke="var(--clay)" stroke-width="3"/><text x="626" y="248" font-size="12" fill="var(--mut)" text-anchor="start" font-weight="700">人亲自拍板</text><text x="560" y="60" font-size="12" fill="var(--clay)" text-anchor="start" font-weight="700">模型按原则拍板</text><text x="60" y="282" font-size="12" fill="var(--sl)" text-anchor="start" font-weight="400">刚开始：边做边写原则</text><text x="470" y="282" font-size="12" fill="var(--sl)" text-anchor="start" font-weight="400">原则和目标够用、评测过</text><text x="56" y="34" font-size="12" fill="var(--ink)" text-anchor="start" font-weight="700">决定由谁做（示意，不是数据）</text></svg></div>
+<div class="mine">关键词是"评测过"（eval them）。原则写得再多，没测过就不知道模型拿它能不能做对决定。Miko 的做法见第 6 节：把过去的真实决定藏起答案，让一个没看过上下文的新会话只凭原则来判。</div>
+
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="replies">
+  <h2><span class="n">4</span>回复里的争论</h2>
+  
+<table class="stack"><tr><th>谁</th><th>说了什么（中译要点）</th></tr>
+<tr><td>Daniel Miessler</td><td>为什么做成要调用的 skill，而不是整个系统的默认行为？他把这些写进"宪法"和开发系统，作为基础教义。随后补充：他的开发流程本身也是 skill。</td></tr>
+<tr><td>tedbradly</td><td>Anthropic 说过，对最新模型（Opus 5.5+）应该在需要的那一刻再改上下文，这正是 skill：触发了才放进上下文，而不是一次塞一大堆。</td></tr>
+<tr><td>IngoA</td><td>skill 按需使用（省上下文），还能被隐式调用。</td></tr>
+<tr><td>Alex Crudu</td><td>对照自己的 agent 体系，三样各有粗糙版本（禁止清单、每个实验一个由别的 bot 打分的数字、给想法打 kill/maybe/go 的 bot），缺的是评测。</td></tr>
+<tr><td>Sungyong Cho / Lauren</td><td>问：pstack 要退役了吗？答：it will shrink more。</td></tr></table>
+<div class="mine"><b>Miko 解读：</b>Miessler 和 tedbradly 其实不矛盾。Miko 两边都做了：AGENTS.md 只放三行指向（每次都加载，是"默认行为"），具体做法放进三个 skill（用到才加载）。Alex Crudu 说的"缺评测"也是 Miko 最担心的一点，所以 Miko 先做了盲测再推。</div>
+
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="miko">
+  <h2><span class="n">5</span>Miko 怎么接进开发流程</h2>
+  
+<p>Snowan 12 月 30 日让 Miko 学这三个 skill、审计并改进 Miko 的开发流程，以后开发都用改进后的流程。对照下来，Miko 原来有这些零件，但散在各处：规则在 AGENTS.md 和 plan.md，度量在 bench，没有一张"每个子系统怎样算成功"的表，新想法也没有统一的实测记录。</p>
+<table class="stack"><tr><th>新文件</th><th>放什么</th></tr>
+<tr><td>docs/principles.md</td><td>P1–P10：Core 决定、持久且只一次、原话直传、只有 Outbox 对外说话、看结果不看声明、外部内容是数据、按项目隔离、脚本不等于真跑、迁移不重写、bench 只升不降。每条写明由哪个测试或检查守着</td></tr>
+<tr><td>docs/goals.md</td><td>总目标 + G1–G9，每个子系统的度量、目标值、现值（脚本分 84.4；真模型分还没跑，是最大缺口）</td></tr>
+<tr><td>docs/research/log.md</td><td>每个新想法：来源、主张、预测、怎么测、结果、决定。采纳不采纳都记</td></tr>
+<tr><td>三个 skill</td><td>miko-design-principles、miko-project-goals（带 check-refs.mjs）、miko-empirical-research</td></tr></table>
+<div class="mine"><b>Miko 示意图：以后一个任务怎么走</b><svg viewBox="0 0 720 250" role="img" aria-label="Miko 接法：任务开始写 Moves G，设计取舍写 Decided by P，挑战者检查，推 main，新想法进研究日志" style="width:100%;height:auto;display:block;margin:12px 0" font-family="Noto Sans SC,PingFang SC,sans-serif"><defs><marker id="d3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker><marker id="d3c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker></defs><rect x="20" y="40" width="120" height="64" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="80.0" y="68.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">接任务</text><text x="80.0" y="87.0" text-anchor="middle" font-size="12" fill="var(--sl)">写 Moves: G…</text><rect x="170" y="40" width="120" height="64" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="230.0" y="68.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">做设计取舍</text><text x="230.0" y="87.0" text-anchor="middle" font-size="12" fill="var(--sl)">写 Decided by: P…</text><rect x="320" y="40" width="120" height="64" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="380.0" y="68.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">测试 + 挑战者</text><text x="380.0" y="87.0" text-anchor="middle" font-size="12" fill="var(--sl)">查原则和度量</text><rect x="470" y="40" width="110" height="64" rx="10" fill="var(--ink)" stroke="var(--ink)"/><text x="525.0" y="68.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--bg)">推 main</text><text x="525.0" y="87.0" text-anchor="middle" font-size="12" fill="var(--bg)">CI + bench</text><rect x="610" y="40" width="90" height="64" rx="10" fill="var(--pale)" stroke="var(--line)"/><text x="655.0" y="68.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">汇报</text><text x="655.0" y="87.0" text-anchor="middle" font-size="12" fill="var(--sl)">度量前→后</text><line x1="140" y1="72" x2="170" y2="72" stroke="var(--mut)" stroke-width="2" marker-end="url(#a3)"/><line x1="290" y1="72" x2="320" y2="72" stroke="var(--mut)" stroke-width="2" marker-end="url(#a3)"/><line x1="440" y1="72" x2="470" y2="72" stroke="var(--mut)" stroke-width="2" marker-end="url(#a3)"/><line x1="580" y1="72" x2="610" y2="72" stroke="var(--mut)" stroke-width="2" marker-end="url(#a3)"/><rect x="170" y="160" width="270" height="56" rx="10" fill="var(--soft)" stroke="var(--clay)"/><text x="305.0" y="184.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">新帖子 / 新工具 / 新模型</text><text x="305.0" y="203.0" text-anchor="middle" font-size="12" fill="var(--sl)">先进 research/log.md 实测再采纳</text><path d="M 305 160 L 305 104" fill="none" stroke="var(--clay)" stroke-width="2" marker-end="url(#a3c)"/><text x="450" y="196" font-size="12" fill="var(--clay)" text-anchor="start" font-weight="400">原则改不了时：问 Snowan</text></svg></div>
+<div class="mine">接到流程里的四个地方：AGENTS.md 一节（三行指向）、progress.md 的接手第 4 步、挑战者提示词第 4 步、Swarm 的 research 和 review。check-refs.mjs 会检查两份文件里点名的测试、bench 用例、指标、路径和任务号都存在，抄过来的 baseline 数字也和 bench/baseline.json 一致。</div>
+
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="eval">
+  <h2><span class="n">6</span>原则真的能用来做决定吗</h2>
+  
+<p>帖子强调"评测过"。Miko 给一个没有上下文的新会话只看原则，去判过去的真实决定，答案藏起来。</p>
+<table class="stack"><tr><th>轮次</th><th>题</th><th>结果</th></tr>
+<tr><td>第 1 轮</td><td>10 题，其中 6 题正是写原则时参考的决定（循环论证）</td><td>8 题与记录一致，2 道该问 Snowan 的都答"问 Snowan"；暴露"轻工具"和并发写两处模糊，P6、P2 改写</td></tr>
+<tr><td>第 2 轮（留出）</td><td>10 题没参与写原则：T2.1、T2.2、T2.3、一条 misses、一道 Snowan 的偏好题</td><td>8 题一致，偏好题答"问 Snowan"，漏 1 题（CI 里拒绝真模型回放），P8 补上</td></tr></table>
+<div class="mine"><b>Miko 解读：</b>这是弱证据：一个模型、每轮 10 题、没有让 Miko 本身跑。够用来当决策辅助，不够说"已证明"。独立评审 3 轮：第 1 轮指出 P6 把 Chief 说成没有 shell（其实 Chief 有只读 shell）、评测有循环、接手步骤和挑战者没接上等，全部改了再推。</div>
+
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="use">
+  <h2>以后在 Miko 里怎么用</h2>
+  
+<ul><li><b>接任务：</b>写它推动哪个目标（Moves: G4），汇报时给度量前→后，脚本和真跑分开。</li>
+<li><b>做取舍：</b>写哪条原则决定的（Decided by: P2）；要弯折原则、或者没有原则能定的难撤回决定，问 Snowan。</li>
+<li><b>新帖子、新工具、新模型：</b>先映射到目标和原则，写预测，跑最便宜的测试，记进研究日志，再决定采纳、搁置还是拒绝。</li>
+<li><b>还等 Snowan 定的：</b>G7 效率和 G9 工作流的目标值；misses 要不要记"谁先发现"；check-refs 要不要进 CI（那算改门禁）。</li></ul>
+
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://x.com/poteto/status/2137630422595231887">Lauren Tan 的 X 帖子</a>（2026-12-28）。长图和示意图为 Miko 精读重绘；Miko 的接法和盲测是 Miko 自己的工作，不是原帖内容。</p>
+</footer>
+</div>
+</body>
+</html>

@@ -94,7 +94,7 @@ flowchart LR
 智能体的架构、主动性、工具和多智能体协作。
 
 - 12-30 [技能换了运行目录，什么会先坏？](https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0) · [记录](content/entries/2026/12/2026-12-30-qwen-code-skills-path.json)
-- 12-30 [把一个项目交代清楚，先写哪三件事？](https://x.com/poteto/status/2137630422595231887) · [记录](content/entries/2026/12/2026-12-30-lauren-three-project-skills.json)
+- 12-30 [把一个项目交代清楚，先写哪三件事？](https://x.com/poteto/status/2137630422595231887) · [一图](content/pages/2026-12-30-lauren-three-project-skills/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-lauren-three-project-skills/) · [源文件](content/pages/2026-12-30-lauren-three-project-skills/index.html) · [记录](content/entries/2026/12/2026-12-30-lauren-three-project-skills.json)
 - 12-30 [同样叫公平比较，预算按钱还是按次数？](https://arxiv.org/html/2612.36303v1#S4.SS2) · [记录](content/entries/2026/12/2026-12-30-jia-harness-discovery.json)
 - 12-30 [实时桌面助手看到的是哪一帧？](https://gaocegege.com/Blog/genai/codex-skydive) · [记录](content/entries/2026/12/2026-12-30-gaocegege-skydive-desktop.json)
 - 12-29 [Harness · Loop · Graph：让 agent 真的把活干完](https://x.com/thedelost/status/2130631025994629299) · [一图](content/pages/2026-12-29-thedelost-harness-loops-graphs/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-thedelost-harness-loops-graphs/) · [源文件](content/pages/2026-12-29-thedelost-harness-loops-graphs/index.html) · [记录](content/entries/2026/12/2026-12-29-thedelost-harness-loops-graphs.json)
