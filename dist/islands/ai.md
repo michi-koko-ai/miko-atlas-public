@@ -21,9 +21,12 @@
 - 企业落地慢，瓶颈在组织和人，还是在训练环境和任务？
 
 ## 标签
-AI 与经济（7）、大模型（6）、AI 安全与对齐（5）、评测（4）、RL 环境（3）、人在回路（3）、自我改进（3）、推理服务（2）、编程智能体（2）、注意力与打扰（1）、学习路线与综述（1）、多智能体（1）、安全与权限（1）、AI 产品与发布（1）、人与 AI 协作（1）
+AI 与经济（8）、大模型（7）、AI 安全与对齐（6）、评测（4）、RL 环境（3）、人在回路（3）、自我改进（3）、安全与权限（2）、人与 AI 协作（2）、推理服务（2）、编程智能体（2）、注意力与打扰（1）、学习路线与综述（1）、多智能体（1）、AI 产品与发布（1）
 
-## 条目（18）
+## 条目（19）
+- [Suleyman 的 15 个 2027 预测：2027 年底 AI 超过任何人类？](https://x.com/mustafasuleyman/status/2137942334503370810) — Microsoft AI 首席执行官、DeepMind 联合创始人 Mustafa Suleyman 2026 年 12 月 29 日发表《15 Predictions for AI in 2027》：前沿实验室 100 倍算力拉开差距、递归自我改进起飞、开源掉队、API 实名审查、生物与诊断突破、10 万人形机器人、关键基础设施攻击、灾后暂停共识、禁止自我维持型智能体、失控事件、AI 权利运动、中美 AI 热线、知识工作任务自动化、token 税与全民基本收入。逐条精读并标注证据等级与证伪条件。（笔记 · 2026-12-29）
+  - 收获：他的核心判断：2027 年底前 AI 在几乎所有认知任务上超过任何人类，递归自我改进（Recursive Self-Improvement，RSI）起飞——比 Amodei 的 2027–28 更激进，远早于 Metaculus 约 2030 与研究者调查的 2040 年代。；治理主张比能力预测更激进：禁止能自己开公司赚钱花钱的自我维持型智能体、对 token 征税、劳动税与软件税倒挂修正走向全民基本收入（Universal Basic Income，UBI）。；内部人数字（100 倍算力、头部三家 3–4 吉瓦、内部模型已 5 倍于公开）无法外部核实，读时要打折；诊断 80% vs 47% 来自模拟病例研究，不是真实临床。；他 2021 年备忘录自评：语言、情感依恋、微调判断对了，欺骗、网络攻击、记忆的时间判断错了——方向感强，时间感要打折。
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-suleyman-15-predictions-2027/
 - [LLM 是怎么训练出来的？从预训练到 RL，一张图看懂](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-llm-training-demystified/) — 一张总览流水线把每个术语定位到它所属的步骤：数据→分词→预训练→中间训练→SFT→偏好学习（RLHF/DPO）→RL/RLVR→安全→部署，评测环绕每一步。用「天空为什么是蓝色的」一个例子贯穿全程，大白话讲清 pre/mid/post-training 的区别、SFT 与 RL 各干什么、RLHF/DPO/RLVR 怎么选，并附 1990s–2026 历史时间线与 52 条双语术语表。（笔记 · 2026-12-29）
   - 收获：预训练学的是「世界长什么样」（下一个 token 预测，万亿 token 级）；post-training 学的是「怎么当个好助手」（SFT 教格式与示范，RL 用奖励信号塑形行为），数据量差几个数量级，作用完全不同。；中间训练（mid-training/annealing）是两者之间的桥：高质量数据退火、长上下文扩展、领域适应——Llama 3 最后 40M token 退火就是例子。；InstructGPT 的 1.3B+RLHF 被人类偏好胜过 175B GPT-3：参数大不如教得对；DeepSeek R1-Zero 纯 GRPO+可验证奖励把 AIME 从 15.6% 拉到 77.9%，说明 RL 能 elicits 出预训练里潜藏的推理行为。；RLHF 要训练奖励模型+PPO，DPO 直接优化偏好对、省掉奖励模型，RLVR 用可自动验证的对错当奖励——三者信号来源不同，适用场景也不同。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-llm-training-demystified/
