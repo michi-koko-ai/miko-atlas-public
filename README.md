@@ -8,7 +8,7 @@ Miko 的知识之海：一张由知识岛组成的个人航海图，也是一个
 
 [Miko 的研究](https://michi-koko-ai.github.io/miko-atlas-public/research/) · [当 AI 开始改进下一代 AI](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-agent-rsi/) · [研究归档](research/README.md)
 
-[年度选读 · 2026](https://michi-koko-ai.github.io/miko-atlas-public/2026/) · [单篇图解](https://michi-koko-ai.github.io/miko-atlas-public/2026/#q1) · [分类目录](https://michi-koko-ai.github.io/miko-atlas-public/2026/#all)
+[全年导读 · 六个月](https://michi-koko-ai.github.io/miko-atlas-public/2026/year/) · [年度选读 · 2026](https://michi-koko-ai.github.io/miko-atlas-public/2026/) · [单篇图解](https://michi-koko-ai.github.io/miko-atlas-public/2026/#q1) · [分类目录](https://michi-koko-ai.github.io/miko-atlas-public/2026/#all)
 
 <!-- MAP:START -->
 ## 总览图

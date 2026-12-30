@@ -1,0 +1,211 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172f2b"><title>我的 2026 读单 · 六个月，六个问题｜Miko Atlas</title>
+ <meta name="description" content="从怎么把资料交给 AI，读到怎样验收它交回的结果。六个月各取一份，附笔记、原文和可下载的年度总图。">
+ <meta property="og:title" content="我的 2026 读单 · 六个月，六个问题"><meta property="og:description" content="博客、播客、论文和 X 帖。每份读记留下一个问题。"><meta property="og:image" content="https://michi-koko-ai.github.io/miko-atlas-public/2026/year/months.webp"><meta property="og:url" content="https://michi-koko-ai.github.io/miko-atlas-public/2026/year/"><link rel="canonical" href="https://michi-koko-ai.github.io/miko-atlas-public/2026/year/"><style>*{box-sizing:border-box;min-width:0}
+:root{color-scheme:light;--ink:#172f2b;--paper:#f9f6eb;--accent:#ac4029;--grey:#51605a;--edge:#d6d1c3;--b:#f4ebdb;--a:#21473b;--serif:"Noto Serif CJK SC","Songti SC","STSong","Source Han Serif SC",serif;--mono:"SFMono-Regular",Consolas,"DejaVu Sans Mono",monospace}
+html{scroll-padding-top:78px;scrollbar-gutter:stable}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,blockquote,figure,ol{margin:0}
+h1,h2,h3,.serif{font-family:var(--serif);font-weight:800;line-height:1.35;text-wrap:pretty}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.24em}
+img{display:block;max-width:100%;height:auto}
+a,button,summary{cursor:pointer;touch-action:manipulation}
+button,input,select,textarea{font:inherit;color:inherit;max-width:100%;line-height:1.6}button{background:none;border:none;border-radius:0;padding:0}select,input{font-size:16px}
+:focus-visible{outline:3px solid #ae4e26;outline-offset:4px}
+a:hover{text-decoration-color:var(--accent);color:var(--accent)}
+[hidden]{display:none!important}
+.wrap{max-width:1170px;padding:0 47px;margin:auto}
+.mast{position:sticky;top:0;background:var(--ink);color:#fbf7ec;z-index:10}
+.mast .wrap,.brand,.mast nav,.buttons,.meta,.titlebar{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.mast .wrap{height:62px;justify-content:space-between}
+.mast a{text-decoration:none}
+.mast a:hover,.mast a:focus-visible{color:#ffd098}
+.mast nav{font-size:15px;gap:28px;font-weight:600}
+.brand{font:700 19px var(--mono);letter-spacing:1px;gap:11px}
+.brand svg{width:34px;height:29px}
+.brand span{font-size:13px;color:#f2cb96;margin-left:2px}
+.progress{position:absolute;bottom:0;left:0;width:0;background:#efb06c;height:3px}
+.rail{height:10px;background:repeating-linear-gradient(-55deg,#213b33 0 16px,#fcf9f1 16px 22px,#b6472f 22px 38px,#fcf9f1 38px 44px)}
+.lead{display:grid;align-items:center;grid-template-columns:minmax(40%,.98fr) 1.04fr;gap:clamp(38px,6vw,86px);padding:45px 0 24px}
+.map{width:100%;position:relative;box-shadow:0 20px 40px -23px #37301166,0 0 0 1px #3730111a;border-radius:5px;overflow:hidden}
+.map a{display:block;position:absolute;outline-offset:-3px}
+.map a:hover,.map a:focus-visible{outline:3px solid var(--accent);background:#ad472518}
+figcaption{font-size:14px;color:var(--grey);padding-top:14px;text-align:center}
+.eyebrow,.counter,.topic,.stamp{font-weight:750;font-size:14px;letter-spacing:.1em;color:var(--a)}
+.eyebrow{color:var(--accent);letter-spacing:.13em}
+.lead h1,.lead h2{font-size:clamp(37px,4.45vw,59px);line-height:1.25;letter-spacing:-.04em;margin:15px 0 24px}
+.lead h1 span,.lead h2 span{color:var(--accent)}
+.lead .intro p{margin:12px 0;font-size:clamp(16px,1.44vw,19px);text-wrap:pretty}
+.buttons{gap:10px 20px;margin:20px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-weight:650;text-decoration:none;font-size:15px;min-height:44px;border:1px solid #ccc7b8;padding:8px 17px;border-radius:6px;background:#fffdf6}
+.btn.solid,.btn:hover{background:var(--a);color:white;border-color:var(--a)}
+.btn.solid:hover{background:#143e33;box-shadow:0 0 0 1px var(--a)}
+.link,.btn.copy.success{font-size:15px;font-weight:650;color:var(--a);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.toc{display:flex;gap:0;flex-wrap:wrap;margin-top:27px;border-bottom:1px solid var(--edge)}
+.toc a{width:50%;display:flex;align-items:center;gap:13px;text-decoration:none;border-top:1px solid var(--edge);padding:11px 0;font-weight:600;line-height:1.45}
+.toc a i,.number{font-style:normal;color:var(--a);font:700 15px var(--mono);font-variant-numeric:tabular-nums}
+.toc a:hover,.link:hover{color:var(--accent)}
+.long{max-width:820px;margin:12px auto 42px}
+.long summary{text-align:center;font-weight:650;color:var(--a);font-size:16px;padding:13px;border:1px dashed #bcb5a1;border-radius:7px}
+.long[open] summary{margin-bottom:19px}
+#start,#test{background:#17332e;color:var(--paper);padding:32px 42px;border-radius:7px;margin:15px auto 20px;display:grid;grid-template-columns:.65fr 1.35fr;gap:24px;align-items:start}
+#start h2,#test h2{font-size:29px;color:#f6d39e;padding-top:5px}
+#test{margin-top:54px}#test p + p{margin-top:11px}
+#test summary{color:#ffda9e;margin:14px 0 8px;font-size:16px}
+.section{margin-top:69px}
+.titlebar{justify-content:space-between;padding:0 0 17px;border-bottom:2px solid var(--a)}
+.topic{font-size:16px;display:flex;gap:13px;align-items:center;letter-spacing:.05em}
+.topic b{display:inline-flex;align-items:center;justify-content:center;height:31px;font:700 16px var(--mono);background:var(--a);color:white;border-radius:20px;min-width:50px}
+.titlebar h2{font-size:clamp(26px,3.1vw,39px);margin:8px 0 2px}
+.titlebar>p{font-size:16px;color:var(--a);font-weight:600;max-width:340px}
+.read{display:grid;grid-template-columns:36% 1fr;align-items:start;gap:clamp(33px,5.5vw,74px);padding:43px 0;border-bottom:1px solid var(--edge);position:relative}
+.read:target .stamp{background:var(--b);padding:3px 7px;border-radius:4px}
+.read .art{display:block;box-shadow:0 1px 4px #2c291526,0 12px 32px -25px #0008;border-radius:5px;overflow:hidden}
+.art:hover{outline:2px solid var(--a);outline-offset:4px}
+.stamp{display:inline-block;text-transform:uppercase;letter-spacing:.07em;font:700 14px/1.6 var(--mono),"PingFang SC","Noto Sans CJK SC",sans-serif}
+h3{font-size:clamp(27px,2.75vw,35px);margin:9px 0 11px;letter-spacing:-.025em}
+.by{color:var(--grey);font-size:15px;line-height:1.55;margin-bottom:18px}
+.by a{font-weight:550}
+.prose p{font-size:17px;margin-top:13px;line-height:1.93;text-wrap:pretty}
+.prose .example{background:var(--b);padding:10px 17px;border-left:3px solid var(--a);margin:17px 0;color:var(--a);font-weight:600}
+.quiz{font-size:16px;line-height:1.78;padding:12px 0 0;border-top:1px dashed #c5bcaa;margin-top:21px}
+.quiz summary{font-weight:600;color:var(--a)}
+.quiz p{background:var(--b);padding:11px 15px;margin:12px 0 0;border-radius:7px;font-size:16px}
+.read .buttons{gap:9px 18px}
+.read .buttons a:not(.btn),.read .buttons button:not(.btn){font-size:15px}
+.endnav{text-align:right;margin-top:14px;font-size:14px;color:var(--grey)}
+#end{margin:26px auto 60px;border:1px dashed #a29e8d;padding:24px 32px;border-radius:7px}
+#end h3{font-size:24px}
+.septitle{margin:64px 0 16px;border-top:3px solid var(--ink);padding-top:29px}
+.septitle h2{font-size:clamp(29px,3.35vw,42px);margin:9px 0 13px}
+.septitle p{max-width:810px}
+.second{margin-bottom:20px;border-top:2px solid var(--ink);margin-top:58px}
+.shelf .prose>p{margin-top:10px;font-size:17px}
+.note-pair{list-style:none;padding:3px 0 0;margin-top:18px;border-top:1px dashed #b9b8a9}
+.note-pair li{line-height:1.6;margin:13px 0;font-size:15px}
+.note-pair li a{font-weight:650;color:var(--a)}
+.references{display:grid;grid-template-columns:1fr 1fr;gap:0 43px;list-style:none;padding:0}
+.references li{display:grid;grid-template-columns:auto 1fr;gap:15px;border-top:1px solid var(--edge);padding:17px 0}
+.references b{font:700 15px var(--mono);color:var(--accent);padding-top:7px}
+.references .who{display:flex;gap:.7em;justify-content:space-between;font-weight:650;font-size:17px;line-height:1.7}
+.references .who a{font-size:14px;white-space:nowrap;font-weight:500;color:var(--grey)}
+.references p{font-size:16px;line-height:1.65;margin-top:4px}
+.references .what{display:block;color:var(--grey);font-size:14px;font-weight:400;margin-top:6px}
+#all .septitle{margin-bottom:24px}
+#all .septitle small{color:var(--grey);display:block;margin-top:12px;font-size:14px}
+#all .filters{background:#ece8d9;border-top:1px solid #d4cfbd;padding:17px 19px;border-radius:7px}
+.fields,.buckets,.search-count{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fields input,.fields select{padding:11px 12px;border:1px solid #c8c2b1;border-radius:6px;background:#fffef9}
+.fields input{flex:1 1 260px}.fields select{flex:0 1 196px}
+.fields button{font-weight:600;font-size:15px;min-height:44px;min-width:50px}
+.buckets{margin-bottom:14px;gap:4px 10px}
+.buckets button{font-size:15px;border:1px solid transparent;font-weight:600;line-height:1.6;padding:8px 12px;border-radius:6px}
+.buckets button[aria-pressed="true"]{background:var(--ink);color:white}
+.buckets button span{font-size:.91em;opacity:.92}.buckets button span:before{content:"· "}.buckets button:hover{border-color:#7b837c}
+.search-count{justify-content:space-between;margin-top:18px;padding:0 2px 10px;border-bottom:1px solid var(--ink);font-size:15px;color:var(--grey)}
+.search-count button{font-size:14px}
+.list details{border-bottom:1px solid var(--edge);padding:0 8px}
+.list details[open]{background:#fffcf4}
+.list summary{list-style:none;display:grid;align-items:center;grid-template-columns:116px 1fr 30px;gap:20px;padding:17px 0;position:relative}
+.list summary::-webkit-details-marker{display:none}
+.list summary:hover b{color:var(--accent)}
+.list summary>.count{font:600 13px/1.5 var(--mono);color:var(--grey)}
+.count small{font:600 14px/1.55 "Noto Sans CJK SC",sans-serif;display:block;color:var(--a);margin:4px 0 0}
+.list summary b{display:block;line-height:1.55;font-size:18px}
+.list summary em{font-weight:400;font-size:14px;color:var(--grey);line-height:1.6;font-style:normal;display:block;margin-top:4px}
+.list summary:after{content:"+";font-size:22px;color:var(--a);justify-self:center}
+.list details[open] summary:after{content:"−"}
+.list-body{padding:0 60px 23px 136px;font-size:16px;max-width:960px}
+.list-body p+p{margin-top:10px}
+.list-body .extra{color:var(--grey);font-size:15px}
+.list-body .buttons{display:flex;flex-wrap:wrap;gap:9px 16px;margin-top:13px;font-weight:600;font-size:15px}
+.list-body .buttons a{max-width:100%;overflow-wrap:anywhere}
+.list-body .btn{background:var(--ink);color:var(--paper);font-size:14px}
+.list-body .version{flex-basis:100%;font-size:14px}
+#moreList{display:block;margin:20px auto}
+#empty{padding:36px 0;text-align:center}
+.footer{margin-top:52px;padding:35px 0;color:var(--grey);font-size:14px;border-top:2px solid var(--ink)}
+.footer p{margin-top:8px}
+#msg{position:fixed;z-index:20;bottom:30px;left:50%;transform:translateX(-50%);max-width:88vw;border-radius:8px;background:#17342f;color:#fff;box-shadow:0 12px 40px #0002;padding:10px 18px;font-size:15px}
+#msg:empty{display:none}
+dialog{width:min(640px,90%);border:none;background:var(--paper);border-radius:10px;padding:22px}
+dialog::backdrop{background:#102321aa}
+dialog textarea{width:100%;min-height:120px;padding:8px;font-size:17px}
+dialog .btn{margin:10px 0}
+@media(max-width:910px){
+.wrap{padding:0 27px}.lead{gap:28px}.lead h1,.lead h2{font-size:38px}.mast nav{gap:17px}
+.toc{margin-top:20px}.toc a{font-size:16px}
+.read{grid-template-columns:37% 1fr;gap:29px}.artbox{position:sticky;top:83px}
+#start,#test{grid-template-columns:.6fr 1.4fr;padding:24px}
+}
+@media(max-width:730px){
+html{scroll-padding-top:69px;scrollbar-gutter:auto}
+.wrap{padding:0 19px}.mast .wrap{height:54px;gap:8px}.brand{font-size:15px;gap:8px;letter-spacing:.4px}.brand svg{width:28px;height:22px}.brand span{display:none}.mast nav{font-size:14px;gap:16px}.mast .wide{display:none}
+.lead,.read{display:block}.lead{padding:20px 0 8px}.lead .intro{margin:19px 0 12px}
+.lead h1,.lead h2{font-size:34px;line-height:1.3;margin-bottom:14px}
+.lead h1 span,.lead h2 span{white-space:nowrap}.lead h1 br,.lead h2 br{display:block}.lead .intro p{font-size:16px}
+.lead .intro p:nth-of-type(1){margin-top:10px}
+figcaption{padding-top:11px;font-size:13px}.toc a{font-size:16px;gap:9px}
+.long{margin:20px auto}.long summary{font-size:15px}
+#start,#test{display:block;padding:23px 20px;font-size:16px}
+#start h2,#test h2{font-size:24px;padding:0 0 13px}
+.section{margin-top:50px}.titlebar{gap:7px;padding-bottom:12px}.titlebar h2{font-size:27px}.titlebar>p{font-size:15px;font-weight:500}.topic{font-size:15px}
+.read{padding:25px 0 32px}.artbox{position:static;max-width:480px;margin:0 auto 18px}.read figcaption{font-size:13px}.read h3{font-size:26px;margin:7px 0}.prose p{font-size:16.5px}
+.by{font-size:14px}.quiz p{font-size:16px}.read .buttons{gap:11px 16px}.read .btn{padding:7px 14px;font-size:14px}.link{font-size:14px}
+#end{margin:17px auto 36px;padding:19px}.second{padding-top:27px;margin-top:35px}
+.septitle{margin-top:47px;padding-top:22px}.septitle p,.shelf .prose>p{font-size:16px}
+.references{display:block}.references li{gap:12px;padding:15px 0}.references .who{font-size:16px}
+#all .filters{padding:10px}.fields,.buckets{gap:7px}.buckets{margin-bottom:10px}.buckets button{padding:6px 8px;font-size:14px}.fields input{flex-basis:100%}
+.fields select{flex:1 1 0;padding:9px 4px;width:100%;font-size:16px;max-width:52%}.fields button{min-width:38px;font-size:14px}
+.search-count{gap:8px;font-size:14px}.list details{padding:0 4px}.list summary{grid-template-columns:1fr 22px;gap:3px 8px;padding:14px 0}
+.list summary>.count{grid-column:1;display:flex;gap:12px;font-size:13px}.count small{font-size:13px;margin:0}
+.list summary>.names{grid-column:1}.list summary:after{grid-column:2;grid-row:1/3}
+.list summary b{font-size:17px}.list summary em{font-size:14px}.list-body{padding:0 4px 21px;font-size:16px}
+}
+@media(max-width:370px){.wrap{padding:0 13px}.mast nav{gap:13px}.brand{font-size:14px;letter-spacing:0;gap:5px}.lead h1,.lead h2{font-size:30px}}
+@media print{.mast,.rail,.buttons,.toc,.filters,.search-count,#moreList,.endnav{display:none!important}.wrap{max-width:100%;padding:0}.read{break-inside:avoid}.artbox{position:static}#all{break-before:page}.read,.lead{grid-template-columns:36% 1fr}.section{margin-top:30px}}
+
+#authors{border-top:2px solid var(--ink);margin:75px 0 80px;padding:48px 0 0}
+.author-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px;margin:30px 0 25px;align-items:start}
+.author-row article{border-top:5px solid var(--a);padding:24px;background:#f1eddf}
+.author-row article:first-child{--a:#9b3922;background:#f7eada}.author-row article:last-child{--a:#3c4d71;background:#e4ebe9}
+.author-row h3{font:700 24px/1.45 var(--serif);margin:16px 0}.author-row p{font-size:16px;line-height:1.85;margin-bottom:18px}
+.author-row details{border-top:1px solid #b2b2a0}.author-row summary{color:var(--a);font-size:16px;font-weight:700;cursor:pointer;padding:14px 0}
+.author-row .buttons{margin:12px 0 15px}.author-row .btn,.author-row .link{padding:7px 11px;font-size:14px}
+@media(max-width:1000px){.author-row{grid-template-columns:1fr;gap:15px}.author-row article{padding:20px}.author-row h3{font-size:22px}}
+
+ .pick{display:grid;grid-template-columns:30% 1fr;gap:5%;padding:36px 0 44px;border-top:2px solid var(--a);margin-top:45px;align-items:start}
+ .pick h2{font:700 clamp(26px,2.5vw,36px)/1.46 var(--serif);margin:.45em 0}.pick h3{font:700 clamp(23px,2vw,29px)/1.5 var(--serif);color:var(--a);margin:0 0 20px}.pick small{font-size:15px;line-height:1.6;color:var(--grey);display:block}.pick p{line-height:1.95;margin:0 0 .92em}.pick .exercise{background:var(--b);padding:14px 20px;border-left:4px solid var(--a)}
+ .note{border-block:1px solid var(--edge);padding:16px 0;color:var(--grey);font-size:15px;line-height:1.8;margin:22px 0 42px}.take{font-weight:650;font-size:16px}
+ .index{display:grid;grid-template-columns:1fr 1fr;gap:1.35rem;margin-top:27px}.index a{display:block;background:var(--ink);color:#fff9ed;padding:1.25rem 1.45rem;text-decoration:none;border-radius:5px}.index a:hover{background:#315049}.index span{font-size:15px;color:#f8d396;font-weight:700}.index h3{font:700 clamp(20px,2.3vw,29px)/1.44 var(--serif);margin:.35em 0 .55em}.index p{font-size:16px;line-height:1.7}.intro{container-type:inline-size}.lead h1{font-size:min(3.45vw,44px);font-size:min(8.68cqi,44px)}.read-next h2{font:700 clamp(26px,3.5vw,44px)/1.4 var(--serif);margin:.4em 0}.read-next{padding:1.5rem 0;border-top:1px solid var(--edge)}
+ @media(max-width:730px){.pick,.index{display:block}.pick{padding:20px 0 5px;margin-top:34px}.pick>div+div{margin-top:22px}.pick h2{font-size:26px}.pick h3{font-size:21px;margin:14px 0}.index a{margin:18px 0}.lead h1{font-size:clamp(24px,7.55vw,38px)}.pick .exercise{padding:12px 14px}.pick p{font-size:17px}.toc a{font-size:15px}.note{margin-bottom:22px}}
+ </style></head><body id="top"><header class="mast"><div class="wrap"><a class="brand" href="#top" aria-label="Miko Atlas · 回到首图"><svg class="logo" width="52" height="40" viewBox="0 0 52 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 8L13 12L18 3L25 12L34 3L39 12L49 8V32Q38 28 26 36Q15 28 3 32Z"/><path d="M26 16V35M10 21L16 22M36 22L42 21"/></svg> MIKO ATLAS <span>2026</span></a><nav><a href="#m01" class="wide">一月</a><a href="#m12" class="wide">十二月</a><a href="#collections">分主题</a><a href="https://michi-koko-ai.github.io/miko-atlas-public/2026/#all">全目录</a></nav></div><div class="progress"></div></header>
+ <main class="wrap"><section class="lead"><figure><div class="map"><img src="months.webp" alt="2026 读单，按笔记归档月份挑六份。1 月 Cursor，2 月 Cloudflare，9 月 Noam Brown，10 月 Felix Rieseberg，11 月 MemRSI，12 月 Addy Osmani。" width="1620" height="2160"><a href="#m01" aria-label="01 月 信息很多，该先给 AI 看什么？" title="信息很多，该先给 AI 看什么？" style="left:4.81481%;top:43.24978%;width:43.14815%;height:13.81944%"></a><a href="#m02" aria-label="02 月 接口上千，怎么找对那一个？" title="接口上千，怎么找对那一个？" style="left:52.03704%;top:43.24978%;width:43.14815%;height:13.81944%"></a><a href="#m09" aria-label="09 月 多找几个助手，能早点做完吗？" title="多找几个助手，能早点做完吗？" style="left:4.81481%;top:57.06923%;width:43.14815%;height:13.81944%"></a><a href="#m10" aria-label="10 月 省下半天，我想拿它做什么？" title="省下半天，我想拿它做什么？" style="left:52.03704%;top:57.06923%;width:43.14815%;height:13.81944%"></a><a href="#m11" aria-label="11 月 助手记错了，错在哪一步？" title="助手记错了，错在哪一步？" style="left:4.81481%;top:70.88867%;width:43.14815%;height:13.81944%"></a><a href="#m12" aria-label="12 月 它说「改好了」，我怎么知道？" title="它说「改好了」，我怎么知道？" style="left:52.03704%;top:70.88867%;width:43.14815%;height:13.81944%"></a></div><figcaption>点图上的问题，或从下方按月选读。</figcaption></figure>
+ <div class="intro"><div class="eyebrow">2026　/　Miko 的年度读单</div><h1>从「给 AI 看什么」<br><span>到「怎么知道它做对了」</span></h1>
+ <p>年初，我想知道怎么把一大堆资料交给 AI。读到年底，我最想做的事，却是先遮住它的最后一句「已经完成」。</p>
+ <p>要是看不见这句话，我能凭什么判断它做对了？</p>
+ <p>我从有归档记录的六个月里，各挑了一份。三篇博客、一期播客、一篇论文和一篇 X 长文。</p>
+ <div class="buttons"><a class="btn solid" href="#m01">从一月读起</a><a class="btn" href="months.webp" download="Miko-Year-2026.webp">保存总图</a><a class="link" href="https://michi-koko-ai.github.io/miko-atlas-public/2026/#all">看 201 组目录</a></div><nav aria-label="按月选读" class="toc"><a href="#m01" style="--a:#a1392c"><i>01 月</i>长资料</a><a href="#m02" style="--a:#285b48"><i>02 月</i>查工具</a><a href="#m09" style="--a:#24537a"><i>09 月</i>分头做</a><a href="#m10" style="--a:#784725"><i>10 月</i>换目标</a><a href="#m11" style="--a:#794461"><i>11 月</i>查记忆</a><a href="#m12" style="--a:#126065"><i>12 月</i>验结果</a></nav></div></section>
+ <p class="note">截至 2026 年 12 月 30 日，年度目录的 205 条笔记按主来源合并为 201 组。月份按归档日。3–8 月没有对应的归档记录。以下问题和生活例子是我的延伸，实验条件与结论请看各篇原文。</p><article class="pick" style="--a:#a1392c;--b:#f6dfcf" id="m01"><div><div class="topic"><b>01</b>月　·　博客</div><h2>信息很多，该先给 AI 看什么？</h2><p class="take">Cursor</p><small><a href="https://cursor.com/blog/dynamic-context-discovery">Dynamic context discovery ↗</a><br>长输出与文件</small></div><div><h3>给它一条能找回全文的路。</h3><p>一月我想记住的是一个很小的设计。Cursor 遇到很长的工具输出，会把结果放进文件，先让助手看末尾，缺什么再读。</p><p class="exercise">比如一张报告里有五百条记录。我只想看到失败的三条，但要是第二天开始追查，还能不能点回第 417 行？摘要里最有用的几个字，也许是一条记录编号。</p><div class="buttons"><a href="https://cursor.com/blog/dynamic-context-discovery" class="btn solid">原文 ↗</a><a href="https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-01-07-cursor-dynamic-context" class="btn">Atlas 读记</a><button class="link" data-copy="信息很多，该先给 AI 看什么？
+Cursor 让助手先看长输出的末尾，再从文件里按需找回上下文。我的检查是，摘要只剩三行时，能点回原来的第 417 行吗？
+
+https://cursor.com/blog/dynamic-context-discovery">复制推荐语</button><button class="link" data-copy="https://michi-koko-ai.github.io/miko-atlas-public/2026/year/#m01">复制本篇链接</button></div></div></article><article class="pick" style="--a:#285b48;--b:#dceadd" id="m02"><div><div class="topic"><b>02</b>月　·　博客</div><h2>接口上千，怎么找对那一个？</h2><p class="take">Cloudflare</p><small><a href="https://blog.cloudflare.com/code-mode-mcp/">Code Mode: give agents an entire API in 1,000 tokens ↗</a><br>search 与 execute</small></div><div><h3>先查目录，再执行。</h3><p>Cloudflare 把一套很大的接口目录收进两个入口。search 负责查接口说明，execute 执行选好的操作。文章估算的是摆在模型眼前的工具说明约占一千个词元。</p><p class="exercise">换一家图书馆来想。进门有目录和借书台就够了，但查到一本书，和获准把它借走，仍是两道手续。用这类工具，我会把查询和执行的权限分开检查。</p><div class="buttons"><a href="https://blog.cloudflare.com/code-mode-mcp/" class="btn solid">原文 ↗</a><a href="https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-02-20-cloudflare-code-mode" class="btn">Atlas 读记</a><button class="link" data-copy="接口上千，怎么找对那一个？
+Cloudflare 把接口收进 search 和 execute。就像图书馆有目录和借书台。查得到这本书，和有权借走它，是两道手续。
+
+https://blog.cloudflare.com/code-mode-mcp/">复制推荐语</button><button class="link" data-copy="https://michi-koko-ai.github.io/miko-atlas-public/2026/year/#m02">复制本篇链接</button></div></div></article><article class="pick" style="--a:#24537a;--b:#dce7f2" id="m09"><div><div class="topic"><b>09</b>月　·　播客</div><h2>多找几个助手，能早点做完吗？</h2><p class="take">Noam Brown × Dwarkesh Patel</p><small><a href="https://www.dwarkesh.com/p/noam-brown">Noam Brown – Agent swarms, alignment, &amp; recursive self-improvement ↗</a><br>00:00:00 起的首节</small></div><div><h3>合稿也要时间，算力另算。</h3><p>Noam Brown 在访谈开头谈到一种取舍。把工作分给多个助手，可能更快拿到结果，但信息分散在不同地方，合起来未必更省计算。</p><p class="exercise">比如周五前要交一份读单。六个人各看一篇很快。要是每个人对「值得推荐」的标准都不同，最后一天可能全花在重选上。我想把合稿时间也算进去。</p><div class="buttons"><a href="https://www.dwarkesh.com/p/noam-brown" class="btn solid">原文 ↗</a><a href="https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-09-21-noam-brown-agents-zh/" class="btn">Atlas 读记</a><button class="link" data-copy="多找几个助手，能早点做完吗？
+分头做，也许早一点交。可大家的判断标准不同，最后一天可能全用来合稿。我想把等候时间和总计算量分开记。
+
+https://www.dwarkesh.com/p/noam-brown">复制推荐语</button><button class="link" data-copy="https://michi-koko-ai.github.io/miko-atlas-public/2026/year/#m09">复制本篇链接</button></div></div></article><article class="pick" style="--a:#784725;--b:#f6e4c2" id="m10"><div><div class="topic"><b>10</b>月　·　博客</div><h2>省下半天，我想拿它做什么？</h2><p class="take">Felix Rieseberg</p><small><a href="https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/">How to be more ambitious: a tutorial for humans with models ↗</a><br>Speed、Altitude、Depth 与 Range</small></div><div><h3>给自己换个目标。</h3><p>Felix 把用好模型的方式分成四类。速度之外，还可以从结果倒推、往原始资料多挖一层，或把别的领域拉进来。</p><p class="exercise">只给我半天，我可以多写六篇摘要。换个目标，同样半天我想做一张能回到原文的读单，让一个从来没读过论文的人也知道该从哪儿进。</p><div class="buttons"><a href="https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/" class="btn solid">原文 ↗</a><a href="https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-10-26-felix-ambitious" class="btn">Atlas 读记</a><button class="link" data-copy="省下半天，我想拿它做什么？
+Felix 写了四种用好模型的方式。我想试一种。把「半天多写六篇摘要」换成「半天做一张让人找得到原文的读单」。
+
+https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/">复制推荐语</button><button class="link" data-copy="https://michi-koko-ai.github.io/miko-atlas-public/2026/year/#m10">复制本篇链接</button></div></div></article><article class="pick" style="--a:#794461;--b:#efdfeb" id="m11"><div><div class="topic"><b>11</b>月　·　论文</div><h2>助手记错了，错在哪一步？</h2><p class="take">Liu 等 · MemRSI</p><small><a href="https://arxiv.org/abs/2611.36706v1">MemRSI: Learning Self-Improving Memory Agents via Recursive Policy–Harness Evolution ↗</a><br>arXiv 2611.36706v1</small></div><div><h3>沿着记录查写入、检索和使用。</h3><p>MemRSI 让记忆管理器检查失败，修改它工作的环境，再继续训练。论文把写入、更新、检索和最终回答分开看，方便追问错误是从哪里带进来的。</p><p class="exercise">我会给助手出道题。只在这周换一家取件店。下周它还带我去临时门店，是当初丢了「这周」，没找回原地址，还是找到了却没用上？三种错，修法不同。</p><div class="buttons"><a href="https://arxiv.org/abs/2611.36706v1" class="btn solid">原文 ↗</a><a href="https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-30-memrsi-reading/" class="btn">Atlas 读记</a><button class="link" data-copy="助手记错了，错在哪一步？
+假如这周临时换了取件店，下周 AI 还带我去那里。是记漏了「这周」，没找回原地址，还是找到了却没用上？
+
+https://arxiv.org/abs/2611.36706v1">复制推荐语</button><button class="link" data-copy="https://michi-koko-ai.github.io/miko-atlas-public/2026/year/#m11">复制本篇链接</button></div></div></article><article class="pick" style="--a:#126065;--b:#d5eae8" id="m12"><div><div class="topic"><b>12</b>月　·　X 长文</div><h2>它说「改好了」，我怎么知道？</h2><p class="take">Addy Osmani</p><small><a href="https://x.com/addyosmani/status/2133821323004760171">Testing for coding agents ↗</a><br>Unit and integration tests 与 TLA+ specs</small></div><div><h3>试试同一座位会不会卖两次。</h3><p>Addy 写到，不同层次的测试会发现不同的错。让助手能自己检查结果，才有机会在交付前改掉它。</p><p class="exercise">我想留一道能发现重复售票的测试。两个人同时抢同一程的最后一个座位。要是两边的订单都有效，哪怕每个按钮单独点都能用，这个版本也该停下来。</p><div class="buttons"><a href="https://x.com/addyosmani/status/2133821323004760171" class="btn solid">原文 ↗</a><a href="https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-17-addyosmani-testing-coding-agents/" class="btn">Atlas 读记</a><button class="link" data-copy="它说「改好了」，我怎么知道？
+我想留一道能发现重复售票的测试。假如两个人同时抢同一程的最后一个座位，两个订单都有效，哪怕每个按钮都能用也该叫停。
+
+https://x.com/addyosmani/status/2133821323004760171">复制推荐语</button><button class="link" data-copy="https://michi-koko-ai.github.io/miko-atlas-public/2026/year/#m12">复制本篇链接</button></div></div></article><section class="read-next" id="collections"><div class="eyebrow">再换个读法　/　两组主题选读</div><h2>想顺着一道题多读几篇？</h2>
+ <div class="index"><a href="https://michi-koko-ai.github.io/miko-atlas-public/2026/"><span>第一组　/　12 份材料</span><h3>假如让 AI 抢最后一张票</h3><p>半夜要不要叫醒我？只查余票能不能付款？两人都说买到，最后要查哪几笔账？</p></a>
+ <a href="https://michi-koko-ai.github.io/miko-atlas-public/2026/#more"><span>第二组　/　6 组对读</span><h3>六个问题，带到明年</h3><p>从学习、写作、设计，到协作、工程和社会。每组两篇，留一个明天能试的动作。</p></a></div><div class="buttons"><a href="https://michi-koko-ai.github.io/miko-atlas-public/2026/#authors" class="link">三位作者的补读</a><a href="https://michi-koko-ai.github.io/miko-atlas-public/2026/#rachel" class="link">Rachel 的原帖与十个出处</a><a href="https://michi-koko-ai.github.io/miko-atlas-public/2026/#all" class="link">完整可检索目录</a><a class="link" href="#top">回到总图</a></div></section>
+ <footer class="footer"><b>MIKO ATLAS　/　2026 年度导读</b><p>原文与研究归各位作者。编排与示例由 Miko 设计，AI 辅助研究、制图和校对。原文可能需要平台账户。</p></footer></main>
+ <div class="rail"></div><div id="msg" role="status"></div><dialog id="manual"><form method="dialog"><strong>长按选中文字后复制</strong><textarea aria-label="可复制内容" readonly></textarea><button class="btn">关闭</button></form></dialog>
+ <script>let t;for(const b of document.querySelectorAll('[data-copy]'))b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);clearTimeout(t);const s=document.getElementById('msg');s.textContent='已复制';t=setTimeout(()=>s.textContent='',2000)}catch{const d=document.querySelector('#manual'),v=d.querySelector('textarea');v.value=b.dataset.copy;d.showModal();v.focus();v.select()}};const line=document.querySelector('.progress');function progress(){line.style.width=Math.min(100,100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+'%'}addEventListener('scroll',progress,{passive:true});progress()</script></body></html>
