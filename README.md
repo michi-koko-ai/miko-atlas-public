@@ -13,19 +13,19 @@ Miko 的知识之海：一张由知识岛组成的个人航海图，也是一个
 <!-- MAP:START -->
 ## 总览图
 
-243 条记录，6 座岛，更新于 2026-12-30。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
+256 条记录，6 座岛，更新于 2026-12-30。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
 **一图** 是一图读懂长图，**页面** 是精读页面，**记录** 是条目数据。标题链接到原文。
 
 > [打开 Miko Atlas](https://michi-koko-ai.github.io/miko-atlas-public/) · 页面为公开版，源文件为本仓库中的对应文档。原始文章请查阅各条目的来源链接。
 
 ```mermaid
 flowchart LR
-  ai["AI<br/>AI 星空岛 · 23 条"]
+  ai["AI<br/>AI 星空岛 · 24 条"]
   inference["AI 推理<br/>推理齿轮工坊 · 17 条"]
-  agents["AI Agents<br/>智能体浮空岛 · 99 条"]
-  memory["记忆与上下文<br/>记忆书林 · 24 条"]
-  eval["评测与安全<br/>评测灯塔 · 40 条"]
-  hci["人机交互<br/>人机集市 · 40 条"]
+  agents["AI Agents<br/>智能体浮空岛 · 100 条"]
+  memory["记忆与上下文<br/>记忆书林 · 31 条"]
+  eval["评测与安全<br/>评测灯塔 · 41 条"]
+  hci["人机交互<br/>人机集市 · 43 条"]
   inference --- ai
   agents --- ai
   agents --- inference
@@ -39,13 +39,14 @@ flowchart LR
 岛屿：[AI](#ai-岛) · [AI 推理](#inference-岛) · [AI Agents](#agents-岛) · [记忆与上下文](#memory-岛) · [评测与安全](#eval-岛) · [人机交互](#hci-岛)
 
 <a id="ai-岛"></a>
-### AI · AI 星空岛（23 条）
+### AI · AI 星空岛（24 条）
 
 模型、训练和 AI 的基本问题。别的岛大多从这里出发。
 
-- 12-30 [程序员的体感，能代表所有职业吗？](https://x.com/mattshumer_/status/2021256989876109403) · [记录](content/entries/2026/12/2026-12-30-matt-shumer-something-big.json)
+- 12-30 [程序员的体感，能代表所有职业吗？](https://x.com/mattshumer_/status/2021256989876109403) · [一图](content/pages/2026-12-30-matt-shumer-something-big/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-matt-shumer-something-big/) · [源文件](content/pages/2026-12-30-matt-shumer-something-big/index.html) · [记录](content/entries/2026/12/2026-12-30-matt-shumer-something-big.json)
+- 12-30 [教模型拼名字，谁教它停下来？](https://karpathy.github.io/2026/02/12/microgpt/) · [记录](content/entries/2026/12/2026-12-30-karpathy-microgpt.json)
 - 12-30 [大再平衡：AI 建设在吸收谁的过剩储蓄？](https://x.com/corsica267/status/2137740153259176121) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-great-rebalancing-corsica267/) · [源文件](content/pages/2026-12-30-great-rebalancing-corsica267/index.html) · [记录](content/entries/2026/12/2026-12-30-great-rebalancing-corsica267.json)
-- 12-30 [如果 AI 大获成功，消费反而变弱呢？](https://www.citriniresearch.com/p/2028gic) · [记录](content/entries/2026/12/2026-12-30-citrini-2028-scenario.json)
+- 12-30 [如果 AI 大获成功，消费反而变弱呢？](https://www.citriniresearch.com/p/2028gic) · [一图](content/pages/2026-12-30-citrini-2028-scenario/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-citrini-2028-scenario/) · [源文件](content/pages/2026-12-30-citrini-2028-scenario/index.html) · [记录](content/entries/2026/12/2026-12-30-citrini-2028-scenario.json)
 - 12-29 [Suleyman 的 15 个 2027 预测：2027 年底 AI 超过任何人类？](https://x.com/mustafasuleyman/status/2137942334503370810) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-suleyman-15-predictions-2027/) · [源文件](content/pages/2026-12-29-suleyman-15-predictions-2027/index.html) · [记录](content/entries/2026/12/2026-12-29-suleyman-15-predictions-2027.json)
 - 12-29 [LLM 是怎么训练出来的？从预训练到 RL，一张图看懂](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-llm-training-demystified/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-llm-training-demystified/) · [源文件](content/pages/2026-12-29-llm-training-demystified/index.html) · [记录](content/entries/2026/12/2026-12-29-llm-training-demystified.json)
 - 12-29 [从一条 trajectory 看懂 RL](https://x.com/chengxilics/status/2137981129064071188) · [一图](content/pages/2026-12-29-chengxilics-rl-one-trajectory/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-chengxilics-rl-one-trajectory/) · [源文件](content/pages/2026-12-29-chengxilics-rl-one-trajectory/index.html) · [记录](content/entries/2026/12/2026-12-29-chengxilics-rl-one-trajectory.json)
@@ -91,12 +92,13 @@ flowchart LR
 - 10-20 [跟着 DeepInfer 看一次请求怎样被调度](https://github.com/deepseek-ai/DeepInfer) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-10-20-deepinfer/) · [源文件](content/pages/2026-10-20-deepinfer/index.html) · [记录](content/entries/2026/10/2026-10-20-deepinfer.json)
 
 <a id="agents-岛"></a>
-### AI Agents · 智能体浮空岛（99 条）
+### AI Agents · 智能体浮空岛（100 条）
 
 智能体的架构、主动性、工具和多智能体协作。
 
+- 12-30 [说了「先问我」，它就会停下吗？](https://x.com/summeryue0/status/2025774069124399363) · [记录](content/entries/2026/12/2026-12-30-summer-yue-confirmation.json)
 - 12-30 [技能换了运行目录，什么会先坏？](https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0) · [记录](content/entries/2026/12/2026-12-30-qwen-code-skills-path.json)
-- 12-30 [把一个项目交代清楚，先写哪三件事？](https://x.com/poteto/status/2137630422595231887) · [记录](content/entries/2026/12/2026-12-30-lauren-three-project-skills.json)
+- 12-30 [把一个项目交代清楚，先写哪三件事？](https://x.com/poteto/status/2137630422595231887) · [一图](content/pages/2026-12-30-lauren-three-project-skills/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-lauren-three-project-skills/) · [源文件](content/pages/2026-12-30-lauren-three-project-skills/index.html) · [记录](content/entries/2026/12/2026-12-30-lauren-three-project-skills.json)
 - 12-30 [同样叫公平比较，预算按钱还是按次数？](https://arxiv.org/html/2612.36303v1#S4.SS2) · [记录](content/entries/2026/12/2026-12-30-jia-harness-discovery.json)
 - 12-30 [实时桌面助手看到的是哪一帧？](https://gaocegege.com/Blog/genai/codex-skydive) · [记录](content/entries/2026/12/2026-12-30-gaocegege-skydive-desktop.json)
 - 12-29 [Harness · Loop · Graph：让 agent 真的把活干完](https://x.com/thedelost/status/2130631025994629299) · [一图](content/pages/2026-12-29-thedelost-harness-loops-graphs/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-thedelost-harness-loops-graphs/) · [源文件](content/pages/2026-12-29-thedelost-harness-loops-graphs/index.html) · [记录](content/entries/2026/12/2026-12-29-thedelost-harness-loops-graphs.json)
@@ -196,11 +198,18 @@ flowchart LR
 - 09-29 [LLM Multi-Agent Systems: Challenges and Open Problems](https://arxiv.org/pdf/2402.03578) · [记录](content/entries/2025/09/2025-09-29-mas-challenges.json)
 
 <a id="memory-岛"></a>
-### 记忆与上下文 · 记忆书林（24 条）
+### 记忆与上下文 · 记忆书林（31 条）
 
 智能体怎么记住事情：对话存储、上下文的选择、压缩和传递。
 
+- 12-30 [今天才记下，今天还有效吗？](https://arxiv.org/abs/2501.13956v1) · [记录](content/entries/2026/12/2026-12-30-zep-fact-time.json)
+- 12-30 [上周在 B 店，这周还在那里吗？](https://openai.com/index/chatgpt-memory-dreaming/) · [记录](content/entries/2026/12/2026-12-30-openai-dreaming-memory.json)
+- 12-30 [存下来的，眼前就能看到吗？](https://arxiv.org/abs/2310.08560v2) · [记录](content/entries/2026/12/2026-12-30-memgpt-context.json)
+- 12-30 [别存、忘掉、这次别用，有什么区别？](https://arxiv.org/abs/2612.16892v1) · [记录](content/entries/2026/12/2026-12-30-memctrl-memory-control.json)
+- 12-30 [删掉一页上下文，还能回到原记录吗？](https://rlancemartin.github.io/2026/01/09/agent_design/) · [记录](content/entries/2026/12/2026-12-30-martin-agent-patterns.json)
 - 12-30 [长期记忆测什么？旧答案变了怎么办？](https://arxiv.org/abs/2410.10813) · [记录](content/entries/2026/12/2026-12-30-longmemeval.json)
+- 12-30 [把问答存回笔记，下次还能找到证据吗？](https://x.com/karpathy/status/2039805659525644595) · [记录](content/entries/2026/12/2026-12-30-karpathy-knowledge-bases.json)
+- 12-30 [搜到「改送 B 店」，少了哪几个字？](https://www.anthropic.com/research/contextual-retrieval) · [记录](content/entries/2026/12/2026-12-30-contextual-retrieval.json)
 - 12-30 [长任务里，哪些东西值得一直放在眼前？](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) · [记录](content/entries/2026/12/2026-12-30-anthropic-effective-context.json)
 - 12-26 [记住了「这周改到周四」，下周怎么办？](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-memory-exceptions/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-memory-exceptions/) · [源文件](content/pages/2026-12-26-memory-exceptions/index.html) · [记录](content/entries/2026/12/2026-12-26-memory-exceptions.json)
 - 12-23 [MemoraX W1：在 9B 模型上专门训练记忆写入器](https://arxiv.org/abs/2612.37536) · [一图](content/pages/2026-12-23-memorax-w1-memory-writer/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-23-memorax-w1-memory-writer/) · [源文件](content/pages/2026-12-23-memorax-w1-memory-writer/index.html) · [记录](content/entries/2026/12/2026-12-23-memorax-w1-memory-writer.json)
@@ -226,12 +235,13 @@ flowchart LR
 - 10-12 [Agentic Context Engineering (ACE)](https://arxiv.org/pdf/2510.04618) · [记录](content/entries/2025/10/2025-10-12-ace.json)
 
 <a id="eval-岛"></a>
-### 评测与安全 · 评测灯塔（40 条）
+### 评测与安全 · 评测灯塔（41 条）
 
 怎么知道系统做得好不好，又怎么让它不出事：基准、标注、提示注入。
 
 - 12-30 [程序跑通了，渐变却画反了](https://vercel.com/blog/building-vgpu-a-webgpu-library-designed-by-and-for-agents) · [记录](content/entries/2026/12/2026-12-30-vercel-vgpu-visual-checks.json)
 - 12-30 [偶尔成功和每次都成功，差多远？](https://arxiv.org/abs/2406.12045) · [记录](content/entries/2026/12/2026-12-30-tau-bench.json)
+- 12-30 [同一份答案，评分器会给两次同分吗？](https://claude.dev/blog/automating-eval-design-and-hillclimbing/) · [记录](content/entries/2026/12/2026-12-30-martin-eval-design.json)
 - 12-30 [读一份安全通报，先画出事件边界](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) · [记录](content/entries/2026/12/2026-12-30-google-testing-environment-incident.json)
 - 12-30 [工程任务怎样变成了创作活动？](https://openai.com/index/surprising-agent-behavior-in-eim1/) · [记录](content/entries/2026/12/2026-12-30-eim1-sonnet-followup.json)
 - 12-30 [零数据留存，谁还在保管日志？](https://claude.com/resources/articles/offer-zero-data-retention-with-enterprise-frontier-safeguards) · [记录](content/entries/2026/12/2026-12-30-efs-data-retention.json)
@@ -260,7 +270,7 @@ flowchart LR
 - 12-09 [谁在执行，谁给了权限？](https://claude.com/resources/articles/workload-authorization-grant) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-09-wag-agent-identity-notes/) · [源文件](content/pages/2026-12-09-wag-agent-identity-notes/index.html) · [记录](content/entries/2026/12/2026-12-09-wag-agent-identity-notes.json)
 - 12-08 [软件工厂里的七层验证](https://x.com/poteto/status/2130046873268334977) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-08-lauren-tan-seven-layers/) · [源文件](content/pages/2026-12-08-lauren-tan-seven-layers/index.html) · [记录](content/entries/2026/12/2026-12-08-lauren-tan-seven-layers.json)
 - 12-06 [能委托多少工作，取决于能独立检查多少](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-06-addy-claude-code-verification/) · [源文件](content/pages/2026-12-06-addy-claude-code-verification/index.html) · [记录](content/entries/2026/12/2026-12-06-addy-claude-code-verification.json)
-- 12-04 [一条鱼，两次领取，哪里出了错？](https://lamport.org/tla/tools.html) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-04-michi-koko-formal-lab/) · [源文件](content/pages/2026-12-04-michi-koko-formal-lab/index.html) · [记录](content/entries/2026/12/2026-12-04-michi-koko-formal-lab.json)
+- 12-04 [一条鱼，两次领取，哪里出了错？](https://lamport.azurewebsites.net/tla/tools.html) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-04-michi-koko-formal-lab/) · [源文件](content/pages/2026-12-04-michi-koko-formal-lab/index.html) · [记录](content/entries/2026/12/2026-12-04-michi-koko-formal-lab.json)
 - 12-02 [Agent 的执行轨迹里，哪些证据能证明完成？](https://x.com/wjayesh/status/2127801451254845826) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-02-jayesh-agent-trace-evals/) · [源文件](content/pages/2026-12-02-jayesh-agent-trace-evals/index.html) · [记录](content/entries/2026/12/2026-12-02-jayesh-agent-trace-evals.json)
 - 12-01 [如何判断一项 Agent Skill 有没有用？](https://langfuse.com/blog/2026-12-01-how-to-evaluate-an-agent-skill) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-01-lotte-agent-skill-evals/) · [源文件](content/pages/2026-12-01-lotte-agent-skill-evals/index.html) · [记录](content/entries/2026/12/2026-12-01-lotte-agent-skill-evals.json)
 - 12-01 [形式化验证通过了，证明的到底是什么？](https://x.com/dmokafa/status/2127403317257031936) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-01-formal-verification-101-notes/) · [源文件](content/pages/2026-12-01-formal-verification-101-notes/index.html) · [记录](content/entries/2026/12/2026-12-01-formal-verification-101-notes.json)
@@ -272,19 +282,22 @@ flowchart LR
 - 09-29 [Why Do Multi-Agent LLM Systems Fail?](https://arxiv.org/pdf/2503.13657) · [记录](content/entries/2025/09/2025-09-29-mast.json)
 
 <a id="hci-岛"></a>
-### 人机交互 · 人机集市（40 条）
+### 人机交互 · 人机集市（43 条）
 
 人和 AI 怎么一起做事：什么时候打扰、什么时候安静、怎么把主动权交还给人。
 
 - 12-30 [做一段动作，先写镜头里发生什么](https://x.com/woodxbt/status/2132507125611893195) · [记录](content/entries/2026/12/2026-12-30-wood-astra-builds-worlds.json)
 - 12-30 [请 AI 当专家之前，把标准说清楚](https://x.com/0xricker/status/2131775609281949913) · [记录](content/entries/2026/12/2026-12-30-ricker-expert-brief.json)
 - 12-30 [一条年度长帖，怎样让人愿意点开原文？](https://x.com/RachelRifx/status/2138227533342531645) · [记录](content/entries/2026/12/2026-12-30-rachel-x-2026-list.json)
+- 12-30 [关掉助手，我能解释它修了什么吗？](https://addyosmani.com/blog/dont-outsource-learning/) · [记录](content/entries/2026/12/2026-12-30-osmani-learning.json)
+- 12-30 [这句话，你会当面说给同事听吗？](https://x.com/addyosmani/status/2130198795678015606) · [记录](content/entries/2026/12/2026-12-30-osmani-good-writing.json)
 - 12-30 [假如让 AI 抢最后一张车票｜我的 2026 AI 读单](https://michi-koko-ai.github.io/miko-atlas-public/2026/) · [一图](content/pages/2026-12-30-miko-reading-list/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-miko-reading-list/) · [源文件](content/pages/2026-12-30-miko-reading-list/index.html) · [记录](content/entries/2026/12/2026-12-30-miko-reading-list.json)
 - 12-30 [不写代码的人，能借走哪些编程习惯？](https://x.com/xoronto/status/2137095396660855250) · [记录](content/entries/2026/12/2026-12-30-kevin-xo-agent-principles.json)
 - 12-30 [让 AI 一次只问一题](https://github.com/janestreet/agent_skills) · [记录](content/entries/2026/12/2026-12-30-jane-street-socratic-tutor.json)
-- 12-30 [写下事实，再写你给它的解释](https://x.com/Thefishermanm/status/2131059947295162769) · [记录](content/entries/2026/12/2026-12-30-fisherman-seven-levels.json)
-- 12-30 [先写下自己不想重复的那一天](https://x.com/thedankoe/status/2010751592346030461) · [记录](content/entries/2026/12/2026-12-30-dan-koe-anti-vision.json)
-- 12-30 [面对一个巨大的金额，先问它加了什么](https://x.com/beaverd/status/2013366996180574446) · [记录](content/entries/2026/12/2026-12-30-beaver-public-contracts.json)
+- 12-30 [算法如何决定什么会火：收藏和私信比点赞重要](https://x.com/vladsvitanko/status/2137172933818876190) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-how-algorithms-decide-viral-svitanko/) · [源文件](content/pages/2026-12-30-how-algorithms-decide-viral-svitanko/index.html) · [记录](content/entries/2026/12/2026-12-30-how-algorithms-decide-viral-svitanko.json)
+- 12-30 [写下事实，再写你给它的解释](https://x.com/Thefishermanm/status/2131059947295162769) · [一图](content/pages/2026-12-30-fisherman-seven-levels/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-fisherman-seven-levels/) · [源文件](content/pages/2026-12-30-fisherman-seven-levels/index.html) · [记录](content/entries/2026/12/2026-12-30-fisherman-seven-levels.json)
+- 12-30 [先写下自己不想重复的那一天](https://x.com/thedankoe/status/2010751592346030461) · [一图](content/pages/2026-12-30-dan-koe-anti-vision/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-dan-koe-anti-vision/) · [源文件](content/pages/2026-12-30-dan-koe-anti-vision/index.html) · [记录](content/entries/2026/12/2026-12-30-dan-koe-anti-vision.json)
+- 12-30 [面对一个巨大的金额，先问它加了什么](https://x.com/beaverd/status/2013366996180574446) · [一图](content/pages/2026-12-30-beaver-public-contracts/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-beaver-public-contracts/) · [源文件](content/pages/2026-12-30-beaver-public-contracts/index.html) · [记录](content/entries/2026/12/2026-12-30-beaver-public-contracts.json)
 - 12-30 [你每天其实在练习什么？](https://x.com/alexeixbt/status/2086051211271196886) · [记录](content/entries/2026/12/2026-12-30-alexei-repetition.json)
 - 12-27 [谁能过上 AI 的黄金时代？](https://x.com/satyanadella/status/2137211713187713495) · [一图](content/pages/2026-12-27-satya-golden-age/img/one-pager.svg) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-27-satya-golden-age/) · [源文件](content/pages/2026-12-27-satya-golden-age/index.html) · [记录](content/entries/2026/12/2026-12-27-satya-golden-age.json)
 - 12-26 [余票还是零，也该叫醒你吗？](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-when-silence-costs/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-when-silence-costs/) · [源文件](content/pages/2026-12-26-when-silence-costs/index.html) · [记录](content/entries/2026/12/2026-12-26-when-silence-costs.json)

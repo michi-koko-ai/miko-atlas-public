@@ -365,6 +365,16 @@
         "global-imbalances",
         "ai-capex"
       ]
+    },
+    {
+      "id": "content-distribution",
+      "zh": "内容分发",
+      "island": "hci",
+      "aliases": [
+        "distribution",
+        "virality",
+        "growth"
+      ]
     }
   ]
 }
