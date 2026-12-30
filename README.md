@@ -43,7 +43,7 @@ flowchart LR
 
 模型、训练和 AI 的基本问题。别的岛大多从这里出发。
 
-- 12-30 [程序员的体感，能代表所有职业吗？](https://x.com/mattshumer_/status/2021256989876109403) · [记录](content/entries/2026/12/2026-12-30-matt-shumer-something-big.json)
+- 12-30 [程序员的体感，能代表所有职业吗？](https://x.com/mattshumer_/status/2021256989876109403) · [一图](content/pages/2026-12-30-matt-shumer-something-big/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-matt-shumer-something-big/) · [源文件](content/pages/2026-12-30-matt-shumer-something-big/index.html) · [记录](content/entries/2026/12/2026-12-30-matt-shumer-something-big.json)
 - 12-30 [教模型拼名字，谁教它停下来？](https://karpathy.github.io/2026/02/12/microgpt/) · [记录](content/entries/2026/12/2026-12-30-karpathy-microgpt.json)
 - 12-30 [如果 AI 大获成功，消费反而变弱呢？](https://www.citriniresearch.com/p/2028gic) · [记录](content/entries/2026/12/2026-12-30-citrini-2028-scenario.json)
 - 12-29 [Suleyman 的 15 个 2027 预测：2027 年底 AI 超过任何人类？](https://x.com/mustafasuleyman/status/2137942334503370810) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-suleyman-15-predictions-2027/) · [源文件](content/pages/2026-12-29-suleyman-15-predictions-2027/index.html) · [记录](content/entries/2026/12/2026-12-29-suleyman-15-predictions-2027.json)

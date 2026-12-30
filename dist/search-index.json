@@ -284,19 +284,31 @@
    "summary": "Matt Shumer 从自己把开发工作交给模型的经历出发，推演别的知识工作可能经历怎样的变化。",
    "insights": [
     "我会挑一项有明确验收标准的本职任务，分别记录第一次产出、人工复核和返工时间。",
-    "作者经验是一个起点。别的行业还有责任、数据和合规要求，不能从一个职业推出普遍时间表。"
+    "作者经验是一个起点。别的行业还有责任、数据和合规要求，不能从一个职业推出普遍时间表。",
+    "作者把现在比作新冠前夜：2026 年 2 月 5 日两个新模型同日发布后，他第一次觉得 AI 有了判断力和品味，离开四小时回来活已经干完",
+    "作者引用 METR：模型能独立完成的任务长度大约每七个月翻一倍，最近可能四个月；AI 也在帮着造下一代 AI",
+    "作者的建议：用付费版最强模型做真实工作、每天花一小时、攒存款少背债、教孩子做建造者；判断和数字是作者的说法"
    ],
    "tags": [
     "AI 与经济",
     "人与 AI 协作",
+    "AI 预测与未来",
+    "大模型",
     "ai-economics",
-    "human-ai-collaboration"
+    "human-ai-collaboration",
+    "ai-predictions",
+    "llm"
    ],
    "keywords": [
     "参考帖延伸",
     "2026 年度选读",
     "matt-shumer-something-big",
-    "Something Big Is Happening"
+    "Something Big Is Happening",
+    "matt-shumer",
+    "metr",
+    "task-horizon",
+    "knowledge-work",
+    "something-big-is-happening"
    ]
   },
   {

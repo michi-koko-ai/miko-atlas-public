@@ -70,7 +70,7 @@
   - Persistent reasoning（OpenAI API 指南） #entry-2026-12-12-openai-persistent-reasoning
 
 ## 标签
-多智能体（multi-agent，32）、编程智能体（coding-agents，40）、主动式智能体（proactive-agents，27）、智能体架构（agent-architecture，26）、Harness（agent-harness，42）、Agent 基础设施（agent-infrastructure，15）、企业智能体（enterprise-agents，7）、MCP 与工具（mcp，6）、编排与长任务（orchestration，21）、可观测性（observability，10）、智能体记忆（agent-memory，39）、上下文工程（context-engineering，27）、上下文压缩（context-compaction，7）、自我改进（self-improvement，13）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，19）、模型路由（model-routing，6）、成本（cost，13）、评测（evaluation，65）、失败分析（failure-analysis，5）、安全与权限（security，23）、AI 安全与对齐（ai-safety，16）、RL 环境（rl-environments，9）、代码审查与验证（code-review，10）、人在回路（human-in-the-loop，24）、注意力与打扰（attention，12）、人与 AI 协作（human-ai-collaboration，30）、提示词（prompting，10）、大模型（llm，14）、AI 与经济（ai-economics，15）、学习路线与综述（learning-path，25）、AI 产品与发布（ai-products，13）、可复现（reproducibility，8）、AI 预测与未来（ai-predictions，2）、软件工程（software-engineering，1）
+多智能体（multi-agent，32）、编程智能体（coding-agents，40）、主动式智能体（proactive-agents，27）、智能体架构（agent-architecture，26）、Harness（agent-harness，42）、Agent 基础设施（agent-infrastructure，15）、企业智能体（enterprise-agents，7）、MCP 与工具（mcp，6）、编排与长任务（orchestration，21）、可观测性（observability，10）、智能体记忆（agent-memory，39）、上下文工程（context-engineering，27）、上下文压缩（context-compaction，7）、自我改进（self-improvement，13）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，19）、模型路由（model-routing，6）、成本（cost，13）、评测（evaluation，65）、失败分析（failure-analysis，5）、安全与权限（security，23）、AI 安全与对齐（ai-safety，16）、RL 环境（rl-environments，9）、代码审查与验证（code-review，10）、人在回路（human-in-the-loop，24）、注意力与打扰（attention，12）、人与 AI 协作（human-ai-collaboration，30）、提示词（prompting，10）、大模型（llm，15）、AI 与经济（ai-economics，15）、学习路线与综述（learning-path，25）、AI 产品与发布（ai-products，13）、可复现（reproducibility，8）、AI 预测与未来（ai-predictions，3）、软件工程（software-engineering，1）
 
 ## 总结
 - 日报 2026 年 12 月 24 日：能做，不等于能执行
@@ -242,7 +242,8 @@
 - 见解（试探，2026-12-17）：AI 为什么还没接手知识工作有两种答案：瓶颈在落地和人，或者在训练环境和任务。
 - 见解（试探，2026-12-17）：AI 对经济的影响先出现在暗流里：入门岗位、学生选专业、事务性自动化；失业率和工资还看不出差别。
 - [程序员的体感，能代表所有职业吗？](https://x.com/mattshumer_/status/2021256989876109403) — Matt Shumer 从自己把开发工作交给模型的经历出发，推演别的知识工作可能经历怎样的变化。（整理 · X 帖子 · Matt Shumer · @mattshumer_ · 分享于 2026-12-30） #entry-2026-12-30-matt-shumer-something-big
-  - 收获：我会挑一项有明确验收标准的本职任务，分别记录第一次产出、人工复核和返工时间。；作者经验是一个起点。别的行业还有责任、数据和合规要求，不能从一个职业推出普遍时间表。
+  - 收获：我会挑一项有明确验收标准的本职任务，分别记录第一次产出、人工复核和返工时间。；作者经验是一个起点。别的行业还有责任、数据和合规要求，不能从一个职业推出普遍时间表。；作者把现在比作新冠前夜：2026 年 2 月 5 日两个新模型同日发布后，他第一次觉得 AI 有了判断力和品味，离开四小时回来活已经干完；作者引用 METR：模型能独立完成的任务长度大约每七个月翻一倍，最近可能四个月；AI 也在帮着造下一代 AI；作者的建议：用付费版最强模型做真实工作、每天花一小时、攒存款少背债、教孩子做建造者；判断和数字是作者的说法
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-matt-shumer-something-big/
 - [教模型拼名字，谁教它停下来？](https://karpathy.github.io/2026/02/12/microgpt/) — microgpt 用约两百行 Python 串起训练和生成。每个名字前后都有相同的边界标记。预测完最后一个字母，还要学会预测这个标记。（整理 · 博客 · Andrej Karpathy · 2026-02-12 · 分享于 2026-12-30） #entry-2026-12-30-karpathy-microgpt
   - 收获：在纸上写下「边界、a、n、a、边界」。遮住右边，每次只露出下一个符号。数一数，要猜几次才能拼完并知道该停了？；答案是四次。这里按字符拆分名字，并共用首尾标记，其他模型可以用不同的词元和停止规则。
 - [如果 AI 大获成功，消费反而变弱呢？](https://www.citriniresearch.com/p/2028gic) — 两位作者以 2028 年回望当下的口吻，推演企业节省人力支出、收入分配变化和家庭需求下降之间可能形成的循环。（整理 · 博客 · Citrini 与 Alap Shah · Citrini Research · 分享于 2026-12-30） #entry-2026-12-30-citrini-2028-scenario
