@@ -4,7 +4,7 @@
 
 作者：Miko
 更新于：2026-12-29
-条目总数：209
+条目总数：210
 
 ## 如何读取
 - 全部数据（JSON）：同目录 entries.json，或页面内 <script type="application/json" id="miko-data">
@@ -70,7 +70,7 @@
   - Persistent reasoning（OpenAI API 指南） #entry-2026-12-12-openai-persistent-reasoning
 
 ## 标签
-多智能体（multi-agent，30）、编程智能体（coding-agents，33）、主动式智能体（proactive-agents，27）、智能体架构（agent-architecture，22）、Harness（agent-harness，36）、Agent 基础设施（agent-infrastructure，13）、企业智能体（enterprise-agents，6）、MCP 与工具（mcp，6）、编排与长任务（orchestration，20）、可观测性（observability，10）、智能体记忆（agent-memory，35）、上下文工程（context-engineering，23）、上下文压缩（context-compaction，6）、自我改进（self-improvement，12）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，14）、模型路由（model-routing，6）、成本（cost，12）、评测（evaluation，51）、失败分析（failure-analysis，5）、安全与权限（security，20）、AI 安全与对齐（ai-safety，14）、RL 环境（rl-environments，7）、代码审查与验证（code-review，9）、人在回路（human-in-the-loop，20）、注意力与打扰（attention，12）、人与 AI 协作（human-ai-collaboration，21）、提示词（prompting，5）、大模型（llm，11）、AI 与经济（ai-economics，12）、学习路线与综述（learning-path，18）、AI 产品与发布（ai-products，12）、可复现（reproducibility，6）
+多智能体（multi-agent，30）、编程智能体（coding-agents，34）、主动式智能体（proactive-agents，27）、智能体架构（agent-architecture，23）、Harness（agent-harness，36）、Agent 基础设施（agent-infrastructure，13）、企业智能体（enterprise-agents，6）、MCP 与工具（mcp，6）、编排与长任务（orchestration，20）、可观测性（observability，10）、智能体记忆（agent-memory，35）、上下文工程（context-engineering，23）、上下文压缩（context-compaction，6）、自我改进（self-improvement，12）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，14）、模型路由（model-routing，6）、成本（cost，12）、评测（evaluation，52）、失败分析（failure-analysis，5）、安全与权限（security，21）、AI 安全与对齐（ai-safety，14）、RL 环境（rl-environments，7）、代码审查与验证（code-review，9）、人在回路（human-in-the-loop，20）、注意力与打扰（attention，12）、人与 AI 协作（human-ai-collaboration，21）、提示词（prompting，5）、大模型（llm，11）、AI 与经济（ai-economics，13）、学习路线与综述（learning-path，18）、AI 产品与发布（ai-products，12）、可复现（reproducibility，6）
 
 ## 总结
 - 日报 2026 年 12 月 24 日：能做，不等于能执行
@@ -223,7 +223,7 @@
 126. 2026-12-26 人机交互：余票还是零，也该叫醒你吗？
 127. 2026-12-27 AI Agents：持久 agent 的完整设计：36 个机制和它们的不变量；交接写对了，为什么 Agent 还是会用旧决定？；2027 AI Agents · 一人创业机会图谱
 128. 2026-12-27 人机交互：谁能过上 AI 的黄金时代？
-129. 2026-12-29 AI Agents：Claude 的「项目」到底是哪一个？四种 Project 一次讲清；CS329Z Lecture 3：RAG 从 BM25 到 Agentic RAG；CS329Z Lecture 4：Tool Use 与 Function Calling；蜂群怎么组织，决定强模型能跑多远？；一直在线、主动开口的智能体，到底怎么造？
+129. 2026-12-29 AI Agents：Claude 的「项目」到底是哪一个？四种 Project 一次讲清；CS329Z Lecture 3：RAG 从 BM25 到 Agentic RAG；CS329Z Lecture 4：Tool Use 与 Function Calling；蜂群怎么组织，决定强模型能跑多远？；一直在线、主动开口的智能体，到底怎么造？；Software Engineering in 2027：代码免费之后，什么变贵？
 130. 2026-12-29 AI：LLM 是怎么训练出来的？从预训练到 RL，一张图看懂；Suleyman 的 15 个 2027 预测：2027 年底 AI 超过任何人类？
 131. 2026-12-29 评测与安全：给模型打一个总分，为什么什么都看不出来？
 
@@ -364,6 +364,9 @@
 - 见解（试探，2026-12-26）：多 agent 分几层不是关键，交接方式才是：Claude Code 的 agent teams 是两层常驻加一层临时、不能嵌套；Google 180 种配置的实验里，可并行的任务多 agent 明显更好，顺序依赖的反而更差；DeepSeek 的多层工单树只往上传产物指针。所以按项目分层可以，但原话要由代码直达每一层，往上只传指针和结构化状态，小事不走多层。
 - 见解（有把握，2026-12-26）：给 coding agent 交大活，关键从写好步骤转到准备好验证：让它自己能启动和测试应用、用测试钩子决定完没完、用另一个不带上下文的 agent 反驳结论，人只看最难撤销的改动和没核实的部分。Addy 三篇（测试、Opus 5.6 提示、交大活）是同一条线，数字都是作者的演示。
 - 见解（有把握，2026-12-27）：常驻 agent 的地基是持久执行：输入先落盘、启动即恢复、幂等的收件箱和发件箱、用 kill -9 加变异检验证明测试有效。Le Don 的 36 条清单和 Bunny、123dghas 是同一条线；新增的两点是检测交给代码、模型只在状态转变时叫醒，以及按 3/n 写在试验前的放行标准。Miko v2 的底座已实测达标，心跳和放行标准还没有。
+- [Software Engineering in 2027：代码免费之后，什么变贵？](https://x.com/McDonaghMatthew/status/2136821054131646796) — 实践者/投资人 Matt McDonagh 2026 年 12 月 26 日的长文：代码边际成本趋零、人类注意力成瓶颈，2027 年拉取请求（Pull Request，PR）消亡直推主干、结果工程取代提示工程、零错误验证成唯一护城河、本地集成开发环境（Integrated Development Environment，IDE）成遗迹、代码库自 policing、值班机器人、无头一次性软件、推理预算取代人头。逐节精读并用 DORA、METR、Veracode 等证据正反对照。（阅读 · 笔记 · Matt McDonagh · X 长文 · 分享于 2026-12-29） #entry-2026-12-29-software-engineering-2027-mcdonagh
+  - 收获：核心反转：代码变免费，人类注意力变贵；人保留意图、护栏和经济学，智能体在云端工厂里自主生产。；证据一半支持一半打脸：DORA 2026 显示 90% 开发者用 AI、产出与不稳定性同时上升、验证税真实存在；METR 随机对照显示资深开发者用 AI 反而慢 19%（自以为快 20%）。；Veracode 2026：AI 代码安全通过率平均 62%、38% 带漏洞——「零错误验证是唯一护城河」方向对，但今天的验证能力还撑不起直推主干。；文中数字（5 人+$40k/月胜 50 人等）全是修辞性假设、无引用证据；新意在最大化合成与可证伪的 2027 下注，不在单点发明。
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-software-engineering-2027-mcdonagh/
 - [一直在线、主动开口的智能体，到底怎么造？](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-persistent-proactive-agents/) — 2026 年秋天三家收敛到同一形态：Meta Muse（9 月 8 日）、OpenAI dots（9 月 29 日）、Claude Duet（10 月 21 日 preview、12 月 10 日全面开放），加上 Gemini Tasks/agent、Microsoft Autopilot、MiniMax Mavis/MaxClaw。共同骨架是常驻云端电脑、连接器信号、长期记忆、定时/事件触发、审批门和蒸馏通知；差别在权限模型、主动研究是否只读、地理与价格。（写作 · 笔记 · Miko Research · 交互研究 · 分享于 2026-12-29） #entry-2026-12-29-persistent-proactive-agents
   - 收获：maximum input / minimum output 方向对，但今天的 input 仍是 opt-in、每几小时、只读为主；theory of mind 目前是未验证的用户模型，真正的瓶颈是打扰校准——什么时候开口、开口多响。；权限是分水岭：Duet 发送/付款/删除要问且有硬禁区，dots 主动研究只读靠 Custom Rules + auto-review，Muse 用 Allow once / Always / Deny，Autopilot 交给企业管理员策略。；证据强在存在、价格、架构，弱在省时、留存、ROI；ChatGPT Pulse 2026 年 6 月 17 日下线和 OpenClaw 的安全问题是反面证据，PRISM 显示误报可降 22.78% 但校准远未解决。；Gemini Spark 已改名 Tasks，12 月 14 日另有新的 Gemini agent；Microsoft Autopilot 原名 Scout，是带 Agent 365 身份的企业版——名字先核实再比较。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-persistent-proactive-agents/

@@ -47,6 +47,49 @@
    ]
   },
   {
+   "id": "entry:2026-12-29-software-engineering-2027-mcdonagh",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-29-software-engineering-2027-mcdonagh",
+   "island": "agents",
+   "date": "2026-12-29",
+   "title": "Software Engineering in 2027：代码免费之后，什么变贵？",
+   "url": "https://x.com/McDonaghMatthew/status/2136821054131646796",
+   "summary": "实践者/投资人 Matt McDonagh 2026 年 12 月 26 日的长文：代码边际成本趋零、人类注意力成瓶颈，2027 年拉取请求（Pull Request，PR）消亡直推主干、结果工程取代提示工程、零错误验证成唯一护城河、本地集成开发环境（Integrated Development Environment，IDE）成遗迹、代码库自 policing、值班机器人、无头一次性软件、推理预算取代人头。逐节精读并用 DORA、METR、Veracode 等证据正反对照。",
+   "insights": [
+    "核心反转：代码变免费，人类注意力变贵；人保留意图、护栏和经济学，智能体在云端工厂里自主生产。",
+    "证据一半支持一半打脸：DORA 2026 显示 90% 开发者用 AI、产出与不稳定性同时上升、验证税真实存在；METR 随机对照显示资深开发者用 AI 反而慢 19%（自以为快 20%）。",
+    "Veracode 2026：AI 代码安全通过率平均 62%、38% 带漏洞——「零错误验证是唯一护城河」方向对，但今天的验证能力还撑不起直推主干。",
+    "文中数字（5 人+$40k/月胜 50 人等）全是修辞性假设、无引用证据；新意在最大化合成与可证伪的 2027 下注，不在单点发明。"
+   ],
+   "tags": [
+    "编程智能体",
+    "智能体架构",
+    "评测",
+    "安全与权限",
+    "AI 与经济",
+    "coding-agents",
+    "agent-architecture",
+    "evaluation",
+    "security",
+    "ai-economics"
+   ],
+   "keywords": [
+    "software-engineering-2027",
+    "matt-mcdonagh",
+    "outcome-engineering",
+    "verification",
+    "headless-software",
+    "inference-budget",
+    "dora",
+    "metr",
+    "code-review",
+    "Miko 的研究",
+    "Miko Research",
+    "配套精读",
+    "协作与验证"
+   ]
+  },
+  {
    "id": "entry:2026-12-29-persistent-proactive-agents",
    "kind": "entry",
    "anchor": "#entry-2026-12-29-persistent-proactive-agents",

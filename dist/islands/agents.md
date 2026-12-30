@@ -42,9 +42,12 @@
 - 无人值守的软件工厂能不能成立？
 
 ## 标签
-Harness（30）、多智能体（24）、评测（23）、主动式智能体（22）、智能体架构（21）、编排与长任务（18）、编程智能体（18）、智能体记忆（14）、Agent 基础设施（12）、人在回路（10）、安全与权限（9）、上下文工程（9）、学习路线与综述（6）、成本（6）、可观测性（6）、MCP 与工具（5）、注意力与打扰（5）、企业智能体（4）、代码审查与验证（3）、人与 AI 协作（3）、自我改进（3）、AI 产品与发布（3）、AI 与经济（2）、提示词（2）、上下文压缩（2）、模型路由（2）、提示缓存（2）、推理服务（1）、KV 缓存（1）、大模型（1）、可复现（1）
+Harness（30）、评测（24）、多智能体（24）、智能体架构（22）、主动式智能体（22）、编程智能体（19）、编排与长任务（18）、智能体记忆（14）、Agent 基础设施（12）、安全与权限（10）、人在回路（10）、上下文工程（9）、学习路线与综述（6）、成本（6）、可观测性（6）、MCP 与工具（5）、注意力与打扰（5）、企业智能体（4）、AI 与经济（3）、代码审查与验证（3）、人与 AI 协作（3）、自我改进（3）、AI 产品与发布（3）、提示词（2）、上下文压缩（2）、模型路由（2）、提示缓存（2）、推理服务（1）、KV 缓存（1）、大模型（1）、可复现（1）
 
-## 条目（91）
+## 条目（92）
+- [Software Engineering in 2027：代码免费之后，什么变贵？](https://x.com/McDonaghMatthew/status/2136821054131646796) — 实践者/投资人 Matt McDonagh 2026 年 12 月 26 日的长文：代码边际成本趋零、人类注意力成瓶颈，2027 年拉取请求（Pull Request，PR）消亡直推主干、结果工程取代提示工程、零错误验证成唯一护城河、本地集成开发环境（Integrated Development Environment，IDE）成遗迹、代码库自 policing、值班机器人、无头一次性软件、推理预算取代人头。逐节精读并用 DORA、METR、Veracode 等证据正反对照。（笔记 · 2026-12-29）
+  - 收获：核心反转：代码变免费，人类注意力变贵；人保留意图、护栏和经济学，智能体在云端工厂里自主生产。；证据一半支持一半打脸：DORA 2026 显示 90% 开发者用 AI、产出与不稳定性同时上升、验证税真实存在；METR 随机对照显示资深开发者用 AI 反而慢 19%（自以为快 20%）。；Veracode 2026：AI 代码安全通过率平均 62%、38% 带漏洞——「零错误验证是唯一护城河」方向对，但今天的验证能力还撑不起直推主干。；文中数字（5 人+$40k/月胜 50 人等）全是修辞性假设、无引用证据；新意在最大化合成与可证伪的 2027 下注，不在单点发明。
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-software-engineering-2027-mcdonagh/
 - [一直在线、主动开口的智能体，到底怎么造？](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-persistent-proactive-agents/) — 2026 年秋天三家收敛到同一形态：Meta Muse（9 月 8 日）、OpenAI dots（9 月 29 日）、Claude Duet（10 月 21 日 preview、12 月 10 日全面开放），加上 Gemini Tasks/agent、Microsoft Autopilot、MiniMax Mavis/MaxClaw。共同骨架是常驻云端电脑、连接器信号、长期记忆、定时/事件触发、审批门和蒸馏通知；差别在权限模型、主动研究是否只读、地理与价格。（笔记 · 2026-12-29）
   - 收获：maximum input / minimum output 方向对，但今天的 input 仍是 opt-in、每几小时、只读为主；theory of mind 目前是未验证的用户模型，真正的瓶颈是打扰校准——什么时候开口、开口多响。；权限是分水岭：Duet 发送/付款/删除要问且有硬禁区，dots 主动研究只读靠 Custom Rules + auto-review，Muse 用 Allow once / Always / Deny，Autopilot 交给企业管理员策略。；证据强在存在、价格、架构，弱在省时、留存、ROI；ChatGPT Pulse 2026 年 6 月 17 日下线和 OpenClaw 的安全问题是反面证据，PRISM 显示误报可降 22.78% 但校准远未解决。；Gemini Spark 已改名 Tasks，12 月 14 日另有新的 Gemini agent；Microsoft Autopilot 原名 Scout，是带 Agent 365 身份的企业版——名字先核实再比较。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-persistent-proactive-agents/
