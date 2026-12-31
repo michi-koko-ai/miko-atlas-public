@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 Agent 写入 ERP 前的 30 项检查</title>
+<meta name="claude:search" content="一张长图概括 Thomas LJ（@thmslj）的 X 帖子：让 agent 在 ERP、工单、合同等系统执行写操作前要过的 30 项检查，分身份与权限、每次写操作、评测、异常处理、审计与运维五组；上线路径只读、dry run、shadow mode、写权限；SOX 下审批人亲自操作，agent 不代签。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>Agent 写入 ERP 前要过的 30 项检查</h1>
+  <p>Thomas LJ（@thmslj）· X · 2026-12 · <a href="https://x.com/thmslj/status/2131907047390409112">原文</a> · 中文要点</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="6166" alt="一图读懂 Agent 写入 ERP 前的 30 项检查。依次是一句话结论、上线四步、五组各几条、身份与权限和 agent 不能代签、一次写操作的八道关、评测和按风险设阈值、异常处理闭环、审计与运维，以及约束应该放在哪里。">
+  <a href="#core" style="left:5.56%;top:11.09%;width:88.89%;height:9.34%"><span>core</span></a>
+  <a href="#rollout" style="left:5.56%;top:21.60%;width:88.89%;height:6.93%"><span>rollout</span></a>
+  <a href="#groups" style="left:5.56%;top:29.69%;width:88.89%;height:9.47%"><span>groups</span></a>
+  <a href="#identity" style="left:5.56%;top:40.33%;width:43.52%;height:9.15%"><span>identity</span></a>
+  <a href="#sox" style="left:50.93%;top:40.33%;width:43.52%;height:9.15%"><span>sox</span></a>
+  <a href="#write" style="left:5.56%;top:50.65%;width:88.89%;height:10.87%"><span>write</span></a>
+  <a href="#eval" style="left:5.56%;top:62.68%;width:43.52%;height:9.15%"><span>eval</span></a>
+  <a href="#risk" style="left:50.93%;top:62.68%;width:43.52%;height:9.15%"><span>risk</span></a>
+  <a href="#except" style="left:5.56%;top:73.00%;width:88.89%;height:8.35%"><span>except</span></a>
+  <a href="#audit" style="left:5.56%;top:82.52%;width:43.52%;height:6.71%"><span>audit</span></a>
+  <a href="#ops" style="left:50.93%;top:82.52%;width:43.52%;height:6.71%"><span>ops</span></a>
+  <a href="#where" style="left:5.56%;top:90.40%;width:88.89%;height:5.19%"><span>where</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#rollout">2 上线</a><a href="#groups">3 五组</a><a href="#identity">4 身份</a><a href="#sox">5 审批</a><a href="#write">6 写操作</a><a href="#eval">7 评测</a><a href="#risk">8 阈值</a><a href="#except">9 异常</a><a href="#audit">10 审计</a><a href="#ops">11 运维</a><a href="#where">放哪里</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>读和写是两回事</h2>
+  <p>作者 Thomas LJ 自我介绍为 Varick Agents 的工程负责人。帖子是一份清单：在让 LLM agent 对 ERP、工单系统、合同等系统<b>执行写操作</b>之前，他们逐条检查的 30 件事。</p><p>他的出发点：让 agent 读东西、做总结是一回事，让它在系统里动手是另一回事。</p><div class="mine"><b>Miko 图解：</b>这份清单的重心是写操作和可审计，而不是模型能力。<svg viewBox="0 0 720 256" width="100%" role="img" aria-label="清单的共同方向：把约束从 prompt 挪进代码、权限和流程" style="display:block;max-width:720px;margin:14px auto 4px;font-family:inherit"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d3d3a"/></marker><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><text x="170.0" y="28.0" font-size="15" fill="#5e5d59" font-weight="bold" text-anchor="middle">写在 prompt 里（会变）</text><text x="550.0" y="28.0" font-size="15" fill="#d97757" font-weight="bold" text-anchor="middle">挪到 prompt 外（不会变）</text><rect x="10.0" y="44.0" width="320.0" height="40.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="170.0" y="68.5" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">「每天别付太多」</text><rect x="390.0" y="44.0" width="320.0" height="40.0" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="550.0" y="68.5" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">代码里的金额和次数上限</text><line x1="336.0" y1="64.0" x2="384.0" y2="64.0" stroke="#d97757" stroke-width="1.8" marker-end="url(#aa)"/><rect x="10.0" y="94.0" width="320.0" height="40.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="170.0" y="118.5" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">「这笔已获批准」</text><rect x="390.0" y="94.0" width="320.0" height="40.0" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="550.0" y="118.5" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">审批人本人在系统里操作</text><line x1="336.0" y1="114.0" x2="384.0" y2="114.0" stroke="#d97757" stroke-width="1.8" marker-end="url(#aa)"/><rect x="10.0" y="144.0" width="320.0" height="40.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="170.0" y="168.6" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">「按这些规则判断」</text><rect x="390.0" y="144.0" width="320.0" height="40.0" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="550.0" y="168.6" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">Git 里有版本的规则表</text><line x1="336.0" y1="164.0" x2="384.0" y2="164.0" stroke="#d97757" stroke-width="1.8" marker-end="url(#aa)"/><rect x="10.0" y="194.0" width="320.0" height="40.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="170.0" y="218.6" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">「密钥是……」</text><rect x="390.0" y="194.0" width="320.0" height="40.0" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="550.0" y="218.6" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">vault，只有工具层读取</text><line x1="336.0" y1="214.0" x2="384.0" y2="214.0" stroke="#d97757" stroke-width="1.8" marker-end="url(#aa)"/></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="rollout">
+  <h2><span class="n">2</span>上线路径：四步放权</h2>
+  <p>帖子配图给出的路径是：只读 → Dry run → 真实流量上的 shadow mode → 写权限。</p><div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 720 120" width="100%" role="img" aria-label="作者给的上线路径：权限一步步放开" style="display:block;max-width:720px;margin:14px auto 4px;font-family:inherit"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d3d3a"/></marker><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><line x1="97.5" y1="40" x2="622.5" y2="40" stroke="#d9d5c8" stroke-width="3"/><circle cx="97.5" cy="40" r="9" fill="#e3dacc"/><text x="97.5" y="24.0" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">阶段 1</text><text x="97.5" y="70.0" font-size="13" fill="#141413" font-weight="normal" text-anchor="middle">只读：先看不动</text><circle cx="272.5" cy="40" r="9" fill="#e3dacc"/><text x="272.5" y="24.0" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">阶段 2</text><text x="272.5" y="70.0" font-size="13" fill="#141413" font-weight="normal" text-anchor="middle">Dry run：算出要写什么，</text><text x="272.5" y="87.0" font-size="13" fill="#141413" font-weight="normal" text-anchor="middle">不写</text><circle cx="447.5" cy="40" r="9" fill="#3d3d3a"/><text x="447.5" y="24.0" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">阶段 3</text><text x="447.5" y="70.0" font-size="13" fill="#141413" font-weight="normal" text-anchor="middle">Shadow mode：真实流量上</text><text x="447.5" y="87.0" font-size="13" fill="#141413" font-weight="normal" text-anchor="middle">和人对比</text><circle cx="622.5" cy="40" r="9" fill="#d97757"/><text x="622.5" y="24.0" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">阶段 4</text><text x="622.5" y="70.0" font-size="13" fill="#141413" font-weight="normal" text-anchor="middle">写权限：过了才给</text></svg></div><p>Dry run（第 7 条）是 shadow mode 的前提：agent 能算出「它会写什么」而不真写，才能拿去和人的处理结果对比。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="groups">
+  <h2><span class="n">3</span>30 条分五组</h2>
+  <p>原帖条目编号不按组排；下面每节按组整理，括号里标出原编号。</p><ul><li>身份与权限 5 条：第 1、2、3、18、19 条。</li><li>每一次写操作 8 条：第 4–7、14–17 条。</li><li>评测 7 条：第 8–13、23 条。</li><li>异常处理 4 条：第 24–27 条。</li><li>审计与运维 6 条：第 20–22、28–30 条。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="identity">
+  <h2><span class="n">4</span>身份与权限</h2>
+  <ul><li><b>独立账号（1）：</b>agent 在 ERP 和 Entra、Okta 这类身份系统里有自己的账号。</li><li><b>只给具名的写工具（2）：</b>明确列出要用的写操作，不给通用写接口。</li><li><b>行级权限跟随用户（18）：</b>代某个用户干活时，只能看到这个用户平时能看的数据，比如应付账款的人看不到薪资。</li><li><b>凭证放在 vault（19）：</b>只由工具层读取，不进 prompt，也不进日志。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="sox">
+  <h2><span class="n">5</span>需要某个人审批时，agent 不能代签</h2>
+  <p>第 3 条和配图里的红字是全帖最重的一点：需要具体某个人批准时，由这个人自己在系统里改。理由是 SOX 要求问责具体到人，agent 在变更上加一条「已获批准」的评论补不回审计链。</p><div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 720 206" width="100%" role="img" aria-label="需要某个人审批时：agent 不能代签" style="display:block;max-width:720px;margin:14px auto 4px;font-family:inherit"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d3d3a"/></marker><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><text x="170.0" y="28.0" font-size="15" fill="#5e5d59" font-weight="bold" text-anchor="middle">过不了审计</text><text x="550.0" y="28.0" font-size="15" fill="#d97757" font-weight="bold" text-anchor="middle">作者的做法</text><rect x="10.0" y="44.0" width="320.0" height="40.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="170.0" y="68.5" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">agent 改了记录</text><rect x="390.0" y="44.0" width="320.0" height="40.0" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="550.0" y="68.5" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">agent 准备好变更</text><rect x="10.0" y="94.0" width="320.0" height="40.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="170.0" y="118.5" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">在变更上留言「已获批准」</text><rect x="390.0" y="94.0" width="320.0" height="40.0" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="550.0" y="118.5" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">审批人本人在系统里改</text><rect x="10.0" y="144.0" width="320.0" height="40.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="170.0" y="168.6" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">问责落不到具体的人</text><rect x="390.0" y="144.0" width="320.0" height="40.0" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="550.0" y="168.6" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">审计链指向这个人</text></svg></div><p class="mine"><b>Miko 解读：</b>这是作者对审计要求的解读，具体以各公司自己的审计口径为准。对建 agent 的人，可借鉴的是形态：agent 负责把变更准备好，最后一步留给有权限的人本人。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="write">
+  <h2><span class="n">6</span>每一次写操作：八道关</h2>
+  <ul><li><b>计算交给代码（4）：</b>汇率、日期、三单匹配容差用可单测的代码算。</li><li><b>写前 schema 校验（5）：</b>用 Pydantic 或 JSON Schema，失败进异常队列，不自动重试。</li><li><b>幂等键（6）、dry run（7）。</b></li><li><b>金额和次数上限写在代码里（14）：</b>每天最大金额、最大写入量。</li><li><b>按对象回滚（15）。</b></li><li><b>尊重目标系统限流（16）：</b>作者举了 NetSuite 的并发限制和 Salesforce 的每日 API 限额，别让 agent 把人锁在系统外。</li><li><b>写前先读状态（17）：</b>账期是否已关、是否在变更冻结期。</li></ul><div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 560 438" width="100%" role="img" aria-label="一次写操作要过的关卡（Miko 按第二组排的顺序）" style="display:block;max-width:560px;margin:14px auto 4px;font-family:inherit"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d3d3a"/></marker><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><rect x="60.0" y="14.0" width="440.0" height="50.0" rx="10" fill="#141413" stroke="#d9d5c8"/><text x="280.0" y="43.9" font-size="15" fill="#fff" font-weight="bold" text-anchor="middle">要写一条记录</text><line x1="280.0" y1="66.0" x2="280.0" y2="84.0" stroke="#3d3d3a" stroke-width="1.8" marker-end="url(#ah)"/><rect x="60.0" y="86.0" width="440.0" height="50.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="280.0" y="108.1" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">先读状态</text><text x="280.0" y="126.8" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">账期关了吗？在冻结期吗？</text><line x1="280.0" y1="138.0" x2="280.0" y2="156.0" stroke="#3d3d3a" stroke-width="1.8" marker-end="url(#ah)"/><rect x="60.0" y="158.0" width="440.0" height="50.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="280.0" y="180.1" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">代码算数 + schema 校验</text><text x="280.0" y="198.8" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">失败进异常队列，不自动重试</text><line x1="280.0" y1="210.0" x2="280.0" y2="228.0" stroke="#3d3d3a" stroke-width="1.8" marker-end="url(#ah)"/><rect x="60.0" y="230.0" width="440.0" height="50.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="280.0" y="252.1" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">上限、幂等键、限流</text><text x="280.0" y="270.8" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">代码强制，不靠 prompt</text><line x1="280.0" y1="282.0" x2="280.0" y2="300.0" stroke="#3d3d3a" stroke-width="1.8" marker-end="url(#ah)"/><rect x="60.0" y="302.0" width="440.0" height="50.0" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="280.0" y="331.9" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">写入（或 dry run）</text><line x1="280.0" y1="354.0" x2="280.0" y2="372.0" stroke="#3d3d3a" stroke-width="1.8" marker-end="url(#ah)"/><rect x="60.0" y="374.0" width="440.0" height="50.0" rx="10" fill="#ffffff" stroke="#d9d5c8"/><text x="280.0" y="403.9" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">可按对象回滚</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="eval">
+  <h2><span class="n">7</span>评测</h2>
+  <ul><li><b>Shadow mode（8）：</b>在真实流量上跑，和人工处理结果对比。</li><li><b>golden set 来自真实记录（9）：</b>不是理想化的 happy path，由真正干这活的人打标签。</li><li><b>边界用例加权（10）：</b>比如新员工入职日期在两个系统里对不上、供应商有两个收款地址；agent 必须过了这些才算够好。</li><li><b>评测真的会判失败（11）：</b>不是写死永远通过。</li><li><b>固定模型和 prompt 版本（23）：</b>升级时先过 golden set，再跑 shadow mode。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="risk">
+  <h2><span class="n">8</span>阈值按动作风险设</h2>
+  <p>第 12、13 条：用 LLM 评分时换一个模型和 prompt，能用确定性方法就用确定性方法；评测阈值可配置，不同动作不同标准。</p><div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 720 156" width="100%" role="img" aria-label="评测阈值按动作类型设（作者的例子）" style="display:block;max-width:720px;margin:14px auto 4px;font-family:inherit"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d3d3a"/></marker><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><text x="170.0" y="28.0" font-size="15" fill="#5e5d59" font-weight="bold" text-anchor="middle">低风险动作</text><text x="550.0" y="28.0" font-size="15" fill="#d97757" font-weight="bold" text-anchor="middle">高风险动作</text><rect x="10.0" y="44.0" width="320.0" height="40.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="170.0" y="68.5" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">给一张 400 美元的发票编码</text><rect x="390.0" y="44.0" width="320.0" height="40.0" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="550.0" y="68.5" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">一笔 400 万美元的付款</text><rect x="10.0" y="94.0" width="320.0" height="40.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="170.0" y="118.5" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">阈值可以放宽</text><rect x="390.0" y="94.0" width="320.0" height="40.0" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="550.0" y="118.5" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">阈值必须严</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="except">
+  <h2><span class="n">9</span>异常处理：推翻要回流</h2>
+  <ul><li><b>异常队列有人负责（24）：</b>放在团队真在用的工具里（ServiceNow、Jira、Slack、Teams 都行），有明确负责人。</li><li><b>异常带上下文（25）：</b>写明进队原因、原始单据和拟议改动。</li><li><b>人工推翻要回流（26）：</b>记录下来，把前后对比加进评测集。</li><li><b>业务规则由流程负责人维护（27）：</b>放在 Git 里有版本的表中，不写在 prompt 里。</li></ul><div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 700 360" width="100%" role="img" aria-label="异常处理闭环：人工推翻回流到评测" style="display:block;max-width:700px;margin:14px auto 4px;font-family:inherit"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d3d3a"/></marker><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><line x1="391.4" y1="86.0" x2="458.1" y2="144.0" stroke="#d97757" stroke-width="1.8" marker-end="url(#aa)"/><line x1="458.1" y1="216.0" x2="391.4" y2="274.0" stroke="#d97757" stroke-width="1.8" marker-end="url(#aa)"/><line x1="308.6" y1="274.0" x2="241.9" y2="216.0" stroke="#d97757" stroke-width="1.8" marker-end="url(#aa)"/><line x1="241.9" y1="144.0" x2="308.6" y2="86.0" stroke="#d97757" stroke-width="1.8" marker-end="url(#aa)"/><rect x="265.0" y="20.0" width="170.0" height="60.0" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="350.0" y="47.1" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">异常队列</text><text x="350.0" y="64.6" font-size="11.5" fill="#5e5d59" font-weight="normal" text-anchor="middle">团队真在用的工具</text><rect x="414.5" y="150.0" width="170.0" height="60.0" rx="10" fill="#ffffff" stroke="#d9d5c8"/><text x="499.5" y="177.1" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">负责人处理</text><text x="499.5" y="194.6" font-size="11.5" fill="#5e5d59" font-weight="normal" text-anchor="middle">看原因、单据、拟议改动</text><rect x="265.0" y="280.0" width="170.0" height="60.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="350.0" y="307.1" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">人推翻 agent</text><text x="350.0" y="324.6" font-size="11.5" fill="#5e5d59" font-weight="normal" text-anchor="middle">记录前后对比</text><rect x="115.5" y="150.0" width="170.0" height="60.0" rx="10" fill="#e3dacc" stroke="#d9d5c8"/><text x="200.5" y="177.1" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">评测集</text><text x="200.5" y="194.6" font-size="11.5" fill="#5e5d59" font-weight="normal" text-anchor="middle">加进 golden set</text><text x="350.0" y="185.0" font-size="13" fill="#5e5d59" font-weight="bold" text-anchor="middle">规则进 Git</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="audit">
+  <h2><span class="n">10</span>审计</h2>
+  <ul><li><b>日志脱敏（20）。</b></li><li><b>留存期按数据类型定（21）：</b>合同、财务数据可能要更长，不能用系统默认的短期限。</li><li><b>可回放的 trace（22）：</b>作者建议用 OpenTelemetry、Langfuse 这类工具。</li></ul><div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 720 114" width="100%" role="img" aria-label="审计人员要能回放的完整过程" style="display:block;max-width:720px;margin:14px auto 4px;font-family:inherit"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d3d3a"/></marker><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><rect x="10.0" y="14.0" width="116.0" height="60.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="68.0" y="48.9" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">输入</text><line x1="129.0" y1="44.0" x2="153.0" y2="44.0" stroke="#3d3d3a" stroke-width="1.8" marker-end="url(#ah)"/><rect x="156.0" y="14.0" width="116.0" height="60.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="214.0" y="48.9" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">检索到的数据</text><line x1="275.0" y1="44.0" x2="299.0" y2="44.0" stroke="#3d3d3a" stroke-width="1.8" marker-end="url(#ah)"/><rect x="302.0" y="14.0" width="116.0" height="60.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="360.0" y="48.9" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">工具调用</text><line x1="421.0" y1="44.0" x2="445.0" y2="44.0" stroke="#3d3d3a" stroke-width="1.8" marker-end="url(#ah)"/><rect x="448.0" y="14.0" width="116.0" height="60.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="506.0" y="48.9" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">模型版本</text><line x1="567.0" y1="44.0" x2="591.0" y2="44.0" stroke="#3d3d3a" stroke-width="1.8" marker-end="url(#ah)"/><rect x="594.0" y="14.0" width="116.0" height="60.0" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="652.0" y="48.9" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">写操作</text><text x="360.0" y="106.0" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">日志脱敏，留存期按数据类型定（合同、财务可能更长）</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="ops">
+  <h2><span class="n">11</span>运维</h2>
+  <ul><li><b>结果指标和告警（28）：</b>无异常完成的比例、人做出不同改动的频率、运行成本；指标变化时告警。</li><li><b>一键切到只读（29）：</b>kill switch。</li><li><b>runbook 和值班（30）：</b>出问题有人能修。</li></ul><p>帖子结尾问读者的 agent 能拿几分，并说他们已在生产环境做了 100 多个 agent，这是作者自己的说法。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="where">
+  <h2>约束放在哪里</h2>
+  <p class="mine"><b>Miko 解读：</b>把清单倒过来读，就是一张「约束归属表」：会被模型误解或忽略的约束，不该只存在于 prompt 里。金额上限进代码，审批留给人本人，业务规则进有版本的表由流程负责人改，凭证进 vault 只让工具层碰。这样换模型、改 prompt 时，最危险的那几条不会跟着变。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://x.com/thmslj/status/2131907047390409112">Thomas LJ（@thmslj）的 X 帖子</a>，2026-12。长图和文中示意图为 Miko 精读重绘，不是原文配图；清单和观点为原文作者的，SOX 部分是作者的解读。</p>
+</footer>
+</div>
+</body>
+</html>

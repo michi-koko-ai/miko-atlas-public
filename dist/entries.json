@@ -2728,7 +2728,8 @@
     "erp",
     "audit"
    ],
-   "sharedAt": "2026-12-12"
+   "sharedAt": "2026-12-12",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-12-erp-write-30-checks/"
   },
   {
    "id": "2026-12-12-harness-engineering",
@@ -10420,6 +10421,13 @@
     "target": "img/one-pager.webp"
    },
    {
+    "id": "poster-2026-12-12-erp-write-30-checks",
+    "format": "一图精读",
+    "title": "Agent 写入 ERP 前的 30 项检查",
+    "parent": "2026-12-12-erp-write-30-checks",
+    "target": "img/one-pager.webp"
+   },
+   {
     "id": "poster-2026-12-11-bwrap-agent-sandbox",
     "format": "一图精读",
     "title": "从零设计一个 Agent Sandbox：沙箱背后的 Linux 底层知识",
@@ -11145,7 +11153,8 @@
     "subjects": [
      "teams"
     ],
-    "label": "X 帖子"
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
    },
    "2026-12-12-harness-engineering": {
     "channel": "reading",

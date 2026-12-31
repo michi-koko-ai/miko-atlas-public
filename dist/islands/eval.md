@@ -107,6 +107,7 @@
   - 收获：提示里每一条要求都必须被判分器如实检查，否则强模型学到的是“指令是可选的”；只判结果不判过程：文中的 kernel 任务禁用 Triton，agent 却把 Triton 产物塞进 .cu 文件拿了满分；放弃“逼真”，用真实感换安全：沙箱化的环境本来就会被看出来；奖励“做得更好”而不是“过一条线”，任务才不会饱和，比如椭圆曲线秩的纪录
 - [Agent 写入 ERP 前的 30 项检查](https://x.com/thmslj/status/2131907047390409112) — 让 agent 在 ERP、工单、合同等系统里执行写操作之前要逐条过的 30 件事，分成身份权限、每次写入、评测、异常处理、审计运维五组，上线路径是只读、dry run、shadow mode，最后才给写权限。（X 帖子 · 2026-12-12）
   - 收获：几乎每一条都把约束从 prompt 挪进代码、权限系统或流程：金额上限、幂等键、schema 校验、可按对象回滚；在 SOX 场景下需要具体某个人审批时，由这个人自己在系统里操作，agent 不能代签；golden set 取自真实历史记录并给边界用例加权，评分模型和 agent 分开，阈值按动作风险设；要有可回放的 trace、一键切回只读的开关和值班手册
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-12-erp-write-30-checks/
 - [从零设计一个 Agent Sandbox：沙箱背后的 Linux 底层知识](https://x.com/antiAIvo/status/2131029999323078930) — 讲清楚 bwrap 这类轻量沙箱怎么用 Linux 的挂载和命名空间，把 agent 跑的每一条 shell 命令关进隔离环境，挡住删桌面、读配置、偷偷联网。（X 帖子 · 2026-12-11）
   - 收获：一旦交给 bash 子进程，应用层路径校验就拦不住，必须靠操作系统的隔离原语；绑定挂载不复制数据：根目录只读，只把当前项目开成可写；/tmp 换成内存 tmpfs，退出即清空；Mount、PID、Network、User 四种命名空间分别隔离挂载表、进程、网络和权限，User Namespace 让沙箱不用 sudo；轻量沙箱保护的是项目之外的整台电脑，项目内靠 git 兜底；容器里常禁用 User Namespace，需要 Landlock 降级
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-11-bwrap-agent-sandbox/
