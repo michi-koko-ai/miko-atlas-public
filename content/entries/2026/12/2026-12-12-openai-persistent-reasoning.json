@@ -23,5 +23,6 @@
     "responses-api",
     "openai"
   ],
-  "sharedAt": "2026-12-12"
+  "sharedAt": "2026-12-12",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-12-openai-persistent-reasoning/"
 }

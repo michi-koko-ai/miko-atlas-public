@@ -2784,7 +2784,8 @@
     "responses-api",
     "openai"
    ],
-   "sharedAt": "2026-12-12"
+   "sharedAt": "2026-12-12",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-12-openai-persistent-reasoning/"
   },
   {
    "id": "2026-12-12-persistent-agent-field-guide",
@@ -10421,6 +10422,13 @@
     "target": "img/one-pager.webp"
    },
    {
+    "id": "poster-2026-12-12-openai-persistent-reasoning",
+    "format": "一图精读",
+    "title": "Persistent reasoning（OpenAI API 指南）",
+    "parent": "2026-12-12-openai-persistent-reasoning",
+    "target": "img/one-pager.webp"
+   },
+   {
     "id": "poster-2026-12-12-erp-write-30-checks",
     "format": "一图精读",
     "title": "Agent 写入 ERP 前的 30 项检查",
@@ -11168,7 +11176,8 @@
     "subjects": [
      "inference"
     ],
-    "label": "链接"
+    "label": "链接",
+    "poster": "img/one-pager.webp"
    },
    "2026-12-12-persistent-agent-field-guide": {
     "channel": "reading",

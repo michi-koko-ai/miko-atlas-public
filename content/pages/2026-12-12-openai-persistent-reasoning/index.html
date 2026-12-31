@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 OpenAI Persistent reasoning</title>
+<meta name="claude:search" content="一张长图概括 OpenAI 开发者文档 Persistent reasoning 指南：Responses API 的测试版功能，给模型一个目标，在多次工具调用之间持续推理，最长 24 小时。怎么开启（deadline 24h + clock 工具，不设 reasoning effort）、和高 effort 的区别、deadline 何时续期、跨请求接续、过期处理、崩溃恢复和限制。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>OpenAI Persistent reasoning：让模型围绕一个目标工作 24 小时</h1>
+  <p>OpenAI 开发者文档 · Responses API 指南（beta）· 2026-12 · <a href="https://developers.openai.com/api/docs/guides/persistent-reasoning">原文</a> · 中文要点</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="5482" alt="一图读懂 OpenAI Persistent reasoning。依次是一句话和开启三件事、与高 reasoning effort 的区别和适合的任务、24 小时窗口的时间例子、deadline 会续期和不会续期的情况、跨请求接续三种方式、过期和崩溃恢复、限制和注意事项，以及给建 agent 的人的四点。">
+  <a href="#core" style="left:5.56%;top:12.48%;width:88.89%;height:10.50%"><span>core</span></a>
+  <a href="#vs" style="left:5.56%;top:24.29%;width:43.52%;height:10.29%"><span>vs</span></a>
+  <a href="#fit" style="left:50.93%;top:24.29%;width:43.52%;height:10.29%"><span>fit</span></a>
+  <a href="#window" style="left:5.56%;top:35.89%;width:88.89%;height:8.89%"><span>window</span></a>
+  <a href="#renew" style="left:5.56%;top:46.10%;width:43.52%;height:8.54%"><span>renew</span></a>
+  <a href="#norenew" style="left:50.93%;top:46.10%;width:43.52%;height:8.54%"><span>norenew</span></a>
+  <a href="#modes" style="left:5.56%;top:55.95%;width:88.89%;height:8.89%"><span>modes</span></a>
+  <a href="#expire" style="left:5.56%;top:66.16%;width:43.52%;height:11.60%"><span>expire</span></a>
+  <a href="#crash" style="left:50.93%;top:66.16%;width:43.52%;height:11.60%"><span>crash</span></a>
+  <a href="#limits" style="left:5.56%;top:79.07%;width:43.52%;height:8.83%"><span>limits</span></a>
+  <a href="#notes" style="left:50.93%;top:79.07%;width:43.52%;height:8.83%"><span>notes</span></a>
+  <a href="#take" style="left:5.56%;top:89.22%;width:88.89%;height:5.84%"><span>take</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#vs">2 区别</a><a href="#fit">3 适合</a><a href="#window">4 窗口</a><a href="#renew">5 续期</a><a href="#norenew">6 不续期</a><a href="#modes">7 接续</a><a href="#expire">8 过期</a><a href="#crash">9 恢复</a><a href="#limits">10 限制</a><a href="#notes">11 注意</a><a href="#take">启示</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>给目标，也给时间</h2>
+  <p>Persistent reasoning 是 Responses API 里的 beta 功能：让模型（文档用的是 GPT-6.3 Astra）围绕一个目标，跨多次工具调用持续工作，最长 24 小时。模型自己管时间：反复尝试、质疑自己的假设、用上一次的结果改进下一次。文档说它比 <code>max</code> reasoning effort 还能在单个任务上投入更多时间。</p><div class="box"><b>开启方式：</b>创建 response 时把 <code>reasoning.experimental.persistent.deadline</code> 设为 <code>"24h"</code>（唯一支持的值），加上 hosted <code>clock</code> 工具，不设 reasoning effort。文档示例用 background 模式，任务是给 12 支球队排 11 周的赛程。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="vs">
+  <h2><span class="n">2</span>和高 reasoning effort 的区别</h2>
+  <div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 720 206" width="100%" role="img" aria-label="两种花更多算力的方式（同一请求里二选一）" style="display:block;max-width:720px;margin:14px auto 4px;font-family:inherit"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d3d3a"/></marker><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><text x="170.0" y="28.0" font-size="15" fill="#5e5d59" font-weight="bold" text-anchor="middle">高 reasoning effort</text><text x="550.0" y="28.0" font-size="15" fill="#d97757" font-weight="bold" text-anchor="middle">Persistent reasoning</text><rect x="10.0" y="44.0" width="320.0" height="40.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="170.0" y="68.5" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">一次推理里多花 token</text><rect x="390.0" y="44.0" width="320.0" height="40.0" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="550.0" y="68.5" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">在 deadline 前自己分配时间</text><rect x="10.0" y="94.0" width="320.0" height="40.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="170.0" y="118.5" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">想得更久，但只答一次</text><rect x="390.0" y="94.0" width="320.0" height="40.0" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="550.0" y="118.5" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">尝试 → 检验 → 用结果改下一次</text><rect x="10.0" y="144.0" width="320.0" height="40.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="170.0" y="168.6" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">例：诊断一个 bug</text><rect x="390.0" y="144.0" width="320.0" height="40.0" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="550.0" y="168.6" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">例：反复修 bug，截止前验证</text></svg></div><p>文档给的对比：同一个 prompt（修正 <code>year % 4 == 0</code> 的闰年判断，并检查 1900、2000、2024），一个请求设高 effort，另一个去掉 effort、设 24 小时 deadline 并加 clock，两个都跑 background 模式。</p><p>文档提醒：persistent reasoning 可能明显增加 token 用量和成本，上规模前先对比两种方式的质量和用量。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="fit">
+  <h2><span class="n">3</span>适合什么任务</h2>
+  <p>文档点名的例子是代码迁移、游戏开发，以及监控长时间运行的作业。更一般的说法是：<b>模型能自己评估进度的任务</b>，比如打磨设计、解决排期冲突、逐条检查方案是否满足约束。</p><p class="mine"><b>Miko 解读：</b>关键在有没有客观的自检信号（测试、约束检查器）。没有信号的任务，多给的时间可能只是多花 token。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="window">
+  <h2><span class="n">4</span>一个 24 小时窗口</h2>
+  <p>响应里有两类时间项：<code>reasoning_deadline</code>（绝对 UTC 截止时间）和 <code>current_time_reminder</code>（当前时间）。模型查看 clock 时，API 返回一对 <code>call_id</code> 相同的 <code>clock_call</code> 和 <code>clock_call_output</code>，clock 的结果不需要你回传。</p><div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 720 142" width="100%" role="img" aria-label="文档里的时间例子：一个 24 小时窗口" style="display:block;max-width:720px;margin:14px auto 4px;font-family:inherit"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d3d3a"/></marker><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><line x1="97.5" y1="40" x2="622.5" y2="40" stroke="#d9d5c8" stroke-width="3"/><circle cx="97.5" cy="40" r="9" fill="#3d3d3a"/><text x="97.5" y="24.0" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">12-07 14:00 UTC</text><text x="97.5" y="70.0" font-size="13" fill="#141413" font-weight="normal" text-anchor="middle">turn 开始，reason =</text><text x="97.5" y="87.0" font-size="13" fill="#141413" font-weight="normal" text-anchor="middle">activated</text><circle cx="272.5" cy="40" r="9" fill="#d97757"/><text x="272.5" y="24.0" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">14:20</text><text x="272.5" y="70.0" font-size="13" fill="#141413" font-weight="normal" text-anchor="middle">模型查 clock：还剩 23 小</text><text x="272.5" y="87.0" font-size="13" fill="#141413" font-weight="normal" text-anchor="middle">时 40 分</text><circle cx="447.5" cy="40" r="9" fill="#e3dacc"/><text x="447.5" y="24.0" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">……</text><text x="447.5" y="70.0" font-size="13" fill="#141413" font-weight="normal" text-anchor="middle">反复尝试、自检</text><circle cx="622.5" cy="40" r="9" fill="#c4553a"/><text x="622.5" y="24.0" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">12-08 14:00 UTC</text><text x="622.5" y="70.0" font-size="13" fill="#141413" font-weight="normal" text-anchor="middle">deadline</text><text x="360.0" y="136.0" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">排队等待、等工具返回的时间都算在窗口里</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="renew">
+  <h2><span class="n">5</span>deadline 什么时候续期</h2>
+  <p>每个 response 都看一下 output 里有没有新的 <code>reasoning_deadline</code>，和上一个截止时间比较，再看 <code>reason</code>；没有新 item 就说明之前的 deadline 仍有效。</p><div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 720 176" width="100%" role="img" aria-label="deadline 什么时候变" style="display:block;max-width:720px;margin:14px auto 4px;font-family:inherit"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d3d3a"/></marker><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><text x="170.0" y="28.0" font-size="15" fill="#5e5d59" font-weight="bold" text-anchor="middle">会续期 24 小时</text><text x="550.0" y="28.0" font-size="15" fill="#d97757" font-weight="bold" text-anchor="middle">不会续期</text><rect x="10.0" y="44.0" width="320.0" height="50.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="170.0" y="66.1" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">模型给出最终答案后，开新 turn</text><text x="170.0" y="83.6" font-size="11.5" fill="#5e5d59" font-weight="normal" text-anchor="middle">reason = turn_start</text><rect x="390.0" y="44.0" width="320.0" height="50.0" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="550.0" y="66.1" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">返回工具结果、追加 instructions</text><text x="550.0" y="83.6" font-size="11.5" fill="#5e5d59" font-weight="normal" text-anchor="middle">没有新的 deadline item</text><rect x="10.0" y="104.0" width="320.0" height="50.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="170.0" y="126.1" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">在 input 里放 configuration_update</text><text x="170.0" y="143.6" font-size="11.5" fill="#5e5d59" font-weight="normal" text-anchor="middle">reason = updated</text><rect x="390.0" y="104.0" width="320.0" height="50.0" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="550.0" y="126.1" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">中途 steer；compaction 之后</text><text x="550.0" y="143.6" font-size="11.5" fill="#5e5d59" font-weight="normal" text-anchor="middle">可能再报 activated，但时间不变</text></svg></div><p>要在当前 turn 内再续 24 小时：在工具结果之后往 input 里追加一个 <code>configuration_update</code> item（带同样的 persistent 设置），并保留原来的 tools；API 会返回新的 deadline，reason 为 <code>updated</code>。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="norenew">
+  <h2><span class="n">6</span>哪些事不续期</h2>
+  <ul><li><b>工具结果、追加 instructions：</b>保持当前截止时间。</li><li><b>中途 steer：</b>WebSocket 模式下可以在模型工作中途发消息调整方向，但不会延长 deadline；如果消息到达时模型已结束当前 turn，它会开启新 turn，拿到新的 24 小时。API 接受后发 <code>response.steer.accepted</code>，再监听下一个 <code>response.created</code> 拿新的 response ID。</li><li><b>上下文压缩之后：</b>API 可能再次返回 <code>activated</code>，但 deadline 不变，模型不会多拿 24 小时。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="modes">
+  <h2><span class="n">7</span>跨请求接续三种方式</h2>
+  <div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 720 138" width="100%" role="img" aria-label="跨请求接续的三种方式" style="display:block;max-width:720px;margin:14px auto 4px;font-family:inherit"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d3d3a"/></marker><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><rect x="10.0" y="14.0" width="213.3" height="84.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="116.7" y="45.3" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">Stored response</text><text x="116.7" y="64.0" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">previous_response_id + 只发新</text><text x="116.7" y="79.6" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">输入</text><line x1="226.3" y1="56.0" x2="250.3" y2="56.0" stroke="#3d3d3a" stroke-width="1.8" marker-end="url(#ah)"/><rect x="253.3" y="14.0" width="213.3" height="84.0" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="360.0" y="45.3" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">Stateless HTTP</text><text x="360.0" y="64.0" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">store: false，按顺序回放全部</text><text x="360.0" y="79.6" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">output</text><line x1="469.7" y1="56.0" x2="493.7" y2="56.0" stroke="#3d3d3a" stroke-width="1.8" marker-end="url(#ah)"/><rect x="496.7" y="14.0" width="213.3" height="84.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="603.3" y="53.1" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">WebSocket</text><text x="603.3" y="71.8" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">连接上可用最新 ID；重连就回放</text><text x="360.0" y="130.0" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">每次接续都要重复原来的 reasoning 设置和 tools（含 clock）</text></svg></div><ul><li><b>Stored response：</b>把 <code>previous_response_id</code> 设为上一个 response 的 id，只发新输入（比如带匹配 <code>call_id</code> 的工具结果）；仍需要的顶层 instructions 要重复传。</li><li><b>Stateless HTTP：</b>设 <code>store: false</code>，从第一个请求起在 include 里加 <code>reasoning.encrypted_content</code>；每个 response 完成后，把它的 output 按顺序追加到上一次 input 后面，再加新输入。要保留时间项、加密推理、assistant 的 phase 值，以及工具调用和结果。</li><li><b>WebSocket：</b>同一连接上可用最新 ID；重连或遇到 <code>previous_response_not_found</code> 时，去掉 ID 回放历史。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="expire">
+  <h2><span class="n">8</span>deadline 过期怎么办</h2>
+  <p>等工具的时间也算进 deadline。已经在进行的一步可以在截止后完成；如果在下一步开始前时间用完，response 的 status 为 <code>incomplete</code>，原因是 <code>reasoning_deadline_exceeded</code>（流式下监听 <code>response.incomplete</code>）。</p><div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 720 142" width="100%" role="img" aria-label="过期的例子：工具结果来得太晚" style="display:block;max-width:720px;margin:14px auto 4px;font-family:inherit"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d3d3a"/></marker><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><line x1="97.5" y1="40" x2="622.5" y2="40" stroke="#d9d5c8" stroke-width="3"/><circle cx="97.5" cy="40" r="9" fill="#3d3d3a"/><text x="97.5" y="24.0" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">第 0 小时</text><text x="97.5" y="70.0" font-size="13" fill="#141413" font-weight="normal" text-anchor="middle">turn 开始</text><circle cx="272.5" cy="40" r="9" fill="#e3dacc"/><text x="272.5" y="24.0" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">第 23 小时</text><text x="272.5" y="70.0" font-size="13" fill="#141413" font-weight="normal" text-anchor="middle">模型调用你应用里的工具</text><circle cx="447.5" cy="40" r="9" fill="#c4553a"/><text x="447.5" y="24.0" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">第 24 小时</text><text x="447.5" y="70.0" font-size="13" fill="#141413" font-weight="normal" text-anchor="middle">deadline 到</text><circle cx="622.5" cy="40" r="9" fill="#c4553a"/><text x="622.5" y="24.0" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">第 25 小时</text><text x="622.5" y="70.0" font-size="13" fill="#141413" font-weight="normal" text-anchor="middle">你才返回结果 → HTTP 400</text><text x="360.0" y="136.0" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">解法：同一个 input 里先放工具结果，再放 configuration_update</text></svg></div><p>在请求顶层 reasoning 设置里再写一次 24h 不会续期。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="crash">
+  <h2><span class="n">9</span>崩溃恢复与幂等</h2>
+  <p>如果一个 function 会改外部系统，崩溃后外部改动可能已经完成，而你的应用没存下结果。文档的做法：</p><div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 600 366" width="100%" role="img" aria-label="崩溃恢复：先记账，再动手" style="display:block;max-width:600px;margin:14px auto 4px;font-family:inherit"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d3d3a"/></marker><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><rect x="60.0" y="14.0" width="480.0" height="50.0" rx="10" fill="#141413" stroke="#d9d5c8"/><text x="300.0" y="43.9" font-size="15" fill="#fff" font-weight="bold" text-anchor="middle">模型要调用一个改外部系统的 function</text><line x1="300.0" y1="66.0" x2="300.0" y2="84.0" stroke="#3d3d3a" stroke-width="1.8" marker-end="url(#ah)"/><rect x="60.0" y="86.0" width="480.0" height="50.0" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="300.0" y="115.9" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">先把操作和 call_id 写进持久存储</text><line x1="300.0" y1="138.0" x2="300.0" y2="156.0" stroke="#3d3d3a" stroke-width="1.8" marker-end="url(#ah)"/><rect x="60.0" y="158.0" width="480.0" height="50.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="300.0" y="187.9" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">执行，完成后持久保存结果</text><line x1="300.0" y1="210.0" x2="300.0" y2="228.0" stroke="#3d3d3a" stroke-width="1.8" marker-end="url(#ah)"/><rect x="60.0" y="230.0" width="480.0" height="50.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="300.0" y="259.9" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">崩溃恢复：用存下的结果作为同一 call_id 的输出</text><line x1="300.0" y1="282.0" x2="300.0" y2="300.0" stroke="#3d3d3a" stroke-width="1.8" marker-end="url(#ah)"/><rect x="60.0" y="302.0" width="480.0" height="50.0" rx="10" fill="#ffffff" stroke="#d9d5c8"/><text x="300.0" y="324.1" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">可能成功但没存结果：先去外部系统确认</text><text x="300.0" y="342.8" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">再决定要不要重试</text></svg></div><p>回放历史时也要避免重复已完成的外部改动。</p><p class="mine"><b>Miko 解读：</b>这本质上是幂等键 / outbox 模式。24 小时任务中途出事的概率高得多，适合在工具网关这一层统一实现，而不是让每个工具各自处理。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="limits">
+  <h2><span class="n">10</span>限制</h2>
+  <p>文档写明暂不支持：Conversations API、Responses API 的 <code>truncation</code> 参数、Responses API 的 multi-agent。功能是 beta，接口可能变化。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="notes">
+  <h2><span class="n">11</span>还要注意</h2>
+  <ul><li>你的客户端和代理可能比 deadline 更早超时，长请求建议用 background 模式再轮询结果。</li><li>需要认证的 remote MCP server：每个新请求（包括用 <code>previous_response_id</code> 的）都要在 MCP 工具的 authorization 字段里带当前有效的 access token；API 不保存它，deadline 也不会延长 token 的有效期。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="take">
+  <h2>给建 agent 的人</h2>
+  <p class="mine"><b>Miko 解读（不是文档内容）：</b></p><ul><li><b>预算从 token 变成墙钟时间：</b>harness 要显式记录 deadline 和每次的 reason，和自己的任务调度、SLA 对齐。自建 agent 也可以给模型一个时钟或预算工具。</li><li><b>对话存储：</b>stateless 模式要按顺序回放全部 output，包括不透明的加密字段，存储层不能只存消息文本，也不能做有损摘要。压缩不重置 deadline，说明上下文和时间预算是两条独立的状态线。</li><li><b>凭证刷新归 runtime 管：</b>长任务里每次请求都要注入新的 token。</li><li><b>编排在外层：</b>目前只适合单 agent 长任务。</li></ul><div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 720 108" width="100%" role="img" aria-label="Miko 设想：文档不支持 multi-agent 时，编排放在外层" style="display:block;max-width:720px;margin:14px auto 4px;font-family:inherit"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d3d3a"/></marker><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><rect x="10.0" y="14.0" width="152.5" height="78.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="86.2" y="42.3" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">编排者</text><text x="86.2" y="61.0" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">普通模式，负责拆分和汇</text><text x="86.2" y="76.6" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">总</text><line x1="165.5" y1="53.0" x2="189.5" y2="53.0" stroke="#3d3d3a" stroke-width="1.8" marker-end="url(#ah)"/><rect x="192.5" y="14.0" width="152.5" height="78.0" rx="10" fill="#141413" stroke="#d9d5c8"/><text x="268.8" y="50.1" font-size="15" fill="#fff" font-weight="bold" text-anchor="middle">持久推理 worker</text><text x="268.8" y="68.8" font-size="12" fill="#d9d5c8" font-weight="normal" text-anchor="middle">一个能自验证的长任务</text><line x1="348.0" y1="53.0" x2="372.0" y2="53.0" stroke="#3d3d3a" stroke-width="1.8" marker-end="url(#ah)"/><rect x="375.0" y="14.0" width="152.5" height="78.0" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="451.2" y="50.1" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">检查器</text><text x="451.2" y="68.8" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">测试或约束检查给出信号</text><line x1="530.5" y1="53.0" x2="554.5" y2="53.0" stroke="#3d3d3a" stroke-width="1.8" marker-end="url(#ah)"/><rect x="557.5" y="14.0" width="152.5" height="78.0" rx="10" fill="#ffffff" stroke="#d9d5c8"/><text x="633.8" y="50.1" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">结果</text><text x="633.8" y="68.8" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">回到编排者</text></svg></div><p class="mine">还可以用 turn 边界做检查点：中途 steer 不续期、新 turn 才续期，可以让模型阶段性交付，再由用户或编排者开新 turn，但总成本要另设上限。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://developers.openai.com/api/docs/guides/persistent-reasoning">OpenAI《Persistent reasoning》指南</a>，OpenAI 开发者文档，2026-12 阅读。长图和文中示意图为 Miko 精读重绘，不是官方图；功能为 beta，以官方文档为准。</p>
+</footer>
+</div>
+</body>
+</html>
