@@ -2,6 +2,36 @@
  "note": "Miko 的扁平搜索文档：条目、岛屿、见解、总结。anchor 是 index.html 里的锚点。",
  "docs": [
   {
+   "id": "entry:2026-12-31-rl-tasks-frontier-labs-sriraam",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-31-rl-tasks-frontier-labs-sriraam",
+   "island": "agents",
+   "date": "2026-12-31",
+   "title": "为前沿实验室造 RL 任务：验证器、探针与 QC",
+   "url": "https://x.com/27upon2/status/2138429742059598191",
+   "summary": "一线造 RL 任务经验：超级专家九性状、验证器质量=机械性×完整性、歧义须由世界+验证器消解、记忆/技能播种 harness、提示-验证器错配、质量-难度反比与读 rollouts、探针测评分器、QC 误报；2027 三方向：形式验证任务、非平稳多智能体世界、验证器科学。",
+   "insights": [
+    "读 rollouts、探针测每个评分器、版本归因 QC——可直接采纳。",
+    "歧义只有世界+验证器能消解时才合法；短提示+大世界是前沿形状。",
+    "厂商阈值（5% 丢弃等）是经验不是定律。"
+   ],
+   "tags": [
+    "RL 环境",
+    "评测",
+    "Agent 基础设施",
+    "rl-environments",
+    "evaluation",
+    "agent-infrastructure"
+   ],
+   "keywords": [
+    "rl-tasks",
+    "verifier",
+    "rollouts",
+    "probes",
+    "sriraam"
+   ]
+  },
+  {
    "id": "entry:2026-12-31-rl-one-trajectory-chengxi-li",
    "kind": "entry",
    "anchor": "#entry-2026-12-31-rl-one-trajectory-chengxi-li",
