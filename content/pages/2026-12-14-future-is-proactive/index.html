@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 The future is proactive</title>
+<meta name="claude:search" content="一张长图概括 Mintlify 联合创始人 Han Wang 的《The future is proactive》：编码 agent 的信任阶梯，从 workflow builder 到 always-on 的 Autopilot，内部工程 agent Elo 的第一周，dreamer 与 runner 架构和梦境树，以及“缺的是发现”的一人公司设想。点图上每一块跳到下方细节与 Miko 图解。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>The future is proactive：agent 自己发现问题、主动开口</h1>
+  <p>Han Wang（Mintlify 联合创始人）· X 长文 · 2026-12-14 · <a href="https://x.com/handotdev/status/2132548815358149086">原文</a> · 中文要点</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="6798" alt="一图读懂 The future is proactive：一句话结论；编码 agent 信任阶梯；Autopilot 的数字；Elo 第一周；周五 19 分钟时间线与 PR 计数；dreamer 与 runner 架构；梦境树；缺的是发现；分工。">
+  <a href="#core" style="left:5.56%;top:10.06%;width:88.89%;height:8.47%"><span>core</span></a>
+  <a href="#trust" style="left:5.56%;top:19.59%;width:88.89%;height:11.00%"><span>trust</span></a>
+  <a href="#autopilot" style="left:5.56%;top:31.65%;width:88.89%;height:5.06%"><span>autopilot</span></a>
+  <a href="#week" style="left:5.56%;top:37.77%;width:88.89%;height:6.28%"><span>week</span></a>
+  <a href="#fri" style="left:5.56%;top:45.11%;width:43.52%;height:9.36%"><span>fri</span></a>
+  <a href="#count" style="left:50.93%;top:45.11%;width:43.52%;height:9.36%"><span>count</span></a>
+  <a href="#arch" style="left:5.56%;top:55.53%;width:88.89%;height:17.84%"><span>arch</span></a>
+  <a href="#tree" style="left:5.56%;top:74.43%;width:88.89%;height:6.28%"><span>tree</span></a>
+  <a href="#notice" style="left:5.56%;top:81.77%;width:88.89%;height:8.47%"><span>notice</span></a>
+  <a href="#roles" style="left:5.56%;top:91.30%;width:88.89%;height:4.71%"><span>roles</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#trust">2 阶梯</a><a href="#autopilot">3 Autopilot</a><a href="#week">4 第一周</a><a href="#fri">5 19 分钟</a><a href="#count">6 一周后</a><a href="#arch">7 架构</a><a href="#tree">8 梦境树</a><a href="#notice">9 发现</a><a href="#roles">带走</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>下一步：agent 不再等我们开口</h2>
+  <p>文章开场是一条 Slack 消息：工程 agent 发现 3 个集成以同一种方式在失败，团队没人注意到，它问要不要开修复 PR。没人提示它。</p><p>作者的论点：模型越来越聪明，围绕 always-on agent 的 harness 越来越多，我们很快会更多地“回应” agent，而不是“提示”它。这份信任是过去四年一步步建立的，下一步也是最后一步，是 agent 不再等我们开口。</p><div class="box"><b>读前提醒：</b>这篇同时是 Elo 的发布文，案例经过挑选；采用率和 PR 数字都是作者自述。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="trust">
+  <h2><span class="n">2</span>四级信任阶梯</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>阶段</th><th>交给 agent 的</th><th>样子</th></tr></thead><tbody><tr><td data-l="阶段">Tab 接受</td><td data-l="交出">几行代码</td><td data-l="样子">灰色补全，逐行检查</td></tr><tr><td data-l="阶段">批准或拒绝</td><td data-l="交出">打字</td><td data-l="样子">贴报错，AI 跨文件提改动，人逐个看 diff</td></tr><tr><td data-l="阶段">交代就走开（现在）</td><td data-l="交出">整个修复</td><td data-l="样子">agent 追踪故障、改代码、跑测试，不停下来等批准</td></tr><tr><td data-l="阶段">让它自己开始（下一步）</td><td data-l="交出">发现问题</td><td data-l="样子">你看到的第一件事，是一个你还不知道的 bug 的修复</td></tr></tbody></table></div><p>只有当 agent 能跨服务追踪故障、验证假设、第一次修不好会改方向时，人才敢把整个修复交出去。前三级都还要人先发现问题、让 agent 开工；下一次跃迁是把“第一步”也交出去。</p><div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 742 244" width="100%" role="img" aria-label="编码 agent 的四级信任阶梯" style="max-width:742px;display:block;margin:14px auto;font-family:inherit"><defs><marker id="af1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mut)"/></marker><marker id="cf1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--clay)"/></marker></defs><rect x="10" y="148" width="170" height="62" rx="10" style="fill:var(--pale);stroke:var(--line);stroke-width:1.5"/><text x="95.0" y="170.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">Tab 接受</text><text x="95.0" y="190.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">交出几行代码</text><rect x="194" y="102" width="170" height="62" rx="10" style="fill:var(--pale);stroke:var(--line);stroke-width:1.5"/><text x="279.0" y="124.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">批准或拒绝</text><text x="279.0" y="144.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">交出打字</text><path d="M178,179.0 L192,133.0" style="fill:none;stroke:var(--mut);stroke-width:1.8" marker-end="url(#af1)"/><rect x="378" y="56" width="170" height="62" rx="10" style="fill:#fff;stroke:var(--line);stroke-width:1.5"/><text x="463.0" y="78.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">交代就走开</text><text x="463.0" y="98.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">交出整个修复 · 现在</text><path d="M362,133.0 L376,87.0" style="fill:none;stroke:var(--mut);stroke-width:1.8" marker-end="url(#af1)"/><rect x="562" y="10" width="170" height="62" rx="10" style="fill:var(--ink);stroke:var(--line);stroke-width:1.5"/><text x="647.0" y="32.0" text-anchor="middle" style="fill:#fff;font-size:15px;font-weight:700">让它自己开始</text><text x="647.0" y="52.0" text-anchor="middle" style="fill:#ddd;font-size:12px">交出“发现问题”</text><path d="M546,87.0 L560,41.0" style="fill:none;stroke:var(--clay);stroke-width:1.8" marker-end="url(#cf1)"/><text x="371.0" y="236" text-anchor="middle" style="fill:var(--mut);font-size:12.5px">每一级都是模型够格了才到来；前三级都还要人先发现问题</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="autopilot">
+  <h2><span class="n">3</span>Mintlify 做自更新文档学到的事</h2>
+  <ul><li><b>第一版是 workflow builder：</b>可以理解为专做自更新文档的 n8n——选触发器、贴 prompt、选仓库和工具。控制感让客户敢让 AI 碰文档。</li><li><b>采用率封顶 15%：</b>配置要花真功夫，常要支持团队陪着上电话，激活慢。</li><li><b>启发来自 Instinct：</b>靠对话设置自动化，而且“知道什么时候该开启下一次对话”。</li><li><b>重建 harness：</b>围绕 always-on agent Autopilot，接上 GitHub、Slack，由它自己判断文档什么时候要改并提出更新。作者说一个月内 80% 的组织用上，团队接受了 75% 的改动。</li></ul><div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 600 264" width="100%" role="img" aria-label="workflow builder 与 Autopilot 的对比" style="max-width:600px;display:block;margin:14px auto;font-family:inherit"><defs><marker id="af2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mut)"/></marker><marker id="cf2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--clay)"/></marker></defs><rect x="10" y="10" width="260" height="44" rx="10" style="fill:var(--pale);stroke:var(--line);stroke-width:1.5"/><text x="140.0" y="37.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">workflow builder</text><rect x="330" y="10" width="260" height="44" rx="10" style="fill:var(--soft);stroke:var(--line);stroke-width:1.5"/><text x="460.0" y="37.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">always-on Autopilot</text><path d="M278,32 L322,32" style="fill:none;stroke:var(--clay);stroke-width:1.8" marker-end="url(#cf2)"/><rect x="10" y="64" width="260" height="34" rx="8" style="fill:#fff;stroke:var(--line)"/><rect x="330" y="64" width="260" height="34" rx="8" style="fill:#fff;stroke:var(--line)"/><text x="140.0" y="86" text-anchor="middle" style="fill:var(--ink);font-size:13.5px">选触发器、贴 prompt、选工具</text><text x="460.0" y="86" text-anchor="middle" style="fill:var(--ink);font-size:13.5px">接上 GitHub、Slack 就行</text><rect x="10" y="104" width="260" height="34" rx="8" style="fill:#fff;stroke:var(--line)"/><rect x="330" y="104" width="260" height="34" rx="8" style="fill:#fff;stroke:var(--line)"/><text x="140.0" y="126" text-anchor="middle" style="fill:var(--ink);font-size:13.5px">配置要支持团队陪着上电话</text><text x="460.0" y="126" text-anchor="middle" style="fill:var(--ink);font-size:13.5px">设置项比 builder 还少</text><rect x="10" y="144" width="260" height="34" rx="8" style="fill:#fff;stroke:var(--line)"/><rect x="330" y="144" width="260" height="34" rx="8" style="fill:#fff;stroke:var(--line)"/><text x="140.0" y="166" text-anchor="middle" style="fill:var(--ink);font-size:13.5px">人决定什么时候跑</text><text x="460.0" y="166" text-anchor="middle" style="fill:var(--ink);font-size:13.5px">agent 自己判断文档何时过时</text><rect x="10" y="184" width="260" height="34" rx="8" style="fill:#fff;stroke:var(--line)"/><rect x="330" y="184" width="260" height="34" rx="8" style="fill:#fff;stroke:var(--line)"/><text x="140.0" y="206" text-anchor="middle" style="fill:var(--ink);font-size:13.5px">采用率封顶 15%</text><text x="460.0" y="206" text-anchor="middle" style="fill:var(--ink);font-size:13.5px">一个月 80% 组织用上</text><text x="300.0" y="256" text-anchor="middle" style="fill:var(--mut);font-size:12.5px">数字为作者自述；Mintlify 官方发布文给的是另一口径，不能互相印证</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="week">
+  <h2><span class="n">4</span>Elo 的第一周</h2>
+  <p>Elo 是内部实验：沿用 Autopilot 的大部分基础设施，改成工程用途，接上代码、生产日志和 Slack 工程频道，在团队内部上线。</p><ul><li><b>周三 22:52：</b>告警显示某注册接口 60% 请求失败。不到两分钟，Elo 查明是同一个人反复用不合要求的密码注册，系统却返回服务器错误。当晚它开 PR，把报错换成明确告诉用户要改什么的提示。</li><li><b>周四：</b>几个人在 Slack 讨论某功能谁来做、工单建在哪，Elo 插话贴出 6 天前已合并的 PR——要做的东西已经上线了一部分。</li><li><b>周五 7:11：</b>见下一节。</li></ul><div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 814 124" width="100%" role="img" aria-label="Elo 第一周的三个场景" style="max-width:814px;display:block;margin:14px auto;font-family:inherit"><defs><marker id="af3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mut)"/></marker><marker id="cf3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--clay)"/></marker></defs><rect x="10" y="10" width="176" height="78" rx="10" style="fill:var(--pale);stroke:var(--line);stroke-width:1.5"/><text x="98.0" y="31.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">周三 22:52</text><text x="98.0" y="51.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">注册接口 60% 失败</text><text x="98.0" y="68.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">2 分钟查明原因</text><rect x="216" y="10" width="176" height="78" rx="10" style="fill:#fff;stroke:var(--line);stroke-width:1.5"/><text x="304.0" y="31.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">当晚</text><text x="304.0" y="51.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">开 PR：报错改成</text><text x="304.0" y="68.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">告诉用户要改什么</text><rect x="422" y="10" width="176" height="78" rx="10" style="fill:var(--pale);stroke:var(--line);stroke-width:1.5"/><text x="510.0" y="31.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">周四</text><text x="510.0" y="51.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">Slack 讨论谁来做</text><text x="510.0" y="68.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">Elo 贴出已合并 PR</text><rect x="628" y="10" width="176" height="78" rx="10" style="fill:var(--ink);stroke:var(--line);stroke-width:1.5"/><text x="716.0" y="31.0" text-anchor="middle" style="fill:#fff;font-size:15px;font-weight:700">周五 7:11</text><text x="716.0" y="51.0" text-anchor="middle" style="fill:#ddd;font-size:12px">回溯一周日志</text><text x="716.0" y="68.0" text-anchor="middle" style="fill:#ddd;font-size:12px">主动发出第一条消息</text><path d="M188,49.0 L213,49.0" style="fill:none;stroke:var(--mut);stroke-width:1.8" marker-end="url(#af3)"/><path d="M394,49.0 L419,49.0" style="fill:none;stroke:var(--mut);stroke-width:1.8" marker-end="url(#af3)"/><path d="M600,49.0 L625,49.0" style="fill:none;stroke:var(--mut);stroke-width:1.8" marker-end="url(#af3)"/><text x="407.0" y="116" text-anchor="middle" style="fill:var(--mut);font-size:12.5px">作者自述的内部数据，无法核实</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="fri">
+  <h2><span class="n">5</span>周五 7:11：没人让它看那些日志</h2>
+  <p>团队刚修了 Claude Desktop 的一个连接问题。Elo 回溯一周日志，发现另外 3 个 MCP 客户端因同一原因失败，附上原修复链接，问工程师要不要开 PR。7:14 对方同意，一分钟后带测试的 PR 就提了，7:30 另一位工程师审完合并：从发消息到合并 19 分钟。</p><div class="box"><b>时间对不上：</b>开场那条“周四 11:20”的消息和这条几乎一字不差，但时间和星期都不同；文中配图的 PR 编号是 #0000，应是重绘的示意图。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="count">
+  <h2><span class="n">6</span>一周后的地位</h2>
+  <p>那周结束时，Elo 成了大家在 Slack 里第一个找的工程 agent。周四和周五两天、两个仓库里追踪到的 41 个 bot 提交的 PR 中，有 40 个是 Elo 开的；作者周五一天就 @ 了它九次。</p><div class="mine"><b>打折听：</b>这些都是公司内部数据，PR 统计只覆盖两天、两个仓库。作者自己最在意的不是数量，而是 7:11 那次是它主动发出的第一条消息。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="arch">
+  <h2><span class="n">7</span>怎么做的：dreamer + runner</h2>
+  <ul><li><b>Dreamer：</b>每天跑一次，扫描所有已连接的集成和运行日志，修改 skills 和 memory 文件，并创建唤醒自己的触发器。</li><li><b>Runner：</b>触发器（cron、PR 合并等）触发时开一个新的 agent 线程，带着全部运行历史作为上下文，决定是起草代码改动，还是通知团队里的某个人。</li><li><b>闭环：</b>runner 的发现喂给下一次 dream；对外输出的是修复或消息。</li><li><b>例子：</b>dreamer 在 Slack 看到一个大功能即将发布，就建一个每小时跑的 cron 扫这个产品的日志，发现问题就开 PR 并找对的人；第二天如果发现通知太吵，就自己调 prompt 或频率。</li></ul><div class="mine"><b>Miko 图解：</b>dreamer 负责“想清楚明天该盯什么”，runner 负责“被叫醒后干活”。<svg viewBox="0 0 628.0 344" width="100%" role="img" aria-label="dreamer 与 runner 的闭环" style="max-width:628.0px;display:block;margin:14px auto;font-family:inherit"><defs><marker id="af4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mut)"/></marker><marker id="cf4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--clay)"/></marker></defs><path d="M410.0,79.18954248366013 Q451.7,91.0 486.89629629629627,134.0" style="fill:none;stroke:var(--clay);stroke-width:1.8" marker-end="url(#cf4)"/><path d="M486.89629629629627,210.0 Q451.7,253.0 410.0,264.81045751633985" style="fill:none;stroke:var(--clay);stroke-width:1.8" marker-end="url(#cf4)"/><path d="M218.0,264.81045751633985 Q176.3,253.0 141.10370370370373,210.00000000000003" style="fill:none;stroke:var(--clay);stroke-width:1.8" marker-end="url(#cf4)"/><path d="M141.1037037037037,134.00000000000003 Q176.3,91.00000000000003 218.0,79.18954248366015" style="fill:none;stroke:var(--clay);stroke-width:1.8" marker-end="url(#cf4)"/><rect x="224.0" y="20.0" width="180" height="64" rx="10" style="fill:var(--ink);stroke:var(--line);stroke-width:1.5"/><text x="314.0" y="43.0" text-anchor="middle" style="fill:#fff;font-size:15px;font-weight:700">Dreamer</text><text x="314.0" y="63.0" text-anchor="middle" style="fill:#ddd;font-size:12px">每天一次 · 扫集成和日志</text><rect x="428.0" y="140.0" width="180" height="64" rx="10" style="fill:var(--pale);stroke:var(--line);stroke-width:1.5"/><text x="518.0" y="163.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">改 skills / memory</text><text x="518.0" y="183.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">建唤醒自己的触发器</text><rect x="224.0" y="260.0" width="180" height="64" rx="10" style="fill:var(--ink);stroke:var(--line);stroke-width:1.5"/><text x="314.0" y="283.0" text-anchor="middle" style="fill:#fff;font-size:15px;font-weight:700">Runner</text><text x="314.0" y="303.0" text-anchor="middle" style="fill:#ddd;font-size:12px">触发时开新线程</text><rect x="20.0" y="140.00000000000003" width="180" height="64" rx="10" style="fill:var(--soft);stroke:var(--line);stroke-width:1.5"/><text x="110.0" y="163.00000000000003" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">发现</text><text x="110.0" y="183.00000000000003" text-anchor="middle" style="fill:var(--mut);font-size:12px">修复 PR 或通知某人</text><text x="314.0" y="168.0" text-anchor="middle" style="fill:var(--clay);font-size:14px;font-weight:700">发现喂回</text><text x="314.0" y="186.0" text-anchor="middle" style="fill:var(--clay);font-size:14px">下一次 dream</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="tree">
+  <h2><span class="n">8</span>梦境树（tree of dreamers）</h2>
+  <p>要覆盖整个工程面，Elo 得管几百个触发器、每天几千个 agent 会话，但一次 dream 只能管好少数几个活跃触发器。于是 Elo 的 memory 把组织表示成一棵节点树：每个节点对应工程组织的一块（某个产品、平台或新项目），下面挂触发器和子节点；每个节点每天有一次自己的 dream，只管直接挂在它下面的东西。组织变大就加节点，越往上的节点，dream 越偏“行政管理”。</p><div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 638 258" width="100%" role="img" aria-label="梦境树：每个节点只管直接挂在下面的东西" style="max-width:638px;display:block;margin:14px auto;font-family:inherit"><defs><marker id="af5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mut)"/></marker><marker id="cf5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--clay)"/></marker></defs><rect x="209.0" y="10" width="220" height="72" rx="10" style="fill:var(--ink);stroke:var(--line);stroke-width:1.5"/><text x="319.0" y="37.0" text-anchor="middle" style="fill:#fff;font-size:15px;font-weight:700">组织根节点</text><text x="319.0" y="57.0" text-anchor="middle" style="fill:#ddd;font-size:12px">dream 偏“行政管理”</text><rect x="10" y="152" width="190" height="72" rx="10" style="fill:var(--pale);stroke:var(--line);stroke-width:1.5"/><text x="105.0" y="170.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">产品节点</text><text x="105.0" y="190.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">每天自己 dream</text><text x="105.0" y="207.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">管下面的触发器</text><path d="M319.0,84 L105.0,149" style="fill:none;stroke:var(--mut);stroke-width:1.8" marker-end="url(#af5)"/><rect x="224" y="152" width="190" height="72" rx="10" style="fill:var(--pale);stroke:var(--line);stroke-width:1.5"/><text x="319.0" y="170.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">平台节点</text><text x="319.0" y="190.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">每天自己 dream</text><text x="319.0" y="207.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">管下面的触发器</text><path d="M319.0,84 L319.0,149" style="fill:none;stroke:var(--mut);stroke-width:1.8" marker-end="url(#af5)"/><rect x="438" y="152" width="190" height="72" rx="10" style="fill:var(--pale);stroke:var(--line);stroke-width:1.5"/><text x="533.0" y="170.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">新项目节点</text><text x="533.0" y="190.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">每天自己 dream</text><text x="533.0" y="207.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">管下面的触发器</text><path d="M319.0,84 L533.0,149" style="fill:none;stroke:var(--mut);stroke-width:1.8" marker-end="url(#af5)"/><text x="319.0" y="252" text-anchor="middle" style="fill:var(--mut);font-size:12.5px">组织变大就加节点；一次 dream 只需管好少数几个活跃触发器</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="notice">
+  <h2><span class="n">9</span>一个人能建起并维护什么</h2>
+  <p>作者设想一个人做数字艺术买卖平台：愿景讲给 agent，agent 设计、构建、上线；一年后有几万创作者在用，团队还是一个人。支付商弃用你依赖的 API 时，agent 发现通知、迁移代码，只问你一个问题：哪天切换。</p><p>他的判断：模型已经能写这类公司需要的大部分代码，真正缺的是“发现”——盯住每一个 bug、每一条慢查询、每一个试了两次就走掉的客户。很多人觉得答案是 agent 蜂群；作者认为关键只有一个问题：你信任 agent 在没被要求的情况下把多少事做好。</p><div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 714 242" width="100%" role="img" aria-label="作者设想的一人公司" style="max-width:714px;display:block;margin:14px auto;font-family:inherit"><defs><marker id="af6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mut)"/></marker><marker id="cf6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--clay)"/></marker></defs><rect x="247.0" y="10" width="220" height="64" rx="10" style="fill:var(--ink);stroke:var(--line);stroke-width:1.5"/><text x="357.0" y="33.0" text-anchor="middle" style="fill:#fff;font-size:15px;font-weight:700">一个人</text><text x="357.0" y="53.0" text-anchor="middle" style="fill:#ddd;font-size:12px">只做品味、判断、关系相关的决定</text><rect x="10" y="144" width="160" height="64" rx="10" style="fill:#fff;stroke:var(--line);stroke-width:1.5"/><text x="90.0" y="167.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">和客户聊</text><text x="90.0" y="187.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">时间花在这里</text><path d="M357.0,76 L90.0,141" style="fill:none;stroke:var(--mut);stroke-width:1.8" marker-end="url(#af6)"/><rect x="188" y="144" width="160" height="64" rx="10" style="fill:var(--pale);stroke:var(--line);stroke-width:1.5"/><text x="268.0" y="167.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">需求→原型</text><text x="268.0" y="187.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">开会时 agent 做好</text><path d="M357.0,76 L268.0,141" style="fill:none;stroke:var(--mut);stroke-width:1.8" marker-end="url(#af6)"/><rect x="366" y="144" width="160" height="64" rx="10" style="fill:var(--pale);stroke:var(--line);stroke-width:1.5"/><text x="446.0" y="167.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">bug→修复</text><text x="446.0" y="187.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">有时你还没看到</text><path d="M357.0,76 L446.0,141" style="fill:none;stroke:var(--mut);stroke-width:1.8" marker-end="url(#af6)"/><rect x="544" y="144" width="160" height="64" rx="10" style="fill:var(--soft);stroke:var(--line);stroke-width:1.5"/><text x="624.0" y="167.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">API 弃用</text><text x="624.0" y="187.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">只问：哪天切换？</text><path d="M357.0,76 L624.0,141" style="fill:none;stroke:var(--mut);stroke-width:1.8" marker-end="url(#af6)"/><text x="357.0" y="236" text-anchor="middle" style="fill:var(--mut);font-size:12.5px">作者设想，不是现状</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="roles">
+  <h2>给搭 agent 的人：可以带走的几点</h2>
+  <div class="mine"><b>Miko 解读（通用要点）：</b><ul><li><b>把“发现”单独设计成一层。</b>dreamer 每天回看、写下明天要盯的触发器，比让执行 agent 边干边想更稳。</li><li><b>让 agent 能调自己的噪音。</b>通知太吵时由 dreamer 改 prompt 或频率，是主动式 agent 不招人烦的关键。</li><li><b>规模靠分层，不靠一个大 dream。</b>按组织结构分节点，每个节点只管自己下面的东西。</li><li><b>数字打折：</b>15% / 80% / 75% 和 40/41 都只有作者自述；Mintlify 官方发布文给的是另一口径，不能互相印证。</li></ul></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://x.com/handotdev/status/2132548815358149086">Han Wang《The future is proactive》</a>，X，2026-12-14（首发于 Elo 博客）。长图和文中图解均为 Miko 精读重绘，不是官方图。</p>
+</footer>
+</div>
+</body>
+</html>

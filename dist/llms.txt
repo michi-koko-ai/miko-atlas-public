@@ -598,6 +598,7 @@
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-14-mas-loses-to-single-agent/
 - [The future is proactive](https://x.com/handotdev/status/2132548815358149086) — Mintlify 联合创始人讲编码 agent 的下一步：不再等人提示，而是自己发现问题、主动开口。文中用他们的文档 agent Autopilot 和内部工程 agent Elo 举例，并公开了 dreamer / runner 架构；这篇同时是 Elo 的发布文。（阅读 · X 帖子 · Han Wang (@handotdev) · X 长文 · 分享于 2026-12-14） #entry-2026-12-14-future-is-proactive
   - 收获：信任阶梯：Tab 补全 → 逐个批准 → 交代任务就走开 → 让 agent 自己开始；Dreamer 每天扫描集成和日志、改 skills 与 memory、建触发器；runner 按触发器开工，发现再喂回下一次 dream；规模变大时用“梦境树”：每个组织节点各自每天做一次 dream，只管自己下面的触发器；作者认为缺的不是写代码的能力，而是“发现”；文中的采用率和 PR 数字都是作者自述，未经核实
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-14-future-is-proactive/
 - [The Proactive Agent Platform](https://x.com/ashpreetbedi/status/2131797572226351178) — 个人 agent 只能放大个人产能，公司里那些人人认同却总排不上的长尾工作需要一个属于公司的主动式 agent 平台：人只说一次目标，平台自己找活、提议任务，只在需要判断时找人。文章同时是 Agno 产品的介绍。（阅读 · X 帖子 · Ashpreet Bedi (@ashpreetbedi) · X 长文 · 分享于 2026-12-13） #entry-2026-12-13-proactive-agent-platform
   - 收获：核心原语：持续性的 Goal 和它的信息来源，定时的 Routine 和实时的 Subscription，值得告诉人的 Finding 和由 agent 自己提议的 Task；Super Agent 当公司的 agent 总管：决定什么需要人关注、给任务配对的 agent 并跟进、还能自己设目标和建 Routine；人的角色从编排者变成做决策的人，公司里任何人都能做同样的决策；Agno 内部的运行细节是作者自己的说法，部分对话是设想场景
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-13-proactive-agent-platform/

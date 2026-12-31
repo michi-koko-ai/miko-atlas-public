@@ -2943,7 +2943,8 @@
     "memory",
     "triggers"
    ],
-   "sharedAt": "2026-12-14"
+   "sharedAt": "2026-12-14",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-14-future-is-proactive/"
   },
   {
    "id": "2026-12-14-mas-loses-to-single-agent",
@@ -10424,6 +10425,13 @@
     "target": "img/one-pager.webp"
    },
    {
+    "id": "poster-2026-12-14-future-is-proactive",
+    "format": "一图精读",
+    "title": "The future is proactive",
+    "parent": "2026-12-14-future-is-proactive",
+    "target": "img/one-pager.webp"
+   },
+   {
     "id": "poster-2026-12-14-agent-memory-dreaming",
     "format": "一图精读",
     "title": "讲透 Agent Memory：从怎么记，到为什么需要“做梦”",
@@ -11240,7 +11248,8 @@
      "memory",
      "ambient"
     ],
-    "label": "X 帖子"
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
    },
    "2026-12-14-mas-loses-to-single-agent": {
     "channel": "reading",
