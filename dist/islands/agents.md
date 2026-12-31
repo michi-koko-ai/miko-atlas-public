@@ -43,9 +43,9 @@
 - 无人值守的软件工厂能不能成立？
 
 ## 标签
-Harness（35）、评测（30）、智能体架构（25）、多智能体（25）、主动式智能体（24）、编程智能体（24）、编排与长任务（21）、智能体记忆（16）、人在回路（13）、Agent 基础设施（13）、安全与权限（10）、上下文工程（10）、自我改进（6）、学习路线与综述（6）、成本（6）、可观测性（6）、MCP 与工具（5）、注意力与打扰（5）、提示词（4）、人与 AI 协作（4）、代码审查与验证（4）、企业智能体（4）、AI 与经济（3）、AI 产品与发布（3）、上下文压缩（2）、模型路由（2）、提示缓存（2）、软件工程（1）、推理服务（1）、KV 缓存（1）、大模型（1）、可复现（1）
+Harness（36）、评测（30）、智能体架构（26）、多智能体（25）、主动式智能体（24）、编程智能体（24）、编排与长任务（21）、智能体记忆（16）、人在回路（13）、Agent 基础设施（13）、上下文工程（11）、安全与权限（10）、学习路线与综述（7）、自我改进（6）、成本（6）、可观测性（6）、MCP 与工具（5）、注意力与打扰（5）、提示词（4）、人与 AI 协作（4）、代码审查与验证（4）、企业智能体（4）、AI 与经济（3）、AI 产品与发布（3）、上下文压缩（2）、模型路由（2）、提示缓存（2）、软件工程（1）、推理服务（1）、KV 缓存（1）、大模型（1）、可复现（1）
 
-## 条目（102）
+## 条目（103）
 - [说了「先问我」，它就会停下吗？](https://x.com/summeryue0/status/2025774069124399363) — Summer Yue 写道，她明明要求操作前先确认，助手却开始删除邮件。读到这里，我想先查助手到底能直接做哪些事。（X 帖子 · 2026-12-30）
   - 收获：用模拟订单试一次。只开放查询权限，即使我说「同意」，系统也应拦住改单。还要核对订单确实没变。；原帖是当事人的叙述，无法只凭这条帖判断技术原因、影响范围或发生频率。
 - [技能换了运行目录，什么会先坏？](https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0) — Qwen Code 的发布说明把 Serve 从逐轮复制技能，改成从安装路径直接运行。相对导入、权限和钩子都值得复查。（代码库 · 2026-12-30）
@@ -61,6 +61,12 @@ Harness（35）、评测（30）、智能体架构（25）、多智能体（25�
 - [实时桌面助手看到的是哪一帧？](https://gaocegege.com/Blog/genai/codex-skydive) — 作者从本地版本观察桌面端屏幕、语音与操作之间的配合，点出依赖系统原生能力的好处和维护成本。（博客 · 2026-12-30）
   - 收获：我会在点击前换一下窗口位置，观察旧画面上的坐标会不会被直接沿用。测试只用无副作用的假页面。；这是作者对特定版本的观察。公开产品说明和实现推断分开读。
   - 产品介绍：https://openai.com/index/meet-skydive/
+- [CS329Z Lecture 6：Agent 设计模式与脚手架](https://www.youtube.com/watch?v=JC_pLC5EX_w) — Lecture 6 把 agent 设计拆成一连串「这一步交不交给模型」的决定：Anthropic 五种工作流模式（提示链、路由、并行、编排-工人、评估-优化）与 STORM 组合案例、Archon 自动搜索工作流；推理与行动模式 ReAct、Reflexion 与自我纠错的局限、CRITIC、CodeAct、ReWOO/LLMCompiler；上下文管理两条原则（聚焦、连续）与五个模式（事件日志、记忆卸载、压缩、观察掩码、子 agent/技能隔离）；最后拆解极简 harness Pi。（课程 · 2026-12-30）
+  - 收获：模式是半成品：路由和并行的区别是谁决定分叉，编排-工人连分几支都交给模型；先用五个模式给复杂系统贴标签，贴不上的才是新设计。；反思要接外部反馈：只提示模型「再检查一遍」在 GSM8K、CommonsenseQA 上反而变差；Reflexion 靠单元测试，CRITIC 给验证者加工具。；代码当动作（CodeAct）比 JSON 调用成功率更高、轮数更少；先规划再执行（ReWOO/LLMCompiler）多被代码生成和并行工具调用取代。；编码 agent 上下文约 83.9% 是工具输出；按批掩掉旧观察和 LLM 摘要效果相近、更简单，事件日志让这些都只是换一种渲染。；Pi 只开 read/bash/edit/write 四个工具、无权限确认：好模型只需要简单 harness，弱模型才需要更重的 harness；安全是它的短板。
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-cs329z-lecture6-design-patterns/
+  - 分章详解：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-cs329z-lecture6-design-patterns/detail.html
+  - 幻灯片：https://web.stanford.edu/class/cs329z/slides/lecture06.pdf
+  - 课程站：https://cs329z.stanford.edu/
 - [CS329Z Lecture 5：框架与编排 DSPy vs LangGraph](https://www.youtube.com/watch?v=q0Q-Hy8TTps) — Lecture 5 从工具走到框架与编排：三支柱（数据/系统/评估）、控制流谱系（模型→工作流→智能体）、同一邮件→日历例子四种写法。DSPy 签名=做什么、模块=怎么做、GEPA 优化器把 Gemma 3 12B 从 55% 提到 100%；LangGraph 状态/节点/边显式图；harness 车库（mini-SWE-agent/OpenHands/Pi/OpenClaw）与 HarnessTax；Temporal 可靠编排与可观测性。讲者为 DSPy 贡献者，立场已标注。（课程 · 2026-12-30）
   - 收获：框架的本质是抽象：像 PyTorch 之于反向传播，DSPy/LangGraph 抽象提示与控制流，但要能回答 show me the prompt。；三支柱缺一不可：没有数据和评估的 agent 只是演示；指标可被 hack，优化器会过拟合。；DSPy≈Python 控制流+提示优化，LangGraph≈显式健壮的图；两者可组合，DSPy 节点放进 LangGraph。；harness 本身是变量：同一模型不同 harness 分数差可达两位数；先简单、工作流可能胜过智能体。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-cs329z-lecture5-frameworks/

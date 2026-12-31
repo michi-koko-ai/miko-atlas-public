@@ -1085,6 +1085,54 @@
    ]
   },
   {
+   "id": "entry:2026-12-30-cs329z-lecture6-design-patterns",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-30-cs329z-lecture6-design-patterns",
+   "island": "agents",
+   "date": "2026-12-30",
+   "title": "CS329Z Lecture 6：Agent 设计模式与脚手架",
+   "url": "https://www.youtube.com/watch?v=JC_pLC5EX_w",
+   "summary": "Lecture 6 把 agent 设计拆成一连串「这一步交不交给模型」的决定：Anthropic 五种工作流模式（提示链、路由、并行、编排-工人、评估-优化）与 STORM 组合案例、Archon 自动搜索工作流；推理与行动模式 ReAct、Reflexion 与自我纠错的局限、CRITIC、CodeAct、ReWOO/LLMCompiler；上下文管理两条原则（聚焦、连续）与五个模式（事件日志、记忆卸载、压缩、观察掩码、子 agent/技能隔离）；最后拆解极简 harness Pi。",
+   "insights": [
+    "模式是半成品：路由和并行的区别是谁决定分叉，编排-工人连分几支都交给模型；先用五个模式给复杂系统贴标签，贴不上的才是新设计。",
+    "反思要接外部反馈：只提示模型「再检查一遍」在 GSM8K、CommonsenseQA 上反而变差；Reflexion 靠单元测试，CRITIC 给验证者加工具。",
+    "代码当动作（CodeAct）比 JSON 调用成功率更高、轮数更少；先规划再执行（ReWOO/LLMCompiler）多被代码生成和并行工具调用取代。",
+    "编码 agent 上下文约 83.9% 是工具输出；按批掩掉旧观察和 LLM 摘要效果相近、更简单，事件日志让这些都只是换一种渲染。",
+    "Pi 只开 read/bash/edit/write 四个工具、无权限确认：好模型只需要简单 harness，弱模型才需要更重的 harness；安全是它的短板。"
+   ],
+   "tags": [
+    "Harness",
+    "智能体架构",
+    "上下文工程",
+    "学习路线与综述",
+    "agent-harness",
+    "agent-architecture",
+    "context-engineering",
+    "learning-path"
+   ],
+   "keywords": [
+    "cs329z",
+    "stanford",
+    "lecture6",
+    "design-patterns",
+    "workflow-patterns",
+    "storm",
+    "archon",
+    "react",
+    "reflexion",
+    "critic",
+    "codeact",
+    "rewoo",
+    "llmcompiler",
+    "context-engineering",
+    "observation-masking",
+    "compaction",
+    "subagents",
+    "skills",
+    "pi"
+   ]
+  },
+  {
    "id": "entry:2026-12-30-cs329z-lecture5-frameworks",
    "kind": "entry",
    "anchor": "#entry-2026-12-30-cs329z-lecture5-frameworks",
