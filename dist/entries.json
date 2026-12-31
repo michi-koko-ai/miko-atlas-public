@@ -3312,7 +3312,8 @@
     "anthropic",
     "opportunity-cost"
    ],
-   "sharedAt": "2026-12-16"
+   "sharedAt": "2026-12-16",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-16-bcherny-tech-credit/"
   },
   {
    "id": "2026-12-16-booknote-first-principles",
@@ -10374,6 +10375,13 @@
     "target": "img/one-pager.webp"
    },
    {
+    "id": "poster-2026-12-16-bcherny-tech-credit",
+    "format": "一图精读",
+    "title": "Tech Credit：把活留给下一代模型",
+    "parent": "2026-12-16-bcherny-tech-credit",
+    "target": "img/one-pager.webp"
+   },
+   {
     "id": "poster-2026-12-16-agent-build-infrastructure",
     "format": "一图精读",
     "title": "Don't let infrastructure slow down your agent build",
@@ -11270,7 +11278,8 @@
     "subjects": [
      "people"
     ],
-    "label": "X 帖子"
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
    },
    "2026-12-16-booknote-first-principles": {
     "channel": "reading",

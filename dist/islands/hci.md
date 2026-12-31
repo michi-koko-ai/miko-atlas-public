@@ -125,6 +125,7 @@
   - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-16-booknote-first-principles/
 - [Tech Credit：把活留给下一代模型](https://x.com/bcherny/status/2133385146942529738) — Boris Cherny 观察到，模型变强以后，团队里有人会把功能推迟一两个月，等更强的模型来做得更快更好。他把这叫 Tech Credit，和技术债正好相反；后来又说也可以叫 tech deflation。（X 帖子 · 2026-12-16）
   - 收获：原因是进步在加速、人的时间机会成本变高：一小时用来发布东西，常常比一小时慢慢啃一个未来模型很快就能解决的问题更值。；他也写了不那么好听的解读：工程师变懒了，越来越不想做模型没法比较自主完成的活。；这是一条个人观察，没有给数据。
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-16-bcherny-tech-credit/
 - [Background Agents and the Notification Budget](https://tianpan.co/blog/2026/05/13/background-agents-notification-budget-attention-economy) — 主张为所有后台智能体设一个共享的注意力预算，而不是让每个智能体各自决定打扰频率。（博客 · 2026-12-10） [示例]
   - 收获：建议每天主动通知上限约 3 到 5 条，跨所有智能体合计；把"已执行、已忽略、已关闭"作为不同信号分别追踪；这是作者观点，不是实测结论
 - [Principles of Mixed-Initiative User Interfaces](https://www.erichorvitz.com/chi99horvitz.pdf) — 经典论文：在不确定用户目标时，用期望效用在"不做、询问、直接做"之间选择。（论文 · 2026-12-10） [示例]

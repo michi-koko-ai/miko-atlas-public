@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 Tech Credit：把活留给下一代模型</title>
+<meta name="claude:search" content="一张长图概括 Boris Cherny 在 X 上关于 Tech Credit（技术信用）的帖子：模型变强后团队把功能推迟一两个月等更强的模型来做，两个原因（进步加速、人的时间机会成本变高）、不那么好听的解读（工程师变懒）、与技术债相反的命名和 tech deflation，以及存疑点和做现在还是等的判断。点图上每块跳到下方细节。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>Tech Credit：把活留给下一代模型</h1>
+  <p>Boris Cherny（@bcherny）· X 帖子 · 2026-12-16 · <a href="https://x.com/bcherny/status/2133385146942529738">原文</a> · 中文要点</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="4306" alt="一图读懂：Tech Credit。依次是一句话结论、推迟工作的现象、两个原因和不那么好听的解读、命名和存疑点、通缩类比的另一面，以及现在做还是等的用法。">
+  <a href="#core" style="left:5.56%;top:15.88%;width:88.89%;height:13.37%"><span>core</span></a>
+  <a href="#phenom" style="left:5.56%;top:30.93%;width:88.89%;height:10.98%"><span>phenom</span></a>
+  <a href="#why" style="left:5.56%;top:43.58%;width:43.52%;height:11.24%"><span>why</span></a>
+  <a href="#lazy" style="left:50.93%;top:43.58%;width:43.52%;height:11.24%"><span>lazy</span></a>
+  <a href="#naming" style="left:5.56%;top:56.50%;width:43.52%;height:13.10%"><span>naming</span></a>
+  <a href="#doubts" style="left:50.93%;top:56.50%;width:43.52%;height:13.10%"><span>doubts</span></a>
+  <a href="#spiral" style="left:5.56%;top:71.27%;width:88.89%;height:11.96%"><span>spiral</span></a>
+  <a href="#use" style="left:5.56%;top:84.90%;width:88.89%;height:8.82%"><span>use</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#phenom">2 现象</a><a href="#why">3 原因</a><a href="#lazy">4 反面</a><a href="#naming">5 命名</a><a href="#doubts">6 存疑</a><a href="#spiral">7 通缩</a><a href="#use">怎么用</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>一句话：等更强的模型来做</h2>
+  <p>Boris Cherny（Claude Code 负责人）观察到：模型变强以后，团队里开始有人把工作推迟到未来。不是做不了，而是判断一两个月后让更强的模型来做，会更快、更好。他把这个现象叫做 <b>Tech Credit（技术信用）</b>，因为它和技术债正好相反；在跟帖里又补了一个名字：<b>tech deflation（技术通缩）</b>。</p><svg viewBox="0 0 660 240" role="img" aria-label="Miko 示意：技术债是现在省事以后付代价，技术信用是现在不做以后更便宜地做" style="width:100%;height:auto;display:block;margin:10px 0">
+<g font-size="13">
+<path d="M120 40 V196 M120 196 H640" stroke="var(--line)" stroke-width="2" fill="none"/>
+<text x="130" y="214" fill="var(--mut)">今天</text><text x="600" y="214" text-anchor="middle" fill="var(--mut)">一两个月后</text>
+<text x="20" y="70" fill="var(--ink)" font-size="14" font-weight="700">技术债</text>
+<rect x="130" y="54" width="90" height="26" rx="6" fill="var(--pale)" stroke="var(--line)"/><text x="175" y="72" text-anchor="middle" fill="var(--ink)">省事地做</text>
+<path d="M222 67 H458" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 5"/>
+<rect x="460" y="50" width="170" height="34" rx="6" fill="var(--mut)"/><text x="545" y="72" text-anchor="middle" fill="#fff">还债：付更多代价</text>
+<text x="20" y="150" fill="var(--clay)" font-size="14" font-weight="700">技术信用</text>
+<rect x="130" y="134" width="90" height="26" rx="6" fill="#fff" stroke="var(--clay)" stroke-dasharray="4 3"/><text x="175" y="152" text-anchor="middle" fill="var(--clay)">先不做</text>
+<path d="M222 147 H498" stroke="var(--clay)" stroke-width="2" stroke-dasharray="5 5"/>
+<rect x="500" y="138" width="130" height="18" rx="5" fill="var(--clay)"/><text x="565" y="176" text-anchor="middle" fill="var(--clay)">新模型：更快更好</text>
+<text x="330" y="234" text-anchor="middle" fill="var(--mut)" font-size="12">Miko 示意：框的长短表示代价大小，只是示意，帖子没有给数据</text>
+</g></svg><p class="mine"><b>要打折听：</b>这是一条个人观察，没有给数据：没说有多少工作被推迟，也没说推迟后是否真的更快更好。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="phenom">
+  <h2><span class="n">2</span>现象：有意识地&quot;等模型&quot;</h2>
+  <p>工程师面对一个功能时多了一个选项：今天花人力做，或者推到一两个月后，等能力更强的模型把它做得更好更快。作者说他在团队里注意到越来越多人选后者。</p><p class="mine"><b>Miko 解读：</b>这个选择以前很少成立，因为工具的能力几年才明显变一次。现在能力每隔几个月就跳一次，"等"第一次成了一个有理由的工程决策，而不只是拖延。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="why">
+  <h2><span class="n">3</span>两个原因：进步在加速，人的时间更贵了</h2>
+  <ul><li><b>进步在加速：</b>今天要花一周的事，下一代模型可能很快就能做完。</li><li><b>人的时间机会成本变高：</b>作者说产品上的"能力过剩"（product overhang，模型已经能做、但还没被做成产品的东西）很大，能直接交付的东西很多。所以一小时工程时间用来交付，往往比花一小时在一个未来模型很快能解决的难题上慢慢推进更值。</li></ul><svg viewBox="0 0 660 250" role="img" aria-label="Miko 示意：用模型做一件事的成本随时间下降，人的一小时的机会成本上升，两线交叉后等待变得划算" style="width:100%;height:auto;display:block;margin:10px 0">
+<g font-size="13">
+<path d="M60 30 V200 H630" stroke="var(--line)" stroke-width="2" fill="none"/>
+<text x="345" y="222" text-anchor="middle" fill="var(--mut)">时间（模型一代代变强）→</text>
+<path d="M70 50 C220 70, 360 140, 620 178" stroke="var(--clay)" stroke-width="3" fill="none"/>
+<text x="90" y="44" fill="var(--clay)" font-weight="700">做这件事要花的人力</text>
+<path d="M70 170 C240 150, 400 100, 620 60" stroke="var(--ink)" stroke-width="3" fill="none"/>
+<text x="400" y="44" fill="var(--ink)" font-weight="700">人的一小时能交付的价值</text>
+<circle cx="342" cy="118" r="7" fill="var(--soft)" stroke="var(--clay)" stroke-width="2"/>
+<text x="100" y="108" fill="var(--mut)">交叉点之后：</text><text x="100" y="126" fill="var(--mut)">花人力啃它不如去交付</text>
+<text x="330" y="244" text-anchor="middle" fill="var(--mut)" font-size="12">Miko 示意：按帖子的两个原因画的概念曲线，没有数据</text>
+</g></svg>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="lazy">
+  <h2><span class="n">4</span>不那么好听的解读：变懒</h2>
+  <p>作者自己写了另一种解读：工程师变懒了，期望模型做得更多，越来越排斥那些模型没法相对自主完成的工作。</p><p class="mine"><b>Miko 解读：</b>两种解读可以同时成立。区分它们的办法是看被推迟的是什么：如果推迟的是"只靠人力补模型短板"的活，等待是理性的；如果推迟的是需要人判断、需要亲手摸清楚的问题，那更像是在回避。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="naming">
+  <h2><span class="n">5</span>三个名字：技术债、技术信用、技术通缩</h2>
+  <ul><li><b>技术债（tech debt）：</b>现在省事地做，以后付代价。</li><li><b>技术信用（Tech Credit）：</b>现在不做，以后以更低成本完成。作者的说法是它"kind of the opposite of tech debt"。</li><li><b>技术通缩（tech deflation）：</b>跟帖里补的名字。类比是：预期东西明天更便宜，于是今天推迟"消费"。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="doubts">
+  <h2><span class="n">6</span>存疑点</h2>
+  <ul><li><b>样本偏差：</b>这是一个模型公司团队内部的观察，他们最早拿到新模型，也知道路线图。外部团队对"一两个月后会有更强模型"的预期没那么确定，等待的风险更高。</li><li><b>没有数据：</b>帖子没说有多少工作被推迟，也没说推迟后是否真的更快更好。</li><li><b>"信用"并非免费：</b>等待有机会成本，用户晚拿到功能，团队也少了亲手解决难题的练习；作者提到的"变懒"正是这个代价。</li><li><b>不确定性：</b>下一代模型什么时候来、能力是否刚好覆盖这个具体问题，都无法事先确定。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="spiral">
+  <h2><span class="n">7</span>通缩类比的另一面</h2>
+  <p>"技术通缩"这个名字本身也带着警示：经济学里，通缩预期会让大家都推迟消费，导致停滞。</p><svg viewBox="0 0 660 230" role="img" aria-label="Miko 示意：通缩类比的另一面，人人都等，产品就停滞" style="width:100%;height:auto;display:block;margin:10px 0">
+<g font-size="13">
+<circle cx="140" cy="100" r="62" fill="var(--pale)" stroke="var(--line)"/><text x="140" y="96" text-anchor="middle" fill="var(--ink)">预期明天</text><text x="140" y="114" text-anchor="middle" fill="var(--ink)">更便宜</text>
+<circle cx="330" cy="100" r="62" fill="var(--soft)" stroke="var(--clay)"/><text x="330" y="96" text-anchor="middle" fill="var(--ink)">今天推迟</text><text x="330" y="114" text-anchor="middle" fill="var(--ink)">"消费"</text>
+<circle cx="520" cy="100" r="62" fill="var(--ink)"/><text x="520" y="96" text-anchor="middle" fill="#fff">大家都等</text><text x="520" y="114" text-anchor="middle" fill="#fff">→ 停滞</text>
+<g stroke="var(--clay)" stroke-width="2.5" fill="none"><path d="M204 100 H262"/><path d="M262 100 l-8 -5 M262 100 l-8 5"/><path d="M394 100 H452"/><path d="M452 100 l-8 -5 M452 100 l-8 5"/></g>
+<text x="330" y="190" text-anchor="middle" fill="var(--ink)">经济学里的通缩预期会让人人推迟消费；全员都等模型，产品也可能停下来</text>
+<text x="330" y="216" text-anchor="middle" fill="var(--mut)" font-size="12">Miko 示意：这是对 tech deflation 这个名字的延伸，不是帖子作者的论点</text>
+</g></svg>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="use">
+  <h2>给做 agent 和 AI 工具的人：现在做还是等</h2>
+  <p>帖子只描述了现象，没有给出判断标准。下面是 Miko 自己的框架：</p><svg viewBox="0 0 660 270" role="img" aria-label="Miko 示意：决定现在做还是等下一代模型的三问" style="width:100%;height:auto;display:block;margin:10px 0">
+<g font-size="13">
+<rect x="230" y="14" width="200" height="36" rx="10" fill="var(--ink)"/><text x="330" y="37" text-anchor="middle" fill="#fff" font-size="14">这件事现在做，还是等？</text>
+<path d="M330 52 V70" stroke="var(--mut)" stroke-width="2"/>
+<rect x="160" y="72" width="340" height="34" rx="8" fill="var(--pale)" stroke="var(--line)"/><text x="330" y="94" text-anchor="middle" fill="var(--ink)">① 用户或下游现在就在等它吗？</text>
+<text x="520" y="94" fill="var(--clay)" font-weight="700">是 → 现在做</text>
+<path d="M330 108 V126" stroke="var(--mut)" stroke-width="2"/>
+<rect x="160" y="128" width="340" height="34" rx="8" fill="var(--pale)" stroke="var(--line)"/><text x="330" y="150" text-anchor="middle" fill="var(--ink)">② 做的过程会留下数据、评测或认知吗？</text>
+<text x="520" y="150" fill="var(--clay)" font-weight="700">会 → 现在做</text>
+<path d="M330 164 V182" stroke="var(--mut)" stroke-width="2"/>
+<rect x="160" y="184" width="340" height="34" rx="8" fill="var(--soft)" stroke="var(--clay)"/><text x="330" y="206" text-anchor="middle" fill="var(--ink)">③ 只是在用人力补模型的短板？</text>
+<text x="520" y="206" fill="var(--clay)" font-weight="700">是 → 可以等</text>
+<text x="330" y="244" text-anchor="middle" fill="var(--ink)">等的时候写下：在等什么能力、什么时候回头验证</text>
+<text x="330" y="264" text-anchor="middle" fill="var(--mut)" font-size="12">Miko 自己的判断框架，不是帖子内容</text>
+</g></svg><div class="mine"><b>Miko 的用法：</b><ul><li>被推迟的工作和技术债一样要有清单，写下在等什么能力、什么时候回头看。</li><li>新模型来了，先验证它是否真的把这件事变便宜了，再决定做不做。</li><li>为补模型短板而写的规则和启发式，设计成容易替换的薄层，换模型时能直接拿掉。</li></ul></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://x.com/bcherny/status/2133385146942529738">Boris Cherny 的 X 帖子</a>，2026-12-16。长图和文中示意图为 Miko 精读重绘；帖子是作者的个人观察，没有数据。</p>
+</footer>
+</div>
+</body>
+</html>
