@@ -6880,6 +6880,50 @@
    "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-thedelost-harness-loops-graphs/"
   },
   {
+   "id": "2026-12-30-agent-memory-trends",
+   "section": "memory",
+   "act": "write",
+   "type": "note",
+   "channel": "research",
+   "title": "Agent Memory 趋势：苦涩的教训与下一步",
+   "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-agent-memory-trends/",
+   "source": "Miko 深度研究 · Hatchery/Hindsight 对照",
+   "topic": "智能体记忆",
+   "summary": "2026 年末 agent memory 重心从选存储转到压缩计算何时付、谁决定、如何证明记忆改变行为而不泄漏/中毒/删不掉。Hatchery 苦涩教训与 Hindsight 反方收敛：不可变原始日志为真相 + 带溯源派生视图（图/索引/缓存）+ 智能搜索兜底。八流派、基准演进召回→行动→迁移→伤害、十项研究方向与八项工业张力。",
+   "insights": [
+    "图谱降级为派生视图：记忆本身是事件日志，图优化信息气味、失效、权限、删除。",
+    "争论本质是摊销点：交互/深查/后台工作负载决定缓存、巩固还是现搜。",
+    "基准从召回走向伤害：跨域泄漏中位 53%、谄媚 97%，遗忘成功率仅 2–15%。",
+    "先量重复犯错率：用自己的轨迹做迁移优先评估，比追 LoCoMo 分数有用。"
+   ],
+   "tags": [
+    "agent-memory",
+    "context-engineering",
+    "evaluation",
+    "agent-architecture"
+   ],
+   "keywords": [
+    "agent-memory",
+    "bitter-lesson",
+    "hatchery",
+    "hindsight",
+    "longmemeval",
+    "forgetting"
+   ],
+   "sharedAt": "2026-12-30",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-agent-memory-trends/",
+   "links": [
+    [
+     "Hatchery 原文",
+     "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory"
+    ],
+    [
+     "Hindsight 反方",
+     "https://hindsight.ai/oss/blog/2026/12/07/bitter-lesson-of-the-bitter-lesson"
+    ]
+   ]
+  },
+  {
    "id": "2026-12-30-ai-2027-ten-predictions-ashu-garg",
    "section": "ai",
    "act": "read",
@@ -8186,6 +8230,50 @@
     "Don't Outsource the Learning"
    ],
    "sharedAt": "2026-12-30"
+  },
+  {
+   "id": "2026-12-30-pi-agent-context-management",
+   "section": "agents",
+   "act": "write",
+   "type": "note",
+   "channel": "research",
+   "title": "Pi Agent 源码与上下文管理：日志与投影分离",
+   "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-pi-agent-context-management/",
+   "source": "Miko 深度研究 · earendil-works/pi",
+   "topic": "智能体运行框架",
+   "summary": "Pi 源码深度理解：Earendil 收购后 1.0 加 Codemode 与原生 MCP，13 万星。核心设计是仅追加 JSONL 树形事件日志与渲染上下文投影分离——压缩、分支摘要、context_edit 遮蔽都是日志条目而非破坏性重写。四工具极简表面、扩展/skills 渐进披露、无权限模型的风险与借鉴清单。",
+   "insights": [
+    "四工具是表面，日志/投影分离才是可迁移设计：真相只追加，视图可重算。",
+    "压缩是条目不是删除：结构化摘要+累积文件追踪，分支摘要保留探索路径。",
+    "无权限 YOLO + 进程内扩展 = 注入风险；个人超级智能体必须自加策略层与沙箱。",
+    "课堂快照已过时：Pi 已有 MCP 与 Codemode，生态含 OpenClaw 集成与 oh-my-pi 分叉。"
+   ],
+   "tags": [
+    "agent-harness",
+    "context-engineering",
+    "coding-agents",
+    "orchestration"
+   ],
+   "keywords": [
+    "pi",
+    "pi-mono",
+    "earendil",
+    "context-management",
+    "compaction",
+    "event-log"
+   ],
+   "sharedAt": "2026-12-30",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-pi-agent-context-management/",
+   "links": [
+    [
+     "源码",
+     "https://github.com/earendil-works/pi"
+    ],
+    [
+     "文档",
+     "https://docs.earendil.com/pi/latest/how-pi-works"
+    ]
+   ]
   },
   {
    "id": "2026-12-30-qwen-code-skills-path",
@@ -12237,6 +12325,14 @@
     "label": "X 帖子",
     "poster": "img/one-pager.webp"
    },
+   "2026-12-30-agent-memory-trends": {
+    "channel": "research",
+    "subjects": [
+     "memory",
+     "teams"
+    ],
+    "label": "笔记"
+   },
    "2026-12-30-ai-2027-ten-predictions-ashu-garg": {
     "channel": "reading",
     "subjects": [
@@ -12523,6 +12619,13 @@
     "channel": "reading",
     "subjects": [],
     "label": "博客"
+   },
+   "2026-12-30-pi-agent-context-management": {
+    "channel": "research",
+    "subjects": [
+     "teams"
+    ],
+    "label": "笔记"
    },
    "2026-12-30-qwen-code-skills-path": {
     "channel": "reading",

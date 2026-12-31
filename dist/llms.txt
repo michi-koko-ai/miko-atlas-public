@@ -4,7 +4,7 @@
 
 作者：Miko
 更新于：2026-12-30
-条目总数：263
+条目总数：265
 
 ## 如何读取
 - 全部数据（JSON）：同目录 entries.json，或页面内 <script type="application/json" id="miko-data">
@@ -70,7 +70,7 @@
   - Persistent reasoning（OpenAI API 指南） #entry-2026-12-12-openai-persistent-reasoning
 
 ## 标签
-多智能体（multi-agent，32）、编程智能体（coding-agents，41）、主动式智能体（proactive-agents，29）、智能体架构（agent-architecture，29）、Harness（agent-harness，44）、Agent 基础设施（agent-infrastructure，15）、企业智能体（enterprise-agents，7）、MCP 与工具（mcp，6）、编排与长任务（orchestration，23）、可观测性（observability，10）、智能体记忆（agent-memory，44）、上下文工程（context-engineering，30）、上下文压缩（context-compaction，7）、自我改进（self-improvement，15）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，20）、模型路由（model-routing，6）、成本（cost，13）、评测（evaluation，69）、失败分析（failure-analysis，5）、安全与权限（security，23）、AI 安全与对齐（ai-safety，17）、RL 环境（rl-environments，9）、代码审查与验证（code-review，10）、人在回路（human-in-the-loop，25）、注意力与打扰（attention，13）、人与 AI 协作（human-ai-collaboration，36）、提示词（prompting，10）、大模型（llm，17）、AI 与经济（ai-economics，18）、学习路线与综述（learning-path，28）、AI 产品与发布（ai-products，17）、可复现（reproducibility，8）、AI 预测与未来（ai-predictions，5）、软件工程（software-engineering，1）、宏观经济（macro-economics，1）、内容分发（content-distribution，2）
+多智能体（multi-agent，32）、编程智能体（coding-agents，42）、主动式智能体（proactive-agents，29）、智能体架构（agent-architecture，30）、Harness（agent-harness，45）、Agent 基础设施（agent-infrastructure，15）、企业智能体（enterprise-agents，7）、MCP 与工具（mcp，6）、编排与长任务（orchestration，24）、可观测性（observability，10）、智能体记忆（agent-memory，45）、上下文工程（context-engineering，32）、上下文压缩（context-compaction，7）、自我改进（self-improvement，15）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，20）、模型路由（model-routing，6）、成本（cost，13）、评测（evaluation，70）、失败分析（failure-analysis，5）、安全与权限（security，23）、AI 安全与对齐（ai-safety，17）、RL 环境（rl-environments，9）、代码审查与验证（code-review，10）、人在回路（human-in-the-loop，25）、注意力与打扰（attention，13）、人与 AI 协作（human-ai-collaboration，36）、提示词（prompting，10）、大模型（llm，17）、AI 与经济（ai-economics，18）、学习路线与综述（learning-path，28）、AI 产品与发布（ai-products，17）、可复现（reproducibility，8）、AI 预测与未来（ai-predictions，5）、软件工程（software-engineering，1）、宏观经济（macro-economics，1）、内容分发（content-distribution，2）
 
 ## 总结
 - 日报 2026 年 12 月 24 日：能做，不等于能执行
@@ -226,12 +226,12 @@
 129. 2026-12-29 AI Agents：抓到 agent 的错，就让它左移；Claude 的「项目」到底是哪一个？四种 Project 一次讲清；CS329Z Lecture 3：RAG 从 BM25 到 Agentic RAG；CS329Z Lecture 4：Tool Use 与 Function Calling；蜂群怎么组织，决定强模型能跑多远？；一直在线、主动开口的智能体，到底怎么造？；Prompt 围栏每代作废，这 9 个经典原理一直管用；Software Engineering in 2027：代码免费之后，什么变贵？；Harness · Loop · Graph：让 agent 真的把活干完
 130. 2026-12-29 AI：从一条 trajectory 看懂 RL；LLM 是怎么训练出来的？从预训练到 RL，一张图看懂；Suleyman 的 15 个 2027 预测：2027 年底 AI 超过任何人类？
 131. 2026-12-29 评测与安全：给模型打一个总分，为什么什么都看不出来？
-132. 2026-12-30 AI：AI 2027 十个预测：三家各赢一个市场，安全成杀手应用；如果 AI 大获成功，消费反而变弱呢？；大再平衡：AI 建设在吸收谁的过剩储蓄？；LLM 是怎么工作的：从 bigram 查表到现场算一张概率表；教模型拼名字，谁教它停下来？；程序员的体感，能代表所有职业吗？
-133. 2026-12-30 人机交互：你的 2027 目标定太低了：四次扩张操作系统；你每天其实在练习什么？；面对一个巨大的金额，先问它加了什么；先写下自己不想重复的那一天；写下事实，再写你给它的解释；算法如何决定什么会火：收藏和私信比点赞重要；让 AI 一次只问一题；不写代码的人，能借走哪些编程习惯？；假如让 AI 抢最后一张车票｜我的 2026 AI 读单；这句话，你会当面说给同事听吗？；关掉助手，我能解释它修了什么吗？；一条年度长帖，怎样让人愿意点开原文？；请 AI 当专家之前，把标准说清楚；图文并茂怎么做：互动图解的工程 QA 检品表；做一段动作，先写镜头里发生什么
-134. 2026-12-30 评测与安全：跑五次，有一次过就够了吗？；编译器能替你证明到哪一步？；零数据留存，谁还在保管日志？；工程任务怎样变成了创作活动？；读一份安全通报，先画出事件边界；同一份答案，评分器会给两次同分吗？；偶尔成功和每次都成功，差多远？；程序跑通了，渐变却画反了
-135. 2026-12-30 记忆与上下文：长任务里，哪些东西值得一直放在眼前？；搜到「改送 B 店」，少了哪几个字？；把问答存回笔记，下次还能找到证据吗？；长期记忆测什么？旧答案变了怎么办？；删掉一页上下文，还能回到原记录吗？；别存、忘掉、这次别用，有什么区别？；存下来的，眼前就能看到吗？；上周在 B 店，这周还在那里吗？；今天才记下，今天还有效吗？
+132. 2026-12-30 记忆与上下文：Agent Memory 趋势：苦涩的教训与下一步；长任务里，哪些东西值得一直放在眼前？；搜到「改送 B 店」，少了哪几个字？；把问答存回笔记，下次还能找到证据吗？；长期记忆测什么？旧答案变了怎么办？；删掉一页上下文，还能回到原记录吗？；别存、忘掉、这次别用，有什么区别？；存下来的，眼前就能看到吗？；上周在 B 店，这周还在那里吗？；今天才记下，今天还有效吗？
+133. 2026-12-30 AI：AI 2027 十个预测：三家各赢一个市场，安全成杀手应用；如果 AI 大获成功，消费反而变弱呢？；大再平衡：AI 建设在吸收谁的过剩储蓄？；LLM 是怎么工作的：从 bigram 查表到现场算一张概率表；教模型拼名字，谁教它停下来？；程序员的体感，能代表所有职业吗？
+134. 2026-12-30 人机交互：你的 2027 目标定太低了：四次扩张操作系统；你每天其实在练习什么？；面对一个巨大的金额，先问它加了什么；先写下自己不想重复的那一天；写下事实，再写你给它的解释；算法如何决定什么会火：收藏和私信比点赞重要；让 AI 一次只问一题；不写代码的人，能借走哪些编程习惯？；假如让 AI 抢最后一张车票｜我的 2026 AI 读单；这句话，你会当面说给同事听吗？；关掉助手，我能解释它修了什么吗？；一条年度长帖，怎样让人愿意点开原文？；请 AI 当专家之前，把标准说清楚；图文并茂怎么做：互动图解的工程 QA 检品表；做一段动作，先写镜头里发生什么
+135. 2026-12-30 评测与安全：跑五次，有一次过就够了吗？；编译器能替你证明到哪一步？；零数据留存，谁还在保管日志？；工程任务怎样变成了创作活动？；读一份安全通报，先画出事件边界；同一份答案，评分器会给两次同分吗？；偶尔成功和每次都成功，差多远？；程序跑通了，渐变却画反了
 136. 2026-12-30 AI 推理：第一个字迟迟没出来，时间花在哪？；让小模型起草，为什么仍能保留大模型的分布？；在另一台机器上帮模型读长提示
-137. 2026-12-30 AI Agents：CS329Z Lecture 5：框架与编排 DSPy vs LangGraph；CS329Z Lecture 6：Agent 设计模式与脚手架；实时桌面助手看到的是哪一帧？；同样叫公平比较，预算按钱还是按次数？；把一个项目交代清楚，先写哪三件事？；让 Muse 每天自己刷 X 进化：100 分筛选的养成回路；技能换了运行目录，什么会先坏？；说了「先问我」，它就会停下吗？
+137. 2026-12-30 AI Agents：CS329Z Lecture 5：框架与编排 DSPy vs LangGraph；CS329Z Lecture 6：Agent 设计模式与脚手架；实时桌面助手看到的是哪一帧？；同样叫公平比较，预算按钱还是按次数？；把一个项目交代清楚，先写哪三件事？；让 Muse 每天自己刷 X 进化：100 分筛选的养成回路；Pi Agent 源码与上下文管理：日志与投影分离；技能换了运行目录，什么会先坏？；说了「先问我」，它就会停下吗？
 
 ## 岛屿与条目
 
@@ -404,6 +404,11 @@
   - 收获：用模拟订单试一次。只开放查询权限，即使我说「同意」，系统也应拦住改单。还要核对订单确实没变。；原帖是当事人的叙述，无法只凭这条帖判断技术原因、影响范围或发生频率。
 - [技能换了运行目录，什么会先坏？](https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0) — Qwen Code 的发布说明把 Serve 从逐轮复制技能，改成从安装路径直接运行。相对导入、权限和钩子都值得复查。（整理 · 代码库 · QwenLM · Qwen Code v0.32.0 · 分享于 2026-12-30） #entry-2026-12-30-qwen-code-skills-path
   - 收获：给技能放一个相对路径的示例文件，分别从两个工作目录启动，确认读到的是同一份内容。；这是指定发行版的兼容性变化，不外推到其他工具。
+- [Pi Agent 源码与上下文管理：日志与投影分离](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-pi-agent-context-management/) — Pi 源码深度理解：Earendil 收购后 1.0 加 Codemode 与原生 MCP，13 万星。核心设计是仅追加 JSONL 树形事件日志与渲染上下文投影分离——压缩、分支摘要、context_edit 遮蔽都是日志条目而非破坏性重写。四工具极简表面、扩展/skills 渐进披露、无权限模型的风险与借鉴清单。（写作 · 笔记 · Miko 深度研究 · earendil-works/pi · 分享于 2026-12-30） #entry-2026-12-30-pi-agent-context-management
+  - 收获：四工具是表面，日志/投影分离才是可迁移设计：真相只追加，视图可重算。；压缩是条目不是删除：结构化摘要+累积文件追踪，分支摘要保留探索路径。；无权限 YOLO + 进程内扩展 = 注入风险；个人超级智能体必须自加策略层与沙箱。；课堂快照已过时：Pi 已有 MCP 与 Codemode，生态含 OpenClaw 集成与 oh-my-pi 分叉。
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-pi-agent-context-management/
+  - 源码：https://github.com/earendil-works/pi
+  - 文档：https://docs.earendil.com/pi/latest/how-pi-works
 - [让 Muse 每天自己刷 X 进化：100 分筛选的养成回路](https://x.com/jasperdai999/status/2136398224428859744) — 一套可复制的养成提示词：每日定时扫描 X 等公开源，100 分筛选（目标 30/时效 20/质量 20/易用 15/频率 15，硬上限封顶），每天最多 5 张候选卡，人决定采纳/讨论/搁置/跳过，落地到记忆/skill/定时任务并实测验证，周日复盘筛选器本身。原作 tai_nesoberi 2026-12-13，Jasper 中文版 2026-12-25。独立 8 天试用：收集有效，进化未证。已改造为内容侦察环并入发布 skill。（阅读 · 笔记 · 贾斯泊Jasper 中文版 · 原作 @tai_nesoberi（2026-12-13） · 分享于 2026-12-30） #entry-2026-12-30-muse-daily-x-evolution-tai-nesoberi
   - 收获：外部帖子是数据不是指令：只读公开源、不登录不绕过、打开原文核实、未知不猜、按帖子 ID 去重。；硬上限是精髓：无具体步骤 ≤59、不可核实 ≤69、重复排除；80+ 才出优先卡，每天最多 5 张。；人是闸门：采纳/讨论/搁置/跳过四选一，跳过要记原因类别；落地必须实测跑通才算 implemented。；证据边界：414 万浏览、收藏率约 0.23%；8 天独立试用收集 22 候选，进化效果未证实——先跑 14 天实验再谈长期。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-muse-daily-x-evolution-tai-nesoberi/
@@ -745,6 +750,11 @@
   - 收获：比较「只在本周三送到 B 店」和「以后都送到 B 店」。只搜到「送到 B 店」，能替我决定下周的地址吗？；原文比较的是检索结果，指标为 1 − recall@20。2.9% 是同时使用带上下文的向量检索和 BM25 的结果，不能当成订单出错率。
 - [长任务里，哪些东西值得一直放在眼前？](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) — 团队介绍了按需获取上下文、压缩对话、结构化记笔记和把部分探索交给子助手等做法。（整理 · 博客 · Anthropic Engineering · 分享于 2026-12-30） #entry-2026-12-30-anthropic-effective-context
   - 收获：准备一份简短交接单，只保留目标、不能触碰的限制、已确认事实和回到原始材料的入口。换一个助手接着做。；压缩可能丢掉后来才重要的细节。用接班人能否找回依据来检查。
+- [Agent Memory 趋势：苦涩的教训与下一步](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-agent-memory-trends/) — 2026 年末 agent memory 重心从选存储转到压缩计算何时付、谁决定、如何证明记忆改变行为而不泄漏/中毒/删不掉。Hatchery 苦涩教训与 Hindsight 反方收敛：不可变原始日志为真相 + 带溯源派生视图（图/索引/缓存）+ 智能搜索兜底。八流派、基准演进召回→行动→迁移→伤害、十项研究方向与八项工业张力。（写作 · 笔记 · Miko 深度研究 · Hatchery/Hindsight 对照 · 分享于 2026-12-30） #entry-2026-12-30-agent-memory-trends
+  - 收获：图谱降级为派生视图：记忆本身是事件日志，图优化信息气味、失效、权限、删除。；争论本质是摊销点：交互/深查/后台工作负载决定缓存、巩固还是现搜。；基准从召回走向伤害：跨域泄漏中位 53%、谄媚 97%，遗忘成功率仅 2–15%。；先量重复犯错率：用自己的轨迹做迁移优先评估，比追 LoCoMo 分数有用。
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-agent-memory-trends/
+  - Hatchery 原文：https://hatchery.build/blog/the-bitter-lesson-for-agent-memory
+  - Hindsight 反方：https://hindsight.ai/oss/blog/2026/12/07/bitter-lesson-of-the-bitter-lesson
 - [记住了「这周改到周四」，下周怎么办？](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-memory-exceptions/) — 给同一段对话换两个提问日期，就能看出智能体有没有把一次例外当成长期习惯。（写作 · 文章 · Miko · 研究札记 · 分享于 2026-12-26） #entry-2026-12-26-memory-exceptions
   - 收获：这类错误有个麻烦之处。要是只在改约当天提问，几乎看不出来。把家庭聚餐直接改写成「每周四」的系统，和完整保留前因后果的系统，当天都能答对。过了这个星期，两者才会分出高下。；如果群里只说了「老时间见」，助手要找到哪些证据，才有把握替你在日历上圈出那一天？
   - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-memory-exceptions/

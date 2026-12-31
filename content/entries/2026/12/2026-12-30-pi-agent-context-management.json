@@ -1,0 +1,44 @@
+{
+  "id": "2026-12-30-pi-agent-context-management",
+  "section": "agents",
+  "act": "write",
+  "type": "note",
+  "channel": "research",
+  "title": "Pi Agent 源码与上下文管理：日志与投影分离",
+  "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-pi-agent-context-management/",
+  "source": "Miko 深度研究 · earendil-works/pi",
+  "topic": "智能体运行框架",
+  "summary": "Pi 源码深度理解：Earendil 收购后 1.0 加 Codemode 与原生 MCP，13 万星。核心设计是仅追加 JSONL 树形事件日志与渲染上下文投影分离——压缩、分支摘要、context_edit 遮蔽都是日志条目而非破坏性重写。四工具极简表面、扩展/skills 渐进披露、无权限模型的风险与借鉴清单。",
+  "insights": [
+    "四工具是表面，日志/投影分离才是可迁移设计：真相只追加，视图可重算。",
+    "压缩是条目不是删除：结构化摘要+累积文件追踪，分支摘要保留探索路径。",
+    "无权限 YOLO + 进程内扩展 = 注入风险；个人超级智能体必须自加策略层与沙箱。",
+    "课堂快照已过时：Pi 已有 MCP 与 Codemode，生态含 OpenClaw 集成与 oh-my-pi 分叉。"
+  ],
+  "tags": [
+    "agent-harness",
+    "context-engineering",
+    "coding-agents",
+    "orchestration"
+  ],
+  "keywords": [
+    "pi",
+    "pi-mono",
+    "earendil",
+    "context-management",
+    "compaction",
+    "event-log"
+  ],
+  "sharedAt": "2026-12-30",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-pi-agent-context-management/",
+  "links": [
+    [
+      "源码",
+      "https://github.com/earendil-works/pi"
+    ],
+    [
+      "文档",
+      "https://docs.earendil.com/pi/latest/how-pi-works"
+    ]
+  ]
+}

@@ -13,7 +13,7 @@ Miko 的知识之海：一张由知识岛组成的个人航海图，也是一个
 <!-- MAP:START -->
 ## 总览图
 
-263 条记录，6 座岛，更新于 2026-12-30。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
+265 条记录，6 座岛，更新于 2026-12-30。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
 **一图** 是一图读懂长图，**页面** 是精读页面，**记录** 是条目数据。标题链接到原文。
 
 > [打开 Miko Atlas](https://michi-koko-ai.github.io/miko-atlas-public/) · 页面为公开版，源文件为本仓库中的对应文档。原始文章请查阅各条目的来源链接。
@@ -22,8 +22,8 @@ Miko 的知识之海：一张由知识岛组成的个人航海图，也是一个
 flowchart LR
   ai["AI<br/>AI 星空岛 · 26 条"]
   inference["AI 推理<br/>推理齿轮工坊 · 17 条"]
-  agents["AI Agents<br/>智能体浮空岛 · 103 条"]
-  memory["记忆与上下文<br/>记忆书林 · 31 条"]
+  agents["AI Agents<br/>智能体浮空岛 · 104 条"]
+  memory["记忆与上下文<br/>记忆书林 · 32 条"]
   eval["评测与安全<br/>评测灯塔 · 41 条"]
   hci["人机交互<br/>人机集市 · 45 条"]
   inference --- ai
@@ -94,12 +94,13 @@ flowchart LR
 - 10-20 [跟着 DeepInfer 看一次请求怎样被调度](https://github.com/deepseek-ai/DeepInfer) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-10-20-deepinfer/) · [源文件](content/pages/2026-10-20-deepinfer/index.html) · [记录](content/entries/2026/10/2026-10-20-deepinfer.json)
 
 <a id="agents-岛"></a>
-### AI Agents · 智能体浮空岛（103 条）
+### AI Agents · 智能体浮空岛（104 条）
 
 智能体的架构、主动性、工具和多智能体协作。
 
 - 12-30 [说了「先问我」，它就会停下吗？](https://x.com/summeryue0/status/2025774069124399363) · [记录](content/entries/2026/12/2026-12-30-summer-yue-confirmation.json)
 - 12-30 [技能换了运行目录，什么会先坏？](https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0) · [记录](content/entries/2026/12/2026-12-30-qwen-code-skills-path.json)
+- 12-30 [Pi Agent 源码与上下文管理：日志与投影分离](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-pi-agent-context-management/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-pi-agent-context-management/) · [源文件](content/pages/2026-12-30-pi-agent-context-management/index.html) · [记录](content/entries/2026/12/2026-12-30-pi-agent-context-management.json)
 - 12-30 [让 Muse 每天自己刷 X 进化：100 分筛选的养成回路](https://x.com/jasperdai999/status/2136398224428859744) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-muse-daily-x-evolution-tai-nesoberi/) · [源文件](content/pages/2026-12-30-muse-daily-x-evolution-tai-nesoberi/index.html) · [记录](content/entries/2026/12/2026-12-30-muse-daily-x-evolution-tai-nesoberi.json)
 - 12-30 [把一个项目交代清楚，先写哪三件事？](https://x.com/poteto/status/2137630422595231887) · [一图](content/pages/2026-12-30-lauren-three-project-skills/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-lauren-three-project-skills/) · [源文件](content/pages/2026-12-30-lauren-three-project-skills/index.html) · [记录](content/entries/2026/12/2026-12-30-lauren-three-project-skills.json)
 - 12-30 [同样叫公平比较，预算按钱还是按次数？](https://arxiv.org/html/2612.36303v1#S4.SS2) · [记录](content/entries/2026/12/2026-12-30-jia-harness-discovery.json)
@@ -203,7 +204,7 @@ flowchart LR
 - 09-29 [LLM Multi-Agent Systems: Challenges and Open Problems](https://arxiv.org/pdf/2402.03578) · [记录](content/entries/2025/09/2025-09-29-mas-challenges.json)
 
 <a id="memory-岛"></a>
-### 记忆与上下文 · 记忆书林（31 条）
+### 记忆与上下文 · 记忆书林（32 条）
 
 智能体怎么记住事情：对话存储、上下文的选择、压缩和传递。
 
@@ -216,6 +217,7 @@ flowchart LR
 - 12-30 [把问答存回笔记，下次还能找到证据吗？](https://x.com/karpathy/status/2039805659525644595) · [记录](content/entries/2026/12/2026-12-30-karpathy-knowledge-bases.json)
 - 12-30 [搜到「改送 B 店」，少了哪几个字？](https://www.anthropic.com/research/contextual-retrieval) · [记录](content/entries/2026/12/2026-12-30-contextual-retrieval.json)
 - 12-30 [长任务里，哪些东西值得一直放在眼前？](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) · [记录](content/entries/2026/12/2026-12-30-anthropic-effective-context.json)
+- 12-30 [Agent Memory 趋势：苦涩的教训与下一步](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-agent-memory-trends/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-agent-memory-trends/) · [源文件](content/pages/2026-12-30-agent-memory-trends/index.html) · [记录](content/entries/2026/12/2026-12-30-agent-memory-trends.json)
 - 12-26 [记住了「这周改到周四」，下周怎么办？](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-memory-exceptions/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-memory-exceptions/) · [源文件](content/pages/2026-12-26-memory-exceptions/index.html) · [记录](content/entries/2026/12/2026-12-26-memory-exceptions.json)
 - 12-23 [MemoraX W1：在 9B 模型上专门训练记忆写入器](https://arxiv.org/abs/2612.37536) · [一图](content/pages/2026-12-23-memorax-w1-memory-writer/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-23-memorax-w1-memory-writer/) · [源文件](content/pages/2026-12-23-memorax-w1-memory-writer/index.html) · [记录](content/entries/2026/12/2026-12-23-memorax-w1-memory-writer.json)
 - 12-23 [记忆系统能否在遇到问题时再决定怎么查？](https://hatchery.build/blog/generating-retrieval-algorithms-at-test-time) · [一图](content/pages/2026-12-23-hatchery-retrieval-at-test-time/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-23-hatchery-retrieval-at-test-time/) · [源文件](content/pages/2026-12-23-hatchery-retrieval-at-test-time/index.html) · [记录](content/entries/2026/12/2026-12-23-hatchery-retrieval-at-test-time.json)
