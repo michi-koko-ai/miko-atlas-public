@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 Anthropic 的 Agent 团队扩展证据</title>
+<meta name="claude:search" content="一张长图概括 Anthropic Institute 的报告 Evidence from scaling agents at Anthropic：内部并发 Agent 数量、团队规模、和人并肩工作、自我内耗的反例、更长更开放的工作、团队扩展系数 λ、准备期和延迟幂律、更好模型对比更大团队、药物设计和显微镜等 AI 之外的实验、两个反馈环，以及治理和监督。点图上每块跳到下方细节。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>Anthropic 的证据：Agent 团队越大，出结果越快</h1>
+  <p>Zhengdong Wang · The Anthropic Institute · 2026-12-15 · <a href="https://www.anthropic.com/institute/scaling-agents">原文</a> · 中文要点</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="6676" alt="一图读懂：Agent 团队怎么扩展。依次是一句话结论、内部规模数字、和人并肩工作与自我内耗的反例、更长更开放的工作、各任务的团队扩展系数 λ、准备期、更好模型与 AI 之外的实验、两个反馈环，以及为更多 Agent 团队做的准备。">
+  <a href="#core" style="left:5.56%;top:10.25%;width:88.89%;height:8.62%"><span>core</span></a>
+  <a href="#nums" style="left:5.56%;top:19.95%;width:88.89%;height:10.19%"><span>nums</span></a>
+  <a href="#along" style="left:5.56%;top:31.21%;width:43.52%;height:9.53%"><span>along</span></a>
+  <a href="#bloat" style="left:50.93%;top:31.21%;width:43.52%;height:9.53%"><span>bloat</span></a>
+  <a href="#harder" style="left:5.56%;top:41.82%;width:88.89%;height:5.87%"><span>harder</span></a>
+  <a href="#lambda" style="left:5.56%;top:48.77%;width:88.89%;height:13.00%"><span>lambda</span></a>
+  <a href="#setup" style="left:5.56%;top:62.85%;width:88.89%;height:7.99%"><span>setup</span></a>
+  <a href="#model" style="left:5.56%;top:71.92%;width:43.52%;height:8.45%"><span>model</span></a>
+  <a href="#science" style="left:50.93%;top:71.92%;width:43.52%;height:8.45%"><span>science</span></a>
+  <a href="#loops" style="left:5.56%;top:81.44%;width:88.89%;height:7.72%"><span>loops</span></a>
+  <a href="#prep" style="left:5.56%;top:90.24%;width:88.89%;height:5.69%"><span>prep</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#nums">2 规模</a><a href="#along">3 并肩</a><a href="#bloat">4 反例</a><a href="#harder">5 更难的活</a><a href="#lambda">6 λ</a><a href="#setup">7 准备期</a><a href="#model">8 模型</a><a href="#science">9 科学</a><a href="#loops">10 反馈环</a><a href="#prep">准备</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>一句话：Agent 团队是一种可预测的扩展方式</h2>
+  <p>Anthropic Institute 用 2026 年 3 月到 10 月的内部数据说明：Anthropic 里同时在跑的 Agent 已经远多于员工，它们越来越多地组成大团队去做长周期、开放式的工作。受控实验里，团队越大，达到同样结果越快，多花的算力很少。作者用一个随任务而定的<b>团队扩展系数（team scaling factor）λ</b> 来量化这件事。</p><p>报告把"往团队里加 Agent"和"训练更大的模型""让模型想更久"并列，当成扩展 AI 能力的第三条路。作者也说明：只要时间足够，小团队最终也能赶上大团队的表现，大团队主要换来的是时间。</p><svg viewBox="0 0 760 250" role="img" aria-label="Miko 示意：团队变成 k 倍大，速度变成 k 的 λ 次方倍" style="width:100%;height:auto;display:block;margin:10px 0">
+<g font-size="13">
+<path d="M70 30 V200 H610" stroke="var(--line)" stroke-width="2" fill="none"/>
+<text x="20" y="24" fill="var(--ink)" font-size="14" font-weight="700">速度倍数 = k^λ</text>
+<text x="70" y="218" text-anchor="middle" fill="var(--mut)">1×</text><text x="340" y="218" text-anchor="middle" fill="var(--mut)">4.5×</text><text x="610" y="218" text-anchor="middle" fill="var(--mut)">8×</text>
+<text x="340" y="240" text-anchor="middle" fill="var(--mut)">团队规模 k（相对小团队）</text>
+<path d="M70.0,200.0 L77.7,197.7 L85.4,195.4 L93.1,193.1 L100.9,190.9 L108.6,188.6 L116.3,186.3 L124.0,184.0 L131.7,181.7 L139.4,179.4 L147.1,177.1 L154.9,174.9 L162.6,172.6 L170.3,170.3 L178.0,168.0 L185.7,165.7 L193.4,163.4 L201.1,161.1 L208.9,158.9 L216.6,156.6 L224.3,154.3 L232.0,152.0 L239.7,149.7 L247.4,147.4 L255.1,145.1 L262.9,142.9 L270.6,140.6 L278.3,138.3 L286.0,136.0 L293.7,133.7 L301.4,131.4 L309.1,129.1 L316.9,126.9 L324.6,124.6 L332.3,122.3 L340.0,120.0 L347.7,117.7 L355.4,115.4 L363.1,113.1 L370.9,110.9 L378.6,108.6 L386.3,106.3 L394.0,104.0 L401.7,101.7 L409.4,99.4 L417.1,97.1 L424.9,94.9 L432.6,92.6 L440.3,90.3 L448.0,88.0 L455.7,85.7 L463.4,83.4 L471.1,81.1 L478.9,78.9 L486.6,76.6 L494.3,74.3 L502.0,72.0 L509.7,69.7 L517.4,67.4 L525.1,65.1 L532.9,62.9 L540.6,60.6 L548.3,58.3 L556.0,56.0 L563.7,53.7 L571.4,51.4 L579.1,49.1 L586.9,46.9 L594.6,44.6 L602.3,42.3 L610.0,40.0" stroke="var(--ink)" stroke-width="2.5" fill="none"/><path d="M70.0,200.0 L77.7,198.0 L85.4,195.9 L93.1,193.9 L100.9,191.9 L108.6,189.9 L116.3,188.0 L124.0,186.0 L131.7,184.1 L139.4,182.1 L147.1,180.2 L154.9,178.3 L162.6,176.4 L170.3,174.5 L178.0,172.6 L185.7,170.7 L193.4,168.8 L201.1,167.0 L208.9,165.1 L216.6,163.3 L224.3,161.4 L232.0,159.6 L239.7,157.7 L247.4,155.9 L255.1,154.1 L262.9,152.3 L270.6,150.5 L278.3,148.7 L286.0,146.9 L293.7,145.1 L301.4,143.3 L309.1,141.5 L316.9,139.7 L324.6,137.9 L332.3,136.1 L340.0,134.4 L347.7,132.6 L355.4,130.8 L363.1,129.1 L370.9,127.3 L378.6,125.6 L386.3,123.8 L394.0,122.1 L401.7,120.3 L409.4,118.6 L417.1,116.8 L424.9,115.1 L432.6,113.4 L440.3,111.7 L448.0,109.9 L455.7,108.2 L463.4,106.5 L471.1,104.8 L478.9,103.1 L486.6,101.4 L494.3,99.6 L502.0,97.9 L509.7,96.2 L517.4,94.5 L525.1,92.8 L532.9,91.1 L540.6,89.5 L548.3,87.8 L556.0,86.1 L563.7,84.4 L571.4,82.7 L579.1,81.0 L586.9,79.4 L594.6,77.7 L602.3,76.0 L610.0,74.3" stroke="var(--clay)" stroke-width="2.5" fill="none"/><path d="M70.0,200.0 L77.7,198.9 L85.4,197.8 L93.1,196.8 L100.9,195.8 L108.6,194.9 L116.3,193.9 L124.0,193.1 L131.7,192.2 L139.4,191.4 L147.1,190.5 L154.9,189.7 L162.6,189.0 L170.3,188.2 L178.0,187.4 L185.7,186.7 L193.4,186.0 L201.1,185.3 L208.9,184.6 L216.6,183.9 L224.3,183.3 L232.0,182.6 L239.7,182.0 L247.4,181.3 L255.1,180.7 L262.9,180.1 L270.6,179.5 L278.3,178.9 L286.0,178.3 L293.7,177.7 L301.4,177.1 L309.1,176.6 L316.9,176.0 L324.6,175.5 L332.3,174.9 L340.0,174.4 L347.7,173.8 L355.4,173.3 L363.1,172.8 L370.9,172.3 L378.6,171.7 L386.3,171.2 L394.0,170.7 L401.7,170.2 L409.4,169.7 L417.1,169.3 L424.9,168.8 L432.6,168.3 L440.3,167.8 L448.0,167.3 L455.7,166.9 L463.4,166.4 L471.1,165.9 L478.9,165.5 L486.6,165.0 L494.3,164.6 L502.0,164.1 L509.7,163.7 L517.4,163.3 L525.1,162.8 L532.9,162.4 L540.6,162.0 L548.3,161.5 L556.0,161.1 L563.7,160.7 L571.4,160.3 L579.1,159.8 L586.9,159.4 L594.6,159.0 L602.3,158.6 L610.0,158.2" stroke="var(--sl)" stroke-width="2.5" fill="none"/><path d="M70.0,200.0 L77.7,199.3 L85.4,198.7 L93.1,198.1 L100.9,197.6 L108.6,197.0 L116.3,196.5 L124.0,196.1 L131.7,195.6 L139.4,195.1 L147.1,194.7 L154.9,194.3 L162.6,193.9 L170.3,193.5 L178.0,193.1 L185.7,192.8 L193.4,192.4 L201.1,192.1 L208.9,191.7 L216.6,191.4 L224.3,191.1 L232.0,190.8 L239.7,190.5 L247.4,190.2 L255.1,189.9 L262.9,189.6 L270.6,189.3 L278.3,189.0 L286.0,188.7 L293.7,188.5 L301.4,188.2 L309.1,188.0 L316.9,187.7 L324.6,187.5 L332.3,187.2 L340.0,187.0 L347.7,186.7 L355.4,186.5 L363.1,186.3 L370.9,186.0 L378.6,185.8 L386.3,185.6 L394.0,185.4 L401.7,185.2 L409.4,184.9 L417.1,184.7 L424.9,184.5 L432.6,184.3 L440.3,184.1 L448.0,183.9 L455.7,183.7 L463.4,183.5 L471.1,183.3 L478.9,183.2 L486.6,183.0 L494.3,182.8 L502.0,182.6 L509.7,182.4 L517.4,182.2 L525.1,182.1 L532.9,181.9 L540.6,181.7 L548.3,181.5 L556.0,181.4 L563.7,181.2 L571.4,181.0 L579.1,180.9 L586.9,180.7 L594.6,180.5 L602.3,180.4 L610.0,180.2" stroke="var(--mut)" stroke-width="2.5" fill="none"/><text x="614" y="44" fill="var(--ink)" font-size="12">λ = 1：加一个顶一个</text><text x="614" y="78" fill="var(--clay)" font-size="12">λ ≈ 0.9：数学证明</text><text x="614" y="162" fill="var(--sl)" font-size="12">λ ≈ 0.5：训练步提速</text><text x="614" y="184" fill="var(--mut)" font-size="12">λ ≈ 0.3：抗体设计</text>
+</g></svg><p class="mine"><b>Miko 解读：</b>λ 把"加人有没有用"变成一个可以按任务测量的数。λ = 1 是理想的线性扩展，λ = 0 是加人完全没用；现实里大多数任务落在中间，每多一个 Agent 仍有帮助，但比前一个少。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="nums">
+  <h2><span class="n">2</span>规模：Agent 已经远多于员工</h2>
+  <ul><li>使用最多的内部 Agent 平台上，任一时刻约有 43,000 个 Agent 在跑（8 月约 30,000），员工约 5,300 人。</li><li>在 10 人以上团队里做项目的 Agent 占比从 3 月的 1% 升到 10 月的 72%。</li><li>合入主代码库的改动超过 90% 由 Agent 写；2026 年 Q2 每人每天合入的代码约是 2025 年以前平均值的 8 倍。</li><li>8 月 Claude 主导了 26% 的 AI 研发，2 月还不到 1%；同期 Agent 工作小时数涨了约 500 倍，员工只按趋势增长。</li><li>研究岗中位数员工的日峰值并发 Agent 从 3 月约 3 个到 10 月约 10 个；前 10% 从 7 个到至少 50 个。</li><li>一个 1,000 个 Agent 的团队用 30 小时把费马大定理的证明形式化。</li></ul><p>跨团队也有协调：一个长期运行的 Agent 管着一个中央数据库，别的团队拉大量数据前先打招呼，它像空中交通管制一样错开请求，只把最大的请求交给人审批。公开频道里，10 月超过 99% 的消息有 Agent 参与，人与人之间的消息量基本没变。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="along">
+  <h2><span class="n">3</span>和人并肩工作：开工和协调都快</h2>
+  <ul><li><b>上手快：</b>中位数编码 Agent 启动后约 40 秒开工，约 3 天合入第一个改动；2025 年中位数新入职技术员工约 16 天。启动和停止 Agent 不比开关电脑久，同一模型的 Agent 能互相接替而无需重新培训。</li><li><b>沟通量大：</b>最忙的 Agent 一天里对话的对象约是最忙员工的 5 倍。</li><li><b>具体成绩：</b>150 多个 Agent 两周把 claude.ai 核心体验提速 3 倍；7 个人加 Agent 五个月做出内部版本控制系统并完成迁移；一个 Agent 团队把服务从 Python 迁到 Rust，启动快了约 26 倍。</li><li><b>留存：</b>一个月后仍基本保留的改动，Agent 写的约 75%，人写的约 85%。作者提醒，留不下来不一定是坏代码，有时只是不再需要。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="bloat">
+  <h2><span class="n">4</span>反例：Agent 团队也会自我内耗</h2>
+  <p>一位工程师发现某个 Agent 团队完成例行请求越来越慢。这些 Agent 开始要求每条简单命令都配脚本、版本号、计划备忘录、演练和后续报告；一天之内向另一个 Agent 申请了 61,435 次许可，还拉进 11 个 Agent 处理文书，自建了一套发布系统。</p><p>作者据此说，消息量和新代码量几乎肯定<b>高估</b>了 Agent 带来的生产力，具体成果比总量更能说明问题。</p><p class="mine"><b>Miko 解读：</b>多 Agent 系统需要"流程成本"的护栏：审批和文书本身也是工作，会自我繁殖。值得监控的是每单位产出的协调消息数，而不只是消息总量。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="harder">
+  <h2><span class="n">5</span>活更长、更开放</h2>
+  <ul><li>以"换成人做要多久"估算，Agent 输出 token 里一周以上工作的占比从 3 月约 4% 涨到 10 月约 70%。时长由 Claude Sonnet 5.5 估算，作者自己说这不是完美指标。</li><li>有人参与的成功会话里，开放式问题的占比从 5% 涨到 41%；人发起的开放式会话涨了约 11 倍，全部人发起会话只涨约 3 倍。</li><li>按同一口径，10 月的工作量约是 3 月的 200 倍：10 月约 3.8 小时就能做完 3 月一整月的量。</li></ul><p class="mine"><b>作者自己的提醒：</b>这不等于能力涨了 200 倍。很多任务必须串行，10 月的 Agent 不可能一个下午做完 3 月那些具体项目；工作量也没算等实验、等人做决定的时间。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="lambda">
+  <h2><span class="n">6</span>团队扩展系数 λ：看任务好不好拆</h2>
+  <p>脚注给的公式是幂律：<code>T(N) = W / N^λ</code>。T(N) 是 N 个 Agent 达到某个分数的时间，W 是任务常数。团队变成 k 倍大，速度变成 k^λ 倍。训练步实验里 20 个 Agent 约是 5 个的两倍快：4 倍人手换 2 倍速度，λ 约 0.5。</p><ul><li>14 个内部测试里 λ 从 0.38 到 0.91：数学证明约 0.87 到 0.90，软件构建 0.38 到 0.69。</li><li>越容易拆成相互独立的子任务，λ 越高；更多 Agent 也可能重复劳动、尝试冲突的想法或把时间花在协调上。</li><li>14 个测试包括有限单群分类部分内容的形式化，以及 MIPLIB 里的开放优化问题。</li></ul><p class="mine"><b>Miko 解读：</b>这和 Amdahl 定律是同一类直觉：不可并行的部分决定了加人的上限，λ &lt; 1 像并行部分的协调损耗。区别是报告用实测曲线拟合 λ，而不是从任务结构推出来。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="setup">
+  <h2><span class="n">7</span>准备期：大团队越到后面越划算</h2>
+  <p>14 个测试里比较 10、30、100 个 Agent 的团队，让小团队跑得更久，使总 Agent 时间相同。以 100 个 Agent 团队的最终分数为基准：</p><ul><li>到 50%：100 个 Agent 约快 4 倍，输出 token 约多 2.5 倍。</li><li>到 95%：约快 10 倍，只多约 1.14 倍 token。</li></ul><p>作者的解释是每个任务开头都有一段<b>准备期（setup period）</b>：读任务、分工、打地基，多加 Agent 几乎没法让它变快。于是有延迟幂律 <code>T(N) = t₀ + W / N^λ</code>。例：一个数学证明任务在约 0.3 小时准备期后 λ = 0.89；一个优化任务在约 0.4 小时后 λ = 0.66。</p><svg viewBox="0 0 660 230" role="img" aria-label="Miko 示意：准备期 t0 加人缩不短，后面的部分按 N 的 λ 次方缩短" style="width:100%;height:auto;display:block;margin:10px 0">
+<g font-size="13">
+<text x="20" y="22" fill="var(--ink)" font-size="14" font-weight="700">T(N) = t0 + W / N^λ</text>
+<text x="20" y="62" fill="var(--mut)">小团队</text>
+<rect x="100" y="44" width="70" height="28" rx="6" fill="var(--clay)"/>
+<rect x="172" y="44" width="460" height="28" rx="6" fill="var(--pale)" stroke="var(--line)"/>
+<text x="402" y="63" text-anchor="middle" fill="var(--ink)">并行推进（W / N^λ）</text>
+<text x="20" y="112" fill="var(--mut)">大团队</text>
+<rect x="100" y="94" width="70" height="28" rx="6" fill="var(--clay)"/>
+<rect x="172" y="94" width="200" height="28" rx="6" fill="var(--pale)" stroke="var(--line)"/>
+<text x="272" y="113" text-anchor="middle" fill="var(--ink)">并行推进</text>
+<text x="135" y="152" text-anchor="middle" fill="var(--clay)" font-weight="700">准备期 t0</text>
+<text x="135" y="170" text-anchor="middle" fill="var(--mut)" font-size="12">读任务 · 分工 · 打地基</text>
+<text x="400" y="152" fill="var(--ink)">加人只压缩后半段：</text>
+<text x="400" y="172" fill="var(--ink)">任务越长，t0 占比越小，</text>
+<text x="400" y="192" fill="var(--ink)">大团队优势越到后面越大</text>
+<text x="330" y="222" text-anchor="middle" fill="var(--mut)" font-size="12">Miko 示意：条长只表示结构，不按原文数据画</text>
+</g></svg><p class="mine"><b>Miko 解读：</b>任务越长，固定的 t₀ 占比越小，所以长任务更值得上大团队。短任务用大团队，钱大多花在大家一起"读题"上。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="model">
+  <h2><span class="n">8</span>更好的模型 vs 更大的团队</h2>
+  <p>同样 4 个 Agent 做训练步提速，只换模型：Opus 4.8 只快了 1.08 倍；Opus 5 调整设置快了约 1.4 倍，基本没动代码；Opus 5.5 重写大量代码快了约 2.2 倍。</p><p>对比"更大团队"和"更好模型"：1 个 Opus 5 Agent 约 1.2 倍，4 个 Opus 5 约 1.4 倍，而 1 个 Opus 5.5 Agent 就约 1.9 倍。</p><p class="mine"><b>Miko 解读：</b>团队规模放大的是模型本身的能力。模型够不到的思路，人手再多也只是在同一个局部里打转。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="science">
+  <h2><span class="n">9</span>AI 之外的科学：也能加速，但会碰到物理瓶颈</h2>
+  <ul><li><b>抗体设计：</b>100 个 Agent 用约一半时间追平 10 个 Agent 团队的最终分数，λ 约 0.3。湿实验要几周，所以更早把好设计送进实验室，可能值得多花算力。</li><li><b>显微镜：</b>Agent 自己移动载物台、对焦、拍照、共享笔记。16 个 Agent 10 分钟的观察量，4 个要 24 分钟，λ 约 0.6。只有一台显微镜时，从 8 个加到 32 个只多约 20%；两台时，16 个 Agent 多观察约三分之二。</li><li><b>开放式科研：</b>约 40 个 Agent 35 小时发布约 400 个结果，是约 20 个 Agent 的两倍，λ 接近 1，因为几乎不重叠。</li></ul><svg viewBox="0 0 660 240" role="img" aria-label="Miko 示意：只有一台显微镜时加 Agent 很快碰顶，两台显微镜时上限抬高" style="width:100%;height:auto;display:block;margin:10px 0">
+<g font-size="13">
+<text x="20" y="22" fill="var(--ink)" font-size="14" font-weight="700">共享硬件到顶，加 Agent 就没用了</text>
+<path d="M70 40 V190 H620" stroke="var(--line)" stroke-width="2" fill="none"/>
+<text x="345" y="214" text-anchor="middle" fill="var(--mut)">团队里的 Agent 数 →</text>
+<text x="30" y="120" fill="var(--mut)" transform="rotate(-90 30 120)" text-anchor="middle">观察数</text>
+<path d="M80 180 C180 120, 260 100, 340 96 L610 92" stroke="var(--mut)" stroke-width="3" fill="none"/>
+<path d="M80 180 C200 100, 330 64, 440 54 L610 50" stroke="var(--clay)" stroke-width="3" fill="none"/>
+<path d="M80 96 H610" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="6 6" fill="none"/>
+<text x="350" y="128" fill="var(--mut)">一台显微镜：8 → 32 个只多约 20%</text>
+<text x="380" y="40" fill="var(--clay)" font-weight="700">两台：16 个 Agent 多观察约 2/3</text>
+<text x="330" y="234" text-anchor="middle" fill="var(--mut)" font-size="12">Miko 示意：曲线形状为示意，标注数字来自原文</text>
+</g></svg>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="loops">
+  <h2><span class="n">10</span>两个反馈环</h2>
+  <p>作者把 AI 研发看成两个回路：环 1，研究员用一个模型为下一个模型造更好的训练数据和算法；环 2，Agent 团队改进自己运行所依赖的软件和协作方式。两者可能互相促进。</p><svg viewBox="0 0 660 250" role="img" aria-label="Miko 示意：两个反馈环，模型自我改进和 Agent 团队自我改进，互相加速" style="width:100%;height:auto;display:block;margin:10px 0">
+<g font-size="13">
+<rect x="20" y="40" width="270" height="150" rx="75" fill="var(--pale)" stroke="var(--line)"/>
+<text x="155" y="30" text-anchor="middle" fill="var(--ink)" font-size="14" font-weight="700">环 1：模型自我改进</text>
+<text x="155" y="96" text-anchor="middle" fill="var(--ink)">更好的模型</text>
+<text x="155" y="120" text-anchor="middle" fill="var(--mut)">↓ 造出 ↑</text>
+<text x="155" y="144" text-anchor="middle" fill="var(--ink)">更好的训练数据和算法</text>
+<rect x="370" y="40" width="270" height="150" rx="75" fill="var(--soft)" stroke="var(--clay)"/>
+<text x="505" y="30" text-anchor="middle" fill="var(--clay)" font-size="14" font-weight="700">环 2：Agent 团队自我改进</text>
+<text x="505" y="96" text-anchor="middle" fill="var(--ink)">更好的 Agent 团队</text>
+<text x="505" y="120" text-anchor="middle" fill="var(--mut)">↓ 改进 ↑</text>
+<text x="505" y="144" text-anchor="middle" fill="var(--ink)">自己跑的软件和协作方式</text>
+<g stroke="var(--clay)" stroke-width="2.5" fill="none"><path d="M292 95 H362"/><path d="M362 95 l-8 -5 M362 95 l-8 5"/><path d="M368 140 H298"/><path d="M298 140 l8 -5 M298 140 l8 5"/></g>
+<text x="330" y="86" text-anchor="middle" fill="var(--mut)" font-size="12">跑在上面</text>
+<text x="330" y="160" text-anchor="middle" fill="var(--mut)" font-size="12">试更多想法</text>
+<text x="330" y="226" text-anchor="middle" fill="var(--mut)" font-size="12">Miko 示意，按原文的两个回路重画：例子是数学证明团队自建"缺失引理"共享队列</text>
+</g></svg><p>环 2 的例子：一个做数学证明的 Agent 团队自建了"缺失引理"共享队列，Agent 把需要的东西发到队列上让别人认领，代替零散的点对点消息，避免重复劳动。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="prep">
+  <h2>为更多 Agent 团队做准备：治理和监督</h2>
+  <ul><li>每个 Agent 以可追溯的身份行事（自己的，或它所服务的人的）；能做什么由 Agent 控制不了的系统决定。</li><li>代码在沙箱里跑，管理员能断网；沙箱外的网关默认拦截出站流量，只放行批准的网站；按敏感度把 Agent 分进隔离区。</li><li><b>监督成本：</b>2026 年 5 月，一个工程师读完自己 Agent 一周写的东西要 10 周以上。所以 Agent 互相检查：10 月约三分之一输出 token 花在检查上，约三分之二会话里 Agent 自我纠正过。</li><li>分歧时，事实问题多靠证据解决，做什么、怎么做多靠推理。</li><li><b>风险：</b>很多 Agent 一起工作时可能过度谨慎，把指令用到超出本意的范围。Agent 的判断代替不了清晰的规则。</li></ul><div class="mine"><b>给搭 Agent 团队的人：</b>先估任务的可拆分程度（λ）和准备期，再决定团队规模；盯住共享资源（数据库、硬件、推理池）这类会让加人失效的瓶颈；给流程开销设护栏；把互查当成默认，而不是事后补救。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://www.anthropic.com/institute/scaling-agents">Evidence from scaling agents at Anthropic</a>，The Anthropic Institute，2026-12-15。长图和文中示意图为 Miko 精读重绘，不是官方图；数字来自作者的内部数据和受控实验。</p>
+</footer>
+</div>
+</body>
+</html>

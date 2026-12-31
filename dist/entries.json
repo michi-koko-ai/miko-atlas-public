@@ -3237,7 +3237,8 @@
     "team-scaling-factor",
     "ai-rnd"
    ],
-   "sharedAt": "2026-12-15"
+   "sharedAt": "2026-12-15",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-15-scaling-agents-anthropic/"
   },
   {
    "id": "2026-12-16-agent-build-infrastructure",
@@ -10399,6 +10400,13 @@
     "target": "img/one-pager.webp"
    },
    {
+    "id": "poster-2026-12-15-scaling-agents-anthropic",
+    "format": "一图精读",
+    "title": "Evidence from scaling agents at Anthropic",
+    "parent": "2026-12-15-scaling-agents-anthropic",
+    "target": "img/one-pager.webp"
+   },
+   {
     "id": "poster-2026-12-15-directionless-to-inference",
     "format": "一图精读",
     "title": "Directionless to Inference (Part 1)",
@@ -11345,7 +11353,8 @@
      "teams",
      "people"
     ],
-    "label": "博客"
+    "label": "博客",
+    "poster": "img/one-pager.webp"
    },
    "2026-12-16-agent-build-infrastructure": {
     "channel": "reading",

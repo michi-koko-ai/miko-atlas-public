@@ -226,6 +226,7 @@ Harness（35）、评测（30）、智能体架构（25）、多智能体（25�
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-16-agent-build-infrastructure/
 - [Evidence from scaling agents at Anthropic](https://www.anthropic.com/institute/scaling-agents) — Anthropic Institute 用 2026 年 3 到 10 月的内部数据说明，Agent 越来越多地组成大团队做长周期、开放式工作。受控实验里团队越大，出结果越快、多花的算力很少，但收益递减，文中用团队扩展系数 λ 来衡量。（博客 · 2026-12-15）
   - 收获：团队扩展系数 λ：团队变成 k 倍大，速度变成 k^λ 倍；内部 14 个测试里 λ 在 0.38 到 0.91 之间，越好拆分越高；每个任务都有加人也快不了的准备期，所以大团队在任务后段优势更大、额外算力更少；共享硬件到上限时加 Agent 几乎没用：一台显微镜时从 8 个加到 32 个只多约 20% 观察；消息量和代码量会高估生产力，Agent 团队也可能陷入层层审批的自我内耗
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-15-scaling-agents-anthropic/
 - [Collaboration beats routing](https://www.perplexity.ai/hub/blog/collaboration-beats-routing) — Perplexity 比较了整任务路由和 lead + partner 协作：强模型当 lead、边做边把简单子任务连同书面 brief 交给便宜模型，在他们的 agent 基准上分数比托管路由器高约 12 分，成本不到一半。数字都来自他们的内部运行。（博客 · 2026-12-15）
   - 收获：单次 look-ahead oracle 奖励运气，会高估路由收益；用 cross-fit 在全新运行上评分后，增益大幅缩水；强模型必须当 lead：角色反过来，分数明显下降；交接格式看接收方价格：贵模型接收时只传 note，便宜模型接收时给完整上下文反而划算；委派等待期间续热 lead 的 prompt cache，总成本降约三分之一，但要看提供方是否支持
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-15-collaboration-beats-routing/
