@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 Freehand：苦涩的教训来到 Agent Harness</title>
+<meta name="claude:search" content="一张长图概括微软等机构的论文 Freehand：极简 agent harness，只有约 200 词的描述性提示词、一个 bash 工具、模型可以自己编辑的 transcript 和一行成本仪表。前沿模型上比第一方 harness 分高、更便宜、更快，次一级模型上则相反（从拐杖到牢笼）。含案例、消融、局限和对建 agent 的启示。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>Freehand：模型越强，harness 越该少做决定</h1>
+  <p>Zeng、Zhao 等 · 微软研究院 / 西安交大 / 浙大 / 复旦 · arXiv 2612.02442 · 2026-12 · <a href="https://arxiv.org/abs/2612.02442">原文</a> · 中文要点</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="5672" alt="一图读懂 Freehand。依次是一句话结论和 Freehand 保留的三样东西、作者自报的汇总数字、主流 harness 与 Freehand 的三类决定对比、拐杖到牢笼的分差翻转、Freehand 一轮的循环、四个案例、消融和局限，以及给建 agent 的人的四条启示。">
+  <a href="#core" style="left:5.56%;top:12.06%;width:88.89%;height:10.15%"><span>core</span></a>
+  <a href="#nums" style="left:5.56%;top:23.48%;width:88.89%;height:10.30%"><span>nums</span></a>
+  <a href="#presets" style="left:5.56%;top:35.05%;width:43.52%;height:9.94%"><span>presets</span></a>
+  <a href="#freehand" style="left:50.93%;top:35.05%;width:43.52%;height:9.94%"><span>freehand</span></a>
+  <a href="#flip" style="left:5.56%;top:46.26%;width:88.89%;height:9.40%"><span>flip</span></a>
+  <a href="#loop" style="left:5.56%;top:56.93%;width:88.89%;height:9.08%"><span>loop</span></a>
+  <a href="#timeout" style="left:5.56%;top:67.28%;width:43.52%;height:11.21%"><span>timeout</span></a>
+  <a href="#cases" style="left:50.93%;top:67.28%;width:43.52%;height:11.21%"><span>cases</span></a>
+  <a href="#ablate" style="left:5.56%;top:79.77%;width:43.52%;height:8.53%"><span>ablate</span></a>
+  <a href="#limits" style="left:50.93%;top:79.77%;width:43.52%;height:8.53%"><span>limits</span></a>
+  <a href="#take" style="left:5.56%;top:89.57%;width:88.89%;height:5.64%"><span>take</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#nums">2 数字</a><a href="#presets">3 预设</a><a href="#freehand">4 组件</a><a href="#flip">5 翻转</a><a href="#loop">6 循环</a><a href="#timeout">7 超时</a><a href="#cases">8 案例</a><a href="#ablate">9 消融</a><a href="#limits">10 局限</a><a href="#take">启示</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>少替模型做决定</h2>
+  <p>论文借用 Rich Sutton 的「苦涩的教训」：人写进系统的知识起初有用，最终会被通用方法超越。作者认为这件事已经发生在 agent harness 上。</p><p>主流 harness（Codex、Claude Code、Gemini CLI 等）在模型看到任务之前，就替它决定了怎么着手（提示词）、怎么行动（工具和超时）、记住什么（阈值压缩）。对较弱的模型这些预设是<b>拐杖</b>，对前沿模型却成了<b>牢笼</b>。</p><div class="box"><b>Freehand 的单一规则：</b>给模型一个 shell、它自己的记忆和一块仪表，其余一切由它决定。</div><p class="quote">Nothing else is decided for you.</p><p>这句出自 Freehand 的系统提示词，论文把它当作整套设计的关键句。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="nums">
+  <h2><span class="n">2</span>汇总数字（作者自报）</h2>
+  <ul><li><b>11 个设置：</b>5 个领域（终端、科学计算、知识工作、电脑操作、工作流自动化）× 3 个前沿模型家族，Gemini 4 Carbon 只测了 Terminal-Bench 4。</li><li><b>11/11 最高分、11/11 最低成本：</b>对各家第一方 harness 平均高 5.1 分，成本低 49%。</li><li><b>速度：</b>受控的并排重跑中，其他 harness 多花 17% 到 62% 的时间。</li><li><b>也胜过</b> OpenCode、Pi、DeepSeek Harness，以及一个只有 bash 但固定工作流和超时的 harness（mini-swe-agent）。</li><li><b>反例：</b>换成次一级模型，第一方 harness 领先 5.1 到 6.7 分。</li></ul><p class="mine"><b>Miko 解读：</b>作者做了 191 轮评测和配对置换检验，汇总提升 p &lt; 0.001；但部分基线的成本日志不全，作者自己说基线成本是下界。看方向，具体分数以论文为准。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="presets">
+  <h2><span class="n">3</span>主流 harness 先定死的三类决定</h2>
+  <p>论文审计了 8 个 harness，把它们的预设分成三类：</p><ol><li><b>策略：</b>长系统提示词规定工作流、编码规范、工具偏好，运行中还会注入提醒。</li><li><b>执行：</b>几十个专用工具（读写文件、GUI 点击、截屏、看图），加上固定超时和轮询间隔。</li><li><b>记忆：</b>上下文用到一定比例就自动总结或裁剪。</li></ol><p>共同点是对所有任务一刀切。静态前缀（每次请求都要发的系统提示词和工具定义）在主流 harness 里约 5.2K 到 15.1K token，Freehand 约 0.35K，少了 93% 到 98%。</p><div class="mine"><b>Miko 图解：</b>循环结构两边一样，差别全在谁做决定。<svg viewBox="0 0 720 224" width="100%" role="img" aria-label="三类预设决定：主流 harness 在任务前定死，Freehand 交还给模型" style="display:block;max-width:720px;margin:14px auto 4px;font-family:inherit"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d3d3a"/></marker><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><text x="170.0" y="28.0" font-size="15" fill="#5e5d59" font-weight="bold" text-anchor="middle">主流 harness：任务前定死</text><text x="550.0" y="28.0" font-size="15" fill="#d97757" font-weight="bold" text-anchor="middle">Freehand：交还给模型</text><rect x="10.0" y="44.0" width="320.0" height="46.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="170.0" y="64.1" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">策略</text><text x="170.0" y="81.6" font-size="11.5" fill="#5e5d59" font-weight="normal" text-anchor="middle">长系统提示词 + 运行时提醒</text><rect x="390.0" y="44.0" width="320.0" height="46.0" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="550.0" y="64.1" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">策略</text><text x="550.0" y="81.6" font-size="11.5" fill="#5e5d59" font-weight="normal" text-anchor="middle">约 200 词，只讲运行时怎么工作</text><line x1="336.0" y1="67.0" x2="384.0" y2="67.0" stroke="#d97757" stroke-width="1.8" marker-end="url(#aa)"/><rect x="10.0" y="100.0" width="320.0" height="46.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="170.0" y="120.1" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">执行</text><text x="170.0" y="137.6" font-size="11.5" fill="#5e5d59" font-weight="normal" text-anchor="middle">20 多个专用工具，固定超时</text><rect x="390.0" y="100.0" width="320.0" height="46.0" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="550.0" y="120.1" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">执行</text><text x="550.0" y="137.6" font-size="11.5" fill="#5e5d59" font-weight="normal" text-anchor="middle">只有 bash，超时自己定</text><line x1="336.0" y1="123.0" x2="384.0" y2="123.0" stroke="#d97757" stroke-width="1.8" marker-end="url(#aa)"/><rect x="10.0" y="156.0" width="320.0" height="46.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="170.0" y="176.1" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">记忆</text><text x="170.0" y="193.6" font-size="11.5" fill="#5e5d59" font-weight="normal" text-anchor="middle">上下文到阈值就自动压缩</text><rect x="390.0" y="156.0" width="320.0" height="46.0" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="550.0" y="176.1" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">记忆</text><text x="550.0" y="193.6" font-size="11.5" fill="#5e5d59" font-weight="normal" text-anchor="middle">自己改 transcript.json</text><line x1="336.0" y1="179.0" x2="384.0" y2="179.0" stroke="#d97757" stroke-width="1.8" marker-end="url(#aa)"/></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="freehand">
+  <h2><span class="n">4</span>Freehand 的四个组件</h2>
+  <ul><li><b>约 200 词的运行时提示词：</b>只描述循环怎么转、唯一的工具是 bash、对话会存成文件、每轮后有一行状态，不写任何「该怎么做」。</li><li><b>唯一的 bash：</b><code>bash(command, timeout_s?)</code>，默认 120 秒，允许 1 秒到 24 小时，由模型按任务挑。</li><li><b>上下文自我管理：</b>每轮后对话按提供商原生格式写进 <code>transcript.json</code>；模型用任何 shell 手段改它，改过的版本就是下一轮实际发送的内容；格式坏了自动回滚。看图也走这条路：把截图作为原生图片块插进去，看完再删。</li><li><b>仪表：</b>每轮追加一行：轮次、上下文大小、token（含缓存）、美元、耗时。它只报状态，不告诉模型该做什么。</li></ul><p>缓存上的取舍：没改动的前缀仍能命中 prompt cache；改动会让部分缓存重建，换来之后每轮更小的上下文。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="flip">
+  <h2><span class="n">5</span>从拐杖到牢笼：只换模型</h2>
+  <p>同一个基准（Terminal-Bench 4）、同一家的第一方 harness，只换模型：次一级模型上第一方 harness 领先，前沿模型上 Freehand 领先。</p><div class="mine"><b>Miko 图解：</b>分差的方向随模型档次翻转。<svg viewBox="0 0 720 242" width="100%" role="img" aria-label="Terminal-Bench 4 上第一方 harness 与 Freehand 的分差，随模型档次翻转" style="display:block;max-width:720px;margin:14px auto 4px;font-family:inherit"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d3d3a"/></marker><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><text x="180.0" y="30.8" font-size="13" fill="#3d3d3a" font-weight="normal" text-anchor="end">GPT-6 Sol（次一级）</text><rect x="190" y="14" width="278.7" height="24" rx="5" fill="#3d3d3a"/><text x="476.7" y="30.8" font-size="13" fill="#141413" font-weight="bold" text-anchor="start">Codex 领先 5.7</text><text x="180.0" y="64.8" font-size="13" fill="#3d3d3a" font-weight="normal" text-anchor="end">Sonnet 5.5（次一级）</text><rect x="190" y="48" width="327.6" height="24" rx="5" fill="#3d3d3a"/><text x="525.6" y="64.8" font-size="13" fill="#141413" font-weight="bold" text-anchor="start">Claude Code 领先 6.7</text><text x="180.0" y="98.8" font-size="13" fill="#3d3d3a" font-weight="normal" text-anchor="end">DeepSeek V4.1 Flash</text><rect x="190" y="82" width="249.3" height="24" rx="5" fill="#3d3d3a"/><text x="447.3" y="98.8" font-size="13" fill="#141413" font-weight="bold" text-anchor="start">DeepSeek Harness 领先 5.1</text><text x="180.0" y="132.8" font-size="13" fill="#3d3d3a" font-weight="normal" text-anchor="end">GPT-6-astra（前沿）</text><rect x="190" y="116" width="122.2" height="24" rx="5" fill="#d97757"/><text x="320.2" y="132.8" font-size="13" fill="#141413" font-weight="bold" text-anchor="start">Freehand 领先 2.5</text><text x="180.0" y="166.8" font-size="13" fill="#3d3d3a" font-weight="normal" text-anchor="end">Opus 5.5（前沿）</text><rect x="190" y="150" width="342.2" height="24" rx="5" fill="#d97757"/><text x="540.2" y="166.8" font-size="13" fill="#141413" font-weight="bold" text-anchor="start">Freehand 领先 7.0</text><text x="180.0" y="200.8" font-size="13" fill="#3d3d3a" font-weight="normal" text-anchor="end">Gemini 4 Carbon（前沿）</text><rect x="190" y="184" width="371.6" height="24" rx="5" fill="#d97757"/><text x="569.6" y="200.8" font-size="13" fill="#141413" font-weight="bold" text-anchor="start">Freehand 领先 7.6</text><text x="360.0" y="236.0" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">灰：第一方 harness 领先（拐杖）· 橙：Freehand 领先（牢笼）· 作者自报，5 轮平均</text></svg></div><p>另一个对照：DeepSeek Harness 在自家 DeepSeek V4.1 Flash 上领先 Freehand 5.1 分，但套在 GPT-6-astra 和 Opus 5.5 上，10 个前沿设置平均落后 5.8 分。作者据此认为翻转来自模型能力，而不是某个 harness 写得差。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="loop">
+  <h2><span class="n">6</span>一轮怎么转</h2>
+  <p>Freehand 保留的就是 ReAct 式的最小循环：发送对话，执行模型调用的工具，把结果追加回来。不调用工具直接回复就结束。</p><div class="mine"><b>Miko 图解：</b>模型对 transcript 的修改，就是下一轮实际发出的上下文。<svg viewBox="0 0 640 400" width="100%" role="img" aria-label="Freehand 一轮的循环：模型调用 bash，结果写回可编辑的 transcript，再附一行仪表" style="display:block;max-width:640px;margin:14px auto 4px;font-family:inherit"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d3d3a"/></marker><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><line x1="377.0" y1="86.0" x2="427.1" y2="117.6" stroke="#d97757" stroke-width="1.8" marker-end="url(#aa)"/><line x1="470.6" y1="189.6" x2="434.8" y2="285.4" stroke="#d97757" stroke-width="1.8" marker-end="url(#aa)"/><line x1="327.4" y1="321.4" x2="312.6" y2="321.4" stroke="#d97757" stroke-width="1.8" marker-end="url(#aa)"/><line x1="205.2" y1="285.4" x2="169.4" y2="189.6" stroke="#d97757" stroke-width="1.8" marker-end="url(#aa)"/><line x1="212.9" y1="117.6" x2="263.0" y2="86.0" stroke="#d97757" stroke-width="1.8" marker-end="url(#aa)"/><rect x="232.0" y="20.0" width="176.0" height="60.0" rx="10" fill="#141413" stroke="#d9d5c8"/><text x="320.0" y="47.1" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">模型</text><text x="320.0" y="64.6" font-size="11.5" fill="#d9d5c8" font-weight="normal" text-anchor="middle">读 transcript + 仪表</text><rect x="396.1" y="123.6" width="176.0" height="60.0" rx="10" fill="#ffffff" stroke="#d9d5c8"/><text x="484.1" y="150.7" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">bash</text><text x="484.1" y="168.2" font-size="11.5" fill="#5e5d59" font-weight="normal" text-anchor="middle">写脚本，超时自己定</text><rect x="333.4" y="291.4" width="176.0" height="60.0" rx="10" fill="#ffffff" stroke="#d9d5c8"/><text x="421.4" y="318.4" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">结果写回</text><text x="421.4" y="335.9" font-size="11.5" fill="#5e5d59" font-weight="normal" text-anchor="middle">stdout/stderr + 退出码</text><rect x="130.6" y="291.4" width="176.0" height="60.0" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="218.6" y="318.4" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">transcript.json</text><text x="218.6" y="335.9" font-size="11.5" fill="#5e5d59" font-weight="normal" text-anchor="middle">模型可删、可压、可重排</text><rect x="67.9" y="123.6" width="176.0" height="60.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="155.9" y="150.7" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">仪表一行</text><text x="155.9" y="168.2" font-size="11.5" fill="#5e5d59" font-weight="normal" text-anchor="middle">轮次·上下文·token·$·耗时</text><text x="320.0" y="205.0" font-size="13" fill="#5e5d59" font-weight="bold" text-anchor="middle">没有阈值压缩</text></svg></div><p>论文观察到，上下文编辑会随任务长度自适应：短任务（约 14 轮）里 99.8% 的任务模型根本不动历史；长的电脑操作任务里 78% 到 92% 的任务会编辑，并插入、裁剪截图。模型不是一直在压缩，而是在子任务边界按需裁剪。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="timeout">
+  <h2><span class="n">7</span>固定超时 vs 自定超时</h2>
+  <p>Terminal-Bench 4 的一个长任务：mini-swe-agent 同样只有 bash，但写死 30 秒超时，模型只能在「等 29 秒」和「查进度」之间循环，334 次轮询、403 次调用、70.77 美元。Freehand 自己把一次等待设成 24 分钟，42 次调用、2.28 美元。</p><p>论文还统计：这个 30 秒上限打断了 Terminal-Bench 4 里 60%（38/63）的任务。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="cases">
+  <h2><span class="n">8</span>另外三个案例</h2>
+  <ul><li><b>订火车票（OSWorld）：</b>Codex 每个点击、截屏、看图都是一次工具调用，430 次调用、76 分钟，没订成；Freehand 每次 bash 写一个脚本完成一串动作，139 次调用里做了 316 个 GUI 动作，21 分钟订到。</li><li><b>读 PDF（知识工作）：</b>一个 harness 把 78 页申报文件整份读进上下文，之后每次调用都重发；Freehand 先转成文本再 grep 出相关几行，上下文始终在 7.3 万 token 以下，得分相同。</li><li><b>只差一份提示词：</b>一个无害的蛋白对接打分任务，换上 Codex 3000 多词的提示词后 10 次全被误拒；用 Freehand 的提示词 10 次全过。论文把它归为重提示词带来的副作用。</li></ul><div class="mine"><b>Miko 图解：</b>成本差距大多来自调用次数和反复重发的上下文。<svg viewBox="0 0 720 242" width="100%" role="img" aria-label="三个案例的单任务成本对比" style="display:block;max-width:720px;margin:14px auto 4px;font-family:inherit"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d3d3a"/></marker><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><text x="140.0" y="30.8" font-size="13" fill="#3d3d3a" font-weight="normal" text-anchor="end">订票：Codex</text><rect x="150" y="14" width="290.3" height="24" rx="5" fill="#e3dacc"/><text x="448.3" y="30.8" font-size="13" fill="#141413" font-weight="bold" text-anchor="start">$57.45 · 430 次调用 · 失败</text><text x="140.0" y="64.8" font-size="13" fill="#3d3d3a" font-weight="normal" text-anchor="end">订票：Freehand</text><rect x="150" y="48" width="50.3" height="24" rx="5" fill="#d97757"/><text x="208.3" y="64.8" font-size="13" fill="#141413" font-weight="bold" text-anchor="start">$9.95 · 139 次调用 · 成功</text><text x="140.0" y="98.8" font-size="13" fill="#3d3d3a" font-weight="normal" text-anchor="end">长任务：固定 30 秒</text><rect x="150" y="82" width="357.6" height="24" rx="5" fill="#e3dacc"/><text x="515.6" y="98.8" font-size="13" fill="#141413" font-weight="bold" text-anchor="start">$70.77 · 334 次轮询</text><text x="140.0" y="132.8" font-size="13" fill="#3d3d3a" font-weight="normal" text-anchor="end">长任务：Freehand</text><rect x="150" y="116" width="11.5" height="24" rx="5" fill="#d97757"/><text x="169.5" y="132.8" font-size="13" fill="#141413" font-weight="bold" text-anchor="start">$2.28 · 42 次调用</text><text x="140.0" y="166.8" font-size="13" fill="#3d3d3a" font-weight="normal" text-anchor="end">读 PDF：整份读入</text><rect x="150" y="150" width="66.1" height="24" rx="5" fill="#e3dacc"/><text x="224.1" y="166.8" font-size="13" fill="#141413" font-weight="bold" text-anchor="start">$13.09 · 得分 0.914</text><text x="140.0" y="200.8" font-size="13" fill="#3d3d3a" font-weight="normal" text-anchor="end">读 PDF：grep 几行</text><rect x="150" y="184" width="13.4" height="24" rx="5" fill="#d97757"/><text x="171.4" y="200.8" font-size="13" fill="#141413" font-weight="bold" text-anchor="start">$2.66 · 得分 0.915</text><text x="360.0" y="236.0" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">论文中的单次运行案例，数字为作者自报</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="ablate">
+  <h2><span class="n">9</span>消融说明了什么</h2>
+  <p>在 GPT-6-astra 上做的受控消融，结论很干净：准确率的提升来自拿掉预设的工作流和工具；成本的进一步下降来自让模型自管记忆。</p><div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 680 212" width="100%" role="img" aria-label="消融说明的两件事和一个空白" style="display:block;max-width:680px;margin:14px auto 4px;font-family:inherit"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d3d3a"/></marker><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><rect x="10.0" y="14.0" width="530.0" height="56.0" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="275.0" y="39.1" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">拿掉预设工作流和工具</text><text x="275.0" y="57.8" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">→ 准确率上来（加回 Codex 的提示词和工具：−2.5 到 −3.8 分）</text><rect x="10.0" y="78.0" width="530.0" height="56.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="275.0" y="103.1" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">让模型自管上下文</text><text x="275.0" y="121.8" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">→ 成本再降（换回 90% 阈值压缩：分数不变，成本 +7% 到 +19%）</text><rect x="10.0" y="142.0" width="530.0" height="56.0" rx="10" fill="#ffffff" stroke="#d9d5c8"/><text x="275.0" y="167.1" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">仪表、超时、提示词单独的贡献</text><text x="275.0" y="185.8" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">→ 论文没有分开消融，不知道</text><line x1="556" y1="16" x2="556" y2="202" stroke="#d97757" stroke-width="2"/><text x="566.0" y="96.0" font-size="13" fill="#d97757" font-weight="bold" text-anchor="start">GPT-6-astra</text><text x="566.0" y="113.0" font-size="13" fill="#d97757" font-weight="bold" text-anchor="start">消融</text></svg></div><p>另外，把 Pi 剩下的文件工具规则和阈值压缩去掉，Terminal-Bench 4 上分数也有提升、成本更低（作者自报）。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="limits">
+  <h2><span class="n">10</span>要打折听的地方</h2>
+  <ul><li>所有数字都是作者自报；部分基线成本日志不全。</li><li>次一级模型上 Freehand 明显更差。</li><li>代码仓库明说没有沙箱，执行命令前不确认，建议放在容器或虚拟机里跑。</li><li>评测全是单 agent、无人参与，没有多 agent 分工和跨会话记忆。</li></ul><p class="mine"><b>Miko 解读：</b>模型能编辑自己的历史，也就能删掉约束和证据；被注入的指令可以伪装成「整理上下文」留下来。生产上更稳的做法是两层：只追加的原始日志用于审计回放，模型可编辑的工作视图用于推理。主流 harness 长提示词里有不少是权限和确认规则，提示词变短以后，这些约束要交给沙箱和权限系统承担。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="take">
+  <h2>给建 agent 的人</h2>
+  <p class="mine"><b>Miko 解读：</b>最值得带走的是方向：harness 从「替模型做决定」转向「给模型可观测、可回滚的原语」。</p><div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 720 256" width="100%" role="img" aria-label="给建 agent 的人：从替模型做决定转向给原语" style="display:block;max-width:720px;margin:14px auto 4px;font-family:inherit"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d3d3a"/></marker><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><text x="170.0" y="28.0" font-size="15" fill="#5e5d59" font-weight="bold" text-anchor="middle">替模型做的决定</text><text x="550.0" y="28.0" font-size="15" fill="#d97757" font-weight="bold" text-anchor="middle">可观测、可回滚的原语</text><rect x="10.0" y="44.0" width="320.0" height="40.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="170.0" y="68.5" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">常驻大量工具定义</text><rect x="390.0" y="44.0" width="320.0" height="40.0" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="550.0" y="68.5" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">可编程执行面 + 可检索工具文档</text><line x1="336.0" y1="64.0" x2="384.0" y2="64.0" stroke="#d97757" stroke-width="1.8" marker-end="url(#aa)"/><rect x="10.0" y="94.0" width="320.0" height="40.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="170.0" y="118.5" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">固定阈值压缩</text><rect x="390.0" y="94.0" width="320.0" height="40.0" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="550.0" y="118.5" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">可编辑工作视图 + 只读原始日志</text><line x1="336.0" y1="114.0" x2="384.0" y2="114.0" stroke="#d97757" stroke-width="1.8" marker-end="url(#aa)"/><rect x="10.0" y="144.0" width="320.0" height="40.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="170.0" y="168.6" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">全局固定超时</text><rect x="390.0" y="144.0" width="320.0" height="40.0" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="550.0" y="168.6" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">后台任务 + 模型可设的超时</text><line x1="336.0" y1="164.0" x2="384.0" y2="164.0" stroke="#d97757" stroke-width="1.8" marker-end="url(#aa)"/><rect x="10.0" y="194.0" width="320.0" height="40.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="170.0" y="218.6" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">提示词里写安全规则</text><rect x="390.0" y="194.0" width="320.0" height="40.0" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="550.0" y="218.6" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">沙箱、权限、出网策略</text><line x1="336.0" y1="214.0" x2="384.0" y2="214.0" stroke="#d97757" stroke-width="1.8" marker-end="url(#aa)"/></svg></div><ul><li><b>工具：</b>大量工具平铺进上下文就是一种执行预设；可以给一个可编程执行面，工具目录做成可检索的文档。</li><li><b>超时和长任务：</b>提供后台任务和模型可设的超时，而不是全局一个数。</li><li><b>多 agent：</b>固定角色和交接协议也是任务前的决定；模型越强，编排层越可能退成注册、通信、预算和隔离这些原语。</li><li><b>分档配置：</b>同一平台服务多档模型时，预设应能按模型开关。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://arxiv.org/abs/2612.02442">《Freehand: The Bitter Lesson Comes to Agent Harnesses》</a>，arXiv 2612.02442，2026-12。长图和文中示意图为 Miko 精读重绘，不是论文原图；数字均为作者自报。</p>
+</footer>
+</div>
+</body>
+</html>

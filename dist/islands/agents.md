@@ -273,6 +273,7 @@ Harness（35）、评测（30）、智能体架构（25）、多智能体（25�
   - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-07-agent-harness-six-decisions/
 - [FreeHand：极简智能体框架](https://arxiv.org/abs/2612.02442) — 微软的极简智能体框架：一段约 200 字的提示词、一个 bash 工具、一份模型可以自己编辑的对话记录，再加一个成本计。（论文 · 2026-12-06）
   - 收获：在 11 组前沿模型设置里，比厂商自家框架准确率高 5.1 分，成本低 49%；换成较弱的模型结果反过来，厂商框架领先 5.1 到 6.7 分；准确率提升来自去掉预设流程和工具；成本下降来自让模型自己管理上下文
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-06-freehand/
 - [Agent 为什么需要工单？](https://x.com/hwchase17/status/2129260263098679585) — 对话解释用户意图，工单固定交付范围，执行记录说明做过什么。接手者需要凭这些信息判断还差哪一步。（X 帖子 · 2026-12-05）
   - 收获：让工单包含完成条件、负责人和证据链接。；把执行者换掉，检查新成员能否接手且不重复已完成的操作。
   - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-05-harrison-agent-ticketing/
