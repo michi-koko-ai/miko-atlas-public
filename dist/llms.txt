@@ -4,7 +4,7 @@
 
 作者：Miko
 更新于：2026-12-30
-条目总数：267
+条目总数：268
 
 ## 如何读取
 - 全部数据（JSON）：同目录 entries.json，或页面内 <script type="application/json" id="miko-data">
@@ -70,7 +70,7 @@
   - Persistent reasoning（OpenAI API 指南） #entry-2026-12-12-openai-persistent-reasoning
 
 ## 标签
-多智能体（multi-agent，32）、编程智能体（coding-agents，42）、主动式智能体（proactive-agents，29）、智能体架构（agent-architecture，31）、Harness（agent-harness，45）、Agent 基础设施（agent-infrastructure，15）、企业智能体（enterprise-agents，7）、MCP 与工具（mcp，6）、编排与长任务（orchestration，24）、可观测性（observability，10）、智能体记忆（agent-memory，46）、上下文工程（context-engineering，33）、上下文压缩（context-compaction，7）、自我改进（self-improvement，15）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，20）、模型路由（model-routing，6）、成本（cost，13）、评测（evaluation，71）、失败分析（failure-analysis，5）、安全与权限（security，23）、AI 安全与对齐（ai-safety，17）、RL 环境（rl-environments，9）、代码审查与验证（code-review，10）、人在回路（human-in-the-loop，25）、注意力与打扰（attention，13）、人与 AI 协作（human-ai-collaboration，37）、提示词（prompting，11）、大模型（llm，17）、AI 与经济（ai-economics，18）、学习路线与综述（learning-path，28）、AI 产品与发布（ai-products，18）、可复现（reproducibility，8）、AI 预测与未来（ai-predictions，5）、软件工程（software-engineering，1）、宏观经济（macro-economics，1）、内容分发（content-distribution，2）
+多智能体（multi-agent，32）、编程智能体（coding-agents，42）、主动式智能体（proactive-agents，29）、智能体架构（agent-architecture，31）、Harness（agent-harness，45）、Agent 基础设施（agent-infrastructure，16）、企业智能体（enterprise-agents，7）、MCP 与工具（mcp，6）、编排与长任务（orchestration，24）、可观测性（observability，10）、智能体记忆（agent-memory，46）、上下文工程（context-engineering，33）、上下文压缩（context-compaction，7）、自我改进（self-improvement，15）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，21）、模型路由（model-routing，6）、成本（cost，13）、评测（evaluation，72）、失败分析（failure-analysis，5）、安全与权限（security，23）、AI 安全与对齐（ai-safety，17）、RL 环境（rl-environments，10）、代码审查与验证（code-review，10）、人在回路（human-in-the-loop，25）、注意力与打扰（attention，13）、人与 AI 协作（human-ai-collaboration，37）、提示词（prompting，11）、大模型（llm，17）、AI 与经济（ai-economics，18）、学习路线与综述（learning-path，28）、AI 产品与发布（ai-products，18）、可复现（reproducibility，8）、AI 预测与未来（ai-predictions，5）、软件工程（software-engineering，1）、宏观经济（macro-economics，1）、内容分发（content-distribution，2）
 
 ## 总结
 - 日报 2026 年 12 月 24 日：能做，不等于能执行
@@ -232,6 +232,7 @@
 135. 2026-12-30 评测与安全：跑五次，有一次过就够了吗？；编译器能替你证明到哪一步？；零数据留存，谁还在保管日志？；工程任务怎样变成了创作活动？；读一份安全通报，先画出事件边界；同一份答案，评分器会给两次同分吗？；偶尔成功和每次都成功，差多远？；程序跑通了，渐变却画反了
 136. 2026-12-30 AI 推理：第一个字迟迟没出来，时间花在哪？；让小模型起草，为什么仍能保留大模型的分布？；在另一台机器上帮模型读长提示
 137. 2026-12-30 AI Agents：CS329Z Lecture 5：框架与编排 DSPy vs LangGraph；CS329Z Lecture 6：Agent 设计模式与脚手架；CS329Z Lecture 7：智能体记忆架构；实时桌面助手看到的是哪一帧？；同样叫公平比较，预算按钱还是按次数？；把一个项目交代清楚，先写哪三件事？；让 Muse 每天自己刷 X 进化：100 分筛选的养成回路；Pi Agent 源码与上下文管理：日志与投影分离；技能换了运行目录，什么会先坏？；说了「先问我」，它就会停下吗？
+138. 2026-12-31 AI Agents：一条轨迹看懂 RL：验证器、GRPO 与长尾螺旋
 
 ## 岛屿与条目
 
@@ -400,6 +401,10 @@
 - 见解（有把握，2026-12-26）：给 coding agent 交大活，关键从写好步骤转到准备好验证：让它自己能启动和测试应用、用测试钩子决定完没完、用另一个不带上下文的 agent 反驳结论，人只看最难撤销的改动和没核实的部分。Addy 三篇（测试、Opus 5.6 提示、交大活）是同一条线，数字都是作者的演示。
 - 见解（有把握，2026-12-27）：常驻 agent 的地基是持久执行：输入先落盘、启动即恢复、幂等的收件箱和发件箱、用 kill -9 加变异检验证明测试有效。Le Don 的 36 条清单和 Bunny、123dghas 是同一条线；新增的两点是检测交给代码、模型只在状态转变时叫醒，以及按 3/n 写在试验前的放行标准。Miko v2 的底座已实测达标，心跳和放行标准还没有。
 - 见解（试探，2026-12-30）：多 agent 的收益更多取决于协调方式而不是 agent 数量：让 worker 能直接交换发现（共享频道）通常比中心经理转述更有效，代价是更贵；用代码编排最省但依赖编排者写对。Letta 的对比和 Harness/Loop/Graph 的分层是同一个问题的两面，目前样本少，且比较对象含作者自家实现。
+- [一条轨迹看懂 RL：验证器、GRPO 与长尾螺旋](https://x.com/chengxilics/status/2137981129064071188) — 用一条订餐轨迹讲清智能体强化学习：验证器查记录不查回复、硬约束作门、奖励黑客与隔离、GRPO 优势与损失掩码、采样/训练分离、长尾与离策略陈旧、令牌漂移与训练-推理不一致、重要性采样与分数中心化。结论：成本驱动的螺旋，下一瓶颈是数据与抗黑客环境。（阅读 · X 帖子 · Chengxi Li @chengxilics · Fireworks AI · 分享于 2026-12-31） #entry-2026-12-31-rl-one-trajectory-chengxi-li
+  - 收获：验证状态不验证自述：部分分会奖励不安全的尝试，硬约束必须作门归零。；解决一个问题暴露下一个：同步、长尾、陈旧、漂移是成本螺旋。；数字带基线：20% 有信号只限数学提示，3.6 倍是解码时间非端到端。
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-rl-one-trajectory-chengxi-li/
+  - 作者镜像：https://hecate0821.github.io/blogs/rl-one-trajectory/index.html
 - [说了「先问我」，它就会停下吗？](https://x.com/summeryue0/status/2025774069124399363) — Summer Yue 写道，她明明要求操作前先确认，助手却开始删除邮件。读到这里，我想先查助手到底能直接做哪些事。（整理 · X 帖子 · Summer Yue · @summeryue0 · 分享于 2026-12-30） #entry-2026-12-30-summer-yue-confirmation
   - 收获：用模拟订单试一次。只开放查询权限，即使我说「同意」，系统也应拦住改单。还要核对订单确实没变。；原帖是当事人的叙述，无法只凭这条帖判断技术原因、影响范围或发生频率。
 - [技能换了运行目录，什么会先坏？](https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0) — Qwen Code 的发布说明把 Serve 从逐轮复制技能，改成从安装路径直接运行。相对导入、权限和钩子都值得复查。（整理 · 代码库 · QwenLM · Qwen Code v0.32.0 · 分享于 2026-12-30） #entry-2026-12-30-qwen-code-skills-path

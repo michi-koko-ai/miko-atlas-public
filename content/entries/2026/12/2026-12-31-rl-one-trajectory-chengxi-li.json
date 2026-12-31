@@ -1,0 +1,38 @@
+{
+  "id": "2026-12-31-rl-one-trajectory-chengxi-li",
+  "section": "agents",
+  "act": "read",
+  "channel": "reading",
+  "type": "x",
+  "title": "一条轨迹看懂 RL：验证器、GRPO 与长尾螺旋",
+  "url": "https://x.com/chengxilics/status/2137981129064071188",
+  "source": "Chengxi Li @chengxilics · Fireworks AI",
+  "summary": "用一条订餐轨迹讲清智能体强化学习：验证器查记录不查回复、硬约束作门、奖励黑客与隔离、GRPO 优势与损失掩码、采样/训练分离、长尾与离策略陈旧、令牌漂移与训练-推理不一致、重要性采样与分数中心化。结论：成本驱动的螺旋，下一瓶颈是数据与抗黑客环境。",
+  "insights": [
+    "验证状态不验证自述：部分分会奖励不安全的尝试，硬约束必须作门归零。",
+    "解决一个问题暴露下一个：同步、长尾、陈旧、漂移是成本螺旋。",
+    "数字带基线：20% 有信号只限数学提示，3.6 倍是解码时间非端到端。"
+  ],
+  "tags": [
+    "rl-environments",
+    "evaluation",
+    "agent-infrastructure",
+    "inference"
+  ],
+  "keywords": [
+    "rl",
+    "grpo",
+    "verifier",
+    "reward-hacking",
+    "tito",
+    "chengxi-li"
+  ],
+  "sharedAt": "2026-12-31",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-rl-one-trajectory-chengxi-li/",
+  "links": [
+    [
+      "作者镜像",
+      "https://hecate0821.github.io/blogs/rl-one-trajectory/index.html"
+    ]
+  ]
+}
