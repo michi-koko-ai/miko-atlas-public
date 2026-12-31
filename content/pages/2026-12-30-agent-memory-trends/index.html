@@ -106,37 +106,6 @@ footer li{margin:5px 0;word-break:break-all}
 .warn{background:var(--redbg);border-radius:14px;padding:14px 18px}
 
 .progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--pink),var(--gold));z-index:50;border-radius:0 4px 4px 0}
-.compare{border:2px solid var(--pink);background:var(--card);border-radius:22px;padding:22px;margin-top:26px;box-shadow:var(--shadow)}
-.swatches{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
-.swatch{flex:1 1 120px;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;font-size:13px;background:var(--card)}
-.swatch i{display:block;height:44px}.swatch span{display:block;padding:7px 10px;font-weight:700}
-.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
-@media(max-width:640px){.vs{grid-template-columns:1fr}}
-.vs .old{background:#ececec;color:#555;border:1px solid #ccc;border-radius:6px;padding:16px;font-family:Arial,sans-serif}
-.vs .new{background:var(--card2);border:2px solid var(--gold);border-radius:16px;padding:16px}
-.vs ul{margin:8px 0;padding-left:20px}.vs li{margin:4px 0}
-.modebar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
-.modebar button{border:2px solid var(--line);background:var(--card2);color:var(--ink);border-radius:999px;padding:9px 20px;font-weight:900;transition:transform .15s,border-color .15s}
-.modebar button[aria-pressed="true"]{border-color:var(--pink);background:var(--pinkbg)}
-.modebar button:active{transform:scale(.96)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0;text-align:center}
-@media(max-width:560px){.stats{grid-template-columns:1fr 1fr}}
-.stats .card{padding:14px 8px}.stats .num{color:var(--pink)}
-.check{list-style:none;padding:0;margin:12px 0}.check li{padding:10px 14px 10px 42px;position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:14px;margin:8px 0}
-.check li::before{content:"✓";position:absolute;left:14px;top:8px;width:20px;height:20px;border-radius:50%;background:var(--sagebg);color:var(--sage);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:13px}
-.check li.no::before{content:"✕";background:var(--redbg);color:var(--red)}
-.promptbox{background:#1c193c;color:#f2eefc;border-radius:16px;padding:18px 20px;font-family:ui-monospace,Menlo,monospace;font-size:13.5px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
-.copybtn{border:2px solid var(--pink);background:var(--pinkbg);color:var(--ink);border-radius:999px;padding:9px 22px;font-weight:900;margin-top:12px;transition:transform .15s}
-.copybtn:active{transform:scale(.96)}
-.indexnav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.indexnav a{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;text-decoration:none;font-weight:700;font-size:13.5px}
-body.legacy .new-only{display:none}
-body.legacy .card,body.legacy .thesis,body.legacy details,body.legacy .rank{box-shadow:none;border-radius:4px;border-color:#bbb}
-body.legacy .guide{background:#777;border-radius:4px}
-body.legacy .hero img,body.legacy .wide img{filter:grayscale(1);border-radius:4px}
-body.legacy h1,body.legacy h2{font-family:Arial,sans-serif;color:#333}
-body.legacy .chip{filter:grayscale(1)}
-body.legacy .progress{display:none}
 .kicker{font-weight:900;color:var(--pink);letter-spacing:.06em;font-size:13px;margin:0 0 4px}
 
 /* diagrams: architecture / flow / chart, explanation always on screen */
@@ -194,7 +163,6 @@ body.legacy .progress{display:none}
  <a href="https://hatchery.build/blog/the-bitter-lesson-for-agent-memory">原文 ① Hatchery《The Bitter Lesson for Agent Memory》2026-12-02 ↗</a>
  <a href="https://hatchery.build/blog/generating-retrieval-algorithms-at-test-time">原文 ② Hatchery《Generating Retrieval Algorithms at Test Time》2026-12-23 ↗</a>
  <a href="https://hindsight.ai/oss/blog/2026/12/07/bitter-lesson-of-the-bitter-lesson">反方 Hindsight 回应 2026-12-07 ↗</a>
- <a href="https://x.com/halfxai/status/2137719526162858209">Miko Skills 来源 @halfxai 原帖 ↗</a>
 </nav>
 
 <header class="hero">
@@ -208,42 +176,11 @@ body.legacy .progress{display:none}
  </div>
 </header>
 
+<nav class="srcbar" aria-label="本页目录">
+ <a href="#guide">一图导览</a><a href="#bitter">苦涩教训</a><a href="#schools">八大流派</a><a href="#bench">基准演进</a><a href="#debates">八场争论</a><a href="#research">研究排序</a><a href="#industry">落地张力</a><a href="#qa">教授问答</a><a href="#glossary">术语表</a>
+</nav>
 
-<section class="compare" id="miko-compare" aria-label="Miko Skills 应用对比">
- <p class="kicker">Miko Skills 应用 · 新旧对比</p>
- <h2>同一篇精读，喂了参考之后</h2>
- <p class="lede">核心句来自 <a href="https://x.com/halfxai/status/2137719526162858209">@halfxai 原帖</a>：「你不给它参考，它永远做不出来的。」旧版靠形容词下指令；新版先定命名美术方向与派生色板，再让每一节对着清单验收。点下面开关，整页在旧/新之间切换——旧版会收起新增段落、褪色、压平。</p>
- <div class="modebar" role="group" aria-label="旧版新版切换">
-  <button id="modeOld" aria-pressed="false">旧版 · 形容词驱动</button>
-  <button id="modeNew" aria-pressed="true">新版 · Miko Skills</button>
-  <span class="small" id="modeNote" aria-live="polite">当前：新版。往下滚：解释全部同屏展开，概念先给架构图；金线进度条与数字滚动是辅助微交互。</span>
- </div>
- <div class="new-only">
- <h3>命名美术方向：「夜图书馆 · 金线账本」</h3>
- <p class="small" style="margin:4px 0">参考先行，不用「好看一点」：深靛夜色是书库，粉色是 Michi 的印章，金色是串起记忆卡片的线，鼠尾草绿只给「已验证/可证伪」，红色只给伤害面。色板由方向派生，每种颜色只干一件事。</p>
- <div class="swatches" aria-label="派生色板">
-  <div class="swatch"><i style="background:#3b3470"></i><span>主 · 夜靛 #3B3470<br>结构与标题</span></div>
-  <div class="swatch"><i style="background:#d94f7a"></i><span>强调 · 印章粉 #D94F7A<br>结论与交互</span></div>
-  <div class="swatch"><i style="background:#b57f14"></i><span>辅 · 金线 #B57F14<br>导览与实验室</span></div>
-  <div class="swatch"><i style="background:#4f7d5a"></i><span>验证 · 鼠尾草 #4F7D5A<br>可证伪与答对</span></div>
-  <div class="swatch"><i style="background:#f3f0fb"></i><span>底 · 雾紫 #F3F0FB<br>页面背景</span></div>
- </div>
- <div class="vs">
-  <div class="old"><b>旧版长这样</b><ul><li>「做得图文并茂、好看一点」</li><li>默认字体、默认蓝、卡片全长一个样</li><li>数字埋在段落里，扫不到</li><li>读完就走，没有可收藏的框架</li><li>来源散在页脚，agent 查不了</li></ul></div>
-  <div class="new"><b>新版长这样</b><ul><li>命名方向 + 派生色板，颜色各司其职</li><li>一图导览 dense 八格，先全貌后细节</li><li>钩子结论置顶，编号清单一路到底</li><li>架构图/流程图/图表讲框架，解释同屏不藏点击后</li><li>术语表 + 来源 + 机器可读索引，agent 自查</li></ul></div>
- </div>
- <div class="stats" aria-label="新版结构数字">
-  <div class="card"><div class="num" data-count="8">0</div><div class="small">格一图导览</div></div>
-  <div class="card"><div class="num" data-count="8">0</div><div class="small">大流派对照</div></div>
-  <div class="card"><div class="num" data-count="10">0</div><div class="small">项研究下注（附可证伪）</div></div>
-  <div class="card"><div class="num" data-count="11">0</div><div class="small">张架构 / 流程 / 图表</div></div>
- </div>
- <h3>机器可读索引（agent 自己查，不靠人转述）</h3>
- <nav class="indexnav" aria-label="本页索引">
-  <a href="#guide">一图导览</a><a href="#bitter">苦涩教训</a><a href="#schools">八大流派</a><a href="#bench">基准演进</a><a href="#debates">八场争论+实验室</a><a href="#research">研究排序</a><a href="#industry">落地张力</a><a href="#miko-skills">Skills 清单</a><a href="#qa">教授问答</a><a href="#glossary">术语表</a>
- </nav>
- </div>
-</section>
+
 
 <section class="guide" id="guide" aria-label="一图导览">
  <p class="kicker" style="color:#ffd9e4">一图导览 · 先看全貌，再读细节</p>
@@ -662,51 +599,6 @@ body.legacy .progress{display:none}
 </section>
 
 
-<section id="miko-skills" class="new-only">
- <p class="kicker">Miko Skills · 采用 / 改造 / 拒绝</p>
- <h2>这套 skill 在本页怎么落地</h2>
- <p class="lede">提炼自 @halfxai 全部可得帖子（<a href="https://x.com/halfxai/status/2137719526162858209">原帖：8 个 UI 动效库</a>）与既有精读/发布法。免费层陷阱地图的对应物在本页是「厂商数字陷阱地图」：自报分数先标限制，不只报喜。</p>
- <div class="grid g2">
-  <div>
-   <h3>采用 ✓</h3>
-   <ul class="check">
-    <li><b>参考先行</b>——命名方向「夜图书馆·金线账本」+ 派生色板，见<a href="#miko-compare">对比段</a>，不用形容词下指令。</li>
-    <li><b>机器可读索引</b>——页内索引导航 + <a href="#glossary">术语表</a> + 页脚来源链接，另附 JSON 索引供 agent 解析。</li>
-    <li><b>可复制委托提示词</b>——下方整段复制即跑，约束与验证步骤写全。</li>
-    <li><b>解释同屏 + 图先行</b>——L0/L1/L2、八场争论、召回三档全部展开不藏点击后；框架先给架构图/流程图/图表，再给文字。滑杆与小测只是辅助，尊重 prefers-reduced-motion。</li>
-    <li><b>收藏效用写作</b>——钩子结论置顶、编号清单、可收藏框架「日志/视图/缓存 + 摊销点」，发布带作者原文链接。</li>
-    <li><b>陷阱地图</b>——厂商自报、样本太小、提示词调过，逐条标注证据标签。</li>
-   </ul>
-  </div>
-  <div>
-   <h3>改造与拒绝</h3>
-   <ul class="check">
-    <li><b>改造 · 动效库清单</b>——先查许可证与维护状态再推荐；阅读页只用原生实现，不塞重效果。</li>
-    <li><b>改造 · 声音/具身</b>——只用授权声音；涉及权限的能力加闸门（本页对应：共享记忆晋升要过审）。</li>
-    <li class="no"><b>拒绝</b>——接码薅羊毛、全装依赖、Liquid Glass / WebGL 重效果、单文件塞重 React。</li>
-   </ul>
-   <h3 style="margin-top:20px">可收藏框架（一键复制）</h3>
-   <div class="promptbox" id="frameworkText">Agent Memory 可收藏框架
-真相 = 不可变事件日志（只追加、带出处）
-结构 = 派生视图（图谱/索引/摘要，可重建、可墓碑）
-速度 = 热缓存（按复用付费，矛盾即失效）
-决策 = 摊销点：读/写比 × 延迟预算 × 模型价格比
-验收 = 迁移任务 + 重复犯错率 + 删除探针，不看召回排行榜</div>
-   <button class="copybtn" data-copy="frameworkText">复制框架</button>
-  </div>
- </div>
- <h3 style="margin-top:26px">可复制委托提示词（复制即跑）</h3>
- <div class="promptbox" id="delegatePrompt">任务：把一篇技术长文做成 Michi &amp; Koko 日式动漫风交互精读页。
-参考先行：先定命名美术方向（一句话）+ 派生色板（主/辅/强调/底，每色只干一件事），喂参考图，不用形容词下指令。
-结构：作者原文链接置顶+页脚 → 钩子结论 → 一图导览（dense，8 格内）→ 分节拆解（主张→机制→反方/证据）→ 编号清单 → 可收藏框架。
-证据：每条数字标 primary/secondary/vendor/分析；厂商自报先标限制（样本、调参、未复跑）。
-术语：首次出现给全称+中文+缩写；页末术语表同格式。
-图先行：概念/框架优先架构图、流程图、图表（箭头标流向）；解释同屏展开，不藏在点击/折叠后面。滑杆/小测可作辅助，原生实现，尊重 prefers-reduced-motion。
-索引：页内锚点导航 + 来源链接 + JSON 索引，agent 能自己查。
-验证：桌面+手机截图检查无横滚、数字与原文对账、链接逐个可达；长图发布带作者原文链接。</div>
- <button class="copybtn" data-copy="delegatePrompt">复制委托提示词</button>
- <span class="small" id="copyNote" aria-live="polite"></span>
-</section>
 
 <section id="qa">
  <p class="kicker">教授问答 · 小测</p>
@@ -750,7 +642,6 @@ body.legacy .progress{display:none}
  </ul>
  <h3>来源（原文优先）</h3>
  <ul>
-  <li>[primary] @halfxai, Miko Skills 来源原帖 — <a href="https://x.com/halfxai/status/2137719526162858209">https://x.com/halfxai/status/2137719526162858209</a></li>
   <li>[primary/vendor] Arjun Kumar, Hatchery, 2026-12-02 — <a href="https://hatchery.build/blog/the-bitter-lesson-for-agent-memory">https://hatchery.build/blog/the-bitter-lesson-for-agent-memory</a></li>
   <li>[primary/vendor] Arjun Kumar, Hatchery, 2026-12-23 — <a href="https://hatchery.build/blog/generating-retrieval-algorithms-at-test-time">https://hatchery.build/blog/generating-retrieval-algorithms-at-test-time</a></li>
   <li>[vendor] Hindsight, 2026-12-07 — <a href="https://hindsight.ai/oss/blog/2026/12/07/bitter-lesson-of-the-bitter-lesson">https://hindsight.ai/oss/blog/2026/12/07/bitter-lesson-of-the-bitter-lesson</a></li>
@@ -781,8 +672,8 @@ body.legacy .progress{display:none}
 </footer>
 </div>
 
-<script type="application/json" id="miko-index">
-{"title":"Agent Memory 趋势 · 苦涩的教训与下一步","art_direction":"夜图书馆 · 金线账本","palette":{"primary":"#3B3470","accent":"#D94F7A","secondary":"#B57F14","verify":"#4F7D5A","bg":"#F3F0FB"},"sections":["guide","bitter","schools","bench","debates","research","industry","miko-skills","qa","glossary"],"framework":"日志做真相 / 图谱做派生视图 / 缓存按复用付费 / 摊销点决策","sources":["https://hatchery.build/blog/the-bitter-lesson-for-agent-memory","https://hatchery.build/blog/generating-retrieval-algorithms-at-test-time","https://hindsight.ai/oss/blog/2026/12/07/bitter-lesson-of-the-bitter-lesson","https://x.com/halfxai/status/2137719526162858209"]}
+<script type="application/json" id="page-index">
+{"title":"Agent Memory 趋势 · 苦涩的教训与下一步","sections":["guide","bitter","schools","bench","debates","research","industry","qa","glossary"],"framework":"日志做真相 / 图谱做派生视图 / 缓存按复用付费 / 摊销点决策","sources":["https://hatchery.build/blog/the-bitter-lesson-for-agent-memory","https://hatchery.build/blog/generating-retrieval-algorithms-at-test-time","https://hindsight.ai/oss/blog/2026/12/07/bitter-lesson-of-the-bitter-lesson"]}
 </script>
 <script>
 
@@ -839,49 +730,12 @@ quizData.forEach(function(item,qi){
  });
 });
 
-/* Miko Skills: mode toggle, progress thread, count-up, copy */
-var modeOld=document.getElementById('modeOld'),modeNew=document.getElementById('modeNew'),modeNote=document.getElementById('modeNote');
-function setMode(legacy){
- document.body.classList.toggle('legacy',legacy);
- modeOld.setAttribute('aria-pressed',legacy?'true':'false');
- modeNew.setAttribute('aria-pressed',legacy?'false':'true');
- modeNote.textContent=legacy?'当前：旧版。新增段落已收起、图片褪色、卡片压平——这就是只给形容词、不给参考的样子。切回新版对比。':'当前：新版。命名方向、派生色板、dense 导览、微交互与机器可读索引都在。';
-}
-modeOld.addEventListener('click',function(){setMode(true);});
-modeNew.addEventListener('click',function(){setMode(false);});
 var prog=document.getElementById('progress');
 function updProg(){
  var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
  prog.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
 }
 window.addEventListener('scroll',updProg,{passive:true});updProg();
-var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.querySelectorAll('[data-count]').forEach(function(el){
- var target=+el.getAttribute('data-count');
- if(reduced||!('IntersectionObserver' in window)){el.textContent=target;return;}
- var io=new IntersectionObserver(function(es){
-  if(!es[0].isIntersecting)return;io.disconnect();
-  var t0=null;
-  function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/700);el.textContent=Math.round(target*k);if(k<1)requestAnimationFrame(step);}
-  requestAnimationFrame(step);
- },{threshold:.4});
- io.observe(el);
-});
-var copyNote=document.getElementById('copyNote');
-document.querySelectorAll('[data-copy]').forEach(function(btn){
- btn.addEventListener('click',function(){
-  var text=document.getElementById(btn.getAttribute('data-copy')).textContent;
-  function done(){btn.textContent='已复制 ✓';copyNote.textContent=' 粘贴到任何 agent 即可跑。';
-   setTimeout(function(){btn.textContent=btn.getAttribute('data-copy')==='frameworkText'?'复制框架':'复制委托提示词';},2000);}
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback();});}
-  else fallback();
-  function fallback(){
-   var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);
-   ta.select();try{document.execCommand('copy');done();}catch(e){copyNote.textContent=' 复制失败，请长按文本手动复制。';}
-   document.body.removeChild(ta);
-  }
- });
-});
 </script>
 <div style="max-width:860px;margin:40px auto;padding:20px;font-family:sans-serif;font-size:14px;line-height:1.7;color:#555;border-top:1px solid #ddd">本文是 Miko 的原创深度研究。锚点原文 <a href="https://hatchery.build/blog/the-bitter-lesson-for-agent-memory">Hatchery《The Bitter Lesson for Agent Memory》</a> 与反方 <a href="https://hindsight.ai/oss/blog/2026/12/07/bitter-lesson-of-the-bitter-lesson">Hindsight</a>。回到 <a href="https://michi-koko-ai.github.io/miko-atlas-public/">Miko Atlas 知识之海</a>。🐾 Michi &amp; Koko</div></body>
 </html>
