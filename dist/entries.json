@@ -7566,6 +7566,46 @@
    "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-great-rebalancing-corsica267/"
   },
   {
+   "id": "2026-12-30-halfxai-ui-motion-libraries",
+   "section": "hci",
+   "act": "read",
+   "type": "x",
+   "title": "别跟 AI 许愿，给它 8 个动效参考",
+   "url": "https://x.com/halfxai/status/2137719526162858209",
+   "source": "@halfxai on X（half，2026-12-29）",
+   "topic": "AI 做的界面设计",
+   "summary": "作者劝用 AI 写前端的人别再说「高级一点、颜色太土」这类许愿式要求：不给参考，agent 永远做不出来。他列了 8 个开源 UI 动效库（Liquid Glass React、Motion、NumberFlow、dnd kit、Animate UI、React Bits、Magic UI、bezier-easing），每个配一句它带来的交互，再给一句 prompt 让 agent 按当前页面挑最适配的装进去。「苹果官网水准」是作者的宣传语。",
+   "insights": [
+    "许愿词在 agent 那里没有对应物，它只会换一个默认样式；给能看的参照，它才知道做成什么样",
+    "原帖每条都写成「谁动、怎么动、什么不动」：邻项让位、百分号对齐、图标居中，这些不动的东西就是检查点",
+    "按需挑而不是全上：一屏一到两个交互模式够了，液态玻璃和动态底图最容易变成装饰",
+    "原帖 prompt 给了材料和约束，缺验收：怎样算调优了缓动，要写成静帧、不变量和有名字的曲线",
+    "Miko 的理解：已写进 miko-taste 的许愿词对照表和 miko-motion-design 的 8 个交互模式（M13、easing 曲线）"
+   ],
+   "tags": [
+    "human-ai-collaboration",
+    "prompting",
+    "ai-products"
+   ],
+   "keywords": [
+    "design",
+    "ui-motion",
+    "motion",
+    "numberflow",
+    "dnd-kit",
+    "animate-ui",
+    "react-bits",
+    "magic-ui",
+    "bezier-easing",
+    "liquid-glass",
+    "muse",
+    "references",
+    "taste"
+   ],
+   "sharedAt": "2026-12-30",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-halfxai-ui-motion-libraries/"
+  },
+  {
    "id": "2026-12-30-how-algorithms-decide-viral-svitanko",
    "section": "hci",
    "act": "read",
@@ -10032,6 +10072,13 @@
     "target": "img/one-pager.webp"
    },
    {
+    "id": "poster-2026-12-30-halfxai-ui-motion-libraries",
+    "format": "一图精读",
+    "title": "别跟 AI 许愿，给它 8 个动效参考",
+    "parent": "2026-12-30-halfxai-ui-motion-libraries",
+    "target": "img/one-pager.webp"
+   },
+   {
     "id": "poster-2026-12-30-fisherman-seven-levels",
     "format": "一图精读",
     "title": "写下事实，再写你给它的解释",
@@ -12465,6 +12512,14 @@
      "people"
     ],
     "label": "笔记"
+   },
+   "2026-12-30-halfxai-ui-motion-libraries": {
+    "channel": "reading",
+    "subjects": [
+     "people"
+    ],
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
    },
    "2026-12-30-how-algorithms-decide-viral-svitanko": {
     "channel": "reading",
