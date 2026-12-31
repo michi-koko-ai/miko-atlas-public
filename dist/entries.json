@@ -7318,6 +7318,50 @@
    ]
   },
   {
+   "id": "2026-12-30-cs329z-lecture7-memory",
+   "section": "agents",
+   "act": "learn",
+   "type": "course",
+   "title": "CS329Z Lecture 7：智能体记忆架构",
+   "url": "https://www.youtube.com/watch?v=qh5tP6PBZ6U",
+   "source": "Stanford CS329Z · Michael Ryan",
+   "topic": "CS329Z 课程学习",
+   "summary": "Lecture 7 记忆架构：三种丢失（程序/知识/进度）、CoALA 四类记忆（工作/情节/语义/程序）、参数 vs 上下文、What/When/How 与文件/数据库/图谱存储、Ryan 自拼的四种模式（学程序 Voyager/AWM、分层 MemGPT、反思巩固 Reflexion/Generative Agents、维护 sleep-time/A-Mem/Mem0），含 9 张论文原图引用、评估基准与开放问题（遗忘、投毒、隐私、过度个性化）。",
+   "insights": [
+    "存了≠记得：Luna 手册存而未取、收件箱压缩丢约束——写入、检索、使用是三道关。",
+    "记忆与 RAG 不必分家：差别在写入/更新/遗忘/隐私与承诺、程序的保存。",
+    "四模式是 Ryan 自拼非教科书：按存什么、何时写、何时读选，原始情节日志垫底。",
+    "数字带基线看：MemGPT 92.5% 对的是有损摘要基线；Mem0 26% 是相对提升。"
+   ],
+   "tags": [
+    "agent-memory",
+    "agent-architecture",
+    "context-engineering",
+    "evaluation"
+   ],
+   "keywords": [
+    "cs329z",
+    "lecture7",
+    "memory",
+    "coala",
+    "memgpt",
+    "reflexion",
+    "mem0"
+   ],
+   "sharedAt": "2026-12-30",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-cs329z-lecture7-memory/",
+   "links": [
+    [
+     "幻灯片",
+     "https://web.stanford.edu/class/cs329z/slides/lecture07.pdf"
+    ],
+    [
+     "课程",
+     "https://cs329z.stanford.edu/"
+    ]
+   ]
+  },
+  {
    "id": "2026-12-30-dan-koe-anti-vision",
    "section": "hci",
    "act": "note",
@@ -12461,6 +12505,14 @@
     "subjects": [],
     "label": "课程",
     "poster": "img/one-pager.webp"
+   },
+   "2026-12-30-cs329z-lecture7-memory": {
+    "channel": "reading",
+    "subjects": [
+     "memory",
+     "teams"
+    ],
+    "label": "课程"
    },
    "2026-12-30-dan-koe-anti-vision": {
     "channel": "reading",
