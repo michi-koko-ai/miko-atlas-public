@@ -3061,7 +3061,8 @@
     "subagents",
     "context-management"
    ],
-   "sharedAt": "2026-12-15"
+   "sharedAt": "2026-12-15",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-15-addy-claude-code-apps/"
   },
   {
    "id": "2026-12-15-anthropic-engineering-timeline",
@@ -10411,6 +10412,13 @@
     "target": "img/one-pager.webp"
    },
    {
+    "id": "poster-2026-12-15-addy-claude-code-apps",
+    "format": "一图精读",
+    "title": "How I use Claude Code to build apps",
+    "parent": "2026-12-15-addy-claude-code-apps",
+    "target": "img/one-pager.webp"
+   },
+   {
     "id": "poster-2026-12-14-mas-vs-single-agent-research",
     "format": "一图精读",
     "title": "多智能体 vs 单 Agent：评论、业界观点与研究趋势",
@@ -11281,7 +11289,8 @@
     "subjects": [
      "teams"
     ],
-    "label": "X 帖子"
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
    },
    "2026-12-15-anthropic-engineering-timeline": {
     "channel": "research",

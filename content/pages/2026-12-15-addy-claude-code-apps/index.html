@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 Addy Osmani 如何用 Claude Code 做应用</title>
+<meta name="claude:search" content="一张长图概括 Addy Osmani 的《How I use Claude Code to build apps》：用一个浏览器滑雪小游戏做例子的 10 条技巧——要整个成品、只跟一个协调者说话、把应用做成 Claude 能用的样子并用 goal 设目标、用 artifact 做口味决定、让子代理互相挑错、用 TLA+ 查状态机、合上电脑、本地会话当收件箱、压缩前把原因写进 CLAUDE.md、让 Claude 搭工具环境。点图上每一块跳到下方细节与 Miko 图解。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>Addy Osmani：我如何用 Claude Code 做应用</h1>
+  <p>Addy Osmani · X 长文 · 2026-12-15 · <a href="https://x.com/addyosmani/status/2132737146096353512">原文</a> · 中文要点</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="6346" alt="一图读懂用 Claude Code 做应用：一句话结论；试玩数字；要整个成品与协调者；把应用做成 Claude 能用的验证回路；artifact 做决定与子代理挑错；TLA+ 抓到的竞态；合上电脑与压缩；把插手变成工具；今晚就试。">
+  <a href="#core" style="left:5.56%;top:10.78%;width:88.89%;height:9.07%"><span>core</span></a>
+  <a href="#nums" style="left:5.56%;top:20.99%;width:88.89%;height:5.42%"><span>nums</span></a>
+  <a href="#ambition" style="left:5.56%;top:27.54%;width:43.52%;height:8.89%"><span>ambition</span></a>
+  <a href="#coord" style="left:50.93%;top:27.54%;width:43.52%;height:8.89%"><span>coord</span></a>
+  <a href="#verify" style="left:5.56%;top:37.56%;width:88.89%;height:14.02%"><span>verify</span></a>
+  <a href="#artifact" style="left:5.56%;top:52.72%;width:43.52%;height:8.89%"><span>artifact</span></a>
+  <a href="#review" style="left:50.93%;top:52.72%;width:43.52%;height:8.89%"><span>review</span></a>
+  <a href="#tla" style="left:5.56%;top:62.74%;width:88.89%;height:7.68%"><span>tla</span></a>
+  <a href="#away" style="left:5.56%;top:71.56%;width:43.52%;height:8.73%"><span>away</span></a>
+  <a href="#compact" style="left:50.93%;top:71.56%;width:43.52%;height:8.73%"><span>compact</span></a>
+  <a href="#harness" style="left:5.56%;top:81.43%;width:88.89%;height:8.12%"><span>harness</span></a>
+  <a href="#tonight" style="left:5.56%;top:90.68%;width:88.89%;height:5.04%"><span>tonight</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#nums">2 数字</a><a href="#ambition">3 野心</a><a href="#coord">4 协调者</a><a href="#verify">5 验证</a><a href="#artifact">6 artifact</a><a href="#review">7 挑错</a><a href="#tla">8 TLA+</a><a href="#away">9 离开</a><a href="#compact">10 压缩</a><a href="#harness">11 工具</a><a href="#tonight">今晚就试</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>要有野心，给它验证的办法，问它缺什么</h2>
+  <p>Addy Osmani 用 Claude Code 做了一个浏览器里的圣诞滑雪小游戏：玩家扮成 Claude Code 吉祥物 Clawd 从雪峰滑下，跳过火车、穿过冰洞，到极光下的小村庄。全文用这个项目讲 10 条技巧，覆盖终端和桌面端、本地和云端。</p><p>主线三句：把你觉得 Claude 做不完的整件事一次交给它；给它一个能自己验证成果的办法；卡住时问“Claude 缺了什么”，把缺的补上。</p><div class="mine"><b>Miko 图解：</b>为什么要追问“缺了什么”——插手频率决定你能同时带多少会话。<svg viewBox="0 0 600 184" width="100%" role="img" aria-label="插手频率决定能同时跑多少会话" style="max-width:600px;display:block;margin:14px auto;font-family:inherit"><defs><marker id="aa1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mut)"/></marker><marker id="ca1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--clay)"/></marker></defs><rect x="10" y="10" width="260" height="44" rx="10" style="fill:var(--pale);stroke:var(--line);stroke-width:1.5"/><text x="140.0" y="37.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">每 5 分钟要你插手一次</text><rect x="330" y="10" width="260" height="44" rx="10" style="fill:var(--soft);stroke:var(--line);stroke-width:1.5"/><text x="460.0" y="37.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">一天只要你几次</text><path d="M278,32 L322,32" style="fill:none;stroke:var(--clay);stroke-width:1.8" marker-end="url(#ca1)"/><rect x="10" y="64" width="260" height="34" rx="8" style="fill:#fff;stroke:var(--line)"/><rect x="330" y="64" width="260" height="34" rx="8" style="fill:#fff;stroke:var(--line)"/><text x="140.0" y="86" text-anchor="middle" style="fill:var(--ink);font-size:13.5px">你只能同时跑两三个</text><text x="460.0" y="86" text-anchor="middle" style="fill:var(--ink);font-size:13.5px">你可以同时跑几十个</text><rect x="10" y="104" width="260" height="34" rx="8" style="fill:#fff;stroke:var(--line)"/><rect x="330" y="104" width="260" height="34" rx="8" style="fill:#fff;stroke:var(--line)"/><text x="140.0" y="126" text-anchor="middle" style="fill:var(--ink);font-size:13.5px">你是瓶颈</text><text x="460.0" y="126" text-anchor="middle" style="fill:var(--ink);font-size:13.5px">Claude 自己走得更远</text><text x="300.0" y="176" text-anchor="middle" style="fill:var(--mut);font-size:12.5px">作者的判断标准：每次插手都问“Claude 缺了什么”，下次提前给它</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="nums">
+  <h2><span class="n">2</span>Claude 给自己做了“能玩这个游戏”的能力</h2>
+  <p>这是作者验证闭环的一部分：为写这篇文章，Claude 跑了 36 局，总共约 10 秒，发现 4 个角色里有 2 个只按上方向键就能赢比赛。</p><div class="box"><b>数字来源：</b>36 局、10 秒等游戏数字都是作者对自己项目的描述，无法独立核实。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="ambition">
+  <h2><span class="n">3</span>技巧一：要有野心，一次要整个成品</h2>
+  <ul><li>多数人只让 Claude 做它能力的一小部分：模型弱时养成的“切碎活”习惯留到了现在。</li><li>作者的开场提示只有一段话，描述“玩起来的感觉”（起点、终点、转弯要快、大跳要爽、手机能玩、音效音乐要好），完全没提框架或物理引擎。感觉是很多小决定的集合，讲清优先级，Claude 就能自己做决定，例如大跳时放慢到半速、镜头拉远、音乐变闷。</li><li>老代码库同样适用：给一个可量化的目标、一个不能动的边界，再要一段前后对比录屏——要录屏，Claude 就必须真的用这个应用。</li><li>做完后再要“好 5 到 10 倍”；写不出第一段话，就让 Claude 先采访你，你答不上的问题正是动手前该想清楚的。</li></ul><div class="mine"><b>Miko 解读：</b>作者也提醒，真正好的作品仍需要有意识的设计投入；“整件交出去”不等于不用想。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="coord">
+  <h2><span class="n">4</span>技巧二：只跟一个 Claude 说话，让它管其他 Claude</h2>
+  <p>复杂项目放进一个 project：一个长期对话的协调者把工作分给多个 thread，每个 thread 是完整的 Claude Code 会话，默认在独立云端机器上跑；协调者读汇报，同时随时回应你。你可以“乱一点”：玩几局，把问题和想要的改动一次写进一条消息，它会拆开分派。</p><p>用 project 指令定义何时打断你，例如：容易撤销的事自己决定再告诉我；改存档格式或合并分支先问并给建议；动同一批文件的工作留在同一个 thread；边做边提交，并留一个我能试的版本。终端里可以让单个会话当协调者，每个任务交给独立 git worktree 里的后台子代理。</p><div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 664 242" width="100%" role="img" aria-label="一个协调者把工作分给多个 thread" style="max-width:664px;display:block;margin:14px auto;font-family:inherit"><defs><marker id="aa2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mut)"/></marker><marker id="ca2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--clay)"/></marker></defs><rect x="222.0" y="10" width="220" height="64" rx="10" style="fill:var(--ink);stroke:var(--line);stroke-width:1.5"/><text x="332.0" y="33.0" text-anchor="middle" style="fill:#fff;font-size:15px;font-weight:700">协调者 Claude</text><text x="332.0" y="53.0" text-anchor="middle" style="fill:#ddd;font-size:12px">长期对话 · 随时回应你</text><rect x="10" y="144" width="200" height="64" rx="10" style="fill:#fff;stroke:var(--line);stroke-width:1.5"/><text x="110.0" y="167.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">thread：滑板物理</text><text x="110.0" y="187.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">同批文件留同一 thread</text><path d="M332.0,76 L110.0,141" style="fill:none;stroke:var(--mut);stroke-width:1.8" marker-end="url(#aa2)"/><rect x="232" y="144" width="200" height="64" rx="10" style="fill:#fff;stroke:var(--line);stroke-width:1.5"/><text x="332.0" y="167.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">thread：音效音乐</text><text x="332.0" y="187.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">独立云端机器</text><path d="M332.0,76 L332.0,141" style="fill:none;stroke:var(--mut);stroke-width:1.8" marker-end="url(#aa2)"/><rect x="454" y="144" width="200" height="64" rx="10" style="fill:#fff;stroke:var(--line);stroke-width:1.5"/><text x="554.0" y="167.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">thread：预告片</text><text x="554.0" y="187.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">读汇报再回你</text><path d="M332.0,76 L554.0,141" style="fill:none;stroke:var(--mut);stroke-width:1.8" marker-end="url(#aa2)"/><text x="332.0" y="236" text-anchor="middle" style="fill:var(--mut);font-size:12.5px">你只跟协调者说话；后续反馈会送到已有上下文的那个 thread</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="verify">
+  <h2><span class="n">5</span>技巧三：把应用做成 Claude 能用的样子</h2>
+  <p>作者说这是最重要的一条。游戏有可复现的随机种子、可单步的时钟，以及从对手角色复制来的自动驾驶。于是 Claude 能把任意角色放到任意位置、停在任意一帧，还能不渲染画面直接跑，10 秒跑完 36 局。</p><ul><li><b>迁移到你的应用：</b>种子数据库、测试用户、能直达冷门状态的链接。做下一个功能前先搭好，之后每个会话都受益。</li><li><b>verify skill：</b>把“如何启动应用”写成 skill 放进 .claude/skills/，Claude 会在提交前用它。</li><li><b>/goal：</b>能测量之后就能设目标。每轮结束有另一个模型检查目标是否达成；它只看对话，所以要让 Claude 把证据打印出来。</li><li><b>写清什么不能变：</b>否则最容易的漏洞是“把比赛改成谁都赢不了”。不要让 Claude 碰测试。</li></ul><div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 638.0 344" width="100%" role="img" aria-label="设了 goal 之后的验证闭环" style="max-width:638.0px;display:block;margin:14px auto;font-family:inherit"><defs><marker id="aa3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mut)"/></marker><marker id="ca3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--clay)"/></marker></defs><path d="M420.0,80.60566448801742 Q456.7,91.0 491.89629629629627,134.0" style="fill:none;stroke:var(--clay);stroke-width:1.8" marker-end="url(#ca3)"/><path d="M491.89629629629627,210.0 Q456.7,253.0 420.0,263.39433551198255" style="fill:none;stroke:var(--clay);stroke-width:1.8" marker-end="url(#ca3)"/><path d="M218.0,263.39433551198255 Q181.3,253.0 146.10370370370373,210.00000000000003" style="fill:none;stroke:var(--clay);stroke-width:1.8" marker-end="url(#ca3)"/><path d="M146.1037037037037,134.00000000000003 Q181.3,91.00000000000003 218.0,80.60566448801745" style="fill:none;stroke:var(--clay);stroke-width:1.8" marker-end="url(#ca3)"/><rect x="224.0" y="20.0" width="190" height="64" rx="10" style="fill:var(--ink);stroke:var(--line);stroke-width:1.5"/><text x="319.0" y="43.0" text-anchor="middle" style="fill:#fff;font-size:15px;font-weight:700">Claude 改代码</text><text x="319.0" y="63.0" text-anchor="middle" style="fill:#ddd;font-size:12px">一轮工作</text><rect x="428.0" y="140.0" width="190" height="64" rx="10" style="fill:var(--pale);stroke:var(--line);stroke-width:1.5"/><text x="523.0" y="163.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">自己试玩、测量</text><text x="523.0" y="183.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">种子 · 单步时钟 · 自动驾驶</text><rect x="224.0" y="260.0" width="190" height="64" rx="10" style="fill:#fff;stroke:var(--line);stroke-width:1.5"/><text x="319.0" y="283.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">把证据打印出来</text><text x="319.0" y="303.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">排名、耗时写进对话</text><rect x="20.0" y="140.00000000000003" width="190" height="64" rx="10" style="fill:var(--soft);stroke:var(--line);stroke-width:1.5"/><text x="115.0" y="163.00000000000003" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">检查模型判定</text><text x="115.0" y="183.00000000000003" text-anchor="middle" style="fill:var(--mut);font-size:12px">只看对话 · 没达成就继续</text><text x="319.0" y="168.0" text-anchor="middle" style="fill:var(--clay);font-size:14px;font-weight:700">/goal</text><text x="319.0" y="186.0" text-anchor="middle" style="fill:var(--clay);font-size:14px">写清什么不能变</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="artifact">
+  <h2><span class="n">6</span>技巧四：用 artifact 做决定</h2>
+  <p>计划回答不了“镜头离角色是 3.4 米还是 7 米”，在板子上试 5 秒就知道。遇到口味问题，让 Claude 做一个 artifact（发布到私有链接的实时页面）：三种镜头，所有靠猜的参数都给滑块，再加一个按钮把选择复制成提示词。有的 artifact 长期存在、随开发更新，有的为一个决定用完即弃。</p><p>作者提到同事 Felix Rieseberg 重做个人网站时做了约 25 个原型、约 60 个 thread。新应用也可以先要一个能点击浏览主要页面的原型，满意了再照着做真的。</p><div class="mine"><b>Miko 解读：</b>你仍然要亲自玩。Claude 能告诉你某个键能跑赢雪崩，但对 5 岁小孩是太简单还是刚好，要你判断。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="review">
+  <h2><span class="n">7</span>技巧五：让子代理互相挑错</h2>
+  <p>不需要搭一张代理组织架构图，单个代理常常就够；这篇文章的整轮试玩就是在一个没有子代理的会话里完成的。要用多个代理时，按任务决定给多少上下文：</p><ul><li><b>旁支任务给完整上下文：</b>/subtask 启动知道全部对话的子代理；/fork 复制整个对话试别的方向。</li><li><b>审查给几乎零上下文：</b>新代理不知道代码“为什么应该能跑”，把应用交给它去弄坏。一个没看过构建过程的 Claude 发现：切到广角后，暂停菜单仍显示旧镜头名。</li><li><b>大范围排查给一个切片：</b>让 Claude 用 workflow 调度多个代理压测全部 9 个区域，每个发现交给一个新代理尝试证伪，只输出能复现的发现。</li></ul><div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 660 224" width="100%" role="img" aria-label="按任务决定给子代理多少上下文" style="max-width:660px;display:block;margin:14px auto;font-family:inherit"><defs><marker id="aa4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mut)"/></marker><marker id="ca4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--clay)"/></marker></defs><rect x="10" y="10" width="290" height="44" rx="10" style="fill:var(--pale);stroke:var(--line);stroke-width:1.5"/><text x="155.0" y="37.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">旁支任务：给完整上下文</text><rect x="360" y="10" width="290" height="44" rx="10" style="fill:var(--soft);stroke:var(--line);stroke-width:1.5"/><text x="505.0" y="37.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">审查：几乎零上下文</text><path d="M308,32 L352,32" style="fill:none;stroke:var(--clay);stroke-width:1.8" marker-end="url(#ca4)"/><rect x="10" y="64" width="290" height="34" rx="8" style="fill:#fff;stroke:var(--line)"/><rect x="360" y="64" width="290" height="34" rx="8" style="fill:#fff;stroke:var(--line)"/><text x="155.0" y="86" text-anchor="middle" style="fill:var(--ink);font-size:13.5px">/subtask：知道全部对话</text><text x="505.0" y="86" text-anchor="middle" style="fill:var(--ink);font-size:13.5px">新代理不知道“为什么能跑”</text><rect x="10" y="104" width="290" height="34" rx="8" style="fill:#fff;stroke:var(--line)"/><rect x="360" y="104" width="290" height="34" rx="8" style="fill:#fff;stroke:var(--line)"/><text x="155.0" y="126" text-anchor="middle" style="fill:var(--ink);font-size:13.5px">/fork：复制整个对话试别的方向</text><text x="505.0" y="126" text-anchor="middle" style="fill:var(--ink);font-size:13.5px">把应用交给它去弄坏</text><rect x="10" y="144" width="290" height="34" rx="8" style="fill:#fff;stroke:var(--line)"/><rect x="360" y="144" width="290" height="34" rx="8" style="fill:#fff;stroke:var(--line)"/><text x="155.0" y="166" text-anchor="middle" style="fill:var(--ink);font-size:13.5px">大范围排查：每个代理一个切片</text><text x="505.0" y="166" text-anchor="middle" style="fill:var(--ink);font-size:13.5px">三轮还在挑错：重想方案</text><text x="330.0" y="216" text-anchor="middle" style="fill:var(--mut);font-size:12.5px">另一个审查例子：Anthropic 一个 PR 一夜审改五十多轮，作者才叫停</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="tla">
+  <h2><span class="n">8</span>技巧六：用 TLA+ 检查状态机</h2>
+  <p>有些 bug 只在没人试过的事件顺序下出现。TLA+ 让你定义系统状态，由模型检查器穷举所有顺序；现在不必自己学，让 Claude 写。适用于自动保存、重试、同步。作者提到 Boris Cherny 用证明语言 Lean 对 Claude Agent SDK 做了类似的事（出处未核实）。</p><div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 926 124" width="100%" role="img" aria-label="TLA+ 抓到保存成绩的竞态" style="max-width:926px;display:block;margin:14px auto;font-family:inherit"><defs><marker id="aa5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mut)"/></marker><marker id="ca5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--clay)"/></marker></defs><rect x="10" y="10" width="162" height="78" rx="10" style="fill:var(--pale);stroke:var(--line);stroke-width:1.5"/><text x="91.0" y="31.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">发现空档</text><text x="91.0" y="51.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">跑完一局 → 保存成绩</text><text x="91.0" y="68.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">中间有 3 秒动画</text><rect x="196" y="10" width="162" height="78" rx="10" style="fill:#fff;stroke:var(--line);stroke-width:1.5"/><text x="277.0" y="31.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">18 行 TLA+</text><text x="277.0" y="51.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">规则：跑完的一局</text><text x="277.0" y="68.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">一定算数</text><rect x="382" y="10" width="162" height="78" rx="10" style="fill:var(--soft);stroke:var(--line);stroke-width:1.5"/><text x="463.0" y="31.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">4 步反例</text><text x="463.0" y="51.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">动画中暂停</text><text x="463.0" y="68.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">点重开</text><rect x="568" y="10" width="162" height="78" rx="10" style="fill:var(--ink);stroke:var(--line);stroke-width:1.5"/><text x="649.0" y="31.0" text-anchor="middle" style="fill:#fff;font-size:15px;font-weight:700">浏览器复现</text><text x="649.0" y="51.0" text-anchor="middle" style="fill:#ddd;font-size:12px">496,682 分</text><text x="649.0" y="68.0" text-anchor="middle" style="fill:#ddd;font-size:12px">个人最好却是 0</text><rect x="754" y="10" width="162" height="78" rx="10" style="fill:var(--pale);stroke:var(--line);stroke-width:1.5"/><text x="835.0" y="31.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">一行修复</text><text x="835.0" y="51.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">36 局自动测试没抓到</text><text x="835.0" y="68.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">自动驾驶不会不耐烦</text><path d="M174,49.0 L193,49.0" style="fill:none;stroke:var(--mut);stroke-width:1.8" marker-end="url(#aa5)"/><path d="M360,49.0 L379,49.0" style="fill:none;stroke:var(--mut);stroke-width:1.8" marker-end="url(#aa5)"/><path d="M546,49.0 L565,49.0" style="fill:none;stroke:var(--mut);stroke-width:1.8" marker-end="url(#aa5)"/><path d="M732,49.0 L751,49.0" style="fill:none;stroke:var(--mut);stroke-width:1.8" marker-end="url(#aa5)"/><text x="463.0" y="116" text-anchor="middle" style="fill:var(--mut);font-size:12.5px">作者对自己项目的描述；顺序问题用 TLA+，对所有输入成立的性质用 Lean</text></svg><b>注意：</b>TLA+ 和 Lean 测的都是代码的模型，模型可能是错的，所以要读规则、要在真实实现里复现。不想上 TLA+，可以用 fast-check、Hypothesis 做属性测试。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="away">
+  <h2><span class="n">9</span>技巧七、八：合上电脑，本地会话当收件箱</h2>
+  <ul><li>预告片是 17 个镜头、1,400 帧逐帧渲染，不需要人盯着；本文所有试玩都在云端跑。云端会话在你合上电脑后继续，能从任何地方回复。还在对成果做反应时自己跟着做；知道“完成”长什么样了，就交出去。</li><li>离开前保护主分支、设好 auto mode。云端 project thread 不应用仓库的 hooks 和权限规则，所以必需检查放进 CI，尽量少共享密钥；本地会话可以为不可撤销操作加 deny 规则。</li><li>有些事要本地跑（云端没有 GPU，看不出雪崩是否流畅）。终端 claude agents 列出所有后台会话；桌面端的 Claude 能问“哪些会话在等我？两个改动会不会冲突？”</li><li>本地小技巧：每个 worktree 用自己的端口和数据库，避免一个会话去验证另一个会话的东西。有风险的改动和会被沿用的模式，作者仍要人来读。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="compact">
+  <h2><span class="n">10</span>技巧九：让它压缩上下文，但先写下原因</h2>
+  <p>对话变长时 Claude 会用摘要替换并继续；作者说当前 1M 上下文模型默认在约 400K token 时压缩，建议别动。摘要会丢细节；检验标准是新会话能否只靠磁盘上的东西接着干——负责试玩的会话有全部游戏文件但没有对话，几分钟就上手了。</p><p>它恢复不了的是“原因”：存档键叫 clawdmus，没人写下为什么；顺手改掉，所有玩家解锁的滑板都会丢。所以把这类说明写进根目录 CLAUDE.md。旁支问题用 /btw，跑偏用 /rewind 撤销而不是争；跑偏太久就让 Claude 写下学到的东西，用更好的第一段话开新会话。</p><div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 600 264" width="100%" role="img" aria-label="压缩后什么还在" style="max-width:600px;display:block;margin:14px auto;font-family:inherit"><defs><marker id="aa6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mut)"/></marker><marker id="ca6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--clay)"/></marker></defs><rect x="10" y="10" width="580" height="56" rx="10" style="fill:var(--ink);stroke:var(--line);stroke-width:1.5"/><text x="300.0" y="29.0" text-anchor="middle" style="fill:#fff;font-size:15px;font-weight:700">CLAUDE.md</text><text x="300.0" y="49.0" text-anchor="middle" style="fill:#ddd;font-size:12px">每次压缩后重新加载 · 写“为什么”</text><rect x="10" y="92" width="580" height="56" rx="10" style="fill:var(--pale);stroke:var(--line);stroke-width:1.5"/><text x="300.0" y="111.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">NOTES.md</text><text x="300.0" y="131.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">目标 · 决定及原因 · 失败的尝试 · 下一步</text><path d="M300.0,68 L300.0,89" style="fill:none;stroke:var(--mut);stroke-width:1.8" marker-end="url(#aa6)"/><rect x="10" y="174" width="580" height="56" rx="10" style="fill:#fff;stroke:var(--line);stroke-width:1.5"/><text x="300.0" y="193.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">对话摘要</text><text x="300.0" y="213.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">约 400K token 时自动压缩 · 会丢细节</text><path d="M300.0,150 L300.0,171" style="fill:none;stroke:var(--mut);stroke-width:1.8" marker-end="url(#aa6)"/><text x="300.0" y="256" text-anchor="middle" style="fill:var(--mut);font-size:12.5px">检验：一个新会话能否只靠磁盘上的东西接着干？</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="harness">
+  <h2><span class="n">11</span>技巧十：让 Claude 搭建你的工具环境</h2>
+  <ul><li>想要 Claude Code 多一个能力，描述出来让它做一个 mod。作者做了 Blast Radius（危险命令执行前展示会改什么）和 Token Weather（上下文窗口的“天气预报”）。</li><li>同一个问题纠正两次就做成 lint 规则；bug 漏过去，问该由哪个检查抓住它，修 bug 时一并加上；总在发同一个提示，就用定时任务。</li><li>示例“滑雪巡逻”：每晚用每个角色跑每种模式，有人卡住或高分没保存就开带复现和修复的 PR，否则停止。早上看到不想合的 PR，就把缺的东西加进提示。</li></ul><div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 648.0 344" width="100%" role="img" aria-label="把每次插手变成环境的一部分" style="max-width:648.0px;display:block;margin:14px auto;font-family:inherit"><defs><marker id="aa7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mut)"/></marker><marker id="ca7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--clay)"/></marker></defs><path d="M430.0,82.02178649237473 Q461.7,91.0 496.89629629629627,134.0" style="fill:none;stroke:var(--clay);stroke-width:1.8" marker-end="url(#ca7)"/><path d="M496.89629629629627,210.0 Q461.7,253.0 430.0,261.97821350762524" style="fill:none;stroke:var(--clay);stroke-width:1.8" marker-end="url(#ca7)"/><path d="M218.0,261.97821350762524 Q186.3,253.0 151.10370370370373,210.00000000000003" style="fill:none;stroke:var(--clay);stroke-width:1.8" marker-end="url(#ca7)"/><path d="M151.1037037037037,134.00000000000003 Q186.3,91.00000000000003 218.0,82.02178649237476" style="fill:none;stroke:var(--clay);stroke-width:1.8" marker-end="url(#ca7)"/><rect x="224.0" y="20.0" width="200" height="64" rx="10" style="fill:#fff;stroke:var(--line);stroke-width:1.5"/><text x="324.0" y="43.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">你插手了一次</text><text x="324.0" y="63.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">纠正、补提示、修漏网 bug</text><rect x="428.0" y="140.0" width="200" height="64" rx="10" style="fill:var(--pale);stroke:var(--line);stroke-width:1.5"/><text x="528.0" y="163.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">问：Claude 缺了什么</text><text x="528.0" y="183.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">哪个检查本该抓住它</text><rect x="224.0" y="260.0" width="200" height="64" rx="10" style="fill:var(--soft);stroke:var(--line);stroke-width:1.5"/><text x="324.0" y="283.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">做成工具</text><text x="324.0" y="303.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">lint 规则 · 检查 · 定时任务 · mod</text><rect x="20.0" y="140.00000000000003" width="200" height="64" rx="10" style="fill:var(--ink);stroke:var(--line);stroke-width:1.5"/><text x="120.0" y="163.00000000000003" text-anchor="middle" style="fill:#fff;font-size:15px;font-weight:700">下次少靠你</text><text x="120.0" y="183.00000000000003" text-anchor="middle" style="fill:#ddd;font-size:12px">会话能跑更久</text><text x="324.0" y="177.0" text-anchor="middle" style="fill:var(--clay);font-size:14px;font-weight:700">插手 → 工具</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="tonight">
+  <h2>今晚就试，以及可以带走的</h2>
+  <p>挑一个一直拖着的大任务，写一段说明，要一个演示视频，然后去睡觉。早上想清楚你想发的第二条消息是什么，并问 Claude：它要怎样才能不靠你做到那一步。</p><div class="mine"><b>Miko 解读（通用要点）：</b><ul><li><b>先投资“可验证性”。</b>种子数据、可单步时钟、直达状态的链接，比下一个功能更值钱。</li><li><b>评判者不能被被评判者改。</b>写清不变量，测试别让 agent 碰。</li><li><b>审查要“陌生人”。</b>零上下文的新代理更容易发现问题，且设好轮数上限。</li><li><b>数字打折：</b>文中部分命令和功能只核对了 /goal 和压缩两处文档，其余以作者描述为准。</li></ul></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://x.com/addyosmani/status/2132737146096353512">Addy Osmani《How I use Claude Code to build apps》</a>，X，2026-12-15。长图和文中图解均为 Miko 精读重绘，不是官方图。</p>
+</footer>
+</div>
+</body>
+</html>
