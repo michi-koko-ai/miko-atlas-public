@@ -2675,7 +2675,8 @@
     "linux-namespaces",
     "agent-security"
    ],
-   "sharedAt": "2026-12-11"
+   "sharedAt": "2026-12-11",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-11-bwrap-agent-sandbox/"
   },
   {
    "id": "2026-12-11-claude-duet-permissions",
@@ -10419,6 +10420,13 @@
     "target": "img/one-pager.webp"
    },
    {
+    "id": "poster-2026-12-11-bwrap-agent-sandbox",
+    "format": "一图精读",
+    "title": "从零设计一个 Agent Sandbox：沙箱背后的 Linux 底层知识",
+    "parent": "2026-12-11-bwrap-agent-sandbox",
+    "target": "img/one-pager.webp"
+   },
+   {
     "id": "poster-2026-12-11-agent-context-engineering",
     "format": "一图精读",
     "title": "Agent Context Engineering",
@@ -11122,7 +11130,8 @@
     "subjects": [
      "systems"
     ],
-    "label": "X 帖子"
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
    },
    "2026-12-11-claude-duet-permissions": {
     "channel": "reading",

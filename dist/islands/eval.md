@@ -109,6 +109,7 @@
   - 收获：几乎每一条都把约束从 prompt 挪进代码、权限系统或流程：金额上限、幂等键、schema 校验、可按对象回滚；在 SOX 场景下需要具体某个人审批时，由这个人自己在系统里操作，agent 不能代签；golden set 取自真实历史记录并给边界用例加权，评分模型和 agent 分开，阈值按动作风险设；要有可回放的 trace、一键切回只读的开关和值班手册
 - [从零设计一个 Agent Sandbox：沙箱背后的 Linux 底层知识](https://x.com/antiAIvo/status/2131029999323078930) — 讲清楚 bwrap 这类轻量沙箱怎么用 Linux 的挂载和命名空间，把 agent 跑的每一条 shell 命令关进隔离环境，挡住删桌面、读配置、偷偷联网。（X 帖子 · 2026-12-11）
   - 收获：一旦交给 bash 子进程，应用层路径校验就拦不住，必须靠操作系统的隔离原语；绑定挂载不复制数据：根目录只读，只把当前项目开成可写；/tmp 换成内存 tmpfs，退出即清空；Mount、PID、Network、User 四种命名空间分别隔离挂载表、进程、网络和权限，User Namespace 让沙箱不用 sudo；轻量沙箱保护的是项目之外的整台电脑，项目内靠 git 兜底；容器里常禁用 User Namespace，需要 Landlock 降级
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-11-bwrap-agent-sandbox/
 - [Our PRs doubled every 45 days. Here's how code review kept up.](https://claude.dev/blog/our-prs-doubled-every-45-days/) — Claude Code 和 Claude 应用团队的 PR 每 45 天翻一倍，人工审查却没有成为瓶颈：他们按风险决定每个改动要几个人看，低风险的一个人或不用人，高风险的仍要两个人。（博客 · 2026-12-10）
   - 收获：6 月到 10 月，每周合并的改动涨了 7 倍多，每千个改动的回滚数从 4.9 降到 1.6；到 11 月初，96% 的改动只需一个人或不需要人审，约三分之一完全没有人审；评测从过去 12 个月的事故、回滚、用户报告里建，不靠主观意见；每天回看结果、调整风险分类器；计费、用户数据、安全、登录等高风险路径永远要人批；数字都是内部自报，没有外部核验
 - [Who Is Your Agent Serving? Provider-Side Indirect Prompt Injection in Proactive Agents](https://arxiv.org/pdf/2610.05266) — 主动式智能体会读取更多第三方内容，因此给服务提供方留下了间接注入的空间。（论文 · 2026-12-10） [示例]
