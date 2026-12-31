@@ -4,7 +4,7 @@
 
 作者：Miko
 更新于：2026-12-30
-条目总数：269
+条目总数：270
 
 ## 如何读取
 - 全部数据（JSON）：同目录 entries.json，或页面内 <script type="application/json" id="miko-data">
@@ -70,7 +70,7 @@
   - Persistent reasoning（OpenAI API 指南） #entry-2026-12-12-openai-persistent-reasoning
 
 ## 标签
-多智能体（multi-agent，32）、编程智能体（coding-agents，42）、主动式智能体（proactive-agents，29）、智能体架构（agent-architecture，31）、Harness（agent-harness，45）、Agent 基础设施（agent-infrastructure，17）、企业智能体（enterprise-agents，7）、MCP 与工具（mcp，6）、编排与长任务（orchestration，24）、可观测性（observability，10）、智能体记忆（agent-memory，46）、上下文工程（context-engineering，33）、上下文压缩（context-compaction，7）、自我改进（self-improvement，15）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，21）、模型路由（model-routing，6）、成本（cost，13）、评测（evaluation，73）、失败分析（failure-analysis，5）、安全与权限（security，23）、AI 安全与对齐（ai-safety，17）、RL 环境（rl-environments，11）、代码审查与验证（code-review，10）、人在回路（human-in-the-loop，25）、注意力与打扰（attention，13）、人与 AI 协作（human-ai-collaboration，37）、提示词（prompting，11）、大模型（llm，17）、AI 与经济（ai-economics，18）、学习路线与综述（learning-path，28）、AI 产品与发布（ai-products，18）、可复现（reproducibility，8）、AI 预测与未来（ai-predictions，5）、软件工程（software-engineering，1）、宏观经济（macro-economics，1）、内容分发（content-distribution，2）
+多智能体（multi-agent，32）、编程智能体（coding-agents，42）、主动式智能体（proactive-agents，29）、智能体架构（agent-architecture，31）、Harness（agent-harness，45）、Agent 基础设施（agent-infrastructure，17）、企业智能体（enterprise-agents，7）、MCP 与工具（mcp，6）、编排与长任务（orchestration，24）、可观测性（observability，10）、智能体记忆（agent-memory，46）、上下文工程（context-engineering，33）、上下文压缩（context-compaction，7）、自我改进（self-improvement，15）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，21）、模型路由（model-routing，6）、成本（cost，13）、评测（evaluation，73）、失败分析（failure-analysis，5）、安全与权限（security，23）、AI 安全与对齐（ai-safety，17）、RL 环境（rl-environments，11）、代码审查与验证（code-review，10）、人在回路（human-in-the-loop，25）、注意力与打扰（attention，13）、人与 AI 协作（human-ai-collaboration，38）、提示词（prompting，11）、大模型（llm，17）、AI 与经济（ai-economics，18）、学习路线与综述（learning-path，28）、AI 产品与发布（ai-products，18）、可复现（reproducibility，8）、AI 预测与未来（ai-predictions，5）、软件工程（software-engineering，1）、宏观经济（macro-economics，1）、内容分发（content-distribution，3）
 
 ## 总结
 - 日报 2026 年 12 月 24 日：能做，不等于能执行
@@ -232,7 +232,8 @@
 135. 2026-12-30 评测与安全：跑五次，有一次过就够了吗？；编译器能替你证明到哪一步？；零数据留存，谁还在保管日志？；工程任务怎样变成了创作活动？；读一份安全通报，先画出事件边界；同一份答案，评分器会给两次同分吗？；偶尔成功和每次都成功，差多远？；程序跑通了，渐变却画反了
 136. 2026-12-30 AI 推理：第一个字迟迟没出来，时间花在哪？；让小模型起草，为什么仍能保留大模型的分布？；在另一台机器上帮模型读长提示
 137. 2026-12-30 AI Agents：CS329Z Lecture 5：框架与编排 DSPy vs LangGraph；CS329Z Lecture 6：Agent 设计模式与脚手架；CS329Z Lecture 7：智能体记忆架构；实时桌面助手看到的是哪一帧？；同样叫公平比较，预算按钱还是按次数？；把一个项目交代清楚，先写哪三件事？；让 Muse 每天自己刷 X 进化：100 分筛选的养成回路；Pi Agent 源码与上下文管理：日志与投影分离；技能换了运行目录，什么会先坏？；说了「先问我」，它就会停下吗？
-138. 2026-12-31 AI Agents：一条轨迹看懂 RL：验证器、GRPO 与长尾螺旋；为前沿实验室造 RL 任务：验证器、探针与 QC
+138. 2026-12-31 人机交互：内向者个人品牌：思想签名与写作优先
+139. 2026-12-31 AI Agents：一条轨迹看懂 RL：验证器、GRPO 与长尾螺旋；为前沿实验室造 RL 任务：验证器、探针与 QC
 
 ## 岛屿与条目
 
@@ -973,6 +974,9 @@
 - 见解（试探，2026-12-17）：提示词语气会影响结果，但效果小、不稳定，不值得当成技巧。
 - 见解（试探，2026-12-23）：人和 agent 协作时，能交出去的品味只有说得出理由的那部分：把好例子、规则和检查写下来并带上为什么，交付后再把奏效的回写，过时的定期清掉，否则 agent 只会重复上次满意时的判断。
 - 见解（试探，2026-12-25）：让 agent 做出有品味的视觉，靠的不是更好的形容词，而是把品味写成可检查的数字和关卡：一处集中的参数表、先审静帧再动画、只读审查者按固定几张图挑错。动效、页面设计和 taste 系统三篇是同一个思路，目前都是作者自述的流程，没有对照数据。
+- [内向者个人品牌：思想签名与写作优先](https://x.com/thedankoe/status/2138661934849540135) — 写作优先的个人品牌：思想签名、5-10 个大想法重复、主题树与 7 角度、自己 newsletter、早变现。核查：方向受 AI 内容不信任支持，但品牌=安全/收入未证，创作者 67% 年入 <1 万美元，文内含 Eden 销售漏斗。（阅读 · X 帖子 · Dan Koe @thedankoe · 分享于 2026-12-31） #entry-2026-12-31-personal-brand-introvert-dan-koe
+  - 收获：思想签名→编辑宪章；大想法→每篇精读链回的耐久论点。；自己渠道可导出，平台只做发现。；拒绝 FOMO 与人造对立；数字看基数率。
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-personal-brand-introvert-dan-koe/
 - [做一段动作，先写镜头里发生什么](https://x.com/woodxbt/status/2132507125611893195) — 作者把镜头拆到时间、人物动作、画面和声音，建议把相机位置写成相对主角的距离，再录下来检查运动。（整理 · X 帖子 · wood · @woodxbt · 分享于 2026-12-30） #entry-2026-12-30-wood-astra-builds-worlds
   - 收获：把「有电影感」换成一张镜头表。先写清角色何时停步、镜头何时追上，再挑工具。；演示里的成本与成片速度取决于工具、素材和人工加工。它与同作者另一篇动效工作室长帖是两条不同的来源。
 - [图文并茂怎么做：互动图解的工程 QA 检品表](https://x.com/samwho/status/2138314134546440269) — 24 帖串：用 AI agent 做交互式可视化文章的实现/QA 规则——动画用 CSS/Web Animation API 不用 rAF 循环、canvas 按 devicePixelRatio 防糊、离屏暂停、零布局跳动、控件放图下、不劫持滚动、色盲/低对比模拟检查、不用库手写原生 Web。已转译为轮播视觉 QA 并入发布 skill：每卡一状态变化、底部固定带、第一帧静止可读、2–3× 导出、不用颜色单独编码。（阅读 · 笔记 · Sam Rose @samwho（2026-12-30） · 分享于 2026-12-30） #entry-2026-12-30-visual-essay-qa-sam-rose
