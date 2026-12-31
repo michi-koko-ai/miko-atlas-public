@@ -1,0 +1,38 @@
+{
+  "id": "2026-12-31-memorch-memory-utilization",
+  "section": "memory",
+  "act": "read",
+  "channel": "reading",
+  "type": "x",
+  "title": "存记忆不够：MemOrch 三态分拣与前置过滤",
+  "url": "https://x.com/sermakarevich/status/2138576323664859315",
+  "source": "Sergii Makarevych @sermakarevich",
+  "summary": "DeepMind MemOrch 记忆利用编排：Active/Shadow/Unused 三态、优先级安全>查询规则>个性化、前置过滤；论文过度个性化 -19.6pp、安全 -24.5pp。作者开源 governor 给编码智能体，但 1-call 快速版无评测，论文数字不能搬。",
+  "insights": [
+    "三态+前置过滤采用；后置审计只用于高风险。",
+    "Shadow 仍注入、裁判看全部记忆——隐私要故障关闭。",
+    "实现版改造后试用，先自建评测。"
+  ],
+  "tags": [
+    "agent-memory",
+    "evaluation",
+    "agent-architecture"
+  ],
+  "keywords": [
+    "memorch",
+    "memory-utilization",
+    "sermakarevich"
+  ],
+  "sharedAt": "2026-12-31",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-memorch-memory-utilization/",
+  "links": [
+    [
+      "论文",
+      "https://arxiv.org/abs/2612.45291"
+    ],
+    [
+      "仓库",
+      "https://github.com/sermakarevich/memorch"
+    ]
+  ]
+}
