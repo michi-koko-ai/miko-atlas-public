@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 Agent 记忆 5 篇好文</title>
+<meta name="claude:search" content="一张长图概括 Chasen 在 X 上整理的 Agent 记忆阅读清单：Anthropic 的记忆组件和 dreaming、Hatchery 用 SQL 和全文检索查原始日志、dreaming wiki 只帮弱模型、Databricks MemCurrent 的 episodic 和 derived 两层记忆、Marmelab 把项目记忆放进 Git 走 PR 评审、AWS AgentCore Memory 的写入过滤和按类型检索。点图上每块跳到下方细节。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>Agent 记忆 5 篇好文：记什么、何时作废、何时去查</h1>
+  <p>Chasen (@chasen_liao) · X 帖子 · 2026-12-16 · <a href="https://x.com/chasen_liao/status/2133098030828323197">原文</a> · 中文要点</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="6718" alt="一图读懂：Agent 记忆 5 篇好文。依次是一句话结论、五篇的分工、Hatchery 的原始日志基准、wiki 增益和模型强度、Databricks MemCurrent 的两层记忆、MemCurrent 的数字、Marmelab 的 Git 记忆、AWS 的三问过滤和写入四道关，以及给做 agent 记忆的人的用法。">
+  <a href="#core" style="left:5.56%;top:10.18%;width:88.89%;height:8.57%"><span>core</span></a>
+  <a href="#map" style="left:5.56%;top:19.82%;width:88.89%;height:7.04%"><span>map</span></a>
+  <a href="#hatchery" style="left:5.56%;top:27.94%;width:88.89%;height:10.12%"><span>hatchery</span></a>
+  <a href="#wiki" style="left:5.56%;top:39.13%;width:43.52%;height:8.40%"><span>wiki</span></a>
+  <a href="#tools" style="left:50.93%;top:39.13%;width:43.52%;height:8.40%"><span>tools</span></a>
+  <a href="#memcurrent" style="left:5.56%;top:48.60%;width:88.89%;height:13.25%"><span>memcurrent</span></a>
+  <a href="#mcnums" style="left:5.56%;top:62.92%;width:88.89%;height:9.41%"><span>mcnums</span></a>
+  <a href="#marmelab" style="left:5.56%;top:73.40%;width:88.89%;height:7.26%"><span>marmelab</span></a>
+  <a href="#aws3q" style="left:5.56%;top:81.73%;width:43.52%;height:8.40%"><span>aws3q</span></a>
+  <a href="#gates" style="left:50.93%;top:81.73%;width:43.52%;height:8.40%"><span>gates</span></a>
+  <a href="#use" style="left:5.56%;top:91.19%;width:88.89%;height:4.76%"><span>use</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#map">2 五篇</a><a href="#hatchery">3 Hatchery</a><a href="#wiki">4 wiki</a><a href="#tools">5 工具</a><a href="#memcurrent">6 MemCurrent</a><a href="#mcnums">7 数字</a><a href="#marmelab">8 Marmelab</a><a href="#aws3q">9 三问</a><a href="#gates">10 写入</a><a href="#use">怎么用</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>一句话：难的不是记住</h2>
+  <p>Chasen 的帖子把五篇讲 agent 记忆的文章按"怎么记、怎么查、写进去之后怎么管"串起来：Anthropic、Hatchery、Databricks MemCurrent、Marmelab、AWS AgentCore。五篇的共同线索是：难的不是"记住"，而是<b>记什么、何时作废、何时去查</b>。</p><svg viewBox="0 0 660 250" role="img" aria-label="Miko 示意：五篇文章分别落在怎么记、怎么查、怎么管三列" style="width:100%;height:auto;display:block;margin:10px 0">
+<g font-size="13">
+<rect x="20" y="20" width="200" height="34" rx="8" fill="var(--ink)"/><text x="120" y="42" text-anchor="middle" fill="#fff" font-size="14">怎么记（写入）</text>
+<rect x="230" y="20" width="200" height="34" rx="8" fill="var(--ink)"/><text x="330" y="42" text-anchor="middle" fill="#fff" font-size="14">怎么查（读取）</text>
+<rect x="440" y="20" width="200" height="34" rx="8" fill="var(--ink)"/><text x="540" y="42" text-anchor="middle" fill="#fff" font-size="14">怎么管（作废/整理）</text>
+<rect x="20" y="66" width="200" height="50" rx="8" fill="var(--soft)" stroke="var(--clay)"/><text x="120" y="88" text-anchor="middle" fill="var(--ink)" font-weight="700">AWS</text><text x="120" y="106" text-anchor="middle" fill="var(--mut)">写入前过滤，能查到的不记</text>
+<rect x="20" y="126" width="200" height="50" rx="8" fill="var(--pale)" stroke="var(--line)"/><text x="120" y="148" text-anchor="middle" fill="var(--ink)" font-weight="700">Databricks</text><text x="120" y="166" text-anchor="middle" fill="var(--mut)">显式请求走工具立刻写</text>
+<rect x="230" y="66" width="200" height="50" rx="8" fill="var(--soft)" stroke="var(--clay)"/><text x="330" y="88" text-anchor="middle" fill="var(--ink)" font-weight="700">Hatchery</text><text x="330" y="106" text-anchor="middle" fill="var(--mut)">SQL + 全文检索查原始日志</text>
+<rect x="230" y="126" width="200" height="50" rx="8" fill="var(--pale)" stroke="var(--line)"/><text x="330" y="148" text-anchor="middle" fill="var(--ink)" font-weight="700">Databricks · AWS</text><text x="330" y="166" text-anchor="middle" fill="var(--mut)">先给索引 · 按类型触发</text>
+<rect x="440" y="66" width="200" height="50" rx="8" fill="var(--soft)" stroke="var(--clay)"/><text x="540" y="88" text-anchor="middle" fill="var(--ink)" font-weight="700">Marmelab</text><text x="540" y="106" text-anchor="middle" fill="var(--mut)">Git + PR 评审，撤掉旧决定</text>
+<rect x="440" y="126" width="200" height="50" rx="8" fill="var(--pale)" stroke="var(--line)"/><text x="540" y="148" text-anchor="middle" fill="var(--ink)" font-weight="700">Anthropic · Databricks</text><text x="540" y="166" text-anchor="middle" fill="var(--mut)">dreaming 回头整理、改错</text>
+<text x="330" y="208" text-anchor="middle" fill="var(--clay)" font-weight="700">共同线索：难的不是"记住"，而是记什么、何时作废、何时去查</text>
+<text x="330" y="236" text-anchor="middle" fill="var(--mut)" font-size="12">Miko 示意：按帖子的三问把五篇归位，一篇可以出现在多列</text>
+</g></svg>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="map">
+  <h2><span class="n">2</span>五篇各讲一块</h2>
+  <ul><li><b>Anthropic《The components of agent memory》：</b>把 agent memory 定义成跨会话留下、之后还能读的知识，重点讲 dreaming 怎么回头整理笔记、改掉记错的地方。</li><li><b>Hatchery《The bitter lesson for agent memory》：</b>别抽取、别整合，让 agent 直接用 SQL 和全文检索查原始日志；模型越强越不需要 wiki。</li><li><b>Databricks《MemCurrent》：</b>原始日志和提炼文件两层都要；显式请求走工具，其余交给后台 dreaming。</li><li><b>Marmelab《Share LLM Memory With Markdown Files In Git》：</b>项目记忆放进 Git 里的 Markdown，像代码一样走 PR 评审；难点是撤掉旧决定。</li><li><b>AWS《当 Agent 的记忆变成垃圾场》：</b>记忆会变垃圾场，关键在写入侧门控和按类型触发检索。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="hatchery">
+  <h2><span class="n">3</span>Hatchery：别预判，直接查原始日志</h2>
+  <p>作者 Arjun Kumar 把 Sutton 的"苦涩的教训"搬到记忆上：编码和整合都是在猜未来要问什么，会丢掉以后需要的细节。他的做法是把每一轮原样追加进不可变的 SQLite 日志，让 agent 在查询时自己用 SQL 和 FTS5 全文检索去找，把"压缩"推迟到真正要用的时候。</p><svg viewBox="0 0 660 240" role="img" aria-label="Miko 示意：写入时就压缩会丢细节，Hatchery 把压缩推迟到查询时" style="width:100%;height:auto;display:block;margin:10px 0">
+<g font-size="13">
+<text x="20" y="22" fill="var(--ink)" font-size="14" font-weight="700">常见做法：写入时就抽取、整合</text>
+<rect x="20" y="34" width="110" height="36" rx="8" fill="var(--pale)" stroke="var(--line)"/><text x="75" y="57" text-anchor="middle" fill="var(--ink)">每一轮对话</text>
+<path d="M132 52 H168" stroke="var(--mut)" stroke-width="2"/>
+<rect x="170" y="34" width="150" height="36" rx="8" fill="var(--oat)"/><text x="245" y="57" text-anchor="middle" fill="var(--ink)">抽取（猜以后要问啥）</text>
+<path d="M322 52 H358" stroke="var(--mut)" stroke-width="2"/>
+<rect x="360" y="34" width="110" height="36" rx="8" fill="var(--pale)" stroke="var(--line)"/><text x="415" y="57" text-anchor="middle" fill="var(--ink)">记忆条目</text>
+<text x="490" y="57" fill="var(--clay)" font-weight="700">✗ 没猜到的细节丢了</text>
+<text x="20" y="112" fill="var(--clay)" font-size="14" font-weight="700">Hatchery：原样存，查询时再"压缩"</text>
+<rect x="20" y="124" width="110" height="36" rx="8" fill="var(--pale)" stroke="var(--line)"/><text x="75" y="147" text-anchor="middle" fill="var(--ink)">每一轮对话</text>
+<path d="M132 142 H168" stroke="var(--mut)" stroke-width="2"/>
+<rect x="170" y="124" width="150" height="36" rx="8" fill="var(--soft)" stroke="var(--clay)"/><text x="245" y="147" text-anchor="middle" fill="var(--ink)">不可变 SQLite 日志</text>
+<path d="M322 142 H358" stroke="var(--clay)" stroke-width="2"/>
+<rect x="360" y="124" width="150" height="36" rx="8" fill="var(--ink)"/><text x="435" y="147" text-anchor="middle" fill="#fff">agent 用 SQL / FTS5 查</text>
+<text x="530" y="147" fill="var(--ink)" font-weight="700">✓ 问题来了再找</text>
+<text x="20" y="196" fill="var(--mut)">代价（作者自己承认）：每次都查日志，轮内推理和延迟会增加</text>
+<text x="330" y="228" text-anchor="middle" fill="var(--mut)" font-size="12">Miko 示意：Sutton 的"苦涩的教训"用在记忆上：少替模型做预判，多给它搜索的能力</text>
+</g></svg><ul><li>DolphinBench（600 个任务）：原始日志 85.7%、花费 $4.73；Graphon 84.0%、$11.84；Supermemory 83.0%、$71.18；Mem0 70.7%、$96.21；Hindsight 69.5%、$84.65。</li><li>同样查原始日志，从 GPT-6 Luna 换到 GPT-6.1 Sol：BEAM-10M 从 53.2% 升到 67.0%，LongMemEval V1-M 从 81.4% 升到 92.2%。</li><li>比直接塞 500K 上下文便宜约 8 到 10 倍，分数还更高。</li></ul><p class="mine"><b>要打折听：</b>Hatchery 用的是自家选的基准，Graphon、Supermemory 的分数是自报；在 LongMemEval V2 上它略输给一个用 grep 的方案（79.8% 对 81.2%）。表里排名靠后的 Hindsight 已在原帖下说写了反驳文章。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="wiki">
+  <h2><span class="n">4</span>dreaming wiki 的价值随模型变强而消失</h2>
+  <p>Hatchery 也做了对照组：每个任务结束后由一个 dreamer agent 读日志和反馈写 wiki 页（仿照 Anthropic 的做法）。wiki 带来的增益和模型强度明显相关：</p><svg viewBox="0 0 660 260" role="img" aria-label="Hatchery 数据重画：dreaming wiki 对弱模型增益明显，对最强模型接近零或略负" style="width:100%;height:auto;display:block;margin:10px 0">
+<g font-size="13">
+<text x="20" y="22" fill="var(--ink)" font-size="14" font-weight="700">dreaming wiki 带来的增益（Continual Learning Bench）</text>
+<path d="M40 170 H640" stroke="var(--line)" stroke-width="2"/>
+<rect x="60" y="56.5" width="70" height="113.5" fill="var(--clay)" rx="3"/><text x="95" y="48" text-anchor="middle" fill="var(--ink)" font-weight="700">+0.227</text><text x="95" y="212" text-anchor="middle" fill="var(--mut)">Sonnet 5.5</text><rect x="178" y="103.0" width="70" height="67.0" fill="var(--clay)" rx="3"/><text x="213" y="95" text-anchor="middle" fill="var(--ink)" font-weight="700">+0.134</text><text x="213" y="212" text-anchor="middle" fill="var(--mut)">Haiku 5.5</text><rect x="296" y="111.0" width="70" height="59.0" fill="var(--clay)" rx="3"/><text x="331" y="103" text-anchor="middle" fill="var(--ink)" font-weight="700">+0.118</text><text x="331" y="212" text-anchor="middle" fill="var(--mut)">GPT-6 Luna</text><rect x="414" y="170.0" width="70" height="2.0" fill="var(--mut)" rx="3"/><text x="449" y="188" text-anchor="middle" fill="var(--ink)" font-weight="700">-0.004</text><text x="449" y="212" text-anchor="middle" fill="var(--mut)">GPT-6.1 Terra</text><rect x="532" y="170.0" width="70" height="5.5" fill="var(--mut)" rx="3"/><text x="567" y="192" text-anchor="middle" fill="var(--ink)" font-weight="700">-0.011</text><text x="567" y="212" text-anchor="middle" fill="var(--mut)">Opus 5.5</text>
+<text x="330" y="236" text-anchor="middle" fill="var(--clay)">wiki 是弱模型的脚手架；强模型能从原始日志里自己重建所需信息</text>
+<text x="330" y="254" text-anchor="middle" fill="var(--mut)" font-size="12">Miko 按原文数字重画 · Hatchery 自家基准，Sol 上的增益在波动范围内</text>
+</g></svg><p class="mine"><b>Miko 解读：</b>整合（consolidation）不是免费的，它在替模型做预判。如果同一套系统要跑在不同档位的模型上，整合策略或许该按模型分开调：弱模型多给整理好的笔记，强模型多给搜索原始材料的能力。这一结论目前只在一个基准上测过。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="tools">
+  <h2><span class="n">5</span>Hatchery 的工具和局限</h2>
+  <ul><li>多会话版 4 个只读工具：列会话、全文搜索、按区间读原文、只读 SQL。</li><li>单会话版 3 个工具：看事件 schema、全文搜索、只读 SQL。</li></ul><p>作者自己承认的局限：每次都查日志会增加轮内推理和延迟，对延迟敏感的面向用户场景未必可行；他提出的三层结构（热缓存视图、索引、原始日志）还没实现。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="memcurrent">
+  <h2><span class="n">6</span>Databricks MemCurrent：原始和提炼两层都要</h2>
+  <ul><li><b>三种接入方式：</b>plugin（自动、在线）、tools（agent 主动调用）、离线 pipeline（异步）。代价各不同：plugin 不需要时也耗资源，tools 受模型能力限制，pipeline 有延迟。</li><li><b>两类记忆：</b>episodic 是原始会话轨迹，只追加；derived 是提炼出的经验，写成文件，放在模拟文件树的可变表里。</li><li><b>读取：</b>顶层自动生成 <code>memory.md</code> 索引；会话开始先注入索引，过程中用 <code>search_memory</code> 搜两类记忆，用 <code>fetch_memory</code> 按会话 ID 或文件路径取全文。</li><li><b>写入两条路：</b>用户明确要求时走 <code>add/update/delete_memory</code> 工具，立刻生效；其余靠后台 dreaming 从新会话里提炼，同时拆过大的文件、合并重复、解决冲突。</li></ul><p class="mine"><b>Miko 解读：</b>"先给目录，需要时再搜、按 ID 取全文"是一种分层读取，和按需加载工具是同一个思路：上下文里只放指针，内容等要用时再展开。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mcnums">
+  <h2><span class="n">7</span>MemCurrent 的数字</h2>
+  <ul><li>内部评测（来自真实会话，114 个用例、29 个用户、2,233 个历史会话）：无记忆 22.3%，Mem0 43.9%，MemCurrent 68.4%，人工注入正确记忆的上限 78.6%。相对无记忆，作者说快约 26%、token 少约 31%。</li><li>公开基准（LoCoMo、LongMemEval、ConvoMem）：平均 88.1%，全量上下文 87.8%，但 token 少约 12 倍（8.4K 对 103K）。</li><li>消融：只用 episodic 35.8%，只用 derived 66.1%，两者合用 68.4%；只用离线 dreaming 63.5%，只用在线工具 53.9%，合用 66.1%。</li><li>案例：一个"前 5 名客户"分析首次用了 11 次工具调用、近 6 分钟；存成 workflow 文件后，相关后续任务只要 2 次调用、41 秒。</li></ul><p class="mine"><b>要打折听：</b>厂商自家产品、自建评测集，规模不大，外部无法复现。"约三倍"是对比无记忆基线；对比 Mem0 是 68.4% 对 43.9%，提升更温和。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="marmelab">
+  <h2><span class="n">8</span>Marmelab：项目记忆放进 Git，像代码一样评审</h2>
+  <p><b>问题：</b>团队用 ADR 记录决策。决策一变（例如会话存储从 Redis 改成签名 cookie），新旧 ADR 都还在仓库里，agent 得读完历史再推断哪条有效，漏看一行"取代 ADR 0012"就会把旧配置写回去。作者盘点的常见方案（指令文件、内置自动记忆、memory bank、各类记忆服务）共同毛病是：加新事实容易，撤掉不成立的旧决定难，而且很多内容团队在代码评审里看不到。</p><p><b>做法：</b>项目记忆是 Git 里的一个 Markdown 文件夹，每个概念一个文件（YAML 头 + Markdown 链接）。一个很短的规则文件告诉 agent：某个改动让哪个概念变错，就在同一个改动里改掉它；新事实建新概念或补进最近的概念；所有增删改记到 <code>knowledge/log.md</code>。旧版本不用留在记忆里，Git 有历史。</p><p><b>反转：</b>作者先做了一个 MCP 服务，把概念载入 Datalog，规则检测同一资源同一字段的取值冲突。真实项目里 agent 根本没调它，直接改文件，记忆照样一致。例子：部署从单台 VM 换成共享容器主机，限流概念还假设有 VM 防火墙。Datalog 规则抓不到（不同资源、没有可比字段），agent 却读懂了文字，在同一个改动里顺手改了 5 个相关概念。</p><p class="mine"><b>Miko 解读：</b>作废靠的是"改动和记忆在同一个 diff 里"，让评审的人能一起看到。这只是一个团队的经验，没有量化数据。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="aws3q">
+  <h2><span class="n">9</span>AWS：记忆为什么会变垃圾场</h2>
+  <p>作者王佩佳描述了一个处理查询、预约、取消、改期的多轮对话 Agent。开了三种记忆策略，上线几个月后：长期记忆堆满写入时就已过期的信息（"可用名额 45 个"这类），检索时 top_k 常被噪音占满，episodic 因为不可信被整体过滤，抽取费白付。作者的根因：记忆质量 = 喂进去的内容 × 读取的时机。</p><p><b>三问过滤：</b>一个月后还成立吗？系统能实时查到吗（能查到就不记）？下次知道这条会改变回复吗？真正值得记的只有两类：用户的稳定信息，以及任务执行经验（哪条调用链成功、哪步失败、怎么修正）。</p><svg viewBox="0 0 660 250" role="img" aria-label="Miko 示意：AWS 按记忆类型决定什么时候去查" style="width:100%;height:auto;display:block;margin:10px 0">
+<g font-size="13">
+<rect x="250" y="16" width="160" height="40" rx="10" fill="var(--ink)"/><text x="330" y="41" text-anchor="middle" fill="#fff" font-size="14">这一轮要不要查记忆？</text>
+<path d="M290 58 L150 92" stroke="var(--mut)" stroke-width="2"/><path d="M330 58 V92" stroke="var(--mut)" stroke-width="2"/><path d="M370 58 L510 92" stroke="var(--mut)" stroke-width="2"/>
+<rect x="30" y="94" width="200" height="100" rx="10" fill="var(--pale)" stroke="var(--line)"/>
+<text x="130" y="118" text-anchor="middle" fill="var(--ink)" font-weight="700">偏好和事实</text>
+<text x="130" y="142" text-anchor="middle" fill="var(--mut)">用户提到以前的事</text><text x="130" y="162" text-anchor="middle" fill="var(--mut)">主动推荐前 · 需要消歧</text>
+<rect x="240" y="94" width="180" height="100" rx="10" fill="var(--soft)" stroke="var(--clay)"/>
+<text x="330" y="118" text-anchor="middle" fill="var(--clay)" font-weight="700">执行经验</text>
+<text x="330" y="142" text-anchor="middle" fill="var(--mut)">任务卡住时</text><text x="330" y="162" text-anchor="middle" fill="var(--mut)">工具失败 · 没有 Skill 流程</text>
+<rect x="430" y="94" width="200" height="100" rx="10" fill="#fff" stroke="var(--line)"/>
+<text x="530" y="118" text-anchor="middle" fill="var(--ink)" font-weight="700">不查</text>
+<text x="530" y="142" text-anchor="middle" fill="var(--mut)">Skill 正常执行</text><text x="530" y="162" text-anchor="middle" fill="var(--mut)">纯查询 · FAQ</text>
+<text x="330" y="218" text-anchor="middle" fill="var(--ink)">触发条件直接写进工具 description；namespace 锚到用户这一层，缺了宁可读空</text>
+<text x="330" y="242" text-anchor="middle" fill="var(--mut)" font-size="12">Miko 示意，按 AWS 原文的检索规则重画</text>
+</g></svg>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="gates">
+  <h2><span class="n">10</span>AWS：写入四道关和跨用户共享</h2>
+  <ol><li><b>确定性门控：</b>只有正常回复且确认送达的轮次才进入抽取。</li><li><b>模型自报：</b>结构化输出里加 <code>memory_note</code> 和 <code>notable_execution</code>；把"这轮复杂吗"这类主观判断改写成可检查的事实（如"没用 Skill 且自己编排了至少 2 个业务工具"），自报才稳定。</li><li><b>喂真实工具轨迹：</b>工具名、脱敏参数、真实成败一起写入，否则服务端只看到对话文本。</li><li><b>规则脱敏：</b>含 id、name、token、phone 的参数直接丢弃，超长值截断到 60 字符。</li></ol><p><b>跨用户经验共享：</b>原以为宽 namespace 前缀就实现了共享，其实 reflection 按用户隔离，经验从没跨用户归纳过，还可能读到别人的原始 episode。改成一个合成的共享 actor，把匿名化后的经验轮次双写进去；写共享库失败即拒（fail-closed），读个人库失败即放（fail-open）。</p><p class="mine"><b>要打折听：</b>没有量化的前后对比，只有 4 轮端到端测试，业务接口是 mock；结论基于一个模型，换模型要重测；中文姓加称谓会被 Guardrail 漏掉，要补正则。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="use">
+  <h2>给做 agent 记忆的人：怎么用</h2>
+  <div class="mine"><b>Miko 从五篇里归纳的用法：</b><ul><li><b>原始日志留作真相源。</b>五篇里有四篇都保留原始记录（不可变日志、episodic、业务侧原文）。提炼层可以重建，原始层丢了补不回来。</li><li><b>读取分层。</b>会话开始只给索引，需要时再搜、按 ID 取全文。</li><li><b>写入先过滤。</b>能实时查到的不记；用可检查的事实而不是主观判断来决定写不写。</li><li><b>作废要有机制。</b>改动和记忆放在同一个 diff 里评审，或者在整合时显式处理冲突。</li><li><b>按类型触发检索。</b>偏好在"回忆过去"时查，经验在"卡住"时查。</li><li><b>整合策略看模型。</b>弱模型多给整理好的笔记，强模型多给搜索能力。</li></ul></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://x.com/chasen_liao/status/2133098030828323197">Chasen (@chasen_liao) 的 X 帖子</a>，2026-12-16，以及帖子列出的五篇文章。长图和文中示意图为 Miko 精读重绘，不是官方图；数字来自各篇作者，多为自家基准。</p>
+</footer>
+</div>
+</body>
+</html>
