@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 Agent Memory 与做梦</title>
+<meta name="claude:search" content="一张长图概括 Chasen 对 Anthropic《The components of agent memory》的中文精炼：什么算 agent 记忆、记忆是对未来需求的预测、强模型学会不该记什么、别写死该记什么、离线“做梦”的五个能力（对照日志纠错、编成 Wiki、精简顶层注入、多 agent 分页、修断链）以及三个未解问题。点图上每一块跳到下方细节与 Miko 图解。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>讲透 Agent Memory：从怎么记，到为什么需要“做梦”</h1>
+  <p>Chasen（@chasen_liao）· X 长文 · 2026-12-14 · 精炼自 Anthropic 研究文章 · <a href="https://x.com/chasen_liao/status/2132405033723379929">原文</a> · 中文要点</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="7000" alt="一图读懂 agent 记忆与做梦：一句话结论；什么算记忆与人脑类比；各代模型的记忆习惯；宝可梦里文件数与徽章；别写死该记什么；做梦的五个能力；Mt. Moon 纠错与 Wiki 数字；精简顶层与多 agent 分页；三个未解问题。">
+  <a href="#core" style="left:5.56%;top:9.77%;width:88.89%;height:8.23%"><span>core</span></a>
+  <a href="#scope" style="left:5.56%;top:19.03%;width:43.52%;height:8.06%"><span>scope</span></a>
+  <a href="#brain" style="left:50.93%;top:19.03%;width:43.52%;height:8.06%"><span>brain</span></a>
+  <a href="#predict" style="left:5.56%;top:28.11%;width:88.89%;height:8.97%"><span>predict</span></a>
+  <a href="#pokemon" style="left:5.56%;top:38.11%;width:88.89%;height:5.60%"><span>pokemon</span></a>
+  <a href="#rules" style="left:5.56%;top:44.74%;width:88.89%;height:8.23%"><span>rules</span></a>
+  <a href="#dream" style="left:5.56%;top:53.99%;width:88.89%;height:17.33%"><span>dream</span></a>
+  <a href="#moon" style="left:5.56%;top:72.35%;width:43.52%;height:9.09%"><span>moon</span></a>
+  <a href="#wiki" style="left:50.93%;top:72.35%;width:43.52%;height:9.09%"><span>wiki</span></a>
+  <a href="#inject" style="left:5.56%;top:82.46%;width:43.52%;height:8.06%"><span>inject</span></a>
+  <a href="#multi" style="left:50.93%;top:82.46%;width:43.52%;height:8.06%"><span>multi</span></a>
+  <a href="#open" style="left:5.56%;top:91.55%;width:88.89%;height:4.57%"><span>open</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#scope">2 边界</a><a href="#brain">3 类比</a><a href="#predict">4 预测</a><a href="#pokemon">5 宝可梦</a><a href="#rules">6 别写死</a><a href="#dream">7 做梦</a><a href="#moon">8 纠错</a><a href="#wiki">9 Wiki</a><a href="#inject">10 顶层</a><a href="#multi">11 分页</a><a href="#open">未解问题</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>记忆难在：当下不知道什么以后有用</h2>
+  <p>这篇是 Chasen 对 Anthropic 研究文章《The components of agent memory》的中文精炼，砍掉学术铺垫，只留工程启发。作者开场说，大家都小瞧了 memory：personal agent 想做好，记忆一定不能差。</p><p>全文主线：记忆是对未来需求的预测，而干活的当下很难判断哪条信息以后有用。所以只靠“边干活边记笔记”不够，还需要离线回看历史日志、纠错、重组笔记的机制，原文叫 Dreaming（做梦）。</p><div class="box"><b>数字来源：</b>下文数字都来自 Anthropic 的实验；中文要点稿对照过 Anthropic 原文，主要数字对得上，个别细节有出入的地方在对应小节注明。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="scope">
+  <h2><span class="n">2</span>先划清边界</h2>
+  <p>Agent Memory 特指模型从交互和任务经验里学到、能跨会话保留、以后还能读出来的上下文。明确不算的三样：</p><ul><li><b>模型权重</b>——那是训练，不是记忆。</li><li><b>上下文内学习</b>——只在当前对话生效。</li><li><b>上下文压缩</b>——把长对话总结成摘要，也只服务当前会话。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="brain">
+  <h2><span class="n">3</span>人脑的分工：白天记，夜里整理</h2>
+  <p>原文借克尔凯郭尔的一句话点题：生活只能向后理解，却必须向前度过。人脑白天用海马体快速记，夜里离线重放，把值得留的沉淀到新皮层。agent 也一样需要两班：干活时快速记，空闲时回头整理。</p><div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 600 224" width="100%" role="img" aria-label="人脑记忆分工与 agent 记忆的类比" style="max-width:600px;display:block;margin:14px auto;font-family:inherit"><defs><marker id="am1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mut)"/></marker><marker id="cm1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--clay)"/></marker></defs><rect x="10" y="10" width="260" height="44" rx="10" style="fill:var(--pale);stroke:var(--line);stroke-width:1.5"/><text x="140.0" y="37.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">人脑</text><rect x="330" y="10" width="260" height="44" rx="10" style="fill:var(--soft);stroke:var(--line);stroke-width:1.5"/><text x="460.0" y="37.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">Agent</text><path d="M278,32 L322,32" style="fill:none;stroke:var(--clay);stroke-width:1.8" marker-end="url(#cm1)"/><rect x="10" y="64" width="260" height="34" rx="8" style="fill:#fff;stroke:var(--line)"/><rect x="330" y="64" width="260" height="34" rx="8" style="fill:#fff;stroke:var(--line)"/><text x="140.0" y="86" text-anchor="middle" style="fill:var(--ink);font-size:13.5px">白天：海马体快速记</text><text x="460.0" y="86" text-anchor="middle" style="fill:var(--ink);font-size:13.5px">干活时：在线记笔记</text><rect x="10" y="104" width="260" height="34" rx="8" style="fill:#fff;stroke:var(--line)"/><rect x="330" y="104" width="260" height="34" rx="8" style="fill:#fff;stroke:var(--line)"/><text x="140.0" y="126" text-anchor="middle" style="fill:var(--ink);font-size:13.5px">夜里：离线重放</text><text x="460.0" y="126" text-anchor="middle" style="fill:var(--ink);font-size:13.5px">空闲时：回看原始日志</text><rect x="10" y="144" width="260" height="34" rx="8" style="fill:#fff;stroke:var(--line)"/><rect x="330" y="144" width="260" height="34" rx="8" style="fill:#fff;stroke:var(--line)"/><text x="140.0" y="166" text-anchor="middle" style="fill:var(--ink);font-size:13.5px">沉淀到新皮层</text><text x="460.0" y="166" text-anchor="middle" style="fill:var(--ink);font-size:13.5px">纠错、重组成 Wiki</text><text x="300.0" y="216" text-anchor="middle" style="fill:var(--mut);font-size:12.5px">类比来自原文：生活只能向后理解，却必须向前度过</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="predict">
+  <h2><span class="n">4</span>发现一：记忆是对未来需求的预测</h2>
+  <p>在 CL-Bench 1.0 里，每次开新会话只能读跨会话的记忆文件夹；答完会告诉模型正确答案，由它决定怎么记。各代模型差别很大：</p><ul><li><b>Sonnet 4.6：</b>错误猜测散在多个文件里，从不验证。</li><li><b>Opus 4.7 / Sonnet 5：</b>开始整合进一份文档，区分已确认和未确认。</li><li><b>Opus 5 / 5.5：</b>跑通学习循环——记录失败、提出并验证假设，把避坑指南和验证过的规则写进记忆。</li></ul><div class="mine"><b>Miko 解读：</b>好的记忆不是“发生过什么”的流水账，而是“下次我需要知道什么”的预判。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="pokemon">
+  <h2><span class="n">5</span>发现二：强模型学会了“什么不该记”</h2>
+  <p>在《宝可梦 红》里跑到约 10,000 步时：Sonnet 3.7 在 225 个文件夹里写了 413 份文件，只拿 1 枚徽章，还有连续 17 步只建 6 个文件、删 9 个文件，游戏一步没走。Fable 5 只用 2 个文件夹、9 份文件加一个顶层 global.md，拿了 4 枚徽章。</p><p>差别在于 Fable 5 只记屏幕上看不到、不记就会丢的东西：路线、道馆攻略、游戏机制规律；钱和当前位置看屏幕就知道，不记。</p><div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 640 110" width="100%" role="img" aria-label="宝可梦红约一万步时的记忆文件数" style="max-width:640px;display:block;margin:14px auto;font-family:inherit"><defs><marker id="am2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mut)"/></marker><marker id="cm2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--clay)"/></marker></defs><text x="10" y="28" text-anchor="start" style="fill:var(--ink);font-size:14px;font-weight:700">记忆文件数（约 10,000 步时）</text><text x="120" y="59" text-anchor="end" style="fill:var(--mut);font-size:13px">Sonnet 3.7</text><rect x="130" y="46" width="360.0" height="18" rx="4" style="fill:#cfc8b8"/><text x="498.0" y="60" text-anchor="start" style="fill:var(--ink);font-size:13px">413 份</text><text x="120" y="89" text-anchor="end" style="fill:var(--mut);font-size:13px">Fable 5</text><rect x="130" y="76" width="7.8" height="18" rx="4" style="fill:var(--clay)"/><text x="145.8450363196126" y="90" text-anchor="start" style="fill:var(--ink);font-size:13px;font-weight:700">9 份 + global.md</text></svg><svg viewBox="0 0 640 134" width="100%" role="img" aria-label="宝可梦红约一万步时的徽章数" style="max-width:640px;display:block;margin:14px auto;font-family:inherit"><defs><marker id="am2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mut)"/></marker><marker id="cm2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--clay)"/></marker></defs><text x="10" y="28" text-anchor="start" style="fill:var(--ink);font-size:14px;font-weight:700">拿到的徽章</text><text x="120" y="59" text-anchor="end" style="fill:var(--mut);font-size:13px">Sonnet 3.7</text><rect x="130" y="46" width="90.0" height="18" rx="4" style="fill:#cfc8b8"/><text x="228.0" y="60" text-anchor="start" style="fill:var(--ink);font-size:13px">1 枚</text><text x="120" y="89" text-anchor="end" style="fill:var(--mut);font-size:13px">Fable 5</text><rect x="130" y="76" width="360.0" height="18" rx="4" style="fill:var(--clay)"/><text x="498.0" y="90" text-anchor="start" style="fill:var(--ink);font-size:13px;font-weight:700">4 枚</text><text x="320.0" y="126" text-anchor="middle" style="fill:var(--mut);font-size:12.5px">数字来自原文（Sonnet 3.7 的 413 份散在 225 个文件夹）· 记得少的走得更远</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="rules">
+  <h2><span class="n">6</span>发现三：别给强模型写死“该记什么”</h2>
+  <ul><li>告诉模型记忆的用途，比规定写法有效得多；作者的理解是把更原子化的判断交给 LLM。</li><li>在 CL-Bench 里加“只记录失败案例”的限制后，Opus 4.7 和 Opus 5 反而丢掉了大部分记忆带来的提升。</li><li>显式规则只对较弱的模型有用：硬性提示 Sonnet 4.6 先读记忆、验证假设，分数接近翻倍；Sonnet 5 不提示，十次里也有九次先查记忆。</li><li>Anthropic 对前沿模型的做法：只给一句简短指引——用户要求或遇到明显值得记的内容时写笔记，判断交给模型。</li></ul><div class="mine"><b>Miko 解读：</b>写记忆 prompt 时，先写“这些记忆将来给谁、拿来做什么”，再决定要不要加规则；规则是给弱模型的拐杖。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="dream">
+  <h2><span class="n">7</span>做梦：用离线算力回头看</h2>
+  <p>实时笔记最大的风险是错误固化，规模大了又检索不动。做梦就是在会话之外，拿原始日志对照现有笔记，做五件事：纠错、编成 Wiki、精简顶层注入、按目标分页避免多 agent 冲突、跨会话修补断链。</p><div class="mine"><b>Miko 图解：</b>在线记和离线做梦合起来是一个循环。<svg viewBox="0 0 618.0 344" width="100%" role="img" aria-label="在线记与离线做梦组成的循环" style="max-width:618.0px;display:block;margin:14px auto;font-family:inherit"><defs><marker id="am3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mut)"/></marker><marker id="cm3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--clay)"/></marker></defs><path d="M400.0,77.77342047930284 Q446.7,91.0 481.89629629629627,134.0" style="fill:none;stroke:var(--clay);stroke-width:1.8" marker-end="url(#cm3)"/><path d="M481.89629629629627,210.0 Q446.7,253.0 400.0,266.22657952069716" style="fill:none;stroke:var(--clay);stroke-width:1.8" marker-end="url(#cm3)"/><path d="M218.0,266.22657952069716 Q171.3,253.0 136.10370370370373,210.00000000000003" style="fill:none;stroke:var(--clay);stroke-width:1.8" marker-end="url(#cm3)"/><path d="M136.1037037037037,134.00000000000003 Q171.3,91.00000000000003 218.0,77.77342047930286" style="fill:none;stroke:var(--clay);stroke-width:1.8" marker-end="url(#cm3)"/><rect x="224.0" y="20.0" width="170" height="64" rx="10" style="fill:#fff;stroke:var(--line);stroke-width:1.5"/><text x="309.0" y="43.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">干活</text><text x="309.0" y="63.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">在线写笔记</text><rect x="428.0" y="140.0" width="170" height="64" rx="10" style="fill:var(--pale);stroke:var(--line);stroke-width:1.5"/><text x="513.0" y="163.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">原始日志</text><text x="513.0" y="183.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">每次会话完整记录</text><rect x="224.0" y="260.0" width="170" height="64" rx="10" style="fill:var(--ink);stroke:var(--line);stroke-width:1.5"/><text x="309.0" y="283.0" text-anchor="middle" style="fill:#fff;font-size:15px;font-weight:700">做梦</text><text x="309.0" y="303.0" text-anchor="middle" style="fill:#ddd;font-size:12px">对照日志纠错、重组</text><rect x="20.0" y="140.00000000000003" width="170" height="64" rx="10" style="fill:var(--soft);stroke:var(--line);stroke-width:1.5"/><text x="105.0" y="163.00000000000003" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">更好的记忆</text><text x="105.0" y="183.00000000000003" text-anchor="middle" style="fill:var(--mut);font-size:12px">Wiki · 精简索引</text><text x="309.0" y="168.0" text-anchor="middle" style="fill:var(--clay);font-size:14px;font-weight:700">离线算力</text><text x="309.0" y="186.0" text-anchor="middle" style="fill:var(--clay);font-size:14px">换未来的准确与省</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="moon">
+  <h2><span class="n">8</span>能力一：对照原始日志纠错</h2>
+  <p>Mt. Moon 的例子：Claude 把宝可梦中心的位置记反，三次跌下单向悬崖。做梦时拿笔记核对原始会话记录，发现错误并重写，之后顺利通过。</p><div class="box"><b>细节出入：</b>帖子说 Claude 最后退回上一个城镇宣告失败；按中文要点稿的核对，Anthropic 原文写的是它第三次失败后写下想停下，但自动回复让它继续。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="wiki">
+  <h2><span class="n">9</span>能力二：把海量日志编译成 Wiki</h2>
+  <p>零散笔记规模大了就检索不动，做梦可以把它们整理成相互链接的 Wiki，作者把它比作 Karpathy 提过的 LLM Wiki 思路。</p><div class="scroll"><table class="stack"><thead><tr><th>测试</th><th>设置</th><th>结果（原文数字）</th></tr></thead><tbody><tr><td data-l="测试">Stainless 内部文档</td><td data-l="设置">约 35 万份文件、约 4.2 亿 tokens、25 道题，Opus 5 跑 128 个会话建 Wiki</td><td data-l="结果">只靠 Wiki：13% → 48%</td></tr><tr><td data-l="测试">同上</td><td data-l="设置">Wiki 加搜索 vs 纯搜索</td><td data-l="结果">54% → 61%（纯搜索 53%），每题少用约 20,000 tokens</td></tr><tr><td data-l="测试">Harvey LAB 法律基准</td><td data-l="设置">需要跨文档信息或判断的题</td><td data-l="结果">Wiki 87%，纯搜索 73%</td></tr></tbody></table></div><div class="mine"><b>边界：</b>87% vs 73% 只针对跨文档的那部分题目；单文档直接检索几乎没优势；Wiki 还可能过度膨胀，有一次比原始文档还大。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="inject">
+  <h2><span class="n">10</span>能力三：精简顶层注入</h2>
+  <p>每次开会话直接塞进上下文的核心记忆必须克制，太多既烧 token 又降低指令遵循。做梦在这里做减法：细节下沉到子文件，顶层只留索引。</p><div class="mine"><b>Miko 图解：</b>三层，越往下越全，越往上越短。<svg viewBox="0 0 560 264" width="100%" role="img" aria-label="顶层注入只留索引，细节下沉到子文件和原始日志" style="max-width:560px;display:block;margin:14px auto;font-family:inherit"><defs><marker id="am4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mut)"/></marker><marker id="cm4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--clay)"/></marker></defs><rect x="10" y="10" width="540" height="56" rx="10" style="fill:var(--ink);stroke:var(--line);stroke-width:1.5"/><text x="280.0" y="29.0" text-anchor="middle" style="fill:#fff;font-size:15px;font-weight:700">顶层 MEMORY.md</text><text x="280.0" y="49.0" text-anchor="middle" style="fill:#ddd;font-size:12px">每次会话都注入 · 只留索引</text><rect x="10" y="92" width="540" height="56" rx="10" style="fill:var(--pale);stroke:var(--line);stroke-width:1.5"/><text x="280.0" y="111.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">主题子文件</text><text x="280.0" y="131.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">需要时再读</text><path d="M280.0,68 L280.0,89" style="fill:none;stroke:var(--mut);stroke-width:1.8" marker-end="url(#am4)"/><rect x="10" y="174" width="540" height="56" rx="10" style="fill:#fff;stroke:var(--line);stroke-width:1.5"/><text x="280.0" y="193.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">原始日志</text><text x="280.0" y="213.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">做梦时回看、核对</text><path d="M280.0,150 L280.0,171" style="fill:none;stroke:var(--mut);stroke-width:1.8" marker-end="url(#am4)"/><text x="280.0" y="256" text-anchor="middle" style="fill:var(--mut);font-size:12.5px">原文提到 Claude Code 自动记忆只加载前 200 行或前 25 KB</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="multi">
+  <h2><span class="n">11</span>能力四、五：按目标分页，修补断链</h2>
+  <p>一个收购案任务里，多个 agent 同时写一张共享合同汇总表，互相覆盖加过度概括，57 项关键事实只保住 41 项（72%）。让 Claude 反思后，改成每份合同一个独立 agent、各写独立页面、逐字引用条款，保留率到 100%。</p><p>第二轮做梦时，它还扫出 9 条指向缺失页面的断链，重新指向已有页面，并补了 3 个新页面（含一份索引页）。</p><div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 600 224" width="100%" role="img" aria-label="多 agent 共写与各写各页的对比" style="max-width:600px;display:block;margin:14px auto;font-family:inherit"><defs><marker id="am5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mut)"/></marker><marker id="cm5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--clay)"/></marker></defs><rect x="10" y="10" width="260" height="44" rx="10" style="fill:var(--pale);stroke:var(--line);stroke-width:1.5"/><text x="140.0" y="37.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">多个 agent 共写一张表</text><rect x="330" y="10" width="260" height="44" rx="10" style="fill:var(--soft);stroke:var(--line);stroke-width:1.5"/><text x="460.0" y="37.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">每份合同一个 agent、一页</text><path d="M278,32 L322,32" style="fill:none;stroke:var(--clay);stroke-width:1.8" marker-end="url(#cm5)"/><rect x="10" y="64" width="260" height="34" rx="8" style="fill:#fff;stroke:var(--line)"/><rect x="330" y="64" width="260" height="34" rx="8" style="fill:#fff;stroke:var(--line)"/><text x="140.0" y="86" text-anchor="middle" style="fill:var(--ink);font-size:13.5px">互相覆盖</text><text x="460.0" y="86" text-anchor="middle" style="fill:var(--ink);font-size:13.5px">各写各的页面</text><rect x="10" y="104" width="260" height="34" rx="8" style="fill:#fff;stroke:var(--line)"/><rect x="330" y="104" width="260" height="34" rx="8" style="fill:#fff;stroke:var(--line)"/><text x="140.0" y="126" text-anchor="middle" style="fill:var(--ink);font-size:13.5px">过度概括</text><text x="460.0" y="126" text-anchor="middle" style="fill:var(--ink);font-size:13.5px">逐字引用条款</text><rect x="10" y="144" width="260" height="34" rx="8" style="fill:#fff;stroke:var(--line)"/><rect x="330" y="144" width="260" height="34" rx="8" style="fill:#fff;stroke:var(--line)"/><text x="140.0" y="166" text-anchor="middle" style="fill:var(--ink);font-size:13.5px">41 / 57 项事实（72%）</text><text x="460.0" y="166" text-anchor="middle" style="fill:var(--ink);font-size:13.5px">57 / 57（100%）</text><text x="300.0" y="216" text-anchor="middle" style="fill:var(--mut);font-size:12.5px">原文收购案任务的数字</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="open">
+  <h2>没解决的三个问题，和可以带走的</h2>
+  <ul><li><b>什么时候记：</b>实时记立刻生效但分散主任务注意力；交给后台做梦不耽误主流程，但当前会话用不上。</li><li><b>什么时候更新：</b>记忆会过时，做梦能纠错但烧算力；可行路子是只盯易变信息，或按访问频次触发。</li><li><b>怎么防止表征腐烂：</b>Wiki 加原始日志搜索目前效果最好，但抽象层要持续花算力维护。</li></ul><p>作者的结论：做梦是给 agent 买一张回头看的船票，用离线算力换未来会话的准确度和低消耗。</p><div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 690 246" width="100%" role="img" aria-label="记忆系统的三个未解问题" style="max-width:690px;display:block;margin:14px auto;font-family:inherit"><defs><marker id="am6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mut)"/></marker><marker id="cm6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--clay)"/></marker></defs><rect x="235.0" y="10" width="220" height="78" rx="10" style="fill:var(--ink);stroke:var(--line);stroke-width:1.5"/><text x="345.0" y="40.0" text-anchor="middle" style="fill:#fff;font-size:15px;font-weight:700">Anthropic 也没解决的</text><text x="345.0" y="60.0" text-anchor="middle" style="fill:#ddd;font-size:12px">三个问题</text><rect x="10" y="158" width="210" height="78" rx="10" style="fill:#fff;stroke:var(--line);stroke-width:1.5"/><text x="115.0" y="179.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">什么时候记</text><text x="115.0" y="199.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">实时：立刻生效但分心</text><text x="115.0" y="216.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">后台：不打扰但本次用不上</text><path d="M345.0,90 L115.0,155" style="fill:none;stroke:var(--mut);stroke-width:1.8" marker-end="url(#am6)"/><rect x="240" y="158" width="210" height="78" rx="10" style="fill:#fff;stroke:var(--line);stroke-width:1.5"/><text x="345.0" y="179.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">什么时候更新</text><text x="345.0" y="199.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">做梦能纠错但烧算力</text><text x="345.0" y="216.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">只盯易变或高频信息</text><path d="M345.0,90 L345.0,155" style="fill:none;stroke:var(--mut);stroke-width:1.8" marker-end="url(#am6)"/><rect x="470" y="158" width="210" height="78" rx="10" style="fill:#fff;stroke:var(--line);stroke-width:1.5"/><text x="575.0" y="179.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">防表征腐烂</text><text x="575.0" y="199.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">Wiki + 原始日志搜索</text><text x="575.0" y="216.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">抽象层要持续维护</text><path d="M345.0,90 L575.0,155" style="fill:none;stroke:var(--mut);stroke-width:1.8" marker-end="url(#am6)"/></svg><b>给搭 agent 的人：</b>一定保留原始日志（做梦的真相来源）；顶层记忆只放索引；多个 agent 写记忆时按目标分页，别共写一张表。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://x.com/chasen_liao/status/2132405033723379929">Chasen《讲透 Agent Memory：从怎么记，到为什么需要“做梦”》</a>，X，2026-12-14；它精炼自 Anthropic 研究文章《The components of agent memory》。长图和文中图解均为 Miko 精读重绘，不是官方图。</p>
+</footer>
+</div>
+</body>
+</html>

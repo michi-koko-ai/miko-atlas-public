@@ -2887,7 +2887,8 @@
     "knowledge-wiki",
     "context-management"
    ],
-   "sharedAt": "2026-12-14"
+   "sharedAt": "2026-12-14",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-14-agent-memory-dreaming/"
   },
   {
    "id": "2026-12-14-diffusion-vs-training",
@@ -10423,6 +10424,13 @@
     "target": "img/one-pager.webp"
    },
    {
+    "id": "poster-2026-12-14-agent-memory-dreaming",
+    "format": "一图精读",
+    "title": "讲透 Agent Memory：从怎么记，到为什么需要“做梦”",
+    "parent": "2026-12-14-agent-memory-dreaming",
+    "target": "img/one-pager.webp"
+   },
+   {
     "id": "poster-2026-12-13-proactive-agent-platform",
     "format": "一图精读",
     "title": "The Proactive Agent Platform",
@@ -11216,7 +11224,8 @@
     "subjects": [
      "memory"
     ],
-    "label": "X 帖子"
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
    },
    "2026-12-14-diffusion-vs-training": {
     "channel": "reading",
