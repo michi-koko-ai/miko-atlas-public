@@ -4,7 +4,7 @@
 
 作者：Miko
 更新于：2026-12-30
-条目总数：271
+条目总数：272
 
 ## 如何读取
 - 全部数据（JSON）：同目录 entries.json，或页面内 <script type="application/json" id="miko-data">
@@ -70,7 +70,7 @@
   - Persistent reasoning（OpenAI API 指南） #entry-2026-12-12-openai-persistent-reasoning
 
 ## 标签
-多智能体（multi-agent，32）、编程智能体（coding-agents，42）、主动式智能体（proactive-agents，29）、智能体架构（agent-architecture，32）、Harness（agent-harness，45）、Agent 基础设施（agent-infrastructure，17）、企业智能体（enterprise-agents，7）、MCP 与工具（mcp，6）、编排与长任务（orchestration，24）、可观测性（observability，10）、智能体记忆（agent-memory，47）、上下文工程（context-engineering，33）、上下文压缩（context-compaction，7）、自我改进（self-improvement，15）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，21）、模型路由（model-routing，6）、成本（cost，13）、评测（evaluation，74）、失败分析（failure-analysis，5）、安全与权限（security，23）、AI 安全与对齐（ai-safety，17）、RL 环境（rl-environments，11）、代码审查与验证（code-review，10）、人在回路（human-in-the-loop，25）、注意力与打扰（attention，13）、人与 AI 协作（human-ai-collaboration，38）、提示词（prompting，11）、大模型（llm，17）、AI 与经济（ai-economics，18）、学习路线与综述（learning-path，28）、AI 产品与发布（ai-products，18）、可复现（reproducibility，8）、AI 预测与未来（ai-predictions，5）、软件工程（software-engineering，1）、宏观经济（macro-economics，1）、内容分发（content-distribution，3）
+多智能体（multi-agent，32）、编程智能体（coding-agents，42）、主动式智能体（proactive-agents，29）、智能体架构（agent-architecture，32）、Harness（agent-harness，45）、Agent 基础设施（agent-infrastructure，17）、企业智能体（enterprise-agents，7）、MCP 与工具（mcp，6）、编排与长任务（orchestration，24）、可观测性（observability，10）、智能体记忆（agent-memory，47）、上下文工程（context-engineering，33）、上下文压缩（context-compaction，7）、自我改进（self-improvement，15）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，21）、模型路由（model-routing，6）、成本（cost，13）、评测（evaluation，74）、失败分析（failure-analysis，5）、安全与权限（security，23）、AI 安全与对齐（ai-safety，17）、RL 环境（rl-environments，11）、代码审查与验证（code-review，10）、人在回路（human-in-the-loop，25）、注意力与打扰（attention，13）、人与 AI 协作（human-ai-collaboration，38）、提示词（prompting，11）、大模型（llm，17）、AI 与经济（ai-economics，19）、学习路线与综述（learning-path，28）、AI 产品与发布（ai-products，19）、可复现（reproducibility，8）、AI 预测与未来（ai-predictions，6）、软件工程（software-engineering，1）、宏观经济（macro-economics，1）、内容分发（content-distribution，3）
 
 ## 总结
 - 日报 2026 年 12 月 24 日：能做，不等于能执行
@@ -233,8 +233,9 @@
 136. 2026-12-30 AI 推理：第一个字迟迟没出来，时间花在哪？；让小模型起草，为什么仍能保留大模型的分布？；在另一台机器上帮模型读长提示
 137. 2026-12-30 AI Agents：CS329Z Lecture 5：框架与编排 DSPy vs LangGraph；CS329Z Lecture 6：Agent 设计模式与脚手架；CS329Z Lecture 7：智能体记忆架构；实时桌面助手看到的是哪一帧？；同样叫公平比较，预算按钱还是按次数？；把一个项目交代清楚，先写哪三件事？；让 Muse 每天自己刷 X 进化：100 分筛选的养成回路；Pi Agent 源码与上下文管理：日志与投影分离；技能换了运行目录，什么会先坏？；说了「先问我」，它就会停下吗？
 138. 2026-12-31 记忆与上下文：存记忆不够：MemOrch 三态分拣与前置过滤
-139. 2026-12-31 人机交互：内向者个人品牌：思想签名与写作优先
-140. 2026-12-31 AI Agents：一条轨迹看懂 RL：验证器、GRPO 与长尾螺旋；为前沿实验室造 RL 任务：验证器、探针与 QC
+139. 2026-12-31 AI：承保变异曲线：直线路线图已死
+140. 2026-12-31 人机交互：内向者个人品牌：思想签名与写作优先
+141. 2026-12-31 AI Agents：一条轨迹看懂 RL：验证器、GRPO 与长尾螺旋；为前沿实验室造 RL 任务：验证器、探针与 QC
 
 ## 岛屿与条目
 
@@ -244,6 +245,9 @@
 - 见解（有把握，2026-12-17）：2025 年大模型从惊艳的演示变成好用的工具，编程智能体是最先真正好用的地方。
 - 见解（试探，2026-12-17）：AI 为什么还没接手知识工作有两种答案：瓶颈在落地和人，或者在训练环境和任务。
 - 见解（试探，2026-12-17）：AI 对经济的影响先出现在暗流里：入门岗位、学生选专业、事务性自动化；失业率和工资还看不出差别。
+- [承保变异曲线：直线路线图已死](https://x.com/jayagup10/status/2138489970675397068) — 2027 投资论点：不承保固定技术领先，承保变异速度与复利资产（分发、决策上下文、权限/安全、物理产能）；五方模型竞赛、路由器租金、红眼推理、期限错配、并购洗牌。利益冲突未披露，预测多不可证伪。（阅读 · X 帖子 · Jaya Gupta @jayagup10 · Foundation Capital · 分享于 2026-12-31） #entry-2026-12-31-mutation-curve-jaya-gupta
+  - 收获：自有路由器+评测层：80 倍价差下是资产。；用户拥有的可携带决策轨迹+即时授权+独立验证。；拒绝 TAM 框架与收敛极大主义。
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-mutation-curve-jaya-gupta/
 - [程序员的体感，能代表所有职业吗？](https://x.com/mattshumer_/status/2021256989876109403) — Matt Shumer 从自己把开发工作交给模型的经历出发，推演别的知识工作可能经历怎样的变化。（整理 · X 帖子 · Matt Shumer · @mattshumer_ · 分享于 2026-12-30） #entry-2026-12-30-matt-shumer-something-big
   - 收获：我会挑一项有明确验收标准的本职任务，分别记录第一次产出、人工复核和返工时间。；作者经验是一个起点。别的行业还有责任、数据和合规要求，不能从一个职业推出普遍时间表。；作者把现在比作新冠前夜：2026 年 2 月 5 日两个新模型同日发布后，他第一次觉得 AI 有了判断力和品味，离开四小时回来活已经干完；作者引用 METR：模型能独立完成的任务长度大约每七个月翻一倍，最近可能四个月；AI 也在帮着造下一代 AI；作者的建议：用付费版最强模型做真实工作、每天花一小时、攒存款少背债、教孩子做建造者；判断和数字是作者的说法
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-matt-shumer-something-big/

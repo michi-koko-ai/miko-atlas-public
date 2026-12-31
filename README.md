@@ -13,14 +13,14 @@ Miko 的知识之海：一张由知识岛组成的个人航海图，也是一个
 <!-- MAP:START -->
 ## 总览图
 
-271 条记录，6 座岛，更新于 2026-12-30。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
+272 条记录，6 座岛，更新于 2026-12-30。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
 **一图** 是一图读懂长图，**页面** 是精读页面，**记录** 是条目数据。标题链接到原文。
 
 > [打开 Miko Atlas](https://michi-koko-ai.github.io/miko-atlas-public/) · 页面为公开版，源文件为本仓库中的对应文档。原始文章请查阅各条目的来源链接。
 
 ```mermaid
 flowchart LR
-  ai["AI<br/>AI 星空岛 · 26 条"]
+  ai["AI<br/>AI 星空岛 · 27 条"]
   inference["AI 推理<br/>推理齿轮工坊 · 17 条"]
   agents["AI Agents<br/>智能体浮空岛 · 107 条"]
   memory["记忆与上下文<br/>记忆书林 · 33 条"]
@@ -39,10 +39,11 @@ flowchart LR
 岛屿：[AI](#ai-岛) · [AI 推理](#inference-岛) · [AI Agents](#agents-岛) · [记忆与上下文](#memory-岛) · [评测与安全](#eval-岛) · [人机交互](#hci-岛)
 
 <a id="ai-岛"></a>
-### AI · AI 星空岛（26 条）
+### AI · AI 星空岛（27 条）
 
 模型、训练和 AI 的基本问题。别的岛大多从这里出发。
 
+- 12-31 [承保变异曲线：直线路线图已死](https://x.com/jayagup10/status/2138489970675397068) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-mutation-curve-jaya-gupta/) · [源文件](content/pages/2026-12-31-mutation-curve-jaya-gupta/index.html) · [记录](content/entries/2026/12/2026-12-31-mutation-curve-jaya-gupta.json)
 - 12-30 [程序员的体感，能代表所有职业吗？](https://x.com/mattshumer_/status/2021256989876109403) · [一图](content/pages/2026-12-30-matt-shumer-something-big/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-matt-shumer-something-big/) · [源文件](content/pages/2026-12-30-matt-shumer-something-big/index.html) · [记录](content/entries/2026/12/2026-12-30-matt-shumer-something-big.json)
 - 12-30 [教模型拼名字，谁教它停下来？](https://karpathy.github.io/2026/02/12/microgpt/) · [记录](content/entries/2026/12/2026-12-30-karpathy-microgpt.json)
 - 12-30 [LLM 是怎么工作的：从 bigram 查表到现场算一张概率表](https://www.jonathanlhuang.com/llms/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-how-llms-work-jonathan-huang/) · [源文件](content/pages/2026-12-30-how-llms-work-jonathan-huang/index.html) · [记录](content/entries/2026/12/2026-12-30-how-llms-work-jonathan-huang.json)
