@@ -757,6 +757,7 @@
   - 收获：强模型学会只记不记就会丢的东西：宝可梦里 Fable 5 用 9 份文件拿 4 枚徽章，Sonnet 3.7 写了 413 份只拿 1 枚；别给强模型写死该记什么，讲清记忆的用途更有效；硬性规则只对较弱的模型有帮助；做梦能对照原始日志纠正记错的事实、把海量日志编成互相链接的 Wiki，Wiki 加搜索答题率从 54% 到 61%；顶层注入要克制，细节下沉到子文件；多 agent 共写一张表会互相覆盖，改成各写各的页面后关键事实保留率到 100%
 - [Agent Context Engineering](https://x.com/xiangnong111/status/2131323608366764503) — 用 DeepSeek 做实验，把 agent 的上下文管理拆成缓存边界、工具结果清理、锚点压缩加文件记忆、异步压缩和子智能体几块，每一步都有数据。（阅读 · X 帖子 · ssldy (@xiangnong111) · X 长文 · 分享于 2026-12-11） #entry-2026-12-11-agent-context-engineering
   - 收获：提示缓存是严格前缀匹配，改前缀就失效；工具结果要原地替换成 [cleared]，阈值调高、少而大地清，缓存命中率能从 12.9% 回到 97.7%；只做压缩会丢信息（召回 9/16），配上外部文件记忆才回到 16/16，两轮总成本降一半：压缩和记忆要一起用；异步压缩靠水位线和单飞保护，把切换停顿从 14 秒降到几乎为零；三维蓝图：时间靠主窗口，存储靠 /memories，空间靠子智能体隔离嘈杂的只读探索
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-11-agent-context-engineering/
 - [Sleep-time Compute: Beyond Inference Scaling at Test-time](https://arxiv.org/abs/2504.13171) — 在用户提问之前，利用空闲时间预先整理上下文与记忆，减少提问时的推理开销。（阅读 · 论文 · arXiv · 2025 · Letta · 分享于 2026-12-10） [示例] #entry-2026-12-10-sleep-time-compute
   - 收获：同等准确率下，测试时计算量约减少 5 倍；离线整合记忆是主动式智能体的重要基础；与 Letta 的后台记忆智能体思路一致
 - [怎样记住可复用的方法？](https://www.databricks.com/blog/memcurrent-designing-persistent-memory-production-agents) — 上一次分析找到的表、筛选口径和验证方法，通常比查出的数字更值得复用。让系统能回溯和纠正这些方法，才能减少重复探索。（阅读 · 博客 · Databricks · MemCurrent · 分享于 2026-12-10） #entry-2026-12-10-databricks-memcurrent-notes

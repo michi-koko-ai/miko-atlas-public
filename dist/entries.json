@@ -2647,7 +2647,8 @@
     "memory",
     "sub-agents"
    ],
-   "sharedAt": "2026-12-11"
+   "sharedAt": "2026-12-11",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-11-agent-context-engineering/"
   },
   {
    "id": "2026-12-11-bwrap-agent-sandbox",
@@ -10418,6 +10419,13 @@
     "target": "img/one-pager.webp"
    },
    {
+    "id": "poster-2026-12-11-agent-context-engineering",
+    "format": "一图精读",
+    "title": "Agent Context Engineering",
+    "parent": "2026-12-11-agent-context-engineering",
+    "target": "img/one-pager.webp"
+   },
+   {
     "id": "poster-2026-12-10-new-problems-for-engineers",
     "format": "一图精读",
     "title": "The new set of problems for engineers to solve",
@@ -11106,7 +11114,8 @@
     "subjects": [
      "memory"
     ],
-    "label": "X 帖子"
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
    },
    "2026-12-11-bwrap-agent-sandbox": {
     "channel": "reading",

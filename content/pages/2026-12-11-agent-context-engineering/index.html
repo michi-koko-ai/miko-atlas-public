@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 Agent Context Engineering</title>
+<meta name="claude:search" content="一张长图概括 ssldy（@xiangnong111）的 X 长文 Agent Context Engineering：用 DeepSeek 实测 agent 上下文管理，包括提示缓存的前缀边界、工具结果清理与粘性清理、锚点压缩加文件记忆、异步压缩的水位线和单飞守卫、子 agent 空间隔离，以及时间、存储、空间三维蓝图。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>Agent Context Engineering：缓存、清理、压缩、记忆</h1>
+  <p>ssldy（@xiangnong111）· X 长文 · 2026-12-11 · <a href="https://x.com/xiangnong111/status/2131323608366764503">原文</a> · 中文要点</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="6228" alt="一图读懂 Agent Context Engineering。依次是一句话目标和三个难题、窗口组成与历史三分流、工具清理的实测数字、从轻到重的清理管线、压缩加记忆的四层消融和两个死循环、异步压缩单轮八步、代际状态机和实测、子 agent 隔离，以及时间、存储、空间三维蓝图。">
+  <a href="#core" style="left:5.56%;top:10.98%;width:88.89%;height:9.24%"><span>core</span></a>
+  <a href="#window" style="left:5.56%;top:21.38%;width:43.52%;height:9.06%"><span>window</span></a>
+  <a href="#triage" style="left:50.93%;top:21.38%;width:43.52%;height:9.06%"><span>triage</span></a>
+  <a href="#clear" style="left:5.56%;top:31.60%;width:88.89%;height:6.29%"><span>clear</span></a>
+  <a href="#pipe" style="left:5.56%;top:39.05%;width:88.89%;height:7.83%"><span>pipe</span></a>
+  <a href="#ablate" style="left:5.56%;top:48.03%;width:43.52%;height:10.21%"><span>ablate</span></a>
+  <a href="#loops" style="left:50.93%;top:48.03%;width:43.52%;height:10.21%"><span>loops</span></a>
+  <a href="#async" style="left:5.56%;top:59.40%;width:88.89%;height:10.76%"><span>async</span></a>
+  <a href="#delta" style="left:5.56%;top:71.32%;width:43.52%;height:9.06%"><span>delta</span></a>
+  <a href="#asyncnums" style="left:50.93%;top:71.32%;width:43.52%;height:9.06%"><span>asyncnums</span></a>
+  <a href="#sub" style="left:5.56%;top:81.53%;width:88.89%;height:7.83%"><span>sub</span></a>
+  <a href="#dims" style="left:5.56%;top:90.51%;width:88.89%;height:5.14%"><span>dims</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 目标</a><a href="#window">2 缓存</a><a href="#triage">3 三分流</a><a href="#clear">4 清理</a><a href="#pipe">5 管线</a><a href="#ablate">6 记忆</a><a href="#loops">7 死循环</a><a href="#async">8 异步</a><a href="#delta">9 状态机</a><a href="#asyncnums">10 实测</a><a href="#sub">11 子 agent</a><a href="#dims">蓝图</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>窗口就是考场上的教材</h2>
+  <p>作者把模型比作聪明的新生：能不能考好，取决于考场上摆在面前的教材，也就是每次推理时放进窗口的内容。他顺着 Anthropic 的技术报告和 Cookbook 往下读，自己补齐工程细节，再用 DeepSeek 把工具清理、压缩、外部记忆和异步换血的实验全跑了一遍。</p><div class="box"><b>三个难题：</b>删旧输出会打断前缀缓存；摘要压缩会丢掉精确状态；同步压缩会卡住交互（文中引用 Anthropic 的基准为 26.55 秒）。目标是在这三者之间维持高信噪比。</div><p class="mine"><b>Miko 解读：</b>后面每一节都在解其中一个难题：清理解缓存，记忆解丢状态，异步解卡顿，子 agent 从源头少进噪音。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="window">
+  <h2><span class="n">2</span>窗口组成与缓存边界</h2>
+  <ul><li><b>静态前缀：</b>System Prompt、Tools、Skills。</li><li><b>尾部追加：</b>User、[LLM + Tool Call → Tool Output] × N、最终输出。</li><li><b>Prompt Caching 是严格前缀匹配：</b>尾部追加能命中缓存；前缀里改一个 token，右侧缓存全部失效。</li><li><b>Context Rot：</b>窗口是有限的注意力预算，噪音越多输出越差，不会等到上限才变差。</li></ul><div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 720 132" width="100%" role="img" aria-label="上下文窗口的组成：左边是静态前缀，右边只做尾部追加" style="display:block;max-width:720px;margin:14px auto 4px;font-family:inherit"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d3d3a"/></marker><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><rect x="10.0" y="14.0" width="116.0" height="78.0" rx="10" fill="#e3dacc" stroke="#d9d5c8"/><text x="68.0" y="40.7" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">System</text><text x="68.0" y="59.5" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">Prompt</text><text x="68.0" y="78.2" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">静态前缀</text><line x1="129.0" y1="53.0" x2="153.0" y2="53.0" stroke="#3d3d3a" stroke-width="1.8" marker-end="url(#ah)"/><rect x="156.0" y="14.0" width="116.0" height="78.0" rx="10" fill="#e3dacc" stroke="#d9d5c8"/><text x="214.0" y="40.7" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">Tools ·</text><text x="214.0" y="59.5" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">Skills</text><text x="214.0" y="78.2" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">静态前缀</text><line x1="275.0" y1="53.0" x2="299.0" y2="53.0" stroke="#3d3d3a" stroke-width="1.8" marker-end="url(#ah)"/><rect x="302.0" y="14.0" width="116.0" height="78.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="360.0" y="50.1" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">User</text><text x="360.0" y="68.8" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">尾部追加</text><line x1="421.0" y1="53.0" x2="445.0" y2="53.0" stroke="#3d3d3a" stroke-width="1.8" marker-end="url(#ah)"/><rect x="448.0" y="14.0" width="116.0" height="78.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="506.0" y="40.7" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">调用 → 结果</text><text x="506.0" y="59.5" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">×N</text><text x="506.0" y="78.2" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">尾部追加</text><line x1="567.0" y1="53.0" x2="591.0" y2="53.0" stroke="#3d3d3a" stroke-width="1.8" marker-end="url(#ah)"/><rect x="594.0" y="14.0" width="116.0" height="78.0" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="652.0" y="50.1" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">新一轮</text><text x="652.0" y="68.8" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">只追加，命中缓存</text><text x="360.0" y="124.0" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">缓存是严格前缀匹配：前缀里改一个 token（比如精确到秒的时间戳），右边的缓存全部失效</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="triage">
+  <h2><span class="n">3</span>历史三分流</h2>
+  <p>作者把历史信息分成三类，各走各的路：</p><div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 720 108" width="100%" role="img" aria-label="历史信息三分流：压缩、外部记忆、丢弃" style="display:block;max-width:720px;margin:14px auto 4px;font-family:inherit"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d3d3a"/></marker><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><rect x="10.0" y="14.0" width="152.5" height="78.0" rx="10" fill="#141413" stroke="#d9d5c8"/><text x="86.2" y="50.1" font-size="15" fill="#fff" font-weight="bold" text-anchor="middle">历史信息</text><text x="86.2" y="68.8" font-size="12" fill="#d9d5c8" font-weight="normal" text-anchor="middle">每轮都在变长</text><line x1="165.5" y1="53.0" x2="189.5" y2="53.0" stroke="#3d3d3a" stroke-width="1.8" marker-end="url(#ah)"/><rect x="192.5" y="14.0" width="152.5" height="78.0" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="268.8" y="42.3" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">Compact</text><text x="268.8" y="61.0" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">主线和近期推理，留在窗</text><text x="268.8" y="76.6" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">口</text><line x1="348.0" y1="53.0" x2="372.0" y2="53.0" stroke="#3d3d3a" stroke-width="1.8" marker-end="url(#ah)"/><rect x="375.0" y="14.0" width="152.5" height="78.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="451.2" y="42.3" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">Memory</text><text x="451.2" y="61.0" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">路径、行号、参数，写进</text><text x="451.2" y="76.6" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">磁盘</text><line x1="530.5" y1="53.0" x2="554.5" y2="53.0" stroke="#3d3d3a" stroke-width="1.8" marker-end="url(#ah)"/><rect x="557.5" y="14.0" width="152.5" height="78.0" rx="10" fill="#ffffff" stroke="#d9d5c8"/><text x="633.8" y="42.3" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">Trash</text><text x="633.8" y="61.0" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">过期日志、废弃试错，扔</text><text x="633.8" y="76.6" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">掉</text></svg></div><p>这个分法贯穿全文：Compact 对应锚点压缩，Memory 对应文件型记忆工具，Trash 对应工具结果清理。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="clear">
+  <h2><span class="n">4</span>工具清理与缓存博弈</h2>
+  <ul><li><b>非破坏性视图投影：</b>本地保留完整记录，发请求前把过期的 tool_result 正文原位换成 <code>[cleared]</code>，保留 tool_use 参数，避免协议配对报错和重复调用。</li><li><b>两条边界：</b>memory 等核心工具进白名单永不清理；最新一轮并行返回的结果必须完整保留。</li><li><b>碎清更贵：</b>每改一次历史，右侧缓存就从 0.1× 的读取价打回 1.25× 重写。所以用触发水位加足够高的清理阈值，攒够了一次性大清。</li></ul><div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 720 106" width="100%" role="img" aria-label="工具结果清理：阈值调高、少而大地清，更省" style="display:block;max-width:720px;margin:14px auto 4px;font-family:inherit"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d3d3a"/></marker><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><text x="120.0" y="30.8" font-size="13" fill="#3d3d3a" font-weight="normal" text-anchor="end">threshold 200</text><rect x="130" y="14" width="330.1" height="24" rx="5" fill="#e3dacc"/><text x="468.1" y="30.8" font-size="13" fill="#141413" font-weight="bold" text-anchor="start">账单 26,408 · 断链 3 次</text><text x="120.0" y="64.8" font-size="13" fill="#3d3d3a" font-weight="normal" text-anchor="end">threshold 2,500</text><rect x="130" y="48" width="240.3" height="24" rx="5" fill="#d97757"/><text x="378.3" y="64.8" font-size="13" fill="#141413" font-weight="bold" text-anchor="start">账单 19,224 · 断链 1 次（-27.2%）</text><text x="360.0" y="100.0" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">作者受控 A/B，等效账单（相对单位）</text></svg><svg viewBox="0 0 720 120" width="100%" role="img" aria-label="批量清理后缓存命中率的变化（DeepSeek 实测，作者自报）" style="display:block;max-width:720px;margin:14px auto 4px;font-family:inherit"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d3d3a"/></marker><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><line x1="97.5" y1="40" x2="622.5" y2="40" stroke="#d9d5c8" stroke-width="3"/><circle cx="97.5" cy="40" r="9" fill="#e3dacc"/><text x="97.5" y="24.0" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">清理前</text><text x="97.5" y="70.0" font-size="13" fill="#141413" font-weight="normal" text-anchor="middle">缓存命中正常</text><circle cx="272.5" cy="40" r="9" fill="#c4553a"/><text x="272.5" y="24.0" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">批量清理这一轮</text><text x="272.5" y="70.0" font-size="13" fill="#141413" font-weight="normal" text-anchor="middle">命中 12.9%（重算一次）</text><circle cx="447.5" cy="40" r="9" fill="#d97757"/><text x="447.5" y="24.0" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">下一轮</text><text x="447.5" y="70.0" font-size="13" fill="#141413" font-weight="normal" text-anchor="middle">命中弹回 97.7%</text><circle cx="622.5" cy="40" r="9" fill="#4f9d6e"/><text x="622.5" y="24.0" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">整体</text><text x="622.5" y="70.0" font-size="13" fill="#141413" font-weight="normal" text-anchor="middle">峰值上下文 -19.3% ·</text><text x="622.5" y="87.0" font-size="13" fill="#141413" font-weight="normal" text-anchor="middle">16/16 召回</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="pipe">
+  <h2><span class="n">5</span>从轻到重的清理管线</h2>
+  <p>顺序是 <code>clear_thinking → clear_tool_uses → compact</code>：能靠清理解决的，不动摘要。</p><div class="box"><b>粘性清理（Sticky Clearing）：</b>记住已清理的工具 ID，每轮无条件重放成 <code>[cleared]</code>。否则旧文本会「死而复生」，前缀来回变，缓存抖动。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="ablate">
+  <h2><span class="n">6</span>压缩要配外部记忆</h2>
+  <p><b>锚点压缩：</b>撞线时把历史浓缩成结构化摘要块追加到末尾，之后从最后一个 compaction 块开始送模型。</p><p>但摘要是有损的，而且随会话销毁。作者的解法是把 Summary（像内存）和 Memory（像磁盘）拆开：给 agent 一个文件型 memory 工具（view / create / str_replace / insert / delete / rename），由 agent 在正常轮次里主动写盘，System Prompt 里写工作纪律，运行时在压缩前再提醒一次（Pre-Compaction Flush）。路径要先规范化再校验，防止 <code>../</code> 穿越。</p><div class="mine"><b>Miko 图解：</b>只压缩能省 token，但召回掉了一半；加上记忆，省得更多、也不丢。<svg viewBox="0 0 720 174" width="100%" role="img" aria-label="四层消融：两轮会话总 token 和召回" style="display:block;max-width:720px;margin:14px auto 4px;font-family:inherit"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d3d3a"/></marker><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><text x="120.0" y="30.8" font-size="13" fill="#3d3d3a" font-weight="normal" text-anchor="end">L0</text><rect x="130" y="14" width="348.3" height="24" rx="5" fill="#e3dacc"/><text x="486.3" y="30.8" font-size="13" fill="#141413" font-weight="bold" text-anchor="start">~264.7K · 召回 16/16</text><text x="120.0" y="64.8" font-size="13" fill="#3d3d3a" font-weight="normal" text-anchor="end">L1</text><rect x="130" y="48" width="309.6" height="24" rx="5" fill="#e3dacc"/><text x="447.6" y="64.8" font-size="13" fill="#141413" font-weight="bold" text-anchor="start">~235.3K · 16/16</text><text x="120.0" y="98.8" font-size="13" fill="#3d3d3a" font-weight="normal" text-anchor="end">L2 纯压缩</text><rect x="130" y="82" width="254.2" height="24" rx="5" fill="#c4553a"/><text x="392.2" y="98.8" font-size="13" fill="#141413" font-weight="bold" text-anchor="start">193.2K · 召回 9/16</text><text x="120.0" y="132.8" font-size="13" fill="#3d3d3a" font-weight="normal" text-anchor="end">L3 压缩 + 记忆</text><rect x="130" y="116" width="172.2" height="24" rx="5" fill="#d97757"/><text x="310.2" y="132.8" font-size="13" fill="#141413" font-weight="bold" text-anchor="start">130.9K（-50.5%）· 16/16</text><text x="360.0" y="168.0" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">deepseek-chat，8 篇论文、16 项精确指标，作者自报</text></svg></div><p>L3 的第二轮会话只用 3 轮、13.4K 就答完，因为精确状态已在文件里。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="loops">
+  <h2><span class="n">7</span>两个死循环</h2>
+  <ul><li><b>丢块：</b>客户端如果丢掉 compaction 块，每轮都会重新压缩，必须原样回传。</li><li><b>水位太低：</b>触发水位小于单批工作集（9K 对 15.8K）时，刚压完又撞线，作者测到 12 轮失忆循环；水位抬到 24K 后 5 轮收敛。</li></ul><p class="mine"><b>Miko 解读：</b>第二个坑的通用规则：压缩触发点要高于一步工作需要的上下文，否则压缩本身就成了主要工作。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="async">
+  <h2><span class="n">8</span>异步 Compact：单轮八步</h2>
+  <p>思路：后台提前算好摘要，撞线时直接换上（作者叫「换血」），用户不用等。</p><div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 720 142" width="100%" role="img" aria-label="异步 Compact 的三道水位线（作者示例值）" style="display:block;max-width:720px;margin:14px auto 4px;font-family:inherit"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d3d3a"/></marker><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><line x1="97.5" y1="40" x2="622.5" y2="40" stroke="#d9d5c8" stroke-width="3"/><circle cx="97.5" cy="40" r="9" fill="#e3dacc"/><text x="97.5" y="24.0" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">7.5K</text><text x="97.5" y="70.0" font-size="13" fill="#141413" font-weight="normal" text-anchor="middle">首次预热：后台先算摘要</text><circle cx="272.5" cy="40" r="9" fill="#e3dacc"/><text x="272.5" y="24.0" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">+2K</text><text x="272.5" y="70.0" font-size="13" fill="#141413" font-weight="normal" text-anchor="middle">滚动刷新</text><circle cx="447.5" cy="40" r="9" fill="#e3dacc"/><text x="447.5" y="24.0" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">+2K</text><text x="447.5" y="70.0" font-size="13" fill="#141413" font-weight="normal" text-anchor="middle">再刷新</text><circle cx="622.5" cy="40" r="9" fill="#d97757"/><text x="622.5" y="24.0" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">12K</text><text x="622.5" y="70.0" font-size="13" fill="#141413" font-weight="normal" text-anchor="middle">硬上限：瞬时换血</text><text x="360.0" y="136.0" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">同一时刻只跑一个后台任务（单飞守卫），槽位被占就跳过</text></svg></div><ul><li><b>蹭主对话缓存：</b>System Prompt 不变、消息序列化一致，摘要指令作为新的尾部 user 消息追加，前缀按 0.1× 读取。这是作者最喜欢的设计。</li><li><b>三种请求：</b>首次完整压缩；前缀还短时带全前缀滚动更新；过了拐点只发新增消息。每次都输出完整的 6 栏摘要：用户意图、已完成、报错与纠偏、当前进展、待办、精确锚点。</li><li><b>细节：</b>水位要算上缓存读写和未命中输入、扣掉思考 token；切片不劈开工具调用对；摘要先写临时文件再原子替换。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="delta">
+  <h2><span class="n">9</span>摘要回来时的代际状态机</h2>
+  <p>后台摘要生成期间，主对话可能已经又换过血。所以摘要回来时要比对版本号：</p><div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 720 108" width="100%" role="img" aria-label="后台摘要回来时的三分支状态机" style="display:block;max-width:720px;margin:14px auto 4px;font-family:inherit"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d3d3a"/></marker><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><rect x="10.0" y="14.0" width="152.5" height="78.0" rx="10" fill="#141413" stroke="#d9d5c8"/><text x="86.2" y="50.1" font-size="15" fill="#fff" font-weight="bold" text-anchor="middle">后台摘要回来</text><text x="86.2" y="68.8" font-size="12" fill="#d9d5c8" font-weight="normal" text-anchor="middle">比对代际版本号</text><line x1="165.5" y1="53.0" x2="189.5" y2="53.0" stroke="#3d3d3a" stroke-width="1.8" marker-end="url(#ah)"/><rect x="192.5" y="14.0" width="152.5" height="78.0" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="268.8" y="50.1" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">Δ = 0</text><text x="268.8" y="68.8" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">直接覆写</text><line x1="348.0" y1="53.0" x2="372.0" y2="53.0" stroke="#3d3d3a" stroke-width="1.8" marker-end="url(#ah)"/><rect x="375.0" y="14.0" width="152.5" height="78.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="451.2" y="50.1" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">Δ = 1</text><text x="451.2" y="68.8" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">变基：采纳并平移位置</text><line x1="530.5" y1="53.0" x2="554.5" y2="53.0" stroke="#3d3d3a" stroke-width="1.8" marker-end="url(#ah)"/><rect x="557.5" y="14.0" width="152.5" height="78.0" rx="10" fill="#ffffff" stroke="#d9d5c8"/><text x="633.8" y="50.1" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">Δ ≥ 2</text><text x="633.8" y="68.8" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">整份丢弃</text></svg></div><p>撞线时如果还没有摘要：先限时等后台任务，超时就同步生成；同步降级时版本号连推两次，让在途的旧摘要落进「丢弃」分支。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="asyncnums">
+  <h2><span class="n">10</span>异步方案实测</h2>
+  <p>作者用 deepseek-chat、60K 上限、16 轮测试：</p><ul><li>换血卡顿从 14.00 秒降到 0.05 毫秒，窗口从 60.2K 压到 6.5K。</li><li>后台首次预热的缓存命中 99.2%；自动选路的 5 组探针都选中了更省的路线。</li><li>召回 11/12，同步方案是 12/12。代价是约 1.97 倍的后台输入和轻微的字面漂移。</li></ul><p class="mine"><b>Miko 解读：</b>异步用一点召回和后台成本换掉了用户能感到的停顿；对交互型 agent 通常划算，对必须逐字保真的任务要再掂量。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="sub">
+  <h2><span class="n">11</span>空间隔离：子 agent</h2>
+  <ul><li>高噪音的广度探索（全仓搜索、日志归因、长文档核对）交给子 agent 在独立窗口完成，只回传 1–2K 的精炼报告，可以并行。</li><li>代价：跨 agent 交接是有损压缩；子 agent 有冷启动成本。</li><li>划分：广度大、噪音高、边界清晰的只读探索给子 agent；强耦合的连续编辑留在主窗口。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="dims">
+  <h2>三维蓝图</h2>
+  <div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 680 212" width="100%" role="img" aria-label="作者的三维蓝图：时间、存储、空间" style="display:block;max-width:680px;margin:14px auto 4px;font-family:inherit"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d3d3a"/></marker><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><rect x="10.0" y="14.0" width="530.0" height="56.0" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="275.0" y="39.1" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">时间：主窗口</text><text x="275.0" y="57.8" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">Prompt Caching · Tool Clearing · 锚点压缩 · 异步换血</text><rect x="10.0" y="78.0" width="530.0" height="56.0" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="275.0" y="103.1" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">存储：/memories</text><text x="275.0" y="121.8" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">精确状态写进文件，跨会话还在</text><rect x="10.0" y="142.0" width="530.0" height="56.0" rx="10" fill="#e3dacc" stroke="#d9d5c8"/><text x="275.0" y="167.1" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">空间：子 agent</text><text x="275.0" y="185.8" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">嘈杂的只读探索放进独立窗口，只带回 1–2K 报告</text><line x1="556" y1="16" x2="556" y2="202" stroke="#d97757" stroke-width="2"/><text x="566.0" y="96.0" font-size="13" fill="#d97757" font-weight="bold" text-anchor="start">三维一起落地</text></svg></div><p>作者说下一篇会写长期记忆系统。</p><p class="mine"><b>Miko 解读（给建 agent 的人）：</b>先守住缓存前缀（不在前缀里放时间戳等易变内容），再按「清理 → 压缩 → 记忆」从轻到重加机制；每加一层都用召回和总 token 两个数一起量，单看一个会误判。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://x.com/xiangnong111/status/2131323608366764503">ssldy《Agent Context Engineering》</a>，X 长文，2026-12-11。长图和文中示意图为 Miko 精读重绘，不是原文配图；数字均为作者自己的实测结果。</p>
+</footer>
+</div>
+</body>
+</html>
