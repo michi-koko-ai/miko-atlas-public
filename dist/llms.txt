@@ -582,6 +582,7 @@
   - 收获：团队扩展系数 λ：团队变成 k 倍大，速度变成 k^λ 倍；内部 14 个测试里 λ 在 0.38 到 0.91 之间，越好拆分越高；每个任务都有加人也快不了的准备期，所以大团队在任务后段优势更大、额外算力更少；共享硬件到上限时加 Agent 几乎没用：一台显微镜时从 8 个加到 32 个只多约 20% 观察；消息量和代码量会高估生产力，Agent 团队也可能陷入层层审批的自我内耗
 - [Collaboration beats routing](https://www.perplexity.ai/hub/blog/collaboration-beats-routing) — Perplexity 比较了整任务路由和 lead + partner 协作：强模型当 lead、边做边把简单子任务连同书面 brief 交给便宜模型，在他们的 agent 基准上分数比托管路由器高约 12 分，成本不到一半。数字都来自他们的内部运行。（阅读 · 博客 · Perplexity Research Blog · 2026 · 分享于 2026-12-15） #entry-2026-12-15-collaboration-beats-routing
   - 收获：单次 look-ahead oracle 奖励运气，会高估路由收益；用 cross-fit 在全新运行上评分后，增益大幅缩水；强模型必须当 lead：角色反过来，分数明显下降；交接格式看接收方价格：贵模型接收时只传 note，便宜模型接收时给完整上下文反而划算；委派等待期间续热 lead 的 prompt cache，总成本降约三分之一，但要看提供方是否支持
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-15-collaboration-beats-routing/
 - [从提示词到团队治理，Anthropic 怎样搭建 Agent？](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-15-anthropic-engineering-timeline/) — 沿 70 份第一方资料追踪提示词、工具、会话交接与多智能体治理。每个阶段都附一项可以动手验证的练习。（写作 · 笔记 · Miko Research · 专题研究 · 分享于 2026-12-15） #entry-2026-12-15-anthropic-engineering-timeline
   - 收获：先记录工具的实际返回，再判断任务是否成功。；跨会话交班需要留下进度、证据和下一步。
   - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-15-anthropic-engineering-timeline/

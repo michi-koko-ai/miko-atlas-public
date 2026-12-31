@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 协作胜过路由</title>
+<meta name="claude:search" content="一张长图概括 Perplexity Research 的文章 Collaboration beats routing：整任务路由和 lead + partner 协作的对比、单次 look-ahead oracle 为什么高估路由收益、cross-fit 评估、协作机制、award-jury 案例、委派强度、交接格式按接收方价格、续热 prompt cache，以及给做多模型 agent 的人的用法。点图上每块跳到下方细节。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>协作胜过路由：强模型当 lead，便宜模型当 partner</h1>
+  <p>Kunal Goyal 等 4 位作者 · Perplexity Research · 2026-12-14 · <a href="https://www.perplexity.ai/hub/blog/collaboration-beats-routing">原文</a> · 中文要点</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="6066" alt="一图读懂：协作胜过路由。依次是一句话结论和三条 harness 经验、主实验数字、整任务路由的两个局限、oracle 高估路由收益、lead 与 partner 的协作机制、award-jury 案例、委派强度和交接格式、续热缓存，以及怎么用。">
+  <a href="#core" style="left:5.56%;top:11.28%;width:88.89%;height:9.49%"><span>core</span></a>
+  <a href="#nums" style="left:5.56%;top:21.95%;width:88.89%;height:9.63%"><span>nums</span></a>
+  <a href="#problem" style="left:5.56%;top:32.77%;width:43.52%;height:9.30%"><span>problem</span></a>
+  <a href="#oracle" style="left:50.93%;top:32.77%;width:43.52%;height:9.30%"><span>oracle</span></a>
+  <a href="#mech" style="left:5.56%;top:43.25%;width:88.89%;height:14.67%"><span>mech</span></a>
+  <a href="#case" style="left:5.56%;top:59.11%;width:88.89%;height:8.79%"><span>case</span></a>
+  <a href="#push" style="left:5.56%;top:69.09%;width:43.52%;height:9.30%"><span>push</span></a>
+  <a href="#handoff" style="left:50.93%;top:69.09%;width:43.52%;height:9.30%"><span>handoff</span></a>
+  <a href="#cache" style="left:5.56%;top:79.58%;width:88.89%;height:8.49%"><span>cache</span></a>
+  <a href="#use" style="left:5.56%;top:89.26%;width:88.89%;height:6.26%"><span>use</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#nums">2 数字</a><a href="#problem">3 路由的局限</a><a href="#oracle">4 oracle</a><a href="#mech">5 机制</a><a href="#case">6 案例</a><a href="#push">7 委派强度</a><a href="#handoff">8 交接格式</a><a href="#cache">9 缓存</a><a href="#use">怎么用</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>一句话：别在两个模型之间二选一，让它们分工</h2>
+  <p>Perplexity 的研究团队比较了两种用多个模型的办法。<b>整任务路由</b>：每个任务开工前交给一个模型从头做到尾。<b>协作</b>：强模型当 lead 跑整个任务，执行中把简单子任务连同一份书面 brief 交给便宜的 partner 模型。</p><p>作者的结论是：在他们的 agent 基准上，协作比限定同两个模型的托管路由器分数更高、成本更低。他们归纳了三条 harness 经验：强模型当 lead；交接格式按接收方的价格来定；委派期间保持 lead 的 prompt cache 热着。</p><svg viewBox="0 0 660 250" role="img" aria-label="Miko 示意：整任务路由在开工前选一个模型，协作在执行中把简单子任务交出去" style="width:100%;height:auto;display:block;margin:10px 0">
+<g font-size="14">
+<text x="20" y="24" fill="var(--ink)" font-weight="700">整任务路由：开工前二选一</text>
+<rect x="20" y="36" width="90" height="40" rx="8" fill="var(--pale)" stroke="var(--line)"/>
+<text x="65" y="61" text-anchor="middle" fill="var(--ink)">路由器</text>
+<path d="M112 56 H150" stroke="var(--mut)" stroke-width="2" fill="none"/>
+<rect x="152" y="36" width="488" height="40" rx="8" fill="var(--clay)" opacity="0.85"/>
+<text x="396" y="61" text-anchor="middle" fill="#fff">整个任务都由贵模型做（只要有一部分难）</text>
+<text x="20" y="120" fill="var(--ink)" font-weight="700">协作：边做边决定交出去什么</text>
+<rect x="20" y="132" width="90" height="40" rx="8" fill="var(--ink)"/>
+<text x="65" y="157" text-anchor="middle" fill="#fff">Lead</text>
+<path d="M112 152 H150" stroke="var(--mut)" stroke-width="2" fill="none"/>
+<rect x="152" y="132" width="90" height="40" rx="8" fill="var(--clay)" opacity="0.85"/>
+<rect x="246" y="132" width="150" height="40" rx="8" fill="var(--pale)" stroke="var(--line)"/>
+<rect x="400" y="132" width="70" height="40" rx="8" fill="var(--clay)" opacity="0.85"/>
+<rect x="474" y="132" width="120" height="40" rx="8" fill="var(--pale)" stroke="var(--line)"/>
+<rect x="598" y="132" width="42" height="40" rx="8" fill="var(--clay)" opacity="0.85"/>
+<text x="197" y="157" text-anchor="middle" fill="#fff">规划</text>
+<text x="321" y="157" text-anchor="middle" fill="var(--ink)">检索（partner）</text>
+<text x="435" y="157" text-anchor="middle" fill="#fff">核查</text>
+<text x="534" y="157" text-anchor="middle" fill="var(--ink)">跑测试</text>
+<text x="619" y="157" text-anchor="middle" fill="#fff">交</text>
+<rect x="152" y="196" width="16" height="16" rx="3" fill="var(--clay)" opacity="0.85"/>
+<text x="176" y="209" fill="var(--mut)" font-size="13">贵模型（lead）的轮次</text>
+<rect x="340" y="196" width="16" height="16" rx="3" fill="var(--pale)" stroke="var(--line)"/>
+<text x="364" y="209" fill="var(--mut)" font-size="13">便宜模型（partner）的轮次</text>
+<text x="330" y="240" text-anchor="middle" fill="var(--mut)" font-size="12">Miko 示意：路由的粒度是"整个任务"，协作的粒度是"子任务 + 一份 brief"</text>
+</g></svg><p class="mine"><b>Miko 解读：</b>路由和协作的差别在决策时机。路由要在看到任务全貌之前就下注；协作让正在干活、最了解进度的那个模型边做边决定哪块交出去。难任务里常有容易的部分，路由却得为整个任务付贵模型的价。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="nums">
+  <h2><span class="n">2</span>主实验：同分，一半的钱</h2>
+  <p>主实验用 Gemini 4 Neon 当 lead，DeepSeek-V4.1-Flash 当 partner，在 158 个任务上测：WANDR v1.1 内部 40 题子集、TerminalBench 4.1 的 55 题、TerminalBench Science 0.1 的 63 题，三个基准等权。</p><div class="scroll"><table class="stack"><tr><th>配置</th><th>得分</th><th>每任务成本</th></tr><tr><td>协作：Gemini 4 Neon + DeepSeek</td><td>53.1%</td><td>$3.32</td></tr><tr><td>只用 DeepSeek-V4.1-Flash</td><td>19.3%</td><td>$0.77</td></tr><tr><td>只用 Gemini 4 Neon</td><td>53.0%</td><td>$6.32</td></tr><tr><td>OpenRouter Auto Router（同两个模型）</td><td>41.4%</td><td>$7.06</td></tr><tr><td>TypeSafe Jev Router（同两个模型）</td><td>40.9%</td><td>$6.94</td></tr></table></div><p>按作者的数字：协作比 Auto Router 高 11.7 分、成本 47%；比 Jev Router 高 12.2 分、成本 48%；和 Gemini 单跑持平、成本 52%。换成 Claude Opus 5.5 当 lead，也以相近幅度赢两个路由器。</p><p class="mine"><b>要打折听：</b>所有分数和成本都来自 Perplexity 内部运行，WANDR 用的是内部子集，无法独立复现。核对时发现 TerminalBench Science 0.1 官方写 70 题，原文用 63 题而没说明是子集。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="problem">
+  <h2><span class="n">3</span>整任务路由为什么不够好</h2>
+  <p>没有哪个模型处处最强，所以人们想用路由器按任务挑模型。作者指出两个局限：</p><ul><li><b>收益难测、难兑现：</b>学习型路由器常常赢不了最强单模型，或对没见过的任务泛化差；长 agent 轨迹要干多少活，光看 prompt 很难预测。</li><li><b>粒度太粗：</b>按轮切换的路由器看不到子任务边界，切换时传过去的是整段对话，不是一份范围明确的 brief。</li></ul><p>作者的替代方案是异构多 agent 协作，最简形态就是 lead 在执行中把子任务委派给 partner。</p><p class="mine"><b>核对备注：</b>原文用一篇 SWE-Router 论文佐证"赢不了最强单模型"，但那篇的路由器曲线有时还略高于全用强模型，它更支持"泛化弱"那一半。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="oracle">
+  <h2><span class="n">4</span>先把路由的上限测准：oracle 会奖励运气</h2>
+  <p>评估路由常用 <b>look-ahead oracle</b>：每个任务挑"在被评分的那次运行里"得分最高的模型。作者说这本质上在奖励运气，并用抛硬币举例：两个各 50% 的独立模型，oracle 会显示 75%，真实只有 50%。</p><svg viewBox="0 0 660 230" role="img" aria-label="Miko 示意：两枚各 50% 的硬币，事后挑赢的那枚看起来有 75%，换新一轮仍是 50%" style="width:100%;height:auto;display:block;margin:10px 0">
+<g font-size="14">
+<text x="20" y="24" fill="var(--ink)" font-weight="700">单次 look-ahead：在被评分的那一轮里挑赢家</text>
+<g font-size="13">
+<text x="20" y="56" fill="var(--mut)">模型 A</text><text x="20" y="86" fill="var(--mut)">模型 B</text><text x="20" y="116" fill="var(--ink)" font-weight="700">事后挑</text>
+</g>
+<g>
+<rect x="90" y="42" width="60" height="22" rx="5" fill="var(--ink)"/><rect x="160" y="42" width="60" height="22" rx="5" fill="var(--ink)"/><rect x="230" y="42" width="60" height="22" rx="5" fill="var(--pale)" stroke="var(--line)"/><rect x="300" y="42" width="60" height="22" rx="5" fill="var(--pale)" stroke="var(--line)"/>
+<rect x="90" y="72" width="60" height="22" rx="5" fill="var(--ink)"/><rect x="160" y="72" width="60" height="22" rx="5" fill="var(--pale)" stroke="var(--line)"/><rect x="230" y="72" width="60" height="22" rx="5" fill="var(--ink)"/><rect x="300" y="72" width="60" height="22" rx="5" fill="var(--pale)" stroke="var(--line)"/>
+<rect x="90" y="102" width="60" height="22" rx="5" fill="var(--clay)"/><rect x="160" y="102" width="60" height="22" rx="5" fill="var(--clay)"/><rect x="230" y="102" width="60" height="22" rx="5" fill="var(--clay)"/><rect x="300" y="102" width="60" height="22" rx="5" fill="var(--pale)" stroke="var(--line)"/>
+</g>
+<text x="380" y="58" fill="var(--mut)" font-size="13">各 50%</text>
+<text x="380" y="88" fill="var(--mut)" font-size="13">各 50%</text>
+<text x="380" y="118" fill="var(--clay)" font-size="13" font-weight="700">看起来 75%（奖励运气）</text>
+<rect x="20" y="148" width="620" height="44" rx="10" fill="var(--soft)" stroke="var(--clay)"/>
+<text x="36" y="176" fill="var(--ink)">换一轮全新运行再评分（cross-fit）→ 还是 50%</text>
+<text x="330" y="218" text-anchor="middle" fill="var(--mut)" font-size="12">Miko 示意，按原文的抛硬币例子重画：深色 = 这一轮做对，橙色 = 挑中的结果做对</text>
+</g></svg><p>更严格的做法是多次 look-ahead 和 <b>cross-fit</b>（用之前几次运行选模型，在一次全新运行上评分）。设置：8 个模型、398 个任务、每个组合独立跑 8 次。</p><ul><li>单次 look-ahead 78.2%，换到全新运行评分掉到 57.9%，比 Gemini 4 Neon 单模型的 60.5% 还低。</li><li>cross-fit 第 2 次运行带来 +5.5 分，到第 7 次只再加 0.4 分。</li><li>相对最强单模型：1 次 look-ahead +17.7；7 次 cross-fit +8.6 ± 1.5；8 次 look-ahead +12.9。</li><li>不同模型稳定地在不同任务上赢，路由空间才大；WANDR 上一个模型在多数任务领先，路由增益就很小。</li></ul><p>作者还画了一条"不做选择"的前沿（单模型、多跑几次、随机混合）作对照：两个托管路由器都在这条线之下。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mech">
+  <h2><span class="n">5</span>协作机制：lead 负责，partner 干活</h2>
+  <ul><li>lead 跑整个任务，对最终输出负责。</li><li>通过书面 brief 委派子任务，而不是把整段对话转过去。</li><li>两者共享工作目录；partner 跑自己的工具循环、写中间文件，最后交一份报告给 lead 核查。</li></ul><p>研究类任务（WANDR）上，Gemini 每个任务都委派，平均约 7 次交接；终端类任务它委派不到 1/5。Opus 当 lead 时，WANDR 上 90% 的任务会委派，终端任务只有 2%。</p><p class="mine"><b>Miko 解读：</b>强 lead 自己就会判断"值不值得交出去"：可拆分的调研大量委派，紧耦合的终端操作基本自己做。这比路由器按 prompt 猜工作量更贴近实际。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="case">
+  <h2><span class="n">6</span>案例：一个评委名单调研任务</h2>
+  <p>原文的案例来自 WANDR，任务是整理多个奖项的评委信息并注明来源。</p><ol><li>Gemini 先写一个 <code>validate.py</code>，检查格式和来源。</li><li>把前 5 个奖项（每个 6 次评审）的调研交给 DeepSeek，并让它跑校验器。</li><li>DeepSeek 检索、写出 62 行、替换了一个不一致的评委名，校验全部通过。第一次交接 partner 用 32 轮（$0.15），lead 只用 4 轮（$0.19）。</li><li>Gemini 核对后再派下一批。</li></ol><p>整个任务 6 次交接：DeepSeek 418 轮，Gemini 只 16 轮。40 个 WANDR 任务里，Gemini 当 lead 平均 23 轮，单干要 76 轮。</p><p class="mine"><b>Miko 解读：</b>先写校验器再委派是关键一步：lead 把"怎么算对"变成一段可执行的检查，partner 自己就能判断有没有做完，lead 的核查也变便宜。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="push">
+  <h2><span class="n">7</span>委派得越多越好吗：不一定</h2>
+  <p>作者试了 system prompt 的两个版本。默认版：建议委派大范围搜索或长测试循环，2 到 3 轮能做完的自己做。加强版：大部分工作都委派，只有 partner 证明做不完时才接手。</p><div class="scroll"><table class="stack"><tr><th>基准 / lead</th><th>指令</th><th>有交接</th><th>通过率</th><th>成本</th></tr><tr><td>TB 4.1 / Gemini</td><td>默认 → 加强</td><td>10 → 55 / 55</td><td>54.5% → 54.5%</td><td>$1.57 → $1.08</td></tr><tr><td>TB 4.1 / Opus</td><td>默认 → 加强</td><td>1 → 21 / 55</td><td>47.3% → 43.6%</td><td>$2.95 → $2.56</td></tr><tr><td>TB Science / Gemini</td><td>默认 → 加强</td><td>6 → 63 / 63</td><td>63.5% → 38.1%</td><td>$4.00 → $2.26</td></tr><tr><td>TB Science / Opus</td><td>默认 → 加强</td><td>1 → 38 / 63</td><td>41.3% → 39.7%</td><td>$5.99 → $4.82</td></tr></table></div><p>加强版四种设置都降了成本，但 Gemini 在 TB Science 上翻车：DeepSeek 平均每任务 300 轮（Gemini 18 轮），14 次撞到时间或步数上限，23 个任务由过变不过。作者提醒每行只跑一次，是近似值。</p><p>强模型当 lead 也很关键：角色反过来让 DeepSeek 当 lead，分数掉到 33.5%。弱 lead 仍得自己意识到卡住了、并会检查答案。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="handoff">
+  <h2><span class="n">8</span>交接格式：看接收方的价格</h2>
+  <p>原文说 Opus 5.5 的未缓存输入单价约是 DeepSeek-V4.1-Flash 的 31 倍，所以同一份交接，谁来读决定了该传多少。</p><svg viewBox="0 0 660 250" role="img" aria-label="Miko 示意：接收方贵就只传 note，接收方便宜就给完整上下文" style="width:100%;height:auto;display:block;margin:10px 0">
+<g font-size="14">
+<text x="330" y="22" text-anchor="middle" fill="var(--ink)" font-weight="700">交接时传什么，看"谁来读"</text>
+<rect x="20" y="40" width="300" height="150" rx="12" fill="var(--soft)" stroke="var(--clay)"/>
+<text x="170" y="68" text-anchor="middle" fill="var(--clay)" font-weight="700">便宜 → 贵（DeepSeek → Opus）</text>
+<text x="40" y="100" fill="var(--ink)">读的是贵模型：每个 token 都贵</text>
+<text x="40" y="128" fill="var(--ink)">→ 只传一份 note</text>
+<text x="40" y="156" fill="var(--mut)" font-size="13">原文：成本约 43%，分数 -1.9 ± 3.6</text>
+<rect x="340" y="40" width="300" height="150" rx="12" fill="var(--pale)" stroke="var(--line)"/>
+<text x="490" y="68" text-anchor="middle" fill="var(--ink)" font-weight="700">贵 → 便宜（Opus → DeepSeek）</text>
+<text x="360" y="100" fill="var(--ink)">读的是便宜模型：上下文很便宜</text>
+<text x="360" y="128" fill="var(--ink)">→ 给完整上下文更划算</text>
+<text x="360" y="156" fill="var(--mut)" font-size="13">原文：传 note 成本 106%，分数 -7.4</text>
+<text x="330" y="222" text-anchor="middle" fill="var(--mut)" font-size="12">Miko 示意：压缩上下文是在省"读的人"的钱；读的人便宜时，压缩只会丢信息</text>
+</g></svg><ul><li>DeepSeek → Opus 只传 note 而不是完整历史：成本 43%，分数 −1.9 ± 3.6；只做问答式交换：成本 33%，分数相近。</li><li>Opus → DeepSeek 传 note：成本 106%（没省钱），分数 −7.4 ± 3.5。</li><li>终端基准上 note 让成本降约 70%，TB 4.1 分数 +5，TB Science −2。</li></ul><p class="mine"><b>核对备注：</b>"31 倍"取决于 DeepSeek 用哪家提供方，原文没说；按官方价算大约在 13 到 27 倍之间，31 倍在第三方价格范围内。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="cache">
+  <h2><span class="n">9</span>保持 lead 的缓存热着</h2>
+  <p>partner 干活时 lead 在等，等久了 prompt cache 会过期，回来核查时要重新付写缓存的钱。Opus 写缓存的单价是读缓存的 25 倍。</p><svg viewBox="0 0 660 220" role="img" aria-label="Miko 示意：partner 干活期间定期重放 lead 的最后一次请求，让缓存不过期" style="width:100%;height:auto;display:block;margin:10px 0">
+<g font-size="13">
+<text x="20" y="22" fill="var(--ink)" font-size="14" font-weight="700">委派期间 lead 在等，缓存会过期</text>
+<text x="20" y="62" fill="var(--mut)">Lead</text>
+<text x="20" y="112" fill="var(--mut)">Partner</text>
+<rect x="80" y="46" width="70" height="26" rx="6" fill="var(--ink)"/>
+<text x="115" y="64" text-anchor="middle" fill="#fff">委派</text>
+<rect x="150" y="96" width="400" height="26" rx="6" fill="var(--pale)" stroke="var(--line)"/>
+<text x="350" y="114" text-anchor="middle" fill="var(--ink)">partner 自己的工具循环（几十到几百轮）</text>
+<g fill="var(--clay)"><circle cx="230" cy="59" r="7"/><circle cx="330" cy="59" r="7"/><circle cx="430" cy="59" r="7"/><circle cx="530" cy="59" r="7"/></g>
+<text x="380" y="38" text-anchor="middle" fill="var(--clay)">定期重放 lead 的最后一次请求（续缓存）</text>
+<rect x="550" y="46" width="90" height="26" rx="6" fill="var(--ink)"/>
+<text x="595" y="64" text-anchor="middle" fill="#fff">核查报告</text>
+<rect x="20" y="146" width="620" height="40" rx="10" fill="var(--soft)" stroke="var(--clay)"/>
+<text x="36" y="171" fill="var(--ink)">原文数字：重放每任务 $0.12，缓存未命中成本 $1.61 → $0.18，总成本降 36%</text>
+<text x="330" y="208" text-anchor="middle" fill="var(--mut)" font-size="12">Miko 示意：Opus 写缓存单价是读缓存的 25 倍，所以"别让它冷掉"值钱；要看提供方是否允许</text>
+</g></svg><p>作者的 harness 在 partner 干活期间定期重放 lead 的最后一次请求来续缓存：重放每任务 $0.12，缓存未命中成本从 $1.61 降到 $0.18，总成本降 36%，分数没有可测变化。</p><p>这依赖提供方支持：GPT-6.1 Sol 的提供方拒绝这种重放，Gemini 4 Neon 在等待期间没保住缓存。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="use">
+  <h2>给做多模型 agent 的人：怎么用</h2>
+  <p>作者的展望有两个方向：用后训练和 RL 把"协作"练成技能（在明确的 token、轮次、美元预算下，让 lead 学会何时委派、partner 学会何时上报）；harness 和推理提供方原生支持多模型工作流（共享工作区、partner 便宜地访问完整上下文、轮次预算、委派等待期间的 KV cache 持久化）。</p><div class="mine"><b>Miko 的四条用法：</b><ul><li><b>评估路由收益</b>时，用 cross-fit 或多次运行，别拿单次 oracle 当上限。</li><li><b>lead 选强模型</b>，它要会发现自己卡住、会核查 partner 的报告。</li><li><b>交接格式</b>按接收方价格定：贵的读精简 note，便宜的给完整上下文。</li><li><b>委派强度</b>别拉满：给 partner 设轮次上限，先写校验器再交活。</li></ul></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://www.perplexity.ai/hub/blog/collaboration-beats-routing">Collaboration beats routing</a>，Perplexity Research，2026-12-14。长图和文中示意图为 Miko 精读重绘，不是官方图；所有分数和成本来自作者的内部运行。</p>
+</footer>
+</div>
+</body>
+</html>

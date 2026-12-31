@@ -3151,7 +3151,8 @@
    "keywords": [
     "delegation"
    ],
-   "sharedAt": "2026-12-15"
+   "sharedAt": "2026-12-15",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-15-collaboration-beats-routing/"
   },
   {
    "id": "2026-12-15-directionless-to-inference",
@@ -10405,6 +10406,13 @@
     "target": "img/one-pager.webp"
    },
    {
+    "id": "poster-2026-12-15-collaboration-beats-routing",
+    "format": "一图精读",
+    "title": "Collaboration beats routing",
+    "parent": "2026-12-15-collaboration-beats-routing",
+    "target": "img/one-pager.webp"
+   },
+   {
     "id": "poster-2026-12-15-claude-auto-model-router",
     "format": "一图精读",
     "title": "Introducing a model router for Claude Enterprise",
@@ -11313,7 +11321,8 @@
      "teams",
      "inference"
     ],
-    "label": "博客"
+    "label": "博客",
+    "poster": "img/one-pager.webp"
    },
    "2026-12-15-directionless-to-inference": {
     "channel": "reading",
