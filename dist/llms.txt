@@ -600,6 +600,7 @@
   - 收获：信任阶梯：Tab 补全 → 逐个批准 → 交代任务就走开 → 让 agent 自己开始；Dreamer 每天扫描集成和日志、改 skills 与 memory、建触发器；runner 按触发器开工，发现再喂回下一次 dream；规模变大时用“梦境树”：每个组织节点各自每天做一次 dream，只管自己下面的触发器；作者认为缺的不是写代码的能力，而是“发现”；文中的采用率和 PR 数字都是作者自述，未经核实
 - [The Proactive Agent Platform](https://x.com/ashpreetbedi/status/2131797572226351178) — 个人 agent 只能放大个人产能，公司里那些人人认同却总排不上的长尾工作需要一个属于公司的主动式 agent 平台：人只说一次目标，平台自己找活、提议任务，只在需要判断时找人。文章同时是 Agno 产品的介绍。（阅读 · X 帖子 · Ashpreet Bedi (@ashpreetbedi) · X 长文 · 分享于 2026-12-13） #entry-2026-12-13-proactive-agent-platform
   - 收获：核心原语：持续性的 Goal 和它的信息来源，定时的 Routine 和实时的 Subscription，值得告诉人的 Finding 和由 agent 自己提议的 Task；Super Agent 当公司的 agent 总管：决定什么需要人关注、给任务配对的 agent 并跟进、还能自己设目标和建 Routine；人的角色从编排者变成做决策的人，公司里任何人都能做同样的决策；Agno 内部的运行细节是作者自己的说法，部分对话是设想场景
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-13-proactive-agent-platform/
 - [什么时候值得让一个 Agent 常驻？](https://jolestar.com/why-complex-scenarios-grow-persistent-agents/) — 跨任务的身份、职责和状态有持续价值时，才值得维护一个长期运行的角色。用户只需一个入口，背后仍可按任务选择执行者。（阅读 · 博客 · Jolestar · 分享于 2026-12-12） #entry-2026-12-12-persistent-agent-field-guide
   - 收获：分清会话结束后要保留的承诺，以及一次任务结束就能丢弃的工作记录。；试着重启执行进程，看它能否恢复未兑现的委托。
   - 精读笔记：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-12-persistent-agent-field-guide/

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 主动式 Agent 平台</title>
+<meta name="claude:search" content="一张长图概括 Ashpreet Bedi（Agno）的《The Proactive Agent Platform》：个人 agent 接不了属于公司的长尾工作，于是给公司一个主动式 agent 平台。核心原语 Goal、Sources、Routine、Subscription、Finding、Task，加上做 agent 总管的 Super Agent，人从编排者变成做决策的人。点图上每一块跳到下方细节与 Miko 的图解。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>主动式 Agent 平台：给公司一个自己的 agent</h1>
+  <p>Ashpreet Bedi（Agno）· X 长文 · 2026-12-12 · <a href="https://x.com/ashpreetbedi/status/2131797572226351178">原文</a> · 中文要点</p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="7250" alt="一图读懂主动式 Agent 平台：一句话结论；个人 agent 与公司长尾活；Goal 拆成 Project 和 Task；定时 Routine 与实时订阅；Finding 与 agent 自己提议的 Task；Super Agent 的检查循环；Slack 线程功能的例子；平台全貌；人与 agent 的分工。">
+  <a href="#core" style="left:5.56%;top:9.43%;width:88.89%;height:7.94%"><span>core</span></a>
+  <a href="#problem" style="left:5.56%;top:18.37%;width:43.52%;height:7.78%"><span>problem</span></a>
+  <a href="#shift" style="left:50.93%;top:18.37%;width:43.52%;height:7.78%"><span>shift</span></a>
+  <a href="#goal" style="left:5.56%;top:27.14%;width:88.89%;height:10.32%"><span>goal</span></a>
+  <a href="#routine" style="left:5.56%;top:38.45%;width:43.52%;height:7.78%"><span>routine</span></a>
+  <a href="#sub" style="left:50.93%;top:38.45%;width:43.52%;height:7.78%"><span>sub</span></a>
+  <a href="#finding" style="left:5.56%;top:47.22%;width:88.89%;height:6.72%"><span>finding</span></a>
+  <a href="#super" style="left:5.56%;top:54.94%;width:88.89%;height:7.10%"><span>super</span></a>
+  <a href="#story" style="left:5.56%;top:63.04%;width:88.89%;height:10.08%"><span>story</span></a>
+  <a href="#platform" style="left:5.56%;top:74.11%;width:88.89%;height:16.73%"><span>platform</span></a>
+  <a href="#roles" style="left:5.56%;top:91.84%;width:88.89%;height:4.41%"><span>roles</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#problem">2 问题</a><a href="#shift">3 转变</a><a href="#goal">4 Goal</a><a href="#routine">5 Routine</a><a href="#sub">6 订阅</a><a href="#finding">7 Finding</a><a href="#super">8 Super Agent</a><a href="#story">9 例子</a><a href="#platform">10 全貌</a><a href="#roles">带走</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>公司的长尾活，需要公司自己的 agent</h2>
+  <p>作者观察到 agent 正在从“被动等活”走向“主动找活并完成”。但个人 agent 只放大个人产能，而公司里有一大类“大家都认同该做、却永远排不上优先级”的长尾工作：更新文档、清理 GitHub issue、把重复的 Slack 问答写成帮助文章。它们属于公司，不属于某个人。</p><p>所以他主张给公司本身一个主动式 agent 平台：人只说一次目标（Goal），平台通过定时任务和事件订阅自己找活、发现线索、提议并分派任务，由 Super Agent 统一编排，只在需要人判断时才来找人。</p><div class="box"><b>读前提醒：</b>这篇文章同时是 Agno 产品（CompanyOS、Super Agent）的介绍，文中 Agno 内部的运行细节是作者本人的说法。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="problem">
+  <h2><span class="n">2</span>问题：谁的 agent 会去接公司的活？</h2>
+  <p>作者以 Agno 自己为例：GitHub issue 积压很多；发版速度快过文档更新；同一个问题在 Slack 被回答五六次才有人写成指南。</p><p>问大家“该不该做好这些”，答案一定是该；问大家“今天在做什么”，这些事根本排不上。核心问题是：<b>即使每个人都有最好的个人 agent，谁的 agent 会去接属于公司的活？</b></p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="shift">
+  <h2><span class="n">3</span>从个人 agent 到公司的 agent</h2>
+  <p>现在一个人可以同时跑 10 个 coding agent，但人仍是编排者：决定做什么、谁来做、做完没有。以文档为例，今天可以让 coding agent 看最新改动并更新文档，效果不错；作者真正想要的是只说一次“每次发版都保持文档和示例最新”，之后上百次发版、多个 agent 协作都自动发生，只在需要判断时拉团队进来。再推广到工程、销售、市场、支持、运营里的 10 到 100 个这样的职责。</p><div class="mine"><b>Miko 图解：</b>同一个 agent 能力，换一个“主人”，接的活就完全不同。<svg viewBox="0 0 600 264" width="100%" role="img" aria-label="个人 agent 与公司 agent 平台的对比" style="max-width:600px;display:block;margin:14px auto;font-family:inherit"><defs><marker id="ap1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mut)"/></marker><marker id="cp1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--clay)"/></marker></defs><rect x="10" y="10" width="260" height="44" rx="10" style="fill:var(--pale);stroke:var(--line);stroke-width:1.5"/><text x="140.0" y="37.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">个人主动式 agent</text><rect x="330" y="10" width="260" height="44" rx="10" style="fill:var(--soft);stroke:var(--line);stroke-width:1.5"/><text x="460.0" y="37.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">公司的主动式 agent 平台</text><path d="M278,32 L322,32" style="fill:none;stroke:var(--clay);stroke-width:1.8" marker-end="url(#cp1)"/><rect x="10" y="64" width="260" height="34" rx="8" style="fill:#fff;stroke:var(--line)"/><rect x="330" y="64" width="260" height="34" rx="8" style="fill:#fff;stroke:var(--line)"/><text x="140.0" y="86" text-anchor="middle" style="fill:var(--ink);font-size:13.5px">服务一个人</text><text x="460.0" y="86" text-anchor="middle" style="fill:var(--ink);font-size:13.5px">服务整个公司</text><rect x="10" y="104" width="260" height="34" rx="8" style="fill:#fff;stroke:var(--line)"/><rect x="330" y="104" width="260" height="34" rx="8" style="fill:#fff;stroke:var(--line)"/><text x="140.0" y="126" text-anchor="middle" style="fill:var(--ink);font-size:13.5px">放大个人产能</text><text x="460.0" y="126" text-anchor="middle" style="fill:var(--ink);font-size:13.5px">放大公司产能</text><rect x="10" y="144" width="260" height="34" rx="8" style="fill:#fff;stroke:var(--line)"/><rect x="330" y="144" width="260" height="34" rx="8" style="fill:#fff;stroke:var(--line)"/><text x="140.0" y="166" text-anchor="middle" style="fill:var(--ink);font-size:13.5px">接属于我的活</text><text x="460.0" y="166" text-anchor="middle" style="fill:var(--ink);font-size:13.5px">接属于公司的长尾活</text><rect x="10" y="184" width="260" height="34" rx="8" style="fill:#fff;stroke:var(--line)"/><rect x="330" y="184" width="260" height="34" rx="8" style="fill:#fff;stroke:var(--line)"/><text x="140.0" y="206" text-anchor="middle" style="fill:var(--ink);font-size:13.5px">人是编排者</text><text x="460.0" y="206" text-anchor="middle" style="fill:var(--ink);font-size:13.5px">人是做决策的人</text><text x="300.0" y="256" text-anchor="middle" style="fill:var(--mut);font-size:12.5px">作者的论点：再好的个人 agent，也不会去接“属于公司”的活</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="goal">
+  <h2><span class="n">4</span>Goal：定义这个范式的原语</h2>
+  <ul><li>Goal 例如“每次发版都保持文档和示例最新”。它不是“一个 agent 循环去完成目标”，而是交给整个平台。</li><li>Goal 是持续的：某次发版的文档可以做完，“保持文档最新”永远做不完。</li><li>作者列的 Agno 现有 Goal：减少仓库未关闭 issue；及时发现并修复安全漏洞；把重复的支持问题变成帮助文章；每次发版更新文档和示例。</li><li>每个 Goal 有一组 Sources，agent 在里面找活。例如“减少 open issue”的来源是 GitHub 仓库和 Slack 的 #bugs、#feedback 频道。</li></ul><div class="mine"><b>Miko 图解：</b>Goal 在上面不动，下面的 Project 和 Task 一批批生灭。<svg viewBox="0 0 680 242" width="100%" role="img" aria-label="一个持续 Goal 拆成 Project 和 Task" style="max-width:680px;display:block;margin:14px auto;font-family:inherit"><defs><marker id="ap2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mut)"/></marker><marker id="cp2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--clay)"/></marker></defs><rect x="230.0" y="10" width="220" height="64" rx="10" style="fill:var(--ink);stroke:var(--line);stroke-width:1.5"/><text x="340.0" y="33.0" text-anchor="middle" style="fill:#fff;font-size:15px;font-weight:700">Goal：保持文档最新</text><text x="340.0" y="53.0" text-anchor="middle" style="fill:#ddd;font-size:12px">说一次 · 永远做不完</text><rect x="10" y="144" width="150" height="64" rx="10" style="fill:#fff;stroke:var(--line);stroke-width:1.5"/><text x="85.0" y="167.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">Project</text><text x="85.0" y="187.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">某次发版的文档</text><path d="M340.0,76 L85.0,141" style="fill:none;stroke:var(--mut);stroke-width:1.8" marker-end="url(#ap2)"/><rect x="180" y="144" width="150" height="64" rx="10" style="fill:#fff;stroke:var(--line);stroke-width:1.5"/><text x="255.0" y="167.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">Project</text><text x="255.0" y="187.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">示例代码更新</text><path d="M340.0,76 L255.0,141" style="fill:none;stroke:var(--mut);stroke-width:1.8" marker-end="url(#ap2)"/><rect x="350" y="144" width="150" height="64" rx="10" style="fill:#fff;stroke:var(--line);stroke-width:1.5"/><text x="425.0" y="167.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">Task</text><text x="425.0" y="187.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">改一页 API 说明</text><path d="M340.0,76 L425.0,141" style="fill:none;stroke:var(--mut);stroke-width:1.8" marker-end="url(#ap2)"/><rect x="520" y="144" width="150" height="64" rx="10" style="fill:#fff;stroke:var(--line);stroke-width:1.5"/><text x="595.0" y="167.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">Task</text><text x="595.0" y="187.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">跑一遍示例</text><path d="M340.0,76 L595.0,141" style="fill:none;stroke:var(--mut);stroke-width:1.8" marker-end="url(#ap2)"/><text x="340.0" y="236" text-anchor="middle" style="fill:var(--mut);font-size:12.5px">作者说：一个 Goal 的生命周期里可能有上百个 Project、上千个 Task</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="routine">
+  <h2><span class="n">5</span>Routine：按计划主动找活</h2>
+  <p>Routine 本质是按计划运行的 cron job，带着 Goal、Sources 和指令去跑一个 agent。作者举的例子：</p><ul><li><b>每天 9 点：</b>读 GitHub issue 和 #bugs、#feedback，看团队已经在做什么，提议下一步接哪些 issue；优先高 ROI（影响用户多、快完成、积压很久的简单项）。</li><li><b>同时只聚焦两个：</b>作者宁愿每天做完两件，也不愿开二十件。</li><li><b>下午 4 点：</b>另一个 Routine 跟进——有没有人开了 PR？有没有贡献者在等 review？能否验证修复并关闭 issue？</li></ul><div class="mine"><b>Miko 图解：</b>早上提议、下午收口，中间由实时订阅补位。<svg viewBox="0 0 802 124" width="100%" role="img" aria-label="作者描述的一天：两次定时加实时订阅" style="max-width:802px;display:block;margin:14px auto;font-family:inherit"><defs><marker id="ap3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mut)"/></marker><marker id="cp3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--clay)"/></marker></defs><rect x="10" y="10" width="170" height="78" rx="10" style="fill:var(--pale);stroke:var(--line);stroke-width:1.5"/><text x="95.0" y="31.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">09:00 Routine</text><text x="95.0" y="51.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">读 issue + #bugs</text><text x="95.0" y="68.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">提议接哪两个</text><rect x="214" y="10" width="170" height="78" rx="10" style="fill:#fff;stroke:var(--line);stroke-width:1.5"/><text x="299.0" y="31.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">白天</text><text x="299.0" y="51.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">agent 和人</text><text x="299.0" y="68.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">推进这两件</text><rect x="418" y="10" width="170" height="78" rx="10" style="fill:var(--pale);stroke:var(--line);stroke-width:1.5"/><text x="503.0" y="31.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">16:00 Routine</text><text x="503.0" y="51.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">有 PR 吗？谁在等</text><text x="503.0" y="68.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">review？能关吗？</text><rect x="622" y="10" width="170" height="78" rx="10" style="fill:var(--soft);stroke:var(--line);stroke-width:1.5"/><text x="707.0" y="31.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">实时订阅</text><text x="707.0" y="51.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">发版 / 客户报 bug</text><text x="707.0" y="68.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">立刻开工</text><path d="M182,49.0 L211,49.0" style="fill:none;stroke:var(--mut);stroke-width:1.8" marker-end="url(#ap3)"/><path d="M386,49.0 L415,49.0" style="fill:none;stroke:var(--mut);stroke-width:1.8" marker-end="url(#ap3)"/><path d="M590,49.0 L619,49.0" style="fill:none;stroke:var(--mut);stroke-width:1.8" marker-end="url(#ap3)"/><text x="401.0" y="116" text-anchor="middle" style="fill:var(--mut);font-size:12.5px">作者的说法：同时只聚焦两个 issue，宁可每天做完两件</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="sub">
+  <h2><span class="n">6</span>Subscription：订阅实时事件</h2>
+  <p>Subscription 订阅实时事件：发新版本时文档 agent 立刻开工；客户在 Slack 报 bug 时，趁客户还在线就开始排查。一个 Goal 可以同时挂多个 Routine 和 Subscription。</p><div class="mine"><b>Miko 解读：</b>定时适合“扫一遍有没有遗漏”，订阅适合“有事立刻响应”。两者都只是触发器，真正决定做不做的是后面的 Goal 和 Super Agent。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="finding">
+  <h2><span class="n">7</span>Finding 与 Task</h2>
+  <p>Finding 是 agent 在推进 Goal 时发现、认为值得告诉人的东西。作者的例子：销售对话里客户在等生产环境凭证才能测试；几天后工程提到 demo 环境上线了。很少有人同时看过这两段对话，agent 把它们联系起来，提出“这个试点本周也许就能开始测”。</p><p>人可能只回“知道了”，也可能回“去和销售确认一下再告诉我”，后者就成了一个 Task。作者认为平台最大的亮点是 agent 可以自己提议 Task：例如发现 3 个客户报同一个 bug，就提议“复现、修复、开 PR”，人只需批准。Task 可以分给单个 agent、agent 团队或 workflow。</p><div class="mine"><b>Miko 图解：</b>Finding 的价值在“跨对话”：单看哪一段都没有信号。<svg viewBox="0 0 480 242" width="100%" role="img" aria-label="两段很少有人同时看过的对话被 agent 连成一条线索" style="max-width:480px;display:block;margin:14px auto;font-family:inherit"><defs><marker id="ap4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mut)"/></marker><marker id="cp4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--clay)"/></marker></defs><rect x="90.0" y="144" width="300" height="64" rx="10" style="fill:var(--soft);stroke:var(--line);stroke-width:1.5"/><text x="240.0" y="167.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">Finding：试点本周或许就能测</text><text x="240.0" y="187.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">agent 把两段对话连起来</text><rect x="10" y="10" width="200" height="64" rx="10" style="fill:#fff;stroke:var(--line);stroke-width:1.5"/><text x="110.0" y="33.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">销售对话</text><text x="110.0" y="53.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">客户在等生产凭证</text><path d="M110.0,76 L240.0,141" style="fill:none;stroke:var(--mut);stroke-width:1.8" marker-end="url(#ap4)"/><rect x="270" y="10" width="200" height="64" rx="10" style="fill:#fff;stroke:var(--line);stroke-width:1.5"/><text x="370.0" y="33.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">工程对话</text><text x="370.0" y="53.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">demo 环境已上线</text><path d="M370.0,76 L240.0,141" style="fill:none;stroke:var(--mut);stroke-width:1.8" marker-end="url(#ap4)"/><text x="240.0" y="236" text-anchor="middle" style="fill:var(--mut);font-size:12.5px">人可以只回“知道了”，也可以回“去确认一下”——后者变成 Task</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="super">
+  <h2><span class="n">8</span>Super Agent：公司的 agent 总管</h2>
+  <p>当有几十个 Goal、上百个 Routine 和订阅、上千个 Task 时，如果还是人来追踪，就等于给自己造了一份全职工作。作者让 Super Agent 做三件事：</p><ul><li><b>决定什么需要人关注：</b>追踪平台上的一切，有值得知道的事或要决策时才来找人。</li><li><b>管理 agent：</b>为 Task 选对 agent、团队或 workflow，给足上下文，跟进到完成。</li><li><b>管理平台：</b>可以让它设 Goal、建 Routine，甚至为某类工作新建 agent 或 workflow。</li></ul><p>作者称在 Agno，Super Agent 每 15 分钟检查一次平台，只问一个问题：有没有需要团队关注的事？有就在 Slack 找人，没有就保持安静（作者说法，未核实）。</p><div class="mine"><b>Miko 图解：</b>默认安静，是这个循环最重要的设计。<svg viewBox="0 0 676.0 384" width="100%" role="img" aria-label="Super Agent 的循环" style="max-width:676.0px;display:block;margin:14px auto;font-family:inherit"><defs><marker id="ap5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mut)"/></marker><marker id="cp5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--clay)"/></marker></defs><path d="M424.0,76.35729847494554 Q498.65,97.5 544.8962962962963,154.0" style="fill:none;stroke:var(--clay);stroke-width:1.8" marker-end="url(#cp5)"/><path d="M544.8962962962963,230.0 Q498.65,286.5 424.0,307.64270152505446" style="fill:none;stroke:var(--clay);stroke-width:1.8" marker-end="url(#cp5)"/><path d="M252.0,307.64270152505446 Q177.35,286.5 131.1037037037037,230.00000000000003" style="fill:none;stroke:var(--clay);stroke-width:1.8" marker-end="url(#cp5)"/><path d="M131.1037037037037,154.00000000000003 Q177.35,97.50000000000003 252.0,76.35729847494555" style="fill:none;stroke:var(--clay);stroke-width:1.8" marker-end="url(#cp5)"/><rect x="258.0" y="20.0" width="160" height="64" rx="10" style="fill:#fff;stroke:var(--line);stroke-width:1.5"/><text x="338.0" y="43.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">看一遍平台</text><text x="338.0" y="63.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">Goal · Routine · Task</text><rect x="496.0" y="160.0" width="160" height="64" rx="10" style="fill:#fff;stroke:var(--line);stroke-width:1.5"/><text x="576.0" y="183.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">值得找人吗？</text><text x="576.0" y="203.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">有发现 / 要决策</text><rect x="258.0" y="300.0" width="160" height="64" rx="10" style="fill:var(--soft);stroke:var(--line);stroke-width:1.5"/><text x="338.0" y="323.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">有：Slack 找人</text><text x="338.0" y="343.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">没有：保持安静</text><rect x="20.0" y="160.00000000000003" width="160" height="64" rx="10" style="fill:#fff;stroke:var(--line);stroke-width:1.5"/><text x="100.0" y="183.00000000000003" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">分派与跟进</text><text x="100.0" y="203.00000000000003" text-anchor="middle" style="fill:var(--mut);font-size:12px">选 agent · 给上下文</text><text x="338.0" y="188.0" text-anchor="middle" style="fill:var(--clay);font-size:14px;font-weight:700">Super Agent</text><text x="338.0" y="206.0" text-anchor="middle" style="fill:var(--clay);font-size:14px">作者说每 15 分钟一次</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="story">
+  <h2><span class="n">9</span>例子：Slack 线程里的一个小功能</h2>
+  <p>文中示例：Super Agent 发现 3 个 GitHub issue 和 2 段 #bugs 对话都在抱怨同一件事——在 Slack 线程里每次回复都要重新 @agent。它问作者要不要让 coding agent 加一个“首次 @ 之后可以继续对话”的功能，作者回 go ahead。</p><p>之后 Super Agent 建 Task、派给 coding agent，回报加了一个设置并建议默认关闭（opt-in），以免改变现有行为；作者确认 opt-in，并要求人与人交谈时 agent 保持安静；最后回报 PR 可以 review，测试和文档都已更新。</p><div class="box"><b>注意：</b>作者明确说其中一部分是“我希望和 Super Agent 进行的对话”，属于设想场景，不一定是真实记录。</div><div class="mine"><b>Miko 解读：</b>作者的结论是，过去要自己发现问题、写 prompt、跟进、review；这次只做了一个产品决策，而且公司里任何人都能做同样的决策。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="platform">
+  <h2><span class="n">10</span>用 agent 运营公司需要什么</h2>
+  <p>作者设想：文档永远最新，每个 issue 都被调查，每个 PR 都被 review，每个报 bug 的用户都在修复后收到回音。Agno 认为这需要三块基础：</p><ul><li><b>CompanyOS：</b>让 agent 理解公司要达成什么、组织工作、追踪已完成的事。</li><li><b>Super Agent：</b>编排朝着 Goal 工作的 agent、团队、workflow 和人。</li><li><b>Proactivity：</b>让 agent 自己识别并接手工作，需要判断时把人拉进来。</li></ul><div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 638 234" width="100%" role="img" aria-label="平台的三块基础" style="max-width:638px;display:block;margin:14px auto;font-family:inherit"><defs><marker id="ap6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mut)"/></marker><marker id="cp6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--clay)"/></marker></defs><rect x="209.0" y="10" width="220" height="72" rx="10" style="fill:var(--ink);stroke:var(--line);stroke-width:1.5"/><text x="319.0" y="37.0" text-anchor="middle" style="fill:#fff;font-size:15px;font-weight:700">主动式 agent 平台</text><text x="319.0" y="57.0" text-anchor="middle" style="fill:#ddd;font-size:12px">Agno 的三块基础</text><rect x="10" y="152" width="190" height="72" rx="10" style="fill:var(--pale);stroke:var(--line);stroke-width:1.5"/><text x="105.0" y="170.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">CompanyOS</text><text x="105.0" y="190.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">懂公司目标</text><text x="105.0" y="207.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">组织与追踪工作</text><path d="M319.0,84 L105.0,149" style="fill:none;stroke:var(--mut);stroke-width:1.8" marker-end="url(#ap6)"/><rect x="224" y="152" width="190" height="72" rx="10" style="fill:var(--pale);stroke:var(--line);stroke-width:1.5"/><text x="319.0" y="170.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">Super Agent</text><text x="319.0" y="190.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">编排 agent、团队</text><text x="319.0" y="207.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">workflow 和人</text><path d="M319.0,84 L319.0,149" style="fill:none;stroke:var(--mut);stroke-width:1.8" marker-end="url(#ap6)"/><rect x="438" y="152" width="190" height="72" rx="10" style="fill:var(--soft);stroke:var(--line);stroke-width:1.5"/><text x="533.0" y="170.0" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">Proactivity</text><text x="533.0" y="190.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">自己识别并接活</text><text x="533.0" y="207.0" text-anchor="middle" style="fill:var(--mut);font-size:12px">需要判断时拉人</text><path d="M319.0,84 L533.0,149" style="fill:none;stroke:var(--mut);stroke-width:1.8" marker-end="url(#ap6)"/></svg></div><p>作者期待随着 agent 变强，Goal 越来越大：从“保持文档最新”到“负责整个开发者体验”。结尾他问读者：有什么事是公司里人人都认同值得做、却始终没人去做的？</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="roles">
+  <h2>给搭 agent 的人：可以带走的几点</h2>
+  <div class="mine"><b>Miko 解读（通用要点）：</b><ul><li><b>先写 Goal 和 Sources，再写 agent。</b>持续目标 + 明确的信息来源，比一次性任务更适合主动式 agent。</li><li><b>“找人”要有门槛。</b>默认安静、只在需要判断时打扰，是信任能建立起来的前提。</li><li><b>让 agent 提议，人来批准。</b>提议—批准是从“人编排”到“人决策”的最小一步。</li><li><b>打折听：</b>文章兼做产品介绍，内部运行细节和对话有一部分是设想，平台的实际成熟度要自己评估。</li></ul></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://x.com/ashpreetbedi/status/2131797572226351178">Ashpreet Bedi《The Proactive Agent Platform》</a>，X，2026-12-12。长图和文中图解均为 Miko 精读重绘，不是官方图。</p>
+</footer>
+</div>
+</body>
+</html>

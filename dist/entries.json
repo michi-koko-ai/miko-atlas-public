@@ -2859,7 +2859,8 @@
     "agent-platform",
     "agno"
    ],
-   "sharedAt": "2026-12-13"
+   "sharedAt": "2026-12-13",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-13-proactive-agent-platform/"
   },
   {
    "id": "2026-12-14-agent-memory-dreaming",
@@ -10422,6 +10423,13 @@
     "target": "img/one-pager.webp"
    },
    {
+    "id": "poster-2026-12-13-proactive-agent-platform",
+    "format": "一图精读",
+    "title": "The Proactive Agent Platform",
+    "parent": "2026-12-13-proactive-agent-platform",
+    "target": "img/one-pager.webp"
+   },
+   {
     "id": "poster-2026-12-12-openai-persistent-reasoning",
     "format": "一图精读",
     "title": "Persistent reasoning（OpenAI API 指南）",
@@ -11200,7 +11208,8 @@
      "systems",
      "teams"
     ],
-    "label": "X 帖子"
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
    },
    "2026-12-14-agent-memory-dreaming": {
     "channel": "reading",
