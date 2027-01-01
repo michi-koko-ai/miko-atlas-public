@@ -618,12 +618,12 @@ MW.W.sys=function(root){
     let t=0;const syncG=[],syncT=[];for(let k=0;k<4;k++){const L=lens(r,B),g=Math.max(...L);syncG.push([t,t+g,L]);t+=g;syncT.push([t,t+Ttr]);t+=Ttr;}const syncEnd=t;const syncBusyGen=syncG.reduce((a,[s,e,L])=>a+L.reduce((x,y)=>x+y,0),0)/(B*syncEnd);const syncBusyTr=syncT.reduce((a,[s,e])=>a+e-s,0)/syncEnd;
     // 异步：16 个生成槽位一直在跑；凑满 16 条就训练一步
     const r2=rng(9);let clock=0,ver=0,slots=[],done=[],trainFree=0,steps=[],ages=[],dropped=0,droppedLen=0,keptLen=0,kept=0;
-    for(let i=0;i<B;i++){const l=lens(r2,1)[0];slots.push({s:0,e:l,v:0,l});}
+    const all=[];for(let i=0;i<B;i++){const l=lens(r2,1)[0];slots.push({s:0,e:l,v:0,l,id:i});}
     while(steps.length<8&&clock<400){slots.sort((a,b)=>a.e-b.e);const x=slots.shift();clock=x.e;
       // 训练端按时间推进版本
-      const age=ver-x.v;if(age>stale){dropped++;droppedLen+=x.l;}else{done.push(x);kept++;keptLen+=x.l;ages.push(age);}
+      const age=ver-x.v;x.age=age;all.push(x);if(age>stale){x.drop=true;dropped++;droppedLen+=x.l;}else{done.push(x);kept++;keptLen+=x.l;ages.push(age);}
       if(done.length>=B&&trainFree<=clock){const s0=Math.max(trainFree,clock);steps.push([s0,s0+Ttr]);trainFree=s0+Ttr;ver++;done=done.slice(B);}
-      const l=lens(r2,1)[0];slots.push({s:clock,e:clock+l,v:ver,l});}
+      const l=lens(r2,1)[0];slots.push({s:clock,e:clock+l,v:ver,l,id:x.id});}
     const asyncEnd=steps.length?steps[steps.length-1][1]:clock;const asyncBusyTr=steps.reduce((a,[s,e])=>a+e-s,0)/asyncEnd;
     const thrS=4/syncEnd,thrA=steps.length/asyncEnd;
     svg.innerHTML="";const sx=660/Math.max(syncEnd,asyncEnd);
@@ -633,8 +633,8 @@ MW.W.sys=function(root){
     el("text",{x:0,y:112,class:"wt2",text:`异步：生成一直跑，凑满一批就训练（最多落后 ${stale} 版）`},svg);
     
     steps.forEach(([s,e])=>el("rect",{x:10+s*sx,y:178,width:(e-s)*sx,height:12,rx:3,fill:"var(--accent)"},svg));
-    el("rect",{x:10,y:120,width:Math.min(660,asyncEnd*sx),height:52,fill:"var(--c2)",opacity:.25},svg);el("text",{x:16,y:150,class:"wt1",text:"16 个生成槽位持续满载"},svg);
-    el("text",{x:10,y:204,class:"wt1",text:"蓝 = 生成　橙 = 训练"},svg);
+    all.forEach(x=>{if(x.s>asyncEnd)return;const w=Math.max(1,(Math.min(x.e,asyncEnd)-x.s)*sx-1);el("rect",{x:10+x.s*sx,y:120+x.id*3.2,width:w,height:2.6,fill:x.drop?"#c0392b":"var(--c2)",opacity:x.drop?1:Math.max(.25,1-x.age*.3)},svg);});
+    el("text",{x:10,y:204,class:"wt1",text:"蓝 = 生成（越淡越旧）　红 = 太旧被丢　橙 = 训练"},svg);
     const avgAge=ages.length?ages.reduce((a,b)=>a+b,0)/ages.length:0;
     info.innerHTML=`同步：训练每步平均用时 ${(syncEnd/4).toFixed(1)}，生成 GPU 有 ${((1-syncBusyGen)*100).toFixed(0)}% 的时间在等最慢的样本（蓝条后面的空白）。异步：每步 ${(asyncEnd/Math.max(1,steps.length)).toFixed(1)}，吞吐约 ${(thrA/thrS).toFixed(1)} 倍，但样本平均落后 ${avgAge.toFixed(1)} 个版本，属于离策略数据，要靠重要性采样截断等方法修正。`+(dropped?`超过容忍度被丢掉 ${dropped} 条，平均长度 ${(droppedLen/dropped).toFixed(1)}，留下的平均 ${(keptLen/Math.max(1,kept)).toFixed(1)}：<b>丢弃旧样本会偏向短回答</b>。`:"")+"（玩具模拟，数字只看相对大小。）";}
   run();
