@@ -196,6 +196,54 @@
    ]
   },
   {
+   "id": "entry:2026-12-31-mas-internalization-2027",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-31-mas-internalization-2027",
+   "island": "agents",
+   "date": "2026-12-31",
+   "title": "多 agent 能力会被训练进模型吗？2027 判断",
+   "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-mas-internalization-2027/",
+   "summary": "自己做的一次深度研究（166 个来源）：2025–2026 年前沿实验室与学术界在 multi-agent systems 上的进展，回答 2027 年 agent 通信、编排会不会被训练进模型。结论是部分会、已经开始，但进权重的是协作策略，基础设施留在 harness，实验室托管 runtime 成为第三位置；附能力迁移图、11 家实验室对比、学术六条研究线、算力对齐证据、J1–J8 判断与推翻条件、研究与工业的差距和架构建议。",
+   "insights": [
+    "进权重的是「怎么协作」：compaction 与跨窗口工作、是否并行与 spawn 几个已有 OpenAI、Moonshot 的一手训练声明；Anthropic 一手材料里没有训练声明，它的红队认为协作不会随个体智能自然涌现。",
+    "身份、凭据、授权与撤销、持久化、跨组织协议、审计结构上留在模型之外；IETF WIMSE AIMS 草案写明 LLM MUST NOT 接触凭据，MCP 反而废弃了依赖模型行为的 Sampling。",
+    "第三个位置正在成形：OpenAI Agents API、Claude Managed Agents、grok-4.20-multi-agent 把编排搬进厂商服务端，功能上像内化，但没进权重，还带来要原样回传的不透明子状态。",
+    "算力对齐后多 agent 常输：PACE 74% 的对比打平或输；4 倍预算下 MAS 的增益从 Qwen3-235B 的 +15.8 降到 Gemini 3.8 Flash 的 -0.3；剩下的优势在墙钟并行、上下文隔离、可验证搜索和干净上下文审查，写入保持单线程。",
+    "2027 最可能的内化形态是一个模型自己 fork 出短命子上下文，而不是一支会社交的团队；跨模型 latent 通信在 2026 下半年三项审计中为负，「何时停」仍没有学到的方法。"
+   ],
+   "tags": [
+    "多智能体",
+    "Harness",
+    "AI 预测与未来",
+    "上下文压缩",
+    "安全与权限",
+    "multi-agent",
+    "agent-harness",
+    "ai-predictions",
+    "context-compaction",
+    "security"
+   ],
+   "keywords": [
+    "model-internalization",
+    "orchestration-training",
+    "spawn",
+    "parl",
+    "kimi",
+    "gpt-5.6",
+    "managed-agents",
+    "agents-api",
+    "compute-matched",
+    "pace",
+    "mast",
+    "latent-communication",
+    "wimse",
+    "mcp",
+    "a2a",
+    "cs329z",
+    "2027"
+   ]
+  },
+  {
    "id": "entry:2026-12-31-cs329z-lecture8-multi-agent",
    "kind": "entry",
    "anchor": "#entry-2026-12-31-cs329z-lecture8-multi-agent",

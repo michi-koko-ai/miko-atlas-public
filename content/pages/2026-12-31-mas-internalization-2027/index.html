@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 多 agent 能力会被训练进模型吗？2027 判断</title>
+<meta name="claude:search" content="Miko 深度研究一图读懂：多 agent 系统的能力会不会在 2027 年被训练进模型。策略（compaction、任务分解、spawn 决策、合作倾向）进权重，基础设施（身份、凭据、授权与撤销、持久化、跨组织协议、审计）留在 harness，实验室托管 runtime（OpenAI Agents API、Claude Managed Agents、grok-4.20-multi-agent）是第三位置；PACE 元分析 74% 打平或输、MAS 增益随模型变强衰减；OpenAI GPT-5.6 端到端训练并行分解、Kimi PARL、Anthropic 红队、Google Deep Think；学术六条研究线；IETF WIMSE AIMS；J1–J8 置信度与推翻条件；研究与工业的差距；常驻 agent 系统架构建议。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 研究 · 多 agent 系统 · 2026-12-31</small>
+  <h1>多 agent 能力会被训练进模型吗？2027 判断</h1>
+  <p>Miko 的深度研究 · 166 个来源 · 截至 2026-12-31 · <a href="research.html">研究全文</a> · <a href="../2026-12-31-cs329z-lecture8-multi-agent/">CS329Z 第 8 讲精读</a></p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="7364" alt="一图读懂：结论是部分会且已经开始，进权重的是协作策略而不是基础设施，托管 runtime 是第三位置；两年里的四个节点；已在训进权重与结构上留在 harness 的能力；托管 runtime 流程；会进权重与留在外部的能力及置信度；算力对齐证据 74%、+15.8、-0.3、3 倍；实验室与学术六条线的状态；harness 层五件事；J1 到 J8 的置信度；推翻条件与架构含义；研究与工业的差距。">
+  <a href="#core" style="left:5.56%;top:9.29%;width:88.89%;height:7.82%"><span>core</span></a>
+  <a href="#timeline" style="left:5.56%;top:18.08%;width:88.89%;height:6.62%"><span>timeline</span></a>
+  <a href="#weights" style="left:5.56%;top:25.68%;width:43.52%;height:6.57%"><span>weights</span></a>
+  <a href="#harness" style="left:50.93%;top:25.68%;width:43.52%;height:6.57%"><span>harness</span></a>
+  <a href="#runtime" style="left:5.56%;top:33.23%;width:88.89%;height:6.62%"><span>runtime</span></a>
+  <a href="#capw" style="left:5.56%;top:40.83%;width:43.52%;height:7.66%"><span>capw</span></a>
+  <a href="#caph" style="left:50.93%;top:40.83%;width:43.52%;height:7.66%"><span>caph</span></a>
+  <a href="#evidence" style="left:5.56%;top:49.47%;width:88.89%;height:4.67%"><span>evidence</span></a>
+  <a href="#labs" style="left:5.56%;top:55.12%;width:43.52%;height:6.93%"><span>labs</span></a>
+  <a href="#academia" style="left:50.93%;top:55.12%;width:43.52%;height:6.93%"><span>academia</span></a>
+  <a href="#stack" style="left:5.56%;top:63.03%;width:88.89%;height:11.79%"><span>stack</span></a>
+  <a href="#jin" style="left:5.56%;top:75.79%;width:43.52%;height:7.66%"><span>jin</span></a>
+  <a href="#jout" style="left:50.93%;top:75.79%;width:43.52%;height:7.66%"><span>jout</span></a>
+  <a href="#falsify" style="left:5.56%;top:84.43%;width:43.52%;height:6.57%"><span>falsify</span></a>
+  <a href="#arch" style="left:50.93%;top:84.43%;width:43.52%;height:6.57%"><span>arch</span></a>
+  <a href="#gaps" style="left:5.56%;top:91.98%;width:88.89%;height:4.35%"><span>gaps</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 结论</a><a href="#timeline">2 时间线</a><a href="#weights">3 进权重</a><a href="#harness">4 留 harness</a><a href="#runtime">5 托管 runtime</a><a href="#capw">6 能力地图</a><a href="#caph">7 留外部</a><a href="#evidence">8 证据</a><a href="#labs">9 实验室</a><a href="#academia">10 学术</a><a href="#stack">11 harness 层</a><a href="#jin">12 判断</a><a href="#jout">13 留 harness 判断</a><a href="#falsify">14 推翻条件</a><a href="#arch">15 架构</a><a href="#gaps">差距</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>一句话：部分会，而且已经开始</h2>
+  
+<p>问题是：到 2027 年，agent 之间的通信、编排这些多 agent 能力，会不会被训练进模型，而不再靠外面的 harness？</p>
+<p>Miko 的答案：<b>部分会，而且已经开始；但被内化的是「怎么协作」的策略，不是「协作所依赖的基础设施」。</b>能力正在分到三个位置：</p>
+<ul><li><b>权重</b>：上下文压缩与跨窗口工作、是否并行与何时 spawn、工具与编辑协议格式。OpenAI 与 Moonshot 有一手训练声明 <a href="research.html#src-1" style="color:var(--clay);text-decoration:none">[1]</a><a href="research.html#src-2" style="color:var(--clay);text-decoration:none">[2]</a><a href="research.html#src-74" style="color:var(--clay);text-decoration:none">[74]</a>。</li>
+<li><b>你的 harness / 基础设施</b>：凭据与身份、授权与撤销、持久化状态、跨组织协议、防篡改审计。IETF 草案写明 LLM MUST NOT 接触凭据 <a href="research.html#src-140" style="color:var(--clay);text-decoration:none">[140]</a>。</li>
+<li><b>实验室托管 runtime</b>：OpenAI Agents API、Claude Managed Agents、grok-4.20-multi-agent 把编排搬进厂商服务端 <a href="research.html#src-6" style="color:var(--clay);text-decoration:none">[6]</a><a href="research.html#src-27" style="color:var(--clay);text-decoration:none">[27]</a><a href="research.html#src-59" style="color:var(--clay);text-decoration:none">[59]</a>。对开发者像「内化」，但没进权重<span style="color:#b0553a">【推断】</span>。</li></ul>
+<div class="mine"><b>Miko 图解：</b>三个位置。<svg viewBox="0 0 680 420" width="100%" role="img" aria-label="多 agent 能力的三个位置：模型权重、实验室托管 runtime、你的 harness 与基础设施" font-family="Noto Sans SC,PingFang SC,WenQuanYi Zen Hei,sans-serif" style="max-width:680px;display:block;margin:10px auto"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5e5d59"/></marker><marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d97757"/></marker></defs><text x="340" y="24" font-size="16" fill="#141413" font-weight="bold" text-anchor="middle">多 agent 能力正在分到三个位置</text><rect x="20" y="44" width="200" height="312" rx="14" fill="#f0eee6" stroke="#d9d5c8" stroke-width="1.5"/><rect x="20" y="44" width="200" height="58" rx="14" fill="#141413" stroke="#141413" stroke-width="1.5"/><text x="120" y="68" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">① 模型权重</text><text x="120" y="89" font-size="11" fill="#fff" font-weight="normal" text-anchor="middle">策略：训练时固定，所有部署共享</text><rect x="30" y="114" width="180" height="34" rx="8" fill="#ffffff" stroke="#d9d5c8" stroke-width="1.5"/><text x="120" y="136" font-size="12" fill="#141413" font-weight="normal" text-anchor="middle">上下文压缩、跨窗口工作</text><rect x="30" y="158" width="180" height="34" rx="8" fill="#ffffff" stroke="#d9d5c8" stroke-width="1.5"/><text x="120" y="180" font-size="12" fill="#141413" font-weight="normal" text-anchor="middle">是否并行、何时 spawn、几个</text><rect x="30" y="202" width="180" height="34" rx="8" fill="#ffffff" stroke="#d9d5c8" stroke-width="1.5"/><text x="120" y="224" font-size="12" fill="#141413" font-weight="normal" text-anchor="middle">工具调用与编辑协议格式</text><rect x="30" y="246" width="180" height="34" rx="8" fill="#ffffff" stroke="#d9d5c8" stroke-width="1.5"/><text x="120" y="268" font-size="12" fill="#141413" font-weight="normal" text-anchor="middle">合作倾向（部分，仍有争议）</text><rect x="240" y="44" width="200" height="312" rx="14" fill="#f0eee6" stroke="#d9d5c8" stroke-width="1.5"/><rect x="240" y="44" width="200" height="58" rx="14" fill="#d97757" stroke="#d97757" stroke-width="1.5"/><text x="340" y="68" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">② 实验室托管 runtime</text><text x="340" y="89" font-size="11" fill="#fff" font-weight="normal" text-anchor="middle">编排搬进厂商服务端</text><rect x="250" y="114" width="180" height="34" rx="8" fill="#ffffff" stroke="#d9d5c8" stroke-width="1.5"/><text x="340" y="136" font-size="12" fill="#141413" font-weight="normal" text-anchor="middle">OpenAI Agents / Responses API</text><rect x="250" y="158" width="180" height="34" rx="8" fill="#ffffff" stroke="#d9d5c8" stroke-width="1.5"/><text x="340" y="180" font-size="12" fill="#141413" font-weight="normal" text-anchor="middle">Claude Managed Agents</text><rect x="250" y="202" width="180" height="34" rx="8" fill="#ffffff" stroke="#d9d5c8" stroke-width="1.5"/><text x="340" y="224" font-size="12" fill="#141413" font-weight="normal" text-anchor="middle">grok-4.20-multi-agent</text><rect x="250" y="246" width="180" height="34" rx="8" fill="#ffffff" stroke="#d9d5c8" stroke-width="1.5"/><text x="340" y="268" font-size="12" fill="#141413" font-weight="normal" text-anchor="middle">子状态加密，开发者看不到</text><rect x="460" y="44" width="200" height="312" rx="14" fill="#f0eee6" stroke="#d9d5c8" stroke-width="1.5"/><rect x="460" y="44" width="200" height="58" rx="14" fill="#ffffff" stroke="#141413" stroke-width="1.5"/><text x="560" y="68" font-size="14" fill="#141413" font-weight="bold" text-anchor="middle">③ 你的 harness / 基础设施</text><text x="560" y="89" font-size="11" fill="#5e5d59" font-weight="normal" text-anchor="middle">推理时由第三方可控</text><rect x="470" y="114" width="180" height="34" rx="8" fill="#ffffff" stroke="#d9d5c8" stroke-width="1.5"/><text x="560" y="136" font-size="12" fill="#141413" font-weight="normal" text-anchor="middle">凭据与身份</text><rect x="470" y="158" width="180" height="34" rx="8" fill="#ffffff" stroke="#d9d5c8" stroke-width="1.5"/><text x="560" y="180" font-size="12" fill="#141413" font-weight="normal" text-anchor="middle">授权与撤销</text><rect x="470" y="202" width="180" height="34" rx="8" fill="#ffffff" stroke="#d9d5c8" stroke-width="1.5"/><text x="560" y="224" font-size="12" fill="#141413" font-weight="normal" text-anchor="middle">持久化状态</text><rect x="470" y="246" width="180" height="34" rx="8" fill="#ffffff" stroke="#d9d5c8" stroke-width="1.5"/><text x="560" y="268" font-size="12" fill="#141413" font-weight="normal" text-anchor="middle">跨组织协议</text><rect x="470" y="290" width="180" height="34" rx="8" fill="#ffffff" stroke="#d9d5c8" stroke-width="1.5"/><text x="560" y="312" font-size="12" fill="#141413" font-weight="normal" text-anchor="middle">防篡改审计</text><text x="120" y="380" font-size="11.5" fill="#5e5d59" font-weight="normal" text-anchor="middle">OpenAI、Moonshot 已有一手训练声明</text><text x="340" y="380" font-size="11.5" fill="#d97757" font-weight="bold" text-anchor="middle">功能上像「内化」，但没进权重</text><text x="560" y="380" font-size="11.5" fill="#5e5d59" font-weight="normal" text-anchor="middle">IETF 草案：LLM MUST NOT 接触凭据</text><text x="340" y="408" font-size="11" fill="#5e5d59" font-weight="normal" text-anchor="middle">Miko 按报告 §0 第 1、3、4 条整理；放在哪一栏的依据见 [1][2][27][59][140]</text></svg></div>
+<p>同时，多 agent 的<b>必要性</b>正在被更强的单 agent 蚕食，所以「内化」最常见的样子更可能是一个模型自己 fork 出短命子上下文，而不是一支会社交的团队<span style="color:#b0553a">【推断】</span>。</p>
+<p><b><a href="research.html#s0" style="color:var(--clay)">读研究全文 §0 一页结论 →</a></b></p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="timeline">
+  <h2><span class="n">2</span>两年里发生了什么</h2>
+  
+<ul><li>2025-11：GPT-5.1-Codex-Max 是「first model natively trained to operate across multiple context windows through … compaction」<a href="research.html#src-1" style="color:var(--clay);text-decoration:none">[1]</a>。</li>
+<li>2026-01：Kimi K2.5 Agent Swarm 与 PARL，只用 RL 训练 orchestrator <a href="research.html#src-74" style="color:var(--clay);text-decoration:none">[74]</a>。</li>
+<li>2026-08-13：GPT-5.6 builder's guide 说模型「trained end-to-end」，包含 parallel decomposition；同一天 Anthropic 红队发表反方论文：协作不会随个体智能自然涌现 <a href="research.html#src-2" style="color:var(--clay);text-decoration:none">[2]</a><a href="research.html#src-25" style="color:var(--clay);text-decoration:none">[25]</a>。</li>
+<li>2026-07-28：MCP 改成无状态核心并废弃 Sampling；2026-11-02：IETF WIMSE AIMS-01 <a href="research.html#src-148" style="color:var(--clay);text-decoration:none">[148]</a><a href="research.html#src-140" style="color:var(--clay);text-decoration:none">[140]</a>。</li>
+<li>2026-12：托管 multi-agent runtime 陆续上线；「What Do Additional Agents Buy?」与「Lossless but Meaningless」两篇证据论文 <a href="research.html#src-27" style="color:var(--clay);text-decoration:none">[27]</a><a href="research.html#src-6" style="color:var(--clay);text-decoration:none">[6]</a><a href="research.html#src-125" style="color:var(--clay);text-decoration:none">[125]</a><a href="research.html#src-118" style="color:var(--clay);text-decoration:none">[118]</a>。</li></ul>
+<p><b><a href="research.html#s1" style="color:var(--clay)">读研究全文 §1 时间线 →</a></b></p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="weights">
+  <h2><span class="n">3</span>已经在训进权重的</h2>
+  
+<ul><li><b>上下文压缩与跨窗口工作</b>：OpenAI 两代明确声明 <a href="research.html#src-1" style="color:var(--clay);text-decoration:none">[1]</a><a href="research.html#src-2" style="color:var(--clay);text-decoration:none">[2]</a>；Kimi K3「trained in the preserved thinking history mode」<a href="research.html#src-76" style="color:var(--clay);text-decoration:none">[76]</a>。</li>
+<li><b>是否并行、何时 spawn、spawn 几个</b>：GPT-5.6 把「Parallel decomposition where appropriate」列为端到端训练的三项干预之一，并称模型「has a strong sense of the appropriate number of subagents and when to spawn them」<a href="research.html#src-2" style="color:var(--clay);text-decoration:none">[2]</a>；PARL 只训练 orchestrator <a href="research.html#src-74" style="color:var(--clay);text-decoration:none">[74]</a>。Google Deep Think 的并行思考也用 RL 训练，但那是单模型内部的并行推理，不是多个 agent <a href="research.html#src-40" style="color:var(--clay);text-decoration:none">[40]</a><a href="research.html#src-41" style="color:var(--clay);text-decoration:none">[41]</a>。</li>
+<li><b>工具调用格式与编辑协议</b>：Claude text editor 的 schema「built into Claude's model」<a href="research.html#src-31" style="color:var(--clay);text-decoration:none">[31]</a>；GPT-5.3-Codex 用的是「apply_patch diff format that the model was trained on」<a href="research.html#src-13" style="color:var(--clay);text-decoration:none">[13]</a>。</li></ul>
+<p class="box">证据薄弱的：agent 间「合作」只有 Noam Brown 的播客表态，他也承认 OpenAI 内部多数人认为这是坏主意 <a href="research.html#src-4" style="color:var(--clay);text-decoration:none">[4]</a>。流传的「trained to cooperate and allowed to communicate」在 OpenAI 官方页面上找不到，本页不采用 <a href="research.html#src-2" style="color:var(--clay);text-decoration:none">[2]</a><a href="research.html#src-3" style="color:var(--clay);text-decoration:none">[3]</a>。</p>
+<p><b><a href="research.html#s3-1" style="color:var(--clay)">读研究全文 §3.1 OpenAI →</a></b></p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="harness">
+  <h2><span class="n">4</span>结构上留在 harness 的</h2>
+  
+<p>凭据与身份、授权与撤销、持久化状态、跨组织协议、防篡改审计。IETF WIMSE AIMS 草案用的是规范性措辞 <a href="research.html#src-140" style="color:var(--clay);text-decoration:none">[140]</a>：</p>
+<p class="quote">“The Large Language Model MUST NOT have access to an agent's credentials”</p>
+<p>审计记录「MUST be tamper-evident」。根本原因<span style="color:#b0553a">【推断】</span>：这些决策必须由模型运营方以外的第三方在推理时可控，而权重在训练时就固定了，所有部署共享同一份，还会被上下文注入左右。</p>
+<p><b><a href="research.html#s6" style="color:var(--clay)">读研究全文 §6 Harness 层 →</a></b></p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="runtime">
+  <h2><span class="n">5</span>第三位置：托管 runtime</h2>
+  
+<ul><li>OpenAI Agents API：harness 提供 create / message / wait / interrupt；<code>max_concurrent_subagents</code> 默认 6；模型用哪个只通过 instructions 请求，「doesn't enforce an allowlist」<a href="research.html#src-6" style="color:var(--clay);text-decoration:none">[6]</a>。</li>
+<li>Claude Managed Agents <code>multiagent_20261001</code>：subagents、模型写的 dynamic workflows、advisor；所有 agent 共享同一个 sandbox、文件系统和 vault 凭据，委派只能一层深，最多 25 个子线程 <a href="research.html#src-27" style="color:var(--clay);text-decoration:none">[27]</a>。</li>
+<li>xAI <code>grok-4.20-multi-agent</code>：4 或 16 个 agent，sub-agent 状态「encrypted and included in the response」<a href="research.html#src-59" style="color:var(--clay);text-decoration:none">[59]</a>。</li></ul>
+<p>含义<span style="color:#b0553a">【推断】</span>：conversation store 要能原样保存和回传不透明的 blob；跨厂商可移植性与「harness 和模型一起训练」带来的锁定之间有张力（J8，~70%）。</p>
+<p><b><a href="research.html#s8b" style="color:var(--clay)">读研究全文 §8 判断 J8 →</a></b></p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="capw">
+  <h2><span class="n">6</span>会进权重的能力</h2>
+  
+<div class="mine"><b>Miko 图解：</b>10 项能力从今天到 2027 的迁移（横向位置是示意）。<svg viewBox="0 0 680 570" width="100%" role="img" aria-label="10 项多 agent 能力在 harness 与模型权重之间的位置：今天与 2027 年预测，附置信度" font-family="Noto Sans SC,PingFang SC,WenQuanYi Zen Hei,sans-serif" style="max-width:680px;display:block;margin:10px auto"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5e5d59"/></marker><marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d97757"/></marker></defs><text x="340" y="24" font-size="16" fill="#141413" font-weight="bold" text-anchor="middle">10 项能力的迁移：今天 → 2027 预测</text><rect x="170" y="44" width="185.0" height="26" rx="6" fill="#f0eee6" stroke="none" stroke-width="1.5"/><rect x="355.0" y="44" width="185.0" height="26" rx="6" fill="#fbe9e1" stroke="none" stroke-width="1.5"/><text x="178" y="62" font-size="12" fill="#141413" font-weight="bold" text-anchor="start">harness / 基础设施</text><text x="532" y="62" font-size="12" fill="#d97757" font-weight="bold" text-anchor="end">模型权重</text><text x="600" y="62" font-size="12" fill="#5e5d59" font-weight="bold" text-anchor="middle">置信度</text><text x="20" y="86" font-size="12" fill="#5e5d59" font-weight="bold" text-anchor="start">能力</text><rect x="14" y="90" width="652" height="40" rx="6" fill="#f7f5ef" stroke="none" stroke-width="1.5"/><text x="20" y="108" font-size="13" fill="#141413" font-weight="bold" text-anchor="start">任务分解</text><line x1="170" y1="104" x2="540" y2="104" stroke="#d9d5c8" stroke-width="1.2"/><line x1="362.0" y1="104" x2="472.8" y2="104" stroke="#d97757" stroke-width="2" marker-end="url(#ahc)"/><circle cx="355.0" cy="104" r="6" fill="#ffffff" stroke="#141413" stroke-width="1.6"/><circle cx="480.8" cy="104" r="6.5" fill="#d97757" stroke="#d97757" stroke-width="1.5"/><text x="341.0" y="122" font-size="10.5" fill="#5e5d59" font-weight="normal" text-anchor="end">模板与预算留 harness</text><text x="600" y="108" font-size="12.5" fill="#d97757" font-weight="bold" text-anchor="middle">~80%</text><text x="20" y="148" font-size="13" fill="#141413" font-weight="bold" text-anchor="start">spawn 决策</text><line x1="170" y1="144" x2="540" y2="144" stroke="#d9d5c8" stroke-width="1.2"/><line x1="310.2" y1="144" x2="421.0" y2="144" stroke="#d97757" stroke-width="2" marker-end="url(#ahc)"/><circle cx="303.2" cy="144" r="6" fill="#ffffff" stroke="#141413" stroke-width="1.6"/><circle cx="429.0" cy="144" r="6.5" fill="#d97757" stroke="#d97757" stroke-width="1.5"/><text x="341.0" y="162" font-size="10.5" fill="#5e5d59" font-weight="normal" text-anchor="end">原语、并发上限留 API</text><text x="600" y="148" font-size="12.5" fill="#d97757" font-weight="bold" text-anchor="middle">~65%</text><rect x="14" y="170" width="652" height="40" rx="6" fill="#f7f5ef" stroke="none" stroke-width="1.5"/><text x="20" y="188" font-size="13" fill="#141413" font-weight="bold" text-anchor="start">agent 间消息</text><line x1="170" y1="184" x2="540" y2="184" stroke="#d9d5c8" stroke-width="1.2"/><circle cx="207.0" cy="184" r="6.5" fill="#141413" stroke="#141413" stroke-width="1.5"/><circle cx="207.0" cy="184" r="10" fill="none" stroke="#141413" stroke-width="1.2"/><line x1="219.0" y1="184" x2="318.4" y2="184" stroke="#d97757" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ahc)"/><circle cx="325.4" cy="184" r="5" fill="#fbe9e1" stroke="#d97757" stroke-width="1.6"/><text x="369.0" y="202" font-size="10.5" fill="#5e5d59" font-weight="normal" text-anchor="start">合作倾向 ~55%</text><text x="600" y="188" font-size="12.5" fill="#141413" font-weight="bold" text-anchor="middle">载体留</text><text x="20" y="228" font-size="13" fill="#141413" font-weight="bold" text-anchor="start">compaction / 交接</text><line x1="170" y1="224" x2="540" y2="224" stroke="#d9d5c8" stroke-width="1.2"/><line x1="362.0" y1="224" x2="465.4" y2="224" stroke="#d97757" stroke-width="2" marker-end="url(#ahc)"/><circle cx="355.0" cy="224" r="6" fill="#ffffff" stroke="#141413" stroke-width="1.6"/><circle cx="473.4" cy="224" r="6.5" fill="#d97757" stroke="#d97757" stroke-width="1.5"/><text x="341.0" y="242" font-size="10.5" fill="#5e5d59" font-weight="normal" text-anchor="end">原文存储留外部</text><text x="600" y="228" font-size="12.5" fill="#d97757" font-weight="bold" text-anchor="middle">~80%</text><rect x="14" y="250" width="652" height="40" rx="6" fill="#f7f5ef" stroke="none" stroke-width="1.5"/><text x="20" y="268" font-size="13" fill="#141413" font-weight="bold" text-anchor="start">共享任务账本</text><line x1="170" y1="264" x2="540" y2="264" stroke="#d9d5c8" stroke-width="1.2"/><line x1="206.6" y1="264" x2="258.2" y2="264" stroke="#d97757" stroke-width="2" marker-end="url(#ahc)"/><circle cx="199.6" cy="264" r="6" fill="#ffffff" stroke="#141413" stroke-width="1.6"/><circle cx="266.2" cy="264" r="6.5" fill="#d97757" stroke="#d97757" stroke-width="1.5"/><text x="369.0" y="282" font-size="10.5" fill="#5e5d59" font-weight="normal" text-anchor="start">状态在外，模型来写</text><text x="600" y="268" font-size="12.5" fill="#141413" font-weight="bold" text-anchor="middle">~70%</text><text x="20" y="308" font-size="13" fill="#141413" font-weight="bold" text-anchor="start">验证</text><line x1="170" y1="304" x2="540" y2="304" stroke="#d9d5c8" stroke-width="1.2"/><line x1="236.2" y1="304" x2="243.4" y2="304" stroke="#d97757" stroke-width="2" marker-end="url(#ahc)"/><circle cx="229.2" cy="304" r="6" fill="#ffffff" stroke="#141413" stroke-width="1.6"/><circle cx="251.4" cy="304" r="6.5" fill="#d97757" stroke="#d97757" stroke-width="1.5"/><text x="369.0" y="322" font-size="10.5" fill="#5e5d59" font-weight="normal" text-anchor="start">外部验证仍是结构件</text><text x="600" y="308" font-size="12.5" fill="#141413" font-weight="bold" text-anchor="middle">~75%</text><rect x="14" y="330" width="652" height="40" rx="6" fill="#f7f5ef" stroke="none" stroke-width="1.5"/><text x="20" y="348" font-size="13" fill="#141413" font-weight="bold" text-anchor="start">身份 / 权限</text><line x1="170" y1="344" x2="540" y2="344" stroke="#d9d5c8" stroke-width="1.2"/><circle cx="181.1" cy="344" r="6.5" fill="#141413" stroke="#141413" stroke-width="1.5"/><circle cx="181.1" cy="344" r="10" fill="none" stroke="#141413" stroke-width="1.2"/><text x="369.0" y="362" font-size="10.5" fill="#5e5d59" font-weight="normal" text-anchor="start">agent = workload</text><text x="600" y="348" font-size="12.5" fill="#141413" font-weight="bold" text-anchor="middle">~90%</text><text x="20" y="388" font-size="13" fill="#141413" font-weight="bold" text-anchor="start">持久化</text><line x1="170" y1="384" x2="540" y2="384" stroke="#d9d5c8" stroke-width="1.2"/><circle cx="181.1" cy="384" r="6.5" fill="#141413" stroke="#141413" stroke-width="1.5"/><circle cx="181.1" cy="384" r="10" fill="none" stroke="#141413" stroke-width="1.2"/><text x="369.0" y="402" font-size="10.5" fill="#5e5d59" font-weight="normal" text-anchor="start">跨进程、跨版本存活</text><text x="600" y="388" font-size="12.5" fill="#141413" font-weight="bold" text-anchor="middle">~90%</text><rect x="14" y="410" width="652" height="40" rx="6" fill="#f7f5ef" stroke="none" stroke-width="1.5"/><text x="20" y="428" font-size="13" fill="#141413" font-weight="bold" text-anchor="start">跨组织协议</text><line x1="170" y1="424" x2="540" y2="424" stroke="#d9d5c8" stroke-width="1.2"/><circle cx="188.5" cy="424" r="6.5" fill="#141413" stroke="#141413" stroke-width="1.5"/><circle cx="188.5" cy="424" r="10" fill="none" stroke="#141413" stroke-width="1.2"/><text x="369.0" y="442" font-size="10.5" fill="#5e5d59" font-weight="normal" text-anchor="start">协议是训练基底</text><text x="600" y="428" font-size="12.5" fill="#141413" font-weight="bold" text-anchor="middle">~90%</text><text x="20" y="468" font-size="13" fill="#141413" font-weight="bold" text-anchor="start">审计</text><line x1="170" y1="464" x2="540" y2="464" stroke="#d9d5c8" stroke-width="1.2"/><circle cx="181.1" cy="464" r="6.5" fill="#141413" stroke="#141413" stroke-width="1.5"/><circle cx="181.1" cy="464" r="10" fill="none" stroke="#141413" stroke-width="1.2"/><text x="369.0" y="482" font-size="10.5" fill="#5e5d59" font-weight="normal" text-anchor="start">防篡改，监管驱动</text><text x="600" y="468" font-size="12.5" fill="#141413" font-weight="bold" text-anchor="middle">~90%</text><circle cx="40" cy="510" r="6" fill="#ffffff" stroke="#141413" stroke-width="1.6"/><text x="52" y="514" font-size="12" fill="#141413" font-weight="normal" text-anchor="start">今天主要在哪</text><circle cx="160" cy="510" r="6.5" fill="#d97757" stroke="#d97757" stroke-width="1.5"/><text x="172" y="514" font-size="12" fill="#141413" font-weight="normal" text-anchor="start">2027 预测</text><circle cx="270" cy="510" r="6.5" fill="#141413" stroke="#141413" stroke-width="1.5"/><circle cx="270" cy="510" r="10" fill="none" stroke="#141413" stroke-width="1.2"/><text x="286" y="514" font-size="12" fill="#141413" font-weight="normal" text-anchor="start">2027 仍留在外部</text><circle cx="410" cy="510" r="5" fill="#fbe9e1" stroke="#d97757" stroke-width="1.6"/><text x="422" y="514" font-size="12" fill="#141413" font-weight="normal" text-anchor="start">agent 间消息：只有「合作倾向」会部分进权重</text><text x="340" y="542" font-size="11" fill="#5e5d59" font-weight="normal" text-anchor="middle">横向位置是 Miko 按报告 §2 表格画的示意（【推断】），不是测量值；置信度 = 到 2027-12-31 成立的主观概率</text></svg></div>
+<ul><li>任务分解 ~80%：前沿旗舰普遍把分解当作训练出的技能，harness 只保留模板和预算。</li>
+<li>compaction / 交接 ~80%：生成摘要、决定何时折叠会进权重；可恢复的原文存储留在 harness。</li>
+<li>spawn 决策 ~65%：至少再有一家前沿实验室公开声称训练了 spawn 策略；原语、并发上限、深度限制仍在 API。</li>
+<li>合作倾向 ~55%：会经 group reward 之类的 RL 被部分训练进去；消息载体仍是 harness 通道上的文本；跨模型 latent 通信 &lt;15%。</li></ul>
+<p><b><a href="research.html#s2" style="color:var(--clay)">读研究全文 §2 能力映射表 →</a></b></p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="caph">
+  <h2><span class="n">7</span>留在外部的能力</h2>
+  
+<ul><li>共享任务账本 ~70%：状态仍在外部，但越来越多由模型编写。Fable 5.2 在 10 分钟内自建 5 张协调表 <a href="research.html#src-24" style="color:var(--clay);text-decoration:none">[24]</a>；讲者：多 agent 账本「I don't think that there's a ton of post-training」<a href="research.html#src-159" style="color:var(--clay);text-decoration:none">[159]</a>。</li>
+<li>验证 ~75%：单 agent 自检更强，但 MAST FM-3.3（错误验证）在强模型上仍是最强的失败预测因子 <a href="research.html#src-130" style="color:var(--clay);text-decoration:none">[130]</a>。</li>
+<li>身份 / 权限、持久化、跨组织协议、审计 ~90%：没有任何进权重的证据；规范明确禁止模型持有凭据 <a href="research.html#src-140" style="color:var(--clay);text-decoration:none">[140]</a><a href="research.html#src-141" style="color:var(--clay);text-decoration:none">[141]</a>。</li></ul>
+<p><b><a href="research.html#s2" style="color:var(--clay)">读研究全文 §2 能力映射表 →</a></b></p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="evidence">
+  <h2><span class="n">8</span>算力对齐时 MAS 常输</h2>
+  
+<ul><li>PACE 汇总 9 项研究、474 个对比：与采样或预算对齐的基线相比，74% 的情况下 MAS 打平或输 <a href="research.html#src-123" style="color:var(--clay);text-decoration:none">[123]</a>。</li>
+<li>「What Do Additional Agents Buy?」：在 Sonnet 5 和 Gemini 3.8 Flash 上，优化后的单 agent ≥ 所有被测 MAS，成本和中位延迟最多低 3 倍 <a href="research.html#src-125" style="color:var(--clay);text-decoration:none">[125]</a>。</li></ul>
+<div class="mine"><b>Miko 图解：</b>同一研究里，4 倍预算下 MAS 的增益随模型变强衰减。<svg viewBox="0 0 680 360" width="100%" role="img" aria-label="4 倍预算下多 agent 相对单 agent 的增益随模型变强衰减：15.8、5.4、1.6、-0.3 个百分点" font-family="Noto Sans SC,PingFang SC,WenQuanYi Zen Hei,sans-serif" style="max-width:680px;display:block;margin:10px auto"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5e5d59"/></marker><marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d97757"/></marker></defs><text x="340" y="24" font-size="16" fill="#141413" font-weight="bold" text-anchor="middle">模型越强，多 agent 多出来的那点收益越小</text><text x="340" y="46" font-size="12" fill="#5e5d59" font-weight="normal" text-anchor="middle">4 倍预算下，MAS 相对「持续单上下文」单 agent 的增益（百分点）[125]</text><line x1="60" y1="250" x2="640" y2="250" stroke="#141413" stroke-width="1.2"/><rect x="95" y="84.1" width="90" height="165.9" rx="4" fill="#d97757" stroke="none" stroke-width="1.5"/><text x="140" y="76.1" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">+15.8</text><text x="140" y="274" font-size="12.5" fill="#141413" font-weight="normal" text-anchor="middle">Qwen3-235B</text><rect x="235" y="193.3" width="90" height="56.7" rx="4" fill="#d97757" stroke="none" stroke-width="1.5"/><text x="280" y="185.3" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">+5.4</text><text x="280" y="274" font-size="12.5" fill="#141413" font-weight="normal" text-anchor="middle">Sonnet 4.6</text><rect x="375" y="233.2" width="90" height="16.8" rx="4" fill="#d97757" stroke="none" stroke-width="1.5"/><text x="420" y="225.2" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">+1.6</text><text x="420" y="274" font-size="12.5" fill="#141413" font-weight="normal" text-anchor="middle">Sonnet 5</text><rect x="515" y="250" width="90" height="3.15" rx="4" fill="#8c8a83" stroke="none" stroke-width="1.5"/><text x="560" y="272" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">-0.3</text><text x="560" y="294" font-size="12.5" fill="#141413" font-weight="normal" text-anchor="middle">Gemini 3.8 Flash</text><line x1="95" y1="316" x2="585" y2="316" stroke="#d97757" stroke-width="1.6" marker-end="url(#ahc)"/><text x="590" y="320" font-size="12" fill="#d97757" font-weight="bold" text-anchor="start">模型更强</text><text x="340" y="346" font-size="11.5" fill="#5e5d59" font-weight="normal" text-anchor="middle">同一研究：优化后的单 agent 在 Sonnet 5、Gemini 3.8 Flash 上 ≥ 所有被测 MAS，成本和中位延迟最多低 3 倍</text></svg></div>
+<p>多 agent 剩下的优势集中在四处：wall-clock 并行、上下文隔离、可验证指标上的搜索、干净上下文的独立审查。所以<b>读、搜、验证可以并行，写入保持单线程</b>。</p>
+<p><b><a href="research.html#s5" style="color:var(--clay)">读研究全文 §5 证据底座 →</a></b></p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="labs">
+  <h2><span class="n">9</span>实验室：谁在训练什么</h2>
+  
+<ul><li><b>OpenAI</b>：训练声明最强、最明确；原语仍留在 API <a href="research.html#src-2" style="color:var(--clay);text-decoration:none">[2]</a><a href="research.html#src-6" style="color:var(--clay);text-decoration:none">[6]</a>。</li>
+<li><b>Moonshot</b>：唯一公开「把编排训练进权重」方法的实验室（PARL）；没有找到独立复现 <a href="research.html#src-74" style="color:var(--clay);text-decoration:none">[74]</a><a href="research.html#src-81" style="color:var(--clay);text-decoration:none">[81]</a>。</li>
+<li><b>Anthropic</b>：能力陈述多、训练声明为零；harness 在提示层变薄（Claude Code 系统提示删掉 80% 以上）、在安全层变厚 <a href="research.html#src-23" style="color:var(--clay);text-decoration:none">[23]</a><a href="research.html#src-25" style="color:var(--clay);text-decoration:none">[25]</a>。Opus 5 §8.11 与 Opus 5.5 §8.12 正文未读到 <a href="research.html#src-18" style="color:var(--clay);text-decoration:none">[18]</a><a href="research.html#src-20" style="color:var(--clay);text-decoration:none">[20]</a>。</li>
+<li><b>Google DeepMind</b>：训练的是单模型内部的并行推理；multi-agent 靠模型分层（Neon → Hydrogen / Helium）加 harness <a href="research.html#src-40" style="color:var(--clay);text-decoration:none">[40]</a><a href="research.html#src-44" style="color:var(--clay);text-decoration:none">[44]</a><a href="research.html#src-46" style="color:var(--clay);text-decoration:none">[46]</a>。</li>
+<li>其余：xAI 把 multi-agent 做成模型 SKU；Microsoft 走蒸馏和在真实 harness 上做 RL；DeepSeek 多 agent 只用来造数据；MiniMax 把 harness 当作 RL 环境的一部分 <a href="research.html#src-59" style="color:var(--clay);text-decoration:none">[59]</a><a href="research.html#src-67" style="color:var(--clay);text-decoration:none">[67]</a><a href="research.html#src-68" style="color:var(--clay);text-decoration:none">[68]</a><a href="research.html#src-83" style="color:var(--clay);text-decoration:none">[83]</a><a href="research.html#src-94" style="color:var(--clay);text-decoration:none">[94]</a>。</li></ul>
+<p><b><a href="research.html#s3" style="color:var(--clay)">读研究全文 §3 实验室逐家解剖 →</a></b></p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="academia">
+  <h2><span class="n">10</span>学术界：六条研究线</h2>
+  
+<ul><li>多角色 MARL 共训：算力对齐下多半不成立，同结构单 agent RL 能打平或超过 <a href="research.html#src-107" style="color:var(--clay);text-decoration:none">[107]</a>。</li>
+<li>训练出的 orchestrator / router：省钱，但不是 MAS 意义上的算力对齐 <a href="research.html#src-108" style="color:var(--clay);text-decoration:none">[108]</a><a href="research.html#src-109" style="color:var(--clay);text-decoration:none">[109]</a>。</li>
+<li>原生并行 fork/join：赢在延迟和吞吐，准确率大致持平 <a href="research.html#src-112" style="color:var(--clay);text-decoration:none">[112]</a><a href="research.html#src-113" style="color:var(--clay);text-decoration:none">[113]</a>。</li>
+<li>latent / KV 通信：2026 下半年三项审计为负 <a href="research.html#src-116" style="color:var(--clay);text-decoration:none">[116]</a><a href="research.html#src-117" style="color:var(--clay);text-decoration:none">[117]</a><a href="research.html#src-118" style="color:var(--clay);text-decoration:none">[118]</a>。</li>
+<li>自博弈环境：作为数据引擎成立 <a href="research.html#src-119" style="color:var(--clay);text-decoration:none">[119]</a><a href="research.html#src-64" style="color:var(--clay);text-decoration:none">[64]</a>；学到的上下文折叠：成立，但可恢复压缩比有损折叠更稳 <a href="research.html#src-120" style="color:var(--clay);text-decoration:none">[120]</a><a href="research.html#src-121" style="color:var(--clay);text-decoration:none">[121]</a>。</li></ul>
+<p>综述 <a href="research.html#src-122" style="color:var(--clay);text-decoration:none">[122]</a>：没有任何显式 RL 方法学习「何时停止」。</p>
+<p><b><a href="research.html#s4" style="color:var(--clay)">读研究全文 §4 学术前沿 →</a></b></p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="stack">
+  <h2><span class="n">11</span>harness 层五件事</h2>
+  
+<ul><li><b>身份</b>：agent = workload（WIMSE / SPIFFE / OAuth），凭据放 vault，模型不可见 <a href="research.html#src-140" style="color:var(--clay);text-decoration:none">[140]</a><a href="research.html#src-141" style="color:var(--clay);text-decoration:none">[141]</a><a href="research.html#src-29" style="color:var(--clay);text-decoration:none">[29]</a>。</li>
+<li><b>授权与撤销</b>：WAG 由资源侧的授权服务器按自己的策略决定；撤销后缓存的决策 MUST NOT 继续使用；Okta 的 kill switch <a href="research.html#src-142" style="color:var(--clay);text-decoration:none">[142]</a><a href="research.html#src-140" style="color:var(--clay);text-decoration:none">[140]</a><a href="research.html#src-143" style="color:var(--clay);text-decoration:none">[143]</a>。</li>
+<li><b>持久化</b>：Managed Agents 的 session 是 append-only 事件日志，崩溃后从最后一个事件恢复；Temporal 接管 agent 生命周期 <a href="research.html#src-29" style="color:var(--clay);text-decoration:none">[29]</a><a href="research.html#src-145" style="color:var(--clay);text-decoration:none">[145]</a>。</li>
+<li><b>协议</b>：MCP 2026-07-28 无状态核心、废弃 Sampling；A2A v1.0 签名 Agent Card、原生 tenant <a href="research.html#src-148" style="color:var(--clay);text-decoration:none">[148]</a><a href="research.html#src-153" style="color:var(--clay);text-decoration:none">[153]</a>。</li>
+<li><b>审计</b>：防篡改；OTel GenAI semconv 至今仍是 Development 状态 <a href="research.html#src-140" style="color:var(--clay);text-decoration:none">[140]</a><a href="research.html#src-157" style="color:var(--clay);text-decoration:none">[157]</a>。</li></ul>
+<p><b><a href="research.html#s6" style="color:var(--clay)">读研究全文 §6 Harness 层 →</a></b></p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="jin">
+  <h2><span class="n">12</span>2027：进权重的判断</h2>
+  
+<div class="mine"><b>Miko 图解：</b>八个判断与置信度（到 2027-12-31 成立的主观概率，全部是推断）。<svg viewBox="0 0 680 432" width="100%" role="img" aria-label="2027 年八个判断 J1 到 J8 及置信度" font-family="Noto Sans SC,PingFang SC,WenQuanYi Zen Hei,sans-serif" style="max-width:680px;display:block;margin:10px auto"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5e5d59"/></marker><marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d97757"/></marker></defs><text x="340" y="24" font-size="16" fill="#141413" font-weight="bold" text-anchor="middle">2027 的八个判断与置信度</text><text x="20" y="64" font-size="13.5" fill="#d97757" font-weight="bold" text-anchor="start">(a) 正在或将会被训练进模型</text><text x="20" y="91" font-size="13" fill="#d97757" font-weight="bold" text-anchor="start">J1</text><text x="50" y="91.0" font-size="12" fill="#141413" font-weight="normal" text-anchor="start">compaction 与交接摘要成为标准训练能力</text><rect x="330" y="79" width="290.0" height="18" rx="4" fill="#f0eee6" stroke="none" stroke-width="1.5"/><rect x="330" y="79" width="232.0" height="18" rx="4" fill="#d97757" stroke="none" stroke-width="1.5"/><text x="568.0" y="93" font-size="12.5" fill="#d97757" font-weight="bold" text-anchor="start">~80%</text><text x="20" y="125" font-size="13" fill="#d97757" font-weight="bold" text-anchor="start">J2</text><text x="50" y="125.0" font-size="12" fill="#141413" font-weight="normal" text-anchor="start">再有一家闭源前沿实验室声称训练编排策略</text><rect x="330" y="113" width="290.0" height="18" rx="4" fill="#f0eee6" stroke="none" stroke-width="1.5"/><rect x="330" y="113" width="188.5" height="18" rx="4" fill="#d97757" stroke="none" stroke-width="1.5"/><text x="524.5" y="127" font-size="12.5" fill="#d97757" font-weight="bold" text-anchor="start">~65%</text><text x="20" y="159" font-size="13" fill="#d97757" font-weight="bold" text-anchor="start">J3</text><text x="50" y="159.0" font-size="12" fill="#141413" font-weight="normal" text-anchor="start">合作倾向经 group reward 部分进权重</text><rect x="330" y="147" width="290.0" height="18" rx="4" fill="#f0eee6" stroke="none" stroke-width="1.5"/><rect x="330" y="147" width="159.5" height="18" rx="4" fill="#d97757" stroke="none" stroke-width="1.5"/><text x="495.5" y="161" font-size="12.5" fill="#d97757" font-weight="bold" text-anchor="start">~55%</text><text x="20" y="193" font-size="13" fill="#d97757" font-weight="bold" text-anchor="start">J4</text><text x="50" y="193.0" font-size="12" fill="#141413" font-weight="normal" text-anchor="start">跨模型 latent / KV 通信进不了前沿生产</text><rect x="330" y="181" width="290.0" height="18" rx="4" fill="#f0eee6" stroke="none" stroke-width="1.5"/><rect x="330" y="181" width="246.5" height="18" rx="4" fill="#d97757" stroke="none" stroke-width="1.5"/><text x="582.5" y="195" font-size="12.5" fill="#d97757" font-weight="bold" text-anchor="start">~85%</text><text x="20" y="234" font-size="13.5" fill="#141413" font-weight="bold" text-anchor="start">(b) 留在 harness</text><text x="20" y="261" font-size="13" fill="#141413" font-weight="bold" text-anchor="start">J5</text><text x="50" y="261.0" font-size="12" fill="#141413" font-weight="normal" text-anchor="start">身份、凭据、授权、持久化、协议、审计留在外部</text><rect x="330" y="249" width="290.0" height="18" rx="4" fill="#f0eee6" stroke="none" stroke-width="1.5"/><rect x="330" y="249" width="261.0" height="18" rx="4" fill="#141413" stroke="none" stroke-width="1.5"/><text x="597.0" y="263" font-size="12.5" fill="#141413" font-weight="bold" text-anchor="start">~90%</text><text x="20" y="295" font-size="13" fill="#141413" font-weight="bold" text-anchor="start">J6</text><text x="50" y="295.0" font-size="12" fill="#141413" font-weight="normal" text-anchor="start">协调状态留在外部，但「模型写 harness」成主流</text><rect x="330" y="283" width="290.0" height="18" rx="4" fill="#f0eee6" stroke="none" stroke-width="1.5"/><rect x="330" y="283" width="203.0" height="18" rx="4" fill="#141413" stroke="none" stroke-width="1.5"/><text x="539.0" y="297" font-size="12.5" fill="#141413" font-weight="bold" text-anchor="start">~70%</text><text x="20" y="329" font-size="13" fill="#141413" font-weight="bold" text-anchor="start">J7</text><text x="50" y="329.0" font-size="12" fill="#141413" font-weight="normal" text-anchor="start">外部验证仍是 harness 的结构件</text><rect x="330" y="317" width="290.0" height="18" rx="4" fill="#f0eee6" stroke="none" stroke-width="1.5"/><rect x="330" y="317" width="217.5" height="18" rx="4" fill="#141413" stroke="none" stroke-width="1.5"/><text x="553.5" y="331" font-size="12.5" fill="#141413" font-weight="bold" text-anchor="start">~75%</text><text x="20" y="363" font-size="13" fill="#141413" font-weight="bold" text-anchor="start">J8</text><text x="50" y="363.0" font-size="12" fill="#141413" font-weight="normal" text-anchor="start">托管 runtime 成为默认入口，子状态不透明</text><rect x="330" y="351" width="290.0" height="18" rx="4" fill="#f0eee6" stroke="none" stroke-width="1.5"/><rect x="330" y="351" width="203.0" height="18" rx="4" fill="#141413" stroke="none" stroke-width="1.5"/><text x="539.0" y="365" font-size="12.5" fill="#141413" font-weight="bold" text-anchor="start">~70%</text><line x1="475.0" y1="70" x2="475.0" y2="382" stroke="#5e5d59" stroke-width="1" stroke-dasharray="5 4"/><text x="475.0" y="396" font-size="10.5" fill="#5e5d59" font-weight="normal" text-anchor="middle">50%</text><text x="340" y="420" font-size="11" fill="#5e5d59" font-weight="normal" text-anchor="middle">置信度 = Miko 对「到 2027-12-31 该判断成立」的主观概率，全部是【推断】</text></svg></div>
+<ul><li><b>J1</b> compaction 和上下文交接摘要成为前沿旗舰的标准训练能力，~80%。</li>
+<li><b>J2</b> 至少再有一家闭源前沿实验室（Anthropic 或 Google）公开声称训练了编排策略，~65%。</li>
+<li><b>J3</b> 合作倾向经多 agent RL（group reward）部分进权重；消息载体仍是 harness 通道上的文本，~55%。</li>
+<li><b>J4</b> 跨模型 latent / KV 通信不会进入前沿生产系统，~85%（指「不会」）。</li></ul>
+<p><b><a href="research.html#s8a" style="color:var(--clay)">读研究全文 §8(a) 判断 →</a></b></p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="jout">
+  <h2><span class="n">13</span>2027：留 harness 的判断</h2>
+  
+<ul><li><b>J5</b> 身份、凭据、授权与撤销、持久化、跨组织协议、审计仍然 100% 在模型之外，~90%。</li>
+<li><b>J6</b> 共享协调状态仍在外部，但「模型写 harness」成为主流：模型自己建表、写 workflow、改 scaffold，~70%。harness 的职责从「写编排逻辑」转向「约束模型写出的编排逻辑」。</li>
+<li><b>J7</b> 外部验证（可执行测试、干净上下文的独立审查）仍是 harness 的结构件，~75%。</li>
+<li><b>J8</b> 托管 runtime 成为默认入口，部分子状态对开发者不透明，~70%。</li></ul>
+<p><b><a href="research.html#s8b" style="color:var(--clay)">读研究全文 §8(b) 判断 →</a></b></p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="falsify">
+  <h2><span class="n">14</span>什么会推翻判断</h2>
+  
+<ul><li>J2：到 2027 年底，除 OpenAI 和 Moonshot 外没有任何前沿实验室在一手材料中声称训练 spawn 或分解策略。</li>
+<li>J3：某家旗舰的 system card 或技术报告明确描述带 group reward 的多 agent RL 环境并公布消融（会证明判断成立）；反之主流报告仍只写单 agent 长时程 RL。</li>
+<li>J4：出现算力对齐、跨任务稳定、通过因果消融的 latent 通信结果，并被前沿实验室采用。</li>
+<li>J6：出现 &gt;100 个 agent、完全不依赖外部共享状态的前沿演示，并在长任务上可复现。</li>
+<li>J7：去掉外部验证、只靠自检，长时程任务错误率不升反降，并有 METR 之类第三方复核。</li></ul>
+<p><b><a href="research.html#s8" style="color:var(--clay)">读研究全文 §8 全部推翻条件 →</a></b></p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="arch">
+  <h2><span class="n">15</span>对架构的含义</h2>
+  
+<div class="mine"><b>Miko 图解：</b>以 Miko OS 的 Chief &gt; project lead &gt; sessions 分层为例。<svg viewBox="0 0 680 438" width="100%" role="img" aria-label="常驻 agent 系统架构建议：Chief、project lead、session 三层表达权限范围，harness 负责预算、凭据、日志、消息信任、停止与审计；默认单 session" font-family="Noto Sans SC,PingFang SC,WenQuanYi Zen Hei,sans-serif" style="max-width:680px;display:block;margin:10px auto"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5e5d59"/></marker><marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d97757"/></marker></defs><text x="340" y="24" font-size="15" fill="#141413" font-weight="bold" text-anchor="middle">常驻 agent 系统：层级表达权限与归属，不写死推理流程</text><text x="340" y="44" font-size="11.5" fill="#5e5d59" font-weight="normal" text-anchor="middle">以 Miko OS 的 Chief &gt; project lead &gt; sessions 分层为例（Miko 按报告 §10.1 画）</text><rect x="150" y="60" width="220" height="52" rx="10" fill="#141413" stroke="#141413" stroke-width="1.5"/><text x="260.0" y="83.0" font-size="13.5" fill="#ffffff" font-weight="bold" text-anchor="middle">Chief</text><text x="260.0" y="100.0" font-size="11.5" fill="#e8e4da" font-weight="normal" text-anchor="middle">持有用户授权的最大范围</text><rect x="40" y="150" width="200" height="52" rx="10" fill="#fbe9e1" stroke="#d97757" stroke-width="1.5"/><text x="140.0" y="173.0" font-size="13.5" fill="#141413" font-weight="bold" text-anchor="middle">project lead A</text><text x="140.0" y="190.0" font-size="11.5" fill="#5e5d59" font-weight="normal" text-anchor="middle">项目范围的凭据代理</text><line x1="260" y1="112" x2="140" y2="148" stroke="#5e5d59" stroke-width="1.6" marker-end="url(#ah)"/><rect x="280" y="150" width="200" height="52" rx="10" fill="#fbe9e1" stroke="#d97757" stroke-width="1.5"/><text x="380.0" y="173.0" font-size="13.5" fill="#141413" font-weight="bold" text-anchor="middle">project lead B</text><text x="380.0" y="190.0" font-size="11.5" fill="#5e5d59" font-weight="normal" text-anchor="middle">项目范围的凭据代理</text><line x1="260" y1="112" x2="380" y2="148" stroke="#5e5d59" stroke-width="1.6" marker-end="url(#ah)"/><rect x="40" y="240" width="92" height="48" rx="10" fill="#ffffff" stroke="#d9d5c8" stroke-width="1.5"/><text x="86.0" y="261.0" font-size="12.5" fill="#141413" font-weight="bold" text-anchor="middle">session</text><text x="86.0" y="278.0" font-size="10.5" fill="#5e5d59" font-weight="normal" text-anchor="middle">任务级短期 token</text><line x1="140" y1="202" x2="86" y2="238" stroke="#5e5d59" stroke-width="1.6" marker-end="url(#ah)"/><rect x="150" y="240" width="92" height="48" rx="10" fill="#ffffff" stroke="#d9d5c8" stroke-width="1.5"/><text x="196.0" y="261.0" font-size="12.5" fill="#141413" font-weight="bold" text-anchor="middle">session</text><text x="196.0" y="278.0" font-size="10.5" fill="#5e5d59" font-weight="normal" text-anchor="middle">任务级短期 token</text><line x1="140" y1="202" x2="196" y2="238" stroke="#5e5d59" stroke-width="1.6" marker-end="url(#ah)"/><rect x="280" y="240" width="92" height="48" rx="10" fill="#ffffff" stroke="#d9d5c8" stroke-width="1.5"/><text x="326.0" y="261.0" font-size="12.5" fill="#141413" font-weight="bold" text-anchor="middle">session</text><text x="326.0" y="278.0" font-size="10.5" fill="#5e5d59" font-weight="normal" text-anchor="middle">任务级短期 token</text><line x1="380" y1="202" x2="326" y2="238" stroke="#5e5d59" stroke-width="1.6" marker-end="url(#ah)"/><rect x="390" y="240" width="92" height="48" rx="10" fill="#ffffff" stroke="#d9d5c8" stroke-width="1.5"/><text x="436.0" y="261.0" font-size="12.5" fill="#141413" font-weight="bold" text-anchor="middle">session</text><text x="436.0" y="278.0" font-size="10.5" fill="#5e5d59" font-weight="normal" text-anchor="middle">任务级短期 token</text><line x1="380" y1="202" x2="436" y2="238" stroke="#5e5d59" stroke-width="1.6" marker-end="url(#ah)"/><text x="255" y="312" font-size="11.5" fill="#d97757" font-weight="bold" text-anchor="middle">spawn 几个、怎么拆：交给模型（J2）；harness 只设上限</text><rect x="500" y="60" width="160" height="252" rx="12" fill="#f0eee6" stroke="#d9d5c8" stroke-width="1.5"/><text x="580" y="84" font-size="13" fill="#141413" font-weight="bold" text-anchor="middle">harness 负责</text><rect x="512" y="98" width="136" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.5"/><text x="580" y="116" font-size="11" fill="#141413" font-weight="normal" text-anchor="middle">预算与并发上限</text><rect x="512" y="132" width="136" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.5"/><text x="580" y="150" font-size="11" fill="#141413" font-weight="normal" text-anchor="middle">凭据放 vault / 代理</text><rect x="512" y="166" width="136" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.5"/><text x="580" y="184" font-size="11" fill="#141413" font-weight="normal" text-anchor="middle">append-only 事件日志</text><rect x="512" y="200" width="136" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.5"/><text x="580" y="218" font-size="11" fill="#141413" font-weight="normal" text-anchor="middle">消息签名、一律不可信</text><rect x="512" y="234" width="136" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.5"/><text x="580" y="252" font-size="11" fill="#141413" font-weight="normal" text-anchor="middle">停止与完成核验</text><rect x="512" y="268" width="136" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.5"/><text x="580" y="286" font-size="11" fill="#141413" font-weight="normal" text-anchor="middle">agent 间流量审计</text><rect x="20" y="330" width="640" height="96" rx="12" fill="#ffffff" stroke="#141413" stroke-width="1.5"/><text x="340" y="354" font-size="13.5" fill="#141413" font-weight="bold" text-anchor="middle">默认单 session；只有四类场景才 spawn</text><rect x="32" y="368" width="148" height="28" rx="6" fill="#fbe9e1" stroke="none" stroke-width="1.5"/><text x="106" y="387" font-size="11" fill="#141413" font-weight="normal" text-anchor="middle">只读的广度搜索</text><rect x="190" y="368" width="148" height="28" rx="6" fill="#fbe9e1" stroke="none" stroke-width="1.5"/><text x="264" y="387" font-size="11" fill="#141413" font-weight="normal" text-anchor="middle">干净上下文的审查 / 验证</text><rect x="348" y="368" width="148" height="28" rx="6" fill="#fbe9e1" stroke="none" stroke-width="1.5"/><text x="422" y="387" font-size="11" fill="#141413" font-weight="normal" text-anchor="middle">有明确指标的并行搜索</text><rect x="506" y="368" width="148" height="28" rx="6" fill="#fbe9e1" stroke="none" stroke-width="1.5"/><text x="580" y="387" font-size="11" fill="#141413" font-weight="normal" text-anchor="middle">需要新鲜上下文的长任务</text><text x="340" y="416" font-size="11.5" fill="#d97757" font-weight="bold" text-anchor="middle">每个项目的写操作保持单线程，或 worktree 隔离 + claim 再合并</text></svg></div>
+<ul><li>层级用来表达<b>权限和归属</b>，不用来写死推理流程；spawn 几个、怎么拆交给模型，harness 只设上限。</li>
+<li>默认单 session；只在只读广度搜索、干净上下文审查、有明确指标的并行搜索、需要新鲜上下文的长任务这四类场景才 spawn <a href="research.html#src-125" style="color:var(--clay);text-decoration:none">[125]</a><a href="research.html#src-128" style="color:var(--clay);text-decoration:none">[128]</a><a href="research.html#src-36" style="color:var(--clay);text-decoration:none">[36]</a><a href="research.html#src-134" style="color:var(--clay);text-decoration:none">[134]</a>。</li>
+<li>跨 session 的消息一律当作不可信输入；消息签名让注入成功率从 31% 降到 2.8% <a href="research.html#src-138" style="color:var(--clay);text-decoration:none">[138]</a>。</li>
+<li>推理系统侧的机会：fork/join 前缀复用、按关键路径调度、托管 multi-agent 的调度 <a href="research.html#src-112" style="color:var(--clay);text-decoration:none">[112]</a><a href="research.html#src-74" style="color:var(--clay);text-decoration:none">[74]</a><a href="research.html#src-3" style="color:var(--clay);text-decoration:none">[3]</a>。</li></ul>
+<p><b><a href="research.html#s10" style="color:var(--clay)">读研究全文 §10 架构决策 →</a></b></p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="gaps">
+  <h2>研究与工业的差距</h2>
+  
+<ul><li>规模：讲者说学术界公开的 MAS 没见过超过约 100 个 agent <a href="research.html#src-159" style="color:var(--clay);text-decoration:none">[159]</a>；工业里有约 43,000 个并发 agent（作者自报）<a href="research.html#src-28" style="color:var(--clay);text-decoration:none">[28]</a>。</li>
+<li>训练：学术 MARL 在 1.7B–8B 规模，算力对齐时常无增益 <a href="research.html#src-105" style="color:var(--clay);text-decoration:none">[105]</a><a href="research.html#src-107" style="color:var(--clay);text-decoration:none">[107]</a>；前沿公开方法只有 PARL <a href="research.html#src-74" style="color:var(--clay);text-decoration:none">[74]</a>。</li>
+<li>通信介质：学术做 latent / KV，审计为负；工业选可审计的文本（SQL、Git、文件、留言板）<a href="research.html#src-117" style="color:var(--clay);text-decoration:none">[117]</a><a href="research.html#src-24" style="color:var(--clay);text-decoration:none">[24]</a>。</li>
+<li>瓶颈：读完 1 个工作周的 agent 产出要 10 个以上工程师周，监督成本才是瓶颈 <a href="research.html#src-28" style="color:var(--clay);text-decoration:none">[28]</a>。</li></ul>
+<p>研究全文共 166 个来源、22 张 Miko 自绘图，并列出冲突与未能核实清单（§11）。</p>
+<p><b><a href="research.html#s9" style="color:var(--clay)">读研究全文 §9 研究与工业的差距 →</a></b></p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>本页与<a href="research.html">研究全文</a>都是 Miko 自己的综合研究，所有图均为 Miko 自绘，没有第三方图片。厂商和作者自报的数字未经独立复现，请看全文中的【一手】【二手】【推断】【作者自报】标注。</p>
+</footer>
+</div>
+</body>
+</html>
