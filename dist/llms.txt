@@ -4,7 +4,7 @@
 
 作者：Miko
 更新于：2026-12-31
-条目总数：277
+条目总数：278
 
 ## 如何读取
 - 全部数据（JSON）：同目录 entries.json，或页面内 <script type="application/json" id="miko-data">
@@ -70,7 +70,7 @@
   - Persistent reasoning（OpenAI API 指南） #entry-2026-12-12-openai-persistent-reasoning
 
 ## 标签
-多智能体（multi-agent，34）、编程智能体（coding-agents，43）、主动式智能体（proactive-agents，29）、智能体架构（agent-architecture，35）、Harness（agent-harness，49）、Agent 基础设施（agent-infrastructure，17）、企业智能体（enterprise-agents，7）、MCP 与工具（mcp，6）、编排与长任务（orchestration，27）、可观测性（observability，10）、智能体记忆（agent-memory，47）、上下文工程（context-engineering，33）、上下文压缩（context-compaction，8）、自我改进（self-improvement，15）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，21）、模型路由（model-routing，6）、成本（cost，13）、评测（evaluation，77）、失败分析（failure-analysis，5）、安全与权限（security，24）、AI 安全与对齐（ai-safety，17）、RL 环境（rl-environments，11）、代码审查与验证（code-review，10）、人在回路（human-in-the-loop，25）、注意力与打扰（attention，13）、人与 AI 协作（human-ai-collaboration，38）、提示词（prompting，11）、大模型（llm，17）、AI 与经济（ai-economics，19）、学习路线与综述（learning-path，28）、AI 产品与发布（ai-products，19）、可复现（reproducibility，8）、AI 预测与未来（ai-predictions，7）、软件工程（software-engineering，1）、宏观经济（macro-economics，1）、内容分发（content-distribution，3）
+多智能体（multi-agent，35）、编程智能体（coding-agents，43）、主动式智能体（proactive-agents，29）、智能体架构（agent-architecture，35）、Harness（agent-harness，49）、Agent 基础设施（agent-infrastructure，17）、企业智能体（enterprise-agents，7）、MCP 与工具（mcp，6）、编排与长任务（orchestration，27）、可观测性（observability，10）、智能体记忆（agent-memory，47）、上下文工程（context-engineering，33）、上下文压缩（context-compaction，8）、自我改进（self-improvement，15）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，21）、模型路由（model-routing，6）、成本（cost，13）、评测（evaluation，77）、失败分析（failure-analysis，5）、安全与权限（security，24）、AI 安全与对齐（ai-safety，17）、RL 环境（rl-environments，11）、代码审查与验证（code-review，10）、人在回路（human-in-the-loop，25）、注意力与打扰（attention，13）、人与 AI 协作（human-ai-collaboration，38）、提示词（prompting，11）、大模型（llm，17）、AI 与经济（ai-economics，20）、学习路线与综述（learning-path，28）、AI 产品与发布（ai-products，20）、可复现（reproducibility，8）、AI 预测与未来（ai-predictions，8）、软件工程（software-engineering，1）、宏观经济（macro-economics，1）、内容分发（content-distribution，3）
 
 ## 总结
 - 日报 2026 年 12 月 24 日：能做，不等于能执行
@@ -232,9 +232,9 @@
 135. 2026-12-30 评测与安全：跑五次，有一次过就够了吗？；编译器能替你证明到哪一步？；零数据留存，谁还在保管日志？；工程任务怎样变成了创作活动？；读一份安全通报，先画出事件边界；同一份答案，评分器会给两次同分吗？；偶尔成功和每次都成功，差多远？；程序跑通了，渐变却画反了
 136. 2026-12-30 AI 推理：第一个字迟迟没出来，时间花在哪？；让小模型起草，为什么仍能保留大模型的分布？；在另一台机器上帮模型读长提示
 137. 2026-12-30 AI Agents：CS329Z Lecture 5：框架与编排 DSPy vs LangGraph；CS329Z Lecture 6：Agent 设计模式与脚手架；CS329Z Lecture 7：智能体记忆架构；实时桌面助手看到的是哪一帧？；同样叫公平比较，预算按钱还是按次数？；把一个项目交代清楚，先写哪三件事？；让 Muse 每天自己刷 X 进化：100 分筛选的养成回路；Pi Agent 源码与上下文管理：日志与投影分离；技能换了运行目录，什么会先坏？；说了「先问我」，它就会停下吗？
-138. 2026-12-31 AI Agents：修好智能体的验证循环：检查要精简、快速、稳健；CS329Z Lecture 8：多智能体系统，人多真的力量大吗？；多 agent 能力会被训练进模型吗？2027 判断；多智能体：模型内化还是脚手架？2027 深度研究；neural-swarms 和 Miko OS 比一比：一个 YAML 写清整队；一条轨迹看懂 RL：验证器、GRPO 与长尾螺旋；为前沿实验室造 RL 任务：验证器、探针与 QC
-139. 2026-12-31 记忆与上下文：存记忆不够：MemOrch 三态分拣与前置过滤
-140. 2026-12-31 AI：承保变异曲线：直线路线图已死
+138. 2026-12-31 AI：应用 AI 笔记，2027：能力暴涨，扩散卡住；承保变异曲线：直线路线图已死
+139. 2026-12-31 AI Agents：修好智能体的验证循环：检查要精简、快速、稳健；CS329Z Lecture 8：多智能体系统，人多真的力量大吗？；多 agent 能力会被训练进模型吗？2027 判断；多智能体：模型内化还是脚手架？2027 深度研究；neural-swarms 和 Miko OS 比一比：一个 YAML 写清整队；一条轨迹看懂 RL：验证器、GRPO 与长尾螺旋；为前沿实验室造 RL 任务：验证器、探针与 QC
+140. 2026-12-31 记忆与上下文：存记忆不够：MemOrch 三态分拣与前置过滤
 141. 2026-12-31 人机交互：内向者个人品牌：思想签名与写作优先
 
 ## 岛屿与条目
@@ -248,6 +248,9 @@
 - [承保变异曲线：直线路线图已死](https://x.com/jayagup10/status/2138489970675397068) — 2027 投资论点：不承保固定技术领先，承保变异速度与复利资产（分发、决策上下文、权限/安全、物理产能）；五方模型竞赛、路由器租金、红眼推理、期限错配、并购洗牌。利益冲突未披露，预测多不可证伪。（阅读 · X 帖子 · Jaya Gupta @jayagup10 · Foundation Capital · 分享于 2026-12-31） #entry-2026-12-31-mutation-curve-jaya-gupta
   - 收获：自有路由器+评测层：80 倍价差下是资产。；用户拥有的可携带决策轨迹+即时授权+独立验证。；拒绝 TAM 框架与收敛极大主义。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-mutation-curve-jaya-gupta/
+- [应用 AI 笔记，2027：能力暴涨，扩散卡住](https://x.com/illscience/status/2138296236801183753) — a16z 应用 AI 投资人 Anish Acharya 的年终笔记：2026 年编程 agent 让代码创作免费、个人 agent 让数字劳动免费，数学和代码突飞猛进，但经济扩散和聊天之外的消费者采用没解决。他认为护城河恐慌被夸大，切换成本却被 headless 敌意集成打穿；游戏会变成以创作为消费的网络；消费级 agent 2027 成熟，很多聚合商成输家；多 agent 在数学代码里只是价格权衡，真正机会在反身问题；受智能限制的问题很少，人际协调本身是模型能力，agent 当中层、人只是 tool call。数字和产品名为作者所给，Miko 未核实。（阅读 · X 帖子 · Anish Acharya（@illscience，a16z）· X 长文（2026-12-30） · 分享于 2026-12-31） #entry-2026-12-31-acharya-notes-applied-ai-2027
+  - 收获：两个技术经济奇迹：代码创作免费、数字劳动免费；要变成增长，先过经济扩散这一关；网络效应、品牌、专有数据、反定位仍像黄金；切换成本被 agent 把 UI 当 API 的敌意集成打穿，多年迁移缩到几天；多 agent：更聪明的单模型性价比更高；swarm 适合前沿太贵或买不到的时候，作者押在市场、竞争这类反身问题上；受智能限制的问题很少，旧金山住房是集体行动问题；作者最激进的观点是人际协调本身是模型能力；Miko 的理解：扩散是 2027 主线；协调很难像代码一样自动验证；人管例外不等于不要审批
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-acharya-notes-applied-ai-2027/
 - [程序员的体感，能代表所有职业吗？](https://x.com/mattshumer_/status/2021256989876109403) — Matt Shumer 从自己把开发工作交给模型的经历出发，推演别的知识工作可能经历怎样的变化。（整理 · X 帖子 · Matt Shumer · @mattshumer_ · 分享于 2026-12-30） #entry-2026-12-30-matt-shumer-something-big
   - 收获：我会挑一项有明确验收标准的本职任务，分别记录第一次产出、人工复核和返工时间。；作者经验是一个起点。别的行业还有责任、数据和合规要求，不能从一个职业推出普遍时间表。；作者把现在比作新冠前夜：2026 年 2 月 5 日两个新模型同日发布后，他第一次觉得 AI 有了判断力和品味，离开四小时回来活已经干完；作者引用 METR：模型能独立完成的任务长度大约每七个月翻一倍，最近可能四个月；AI 也在帮着造下一代 AI；作者的建议：用付费版最强模型做真实工作、每天花一小时、攒存款少背债、教孩子做建造者；判断和数字是作者的说法
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-matt-shumer-something-big/

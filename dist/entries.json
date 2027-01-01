@@ -8594,6 +8594,49 @@
    "sharedAt": "2026-12-30"
   },
   {
+   "id": "2026-12-31-acharya-notes-applied-ai-2027",
+   "section": "ai",
+   "act": "read",
+   "type": "x",
+   "channel": "reading",
+   "title": "应用 AI 笔记，2027：能力暴涨，扩散卡住",
+   "url": "https://x.com/illscience/status/2138296236801183753",
+   "source": "Anish Acharya（@illscience，a16z）· X 长文（2026-12-30）",
+   "topic": "AI 预测与未来",
+   "summary": "a16z 应用 AI 投资人 Anish Acharya 的年终笔记：2026 年编程 agent 让代码创作免费、个人 agent 让数字劳动免费，数学和代码突飞猛进，但经济扩散和聊天之外的消费者采用没解决。他认为护城河恐慌被夸大，切换成本却被 headless 敌意集成打穿；游戏会变成以创作为消费的网络；消费级 agent 2027 成熟，很多聚合商成输家；多 agent 在数学代码里只是价格权衡，真正机会在反身问题；受智能限制的问题很少，人际协调本身是模型能力，agent 当中层、人只是 tool call。数字和产品名为作者所给，Miko 未核实。",
+   "insights": [
+    "两个技术经济奇迹：代码创作免费、数字劳动免费；要变成增长，先过经济扩散这一关",
+    "网络效应、品牌、专有数据、反定位仍像黄金；切换成本被 agent 把 UI 当 API 的敌意集成打穿，多年迁移缩到几天",
+    "多 agent：更聪明的单模型性价比更高；swarm 适合前沿太贵或买不到的时候，作者押在市场、竞争这类反身问题上",
+    "受智能限制的问题很少，旧金山住房是集体行动问题；作者最激进的观点是人际协调本身是模型能力",
+    "Miko 的理解：扩散是 2027 主线；协调很难像代码一样自动验证；人管例外不等于不要审批"
+   ],
+   "tags": [
+    "ai-predictions",
+    "ai-economics",
+    "multi-agent",
+    "ai-products"
+   ],
+   "keywords": [
+    "anish-acharya",
+    "a16z",
+    "applied-ai",
+    "2027",
+    "economic-diffusion",
+    "switching-costs",
+    "hostile-integration",
+    "consumer-agents",
+    "computer-use",
+    "swarms",
+    "agent-fams",
+    "game-creation",
+    "earth-modded",
+    "coordination"
+   ],
+   "sharedAt": "2026-12-31",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-acharya-notes-applied-ai-2027/"
+  },
+  {
    "act": "read",
    "channel": "reading",
    "id": "2026-12-31-agent-verification-loop-ben-holmes",
@@ -10519,6 +10562,13 @@
     "format": "一图精读",
     "title": "多 agent 能力会被训练进模型吗？2027 判断",
     "parent": "2026-12-31-mas-internalization-2027",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-31-acharya-notes-applied-ai-2027",
+    "format": "一图精读",
+    "title": "应用 AI 笔记，2027：能力暴涨，扩散卡住",
+    "parent": "2026-12-31-acharya-notes-applied-ai-2027",
     "target": "img/one-pager.webp"
    },
    {
@@ -13223,6 +13273,15 @@
      "memory"
     ],
     "label": "论文"
+   },
+   "2026-12-31-acharya-notes-applied-ai-2027": {
+    "channel": "reading",
+    "subjects": [
+     "teams",
+     "people"
+    ],
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
    },
    "2026-12-31-agent-verification-loop-ben-holmes": {
     "channel": "reading",

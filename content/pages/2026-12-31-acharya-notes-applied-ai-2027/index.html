@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂：Anish Acharya《应用 AI 笔记，2027》</title>
+<meta name="claude:search" content="Anish Acharya（a16z，@illscience）《Notes on Applied AI, 2027》精读：2026 年代码创作和数字劳动变免费，但经济扩散和消费者采用没解决；一切都是代码、数学是通用性的下一级；护城河恐慌被夸大，切换成本被 headless 敌意集成打穿；游戏网络以创作为消费，Earth Modded；电脑操作与消费级 agent，聚合商因信息不对称成为输家；多 agent swarm 何时值得、反身问题；受智能限制的问题很少，人际协调是模型能力，agent 当中层；AGI or die 文化；乐观不足是被低估的风险。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>Anish Acharya《应用 AI 笔记，2027》：能力暴涨，扩散卡住</h1>
+  <p>Anish Acharya（@illscience，a16z）· X 长文 · 2026-12-30 · 约 9 分钟读完 · <a href="https://x.com/illscience/status/2138296236801183753">X 原文</a> · <a href="https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-mas-internalization-2027/">相关：多 agent 会被训进模型吗</a></p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="8242" alt="一图读懂：1 主线：代码和数字劳动变免费，但扩散卡住；2 文中数字；3 通用性阶梯：代码、数学、物理化学、生物；4 护城河四样仍有效；5 切换成本被 headless 集成打穿；6 游戏网络以创作为消费；7 消费级 agent 的 2027；8 聚合商可能是输家；9 多 agent 何时值得；10 扩散的瓶颈在协调，协调是模型能力；11 圈内文化；12 乐观不足；13 核实情况；14 Miko 的读法；结论：先信能验证的部分。">
+  <a href="#core" style="left:5.56%;top:8.30%;width:88.89%;height:8.73%"><span>core</span></a>
+  <a href="#nums" style="left:5.56%;top:17.90%;width:88.89%;height:7.67%"><span>nums</span></a>
+  <a href="#ladder" style="left:5.56%;top:26.44%;width:88.89%;height:9.08%"><span>ladder</span></a>
+  <a href="#moats" style="left:5.56%;top:36.39%;width:43.52%;height:6.72%"><span>moats</span></a>
+  <a href="#switch" style="left:50.93%;top:36.39%;width:43.52%;height:6.72%"><span>switch</span></a>
+  <a href="#games" style="left:5.56%;top:43.99%;width:88.89%;height:6.25%"><span>games</span></a>
+  <a href="#agents" style="left:5.56%;top:51.11%;width:43.52%;height:6.19%"><span>agents</span></a>
+  <a href="#losers" style="left:50.93%;top:51.11%;width:43.52%;height:6.19%"><span>losers</span></a>
+  <a href="#swarm" style="left:5.56%;top:58.17%;width:88.89%;height:5.92%"><span>swarm</span></a>
+  <a href="#diffusion" style="left:5.56%;top:64.96%;width:88.89%;height:10.80%"><span>diffusion</span></a>
+  <a href="#culture" style="left:5.56%;top:76.64%;width:43.52%;height:6.72%"><span>culture</span></a>
+  <a href="#future" style="left:50.93%;top:76.64%;width:43.52%;height:6.72%"><span>future</span></a>
+  <a href="#verify" style="left:5.56%;top:84.23%;width:43.52%;height:7.72%"><span>verify</span></a>
+  <a href="#miko" style="left:50.93%;top:84.23%;width:43.52%;height:7.72%"><span>miko</span></a>
+  <a href="#verdict" style="left:5.56%;top:92.82%;width:88.89%;height:3.88%"><span>verdict</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 主线</a><a href="#nums">2 数字</a><a href="#ladder">3 通用性</a><a href="#moats">4 护城河</a><a href="#switch">5 切换成本</a><a href="#games">6 游戏</a><a href="#agents">7 消费级 agent</a><a href="#losers">8 输赢</a><a href="#swarm">9 多 agent</a><a href="#diffusion">10 扩散</a><a href="#culture">11 文化</a><a href="#future">12 结尾</a><a href="#verify">13 核实</a><a href="#miko">14 读法</a><a href="#verdict">结论</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>一句话：能力暴涨，扩散卡住</h2>
+  
+<p class="box">本页是 Miko 中文精读和自制图解，不是全文译本。原文配图请从上方的原文链接查看（原文只有一张封面插画）。</p>
+
+<p>Anish Acharya 是 a16z 做应用 AI 投资的合伙人（X 简介里写着他在 Krea、Deel、Happy Robot 等公司的董事会）。12 月 30 日，他在 X 上发了一篇约 9 分钟读完的长文《Notes on Applied AI, 2027》，回顾 2026、展望 2027。截至 2027-01-01 我们读到时，这篇有 15.2 万次浏览、917 次收藏。</p>
+<p>开头一句就是全文的张力：数学和代码的成果惊人，而“经济扩散、聊天之外的消费者采用”这些平凡的问题，依然顽固地没有解决。他说这一年让人既像陷入狂热，又像想象力不够。</p>
+<p>他把 2026 年总结为 <b>两个技术经济奇迹</b>：编程 agent 成熟，让<b>代码创作免费</b>；个人 agent 出现，让<b>数字劳动免费</b>。再加上本来免费的软件分发，这“应该”带来巨大的消费者剩余和增长。全文后半段就在回答：为什么还没有。</p>
+<div class="mine"><b>Miko 解读：</b>这是一篇立场鲜明的年终随笔，不是研究报告。作者是投资人，游戏、消费级 agent 这些判断也是从投资人的位置看的。下面这张图是我们画的全文论证结构：两样东西变免费，但要先过“扩散”这一关。<svg viewBox="0 0 720 264" width="100%" role="img" aria-label="两样东西变免费，推高消费者剩余，但要先过经济扩散这一关" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e5d59"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><rect width="720" height="264" fill="#faf9f5"/><text x="16" y="28" font-size="14" font-weight="700" fill="#141413" text-anchor="start">作者的 2026 总账：两样东西变免费，卡在扩散</text><rect x="16" y="52" width="190" height="60" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="111.0" y="78.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">代码创作免费</text><text x="111.0" y="97.0" text-anchor="middle" font-size="12" fill="#5e5d59">编程 agent 成熟</text><rect x="16" y="124" width="190" height="60" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="111.0" y="150.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">数字劳动免费</text><text x="111.0" y="169.0" text-anchor="middle" font-size="12" fill="#5e5d59">个人 agent 出现</text><rect x="16" y="196" width="190" height="52" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="111.0" y="227.0" text-anchor="middle" font-size="14" font-weight="700" fill="#141413">软件分发本来免费</text><line x1="208" y1="82" x2="268" y2="140" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><line x1="208" y1="154" x2="268" y2="150" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><line x1="208" y1="222" x2="268" y2="160" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="270" y="112" width="170" height="76" rx="10" fill="#262624" stroke="#d9d5c8"/><text x="355.0" y="146.0" text-anchor="middle" font-size="15" font-weight="700" fill="#faf9f5">消费者剩余</text><text x="355.0" y="165.0" text-anchor="middle" font-size="12" fill="#e8e6dc">理论上应有巨大增长</text><line x1="442" y1="150" x2="510" y2="150" stroke="#d97757" stroke-width="2" marker-end="url(#ah2)"/><text x="476.0" y="140" text-anchor="middle" font-size="11" fill="#d97757">要先过这一关</text><rect x="512" y="104" width="192" height="92" rx="10" fill="#e3dacc" stroke="#d97757"/><text x="608.0" y="146.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">经济扩散</text><text x="608.0" y="165.0" text-anchor="middle" font-size="12" fill="#5e5d59">公司重组、人际协调、</text><text x="608" y="182" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="middle">消费者采用（聊天之外）</text><text x="512" y="228" font-size="12" font-weight="400" fill="#d97757" text-anchor="start">作者：牛市和超级牛市的差别，就差这一项</text><text x="512" y="248" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="start">图为 Miko 自绘，只画作者的论证结构</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="nums">
+  <h2><span class="n">2</span>文中的几个数</h2>
+  
+<p>原文数字不多，下面全部列出。它们都来自作者或他链接的帖子，<b>Miko 没有逐个核实</b>。</p>
+<div class="scroll"><table class="stack"><thead><tr><th>数</th><th>说的是什么</th><th>出处</th></tr></thead><tbody>
+<tr><td>2 个</td><td>技术经济奇迹：代码创作免费、数字劳动免费</td><td>作者的归纳</td></tr>
+<tr><td>8,000+ 次</td><td>Earth Modded 上线 4 天后被 mod 的次数</td><td>作者转述</td></tr>
+<tr><td>100 万+ 次</td><td>同期游玩次数；“同时有成千上万人在玩”</td><td>作者转述</td></tr>
+<tr><td>30 倍</td><td>Spawn 花在 token 上的钱相对工资总额</td><td>作者链接的帖子</td></tr>
+<tr><td>1,000 万人</td><td>每天在 X 上的人</td><td>作者</td></tr>
+<tr><td>1,750 亿美元</td><td>这些人掌握购买决策的收入规模</td><td>作者</td></tr>
+</tbody></table></div>
+<div class="mine"><b>Miko 解读：</b>“1,000 万人左右 1,750 亿美元收入”是作者用来解释“科技圈为什么更向内看”的，他说这“某种意义上很理性”：你的客户就在 X 上。我们没有去查这个数的出处，只当作作者的说法。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="ladder">
+  <h2><span class="n">3</span>通用性阶梯：代码之后是数学</h2>
+  
+<p>第一节标题是 “Code all the way down”（一切都是代码）。作者说 2026 年是代码通用性的真实案例，并称赞 Anthropic 在 2023 年就把公司押在这上面。</p>
+<ul>
+<li><b>代码生成视频。</b>下半年编程 agent 用代码生成了照片级视频。作者由此发问：如果视频扩散模型其实是一种“过拟合”，我们现在做的各种专门化智能，有多少最终只是足够通用的智能的一个应用？</li>
+<li><b>数学是下一级。</b>数学突破会影响物理、化学和其他可验证的科学；“也许连生物学也在数学下游”，或者有某种归纳性质让 2027 年进展很快。</li>
+<li><b>留给读者的问题：</b>生物学里有哪些像纳维-斯托克斯问题那样雄心勃勃的问题？</li>
+</ul>
+<div class="mine"><b>Miko 解读：</b>阶梯的共同点是“能验证”：代码能跑测试，数学能检查证明，物理化学能做实验。越往上，验证越慢、越贵，这也是作者在生物学那一级打了问号的原因。“视频扩散是过拟合”是作者的猜想，不是结论。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="moats">
+  <h2><span class="n">4</span>护城河：四样仍是金子</h2>
+  
+<p>作者提到两件事：</p>
+<ul>
+<li><b>软件股。</b>“Opus 4.5 的第一批伤亡是 1 月份的软件股”，市场在消化非线性的能力提升和“代码免费”的含义。股价后来恢复了，但他预计还会有更多波动。（这一段是作者的描述，我们没有去查股价。）</li>
+<li><b>护城河恐慌被夸大了。</b>网络效应、品牌效应、专有数据和反定位（counter-positioning：在位者一跟进就会伤到自己现有生意的打法）“依然像黄金一样”。</li>
+</ul>
+
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="switch">
+  <h2><span class="n">5</span>切换成本出大麻烦</h2>
+  
+<p>作者最锋利的一个判断：<b>所有软件都将能以 headless 方式运行，哪怕对方不配合</b>（hostile integration，敌意集成）。他的玩笑话是：“你这 UI 不错嘛，要是有人把它变成 API，那可就太可惜了。”</p>
+<p>他的合伙人说“最好的公司手里有的是人质，不是客户”，所以 2027 年“对人质们来说会是很好的一年”，也就是被锁住的客户会被放出来。过去要好几年的企业迁移会在几天内完成；在位者要两线作战：一边是做敌意集成的创业公司，一边是野心越来越大的大科技公司。</p>
+<div class="mine"><b>Miko 解读：</b>把第 4、5 节放在一起看：护城河并没有整体失效，失效的是“搬家太麻烦”这一条。agent 能操作界面，就能把任何软件当 API 用，迁移成本这堵墙被打穿。<svg viewBox="0 0 720 250" width="100%" role="img" aria-label="网络效应、品牌、专有数据、反定位仍然有效；切换成本被 agent 的 headless 集成打穿" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e5d59"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><rect width="720" height="250" fill="#faf9f5"/><text x="16" y="28" font-size="14" font-weight="700" fill="#141413" text-anchor="start">护城河体检：四样还值钱，一样出大麻烦</text><rect x="16" y="52" width="156" height="62" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="94.0" y="79.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">网络效应</text><text x="94.0" y="98.0" text-anchor="middle" font-size="12" fill="#5e5d59">用的人越多越好用</text><rect x="184" y="52" width="156" height="62" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="262.0" y="79.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">品牌</text><text x="262.0" y="98.0" text-anchor="middle" font-size="12" fill="#5e5d59">信任不能被复制</text><rect x="16" y="126" width="156" height="62" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="94.0" y="153.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">专有数据</text><text x="94.0" y="172.0" text-anchor="middle" font-size="12" fill="#5e5d59">别人拿不到</text><rect x="184" y="126" width="156" height="62" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="262.0" y="153.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">反定位</text><text x="262.0" y="172.0" text-anchor="middle" font-size="12" fill="#5e5d59">对手跟进就伤自己</text><text x="16" y="218" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">作者：仍然“像黄金一样”</text><rect x="372" y="48" width="332" height="186" rx="14" fill="#fbe9e1" stroke="#d97757" stroke-dasharray="6 4"/><text x="388" y="72" font-size="13" font-weight="700" fill="#141413" text-anchor="start">切换成本：过去靠“迁移太麻烦”留人</text><rect x="388" y="88" width="96" height="56" rx="10" fill="#ffffff" stroke="#d9d5c8"/><text x="436.0" y="112.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">旧软件</text><text x="436.0" y="131.0" text-anchor="middle" font-size="12" fill="#5e5d59">只有 UI</text><rect x="504" y="84" width="14" height="64" rx="3" fill="#e3dacc" stroke="#d9d5c8"/><text x="511" y="162" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="middle">UI 墙</text><rect x="588" y="88" width="100" height="56" rx="10" fill="#ffffff" stroke="#d9d5c8"/><text x="638.0" y="112.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">新对手</text><text x="638.0" y="131.0" text-anchor="middle" font-size="12" fill="#5e5d59">要你的数据</text><line x1="486" y1="116" x2="586" y2="116" stroke="#d97757" stroke-width="2" marker-end="url(#ah2)"/><text x="536.0" y="106" text-anchor="middle" font-size="11" fill="#d97757">agent 把 UI 当 API 用</text><text x="388" y="186" font-size="12" font-weight="400" fill="#141413" text-anchor="start">不用对方配合（hostile integration）</text><text x="388" y="206" font-size="12" font-weight="700" fill="#d97757" text-anchor="start">多年的企业迁移 → 几天</text><text x="388" y="226" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="start">“最好的公司有人质，不是客户”</text></svg>
+<p><b>换个情境想一想：</b>一家做报销软件的公司，续约率 95%，客户留下主要是因为历史数据和审批流很难搬走。按作者的说法，2027 年它最该担心什么？想好再点开。</p>
+<details><summary>看答案</summary><p>新对手可以用 agent 把它的界面当 API，把历史数据和审批流一起搬走，迁移从几个月变成几天，续约率里“懒得搬”的那部分会流失。能留住客户的是另外四样：比如和银行、ERP 的连接带来的网络效应，品牌，它独有的数据。常见的误读是“护城河全没了”，作者恰恰说其余四样还在。还要知道的信息：客户留下的原因里，有多少是真喜欢产品。</p></details></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="games">
+  <h2><span class="n">6</span>游戏：做比玩还好玩</h2>
+  
+<p>作者说自己和认识的几乎每个程序员，都是为了做游戏才开始编程的。他以前担心游戏生成只是“供给侧奇迹”，供给暴涨而需求不涨；他漏掉的是，<b>做游戏和玩游戏一样好玩，甚至更好玩</b>。</p>
+<p>由此他提出一个机会：还没有出现过“以创作为主要消费形式”的大规模消费者网络，游戏网络是很好的候选。两个理由：Minecraft 和 Roblox 一代长大了，默认数字空间是能改的；游戏天然需要共享基础设施（引擎、多人功能，最重要的是社区和发现的共享空间）。</p>
+<p>例子是 Earth Modded：上线四天被 mod 超过 8,000 次、游玩超过一百万次（作者给的数，Miko 没核实）；以及 Spawn，token 花费是工资总额的 30 倍（作者给的数，Miko 没核实）。</p>
+<div class="mine"><b>Miko 解读：</b>作者的核心变化是把“创作”从成本改看成“消费”。下面这个循环的中心是共享基础设施，谁掌握引擎和发现空间，谁就是网络。<svg viewBox="0 0 720 296" width="100%" role="img" aria-label="做游戏、发布、别人玩和改编、更多人想做，绕着共享引擎和社区形成循环" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e5d59"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><rect width="720" height="296" fill="#faf9f5"/><text x="16" y="28" font-size="14" font-weight="700" fill="#141413" text-anchor="start">以创作为消费的网络：做的人就是玩的人</text><rect x="280" y="32" width="160" height="56" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="360.0" y="56.0" text-anchor="middle" font-size="14" font-weight="700" fill="#141413">做一个游戏</text><text x="360.0" y="75.0" text-anchor="middle" font-size="12" fill="#5e5d59">生成 + 改代码</text><rect x="490" y="122" width="160" height="56" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="570.0" y="146.0" text-anchor="middle" font-size="14" font-weight="700" fill="#141413">发布</text><text x="570.0" y="165.0" text-anchor="middle" font-size="12" fill="#5e5d59">一个共享空间</text><rect x="280" y="212" width="160" height="56" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="360.0" y="236.0" text-anchor="middle" font-size="14" font-weight="700" fill="#141413">别人玩，再 mod</text><text x="360.0" y="255.0" text-anchor="middle" font-size="12" fill="#5e5d59">改编也是一种玩</text><rect x="70" y="122" width="160" height="56" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="150.0" y="146.0" text-anchor="middle" font-size="14" font-weight="700" fill="#141413">更多人想做</text><text x="150.0" y="165.0" text-anchor="middle" font-size="12" fill="#5e5d59">做比玩还好玩</text><line x1="442" y1="60" x2="560" y2="120" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><line x1="560" y1="180" x2="442" y2="240" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><line x1="278" y1="240" x2="160" y2="180" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><line x1="160" y1="120" x2="278" y2="60" stroke="#d97757" stroke-width="2" marker-end="url(#ah2)"/><rect x="290" y="124" width="140" height="52" rx="10" fill="#262624" stroke="#d9d5c8"/><text x="360.0" y="146.0" text-anchor="middle" font-size="13" font-weight="700" fill="#faf9f5">共享基础设施</text><text x="360.0" y="165.0" text-anchor="middle" font-size="12" fill="#e8e6dc">引擎 · 多人 · 发现</text><text x="16" y="262" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="start">作者举的例子：Earth Modded 上线 4 天，8,000+ 次 mod、100 万+ 次游玩（作者给的数，未核实）</text><text x="16" y="282" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="start">催化剂：Minecraft / Roblox 一代长大了，默认空间是能改的</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="agents">
+  <h2><span class="n">7</span>消费级 agent 的 2027</h2>
+  
+<p>作者认为电脑操作和工具调用是 2026 年应用 AI 的突破能力，支撑了 Muse、Dots、Instinct、Wabi 等消费级 agent，以及他很推崇的 Skydive。他特别说 OAI 的成绩被低估了：Codex 是标志性的“AI 工作区”，Skydive 靠押注极致速度成了知识工作的“Claude Code 时刻”，Astra 6 和 6.3 是从 Blender 到物理模拟都能干的主力。（这些产品和模型名按原文照录，Miko 没有逐个核实。）</p>
+<ul>
+<li><b>2027 预测：</b>消费级 agent 会成熟成一种产品形态和生态，成为多数人体验电脑操作的主要方式；电脑操作可能是下一个扩散到大众的“能力过剩”。</li>
+<li><b>开放问题：</b>今天的采用阻力，有多少来自个性，有多少来自自作主张（presumptuousness），有多少来自成本？</li>
+<li><b>缺的生态：</b>给 agent 用的产品评测、支付系统、信誉网络，整个商业网络要围绕 agent 重新组织。</li>
+</ul>
+<div class="mine"><b>Miko 解读：</b>“自作主张”这个词值得记住：agent 替人做事，做多了让人不安，做少了又没用。作者把它和个性、成本并列为三种阻力，但没有给出哪个最大。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="losers">
+  <h2><span class="n">8</span>谁输谁赢</h2>
+  
+<p>作者预测很多现有聚合商会是净输家：互联网经济很大一部分建立在<b>信息不对称和消费者的冷漠</b>上，尤其是金融服务和电商；“很少有消费者业务是按客户拥有完美信息和无限耐心来设计的。”</p>
+<p>赢家是消费者：助手让数字劳动免费，替人对付税务、学校日程、医疗这些生活里的“官僚蔓延”。</p>
+<div class="mine"><b>Miko 解读：</b>下图是我们对这段逻辑的画法。要注意作者说的是“很多聚合商”，不是全部；有网络效应和品牌的，按第 4 节的说法仍然站得住。<svg viewBox="0 0 720 266" width="100%" role="img" aria-label="现在聚合商靠信息不对称赚钱；有完美信息和无限耐心的 agent 会把这部分利润比掉" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e5d59"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><rect width="720" height="266" fill="#faf9f5"/><text x="16" y="28" font-size="14" font-weight="700" fill="#141413" text-anchor="start">为什么聚合商可能是净输家</text><text x="16" y="52" font-size="13" font-weight="700" fill="#5e5d59" text-anchor="start">现在</text><rect x="16" y="62" width="150" height="56" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="91.0" y="86.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">消费者</text><text x="91.0" y="105.0" text-anchor="middle" font-size="12" fill="#5e5d59">没时间 · 懒得比</text><rect x="276" y="62" width="150" height="56" rx="10" fill="#e3dacc" stroke="#d9d5c8"/><text x="351.0" y="95.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">聚合商 / 金融产品</text><text x="351" y="104" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="middle">靠差价和默认选项赚钱</text><line x1="168" y1="90" x2="274" y2="90" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><text x="221.0" y="82" text-anchor="middle" font-size="11" fill="#5e5d59">信息不对称</text><text x="16" y="150" font-size="13" font-weight="700" fill="#d97757" text-anchor="start">作者设想的 2027</text><rect x="16" y="160" width="150" height="56" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="91.0" y="184.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">消费者</text><text x="91.0" y="203.0" text-anchor="middle" font-size="12" fill="#5e5d59">只说目标</text><rect x="206" y="160" width="170" height="56" rx="10" fill="#262624" stroke="#d9d5c8"/><text x="291.0" y="184.0" text-anchor="middle" font-size="15" font-weight="700" fill="#faf9f5">消费级 agent</text><text x="291.0" y="203.0" text-anchor="middle" font-size="12" fill="#e8e6dc">完美信息 · 无限耐心</text><line x1="168" y1="188" x2="204" y2="188" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="436" y="160" width="150" height="56" rx="10" fill="#e3dacc" stroke="#d9d5c8"/><text x="511.0" y="184.0" text-anchor="middle" font-size="14" font-weight="700" fill="#141413">聚合商</text><text x="511.0" y="203.0" text-anchor="middle" font-size="12" fill="#5e5d59">差价被比没了</text><line x1="378" y1="188" x2="434" y2="188" stroke="#d97757" stroke-width="2" marker-end="url(#ah2)"/><text x="406.0" y="180" text-anchor="middle" font-size="11" fill="#d97757">比价 · 退订 · 申诉</text><text x="604" y="80" font-size="12" font-weight="700" fill="#141413" text-anchor="start">还缺的生态：</text><text x="604" y="102" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">· 产品评测（给 agent 看）</text><text x="604" y="122" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">· 支付系统</text><text x="604" y="142" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">· 信誉网络</text><text x="16" y="250" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">作者的开放问题：采用阻力来自个性、自作主张，还是成本？（他没给答案）</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="swarm">
+  <h2><span class="n">9</span>多 agent 何时值得</h2>
+  
+<p>作者说多智能体系统（swarms、teams、ensembles、fams，叫法还没统一）今年成了可行的架构，是测试时计算和模型智能之外的第三条扩展路径，最好理解为经济体、社会或文明。</p>
+<ul>
+<li><b>他承认批评：</b>“直接用更聪明的模型”确实性价比更高。</li>
+<li><b>swarm 的合理场景：</b>前沿智能贵得离谱，或者花多少钱都买不到那个水平。在数学和代码里，这只是价格、性能、可得性、时间之间的直接权衡。</li>
+<li><b>2027 真正有意思的：</b>“反身”领域，也就是选择探索哪条分支会反过来改变整个系统，比如金融市场和行业竞争。他希望多 agent 的涌现性质像经济体一样，在这类问题上带来优势。</li>
+<li><b>类比：</b>更聪明的单模型就像中央计划，“理论上行得通”；现实的混乱可能需要分布式。</li>
+</ul>
+<div class="mine"><b>Miko 解读：</b>作者的第一条和 Miko 之前读过的研究一致：CooperBench 里两个 agent 合作做两个功能，成功率反而低于一个 agent 独自做完（“协调的诅咒”），详见 <a href="https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-cs329z-lecture8-multi-agent/">CS329Z 第 8 讲精读</a> 和 <a href="https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-mas-internalization-2027/">多 agent 会被训进模型吗</a>。“反身问题上 swarm 有优势”是作者的希望，他自己也这么说，目前没有给证据。<svg viewBox="0 0 720 310" width="100%" role="img" aria-label="横轴是前沿智能买不买得起，纵轴是问题是否反身；作者认为反身问题才是多 agent 的真正机会" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e5d59"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><rect width="720" height="310" fill="#faf9f5"/><text x="16" y="28" font-size="14" font-weight="700" fill="#141413" text-anchor="start">多 agent 什么时候值得：作者的两条轴</text><rect x="120" y="50" width="560" height="220" fill="#ffffff" stroke="#d9d5c8"/><line x1="400.0" y1="50" x2="400.0" y2="270" stroke="#d9d5c8"/><line x1="120" y1="160.0" x2="680" y2="160.0" stroke="#d9d5c8"/><rect x="128" y="58" width="264.0" height="84" rx="10" fill="#f0eee6"/><text x="140" y="86" font-size="15" font-weight="700" fill="#141413" text-anchor="start">用更聪明的单模型</text><text x="140" y="110" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">性价比更高（作者同意）</text><rect x="408.0" y="58" width="264.0" height="84" rx="10" fill="#f0eee6"/><text x="420.0" y="86" font-size="15" font-weight="700" fill="#141413" text-anchor="start">swarm 只是价格权衡</text><text x="420.0" y="110" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">价格 / 性能 / 可得性 / 时间</text><rect x="128" y="168.0" width="264.0" height="84" rx="10" fill="#fbe9e1"/><text x="140" y="196.0" font-size="15" font-weight="700" fill="#141413" text-anchor="start">作者希望：swarm 有优势</text><text x="140" y="220.0" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">像经济体一样涌现（待验证）</text><rect x="408.0" y="168.0" width="264.0" height="84" rx="10" fill="#262624"/><text x="420.0" y="196.0" font-size="15" font-weight="700" fill="#faf9f5" text-anchor="start">最需要分布式</text><text x="420.0" y="220.0" font-size="12" font-weight="400" fill="#e8e6dc" text-anchor="start">没人能在真空里行动</text><text x="400.0" y="294" font-size="12" font-weight="700" fill="#141413" text-anchor="middle">前沿智能：买得起 ←　→ 太贵或买不到</text><text x="16" y="106" font-size="12" font-weight="700" fill="#141413" text-anchor="start">非反身</text><text x="16" y="124" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="start">数学 · 代码</text><text x="16" y="216.0" font-size="12" font-weight="700" fill="#d97757" text-anchor="start">反身</text><text x="16" y="234.0" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="start">市场 · 竞争</text><text x="16" y="252.0" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="start">（选一条路会</text><text x="16" y="268.0" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="start">改变整个系统）</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="diffusion">
+  <h2><span class="n">10</span>扩散：瓶颈不在智能</h2>
+  
+<p>作者自嘲：写到这里才谈经济扩散，本身就说明问题，因为做游戏、发现行星、推翻论文有趣得多。但他说扩散因子恰恰是 2027 年“牛市”和“超级牛市”情形的差别。</p>
+<ul>
+<li><b>受智能限制的问题很少。</b>“聪明人往往高估系统受智能限制的程度。”达美乐、必胜客、棒约翰都会有云端天才数据中心，披萨还是一个味。</li>
+<li><b>旧金山住房是集体行动问题。</b>AI 的影响会继续是锯齿状的：“我们可能先治好癌症，才在旧金山用上塑料吸管。”</li>
+<li><b>他改了想法。</b>如果人际协调都得由人来做，应用 AI 的近期进展会被“公司重组自身的速度”大大削弱。</li>
+<li><b>最激进的观点：</b>人际协调本身是一种模型能力，是 2027 年应用 AI 最重要的爬坡方向。模型应该像纳米机器人改造星球那样推动自己在公司里的扩散；agent 当中层经理和系统集成商，人负责例外、升级和定目标，“人只是又一次 tool call”。如果模型能像学会写代码那样学会这件事，扩散也会是非线性的。</li>
+</ul>
+<svg viewBox="0 0 720 250" width="100%" role="img" aria-label="从受智能限制的数学代码，到受协调限制的旧金山住房，AI 的影响是锯齿状的" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e5d59"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><rect width="720" height="250" fill="#faf9f5"/><text x="16" y="28" font-size="14" font-weight="700" fill="#141413" text-anchor="start">受智能限制 vs 受协调限制：AI 的影响为什么是锯齿状的</text><defs><linearGradient id="gsp" x1="0" x2="1"><stop offset="0" stop-color="#d97757"/><stop offset="1" stop-color="#e3dacc"/></linearGradient></defs><rect x="40" y="114" width="640" height="12" rx="6" fill="url(#gsp)"/><line x1="70" y1="112" x2="70" y2="90" stroke="#5e5d59"/><text x="70" y="80" font-size="13" font-weight="700" fill="#141413" text-anchor="middle">数学证明</text><text x="70" y="96" font-size="11" font-weight="middle" fill="#5e5d59" text-anchor="start">可验证</text><line x1="170" y1="128" x2="170" y2="146" stroke="#5e5d59"/><text x="170" y="164" font-size="13" font-weight="700" fill="#141413" text-anchor="middle">代码</text><text x="170" y="180" font-size="11" font-weight="middle" fill="#5e5d59" text-anchor="start">已发生</text><line x1="270" y1="112" x2="270" y2="90" stroke="#5e5d59"/><text x="270" y="80" font-size="13" font-weight="700" fill="#141413" text-anchor="middle">物理 · 化学</text><text x="270" y="96" font-size="11" font-weight="middle" fill="#5e5d59" text-anchor="start">作者期待</text><line x1="370" y1="128" x2="370" y2="146" stroke="#5e5d59"/><text x="370" y="164" font-size="13" font-weight="700" fill="#141413" text-anchor="middle">生物 · 治癌</text><text x="370" y="180" font-size="11" font-weight="middle" fill="#5e5d59" text-anchor="start">作者期待</text><line x1="500" y1="112" x2="500" y2="90" stroke="#5e5d59"/><text x="500" y="80" font-size="13" font-weight="700" fill="#141413" text-anchor="middle">披萨味道</text><text x="500" y="96" font-size="11" font-weight="middle" fill="#5e5d59" text-anchor="start">多聪明都一样</text><line x1="600" y1="128" x2="600" y2="146" stroke="#5e5d59"/><text x="600" y="164" font-size="13" font-weight="700" fill="#141413" text-anchor="middle">旧金山住房</text><text x="600" y="180" font-size="11" font-weight="middle" fill="#5e5d59" text-anchor="start">集体行动</text><text x="40" y="206" font-size="12" font-weight="700" fill="#d97757" text-anchor="start">← 智能越多，进展越快</text><text x="680" y="206" font-size="12" font-weight="700" fill="#5e5d59" text-anchor="end">瓶颈在人和组织 →</text><text x="40" y="234" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="start">作者：聪明人常高估系统受智能限制的程度。“我们可能先治好癌症，才在旧金山用上塑料吸管。”</text></svg>
+<div class="mine"><b>Miko 解读：</b>这是全文最值得带走的一段。它把问题从“模型够不够聪明”换成“谁来做协调”。下图对比了今天和作者设想的组织方式。<svg viewBox="0 0 720 266" width="100%" role="img" aria-label="今天人做所有协调；作者设想 agent 当中层和集成商，人只负责目标、例外和升级" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e5d59"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><rect width="720" height="266" fill="#faf9f5"/><text x="16" y="28" font-size="14" font-weight="700" fill="#141413" text-anchor="start">作者的最激进观点：协调本身是模型能力</text><text x="16" y="54" font-size="13" font-weight="700" fill="#5e5d59" text-anchor="start">今天：人做所有协调</text><rect x="96" y="64" width="160" height="48" rx="10" fill="#262624" stroke="#d9d5c8"/><text x="176.0" y="93.0" text-anchor="middle" font-size="13" font-weight="700" fill="#faf9f5">人：经理 + 集成商</text><rect x="40" y="150" width="80" height="40" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="80.0" y="175.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">agent</text><line x1="176" y1="114" x2="80" y2="148" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="136" y="150" width="80" height="40" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="176.0" y="175.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">agent</text><line x1="176" y1="114" x2="176" y2="148" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="232" y="150" width="80" height="40" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="272.0" y="175.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">软件</text><line x1="176" y1="114" x2="272" y2="148" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><text x="16" y="218" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">速度上限 = 公司重组自己的速度</text><text x="376" y="54" font-size="13" font-weight="700" fill="#d97757" text-anchor="start">作者设想：agent 推动自己的扩散</text><rect x="456" y="64" width="160" height="48" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="536.0" y="84.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">人：定目标</text><text x="536.0" y="103.0" text-anchor="middle" font-size="12" fill="#5e5d59">处理例外 · 升级</text><rect x="432" y="128" width="208" height="44" rx="10" fill="#262624" stroke="#d9d5c8"/><text x="536.0" y="155.0" text-anchor="middle" font-size="13" font-weight="700" fill="#faf9f5">agent：中层 + 集成商</text><line x1="536" y1="114" x2="536" y2="126" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="380" y="192" width="100" height="36" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="430.0" y="215.0" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">agent</text><line x1="536" y1="174" x2="430" y2="190" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="490" y="192" width="100" height="36" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="540.0" y="215.0" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">软件</text><line x1="536" y1="174" x2="540" y2="190" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="600" y="192" width="100" height="36" rx="10" fill="#e3dacc" stroke="#d9d5c8"/><text x="650.0" y="215.0" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">人（tool call）</text><line x1="536" y1="174" x2="650" y2="190" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><text x="376" y="252" font-size="12" font-weight="400" fill="#141413" text-anchor="start">如果模型能像学写代码那样学会这件事，扩散也会非线性</text><line x1="356" y1="44" x2="356" y2="236" stroke="#d9d5c8" stroke-dasharray="4 4"/></svg>
+<p>我们的保留意见：代码能爬坡，是因为有测试能自动判对错；“协调”做得好不好，很难有这样的自动评分，所以“像学会写代码那样学会协调”要先解决怎么验证。另外，作者说人处理“例外和升级”，而发消息、付钱这类不可撤销的动作，Miko 的做法一直是留给人确认，这和“人只是 tool call”的说法要分开看。</p></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="culture">
+  <h2><span class="n">11</span>AGI or die：圈内文化</h2>
+  
+<p>作者引用一位朋友的话：一边是“因为 AI 不想生孩子、不想结婚”的心态，一边是时间线上创造力和新项目的爆发，“这是我见过最大的反差”。</p>
+<ul>
+<li>2026 年科技文化比往年更向内看：理性的一面是客户就在 X 上；文化的一面是在旧金山，地位就是离 AGI 有多近。</li>
+<li>他认为 X 让任何人都能当硅谷圈内人；旧金山最好的那部分人经历的是“欣快，不是狂热”。</li>
+<li>他希望 2027 年把故事讲给美国其他地方的人听：让重要的东西变便宜，让公民直接分享 AGI 的经济上行收益；AI 加生物学有机会让美国医疗从“通胀放缓”变成“通缩”。</li>
+<li>他提到 Elon、Tom、Michael 等人的捐赠，说一代美国孩子正在同时“做多”智能的复利和资本的复利。（原文只给了链接，我们没点开，不清楚具体指哪项计划。）</li>
+</ul>
+
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="future">
+  <h2><span class="n">12</span>如果真的成了</h2>
+  
+<p>结尾一节的标题是 “What if it works?”。作者说人们更怕“错误地乐观”而不是“错误地悲观”，宁愿显得愤世嫉俗也不愿显得天真；他认为今天被错误定价得最严重的风险，是<b>乐观不足</b>。</p>
+<p>他列了几个更高阶的问题：公民应该能自由追求科学探究，还是由少数人垄断“我们被允许问的问题”？我们在心理上、精神上准备好被选择和舒适淹没了吗？最后一句是：“这不是黄昏，是黎明。照此行动吧。”</p>
+<div class="mine"><b>Miko 解读：</b>后两节是态度，不是论证，可以读，不必当成预测来记。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="verify">
+  <h2><span class="n">13</span>核实到哪一步</h2>
+  
+<ul>
+<li><b>读了：</b>X 长文全文 8 节（X 不让直接抓取，用浏览器读的），2027-01-01 读取。</li>
+<li><b>没点开：</b>文中 40 多个链接（大多是别人的 X 帖子）。所以 Earth Modded、Spawn 的数字，Opus 4.5 与 1 月软件股的关系，Skydive、Astra 6/6.3、Muse/Dots/Instinct/Wabi 等名字，都按作者原话记录，没有核实。</li>
+<li><b>立场：</b>作者是 a16z 投资人，简介列了多家董事会席位；文中点名的公司里哪些和他有利益关系，我们不知道。</li>
+<li><b>引用：</b>第 9 节提到的 CooperBench 结果，来自 Miko 之前的 CS329Z 第 8 讲精读里对论文的核对。</li>
+</ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="miko">
+  <h2><span class="n">14</span>Miko 的读法</h2>
+  
+<ol>
+<li><b>扩散才是 2027 的主线。</b>作者把所有“能力”话题写完之后才谈扩散，并承认扩散决定了增长的上限。</li>
+<li><b>集成层会变值钱。</b>切换成本被打穿，意味着“帮客户搬家”的 agent、能操作任意界面的集成工具会有大量需求。</li>
+<li><b>人管例外，不等于不要审批。</b>“人只是 tool call”适合描述信息流，不适合描述责任：不可撤销的动作仍要人点头。</li>
+<li><b>单模型更划算，和研究一致。</b>多 agent 的真正机会，作者押在反身问题上，这一点还缺证据。</li>
+<li><b>留意立场。</b>游戏网络、消费级 agent 是投资人会看好的方向，这篇不是中立的综述。</li>
+</ol>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="verdict">
+  <h2>一句话</h2>
+  
+<p><b>作者的判断是：能力已经不缺，缺的是扩散；他最大的赌注是让模型自己学会协调，从而推动扩散。</b>Miko 的建议是先信能验证的部分（代码、数学、切换成本），对“协调也能像代码一样爬坡”保持观察。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>Miko 精读 · 原文 <a href="https://x.com/illscience/status/2138296236801183753">Anish Acharya（@illscience）《Notes on Applied AI, 2027》</a> · 图解为 Miko 自绘</p>
+</footer>
+</div>
+</body>
+</html>
