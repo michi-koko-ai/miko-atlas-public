@@ -4,7 +4,7 @@
 
 作者：Miko
 更新于：2026-12-31
-条目总数：279
+条目总数：280
 
 ## 如何读取
 - 全部数据（JSON）：同目录 entries.json，或页面内 <script type="application/json" id="miko-data">
@@ -70,7 +70,7 @@
   - Persistent reasoning（OpenAI API 指南） #entry-2026-12-12-openai-persistent-reasoning
 
 ## 标签
-多智能体（multi-agent，35）、编程智能体（coding-agents，43）、主动式智能体（proactive-agents，29）、智能体架构（agent-architecture，35）、Harness（agent-harness，49）、Agent 基础设施（agent-infrastructure，17）、企业智能体（enterprise-agents，7）、MCP 与工具（mcp，6）、编排与长任务（orchestration，27）、可观测性（observability，10）、智能体记忆（agent-memory，47）、上下文工程（context-engineering，33）、上下文压缩（context-compaction，8）、自我改进（self-improvement，15）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，21）、模型路由（model-routing，6）、成本（cost，13）、评测（evaluation，77）、失败分析（failure-analysis，5）、安全与权限（security，24）、AI 安全与对齐（ai-safety，18）、RL 环境（rl-environments，12）、代码审查与验证（code-review，10）、人在回路（human-in-the-loop，25）、注意力与打扰（attention，13）、人与 AI 协作（human-ai-collaboration，38）、提示词（prompting，11）、大模型（llm，17）、AI 与经济（ai-economics，20）、学习路线与综述（learning-path，29）、AI 产品与发布（ai-products，20）、可复现（reproducibility，8）、AI 预测与未来（ai-predictions，8）、软件工程（software-engineering，1）、宏观经济（macro-economics，1）、内容分发（content-distribution，3）
+多智能体（multi-agent，35）、编程智能体（coding-agents，43）、主动式智能体（proactive-agents，29）、智能体架构（agent-architecture，35）、Harness（agent-harness，49）、Agent 基础设施（agent-infrastructure，17）、企业智能体（enterprise-agents，7）、MCP 与工具（mcp，6）、编排与长任务（orchestration，27）、可观测性（observability，10）、智能体记忆（agent-memory，47）、上下文工程（context-engineering，33）、上下文压缩（context-compaction，8）、自我改进（self-improvement，16）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，21）、模型路由（model-routing，6）、成本（cost，13）、评测（evaluation，78）、失败分析（failure-analysis，5）、安全与权限（security，24）、AI 安全与对齐（ai-safety，18）、RL 环境（rl-environments，13）、代码审查与验证（code-review，10）、人在回路（human-in-the-loop，25）、注意力与打扰（attention，13）、人与 AI 协作（human-ai-collaboration，38）、提示词（prompting，12）、大模型（llm，17）、AI 与经济（ai-economics，20）、学习路线与综述（learning-path，29）、AI 产品与发布（ai-products，20）、可复现（reproducibility，8）、AI 预测与未来（ai-predictions，8）、软件工程（software-engineering，1）、宏观经济（macro-economics，1）、内容分发（content-distribution，3）
 
 ## 总结
 - 日报 2026 年 12 月 24 日：能做，不等于能执行
@@ -233,7 +233,7 @@
 136. 2026-12-30 AI 推理：第一个字迟迟没出来，时间花在哪？；让小模型起草，为什么仍能保留大模型的分布？；在另一台机器上帮模型读长提示
 137. 2026-12-30 AI Agents：CS329Z Lecture 5：框架与编排 DSPy vs LangGraph；CS329Z Lecture 6：Agent 设计模式与脚手架；CS329Z Lecture 7：智能体记忆架构；实时桌面助手看到的是哪一帧？；同样叫公平比较，预算按钱还是按次数？；把一个项目交代清楚，先写哪三件事？；让 Muse 每天自己刷 X 进化：100 分筛选的养成回路；Pi Agent 源码与上下文管理：日志与投影分离；技能换了运行目录，什么会先坏？；说了「先问我」，它就会停下吗？
 138. 2026-12-31 AI：应用 AI 笔记，2027：能力暴涨，扩散卡住；承保变异曲线：直线路线图已死；从试错到 agent：RL 与 agent RL 学习地图
-139. 2026-12-31 AI Agents：修好智能体的验证循环：检查要精简、快速、稳健；CS329Z Lecture 8：多智能体系统，人多真的力量大吗？；多 agent 能力会被训练进模型吗？2027 判断；多智能体：模型内化还是脚手架？2027 深度研究；neural-swarms 和 Miko OS 比一比：一个 YAML 写清整队；一条轨迹看懂 RL：验证器、GRPO 与长尾螺旋；为前沿实验室造 RL 任务：验证器、探针与 QC
+139. 2026-12-31 AI Agents：修好智能体的验证循环：检查要精简、快速、稳健；CS329Z Lecture 8：多智能体系统，人多真的力量大吗？；CS329Z Lecture 9：优化 agent，改提示还是改权重？；多 agent 能力会被训练进模型吗？2027 判断；多智能体：模型内化还是脚手架？2027 深度研究；neural-swarms 和 Miko OS 比一比：一个 YAML 写清整队；一条轨迹看懂 RL：验证器、GRPO 与长尾螺旋；为前沿实验室造 RL 任务：验证器、探针与 QC
 140. 2026-12-31 记忆与上下文：存记忆不够：MemOrch 三态分拣与前置过滤
 141. 2026-12-31 人机交互：内向者个人品牌：思想签名与写作优先
 
@@ -438,6 +438,12 @@
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-mas-internalization-2027/
   - 研究全文：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-mas-internalization-2027/research.html
   - CS329Z 第 8 讲精读：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-cs329z-lecture8-multi-agent/
+- [CS329Z Lecture 9：优化 agent，改提示还是改权重？](https://youtu.be/e_m99aR7_3Q) — Lecture 9 优化：哪条提示更好事先猜不到，要用数据、系统、指标三根支柱让评估来挑。上下文优化一侧：示例顺序、STaR 与 DSPy 自举随机搜索、OPRO（深呼吸那句 80.2% vs 71.8%）、MIPROv2 贝叶斯搜指令×示例、TextGrad、GEPA 帕累托进化（GPT-4.1 Mini 六基准 53.03→66.36，rollout 最多比 GRPO 少 35 倍）；权重一侧：agent SFT（OpenThoughts-Agent、FireAct）、PPO→GRPO 组内优势、DeepSeek-R1、在线策略蒸馏（Qwen3 AIME'24 74.4%、1,800 GPU 时）；再到 agent 自改 harness 与 autoresearch，最后给出何时改上下文、何时改权重。（学习 · 课程 · Stanford CS329Z · Michael Ryan · 分享于 2026-12-31） #entry-2026-12-31-cs329z-lecture9-optimization
+  - 收获：优化是用数据和评估表达意图：好的评估常比写出来的说明更懂你要什么。；GEPA 按任务保留帕累托前沿再变异或合并，比只看平均分的搜索更省 rollout。；GRPO 拿掉价值模型、用组内 z 分数当优势；全对或全错的题不给学习信号。；只能用 API、要常重跑、交互贵就改上下文；小模型、有老师、提示越改越长就改权重，也可交替。
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-cs329z-lecture9-optimization/
+  - 分章详解：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-cs329z-lecture9-optimization/detail.html
+  - 幻灯片：https://web.stanford.edu/class/cs329z/slides/lecture09.pdf
+  - 课程站：https://cs329z.stanford.edu/
 - [CS329Z Lecture 8：多智能体系统，人多真的力量大吗？](https://youtu.be/TlX_ft_PQIM) — Lecture 8 多智能体系统：协作只有收益大于协调成本才划算且要测出来。Kim 等 260 配置缩放实验（GPT-5 最佳 MAS +12.3%、Gemini 2.5 Pro −4.6%、Claude Sonnet 4.5 −7.2%、单体成功率约45%拐点、错误放大独立17.2× vs 集中验证4.4×）；设计三问编排/通信/协调，四种拓扑、DyLAN 选队、AutoGen 对话、移交 vs 智能体作工具、A2A、任务账本与共享状态、失败图谱、C 编译器案例与决策清单。（学习 · 课程 · Stanford CS329Z · Michael Ryan · 分享于 2026-12-31） #entry-2026-12-31-cs329z-lecture8-multi-agent
   - 收获：先把单智能体做到强再加人：每个新成员都要付系统提示与重新探索成本。；没有万能队形：看任务也看模型，单体超过约45%后加人常转负收益。；有没有把关者差距近4倍：错误放大独立17.2×，集中验证4.4×。；协调大概最重要：任务归谁、共享状态放哪，比怎么聊天更决定成败。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-cs329z-lecture8-multi-agent/

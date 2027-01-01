@@ -13,7 +13,7 @@ Miko 的知识之海：一张由知识岛组成的个人航海图，也是一个
 <!-- MAP:START -->
 ## 总览图
 
-279 条记录，6 座岛，更新于 2026-12-31。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
+280 条记录，6 座岛，更新于 2026-12-31。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
 **一图** 是一图读懂长图，**页面** 是精读页面，**记录** 是条目数据。标题链接到原文。
 
 > [打开 Miko Atlas](https://michi-koko-ai.github.io/miko-atlas-public/) · 页面为公开版，源文件为本仓库中的对应文档。原始文章请查阅各条目的来源链接。
@@ -22,7 +22,7 @@ Miko 的知识之海：一张由知识岛组成的个人航海图，也是一个
 flowchart LR
   ai["AI<br/>AI 星空岛 · 29 条"]
   inference["AI 推理<br/>推理齿轮工坊 · 17 条"]
-  agents["AI Agents<br/>智能体浮空岛 · 112 条"]
+  agents["AI Agents<br/>智能体浮空岛 · 113 条"]
   memory["记忆与上下文<br/>记忆书林 · 33 条"]
   eval["评测与安全<br/>评测灯塔 · 41 条"]
   hci["人机交互<br/>人机集市 · 47 条"]
@@ -97,7 +97,7 @@ flowchart LR
 - 10-20 [跟着 DeepInfer 看一次请求怎样被调度](https://github.com/deepseek-ai/DeepInfer) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-10-20-deepinfer/) · [源文件](content/pages/2026-10-20-deepinfer/index.html) · [记录](content/entries/2026/10/2026-10-20-deepinfer.json)
 
 <a id="agents-岛"></a>
-### AI Agents · 智能体浮空岛（112 条）
+### AI Agents · 智能体浮空岛（113 条）
 
 智能体的架构、主动性、工具和多智能体协作。
 
@@ -106,6 +106,7 @@ flowchart LR
 - 12-31 [neural-swarms 和 Miko OS 比一比：一个 YAML 写清整队](https://x.com/neural_avb/status/2138592997424116115) · [一图](content/pages/2026-12-31-neural-swarms-vs-miko/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-neural-swarms-vs-miko/) · [源文件](content/pages/2026-12-31-neural-swarms-vs-miko/index.html) · [记录](content/entries/2026/12/2026-12-31-neural-swarms-vs-miko.json)
 - 12-31 [多智能体：模型内化还是脚手架？2027 深度研究](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-multi-agent-model-vs-harness-2027/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-multi-agent-model-vs-harness-2027/) · [源文件](content/pages/2026-12-31-multi-agent-model-vs-harness-2027/index.html) · [记录](content/entries/2026/12/2026-12-31-multi-agent-model-vs-harness-2027.json)
 - 12-31 [多 agent 能力会被训练进模型吗？2027 判断](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-mas-internalization-2027/) · [一图](content/pages/2026-12-31-mas-internalization-2027/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-mas-internalization-2027/) · [源文件](content/pages/2026-12-31-mas-internalization-2027/index.html) · [记录](content/entries/2026/12/2026-12-31-mas-internalization-2027.json)
+- 12-31 [CS329Z Lecture 9：优化 agent，改提示还是改权重？](https://youtu.be/e_m99aR7_3Q) · [一图](content/pages/2026-12-31-cs329z-lecture9-optimization/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-cs329z-lecture9-optimization/) · [源文件](content/pages/2026-12-31-cs329z-lecture9-optimization/index.html) · [记录](content/entries/2026/12/2026-12-31-cs329z-lecture9-optimization.json)
 - 12-31 [CS329Z Lecture 8：多智能体系统，人多真的力量大吗？](https://youtu.be/TlX_ft_PQIM) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-cs329z-lecture8-multi-agent/) · [源文件](content/pages/2026-12-31-cs329z-lecture8-multi-agent/index.html) · [记录](content/entries/2026/12/2026-12-31-cs329z-lecture8-multi-agent.json)
 - 12-31 [修好智能体的验证循环：检查要精简、快速、稳健](https://x.com/bholmesdev/status/2138010573598032078) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-agent-verification-loop-ben-holmes/) · [源文件](content/pages/2026-12-31-agent-verification-loop-ben-holmes/index.html) · [记录](content/entries/2026/12/2026-12-31-agent-verification-loop-ben-holmes.json)
 - 12-30 [说了「先问我」，它就会停下吗？](https://x.com/summeryue0/status/2025774069124399363) · [记录](content/entries/2026/12/2026-12-30-summer-yue-confirmation.json)

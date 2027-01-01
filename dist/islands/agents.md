@@ -43,9 +43,9 @@
 - 无人值守的软件工厂能不能成立？
 
 ## 标签
-Harness（41）、评测（36）、智能体架构（30）、多智能体（27）、编程智能体（26）、编排与长任务（25）、主动式智能体（24）、智能体记忆（17）、Agent 基础设施（15）、人在回路（13）、上下文工程（13）、安全与权限（11）、学习路线与综述（7）、自我改进（6）、成本（6）、可观测性（6）、MCP 与工具（5）、注意力与打扰（5）、提示词（4）、人与 AI 协作（4）、代码审查与验证（4）、企业智能体（4）、上下文压缩（3）、AI 与经济（3）、AI 产品与发布（3）、RL 环境（2）、推理服务（2）、模型路由（2）、提示缓存（2）、AI 预测与未来（1）、软件工程（1）、KV 缓存（1）、大模型（1）、可复现（1）
+Harness（41）、评测（37）、智能体架构（30）、多智能体（27）、编程智能体（26）、编排与长任务（25）、主动式智能体（24）、智能体记忆（17）、Agent 基础设施（15）、人在回路（13）、上下文工程（13）、安全与权限（11）、自我改进（7）、学习路线与综述（7）、成本（6）、可观测性（6）、提示词（5）、MCP 与工具（5）、注意力与打扰（5）、人与 AI 协作（4）、代码审查与验证（4）、企业智能体（4）、RL 环境（3）、上下文压缩（3）、AI 与经济（3）、AI 产品与发布（3）、推理服务（2）、模型路由（2）、提示缓存（2）、AI 预测与未来（1）、软件工程（1）、KV 缓存（1）、大模型（1）、可复现（1）
 
-## 条目（112）
+## 条目（113）
 - [为前沿实验室造 RL 任务：验证器、探针与 QC](https://x.com/27upon2/status/2138429742059598191) — 一线造 RL 任务经验：超级专家九性状、验证器质量=机械性×完整性、歧义须由世界+验证器消解、记忆/技能播种 harness、提示-验证器错配、质量-难度反比与读 rollouts、探针测评分器、QC 误报；2027 三方向：形式验证任务、非平稳多智能体世界、验证器科学。（X 帖子 · 2026-12-31）
   - 收获：读 rollouts、探针测每个评分器、版本归因 QC——可直接采纳。；歧义只有世界+验证器能消解时才合法；短提示+大世界是前沿形状。；厂商阈值（5% 丢弃等）是经验不是定律。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-rl-tasks-frontier-labs-sriraam/
@@ -67,6 +67,12 @@ Harness（41）、评测（36）、智能体架构（30）、多智能体（27�
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-mas-internalization-2027/
   - 研究全文：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-mas-internalization-2027/research.html
   - CS329Z 第 8 讲精读：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-cs329z-lecture8-multi-agent/
+- [CS329Z Lecture 9：优化 agent，改提示还是改权重？](https://youtu.be/e_m99aR7_3Q) — Lecture 9 优化：哪条提示更好事先猜不到，要用数据、系统、指标三根支柱让评估来挑。上下文优化一侧：示例顺序、STaR 与 DSPy 自举随机搜索、OPRO（深呼吸那句 80.2% vs 71.8%）、MIPROv2 贝叶斯搜指令×示例、TextGrad、GEPA 帕累托进化（GPT-4.1 Mini 六基准 53.03→66.36，rollout 最多比 GRPO 少 35 倍）；权重一侧：agent SFT（OpenThoughts-Agent、FireAct）、PPO→GRPO 组内优势、DeepSeek-R1、在线策略蒸馏（Qwen3 AIME'24 74.4%、1,800 GPU 时）；再到 agent 自改 harness 与 autoresearch，最后给出何时改上下文、何时改权重。（课程 · 2026-12-31）
+  - 收获：优化是用数据和评估表达意图：好的评估常比写出来的说明更懂你要什么。；GEPA 按任务保留帕累托前沿再变异或合并，比只看平均分的搜索更省 rollout。；GRPO 拿掉价值模型、用组内 z 分数当优势；全对或全错的题不给学习信号。；只能用 API、要常重跑、交互贵就改上下文；小模型、有老师、提示越改越长就改权重，也可交替。
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-cs329z-lecture9-optimization/
+  - 分章详解：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-cs329z-lecture9-optimization/detail.html
+  - 幻灯片：https://web.stanford.edu/class/cs329z/slides/lecture09.pdf
+  - 课程站：https://cs329z.stanford.edu/
 - [CS329Z Lecture 8：多智能体系统，人多真的力量大吗？](https://youtu.be/TlX_ft_PQIM) — Lecture 8 多智能体系统：协作只有收益大于协调成本才划算且要测出来。Kim 等 260 配置缩放实验（GPT-5 最佳 MAS +12.3%、Gemini 2.5 Pro −4.6%、Claude Sonnet 4.5 −7.2%、单体成功率约45%拐点、错误放大独立17.2× vs 集中验证4.4×）；设计三问编排/通信/协调，四种拓扑、DyLAN 选队、AutoGen 对话、移交 vs 智能体作工具、A2A、任务账本与共享状态、失败图谱、C 编译器案例与决策清单。（课程 · 2026-12-31）
   - 收获：先把单智能体做到强再加人：每个新成员都要付系统提示与重新探索成本。；没有万能队形：看任务也看模型，单体超过约45%后加人常转负收益。；有没有把关者差距近4倍：错误放大独立17.2×，集中验证4.4×。；协调大概最重要：任务归谁、共享状态放哪，比怎么聊天更决定成败。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-cs329z-lecture8-multi-agent/

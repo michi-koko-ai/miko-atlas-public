@@ -8727,6 +8727,66 @@
    ]
   },
   {
+   "id": "2026-12-31-cs329z-lecture9-optimization",
+   "section": "agents",
+   "act": "learn",
+   "type": "course",
+   "title": "CS329Z Lecture 9：优化 agent，改提示还是改权重？",
+   "url": "https://youtu.be/e_m99aR7_3Q",
+   "source": "Stanford CS329Z · Michael Ryan",
+   "topic": "CS329Z 课程学习",
+   "summary": "Lecture 9 优化：哪条提示更好事先猜不到，要用数据、系统、指标三根支柱让评估来挑。上下文优化一侧：示例顺序、STaR 与 DSPy 自举随机搜索、OPRO（深呼吸那句 80.2% vs 71.8%）、MIPROv2 贝叶斯搜指令×示例、TextGrad、GEPA 帕累托进化（GPT-4.1 Mini 六基准 53.03→66.36，rollout 最多比 GRPO 少 35 倍）；权重一侧：agent SFT（OpenThoughts-Agent、FireAct）、PPO→GRPO 组内优势、DeepSeek-R1、在线策略蒸馏（Qwen3 AIME'24 74.4%、1,800 GPU 时）；再到 agent 自改 harness 与 autoresearch，最后给出何时改上下文、何时改权重。",
+   "insights": [
+    "优化是用数据和评估表达意图：好的评估常比写出来的说明更懂你要什么。",
+    "GEPA 按任务保留帕累托前沿再变异或合并，比只看平均分的搜索更省 rollout。",
+    "GRPO 拿掉价值模型、用组内 z 分数当优势；全对或全错的题不给学习信号。",
+    "只能用 API、要常重跑、交互贵就改上下文；小模型、有老师、提示越改越长就改权重，也可交替。"
+   ],
+   "tags": [
+    "prompting",
+    "self-improvement",
+    "rl-environments",
+    "evaluation"
+   ],
+   "keywords": [
+    "cs329z",
+    "lecture9",
+    "optimization",
+    "gepa",
+    "grpo",
+    "ppo",
+    "mipro",
+    "opro",
+    "dspy",
+    "textgrad",
+    "on-policy-distillation",
+    "qwen3",
+    "deepseek-r1",
+    "autoresearch",
+    "bettertogether",
+    "agent-optimization",
+    "prompt-optimization",
+    "reinforcement-learning",
+    "post-training"
+   ],
+   "sharedAt": "2026-12-31",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-cs329z-lecture9-optimization/",
+   "links": [
+    [
+     "分章详解",
+     "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-cs329z-lecture9-optimization/detail.html"
+    ],
+    [
+     "幻灯片",
+     "https://web.stanford.edu/class/cs329z/slides/lecture09.pdf"
+    ],
+    [
+     "课程站",
+     "https://cs329z.stanford.edu/"
+    ]
+   ]
+  },
+  {
    "id": "2026-12-31-mas-internalization-2027",
    "section": "agents",
    "act": "note",
@@ -10635,6 +10695,13 @@
     "format": "一图精读",
     "title": "多 agent 能力会被训练进模型吗？2027 判断",
     "parent": "2026-12-31-mas-internalization-2027",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2026-12-31-cs329z-lecture9-optimization",
+    "format": "一图精读",
+    "title": "CS329Z Lecture 9：优化 agent，改提示还是改权重？",
+    "parent": "2026-12-31-cs329z-lecture9-optimization",
     "target": "img/one-pager.webp"
    },
    {
@@ -13369,6 +13436,15 @@
      "teams"
     ],
     "label": "课程"
+   },
+   "2026-12-31-cs329z-lecture9-optimization": {
+    "channel": "reading",
+    "subjects": [
+     "rsi",
+     "teams"
+    ],
+    "label": "课程",
+    "poster": "img/one-pager.webp"
    },
    "2026-12-31-mas-internalization-2027": {
     "channel": "reading",
