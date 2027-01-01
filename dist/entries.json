@@ -8653,11 +8653,26 @@
     "orchestration",
     "dylan",
     "autogen",
-    "a2a"
+    "a2a",
+    "cooperbench",
+    "mast",
+    "metagpt",
+    "magentic-one",
+    "g-memory",
+    "worktree",
+    "handoff"
    ],
    "sharedAt": "2026-12-31",
    "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-cs329z-lecture8-multi-agent/",
    "links": [
+    [
+     "一图精读长图版",
+     "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-cs329z-lecture8-multi-agent/one-image/"
+    ],
+    [
+     "分章详解",
+     "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-cs329z-lecture8-multi-agent/one-image/detail.html"
+    ],
     [
      "幻灯片",
      "https://web.stanford.edu/class/cs329z/slides/lecture08.pdf"
@@ -8733,6 +8748,63 @@
    ],
    "sharedAt": "2026-12-31",
    "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-mutation-curve-jaya-gupta/"
+  },
+  {
+   "id": "2026-12-31-neural-swarms-vs-miko",
+   "section": "agents",
+   "act": "read",
+   "type": "x",
+   "title": "neural-swarms 和 Miko OS 比一比：一个 YAML 写清整队",
+   "url": "https://x.com/neural_avb/status/2138592997424116115",
+   "source": "@neural_avb on X（AVB，2026-12-31）· 仓库 avbiswas/neural-swarms（MIT）",
+   "topic": "多智能体架构",
+   "summary": "AVB 开源的 neural-swarms 是一个 swarm harness：一个 YAML 写清有哪些 agent、谁能给谁发信、能写哪、花多少 token，harness 负责叫醒、送信、执行权限和预算，并把每个事件记进 SQLite，配只读看板回放。可混用 Claude Code、Codex 和 ACP agent，用已有订阅跑。v0.2.0，23 天 46 次提交，一位作者。Miko 读了源码，和 Miko v2 分层与 v3 看板逐项对比：Miko 在常驻、记忆、原话逐字、完工验收、审批和崩溃安全上更强；它在请求回执、团队文件、token 预算、时间线回放上值得借。",
+   "insights": [
+    "PostOffice 是唯一决定谁跑的东西：发信就是写文件，想等回复就结束本轮，没点名的 agent 休眠不花钱，安静了就结束",
+    "expect_reply 保证恰好一个回音：回复、回执或失败通知，回音不再要求回复，所以不会打转",
+    "权限是字段而不是 prompt：send、write、read、network、spawn，孩子不超过父亲，预算从父亲那里扣；但 network:false 只是看命令文本",
+    "Miko v3 的看板和它思路相近；缺的是提问回执、按 token 记账、时间线回放，项目模板的边界还写在说明文字里",
+    "不该学：god agent 改写用户原话、安静即完成、不写权限就人人可写、明文存 key",
+    "Miko 的理解：建议顺序是时间线、回执、token 预算、团队文件、收尾访谈，都只是建议，Miko 代码没改"
+   ],
+   "tags": [
+    "agent-architecture",
+    "orchestration",
+    "agent-harness",
+    "multi-agent"
+   ],
+   "keywords": [
+    "neural-swarms",
+    "swarm",
+    "harness",
+    "yaml",
+    "postoffice",
+    "expect_reply",
+    "message-board",
+    "policies",
+    "sandbox",
+    "bubblewrap",
+    "seatbelt",
+    "token-budget",
+    "dashboard",
+    "replay",
+    "mcp-environment",
+    "acp",
+    "miko-os",
+    "miko-v3"
+   ],
+   "sharedAt": "2026-12-31",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-neural-swarms-vs-miko/",
+   "links": [
+    [
+     "详细对比",
+     "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-neural-swarms-vs-miko/compare.html"
+    ],
+    [
+     "仓库（MIT）",
+     "https://github.com/avbiswas/neural-swarms"
+    ]
+   ]
   },
   {
    "id": "2026-12-31-personal-brand-introvert-dan-koe",
@@ -10337,6 +10409,13 @@
     "title": "一人创业机会图谱与收益试算",
     "parent": "2026-12-27-solo-agents-2027",
     "target": "index.html"
+   },
+   {
+    "id": "poster-2026-12-31-neural-swarms-vs-miko",
+    "format": "一图精读",
+    "title": "neural-swarms 和 Miko OS 比一比：一个 YAML 写清整队",
+    "parent": "2026-12-31-neural-swarms-vs-miko",
+    "target": "img/one-pager.webp"
    },
    {
     "id": "poster-2026-12-30-miko-reading-list",
@@ -13069,6 +13148,14 @@
      "people"
     ],
     "label": "X 帖子"
+   },
+   "2026-12-31-neural-swarms-vs-miko": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
    },
    "2026-12-31-personal-brand-introvert-dan-koe": {
     "channel": "reading",

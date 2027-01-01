@@ -43,9 +43,9 @@
 - 无人值守的软件工厂能不能成立？
 
 ## 标签
-Harness（39）、评测（35）、智能体架构（28）、编程智能体（26）、多智能体（25）、主动式智能体（24）、编排与长任务（23）、智能体记忆（17）、Agent 基础设施（15）、人在回路（13）、上下文工程（13）、安全与权限（10）、学习路线与综述（7）、自我改进（6）、成本（6）、可观测性（6）、MCP 与工具（5）、注意力与打扰（5）、提示词（4）、人与 AI 协作（4）、代码审查与验证（4）、企业智能体（4）、AI 与经济（3）、AI 产品与发布（3）、RL 环境（2）、推理服务（2）、上下文压缩（2）、模型路由（2）、提示缓存（2）、软件工程（1）、KV 缓存（1）、大模型（1）、可复现（1）
+Harness（40）、评测（35）、智能体架构（29）、多智能体（26）、编程智能体（26）、编排与长任务（24）、主动式智能体（24）、智能体记忆（17）、Agent 基础设施（15）、人在回路（13）、上下文工程（13）、安全与权限（10）、学习路线与综述（7）、自我改进（6）、成本（6）、可观测性（6）、MCP 与工具（5）、注意力与打扰（5）、提示词（4）、人与 AI 协作（4）、代码审查与验证（4）、企业智能体（4）、AI 与经济（3）、AI 产品与发布（3）、RL 环境（2）、推理服务（2）、上下文压缩（2）、模型路由（2）、提示缓存（2）、软件工程（1）、KV 缓存（1）、大模型（1）、可复现（1）
 
-## 条目（109）
+## 条目（110）
 - [为前沿实验室造 RL 任务：验证器、探针与 QC](https://x.com/27upon2/status/2138429742059598191) — 一线造 RL 任务经验：超级专家九性状、验证器质量=机械性×完整性、歧义须由世界+验证器消解、记忆/技能播种 harness、提示-验证器错配、质量-难度反比与读 rollouts、探针测评分器、QC 误报；2027 三方向：形式验证任务、非平稳多智能体世界、验证器科学。（X 帖子 · 2026-12-31）
   - 收获：读 rollouts、探针测每个评分器、版本归因 QC——可直接采纳。；歧义只有世界+验证器能消解时才合法；短提示+大世界是前沿形状。；厂商阈值（5% 丢弃等）是经验不是定律。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-rl-tasks-frontier-labs-sriraam/
@@ -54,9 +54,16 @@ Harness（39）、评测（35）、智能体架构（28）、编程智能体（2
   - 收获：验证状态不验证自述：部分分会奖励不安全的尝试，硬约束必须作门归零。；解决一个问题暴露下一个：同步、长尾、陈旧、漂移是成本螺旋。；数字带基线：20% 有信号只限数学提示，3.6 倍是解码时间非端到端。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-rl-one-trajectory-chengxi-li/
   - 作者镜像：https://hecate0821.github.io/blogs/rl-one-trajectory/index.html
+- [neural-swarms 和 Miko OS 比一比：一个 YAML 写清整队](https://x.com/neural_avb/status/2138592997424116115) — AVB 开源的 neural-swarms 是一个 swarm harness：一个 YAML 写清有哪些 agent、谁能给谁发信、能写哪、花多少 token，harness 负责叫醒、送信、执行权限和预算，并把每个事件记进 SQLite，配只读看板回放。可混用 Claude Code、Codex 和 ACP agent，用已有订阅跑。v0.2.0，23 天 46 次提交，一位作者。Miko 读了源码，和 Miko v2 分层与 v3 看板逐项对比：Miko 在常驻、记忆、原话逐字、完工验收、审批和崩溃安全上更强；它在请求回执、团队文件、token 预算、时间线回放上值得借。（X 帖子 · 2026-12-31）
+  - 收获：PostOffice 是唯一决定谁跑的东西：发信就是写文件，想等回复就结束本轮，没点名的 agent 休眠不花钱，安静了就结束；expect_reply 保证恰好一个回音：回复、回执或失败通知，回音不再要求回复，所以不会打转；权限是字段而不是 prompt：send、write、read、network、spawn，孩子不超过父亲，预算从父亲那里扣；但 network:false 只是看命令文本；Miko v3 的看板和它思路相近；缺的是提问回执、按 token 记账、时间线回放，项目模板的边界还写在说明文字里；不该学：god agent 改写用户原话、安静即完成、不写权限就人人可写、明文存 key；Miko 的理解：建议顺序是时间线、回执、token 预算、团队文件、收尾访谈，都只是建议，Miko 代码没改
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-neural-swarms-vs-miko/
+  - 详细对比：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-neural-swarms-vs-miko/compare.html
+  - 仓库（MIT）：https://github.com/avbiswas/neural-swarms
 - [CS329Z Lecture 8：多智能体系统，人多真的力量大吗？](https://youtu.be/TlX_ft_PQIM) — Lecture 8 多智能体系统：协作只有收益大于协调成本才划算且要测出来。Kim 等 260 配置缩放实验（GPT-5 最佳 MAS +12.3%、Gemini 2.5 Pro −4.6%、Claude Sonnet 4.5 −7.2%、单体成功率约45%拐点、错误放大独立17.2× vs 集中验证4.4×）；设计三问编排/通信/协调，四种拓扑、DyLAN 选队、AutoGen 对话、移交 vs 智能体作工具、A2A、任务账本与共享状态、失败图谱、C 编译器案例与决策清单。（课程 · 2026-12-31）
   - 收获：先把单智能体做到强再加人：每个新成员都要付系统提示与重新探索成本。；没有万能队形：看任务也看模型，单体超过约45%后加人常转负收益。；有没有把关者差距近4倍：错误放大独立17.2×，集中验证4.4×。；协调大概最重要：任务归谁、共享状态放哪，比怎么聊天更决定成败。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-cs329z-lecture8-multi-agent/
+  - 一图精读长图版：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-cs329z-lecture8-multi-agent/one-image/
+  - 分章详解：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-cs329z-lecture8-multi-agent/one-image/detail.html
   - 幻灯片：https://web.stanford.edu/class/cs329z/slides/lecture08.pdf
   - 课程：https://cs329z.stanford.edu/
 - [修好智能体的验证循环：检查要精简、快速、稳健](https://x.com/bholmesdev/status/2138010573598032078) — 验证是代码审查最大瓶颈。精简：删实现耦合快照/正则测试与假 mock，340→122 测试、CI 102s→17.5s；快速：缓存+Rust linter 混合，冷 lint 1m14s→50s、缓存 2s；稳健：QA 智能体录制、属性测试（5000 文档找 8 边界）、TLA+ 同步不变量（46,826 状态）。独立复现警告：深删测试会漏真实缺陷，删测试须变异测试把关；QA 智能体漏检约 27%，只能当第二双眼睛。（X 帖子 · 2026-12-31）

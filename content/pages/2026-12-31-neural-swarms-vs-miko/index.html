@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂：neural-swarms 和 Miko OS 比一比</title>
+<meta name="claude:search" content="neural-swarms 精读与 Miko OS 对比：AVB（@neural_avb）开源的 swarm harness，一个 YAML 定义整队，混用 Claude Code、Codex、ACP agent，PostOffice 送信、expect_reply 回执、按 agent 的 send/write/network/spawn 权限、token 预算、OS 沙箱、只读看板时间线回放、MCP 环境。和 Miko v3 看板、v2 分层、记忆、done_when、审批卡片逐项比较，给出五条借鉴和不该学的地方。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂 · 仓库对比</small>
+  <h1>neural-swarms 和 Miko OS 比一比</h1>
+  <p>AVB（@neural_avb）· X 帖子串 · 2026-12-31 · neural-swarms v0.2.0 · <a href="https://x.com/neural_avb/status/2138592997424116115">X 原帖</a> · <a href="https://github.com/avbiswas/neural-swarms">仓库（MIT）</a> · <a href="https://avbiswas.github.io/neural-swarms/">项目网站</a> · <a href="compare.html">详细对比页</a></p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="7128" alt="一图读懂：1 neural-swarms 用一个 YAML 写清整队；2 规模：23 天 46 次提交，核心 3020 行；3 PostOffice 送信机制；4 expect_reply 回执；5 每个 agent 的权限字段；6 预算、沙箱与回放；7 Miko 更强的六点；8 它更强的六点；9 五条借鉴落在 Miko v3；10 不该学的；11 核实到哪一步；结论：借四个机制，不换底座。">
+  <a href="#core" style="left:5.56%;top:9.60%;width:88.89%;height:10.82%"><span>core</span></a>
+  <a href="#nums" style="left:5.56%;top:21.43%;width:88.89%;height:8.87%"><span>nums</span></a>
+  <a href="#mech" style="left:5.56%;top:31.30%;width:88.89%;height:12.49%"><span>mech</span></a>
+  <a href="#reply" style="left:5.56%;top:44.80%;width:88.89%;height:6.84%"><span>reply</span></a>
+  <a href="#rights" style="left:5.56%;top:52.65%;width:43.52%;height:9.26%"><span>rights</span></a>
+  <a href="#guard" style="left:50.93%;top:52.65%;width:43.52%;height:9.26%"><span>guard</span></a>
+  <a href="#mikowin" style="left:5.56%;top:62.92%;width:43.52%;height:10.01%"><span>mikowin</span></a>
+  <a href="#nswin" style="left:50.93%;top:62.92%;width:43.52%;height:10.01%"><span>nswin</span></a>
+  <a href="#borrow" style="left:5.56%;top:73.94%;width:88.89%;height:6.84%"><span>borrow</span></a>
+  <a href="#dont" style="left:5.56%;top:81.79%;width:43.52%;height:8.92%"><span>dont</span></a>
+  <a href="#verify" style="left:50.93%;top:81.79%;width:43.52%;height:8.92%"><span>verify</span></a>
+  <a href="#verdict" style="left:5.56%;top:91.72%;width:88.89%;height:4.49%"><span>verdict</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 是什么</a><a href="#nums">2 规模</a><a href="#mech">3 机制</a><a href="#reply">4 回执</a><a href="#rights">5 权限</a><a href="#guard">6 预算与看板</a><a href="#mikowin">7 Miko 强项</a><a href="#nswin">8 它的强项</a><a href="#borrow">9 借鉴</a><a href="#dont">10 不该学</a><a href="#verify">11 核实</a><a href="#verdict">结论</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>它是什么：一个文件写清整队</h2>
+  
+<p class="box">本页是 Miko 中文精读和自制图解，不是全文译本。原文配图请从上方的原文链接查看（原帖串有 3 段视频和 3 张配图）。</p>
+<p>AVB（YouTube 频道 Neural Breakdown 的作者）在 12 月 31 日发了一串 7 条的帖子，介绍他开源的 <b>neural-swarms</b>：一个能把 Claude Code、Codex、Antigravity（agy）、Pi 或任何支持 ACP（Agent Client Protocol）的 agent 编成一队的 harness，MIT 许可。</p>
+<p class="quote">“Communication + Sandbox + Goals is 90% of swarm orchestration”（通信、沙箱、目标，就是 swarm 编排的九成。）</p>
+<p>它的做法是 <b>声明式</b>：一个 YAML 文件写清团队。harness 读这个文件，然后做四件事：叫醒该跑的 agent，投递消息，执行权限和预算，把每个事件记进 SQLite。帖子主打两点：用你已经付费的 Claude / ChatGPT 订阅来跑（所以便宜），以及“任何多 agent 架构都能用一个 YAML 描述”，包括 lead 带 worker、消息看板（频道、线程、@提及）、流水线、隔离的小队和运行中动态生成 agent。</p>
+
+
+<div class="mine"><b>Miko 解读：</b>帖子的宣传点（“任何架构”“很便宜”）是作者的说法；我们读了仓库的 README 和核心源码来核对机制。下面这张图是我们自己画的一次运行的全过程。<svg viewBox="0 0 780 340" width="100%" role="img" aria-label="neural-swarms 从 YAML 到运行结束的架构图" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e5d59"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><rect width="780" height="340" fill="#faf9f5"/><text x="16" y="28" font-size="14" font-weight="700" fill="#141413" text-anchor="start">neural-swarms 一次运行：文件进去，记录出来</text><rect x="16" y="50" width="150" height="62" rx="10" fill="#e3dacc" stroke="#d9d5c8"/><text x="91.0" y="77.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">swarm.yaml</text><text x="91.0" y="96.0" text-anchor="middle" font-size="12" fill="#5e5d59">谁、能做什么、多少预算</text><line x1="168" y1="81" x2="196" y2="81" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="198" y="50" width="130" height="62" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="263.0" y="77.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">validate</text><text x="263.0" y="96.0" text-anchor="middle" font-size="12" fill="#5e5d59">先查一遍，不通过不跑</text><line x1="330" y1="81" x2="358" y2="81" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="360" y="50" width="170" height="62" rx="10" fill="#262624" stroke="#d9d5c8"/><text x="445.0" y="77.0" text-anchor="middle" font-size="15" font-weight="700" fill="#faf9f5">PostOffice</text><text x="445.0" y="96.0" text-anchor="middle" font-size="12" fill="#e8e6dc">唯一决定谁下一个跑</text><line x1="532" y1="81" x2="560" y2="81" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="562" y="50" width="142" height="62" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="633.0" y="77.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">events.db</text><text x="633.0" y="96.0" text-anchor="middle" font-size="12" fill="#5e5d59">每个事件一行 SQLite</text><rect x="330" y="168" width="116" height="56" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="388.0" y="192.0" text-anchor="middle" font-size="14" font-weight="700" fill="#141413">agent A</text><text x="388.0" y="211.0" text-anchor="middle" font-size="12" fill="#5e5d59">Claude Code</text><rect x="458" y="168" width="116" height="56" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="516.0" y="192.0" text-anchor="middle" font-size="14" font-weight="700" fill="#141413">agent B</text><text x="516.0" y="211.0" text-anchor="middle" font-size="12" fill="#5e5d59">Codex</text><rect x="586" y="168" width="116" height="56" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="644.0" y="192.0" text-anchor="middle" font-size="14" font-weight="700" fill="#141413">agent C</text><text x="644.0" y="211.0" text-anchor="middle" font-size="12" fill="#5e5d59">休眠 · 0 成本</text><line x1="445" y1="114" x2="388" y2="166" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><line x1="445" y1="114" x2="516" y2="166" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><line x1="460" y1="114" x2="632" y2="166" stroke="#5e5d59" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ah)"/><text x="612" y="140" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="start">有信才叫醒</text><rect x="318" y="156" width="392" height="80" rx="12" fill="none" stroke="#d97757" stroke-dasharray="6 4"/><text x="700" y="252" font-size="11" font-weight="400" fill="#d97757" text-anchor="end">OS 沙箱（macOS Seatbelt / Linux bubblewrap）</text><rect x="16" y="168" width="150" height="56" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="91.0" y="192.0" text-anchor="middle" font-size="14" font-weight="700" fill="#141413">MCP 世界（可选）</text><text x="91.0" y="211.0" text-anchor="middle" font-size="12" fill="#5e5d59">规则写在代码里</text><line x1="168" y1="196" x2="316" y2="196" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><text x="242.0" y="188" text-anchor="middle" font-size="11" fill="#5e5d59">工具 + 调用者标签</text><rect x="562" y="276" width="142" height="56" rx="10" fill="#e3dacc" stroke="#d9d5c8"/><text x="633.0" y="300.0" text-anchor="middle" font-size="14" font-weight="700" fill="#141413">dashboard</text><text x="633.0" y="319.0" text-anchor="middle" font-size="12" fill="#5e5d59">只读 · 时间线 · 回放</text><path d="M712,81 C760,81 760,304 706,304" fill="none" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><text x="16" y="276" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">一个 agent 想说话：把一封信写进自己的 outbox 目录。</text><text x="16" y="296" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">PostOffice 取走、记一行、投进对方 inbox；对方空闲就叫醒它。</text><text x="16" y="316" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">没人在干活、也没有信了，这次运行就结束。</text></svg></div>
+<p class="box">逐项对照表、每条借鉴的改法和要写的测试，在 <a href="compare.html">详细对比页</a>。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="nums">
+  <h2><span class="n">2</span>它有多大、多新</h2>
+  
+<p>下面的数字都来自仓库本身（main 分支，2026-12-31 的 v0.2.0），不是帖子：</p>
+<div class="scroll"><table class="stack"><thead><tr><th>项目</th><th>数</th><th>说明</th></tr></thead><tbody>
+<tr><td>历史</td><td>46 次提交</td><td>12-09 首次提交，12-31 发 v0.2.0，提交作者只有一位</td></tr>
+<tr><td>语言</td><td>Python ≥ 3.12</td><td>依赖只有 pydantic 和 pyyaml；PyPI 分类标的是 Alpha</td></tr>
+<tr><td>核心</td><td>swarm.py 3,020 行</td><td>调度、投递、预算、恢复、命令行都在这一个文件里</td></tr>
+<tr><td>其他模块</td><td>约 2,000 行</td><td>mailbox 480、sandbox 389、validate 287、web 285、providers 223、worktrees 206、permissions 187 等</td></tr>
+<tr><td>测试</td><td>20 个文件，约 3,900 行</td><td>沙箱测试最多（825 行），还有权限、看板、恢复、操控</td></tr>
+<tr><td>默认上限</td><td>8 个 agent、200 万 token</td><td>可以用 --max-agents、--max-tokens 调高</td></tr>
+</tbody></table></div>
+<div class="mine"><b>Miko 解读：</b>这是一个人三周写出的 Alpha 项目，设计很干净，但还没有被很多人长期用过。借它的<b>想法</b>比借它的<b>代码</b>更稳：Miko 是 TypeScript，而且已经有自己的事件表、队列和沙箱。我们没有运行它的测试（需要另装依赖）。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mech">
+  <h2><span class="n">3</span>核心机制：PostOffice 送信</h2>
+  
+<p>源码里有一句话说清了设计：PostOffice “送信并叫醒 agent，是唯一决定谁下一个跑的东西”。具体是：</p>
+<ul>
+<li><b>发信就是写文件。</b>每个 agent 只有一个工具 <code>send_message</code>，调用时往自己的 outbox 目录写一个 JSON 文件（先写后改名，harness 不会读到半封信），然后立刻返回。谁发的、发到哪由命令行固定，agent 改不了。</li>
+<li><b>想等回复就结束这一轮。</b>不轮询、不 sleep；信到了会在同一个会话里把它叫醒。忙着的 agent 会在这一轮结束后收到全部新信，合成一个 prompt。</li>
+<li><b>没点名的先睡。</b>不在 <code>start</code> 里的 agent 没有进程也没有会话，第一封信到了才启动，所以不花钱。</li>
+<li><b>结束条件是安静。</b>没有 agent 在干活、也没有待投的信，运行就结束。</li>
+<li><b>看板是另一种通道。</b>在频道里发帖默认不叫醒人，只有 @提及、订阅了该频道、或在同一线程里才会叫醒。</li>
+</ul>
+
+<div class="mine"><b>Miko 解读：</b>Miko v3 的看板几乎是同一个思路：帖子默认不叫醒人，提及、回复你的问题、派给你任务才叫醒；忙的时候新帖合成下一轮。差别在于 Miko v3 多了<b>任务</b>这个对象（认领、唯一负责人、自己不能验收自己），neural-swarms 多了<b>点对点的请求回执</b>（下一节）。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="reply">
+  <h2><span class="n">4</span>问出去的话一定有回音</h2>
+  
+<p>这是我们觉得最值得学的一个小机制。A 发信时设 <code>expect_reply=true</code>，系统就欠 A <b>恰好一个</b>回音：</p>
+<ul><li>B 回复了（带上那封信的编号）；</li><li>B 这一轮结束却没回 → 系统替它给 A 发一张回执，“对方结束了本轮但没有回复”；</li><li>B 失败或被停 → 系统发失败通知。</li></ul>
+<p>回音本身不要求再回复，所以不会来回打转。还有一个细节：如果 B 自己正在等 C，就先不发回执，这样 A 问 B、B 问 C、C 答 B、B 再答 A 的链条能自然走完。权限上它像“有状态的防火墙”：你没有主动给某人发信的权限，但别人发给你的每封信你都能回一次。</p>
+<div class="mine"><b>Miko 解读：</b>多 agent 系统最常见的卡死是“我在等你，你早就忘了”。CooperBench 把 32% 的协作失败归为“答应了却没做”（承诺类）。回执把“没回”变成一个看得见、会叫醒人的事件。Miko v3 对<b>任务</b>有类似保护（认领后沉默会被收回），对 agent 之间的<b>提问</b>还没有。<svg viewBox="0 0 780 362" width="100%" role="img" aria-label="expect_reply 请求一定得到回复、回执或失败通知的时序图" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e5d59"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><rect width="780" height="362" fill="#faf9f5"/><text x="16" y="28" font-size="14" font-weight="700" fill="#141413" text-anchor="start">expect_reply：问出去的话，一定有一个回音</text><rect x="50" y="44" width="120" height="38" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="110.0" y="68.0" text-anchor="middle" font-size="14" font-weight="700" fill="#141413">agent A</text><line x1="110" y1="84" x2="110" y2="330" stroke="#d9d5c8" stroke-width="2" stroke-dasharray="4 4"/><rect x="330" y="44" width="120" height="38" rx="10" fill="#262624" stroke="#d9d5c8"/><text x="390.0" y="68.0" text-anchor="middle" font-size="14" font-weight="700" fill="#faf9f5">PostOffice</text><line x1="390" y1="84" x2="390" y2="330" stroke="#d9d5c8" stroke-width="2" stroke-dasharray="4 4"/><rect x="610" y="44" width="120" height="38" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="670.0" y="68.0" text-anchor="middle" font-size="14" font-weight="700" fill="#141413">agent B</text><line x1="670" y1="84" x2="670" y2="330" stroke="#d9d5c8" stroke-width="2" stroke-dasharray="4 4"/><line x1="110" y1="110" x2="386" y2="110" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><text x="248.0" y="103.0" text-anchor="middle" font-size="11" fill="#5e5d59">① send_message(to=B, expect_reply)</text><line x1="394" y1="136" x2="666" y2="136" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><text x="530.0" y="129.0" text-anchor="middle" font-size="11" fill="#5e5d59">② 投递；B 在睡就叫醒</text><text x="110" y="160" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="middle">A 结束本轮去睡，不轮询、不 sleep</text><rect x="420" y="172" width="340" height="120" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="432" y="194" font-size="12" font-weight="700" fill="#141413" text-anchor="start">B 这一轮结束时，三选一，只会发生一个：</text><text x="432" y="218" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">a. 回复（in_reply_to=那封信的编号）</text><text x="432" y="240" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">b. 没回就结束 → 系统替它发回执</text><text x="432" y="262" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">c. B 失败 / 被停 → 系统发失败通知</text><text x="432" y="282" font-size="11" font-weight="400" fill="#d97757" text-anchor="start">例外：B 自己在等 C，就先不发回执</text><line x1="386" y1="310" x2="114" y2="310" stroke="#d97757" stroke-width="2" marker-end="url(#ah2)"/><text x="250.0" y="302" text-anchor="middle" font-size="11" fill="#5e5d59">③ 回复 / 回执 / 失败 —— 叫醒 A</text><text x="16" y="348" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">回音本身不要求回复，所以不会来回打转；每封被看到的信只放行一次回复，像有状态的防火墙。</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="rights">
+  <h2><span class="n">5</span>每个 agent 的权限写成字段</h2>
+  
+<p>权限是命名的 policy，挂在 agent 上，由 harness 执行，不只是写在 prompt 里：</p>
+<div class="scroll"><table class="stack"><thead><tr><th>字段</th><th>意思</th><th>怎么执行</th></tr></thead><tbody>
+<tr><td>send</td><td>能主动找谁</td><td>PostOffice 投递前检查；别人来信你总能回一次</td></tr>
+<tr><td>write</td><td>能写哪些共享目录，或你的项目目录</td><td>OS 沙箱只放行这些目录；Claude Code 的权限询问由 harness 按同一份清单回答</td></tr>
+<tr><td>read</td><td>私密模式下能读哪</td><td><code>private: true</code> 时 agent 互相看不到目录（适合博弈、市场）</td></tr>
+<tr><td>network</td><td>能否上网</td><td>只是尽力而为：模型本身要联网，harness 靠看命令文本（curl、git push、pip install 等）拒绝</td></tr>
+<tr><td>spawn</td><td>能用哪些模板生新 agent，最多几个、几代</td><td>孩子的权限和代数不超过父亲，预算从父亲那里扣</td></tr>
+</tbody></table></div>
+<p>一个坑：如果文件里<b>完全不写</b> policies，默认是人人能给人人发信、人人能写所有共享目录。</p>
+<div class="mine"><b>Miko 解读：</b>Miko 的项目模板（比如 michi-koko.yaml）已经是 YAML，每个角色有 harness、model 和说明，但“只写 media/、不动 inbox/ 原件”这类边界还写在说明文字里。把它们升级成像 send / write / spawn 这样的字段，并在启动时像检查 swarm-pipeline.yaml 一样校验，就是第 2 条借鉴。默认值要反过来：不写就什么都不给。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="guard">
+  <h2><span class="n">6</span>预算、沙箱与回放</h2>
+  
+<ul>
+<li><b>token 预算两层。</b>每个 agent 一份、全队一份（默认是各人相加）。用到 80% 先发提醒，用完就停；续跑时可以追加。</li>
+<li><b>OS 沙箱。</b>macOS 用系统自带的 Seatbelt，Linux 用 bubblewrap，Windows 没有。模式分 auto / required / off，没有沙箱时 validate 和 launch 都会警告。</li>
+<li><b>看板只读。</b>概览（每人状态、token、工具调用）、时间线（谁在睡、消息连线、token 烧得多快）、Feed（可拖回放）、转录（包括被拒绝的请求）、文件。</li>
+<li><b>操控与续跑。</b>运行中可以 <code>send</code> 一句话给某个 agent（可打断）；跑完后可以 <code>resume</code> 叫醒某个 agent 继续，或者“访谈”它为什么那样做。续跑优先用原会话，读不到就用事件表里最近 40 条拼一段 4,000 字的回顾。</li>
+<li><b>外部世界。</b>可以写一个小的 MCP server 当游戏、市场或比赛场，规则在代码里，每次调用都带着调用者是谁，世界也能发信叫醒 agent。</li>
+</ul>
+
+
+<div class="mine"><b>Miko 解读：</b>Miko 已经有沙箱（policy/sandbox.ts，同样是 Seatbelt / bubblewrap，同样分 auto / required / off），用在完工检查和 Miko Swarm 的 worker 上。Miko 缺的是两样：v3 的预算按<b>轮数</b>记（每个项目一个轮数额度），不是按 token；v3 的网页只有看板和任务，没有按时间的泳道和回放。Miko 的事件表本来就是“先落盘再发布”（原则 P2），做时间线几乎只是加一个读视图。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mikowin">
+  <h2><span class="n">7</span>Miko 已经更强的地方</h2>
+  
+<p>两者的定位不同：neural-swarms 是<b>一次性任务</b>的编排器，跑完就结束；Miko 是<b>常驻</b>的个人 agent OS，要长期记住事情、主动开口、对外动作要人确认。所以下面这些，neural-swarms 没有也不打算有：</p>
+<ul>
+<li><b>常驻与主动：</b>心跳、晨间简报、定时任务；所有对人说的话都走 Outbox，有等级、有每日上限，默认沉默。</li>
+<li><b>记忆：</b>按身份和项目分的记忆 v2、七段式项目 brief、每个项目的 ledger（约束、纠正、承诺）。neural-swarms 只有会话续跑和 4,000 字回顾。</li>
+<li><b>原话逐字：</b>用户的话由代码原样贴进每一层的第一条消息，按字节比对（P3）。neural-swarms 是 god agent 读你的话再自己写 prompt。</li>
+<li><b>完工验收：</b>done_when 检查文件，说“做完了”没用（P5）；每次推送前还有一个新会话当挑战者。neural-swarms 以“安静了”为结束。</li>
+<li><b>人点卡片：</b>发送、支付、删除、推送都等审批卡片。neural-swarms 的 agent 可以直接改你的项目文件（只是被告知不要 commit）。</li>
+<li><b>崩溃不丢：</b>持久队列加租约，kill -9 之后 0 丢失、0 重复（P2，G1）。neural-swarms 有 state.json 续跑，但没有这类故障注入测试。</li>
+<li><b>评测：</b>miko-bench 每次推送都跑，基线只许升不许降（P10）。</li>
+</ul>
+<div class="mine"><b>Miko 解读：</b>形状也不同：Miko v3 是一棵长期的树（Miko → leads 看板 → 项目看板 → agent），neural-swarms 是一次运行里的一张网。<svg viewBox="0 0 780 372" width="100%" role="img" aria-label="Miko v3 分层看板与 neural-swarms 扁平团队文件的形状对比" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e5d59"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><rect width="780" height="372" fill="#faf9f5"/><text x="16" y="28" font-size="14" font-weight="700" fill="#141413" text-anchor="start">两种形状：Miko 是一棵长期的树，neural-swarms 是一次性的一张网</text><text x="16" y="58" font-size="13" font-weight="700" fill="#d97757" text-anchor="start">Miko v3（常驻）</text><rect x="120" y="70" width="130" height="44" rx="10" fill="#262624" stroke="#d9d5c8"/><text x="185.0" y="88.0" text-anchor="middle" font-size="14" font-weight="700" fill="#faf9f5">Miko</text><text x="185.0" y="107.0" text-anchor="middle" font-size="12" fill="#e8e6dc">只分派，不干活</text><rect x="40" y="140" width="290" height="36" rx="10" fill="#e3dacc" stroke="#d9d5c8"/><text x="185.0" y="163.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">leads 看板（项目之间唯一的通道）</text><line x1="185" y1="116" x2="185" y2="138" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="40" y="200" width="140" height="40" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="110.0" y="225.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">项目 A 看板</text><line x1="110" y1="178" x2="110" y2="198" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="46" y="262" width="60" height="34" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="76.0" y="284.0" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">agent</text><rect x="114" y="262" width="60" height="34" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="144.0" y="284.0" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">agent</text><line x1="76" y1="242" x2="76" y2="260" stroke="#5e5d59" stroke-width="2"/><line x1="144" y1="242" x2="144" y2="260" stroke="#5e5d59" stroke-width="2"/><rect x="190" y="200" width="140" height="40" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="260.0" y="225.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">项目 B 看板</text><line x1="260" y1="178" x2="260" y2="198" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="196" y="262" width="60" height="34" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="226.0" y="284.0" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">agent</text><rect x="264" y="262" width="60" height="34" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="294.0" y="284.0" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">agent</text><line x1="226" y1="242" x2="226" y2="260" stroke="#5e5d59" stroke-width="2"/><line x1="294" y1="242" x2="294" y2="260" stroke="#5e5d59" stroke-width="2"/><text x="40" y="320" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">记忆、brief、ledger 跨任务留下来；</text><text x="40" y="338" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">原话逐字往下传，结果以指针往上报；</text><text x="40" y="356" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">危险动作等人点卡片。</text><line x1="390" y1="50" x2="390" y2="360" stroke="#d9d5c8" stroke-width="2"/><text x="410" y="58" font-size="13" font-weight="700" fill="#d97757" text-anchor="start">neural-swarms（一次运行）</text><rect x="430" y="70" width="140" height="44" rx="10" fill="#e3dacc" stroke="#d9d5c8"/><text x="500.0" y="88.0" text-anchor="middle" font-size="14" font-weight="700" fill="#141413">swarm.yaml</text><text x="500.0" y="107.0" text-anchor="middle" font-size="12" fill="#5e5d59">整队写在一个文件里</text><line x1="470" y1="170" x2="610" y2="150" stroke="#d9d5c8" stroke-width="1.5"/><line x1="470" y1="170" x2="540" y2="250" stroke="#d9d5c8" stroke-width="1.5"/><line x1="610" y1="150" x2="720" y2="210" stroke="#d9d5c8" stroke-width="1.5"/><line x1="610" y1="150" x2="660" y2="280" stroke="#d9d5c8" stroke-width="1.5"/><line x1="540" y1="250" x2="610" y2="150" stroke="#d9d5c8" stroke-width="1.5"/><line x1="540" y1="250" x2="660" y2="280" stroke="#d9d5c8" stroke-width="1.5"/><line x1="660" y1="280" x2="720" y2="210" stroke="#d9d5c8" stroke-width="1.5"/><circle cx="470" cy="170" r="26" fill="#fbe9e1" stroke="#d9d5c8"/><text x="470" y="174" font-size="12" font-weight="700" fill="#141413" text-anchor="middle">lead</text><circle cx="610" cy="150" r="26" fill="#fbe9e1" stroke="#d9d5c8"/><text x="610" y="154" font-size="12" font-weight="700" fill="#141413" text-anchor="middle">builder</text><circle cx="720" cy="210" r="26" fill="#fbe9e1" stroke="#d9d5c8"/><text x="720" y="214" font-size="12" font-weight="700" fill="#141413" text-anchor="middle">reviewer</text><circle cx="540" cy="250" r="26" fill="#fbe9e1" stroke="#d9d5c8"/><text x="540" y="254" font-size="12" font-weight="700" fill="#141413" text-anchor="middle">tester</text><circle cx="660" cy="280" r="26" fill="#fbe9e1" stroke="#d9d5c8"/><text x="660" y="284" font-size="12" font-weight="700" fill="#141413" text-anchor="middle">judge</text><line x1="500" y1="116" x2="480" y2="140" stroke="#5e5d59" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ah)"/><text x="410" y="320" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">谁能给谁发信、写哪、花多少，都在文件里；</text><text x="410" y="338" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">没人干活就结束；没有记忆层，</text><text x="410" y="356" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">也没有“做完”的验收。</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="nswin">
+  <h2><span class="n">8</span>它更强、值得借的地方</h2>
+  
+<div class="scroll"><table class="stack"><thead><tr><th>它有</th><th>Miko 现在</th><th>差距</th></tr></thead><tbody>
+<tr><td>请求回执：问了必有回音</td><td>v3 任务沉默会被收回；agent 之间的提问没有回执</td><td>中</td></tr>
+<tr><td>团队文件：权限、预算、谁先启动都是字段，先 validate</td><td>项目模板有角色和模型，边界写在说明文字里</td><td>中</td></tr>
+<tr><td>token 预算：每人 + 全队，80% 提醒，spawn 从父预算扣</td><td>v2 单次调用有 token 上限；v3 按轮数记</td><td>中</td></tr>
+<tr><td>时间线 + 回放 + 被拒请求</td><td>事件全在 SQLite；v3 网页只有看板和任务</td><td>大</td></tr>
+<tr><td>跑完后逐个访谈 agent</td><td>有 /resume 和夜间反思，没有“按项目收尾时逐个问”</td><td>小</td></tr>
+<tr><td>MCP 世界：规则在代码里的环境</td><td>无；评测靠 FakeHarness 和回放</td><td>小（可选）</td></tr>
+</tbody></table></div>
+<div class="mine"><b>Miko 解读：</b>worktree 隔离两边打平：neural-swarms 用分离 HEAD、只有 harness 能跑 git，Miko Swarm 每个工作项一个 worktree、最后开 PR。混用不同厂商的 agent 也打平：Miko 通过 acpx 接 Claude Code、Codex、Gemini。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="borrow">
+  <h2><span class="n">9</span>五条借鉴，按建议顺序</h2>
+  
+<ol>
+<li><b>给 v3 网页加时间线和回放</b>（读 events 表；G9 · T2.0）。每个 agent 一条泳道：在睡、在跑、发帖、被拒的动作、预算线。T2.0 要在 Mac 上第一次真跑，有这张图才看得出卡在哪。</li>
+<li><b>给 agent 之间的提问加回执</b>（v3 <code>board.ts</code>、<code>dispatcher.ts</code>；P2 · G7）。发帖可以标“需要回复”；被问的一方这一轮结束没回，Core 替它发一条回执并叫醒提问者；它自己在等别人时先不发。先写测试：A 问 B、B 不答就结束，A 一定被叫醒一次，而且只一次。</li>
+<li><b>预算按 token 记，不只按轮数</b>（v3 预算、v2 T0.3 模型网关；G7）。每个 agent、每个项目各一份；80% 时在看板上提醒；lead 开新 agent 的预算从自己那份里扣。轮数额度可以保留作第二道闸。</li>
+<li><b>把项目模板升级成团队文件</b>（<code>config/project-templates</code>；P1 · P6）。每个角色加 <code>may_post</code> / <code>write</code> / <code>spawn</code> / <code>budget</code> / <code>start</code> 字段，Core 启动时像 <code>pipelineIssues</code> 那样校验，不通过就不启用。默认从严：不写就什么都不给。</li>
+<li><b>项目收尾时逐个访谈</b>（流程；Shift left）。一个项目或一批任务结束后，按 agent 问一句“哪里走了弯路、下次先做什么”，答案进 misses.md 或夜间反思，而不是只看最终结果。</li>
+</ol>
+<p>顺序的理由：T2.0 要在 Mac 上第一次真跑，先有时间线才看得出卡在哪；回执和 token 预算都碰调度，要先写反例测试和过挑战者；团队文件可以和 v3 接 Discord 一起做；访谈不改代码，下一次真跑后就能试。</p>
+<div class="mine"><b>Miko 解读：</b>这五条都没改代码。按 Miko 的规矩，新想法要先做实验、记进 research/log.md 再改；第 2、3 条碰调度，要先写故障注入或重复消息的反例测试。<svg viewBox="0 0 780 374" width="100%" role="img" aria-label="五条借鉴与 Miko 模块和原则的对应图" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e5d59"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><rect width="780" height="374" fill="#faf9f5"/><text x="16" y="28" font-size="14" font-weight="700" fill="#141413" text-anchor="start">五条借鉴（按建议顺序），各落在 Miko 的哪里</text><text x="16" y="52" font-size="12" font-weight="700" fill="#5e5d59" text-anchor="start">neural-swarms 的机制</text><text x="330" y="52" font-size="12" font-weight="700" fill="#5e5d59" text-anchor="start">改 Miko 的哪一块</text><text x="620" y="52" font-size="12" font-weight="700" fill="#5e5d59" text-anchor="start">对应原则 / 目标</text><rect x="16" y="64" width="250" height="44" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="141.0" y="91.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">1. 时间线 + 回放 + 拒绝记录</text><line x1="268" y1="86" x2="326" y2="86" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="328" y="64" width="250" height="44" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="453.0" y="91.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">v3 web，读 events 表</text><line x1="580" y1="86" x2="616" y2="86" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="618" y="64" width="146" height="44" rx="10" fill="#e3dacc" stroke="#d9d5c8"/><text x="691.0" y="91.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">G9 · T2.0</text><rect x="16" y="120" width="250" height="44" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="141.0" y="147.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">2. 请求回执</text><line x1="268" y1="142" x2="326" y2="142" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="328" y="120" width="250" height="44" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="453.0" y="147.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">v3 board.ts / dispatcher.ts</text><line x1="580" y1="142" x2="616" y2="142" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="618" y="120" width="146" height="44" rx="10" fill="#e3dacc" stroke="#d9d5c8"/><text x="691.0" y="147.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">P2 · G7</text><rect x="16" y="176" width="250" height="44" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="141.0" y="203.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">3. 按 token 记账 + 80% 预警</text><line x1="268" y1="198" x2="326" y2="198" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="328" y="176" width="250" height="44" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="453.0" y="203.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">v3 预算（现在按轮数）</text><line x1="580" y1="198" x2="616" y2="198" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="618" y="176" width="146" height="44" rx="10" fill="#e3dacc" stroke="#d9d5c8"/><text x="691.0" y="203.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">G7</text><rect x="16" y="232" width="250" height="44" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="141.0" y="259.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">4. 团队文件 + 启动校验</text><line x1="268" y1="254" x2="326" y2="254" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="328" y="232" width="250" height="44" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="453.0" y="259.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">project-templates 加权限字段</text><line x1="580" y1="254" x2="616" y2="254" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="618" y="232" width="146" height="44" rx="10" fill="#e3dacc" stroke="#d9d5c8"/><text x="691.0" y="259.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">P1 · P6</text><rect x="16" y="288" width="250" height="44" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="141.0" y="315.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">5. 跑完后逐个访谈</text><line x1="268" y1="310" x2="326" y2="310" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="328" y="288" width="250" height="44" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="453.0" y="315.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">misses.md / 夜间反思</text><line x1="580" y1="310" x2="616" y2="310" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="618" y="288" width="146" height="44" rx="10" fill="#e3dacc" stroke="#d9d5c8"/><text x="691.0" y="315.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">Shift left</text><text x="16" y="358" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">第 1 到 4 条改的都是 v3 自己的代码和配置；第 5 条是流程。都还没做，等决定。</text></svg></div>
+<p class="box">逐项对照表、每条借鉴的改法和要写的测试，在 <a href="compare.html">详细对比页</a>。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="dont">
+  <h2><span class="n">10</span>不该学的</h2>
+  
+<ul>
+<li><b>god agent 改写你的话。</b>neural-swarm-god 读你的任务，自己写每个 agent 的 prompt。Miko 的原则是原话逐字往下传（P3），这一点不能丢。</li>
+<li><b>安静就是结束。</b>没人干活就算跑完，不检查结果。Miko 要 done_when 通过才算完（P5）。</li>
+<li><b>正则猜命令来断网。</b>README 自己也说是“尽力而为”：Claude Code 有文本匹配，Codex 什么都不拒。可以借来减少误操作，不能当安全保证。</li>
+<li><b>不写权限就人人可写。</b>方便试验，但和 Miko“风险动作等卡片、默认从严”相反。</li>
+<li><b>API key 明文存盘。</b>providers.json 只有本人可读、沙箱挡着，但没加密。Miko 不应该学这一步。</li>
+<li><b>3,000 行一个文件。</b>对一个人的实验项目没问题；Miko 有 Core / Gateway 的边界检查，别往回走。</li>
+</ul>
+<svg viewBox="0 0 780 268" width="100%" role="img" aria-label="不该借鉴的四点与 Miko 规则的冲突图" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e5d59"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><rect width="780" height="268" fill="#faf9f5"/><text x="16" y="28" font-size="14" font-weight="700" fill="#141413" text-anchor="start">不该学的四点：每一点都撞上 Miko 一条已有的线</text><rect x="16" y="46" width="330" height="42" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="181.0" y="72.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">god agent 把你的话改写进 prompt</text><line x1="352" y1="67" x2="420" y2="67" stroke="#d97757" stroke-width="2"/><text x="386" y="62" font-size="14" font-weight="700" fill="#d97757" text-anchor="middle">✕</text><rect x="426" y="46" width="330" height="42" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="591.0" y="72.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">P3 原话逐字往下传</text><rect x="16" y="100" width="330" height="42" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="181.0" y="126.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">没人干活 = 结束</text><line x1="352" y1="121" x2="420" y2="121" stroke="#d97757" stroke-width="2"/><text x="386" y="116" font-size="14" font-weight="700" fill="#d97757" text-anchor="middle">✕</text><rect x="426" y="100" width="330" height="42" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="591.0" y="126.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">P5 看结果，不看声称</text><rect x="16" y="154" width="330" height="42" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="181.0" y="180.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">network:false 靠正则猜命令</text><line x1="352" y1="175" x2="420" y2="175" stroke="#d97757" stroke-width="2"/><text x="386" y="170" font-size="14" font-weight="700" fill="#d97757" text-anchor="middle">✕</text><rect x="426" y="154" width="330" height="42" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="591.0" y="180.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">当不了安全保证</text><rect x="16" y="208" width="330" height="42" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="181.0" y="234.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">不写 policies 就人人可写</text><line x1="352" y1="229" x2="420" y2="229" stroke="#d97757" stroke-width="2"/><text x="386" y="224" font-size="14" font-weight="700" fill="#d97757" text-anchor="middle">✕</text><rect x="426" y="208" width="330" height="42" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="591.0" y="234.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">默认从严，风险动作等卡片</text></svg>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="verify">
+  <h2><span class="n">11</span>核实到哪一步</h2>
+  
+<ul>
+<li><b>读了：</b>帖子串全部 7 条（X 不让直接抓取，用浏览器读的）；仓库 README、核心源码（swarm.py 的 PostOffice、mailbox.py、permissions.py、worktrees.py 和 god skill）；Miko 仓库 main（e7d46e9）的 AGENTS.md、v2 计划、v3 架构文档和相关源码。</li>
+<li><b>没跑：</b>neural-swarms 的测试（要另装依赖），也没用它真跑一个 swarm；帖子里“很便宜”“任何架构”没有核实。</li>
+<li><b>Miko 一侧：</b>v3 目前只有脚本化证据，还没用真模型跑过；文中说的 Miko 现状以 12-31 的代码为准。</li>
+<li><b>引用：</b>CooperBench 的 32% 来自它的论文（arXiv 2601.13295）对 50 条失败轨迹的归类，Miko 之前的 CS329Z 第 8 讲精读里核对过。</li>
+</ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="verdict">
+  <h2>一句话结论</h2>
+  
+<p><b>neural-swarms 是一个好用的一次性 swarm 实验台，Miko v3 是常驻管家的看板层。</b>两者思路相近（看板、按需叫醒、沙箱、worktree、混用厂商），所以不用换底座；值得做的是把它的四个机制（回执、团队文件、token 预算、时间线回放）搬进 v3，再把“跑完访谈”加进收尾流程。</p>
+<p>如果想用它做实验：它适合拿来快速试一种协作形状，比如复现 Letta 那种看板 vs 编排者的对比，再把有效的规则写回 Miko。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>Miko 精读 · 原帖 <a href="https://x.com/neural_avb/status/2138592997424116115">@neural_avb</a> · 仓库 <a href="https://github.com/avbiswas/neural-swarms">avbiswas/neural-swarms</a>（MIT）· 对照 Miko OS main e7d46e9</p>
+</footer>
+</div>
+</body>
+</html>
