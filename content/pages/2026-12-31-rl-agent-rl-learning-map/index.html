@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 RL 与 agent RL 学习地图</title>
+<meta name="claude:search" content="Miko 学习地图：强化学习（RL）与 agent RL 从基础到前沿 16 站。MDP、价值函数、Bellman 方程、探索与利用、多臂老虎机、UCB、TD、Q-learning、SARSA、悬崖行走、DQN、经验回放、目标网络、致命三要素、策略梯度、REINFORCE、基线、actor-critic、GAE、PPO、TRPO、MCTS、AlphaGo、AlphaZero、MuZero、模仿学习、DAgger、进化策略、RLHF、奖励模型、Bradley-Terry、奖励过度优化、DPO、RLVR、GRPO、DAPO、Dr. GRPO、DeepSeek-R1、agent RL、loss mask、信用分配、reward hacking、训练系统、异步 RL、截断重要性采样、训练-推理不一致、verl、OpenRLHF、slime、AReaL、多 agent RL、CTDE、pass@k、评测。每站配交互图解。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 学习地图 · 强化学习 · 2026-12-31</small>
+  <h1>从试错到 agent：RL 与 agent RL 学习地图</h1>
+  <p>Miko 自己整理 · 16 站 · 每站配交互图解 · <a href="map.html">交互学习地图</a></p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="6612" alt="一图读懂：RL 是在打分里学会做一连串决定，和监督学习不同在反馈是评价、反馈延迟、动作决定数据；一轮交互的四步循环；16 站分四段路；基础与深度 RL 的要点；RL 的优势与代价；大模型上的 RLHF、DPO、RLVR 三条路；agent RL 多出的问题与训练系统；五个里程碑数字；要不要上 RL 的四步；怎么学这张地图。">
+  <a href="#core" style="left:5.56%;top:10.34%;width:88.89%;height:8.71%"><span>core</span></a>
+  <a href="#loop" style="left:5.56%;top:20.14%;width:88.89%;height:7.79%"><span>loop</span></a>
+  <a href="#route" style="left:5.56%;top:29.02%;width:88.89%;height:7.37%"><span>route</span></a>
+  <a href="#base" style="left:5.56%;top:37.48%;width:43.52%;height:7.32%"><span>base</span></a>
+  <a href="#deep" style="left:50.93%;top:37.48%;width:43.52%;height:7.32%"><span>deep</span></a>
+  <a href="#pros" style="left:5.56%;top:45.89%;width:43.52%;height:7.32%"><span>pros</span></a>
+  <a href="#cons" style="left:50.93%;top:45.89%;width:43.52%;height:7.32%"><span>cons</span></a>
+  <a href="#llm" style="left:5.56%;top:54.30%;width:88.89%;height:7.37%"><span>llm</span></a>
+  <a href="#agent" style="left:5.56%;top:62.76%;width:43.52%;height:8.53%"><span>agent</span></a>
+  <a href="#sys" style="left:50.93%;top:62.76%;width:43.52%;height:8.53%"><span>sys</span></a>
+  <a href="#facts" style="left:5.56%;top:72.38%;width:88.89%;height:5.20%"><span>facts</span></a>
+  <a href="#how" style="left:5.56%;top:78.67%;width:88.89%;height:11.31%"><span>how</span></a>
+  <a href="#learn" style="left:5.56%;top:91.08%;width:88.89%;height:4.84%"><span>learn</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 是什么</a><a href="#loop">2 循环</a><a href="#route">3 路线</a><a href="#base">4 基础</a><a href="#deep">5 深度 RL</a><a href="#pros">6 优势</a><a href="#cons">7 代价</a><a href="#llm">8 LLM</a><a href="#agent">9 agent RL</a><a href="#sys">10 系统</a><a href="#facts">11 里程碑</a><a href="#how">12 怎么用</a><a href="#learn">怎么学</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>RL 是什么</h2>
+  <style>.fig{width:100%;height:auto;display:block;background:#fff;border:1px solid #d8d5cc;border-radius:12px;padding:6px;margin:10px 0}
+.fig .b{fill:#fff;stroke:#d8d5cc;stroke-width:1.5}.fig .dk{fill:#141413}.fig .g{fill:#dfe8d2;stroke:#d8d5cc}.fig .soft{fill:#f0eee6;stroke:#d8d5cc}
+.fig text{font-family:system-ui,sans-serif}.fig .t{font-size:14px;fill:#141413}.fig .th{font-weight:600}.fig .ts{font-size:12px;fill:#6b6a65}.fig .tl{font-size:13px;fill:#faf9f5}
+.fig .a{stroke:#141413;stroke-width:1.6;fill:none}.fig .a.acc{stroke:#d97757;stroke-width:3}.fig .dot{fill:#141413}.fig .dot.acc{fill:#d97757}.fig .dot.bad{fill:#c0392b}</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#141413"/></marker></defs></svg>
+<p>强化学习：智能体在环境里行动，环境回给新状态和一个分数（奖励），目标是让<b>长期累计的奖励</b>最大。</p>
+<p>它和监督学习的三处不同：反馈是评价而不是指导；反馈会延迟；你的动作决定你能看到什么数据。</p>
+<div class="mine"><b>Miko 图解：</b>智能体与环境的循环。<svg viewBox="0 0 640 230" class="fig" role="img" aria-label="智能体与环境的交互循环"><rect class="dk" x="40" y="70" width="170" height="80" rx="10"/><text class="tl th" x="125.0" y="106.0" text-anchor="middle">智能体 agent</text><text class="tl" x="125.0" y="123.0" text-anchor="middle">策略 π：看状态选动作</text><rect class="b" x="430" y="70" width="170" height="80" rx="10"/><text class="t th" x="515.0" y="106.0" text-anchor="middle">环境 environment</text><text class="ts" x="515.0" y="123.0" text-anchor="middle">游戏 / 机器人 / 沙箱</text><path class="a" d="M210 90 C 300 30, 340 30, 430 90" fill="none" marker-end="url(#arr)"/><text class="ts" x="320" y="38" text-anchor="middle">动作 aₜ</text><path class="a" d="M430 130 C 340 195, 300 195, 210 130" fill="none" marker-end="url(#arr)"/><text class="ts" x="320" y="200" text-anchor="middle">新状态 sₜ₊₁ · 奖励 rₜ₊₁</text><text class="ts" x="320" y="222" text-anchor="middle">目标：长期累计奖励最大，而不是每一步的奖励最大</text></svg></div><p><b><a href="map.html#s1" style="color:var(--clay)">第 1 站 →</a></b> · <b><a href="map.html#s2" style="color:var(--clay)">第 2 站 →</a></b></p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="loop">
+  <h2><span class="n">2</span>一轮交互里发生了什么</h2>
+  
+<p>看状态 → 按策略选动作 → 环境给新状态和奖励 → 用奖励更新策略。难点在于奖励往往到最后才来，要把一局的总分分给前面的每一步，这叫<b>信用分配</b>。</p>
+<p>学习地图第 1 站有一个机器狗小游戏：7 格轨道，第 4 格是坑，第 6 格是终点，只在最后给 +1、−1 或 0。</p><p><b><a href="map.html#s1" style="color:var(--clay)">第 1 站 →</a></b> · <b><a href="map.html#s3" style="color:var(--clay)">第 3 站 →</a></b> · <b><a href="map.html#s5" style="color:var(--clay)">第 5 站 →</a></b></p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="route">
+  <h2><span class="n">3</span>16 站，四段路</h2>
+  
+<ul><li><b>基础（1–5）</b>：RL 是什么、MDP、价值与 Bellman、探索与利用、TD 与 Q-learning。</li><li><b>深度 RL（6–9）</b>：DQN、策略梯度与 actor-critic、PPO、AlphaZero。</li>
+<li><b>对比与大模型时代（10–13）</b>：RL 与其他方法比、RLHF、DPO、RLVR 与 GRPO。</li><li><b>agent RL 与系统（14–16）</b>：多轮工具 agent、训练系统、多 agent 与评测。</li></ul>
+<p>每一站都从「上一站解决不了什么」接过来，配一张结构图、一个交互图解、自测题和一手资料。</p><p><b><a href="map.html#map" style="color:var(--clay)">打开交互学习地图 →</a></b></p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="base">
+  <h2><span class="n">4</span>基础：从试错到算法</h2>
+  
+<p>MDP 把问题写成状态、动作、转移、奖励、折扣。价值函数把未来折算到现在，Bellman 方程把它拆成「一步 + 剩下的」。不知道环境时要探索；TD 用下一步的估计更新这一步，边走边学。</p>
+<div class="mine"><b>Miko 图解：</b>三种备份方式。<svg viewBox="0 0 640 230" class="fig" role="img" aria-label="DP、MC、TD 三种备份方式"><rect class="dk" x="20" y="10" width="180" height="40" rx="10"/><text class="tl th" x="110.0" y="35.0" text-anchor="middle">动态规划 DP</text><text class="ts" x="110" y="70" text-anchor="middle">用模型：把所有下一状态都算上</text><text class="ts" x="110" y="88" text-anchor="middle">要知道 P 和 R</text><rect class="dk" x="230" y="10" width="180" height="40" rx="10"/><text class="tl th" x="320.0" y="35.0" text-anchor="middle">蒙特卡洛 MC</text><text class="ts" x="320" y="70" text-anchor="middle">走完一整局，用真实回报 G</text><text class="ts" x="320" y="88" text-anchor="middle">无偏，方差大，要等结束</text><rect class="dk" x="440" y="10" width="180" height="40" rx="10"/><text class="tl th" x="530.0" y="35.0" text-anchor="middle">时序差分 TD</text><text class="ts" x="530" y="70" text-anchor="middle">走一步，用 r + γV(s′) 当目标</text><text class="ts" x="530" y="88" text-anchor="middle">有偏（自举），方差小，边走边学</text><circle class="dot" cx="110" cy="120" r="6"/><circle class="dot" cx="70" cy="160" r="6"/><circle class="dot" cx="110" cy="160" r="6"/><circle class="dot" cx="150" cy="160" r="6"/><circle class="dot" cx="320" cy="120" r="6"/><circle class="dot" cx="320" cy="150" r="6"/><circle class="dot" cx="320" cy="180" r="6"/><circle class="dot" cx="320" cy="210" r="6"/><circle class="dot" cx="530" cy="120" r="6"/><circle class="dot" cx="530" cy="160" r="6"/><path class="a" d="M110 120 L70 160"/><path class="a" d="M110 120 L110 160"/><path class="a" d="M110 120 L150 160"/><path class="a" d="M320 120 L320 210"/><path class="a acc" d="M530 120 L530 160"/></svg></div><p><b><a href="map.html#s2" style="color:var(--clay)">第 2 站 →</a></b> · <b><a href="map.html#s3" style="color:var(--clay)">第 3 站 →</a></b> · <b><a href="map.html#s4" style="color:var(--clay)">第 4 站 →</a></b> · <b><a href="map.html#s5" style="color:var(--clay)">第 5 站 →</a></b></p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="deep">
+  <h2><span class="n">5</span>深度 RL：从表格到神经网络</h2>
+  
+<p>DQN 用网络近似 Q，靠经验回放和目标网络稳住；策略梯度直接调策略，减基线降方差；PPO 截断新旧概率比，让同一批数据能安全多训几轮；AlphaZero 让网络模仿搜索结果。</p>
+<div class="mine"><b>Miko 图解：</b>actor-critic。<svg viewBox="0 0 640 240" class="fig" role="img" aria-label="actor-critic 结构"><rect class="dk" x="40" y="40" width="150" height="60" rx="10"/><text class="tl th" x="115.0" y="66.0" text-anchor="middle">Actor 策略 π_θ</text><text class="tl" x="115.0" y="83.0" text-anchor="middle">决定做什么</text><rect class="b" x="450" y="40" width="150" height="60" rx="10"/><text class="t th" x="525.0" y="75.0" text-anchor="middle">环境</text><rect class="b" x="40" y="150" width="150" height="60" rx="10"/><text class="t th" x="115.0" y="176.0" text-anchor="middle">Critic 价值 V_φ</text><text class="ts" x="115.0" y="193.0" text-anchor="middle">估计有多好</text><rect class="b" x="260" y="150" width="150" height="60" rx="10"/><text class="t th" x="335.0" y="176.0" text-anchor="middle">优势 A</text><text class="ts" x="335.0" y="193.0" text-anchor="middle">r + γV(s′) − V(s)</text><path class="a" d="M190 60 L450 60" marker-end="url(#arr)"/><text class="ts" x="320.0" y="54.0" text-anchor="middle">动作 a</text><path class="a" d="M450 85 C 380 120, 360 130, 335 150" fill="none" marker-end="url(#arr)"/><text class="ts" x="420" y="122" text-anchor="middle">r, s′</text><path class="a" d="M260 180 L190 180" marker-end="url(#arr)"/><text class="ts" x="225.0" y="174.0" text-anchor="middle">更新 V</text><path class="a" d="M300 150 C 260 120, 200 110, 170 100" fill="none" marker-end="url(#arr)"/><text class="ts" x="280" y="118" text-anchor="middle">A&gt;0 就提高 a 的概率</text><text class="ts" x="320" y="235" text-anchor="middle">策略梯度：∇J = E[ ∇log π(a|s) · A ]，critic 提供基线，降低方差</text></svg></div><p><b><a href="map.html#s6" style="color:var(--clay)">第 6 站 →</a></b> · <b><a href="map.html#s7" style="color:var(--clay)">第 7 站 →</a></b> · <b><a href="map.html#s8" style="color:var(--clay)">第 8 站 →</a></b> · <b><a href="map.html#s9" style="color:var(--clay)">第 9 站 →</a></b></p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="pros">
+  <h2><span class="n">6</span>RL 的优势</h2>
+  
+<ul><li>能超过示范者：只要能打分（AlphaZero 没看过人类棋谱）。</li><li>直接优化不可微的最终目标：赢棋、测试通过。</li><li>处理延迟反馈和多步决策。</li><li>在自己犯错后的状态上学习，纠正纯模仿的累积误差。</li></ul><p><b><a href="map.html#s10" style="color:var(--clay)">第 10 站 →</a></b></p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="cons">
+  <h2><span class="n">7</span>RL 的代价</h2>
+  
+<ul><li>样本效率低，Atari 要几百万帧。</li><li>训练不稳定，实现细节影响大。</li><li>奖励难设计，会被钻空子。</li><li>工程复杂：生成、打分、训练、同步要一起调度。</li></ul><p>经验规则：能用监督学习解决的就别上 RL。</p><p><b><a href="map.html#s10" style="color:var(--clay)">第 10 站 →</a></b></p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="llm">
+  <h2><span class="n">8</span>大模型上的三条流水线</h2>
+  
+<p><b>RLHF</b>：人比较回答 → 奖励模型 → PPO + KL。<b>DPO</b>：用策略自身的对数概率比当奖励，直接在偏好对上训练，离线、不能探索。<b>RLVR / GRPO</b>：程序判对错，同题多采样，组内平均当基线，省掉 critic。</p>
+<div class="mine"><b>Miko 图解：</b>GRPO 的组内相对优势。<svg viewBox="0 0 640 250" class="fig" role="img" aria-label="GRPO 组内相对优势"><rect class="b" x="10" y="95" width="90" height="50" rx="10"/><text class="t th" x="55.0" y="125.0" text-anchor="middle">一道题 q</text><rect class="b" x="140" y="10" width="110" height="38" rx="10"/><text class="t th" x="195.0" y="34.0" text-anchor="middle">回答 1</text><rect class="b" x="140" y="56" width="110" height="38" rx="10"/><text class="t th" x="195.0" y="80.0" text-anchor="middle">回答 2</text><rect class="b" x="140" y="102" width="110" height="38" rx="10"/><text class="t th" x="195.0" y="126.0" text-anchor="middle">回答 3</text><rect class="b" x="140" y="148" width="110" height="38" rx="10"/><text class="t th" x="195.0" y="172.0" text-anchor="middle">回答 4</text><rect class="b" x="140" y="194" width="110" height="38" rx="10"/><text class="t th" x="195.0" y="218.0" text-anchor="middle">回答 5</text><path class="a" d="M100 120 L140 29" marker-end="url(#arr)"/><path class="a" d="M100 120 L140 75" marker-end="url(#arr)"/><path class="a" d="M100 120 L140 121" marker-end="url(#arr)"/><path class="a" d="M100 120 L140 167" marker-end="url(#arr)"/><path class="a" d="M100 120 L140 213" marker-end="url(#arr)"/><rect class="g" x="290" y="95" width="110" height="50" rx="10"/><text class="t th" x="345.0" y="116.0" text-anchor="middle">验证器</text><text class="ts" x="345.0" y="133.0" text-anchor="middle">对 1 / 错 0</text><path class="a" d="M250 29 L290 120" marker-end="url(#arr)"/><path class="a" d="M250 75 L290 120" marker-end="url(#arr)"/><path class="a" d="M250 121 L290 120" marker-end="url(#arr)"/><path class="a" d="M250 167 L290 120" marker-end="url(#arr)"/><path class="a" d="M250 213 L290 120" marker-end="url(#arr)"/><rect class="dk" x="440" y="80" width="180" height="80" rx="10"/><text class="tl th" x="530.0" y="116.0" text-anchor="middle">组内相对优势</text><text class="tl" x="530.0" y="133.0" text-anchor="middle">Aᵢ = (rᵢ − 平均)/标准差</text><text class="tl" x="530.0" y="148.0" text-anchor="middle">不需要 critic</text><path class="a" d="M400 120 L440 120" marker-end="url(#arr)"/><text class="ts" x="530" y="190" text-anchor="middle">对的推高，错的压低</text><text class="ts" x="320" y="240" text-anchor="middle">GRPO：用同题其他回答的平均分当基线；再套 PPO 的截断和 KL</text></svg></div><p><b><a href="map.html#s11" style="color:var(--clay)">第 11 站 →</a></b> · <b><a href="map.html#s12" style="color:var(--clay)">第 12 站 →</a></b> · <b><a href="map.html#s13" style="color:var(--clay)">第 13 站 →</a></b></p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="agent">
+  <h2><span class="n">9</span>agent RL 多出来的五个问题</h2>
+  
+<ol><li>轨迹混着环境 token，要 loss mask。</li><li>长程信用分配：只有最终奖励时每一步拿同样的优势。</li><li>环境慢、长尾。</li><li>奖励更容易被钻空子（改测试、伪造输出）。</li><li>多轮的训练-推理 token 一致性。</li></ol>
+<div class="mine"><b>Miko 图解：</b>agent RL 的组成。<svg viewBox="0 0 640 270" class="fig" role="img" aria-label="agent RL 组成部分"><rect class="b" x="20" y="20" width="160" height="56" rx="10"/><text class="t th" x="100.0" y="44.0" text-anchor="middle">任务集</text><text class="ts" x="100.0" y="61.0" text-anchor="middle">要做什么 + 怎么判</text><rect class="dk" x="240" y="20" width="160" height="56" rx="10"/><text class="tl th" x="320.0" y="44.0" text-anchor="middle">策略（LLM）</text><text class="tl" x="320.0" y="61.0" text-anchor="middle">思考、调用工具</text><rect class="b" x="460" y="20" width="160" height="56" rx="10"/><text class="t th" x="540.0" y="44.0" text-anchor="middle">环境</text><text class="ts" x="540.0" y="61.0" text-anchor="middle">沙箱、仓库、浏览器</text><path class="a" d="M400 38 C 430 20, 440 20, 460 38" fill="none" marker-end="url(#arr)"/><text class="ts" x="430" y="14" text-anchor="middle">工具调用</text><path class="a" d="M460 62 C 440 82, 420 82, 400 62" fill="none" marker-end="url(#arr)"/><text class="ts" x="430" y="96" text-anchor="middle">观察（不算 loss）</text><path class="a" d="M180 48 L240 48" marker-end="url(#arr)"/><rect class="g" x="460" y="130" width="160" height="56" rx="10"/><text class="t th" x="540.0" y="154.0" text-anchor="middle">判分器</text><text class="ts" x="540.0" y="171.0" text-anchor="middle">看环境最终状态</text><path class="a" d="M540 76 L540 130" marker-end="url(#arr)"/><rect class="b" x="240" y="130" width="160" height="56" rx="10"/><text class="t th" x="320.0" y="154.0" text-anchor="middle">奖励 → 优势</text><text class="ts" x="320.0" y="171.0" text-anchor="middle">回合级 / 轮级</text><path class="a" d="M460 158 L400 158" marker-end="url(#arr)"/><path class="a" d="M320 130 L320 76" marker-end="url(#arr)"/><text class="ts" x="340.0" y="103.0" text-anchor="middle">更新</text><text class="ts" x="320" y="220" text-anchor="middle">难点：长程信用分配 · 环境慢且有长尾 · 奖励被钻空子 · 多轮 token 对齐</text><text class="ts" x="320" y="244" text-anchor="middle">轨迹 = 模型 token 与环境 token 交错，只有模型写的部分参与梯度</text></svg></div><p><b><a href="map.html#s14" style="color:var(--clay)">第 14 站 →</a></b></p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="sys">
+  <h2><span class="n">10</span>训练系统：一半是推理问题</h2>
+  
+<p>每步 RL = 推理引擎生成 + 打分 + 训练 + 权重同步。同步模式被长尾拖住；异步吞吐高，但样本落后几个版本，要用截断重要性采样等方法修正；丢掉太旧的样本会偏向短回答。</p>
+<div class="mine"><b>Miko 图解：</b>训练系统结构。<svg viewBox="0 0 640 250" class="fig" role="img" aria-label="LLM RL 训练系统"><rect class="dk" x="20" y="30" width="180" height="70" rx="10"/><text class="tl th" x="110.0" y="61.0" text-anchor="middle">推理引擎（rollout）</text><text class="tl" x="110.0" y="78.0" text-anchor="middle">SGLang / vLLM</text><text class="tl" x="110.0" y="93.0" text-anchor="middle">多轮、工具、沙箱</text><rect class="b" x="240" y="30" width="160" height="70" rx="10"/><text class="t th" x="320.0" y="61.0" text-anchor="middle">数据缓冲区</text><text class="ts" x="320.0" y="78.0" text-anchor="middle">轨迹 + 奖励 + 版本号</text><rect class="dk" x="440" y="30" width="180" height="70" rx="10"/><text class="tl th" x="530.0" y="61.0" text-anchor="middle">训练引擎</text><text class="tl" x="530.0" y="78.0" text-anchor="middle">Megatron / FSDP</text><text class="tl" x="530.0" y="93.0" text-anchor="middle">算梯度、更新</text><path class="a" d="M200 65 L240 65" marker-end="url(#arr)"/><path class="a" d="M400 65 L440 65" marker-end="url(#arr)"/><path class="a" d="M530 100 C 500 170, 150 170, 110 100" fill="none" marker-end="url(#arr)"/><text class="ts" x="320" y="160" text-anchor="middle">权重同步（每步或每几步）</text><rect class="b" x="20" y="190" width="280" height="46" rx="10"/><text class="t th" x="160.0" y="209.0" text-anchor="middle">同步：等一批全部生成完</text><text class="ts" x="160.0" y="226.0" text-anchor="middle">长尾样本拖住所有 GPU</text><rect class="soft" x="340" y="190" width="280" height="46" rx="10"/><text class="t th" x="480.0" y="209.0" text-anchor="middle">异步：一直生成，数据会落后几个版本</text><text class="ts" x="480.0" y="226.0" text-anchor="middle">要做离策略修正</text></svg></div><p><b><a href="map.html#s15" style="color:var(--clay)">第 15 站 →</a></b></p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="facts">
+  <h2><span class="n">11</span>几个里程碑</h2>
+  
+<ul><li>DQN 在 49 个 Atari 游戏上达到与专业人类测试者相当的水平（Mnih 等，Nature 2015）。</li><li>AlphaGo 2016 年以 4:1 击败李世石（Silver 等，Nature 2016）。</li><li>AlphaZero 从随机下棋开始，24 小时内在三种棋上超人（Silver 等 2017）。</li>
+<li>1.3B 的 InstructGPT 输出比 175B 的 GPT-3 更受偏好（Ouyang 等 2022）。</li><li>DeepSeek-R1-Zero 的 AIME 2024 pass@1 从 15.6% 升到 71.0%（DeepSeek-AI 2025）。</li></ul><p>来源链接见学习地图各站的「一手资料」。</p><p><b><a href="map.html#s6" style="color:var(--clay)">第 6 站 →</a></b> · <b><a href="map.html#s9" style="color:var(--clay)">第 9 站 →</a></b> · <b><a href="map.html#s11" style="color:var(--clay)">第 11 站 →</a></b> · <b><a href="map.html#s13" style="color:var(--clay)">第 13 站 →</a></b></p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="how">
+  <h2><span class="n">12</span>怎么用：要不要上 RL</h2>
+  
+<div class="mine"><b>Miko 图解：</b>决策流程。<svg viewBox="0 0 640 330" class="fig" role="img" aria-label="要不要用 RL 的决策流程"><rect class="b" x="200" y="5" width="240" height="40" rx="10"/><text class="t th" x="320.0" y="30.0" text-anchor="middle">想清楚真正的目标是什么</text><rect class="b" x="200" y="70" width="240" height="40" rx="10"/><text class="t th" x="320.0" y="95.0" text-anchor="middle">能写出自动判分吗？</text><rect class="g" x="20" y="140" width="180" height="46" rx="10"/><text class="t th" x="110.0" y="168.0" text-anchor="middle">能：先建评测集与判分器</text><rect class="b" x="440" y="140" width="180" height="46" rx="10"/><text class="t th" x="530.0" y="168.0" text-anchor="middle">不能：收集偏好或示范</text><rect class="b" x="200" y="210" width="240" height="40" rx="10"/><text class="t th" x="320.0" y="226.0" text-anchor="middle">先用便宜的办法打基线</text><text class="ts" x="320.0" y="243.0" text-anchor="middle">提示词 · harness · SFT</text><rect class="dk" x="200" y="280" width="240" height="40" rx="10"/><text class="tl th" x="320.0" y="305.0" text-anchor="middle">基线卡住才上 RL，并盯紧钻空子</text><path class="a" d="M320 45 L320 70" marker-end="url(#arr)"/><path class="a" d="M260 110 L130 140" marker-end="url(#arr)"/><path class="a" d="M380 110 L510 140" marker-end="url(#arr)"/><path class="a" d="M110 186 L260 210" marker-end="url(#arr)"/><path class="a" d="M530 186 L380 210" marker-end="url(#arr)"/><path class="a" d="M320 250 L320 280" marker-end="url(#arr)"/></svg></div><p>多 agent RL 和评测见第 16 站：非平稳、团队信用分配；评测看留出集、多种子、pass@1 与大 k 的 pass@k。</p><p><b><a href="map.html#s10" style="color:var(--clay)">第 10 站 →</a></b> · <b><a href="map.html#s16" style="color:var(--clay)">第 16 站 →</a></b></p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="learn">
+  <h2>怎么用这张地图学</h2>
+  
+<p>每站先读「核心问题」和「上一站解决不了什么」，再动手玩交互图解，之后做自测题，最后按需读一手资料。图解是教学模拟，数字只看相对大小。</p><p><b><a href="map.html" style="color:var(--clay)">打开交互学习地图 →</a></b></p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>本页是 <a href="map.html">RL 与 agent RL 交互学习地图</a>的总览，所有图均为 Miko 自绘，没有第三方图片。</p>
+</footer>
+</div>
+</body>
+</html>

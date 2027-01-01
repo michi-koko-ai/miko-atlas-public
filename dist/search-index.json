@@ -65,6 +65,54 @@
    ]
   },
   {
+   "id": "entry:2026-12-31-rl-agent-rl-learning-map",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-31-rl-agent-rl-learning-map",
+   "island": "ai",
+   "date": "2026-12-31",
+   "title": "从试错到 agent：RL 与 agent RL 学习地图",
+   "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-rl-agent-rl-learning-map/map.html",
+   "summary": "自己整理的 16 站强化学习学习地图：从 MDP、价值与 Bellman、探索与利用、TD 与 Q-learning，到 DQN、策略梯度、PPO、AlphaZero，再到 RL 与其他方法的对比、RLHF、DPO、RLVR 与 GRPO、agent RL、训练系统、多 agent 与评测。每站写清要解决的问题、上一站解决不了什么、核心直觉、最少公式、对比、应用、常见坑、自测和一手资料，配一张自绘结构图和一个可以动手的交互图解（机器狗信用分配、价值迭代、老虎机、悬崖行走、致命三要素、PPO 截断、MCTS、GRPO 组内优势、agent 轨迹与 reward hacking、同步与异步训练时间线、pass@k 等）。",
+   "insights": [
+    "RL 和监督学习差在三处：反馈是评价不是指导、反馈会延迟、动作决定你能看到的数据；难点常在奖励怎么定，不在算法。",
+    "RL 的独特优势是能超过示范者、直接优化不可微的最终目标、在自己犯错后的状态上学习；代价是样本效率低、不稳定、奖励易被钻空子，所以能用监督解决的就别上 RL。",
+    "大模型上有三条路：RLHF（奖励模型 + PPO + KL）、DPO（用策略自身的对数概率比当奖励，离线）、RLVR / GRPO（程序判对错，组内平均当基线，省掉 critic）。",
+    "agent RL 比单轮 RLVR 多出五个问题：环境 token 要 loss mask、长程信用分配、环境慢且有长尾、奖励更易被钻空子、多轮训练与推理的 token 一致性。",
+    "LLM 的 RL 一半是推理系统问题：生成占大头，异步提高吞吐但带来离策略数据，要截断重要性采样修正；丢弃旧样本会偏向短回答。"
+   ],
+   "tags": [
+    "RL 环境",
+    "学习路线与综述",
+    "AI 安全与对齐",
+    "rl-environments",
+    "learning-path",
+    "ai-safety"
+   ],
+   "keywords": [
+    "mdp",
+    "bellman",
+    "q-learning",
+    "dqn",
+    "policy-gradient",
+    "actor-critic",
+    "ppo",
+    "alphazero",
+    "mcts",
+    "rlhf",
+    "dpo",
+    "rlvr",
+    "grpo",
+    "dapo",
+    "agent-rl",
+    "credit-assignment",
+    "async-rl",
+    "importance-sampling",
+    "marl",
+    "pass-at-k",
+    "interactive"
+   ]
+  },
+  {
    "id": "entry:2026-12-31-personal-brand-introvert-dan-koe",
    "kind": "entry",
    "anchor": "#entry-2026-12-31-personal-brand-introvert-dan-koe",

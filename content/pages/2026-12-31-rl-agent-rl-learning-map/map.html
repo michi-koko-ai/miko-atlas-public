@@ -1,0 +1,666 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>从试错到 agent：RL 与 agent RL 学习地图</title><meta name="claude:search" content="一张 16 站的强化学习学习地图，从马尔可夫决策过程、价值函数、探索与利用、Q-learning、DQN、策略梯度、PPO、AlphaZero，一路讲到 RLHF、DPO、GRPO、agent RL、训练系统和多智能体评测。每站有核心问题、结构图、可以动手的交互图解、自测题和一手资料。象牙白底、博客排版，类似交互式教科书。">
+<meta name="description" content="16 站强化学习学习地图：MDP、价值、探索、TD、DQN、策略梯度、PPO、AlphaZero、RLHF、DPO、GRPO、agent RL、训练系统、多 agent 与评测，每站配交互图解。">
+<style>
+:root{--bg:#faf9f5;--ink:#141413;--mute:#6b6a65;--line:#d8d5cc;--card:#ffffff;--soft:#f0eee6;--accent:#d97757;--c2:#6a9bcc;--c3:#788c5d;--c4:#a584c9;--grid:#e8e5dc;--good-bg:#dfe8d2;--bad-bg:#f5d5c8;
+--z1:#6a9bcc;--z2:#788c5d;--z3:#d97757;--z4:#a584c9;--serif:"Tiempos Text","Noto Serif SC","Source Han Serif SC","Songti SC",Georgia,serif;--sans:"Styrene A",system-ui,-apple-system,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1c1b19;--ink:#ecebe6;--mute:#a19f97;--line:#45433e;--card:#262522;--soft:#2f2d29;--grid:#34322e;--good-bg:#34402b;--bad-bg:#4a2e24}}:root[data-theme=dark]{--bg:#1c1b19;--ink:#ecebe6;--mute:#a19f97;--line:#45433e;--card:#262522;--soft:#2f2d29;--grid:#34322e;--good-bg:#34402b;--bad-bg:#4a2e24}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 var(--sans);-webkit-text-size-adjust:100%}
+a{color:var(--accent)}main{max-width:880px;margin:0 auto;padding:28px 20px 80px}
+.kicker{font:600 12px/1 var(--sans);letter-spacing:.14em;color:var(--accent);text-transform:uppercase;margin:24px 0 14px}
+h1{font:500 40px/1.2 var(--serif);margin:0 0 16px;letter-spacing:-.01em}h2{font:500 30px/1.3 var(--serif);margin:0 0 10px}h3{font:600 15px/1.4 var(--sans);margin:26px 0 8px;letter-spacing:.02em}h4{margin:0}h5{font:600 14px var(--sans);margin:18px 0 6px;color:var(--mute)}
+.stand{font:400 20px/1.6 var(--serif);color:var(--mute);margin:0 0 18px}.by{font-size:14px;color:var(--mute);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin:18px 0 28px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 26px}.toc a{font-size:13px;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:99px;padding:4px 11px}
+.answer{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:22px 0}.answer dl{margin:0}.answer dt{font-weight:600;margin-top:10px}.answer dd{margin:2px 0 0}
+section.st{border-top:1px solid var(--line);padding-top:34px;margin-top:46px}.stn{font:600 12px var(--sans);letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+.stn i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}.q{font:500 22px/1.5 var(--serif);border-left:3px solid var(--accent);padding:2px 0 2px 16px;margin:14px 0 18px}
+.bridge{font-size:15px;background:var(--soft);border-radius:10px;padding:10px 14px;color:var(--ink)}.bridge b{color:var(--accent)}
+.fx{font:16px/1.8 "STIX Two Text","Cambria Math",Georgia,var(--serif);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;overflow-x:auto}
+figure{margin:22px 0}figcaption{font-size:13px;color:var(--mute);margin-top:6px}.fig{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px}
+.fig .b{fill:var(--card);stroke:var(--line);stroke-width:1.5}.fig .dk{fill:var(--ink)}.fig .g{fill:var(--good-bg);stroke:var(--line)}.fig .soft{fill:var(--soft);stroke:var(--line)}
+.fig text{font-family:var(--sans)}.fig .t{font-size:14px;fill:var(--ink)}.fig .th{font-weight:600}.fig .ts{font-size:12px;fill:var(--mute)}.fig .tl{font-size:13px;fill:var(--bg)}.fig .tl.th{font-size:14px}
+.fig .a{stroke:var(--ink);stroke-width:1.6;fill:none}.fig .a.acc{stroke:var(--accent);stroke-width:3}.fig .dot{fill:var(--ink)}.fig .dot.acc{fill:var(--accent)}.fig .dot.bad{fill:#c0392b}
+.map .line{fill:none;stroke-width:6;stroke-linecap:round}.map .stop{stroke:var(--bg);stroke-width:3}.map a:hover .stop{stroke:var(--ink)}
+.z1{stroke:var(--z1);fill:var(--z1)}.z2{stroke:var(--z2);fill:var(--z2)}.z3{stroke:var(--z3);fill:var(--z3)}.z4{stroke:var(--z4);fill:var(--z4)}.map .line.z1,.map .line.z2,.map .line.z3,.map .line.z4{fill:none}
+.try{border:2px solid var(--accent);border-radius:16px;padding:14px 16px 16px;background:var(--card);margin:22px 0}.try>.lab{font:600 12px var(--sans);letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin-bottom:6px}
+.try>.ex{font-size:15px;margin:0 0 10px}
+.wsvg{width:100%;height:auto;display:block;margin:6px 0}.wsvg.narrow{max-width:460px}.wsvg text{font-family:var(--sans)}.wt1{font-size:13px;fill:var(--mute)}.wt2{font-size:15px;fill:var(--ink);font-weight:600}
+.wrow{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0}.wb{font:500 14px var(--sans);border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:99px;padding:7px 14px;cursor:pointer;min-height:36px}
+.wb.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}.wb:disabled{opacity:.35;cursor:default}.ws{display:flex;flex-direction:column;font-size:13px;color:var(--mute);min-width:170px;flex:1}.ws input{width:100%;accent-color:var(--accent)}
+.wt{display:flex;gap:8px;align-items:flex-start;font-size:14px;cursor:pointer}.wt input{margin-top:5px;accent-color:var(--accent);width:18px;height:18px}.wchk{display:grid;gap:6px;margin:6px 0 12px}
+.wnote{font-size:14.5px;background:var(--soft);border-radius:10px;padding:10px 12px;margin:10px 0;line-height:1.65}.wsub{margin-top:12px}
+.chip{display:inline-block;font-size:12.5px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:0 6px;margin:2px 2px}
+.wcv{width:100%;margin:6px 0}.wcv canvas{display:block}.wtab{border-collapse:collapse;font-size:13.5px;margin:8px 0;width:100%}.wtab th,.wtab td{border:1px solid var(--line);padding:5px 6px;text-align:center}
+.arms{gap:8px}.arm{flex:1;min-width:96px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:8px;cursor:pointer;font:13px var(--sans)}.armn{font-size:16px;font-weight:600}.arms{color:var(--mute)}.armp{color:var(--accent);font-weight:600}
+.wbar{height:14px;background:var(--soft);border-radius:7px;overflow:hidden;margin:6px 0}.wbarf{height:100%;background:var(--accent)}
+.wbars{display:grid;gap:6px;margin:8px 0}.wbr{display:grid;grid-template-columns:150px 1fr 64px;gap:8px;align-items:center;font-size:13.5px}.wbt{height:10px;background:var(--soft);border-radius:5px;overflow:hidden}.wbv{height:100%;background:var(--c3)}.wbv.neg{background:var(--accent)}
+.wgrpo{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}.wg{border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:8px;text-align:left;cursor:pointer;font:13px var(--sans)}.wg.ok{border-color:var(--c3);background:var(--good-bg)}.wg.no{border-color:var(--accent);background:var(--bad-bg)}.wgh{font-weight:600}.wgl{font-size:11.5px;color:var(--mute)}.wga{margin:4px 0}
+.wtraj{display:grid;gap:6px;margin:8px 0}.wturn{border-radius:10px;padding:8px 10px;font-size:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tm{background:var(--card);border:1px solid var(--line)}.te{background:var(--soft);border:1px dashed var(--line);font-family:ui-monospace,Menlo,monospace;font-size:13px}.te.masked{opacity:.5}
+.wtag{font:600 11px var(--sans);color:var(--mute);min-width:52px}.wadv{margin-left:auto;font:600 12px var(--sans);border-radius:6px;padding:0 6px}.wadv.pos{background:var(--good-bg)}.wadv.neg{background:var(--bad-bg)}
+.wsel{font:14px var(--sans);padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}.wpick{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:14.5px}.wout{font-size:14px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:14.5px;width:100%}th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{font-weight:600}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;background:var(--card)}summary{cursor:pointer;font-weight:500}details p{margin:8px 0 2px;color:var(--ink)}
+ul.refs{padding-left:18px;font-size:14.5px}.pit li{margin:4px 0}.back{font-size:13px;margin-top:16px}.back a{text-decoration:none}
+.foot{margin-top:60px;border-top:1px solid var(--line);padding-top:16px;font-size:13.5px;color:var(--mute)}
+@media (max-width:640px){body{font-size:16px}h1{font-size:30px}h2{font-size:24px}.q{font-size:19px}.cols{grid-template-columns:1fr}.wgrpo{grid-template-columns:repeat(2,1fr)}.wbr{grid-template-columns:110px 1fr 56px}main{padding:18px 14px 60px}.fig{padding:4px}}
+</style></head><body><main>
+<div class="kicker">Miko 学习地图 · 强化学习</div>
+<h1>从试错到 agent：RL 与 agent RL 学习地图</h1>
+<p class="stand">16 站，从「只有事后打分怎么学」走到「怎样训练会用工具的大模型 agent」。每站回答一个问题，都配一张结构图和一个可以动手的交互图解。</p>
+<div class="by"><span>Miko 自己整理 · 2026-12-31</span><span><a href="./">一图总览</a></span><span>事实均附一手来源；交互图解为教学玩具，数字只看相对大小</span></div>
+<div class="answer"><dl>
+<dt>RL 是什么？</dt><dd>让智能体在环境里试错，按奖励（一个分数）调整行为，使长期累计奖励最大。→ 第 1–3 站</dd>
+<dt>解决什么问题？</dt><dd>没有标准答案、只有事后评价，而且决定是一连串、后果会延迟的问题。→ 第 1、3、5 站</dd>
+<dt>为什么用 RL，优势在哪？</dt><dd>能超过示范者，能直接优化不可微的最终目标，会在自己犯错后的状态上学习。代价是贵、不稳、奖励易被钻空子。→ 第 10 站</dd>
+<dt>用在哪里？</dt><dd>游戏和棋类、机器人、推荐的长期指标、大模型对齐（RLHF）、推理模型（RLVR）、编码和操作电脑的 agent。→ 第 6、9、11、13、14 站</dd>
+<dt>怎么用？</dt><dd>先定义目标和判分器、建评测，用提示词、harness、SFT 打基线，卡住了再上 RL，并持续检查奖励有没有被钻空子。→ 文末流程图、第 14–16 站</dd>
+</dl></div>
+<h3 id="map">路线总览（点站名跳过去）</h3>
+<figure><svg viewBox="0 0 800 470" class="fig map" role="img" aria-label="16 站路线总览图，点站名跳到该站"><path class="line z1" d="M90 60 L240 60"/><path class="line z1" d="M240 60 L390 60"/><path class="line z1" d="M390 60 L540 60"/><path class="line z1" d="M540 60 L690 60"/><path class="line z2" d="M690 60 C 760 60, 760 170, 690 170"/><path class="line z2" d="M690 170 L540 170"/><path class="line z2" d="M540 170 L390 170"/><path class="line z2" d="M390 170 L240 170"/><path class="line z3" d="M240 170 C 170 170, 170 280, 90 280"/><path class="line z3" d="M90 280 L240 280"/><path class="line z3" d="M240 280 L390 280"/><path class="line z3" d="M390 280 L540 280"/><path class="line z4" d="M540 280 C 610 280, 610 390, 690 390"/><path class="line z4" d="M690 390 L540 390"/><path class="line z4" d="M540 390 L390 390"/><a href="#s1"><circle class="stop z1" cx="90" cy="60" r="17"/><text class="tl th" x="90" y="65" text-anchor="middle">1</text><text class="t" x="90" y="98" text-anchor="middle">RL 是什么</text></a><a href="#s2"><circle class="stop z1" cx="240" cy="60" r="17"/><text class="tl th" x="240" y="65" text-anchor="middle">2</text><text class="t" x="240" y="98" text-anchor="middle">MDP</text></a><a href="#s3"><circle class="stop z1" cx="390" cy="60" r="17"/><text class="tl th" x="390" y="65" text-anchor="middle">3</text><text class="t" x="390" y="98" text-anchor="middle">价值与 Bellman</text></a><a href="#s4"><circle class="stop z1" cx="540" cy="60" r="17"/><text class="tl th" x="540" y="65" text-anchor="middle">4</text><text class="t" x="540" y="98" text-anchor="middle">探索与利用</text></a><a href="#s5"><circle class="stop z1" cx="690" cy="60" r="17"/><text class="tl th" x="690" y="65" text-anchor="middle">5</text><text class="t" x="690" y="98" text-anchor="middle">TD 与 Q-learning</text></a><a href="#s6"><circle class="stop z2" cx="690" cy="170" r="17"/><text class="tl th" x="690" y="175" text-anchor="middle">6</text><text class="t" x="690" y="208" text-anchor="middle">DQN</text></a><a href="#s7"><circle class="stop z2" cx="540" cy="170" r="17"/><text class="tl th" x="540" y="175" text-anchor="middle">7</text><text class="t" x="540" y="208" text-anchor="middle">策略梯度</text></a><a href="#s8"><circle class="stop z2" cx="390" cy="170" r="17"/><text class="tl th" x="390" y="175" text-anchor="middle">8</text><text class="t" x="390" y="208" text-anchor="middle">PPO</text></a><a href="#s9"><circle class="stop z2" cx="240" cy="170" r="17"/><text class="tl th" x="240" y="175" text-anchor="middle">9</text><text class="t" x="240" y="208" text-anchor="middle">AlphaZero</text></a><a href="#s10"><circle class="stop z3" cx="90" cy="280" r="17"/><text class="tl th" x="90" y="285" text-anchor="middle">10</text><text class="t" x="90" y="318" text-anchor="middle">RL 对比其他方法</text></a><a href="#s11"><circle class="stop z3" cx="240" cy="280" r="17"/><text class="tl th" x="240" y="285" text-anchor="middle">11</text><text class="t" x="240" y="318" text-anchor="middle">RLHF</text></a><a href="#s12"><circle class="stop z3" cx="390" cy="280" r="17"/><text class="tl th" x="390" y="285" text-anchor="middle">12</text><text class="t" x="390" y="318" text-anchor="middle">DPO</text></a><a href="#s13"><circle class="stop z3" cx="540" cy="280" r="17"/><text class="tl th" x="540" y="285" text-anchor="middle">13</text><text class="t" x="540" y="318" text-anchor="middle">RLVR 与 GRPO</text></a><a href="#s14"><circle class="stop z4" cx="690" cy="390" r="17"/><text class="tl th" x="690" y="395" text-anchor="middle">14</text><text class="t" x="690" y="428" text-anchor="middle">agent RL</text></a><a href="#s15"><circle class="stop z4" cx="540" cy="390" r="17"/><text class="tl th" x="540" y="395" text-anchor="middle">15</text><text class="t" x="540" y="428" text-anchor="middle">训练系统</text></a><a href="#s16"><circle class="stop z4" cx="390" cy="390" r="17"/><text class="tl th" x="390" y="395" text-anchor="middle">16</text><text class="t" x="390" y="428" text-anchor="middle">多 agent 与评测</text></a><rect class="stop z1" x="20" y="440" width="14" height="14" rx="3"/><text class="ts" x="40" y="452">基础：试错怎么变成算法</text><rect class="stop z2" x="220" y="440" width="14" height="14" rx="3"/><text class="ts" x="240" y="452">深度 RL：从表格到神经网络</text><rect class="stop z3" x="420" y="440" width="14" height="14" rx="3"/><text class="ts" x="440" y="452">对比与大模型时代</text><rect class="stop z4" x="620" y="440" width="14" height="14" rx="3"/><text class="ts" x="640" y="452">agent RL 与系统</text></svg><figcaption>四段路线：基础 → 深度 RL → 对比与大模型时代 → agent RL 与系统。每一站都从「上一站解决不了什么」接过来。</figcaption></figure>
+<div class="toc"><a href="#s1">1 RL 是什么</a><a href="#s2">2 MDP</a><a href="#s3">3 价值与 Bellman</a><a href="#s4">4 探索与利用</a><a href="#s5">5 TD 与 Q-learning</a><a href="#s6">6 DQN</a><a href="#s7">7 策略梯度</a><a href="#s8">8 PPO</a><a href="#s9">9 AlphaZero</a><a href="#s10">10 RL 对比其他方法</a><a href="#s11">11 RLHF</a><a href="#s12">12 DPO</a><a href="#s13">13 RLVR 与 GRPO</a><a href="#s14">14 agent RL</a><a href="#s15">15 训练系统</a><a href="#s16">16 多 agent 与评测</a></div>
+<section class="st" id="s1"><div class="stn"><i class="z1" style="background:var(--z1)"></i>第 1 站 · 基础：试错怎么变成算法</div>
+<h2>RL 是什么：在打分里学会做一连串决定</h2><p class="q">没有标准答案、只有事后打分的时候，怎样学会做一连串决定？</p><div class="bridge"><b>上一站解决不了什么：</b>起点。监督学习要求每个输入都配一个正确输出，可很多问题给不出「正确的下一步」，只能在结束后说好还是不好。</div>
+<h3>核心直觉</h3><p>强化学习（RL）里有两个角色：<b>智能体</b>（agent）做决定，<b>环境</b>回应它。每一步，agent 看到状态，选一个动作；环境给出新状态和一个<b>奖励</b>（一个数字）。agent 的目标是让<b>长期累计的奖励</b>最大。</p>
+<p>它和监督学习有三处根本不同：</p><ul><li><b>反馈是评价，不是指导。</b>奖励告诉你这次有多好，不告诉你本该怎么做。</li><li><b>反馈会延迟。</b>赢棋的那一步可能在 30 步之前。</li><li><b>你的动作决定你看到的数据。</b>没试过的路永远不会有反馈，所以数据不是独立同分布的。</li></ul>
+<figure><svg viewBox="0 0 640 230" class="fig" role="img" aria-label="智能体与环境的交互循环"><rect class="dk" x="40" y="70" width="170" height="80" rx="10"/><text class="tl th" x="125.0" y="106.0" text-anchor="middle">智能体 agent</text><text class="tl" x="125.0" y="123.0" text-anchor="middle">策略 π：看状态选动作</text><rect class="b" x="430" y="70" width="170" height="80" rx="10"/><text class="t th" x="515.0" y="106.0" text-anchor="middle">环境 environment</text><text class="ts" x="515.0" y="123.0" text-anchor="middle">游戏 / 机器人 / 沙箱</text><path class="a" d="M210 90 C 300 30, 340 30, 430 90" fill="none" marker-end="url(#arr)"/><text class="ts" x="320" y="38" text-anchor="middle">动作 aₜ</text><path class="a" d="M430 130 C 340 195, 300 195, 210 130" fill="none" marker-end="url(#arr)"/><text class="ts" x="320" y="200" text-anchor="middle">新状态 sₜ₊₁ · 奖励 rₜ₊₁</text><text class="ts" x="320" y="222" text-anchor="middle">目标：长期累计奖励最大，而不是每一步的奖励最大</text></svg><figcaption>图 1：RL 是什么的结构（Miko 自绘）</figcaption></figure>
+<h3>最少必要的公式</h3><div class="fx">找一个策略 π，让 <i>J</i>(π) = E<sub>π</sub>[ r<sub>1</sub> + γ r<sub>2</sub> + γ<sup>2</sup> r<sub>3</sub> + … ] 最大。γ ∈ [0,1) 是折扣，越远的奖励权重越小。</div>
+<div class="try"><div class="lab">动手试 · 交互图解</div><p class="ex">下面的机器狗每步可以走 1 格或跳 2 格。第 4 格是坑，第 6 格是终点，最多 6 步。中途每步奖励都是 0，只有结束时才给 +1、−1 或 0。自己玩几局，再让它随机乱走 2000 次，看每个动作分到了多少功劳。</p><div class="widget" data-w="dog"></div></div>
+<h3>和替代方法比</h3><div class="scroll"><table><tr><th></th><th>监督学习</th><th>强化学习</th></tr><tr><td>每个样本的信号</td><td>正确答案</td><td>一个分数（常常延迟）</td></tr><tr><td>数据从哪来</td><td>固定数据集</td><td>agent 自己的行动产生</td></tr><tr><td>能否超过老师</td><td>上限是标注者</td><td>可以（只要能打分）</td></tr></table></div>
+<div class="cols"><div><h3>用在哪里</h3><p>游戏（Atari、围棋）、机器人控制、推荐与广告的长期指标、大模型的对齐和推理训练、编码 agent。后面各站会逐个讲。</p></div><div><h3>常见的坑</h3><ul class="pit"><li>最难的通常不是算法，而是<b>奖励怎么定</b>：agent 会最大化你写下的分数，不是你心里的意图。</li><li>能用监督学习解决的问题，用 RL 往往更贵更不稳。</li></ul></div></div>
+<h3>自测（先想，再点开）</h3><details><summary>下围棋时，每步按「胜率估计的变化」给奖励，和只在终局给 ±1，各有什么利弊？</summary><p>中间奖励信号密、学得快，但 agent 可能去优化这个估计本身的漏洞，偏离「赢棋」；终局奖励忠实于目标，但稀疏，很难知道哪一步立了功（信用分配）。</p></details><details><summary>推荐系统为什么是「你的动作决定你看到的数据」的例子？</summary><p>用户只会对被推荐的内容作出反应。从没推过的内容永远没有数据，系统若只推已知好的，就永远发现不了更好的。这是后面「探索」问题的来源。</p></details><details><summary>机器狗实验里，0 号格两个动作的估值为什么接近？</summary><p>离结果远，之后还有很多随机动作，功劳被冲淡。要么需要大量样本，要么要用后面站点的方法（价值函数、时序差分）把后续的期望估计出来。</p></details>
+<h3>一手资料</h3><ul class="refs"><li><a href="http://incompleteideas.net/book/the-book-2nd.html">Sutton &amp; Barto《Reinforcement Learning: An Introduction》第 2 版（免费）</a></li><li><a href="https://spinningup.openai.com/en/latest/spinningup/rl_intro.html">Spinning Up · Part 1：RL 的核心概念</a></li><li><a href="https://www.davidsilver.uk/teaching/">David Silver UCL RL 课程</a></li></ul>
+<div class="back"><a href="#map">↑ 回到路线图</a> · <a href="#s2">下一站 →</a></div></section><section class="st" id="s2"><div class="stn"><i class="z1" style="background:var(--z1)"></i>第 2 站 · 基础：试错怎么变成算法</div>
+<h2>马尔可夫决策过程：把问题写成能算的样子</h2><p class="q">怎样把「一连串决定」写成可以计算的问题？</p><div class="bridge"><b>上一站解决不了什么：</b>第 1 站只有直觉。要计算，就得说清楚：有哪些状态、能做哪些动作、动作之后会去哪、给多少奖励。</div>
+<h3>核心直觉</h3><p>马尔可夫决策过程（MDP）由五样东西组成：状态集 S、动作集 A、转移概率 P(s′|s,a)、奖励 r 和折扣 γ。</p>
+<p><b>马尔可夫性</b>：下一步只取决于当前状态和动作，与怎么走到这里无关。策略 π(a|s) 就是「在每个状态下选各动作的概率」。</p>
+<p>如果 agent 看不到完整状态（比如只能看到工具的输出），就是<b>部分可观测</b>（POMDP），常用办法是把历史放进状态。大模型把整段上下文当作状态，正是这样做的。</p>
+<figure><svg viewBox="0 0 640 230" class="fig" role="img" aria-label="马尔可夫决策过程示意"><rect class="b" x="30" y="80" width="110" height="60" rx="10"/><text class="t th" x="85.0" y="115.0" text-anchor="middle">s₀ 起点</text><rect class="b" x="270" y="20" width="110" height="60" rx="10"/><text class="t th" x="325.0" y="55.0" text-anchor="middle">s₁</text><rect class="b" x="270" y="150" width="110" height="60" rx="10"/><text class="t th" x="325.0" y="185.0" text-anchor="middle">s₂</text><rect class="g" x="500" y="80" width="110" height="60" rx="10"/><text class="t th" x="555.0" y="115.0" text-anchor="middle">终点 +1</text><path class="a" d="M140 100 L270 55" marker-end="url(#arr)"/><text class="ts" x="205.0" y="69.5" text-anchor="middle">a=右 · 0.8</text><path class="a" d="M140 125 L270 175" marker-end="url(#arr)"/><text class="ts" x="205.0" y="168.0" text-anchor="middle">a=右 · 0.2（打滑）</text><path class="a" d="M380 50 L500 100" marker-end="url(#arr)"/><text class="ts" x="440.0" y="69.0" text-anchor="middle">0.9</text><path class="a" d="M380 180 L500 125" marker-end="url(#arr)"/><text class="ts" x="440.0" y="168.5" text-anchor="middle">0.5</text><path class="a" d="M325 150 C 300 120, 350 110, 325 82" fill="none" marker-end="url(#arr)"/><text class="ts" x="360" y="118" text-anchor="middle">0.5</text><text class="ts" x="320" y="226" text-anchor="middle">转移 P(s′|s,a) + 奖励 r + 折扣 γ：下一步只取决于现在（马尔可夫性）</text></svg><figcaption>图 2：MDP的结构（Miko 自绘）</figcaption></figure>
+<h3>最少必要的公式</h3><div class="fx">回报 G<sub>t</sub> = r<sub>t+1</sub> + γ r<sub>t+2</sub> + γ<sup>2</sup> r<sub>t+3</sub> + … = Σ<sub>k</sub> γ<sup>k</sup> r<sub>t+k+1</sub></div>
+<div class="try"><div class="lab">动手试 · 交互图解</div><p class="ex">经典的 4×3 网格世界（来自 Russell &amp; Norvig 的教材）：每走一步 −0.04，右上 +1，其下 −1，中间有墙。动作会「打滑」：按概率往左右偏。用按钮走几步，看折扣回报怎么累计，再把打滑概率调大。</p><div class="widget" data-w="mdp"></div></div>
+<h3>和替代方法比</h3><div class="scroll"><p>没有状态的 MDP 就是<b>多臂老虎机</b>（第 4 站）；动力学已知且连续的，是<b>最优控制</b>；多个决策者的，是<b>博弈</b>（第 16 站）。</p></div>
+<div class="cols"><div><h3>用在哪里</h3><p>把大模型生成写成 MDP：状态是已经生成的前缀，动作是下一个 token，转移是确定的（把 token 接上去）。agent 任务里，状态还包括外部环境。</p></div><div><h3>常见的坑</h3><ul class="pit"><li>状态缺信息时马尔可夫性不成立，学到的策略会很奇怪。</li><li>γ 不是随手填的：它决定 agent 有多「短视」。</li></ul></div></div>
+<h3>自测（先想，再点开）</h3><details><summary>大模型逐个生成 token 时，转移 P 是随机的吗？随机性在哪里？</summary><p>转移是确定的：选了 token 就接到后面。随机性全在策略（采样）里。</p></details><details><summary>γ = 0 的 agent 会怎样？</summary><p>只关心下一步的奖励，完全短视。</p></details><details><summary>为什么说调用工具的 agent 处在 POMDP 里？</summary><p>它看不到环境的全貌（仓库、网页、数据库的全部状态），只能看到每次工具调用返回的片段。</p></details>
+<h3>一手资料</h3><ul class="refs"><li><a href="http://incompleteideas.net/book/the-book-2nd.html">Sutton &amp; Barto《Reinforcement Learning: An Introduction》第 2 版（免费）</a></li><li><a href="https://aima.cs.berkeley.edu/">Russell &amp; Norvig《AIMA》官网（第 17 章：序列决策）</a></li></ul>
+<div class="back"><a href="#map">↑ 回到路线图</a> · <a href="#s3">下一站 →</a></div></section><section class="st" id="s3"><div class="stn"><i class="z1" style="background:var(--z1)"></i>第 3 站 · 基础：试错怎么变成算法</div>
+<h2>回报、价值与 Bellman 方程</h2><p class="q">奖励要到最后才来，怎样评价「现在这一步」好不好？</p><div class="bridge"><b>上一站解决不了什么：</b>MDP 写出了目标，但没说每一步该怎么选。需要把未来的回报「折算」到现在。</div>
+<h3>核心直觉</h3><p><b>价值函数</b> V<sup>π</sup>(s)：从 s 出发、按策略 π 走下去，期望能拿多少回报。<b>动作价值</b> Q<sup>π</sup>(s,a)：在 s 先做 a，之后按 π 走。</p>
+<p><b>Bellman 方程</b>说的是一件朴素的事：现在的价值 = 这一步的奖励 + 折扣后的下一状态价值。它把一个看不到头的问题，拆成「一步 + 剩下的」。</p>
+<p>如果知道 P 和 r，就能用<b>动态规划</b>反复套这个式子，直到收敛，得到最优价值和最优策略。这叫价值迭代。</p>
+<figure><svg viewBox="0 0 640 250" class="fig" role="img" aria-label="Bellman 备份图"><rect class="dk" x="250" y="10" width="140" height="44" rx="10"/><text class="tl th" x="320.0" y="37.0" text-anchor="middle">V(s)</text><rect class="b" x="120" y="90" width="120" height="40" rx="10"/><text class="t th" x="180.0" y="115.0" text-anchor="middle">动作 a₁</text><rect class="b" x="400" y="90" width="120" height="40" rx="10"/><text class="t th" x="460.0" y="115.0" text-anchor="middle">动作 a₂</text><path class="a" d="M300 54 L190 90" marker-end="url(#arr)"/><path class="a" d="M340 54 L460 90" marker-end="url(#arr)"/><rect class="b" x="40" y="170" width="110" height="44" rx="10"/><text class="t th" x="95.0" y="197.0" text-anchor="middle">r + γV(s′₁)</text><rect class="b" x="190" y="170" width="110" height="44" rx="10"/><text class="t th" x="245.0" y="197.0" text-anchor="middle">r + γV(s′₂)</text><rect class="b" x="400" y="170" width="120" height="44" rx="10"/><text class="t th" x="460.0" y="197.0" text-anchor="middle">r + γV(s′₃)</text><path class="a" d="M160 130 L100 170" marker-end="url(#arr)"/><text class="ts" x="122.0" y="150.0" text-anchor="middle">p</text><path class="a" d="M200 130 L240 170" marker-end="url(#arr)"/><text class="ts" x="234.0" y="150.0" text-anchor="middle">1−p</text><path class="a" d="M460 130 L460 170" marker-end="url(#arr)"/><text class="ts" x="320" y="240" text-anchor="middle">Bellman 备份：V(s) = max 动作 的 期望[ 即时奖励 + γ × 下一状态的价值 ]</text></svg><figcaption>图 3：价值与 Bellman的结构（Miko 自绘）</figcaption></figure>
+<h3>最少必要的公式</h3><div class="fx">V*(s) = max<sub>a</sub> Σ<sub>s′</sub> P(s′|s,a) [ r + γ V*(s′) ]　　Q*(s,a) = Σ<sub>s′</sub> P(s′|s,a) [ r + γ max<sub>a′</sub> Q*(s′,a′) ]　　π*(s) = argmax<sub>a</sub> Q*(s,a)</div>
+<div class="try"><div class="lab">动手试 · 交互图解</div><p class="ex">同一个网格世界。点「迭代 1 次」看价值怎样从终点一格格往回传；改每步奖励和打滑概率，看最优策略怎么变。</p><div class="widget" data-w="vi"></div></div>
+<h3>和替代方法比</h3><div class="scroll"><p>动态规划要<b>已知的模型</b>。真实问题大多不知道 P，只能从经验里学，这就是第 5 站开始的「无模型」方法。</p></div>
+<div class="cols"><div><h3>用在哪里</h3><p>库存、排队、调度等运筹问题，模型已知、状态不多时，动态规划很好用。</p></div><div><h3>常见的坑</h3><ul class="pit"><li>状态一多就算不动（Bellman 本人称之为维度灾难）。</li><li>价值不等于奖励：奖励是这一步的，价值是往后所有的。</li></ul></div></div>
+<h3>自测（先想，再点开）</h3><details><summary>每步奖励调到 −2 时，起点附近为什么会直接冲向 −1 格？</summary><p>每活一步就扣 2 分，比掉进 −1 格更痛，早点结束总损失更小。奖励怎么定，行为就怎么变。</p></details><details><summary>V 和 Q 差在哪？为什么无模型方法更喜欢学 Q？</summary><p>有了 Q，直接比较各动作就能选，不需要模型去推算「做了 a 会到哪」。只有 V 的话，选动作还得靠 P。</p></details><details><summary>γ 从 1 调到 0.5，价值分布怎么变？</summary><p>远处的 +1 被大幅打折，离终点远的格子价值趋近于每步奖励的累积，策略更看重眼前。</p></details>
+<h3>一手资料</h3><ul class="refs"><li><a href="http://incompleteideas.net/book/the-book-2nd.html">Sutton &amp; Barto《Reinforcement Learning: An Introduction》第 2 版（免费）</a></li><li><a href="https://www.davidsilver.uk/teaching/">David Silver 第 3 讲：动态规划</a></li></ul>
+<div class="back"><a href="#map">↑ 回到路线图</a> · <a href="#s4">下一站 →</a></div></section><section class="st" id="s4"><div class="stn"><i class="z1" style="background:var(--z1)"></i>第 4 站 · 基础：试错怎么变成算法</div>
+<h2>探索与利用</h2><p class="q">不知道哪个选择最好时，该试新的，还是用目前已知最好的？</p><div class="bridge"><b>上一站解决不了什么：</b>第 3 站默认知道环境模型。不知道的时候只能靠试，而每次试都有代价。</div>
+<h3>核心直觉</h3><p>多臂老虎机是最简单的 RL：没有状态，只有几台中奖率未知的机器。只拉当前估计最好的（<b>利用</b>）可能被早期运气骗；到处试（<b>探索</b>）又浪费机会。</p>
+<p>常见办法：<b>ε-贪心</b>（小概率随机）；<b>UCB</b>（对试得少的机器加一个不确定性奖励，「面对不确定时保持乐观」）；<b>Thompson 采样</b>（按「它是最好」的后验概率来选）。</p>
+<figure><svg viewBox="0 0 640 200" class="fig" role="img" aria-label="探索与利用的光谱"><rect class="soft" x="40" y="60" width="560" height="26" rx="13"/><text class="ts" x="40" y="50" text-anchor="start">纯利用：永远选当前估计最好的</text><text class="ts" x="600" y="50" text-anchor="end">纯探索：随机乱选</text><circle class="dot" cx="110" cy="73" r="7"/><text class="ts" x="110" y="112" text-anchor="middle">贪心</text><circle class="dot" cx="230" cy="73" r="7"/><text class="ts" x="230" y="112" text-anchor="middle">UCB：给不确定的加分</text><circle class="dot" cx="360" cy="73" r="7"/><text class="ts" x="360" y="112" text-anchor="middle">Thompson 采样</text><circle class="dot" cx="480" cy="73" r="7"/><text class="ts" x="480" y="112" text-anchor="middle">ε-贪心</text><text class="t" x="320" y="150" text-anchor="middle">后悔（regret）= 一直选最好那台能拿到的 − 你实际拿到的</text><text class="ts" x="320" y="175" text-anchor="middle">好算法让后悔随时间只按对数增长，而不是线性增长</text></svg><figcaption>图 4：探索与利用的结构（Miko 自绘）</figcaption></figure>
+<h3>最少必要的公式</h3><div class="fx">UCB1：选 argmax<sub>a</sub> [ Q̂(a) + √( 2 ln t / N(a) ) ]。后悔 Regret(T) = T·μ* − Σ<sub>t</sub> r<sub>t</sub>，好算法让它按 log T 增长。</div>
+<div class="try"><div class="lab">动手试 · 交互图解</div><p class="ex">先手动拉几次，感受一下；再让三种算法各玩 1000 次、重复 200 局，看谁更快锁定最好的机器。拖动 ε 试试。</p><div class="widget" data-w="bandit"></div></div>
+<h3>和替代方法比</h3><div class="scroll"><p>A/B 测试是「先纯探索、再纯利用」；bandit 边学边赚，试验期的损失更小。</p></div>
+<div class="cols"><div><h3>用在哪里</h3><p>在线广告、推荐、新闻标题测试、临床试验设计。大模型 RL 里，探索靠采样温度和回答多样性；训练中熵下降太快（探索塌缩）是常见问题。</p></div><div><h3>常见的坑</h3><ul class="pit"><li>贪心被早期运气锁死在次优选项上。</li><li>环境会变时要一直探索。</li><li>文本的动作空间巨大，「随机选一个 token」式的探索没有意义。</li></ul></div></div>
+<h3>自测（先想，再点开）</h3><details><summary>为什么 ε-贪心在 1000 次之后仍然有固定比例的浪费？</summary><p>它一直以 ε 的概率随机乱选，即使早就知道哪台最好。可以让 ε 随时间衰减。</p></details><details><summary>UCB 里的根号项为什么随 N(a) 变小？</summary><p>试得越多，估计越准，不确定性奖励就越小；它自动把探索集中到没弄清楚的选项上。</p></details><details><summary>大模型 RL 里，一道题 8 个采样全对或全错时，为什么和探索有关？</summary><p>全部一样就分不出好坏，没有学习信号（第 13 站）。说明要么题太简单或太难，要么采样多样性不够。</p></details>
+<h3>一手资料</h3><ul class="refs"><li><a href="http://incompleteideas.net/book/the-book-2nd.html">Sutton &amp; Barto《Reinforcement Learning: An Introduction》第 2 版（免费）</a></li><li><a href="https://tor-lattimore.com/downloads/book/book.pdf">Lattimore &amp; Szepesvári《Bandit Algorithms》（免费 PDF）</a></li><li><a href="https://link.springer.com/article/10.1023/A:1013689704352">Auer 等 2002：UCB1</a></li></ul>
+<div class="back"><a href="#map">↑ 回到路线图</a> · <a href="#s5">下一站 →</a></div></section><section class="st" id="s5"><div class="stn"><i class="z1" style="background:var(--z1)"></i>第 5 站 · 基础：试错怎么变成算法</div>
+<h2>时序差分与 Q-learning</h2><p class="q">不知道环境模型，一局又很长，能不能边走边学？</p><div class="bridge"><b>上一站解决不了什么：</b>bandit 没有状态；动态规划要模型；蒙特卡洛要等一整局结束才知道回报。</div>
+<h3>核心直觉</h3><p><b>时序差分（TD）</b>：走一步，就用「这一步的奖励 + 对下一状态的估计」去修正对当前状态的估计。用估计去更新估计，叫<b>自举</b>（bootstrapping）。</p>
+<p><b>SARSA</b> 用自己实际要走的下一个动作来算目标（在策略）；<b>Q-learning</b> 用下一状态里最好的动作来算（离策略），学的是最优策略，不管自己现在怎么乱走。</p>
+<p>TD 误差和大脑多巴胺神经元的放电模式很像，这是神经科学里有名的发现。</p>
+<figure><svg viewBox="0 0 640 230" class="fig" role="img" aria-label="DP、MC、TD 三种备份方式"><rect class="dk" x="20" y="10" width="180" height="40" rx="10"/><text class="tl th" x="110.0" y="35.0" text-anchor="middle">动态规划 DP</text><text class="ts" x="110" y="70" text-anchor="middle">用模型：把所有下一状态都算上</text><text class="ts" x="110" y="88" text-anchor="middle">要知道 P 和 R</text><rect class="dk" x="230" y="10" width="180" height="40" rx="10"/><text class="tl th" x="320.0" y="35.0" text-anchor="middle">蒙特卡洛 MC</text><text class="ts" x="320" y="70" text-anchor="middle">走完一整局，用真实回报 G</text><text class="ts" x="320" y="88" text-anchor="middle">无偏，方差大，要等结束</text><rect class="dk" x="440" y="10" width="180" height="40" rx="10"/><text class="tl th" x="530.0" y="35.0" text-anchor="middle">时序差分 TD</text><text class="ts" x="530" y="70" text-anchor="middle">走一步，用 r + γV(s′) 当目标</text><text class="ts" x="530" y="88" text-anchor="middle">有偏（自举），方差小，边走边学</text><circle class="dot" cx="110" cy="120" r="6"/><circle class="dot" cx="70" cy="160" r="6"/><circle class="dot" cx="110" cy="160" r="6"/><circle class="dot" cx="150" cy="160" r="6"/><circle class="dot" cx="320" cy="120" r="6"/><circle class="dot" cx="320" cy="150" r="6"/><circle class="dot" cx="320" cy="180" r="6"/><circle class="dot" cx="320" cy="210" r="6"/><circle class="dot" cx="530" cy="120" r="6"/><circle class="dot" cx="530" cy="160" r="6"/><path class="a" d="M110 120 L70 160"/><path class="a" d="M110 120 L110 160"/><path class="a" d="M110 120 L150 160"/><path class="a" d="M320 120 L320 210"/><path class="a acc" d="M530 120 L530 160"/></svg><figcaption>图 5：TD 与 Q-learning的结构（Miko 自绘）</figcaption></figure>
+<h3>最少必要的公式</h3><div class="fx">δ = r + γ max<sub>a′</sub> Q(s′,a′) − Q(s,a)　　Q(s,a) ← Q(s,a) + α·δ　（SARSA 把 max 换成实际的 Q(s′,a′)）</div>
+<div class="try"><div class="lab">动手试 · 交互图解</div><p class="ex">悬崖行走（Sutton &amp; Barto 例 6.6）：每步 −1，掉下悬崖 −100 并回到起点。训练两种方法，看它们学到的路线和训练中的得分。</p><div class="widget" data-w="cliff"></div></div>
+<h3>和替代方法比</h3><div class="scroll"><table><tr><th></th><th>蒙特卡洛</th><th>TD</th><th>动态规划</th></tr><tr><td>要模型吗</td><td>不要</td><td>不要</td><td>要</td></tr><tr><td>要等结束吗</td><td>要</td><td>不要</td><td>不涉及</td></tr><tr><td>偏差 / 方差</td><td>无偏、方差大</td><td>有偏、方差小</td><td>—</td></tr></table></div>
+<div class="cols"><div><h3>用在哪里</h3><p>小规模控制、游戏、路由。它的思想活在后面所有方法里：DQN、actor-critic 的 critic、GAE 都是 TD。</p></div><div><h3>常见的坑</h3><ul class="pit"><li>表格只适合状态少的问题。</li><li>离策略 + 自举 + 函数近似放在一起会不稳定（下一站）。</li></ul></div></div>
+<h3>自测（先想，再点开）</h3><details><summary>悬崖里为什么 Q-learning 训练时得分更差，学到的路却更短？</summary><p>它的价值假设「以后都走最优」，所以贴着悬崖走；可训练时它仍按 ε 随机乱走，常掉下去。SARSA 把自己的随机性算进价值，选了离悬崖远的安全路。</p></details><details><summary>TD 的「有偏」从哪来？</summary><p>目标里用的是自己对 V(s′) 的估计，估计本身不准，误差会被带进更新。</p></details><details><summary>什么时候蒙特卡洛比 TD 更好？</summary><p>环境不满足马尔可夫性、或估值很难近似时，用真实回报更可靠。</p></details>
+<h3>一手资料</h3><ul class="refs"><li><a href="http://incompleteideas.net/book/the-book-2nd.html">Sutton &amp; Barto《Reinforcement Learning: An Introduction》第 2 版（免费）</a></li><li><a href="https://link.springer.com/article/10.1007/BF00992698">Watkins &amp; Dayan 1992：Q-learning</a></li><li><a href="https://doi.org/10.1126/science.275.5306.1593">Schultz、Dayan、Montague 1997（Science）：多巴胺与预测误差</a></li></ul>
+<div class="back"><a href="#map">↑ 回到路线图</a> · <a href="#s6">下一站 →</a></div></section><section class="st" id="s6"><div class="stn"><i class="z2" style="background:var(--z2)"></i>第 6 站 · 深度 RL：从表格到神经网络</div>
+<h2>深度 Q 网络（DQN）</h2><p class="q">状态多到表格装不下（比如游戏画面），怎么办？</p><div class="bridge"><b>上一站解决不了什么：</b>表格 Q 给每个状态留一格。Atari 的画面组合是天文数字，必须泛化：见过的状态要能推到没见过的。</div>
+<h3>核心直觉</h3><p>用神经网络近似 Q(s,a)。直接这样做很不稳定，DQN 加了两个技巧：</p><ul><li><b>经验回放</b>：把经历存起来随机抽，打破相邻样本的相关性，还能重复利用数据。</li><li><b>目标网络</b>：算目标用的网络每隔 C 步才复制一次，让「靶子」不要每步都动。</li></ul>
+<p>Sutton &amp; Barto 把<b>函数近似 + 自举 + 离策略</b>称为「致命三要素」：三者同时出现就可能发散。后来的改进（Double DQN 减少高估、Dueling、优先回放等）被合在 Rainbow 里。</p>
+<figure><svg viewBox="0 0 640 250" class="fig" role="img" aria-label="DQN 结构"><rect class="b" x="20" y="90" width="110" height="60" rx="10"/><text class="t th" x="75.0" y="116.0" text-anchor="middle">环境</text><text class="ts" x="75.0" y="133.0" text-anchor="middle">Atari 画面</text><rect class="b" x="170" y="90" width="130" height="60" rx="10"/><text class="t th" x="235.0" y="116.0" text-anchor="middle">经验回放池</text><text class="ts" x="235.0" y="133.0" text-anchor="middle">存 (s,a,r,s′)</text><rect class="dk" x="340" y="30" width="150" height="60" rx="10"/><text class="tl th" x="415.0" y="56.0" text-anchor="middle">在线 Q 网络 θ</text><text class="tl" x="415.0" y="73.0" text-anchor="middle">每步更新</text><rect class="b" x="340" y="160" width="150" height="60" rx="10"/><text class="t th" x="415.0" y="186.0" text-anchor="middle">目标网络 θ⁻</text><text class="ts" x="415.0" y="203.0" text-anchor="middle">每 C 步复制一次</text><path class="a" d="M130 120 L170 120" marker-end="url(#arr)"/><path class="a" d="M300 105 L340 70" marker-end="url(#arr)"/><text class="ts" x="304.0" y="83.5" text-anchor="middle">随机小批量</text><path class="a" d="M415 90 L415 160" marker-end="url(#arr)"/><text class="ts" x="435.0" y="125.0" text-anchor="middle">复制</text><rect class="b" x="520" y="90" width="105" height="60" rx="10"/><text class="t th" x="572.5" y="116.0" text-anchor="middle">损失</text><text class="ts" x="572.5" y="133.0" text-anchor="middle">(y − Q)²</text><path class="a" d="M490 60 L540 90" marker-end="url(#arr)"/><path class="a" d="M490 190 L540 150" marker-end="url(#arr)"/><text class="ts" x="525.0" y="190.0" text-anchor="middle">y = r + γ max Q⁻</text><path class="a" d="M340 45 C 220 0, 90 20, 75 90" fill="none" marker-end="url(#arr)"/><text class="ts" x="190" y="18" text-anchor="middle">按 ε-贪心 选动作</text><text class="ts" x="320" y="245" text-anchor="middle">两个稳定化技巧：回放打破样本相关性；目标网络让目标不跟着每一步乱动</text></svg><figcaption>图 6：DQN的结构（Miko 自绘）</figcaption></figure>
+<h3>最少必要的公式</h3><div class="fx">L(θ) = E<sub>(s,a,r,s′)~回放池</sub> [ ( r + γ max<sub>a′</sub> Q<sub>θ⁻</sub>(s′,a′) − Q<sub>θ</sub>(s,a) )<sup>2</sup> ]</div>
+<div class="try"><div class="lab">动手试 · 交互图解</div><p class="ex">下面是教科书里最小的发散例子：两个状态共用一个参数 w，估值分别是 w 和 2w。调 γ、打开「在策略」、改目标网络的同步间隔，看 w 会不会爆掉。</p><div class="widget" data-w="triad"></div></div>
+<h3>和替代方法比</h3><div class="scroll"><p>普通深度学习的目标是固定的标签；DQN 的目标由自己算出来，会跟着自己变，像追一个移动的靶子。</p></div>
+<div class="cols"><div><h3>用在哪里</h3><p>DQN 用同一套网络和超参数，在 49 个 Atari 游戏上达到与专业人类测试者相当的水平（Mnih 等，Nature 2015）。</p></div><div><h3>常见的坑</h3><ul class="pit"><li>max 运算让 Q 系统性高估 → Double DQN。</li><li>只适合离散动作。</li><li>样本效率低，需要几百万帧。</li></ul></div></div>
+<h3>自测（先想，再点开）</h3><details><summary>经验回放为什么只能用于离策略方法？</summary><p>回放池里的数据来自旧策略。离策略方法（如 Q-learning）本来就能学「别的策略产生的数据」，在策略方法直接用旧数据会有偏差。</p></details><details><summary>在例子里，目标网络为什么救不了发散？</summary><p>每次同步后，w 仍会被推向 2γ 倍的旧值；γ > 0.5 时每轮同步都放大。目标网络只是让追赶变慢。</p></details><details><summary>max 为什么会造成高估？</summary><p>每个 Q 估计都有噪声，取最大值会偏向噪声为正的那个。Double DQN 用一个网络选动作、另一个网络评估。</p></details>
+<h3>一手资料</h3><ul class="refs"><li><a href="https://arxiv.org/abs/1312.5602">Mnih 等 2013：Playing Atari with Deep RL</a></li><li><a href="https://www.nature.com/articles/nature14236">Mnih 等 2015（Nature）：Human-level control</a></li><li><a href="https://arxiv.org/abs/1710.02298">Hessel 等 2017：Rainbow</a></li><li><a href="http://incompleteideas.net/book/the-book-2nd.html">Sutton &amp; Barto §11.2–11.3：离策略发散与致命三要素</a></li></ul>
+<div class="back"><a href="#map">↑ 回到路线图</a> · <a href="#s7">下一站 →</a></div></section><section class="st" id="s7"><div class="stn"><i class="z2" style="background:var(--z2)"></i>第 7 站 · 深度 RL：从表格到神经网络</div>
+<h2>策略梯度与 actor-critic</h2><p class="q">动作是连续的，或者「动作」是一整段文本时，怎么办？</p><div class="bridge"><b>上一站解决不了什么：</b>价值方法每一步都要「对所有动作取 max」。连续动作取不了，一段文本的可能性更是无穷。</div>
+<h3>核心直觉</h3><p>不学价值，直接学策略 π<sub>θ</sub>：采样一些行为，<b>提高带来高回报的动作的概率，降低低回报的</b>。这就是 REINFORCE。</p>
+<p>问题是方差太大。减去一个<b>基线</b>（比如平均表现），期望不变，方差小很多；「回报 − 基线」叫<b>优势</b>（advantage）。</p>
+<p>用一个网络（critic）学价值当基线，就是 <b>actor-critic</b>。GAE 用一个参数 λ 在「多看真实回报」和「多用 critic 估计」之间调偏差和方差。大模型的 RL（PPO、GRPO）都属于这一族。</p>
+<figure><svg viewBox="0 0 640 240" class="fig" role="img" aria-label="actor-critic 结构"><rect class="dk" x="40" y="40" width="150" height="60" rx="10"/><text class="tl th" x="115.0" y="66.0" text-anchor="middle">Actor 策略 π_θ</text><text class="tl" x="115.0" y="83.0" text-anchor="middle">决定做什么</text><rect class="b" x="450" y="40" width="150" height="60" rx="10"/><text class="t th" x="525.0" y="75.0" text-anchor="middle">环境</text><rect class="b" x="40" y="150" width="150" height="60" rx="10"/><text class="t th" x="115.0" y="176.0" text-anchor="middle">Critic 价值 V_φ</text><text class="ts" x="115.0" y="193.0" text-anchor="middle">估计有多好</text><rect class="b" x="260" y="150" width="150" height="60" rx="10"/><text class="t th" x="335.0" y="176.0" text-anchor="middle">优势 A</text><text class="ts" x="335.0" y="193.0" text-anchor="middle">r + γV(s′) − V(s)</text><path class="a" d="M190 60 L450 60" marker-end="url(#arr)"/><text class="ts" x="320.0" y="54.0" text-anchor="middle">动作 a</text><path class="a" d="M450 85 C 380 120, 360 130, 335 150" fill="none" marker-end="url(#arr)"/><text class="ts" x="420" y="122" text-anchor="middle">r, s′</text><path class="a" d="M260 180 L190 180" marker-end="url(#arr)"/><text class="ts" x="225.0" y="174.0" text-anchor="middle">更新 V</text><path class="a" d="M300 150 C 260 120, 200 110, 170 100" fill="none" marker-end="url(#arr)"/><text class="ts" x="280" y="118" text-anchor="middle">A&gt;0 就提高 a 的概率</text><text class="ts" x="320" y="235" text-anchor="middle">策略梯度：∇J = E[ ∇log π(a|s) · A ]，critic 提供基线，降低方差</text></svg><figcaption>图 7：策略梯度的结构（Miko 自绘）</figcaption></figure>
+<h3>最少必要的公式</h3><div class="fx">∇<sub>θ</sub> J = E [ Σ<sub>t</sub> ∇<sub>θ</sub> log π<sub>θ</sub>(a<sub>t</sub>|s<sub>t</sub>) · A<sub>t</sub> ]　　A<sub>t</sub> ≈ r<sub>t</sub> + γ V(s<sub>t+1</sub>) − V(s<sub>t</sub>)</div>
+<div class="try"><div class="lab">动手试 · 交互图解</div><p class="ex">三个动作，平均奖励 1、1.5、1.2。把所有奖励统一加上一个数（这不改变谁好谁坏），比较有没有基线时学得有多稳。</p><div class="widget" data-w="reinforce"></div></div>
+<h3>和替代方法比</h3><div class="scroll"><table><tr><th></th><th>价值方法（DQN）</th><th>策略方法（PG、PPO）</th></tr><tr><td>学什么</td><td>Q，再贪心选</td><td>直接学 π</td></tr><tr><td>连续 / 文本动作</td><td>难</td><td>自然</td></tr><tr><td>数据复用</td><td>离策略，可回放</td><td>多为在策略，用完即弃</td></tr><tr><td>方差</td><td>低</td><td>高，靠基线压</td></tr></table></div>
+<div class="cols"><div><h3>用在哪里</h3><p>机器人连续控制、大模型后训练。语言模型的「动作」就是 token，log π 正是模型本来就会算的对数概率。</p></div><div><h3>常见的坑</h3><ul class="pit"><li>方差大，要很多样本。</li><li>步子一大策略就崩（下一站）。</li><li>优势估计错了方向，整个更新都错。</li></ul></div></div>
+<h3>自测（先想，再点开）</h3><details><summary>为什么减去基线不改变梯度的期望？</summary><p>E[∇log π(a|s)] = Σ π·∇log π = ∇Σπ = ∇1 = 0，所以乘一个与动作无关的常数后期望仍为 0。</p></details><details><summary>奖励统一加 10 之后，无基线的 REINFORCE 会发生什么？</summary><p>每个被采到的动作都被推高，好坏只能靠采样频率的细微差别体现，方差暴涨，有的种子会锁死在错的动作上。</p></details><details><summary>大模型 RL 里的「动作」和「状态」分别是什么？</summary><p>动作是每个生成的 token（或整段回答），状态是提示加已生成的前缀。</p></details>
+<h3>一手资料</h3><ul class="refs"><li><a href="https://link.springer.com/article/10.1007/BF00992696">Williams 1992：REINFORCE</a></li><li><a href="https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html">Spinning Up：策略优化入门</a></li><li><a href="https://arxiv.org/abs/1506.02438">Schulman 等 2015：GAE</a></li><li><a href="https://arxiv.org/abs/1602.01783">Mnih 等 2016：A3C</a></li></ul>
+<div class="back"><a href="#map">↑ 回到路线图</a> · <a href="#s8">下一站 →</a></div></section><section class="st" id="s8"><div class="stn"><i class="z2" style="background:var(--z2)"></i>第 8 站 · 深度 RL：从表格到神经网络</div>
+<h2>PPO：稳稳地改策略</h2><p class="q">策略梯度一步走太大就会毁掉策略，怎样既快又稳？</p><div class="bridge"><b>上一站解决不了什么：</b>在策略数据用一次就丢很浪费；可同一批数据多训几轮，策略就会偏离采样时的样子，更新变得不可信。</div>
+<h3>核心直觉</h3><p>办法是<b>限制新旧策略的差距</b>。TRPO 用 KL 散度做硬约束，要算二阶信息；PPO 只把新旧概率比 r 截在 [1−ε, 1+ε] 里：好动作涨到 1+ε 倍、坏动作降到 1−ε 倍就停手，往反方向改坏了则照常纠正。</p>
+<p>用在大模型 RLHF 时，PPO 通常还带一个价值网络（critic）、GAE，以及一项「别离参考模型太远」的 KL 惩罚。</p>
+<figure><svg viewBox="0 0 640 240" class="fig" role="img" aria-label="PPO 的信任区域与训练循环"><circle class="soft" cx="170" cy="115" r="85"/><circle class="dot" cx="170" cy="115" r="7"/><text class="ts" x="170" y="140" text-anchor="middle">旧策略</text><circle class="dot acc" cx="230" cy="70" r="7"/><text class="ts" x="262" y="64" text-anchor="middle">新策略</text><text class="ts" x="170" y="218" text-anchor="middle">信任区域：每次只在旧策略附近改</text><circle class="dot bad" cx="300" cy="25" r="6"/><text class="ts" x="300" y="14" text-anchor="middle">一步太大：崩</text><rect class="b" x="380" y="30" width="240" height="44" rx="10"/><text class="t th" x="500.0" y="57.0" text-anchor="middle">① 用当前策略采一批数据</text><rect class="b" x="380" y="95" width="240" height="44" rx="10"/><text class="t th" x="500.0" y="122.0" text-anchor="middle">② 算优势 A（GAE）</text><rect class="dk" x="380" y="160" width="240" height="44" rx="10"/><text class="tl th" x="500.0" y="178.0" text-anchor="middle">③ 同一批数据训练 K 轮</text><text class="tl" x="500.0" y="195.0" text-anchor="middle">比率 r 超出 1±ε 就不再推</text><path class="a" d="M500 74 L500 95" marker-end="url(#arr)"/><path class="a" d="M500 139 L500 160" marker-end="url(#arr)"/><path class="a" d="M620 182 C 650 120, 650 60, 620 52" fill="none" marker-end="url(#arr)"/></svg><figcaption>图 8：PPO的结构（Miko 自绘）</figcaption></figure>
+<h3>最少必要的公式</h3><div class="fx">L<sup>CLIP</sup>(θ) = E<sub>t</sub> [ min( r<sub>t</sub>(θ)·A<sub>t</sub> , clip(r<sub>t</sub>(θ), 1−ε, 1+ε)·A<sub>t</sub> ) ]，其中 r<sub>t</sub>(θ) = π<sub>θ</sub>(a<sub>t</sub>|s<sub>t</sub>) / π<sub>旧</sub>(a<sub>t</sub>|s<sub>t</sub>)</div>
+<div class="try"><div class="lab">动手试 · 交互图解</div><p class="ex">拖动 r 和 ε，切换优势的正负，看目标曲线在哪里变平、梯度在哪里被截断。</p><div class="widget" data-w="ppo"></div></div>
+<h3>和替代方法比</h3><div class="scroll"><table><tr><th></th><th>朴素策略梯度</th><th>TRPO</th><th>PPO</th></tr><tr><td>步长控制</td><td>只靠学习率</td><td>KL 硬约束</td><td>截断比率</td></tr><tr><td>实现难度</td><td>低</td><td>高（二阶）</td><td>低</td></tr><tr><td>数据复用</td><td>一次</td><td>一次</td><td>多轮</td></tr></table></div>
+<div class="cols"><div><h3>用在哪里</h3><p>OpenAI Five（Dota 2）用的是扩展版 PPO；InstructGPT 的 RLHF 用 PPO；大量机器人任务。</p></div><div><h3>常见的坑</h3><ul class="pit"><li>实现细节影响巨大：优势归一化、价值截断、学习率退火等，社区整理过「37 个实现细节」。</li><li>LLM 场景里价值网络和策略一样大，显存翻倍，这是后来 GRPO 想省掉它的原因。</li></ul></div></div>
+<h3>自测（先想，再点开）</h3><details><summary>为什么 A < 0 时截断的是 r < 1−ε 那一侧？</summary><p>坏动作的概率已经降到旧值的 1−ε 以下，就算「改够了」，不再继续压。r 变大（坏动作更可能）时不截断，要照常纠正。</p></details><details><summary>PPO 为什么能对同一批数据训练多轮？</summary><p>截断让策略不会跑得离采样策略太远，重要性比率还可信。</p></details><details><summary>LLM 的 PPO 里为什么还要对参考模型加 KL？</summary><p>防止策略为了刷奖励模型的分跑到奇怪的文本分布里（第 11 站的过度优化），也保留语言能力。</p></details>
+<h3>一手资料</h3><ul class="refs"><li><a href="https://arxiv.org/abs/1502.05477">Schulman 等 2015：TRPO</a></li><li><a href="https://arxiv.org/abs/1707.06347">Schulman 等 2017：PPO</a></li><li><a href="https://iclr-blog-track.github.io/2022/03/25/ppo-implementation-details/">ICLR 博客 2022：PPO 的 37 个实现细节</a></li><li><a href="https://spinningup.openai.com/en/latest/algorithms/ppo.html">Spinning Up：PPO</a></li></ul>
+<div class="back"><a href="#map">↑ 回到路线图</a> · <a href="#s9">下一站 →</a></div></section><section class="st" id="s9"><div class="stn"><i class="z2" style="background:var(--z2)"></i>第 9 站 · 深度 RL：从表格到神经网络</div>
+<h2>基于模型的 RL 与 AlphaZero</h2><p class="q">如果能在脑子里推演，还需要那么多真实试错吗？</p><div class="bridge"><b>上一站解决不了什么：</b>无模型方法很费样本，Atari 要几百万帧。而围棋这类问题规则完全已知，可以完美模拟。</div>
+<h3>核心直觉</h3><p><b>模型</b>是对环境的预测：做了 a，会到哪、拿多少奖励。有了模型可以：在决策时<b>规划</b>（比如蒙特卡洛树搜索 MCTS）；用想象的数据训练（Dyna）；或者直接学一个隐空间模型（MuZero、Dreamer）。</p>
+<p>AlphaZero 的关键想法：<b>搜索是一个策略改进器</b>。网络给出先验和价值，MCTS 在此基础上搜几百次，得到比网络更好的走法分布；再训练网络去模仿搜索结果。自我对弈不断产生新数据，不需要人类棋谱。</p>
+<figure><svg viewBox="0 0 640 240" class="fig" role="img" aria-label="AlphaZero 训练循环"><rect class="dk" x="230" y="10" width="180" height="56" rx="10"/><text class="tl th" x="320.0" y="34.0" text-anchor="middle">自我对弈 + MCTS</text><text class="tl" x="320.0" y="51.0" text-anchor="middle">每步搜几百次</text><rect class="b" x="450" y="150" width="170" height="60" rx="10"/><text class="t th" x="535.0" y="176.0" text-anchor="middle">训练数据</text><text class="ts" x="535.0" y="193.0" text-anchor="middle">(局面, 搜索分布 π, 胜负 z)</text><rect class="b" x="20" y="150" width="170" height="60" rx="10"/><text class="t th" x="105.0" y="176.0" text-anchor="middle">神经网络 f_θ</text><text class="ts" x="105.0" y="193.0" text-anchor="middle">输出 先验 p 与 价值 v</text><path class="a" d="M410 40 C 520 50, 540 100, 535 150" fill="none" marker-end="url(#arr)"/><text class="ts" x="540" y="96" text-anchor="middle">搜索比网络更强</text><path class="a" d="M450 180 L190 180" marker-end="url(#arr)"/><text class="ts" x="320.0" y="174.0" text-anchor="middle">让 p 学 π，让 v 学 z</text><path class="a" d="M105 150 C 110 80, 160 45, 230 40" fill="none" marker-end="url(#arr)"/><text class="ts" x="110" y="86" text-anchor="middle">给搜索当直觉</text><text class="ts" x="320" y="235" text-anchor="middle">搜索是策略改进器：网络模仿搜索，搜索又因网络更强而更强</text></svg><figcaption>图 9：AlphaZero的结构（Miko 自绘）</figcaption></figure>
+<h3>最少必要的公式</h3><div class="fx">选子节点：a = argmax [ Q(s,a) + c·P(s,a)·√N(s) / (1 + N(s,a)) ]　　网络损失 = (z − v)<sup>2</sup> − π<sup>⊤</sup> log p + 正则</div>
+<div class="try"><div class="lab">动手试 · 交互图解</div><p class="ex">一棵两层的小树，B 下面藏着一个胜率 0.9 的好走法。一次次模拟，看访问次数 N 和平均值 Q 怎么变；把探索系数 c 调到 0 再试。</p><div class="widget" data-w="mcts"></div></div>
+<h3>和替代方法比</h3><div class="scroll"><p>搜索把算力花在<b>决策时</b>，学习把算力花在<b>训练时</b>。大模型里「多想一会儿」（测试时计算）和「RL 把推理练进权重」正是这两条路。</p></div>
+<div class="cols"><div><h3>用在哪里</h3><p>AlphaGo 2016 年以 4:1 击败李世石；AlphaZero 从随机下棋开始，24 小时内在国际象棋、将棋、围棋上达到超人水平；MuZero 不知道规则也能规划。</p></div><div><h3>常见的坑</h3><ul class="pit"><li>模型有误差时，规划会专门钻模型的错（model exploitation）。</li><li>需要能模拟或学到可靠的模型，真实世界往往没有。</li></ul></div></div>
+<h3>自测（先想，再点开）</h3><details><summary>为什么说 MCTS 的访问分布比网络先验「更好」？</summary><p>它在先验基础上做了大量前瞻，修正了网络的短视错误；用它当训练目标，网络就被往更好的方向拉。</p></details><details><summary>c = 0 时搜索为什么可能错过 B？</summary><p>只按目前平均值选，B 早期碰上坏结果后就再也不被访问。</p></details><details><summary>大模型用「生成多个答案 + 验证器挑选」属于哪一类？</summary><p>决策时搜索（best-of-N、验证器重排），不改权重；RL 则把这种能力练进权重。</p></details>
+<h3>一手资料</h3><ul class="refs"><li><a href="https://www.nature.com/articles/nature16961">Silver 等 2016（Nature）：AlphaGo</a></li><li><a href="https://arxiv.org/abs/1712.01815">Silver 等 2017：AlphaZero</a></li><li><a href="https://arxiv.org/abs/1911.08265">Schrittwieser 等 2019：MuZero</a></li><li><a href="http://incompleteideas.net/book/the-book-2nd.html">Sutton &amp; Barto 第 8 章：规划与学习（Dyna）</a></li></ul>
+<div class="back"><a href="#map">↑ 回到路线图</a> · <a href="#s10">下一站 →</a></div></section><section class="st" id="s10"><div class="stn"><i class="z3" style="background:var(--z3)"></i>第 10 站 · 对比与大模型时代</div>
+<h2>RL 和其他方法比：什么时候该用，什么时候别用</h2><p class="q">什么时候该用 RL，什么时候别用？</p><div class="bridge"><b>上一站解决不了什么：</b>走完经典 RL，回头看：它只是学习决策的几种方式之一，而且往往不是最便宜的。</div>
+<h3>核心直觉</h3><p><b>RL 的独特优势</b>：</p><ul><li>能<b>超过示范者</b>：只要能打分，就能找到人没想到的解（AlphaZero 没看过人类棋谱）。</li><li>能直接优化<b>不可微的最终目标</b>：赢棋、测试通过、用户满意。</li><li>处理<b>延迟反馈和多步决策</b>。</li><li>在<b>自己的分布上</b>学习：纯模仿在多步任务里误差会累积，RL 会看到自己犯错后的状态。</li></ul>
+<p><b>代价</b>：样本效率低、训练不稳定、奖励难设计、容易被钻空子、工程复杂。</p>
+<figure><svg viewBox="0 0 640 260" class="fig" role="img" aria-label="方法地图：反馈形式与数据来源"><path class="a" d="M60 220 L620 220"/><path class="a" d="M60 220 L60 20"/><text class="ts" x="340" y="252" text-anchor="middle">反馈的形式 →　示范　　偏好比较　　可自动验证的结果　　环境里的奖励</text><text class="ts" transform="translate(22 120) rotate(-90)" text-anchor="middle">在线试错 ↑ 离线数据</text><rect class="b" x="80" y="170" width="110" height="40" rx="10"/><text class="t th" x="135.0" y="195.0" text-anchor="middle">SFT / 行为克隆</text><rect class="b" x="80" y="110" width="110" height="40" rx="10"/><text class="t th" x="135.0" y="135.0" text-anchor="middle">DAgger</text><rect class="b" x="220" y="170" width="110" height="40" rx="10"/><text class="t th" x="275.0" y="195.0" text-anchor="middle">DPO 类</text><rect class="b" x="220" y="60" width="110" height="40" rx="10"/><text class="t th" x="275.0" y="85.0" text-anchor="middle">RLHF</text><rect class="dk" x="370" y="60" width="120" height="40" rx="10"/><text class="tl th" x="430.0" y="85.0" text-anchor="middle">RLVR / GRPO</text><rect class="dk" x="510" y="30" width="110" height="40" rx="10"/><text class="tl th" x="565.0" y="55.0" text-anchor="middle">agent RL</text><rect class="b" x="510" y="110" width="110" height="40" rx="10"/><text class="t th" x="565.0" y="135.0" text-anchor="middle">经典 RL</text><rect class="g" x="370" y="150" width="120" height="40" rx="10"/><text class="t th" x="430.0" y="175.0" text-anchor="middle">搜索 / 验证器重排</text></svg><figcaption>图 10：RL 对比其他方法的结构（Miko 自绘）</figcaption></figure>
+<h3>最少必要的公式</h3><div class="fx">模仿学习的累积误差：每步犯错率 ε，T 步后总代价可达 O(T<sup>2</sup>ε)；DAgger 让专家在模型自己走到的状态上再标注，降到 O(Tε)。（Ross 等 2011）</div>
+<div class="try"><div class="lab">动手试 · 交互图解</div><p class="ex">勾选你的任务条件，看经验规则会推荐哪几种方法。</p><div class="widget" data-w="chooser"></div></div>
+<h3>和替代方法比</h3><div class="scroll"><table><tr><th>方法</th><th>需要什么</th><th>强在</th><th>弱在</th></tr><tr><td>监督 / SFT</td><td>示范</td><td>便宜、稳定</td><td>上限是示范者，多步会累积误差</td></tr><tr><td>搜索 / 规划</td><td>模型或模拟器</td><td>不用训练，决策时更强</td><td>要能推演，算力随问题变大</td></tr><tr><td>进化 / 黑箱优化</td><td>只要总分</td><td>易并行、不求梯度</td><td>参数多时样本效率低</td></tr><tr><td>偏好优化（DPO）</td><td>成对偏好</td><td>离线、简单</td><td>不能探索数据外的回答</td></tr><tr><td>RL</td><td>能打分的环境</td><td>超过示范者、优化最终目标</td><td>贵、不稳、易被钻空子</td></tr></table></div>
+<div class="cols"><div><h3>用在哪里</h3><p>大模型的训练流水线正是组合：预训练（自监督）→ SFT（模仿）→ RL（偏好或可验证奖励）→ 测试时搜索。</p></div><div><h3>常见的坑</h3><ul class="pit"><li>能用监督解决的就别上 RL。</li><li>没有可靠的评测就上 RL，等于不知道自己在优化什么。</li></ul></div></div>
+<h3>自测（先想，再点开）</h3><details><summary>一个客服机器人有 10 万条人工优秀对话，还没有自动评分，第一步该做什么？</summary><p>先做 SFT，同时建立评测（人工或模型评分），有了可靠的打分再考虑偏好优化或 RL。</p></details><details><summary>为什么 AlphaZero 能超过人类，而只学人类棋谱的模型很难？</summary><p>前者的信号是胜负，能发现人类没下过的走法；后者的目标是「像人」，上限是数据。</p></details><details><summary>进化策略在什么情况下是 RL 的好替代？</summary><p>能大规模并行、只关心最终得分、回合长且奖励稀疏时；Salimans 等 2017 展示过它在部分基准上与 RL 相当。</p></details>
+<h3>一手资料</h3><ul class="refs"><li><a href="https://arxiv.org/abs/1011.0686">Ross、Gordon、Bagnell 2011：DAgger</a></li><li><a href="https://arxiv.org/abs/1703.03864">Salimans 等 2017：进化策略</a></li><li><a href="https://arxiv.org/abs/2005.01643">Levine 等 2020：离线 RL 教程</a></li><li><a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">Sutton 2019：The Bitter Lesson</a></li></ul>
+<div class="back"><a href="#map">↑ 回到路线图</a> · <a href="#s11">下一站 →</a></div></section><section class="st" id="s11"><div class="stn"><i class="z3" style="background:var(--z3)"></i>第 11 站 · 对比与大模型时代</div>
+<h2>RLHF 与奖励模型</h2><p class="q">「好回答」写不出公式，怎么给语言模型打分？</p><div class="bridge"><b>上一站解决不了什么：</b>经典 RL 的奖励由环境给出；「有帮助、诚实、无害」没有哪个环境能算。</div>
+<h3>核心直觉</h3><p>人写出好回答很难，但判断两个回答哪个更好容易得多。RLHF 分三步：</p><ol><li>SFT：先模仿示范。</li><li>奖励模型：让人比较回答对，用 Bradley–Terry 模型学一个打分器。</li><li>RL：用 PPO 最大化奖励模型的分，同时用 KL 惩罚拉住，不让策略离 SFT 模型太远。</li></ol>
+<p>Constitutional AI / RLAIF 用一组原则让 AI 来做部分比较，减少人工标注。</p>
+<figure><svg viewBox="0 0 640 230" class="fig" role="img" aria-label="RLHF 三步流程"><rect class="b" x="10" y="20" width="110" height="52" rx="10"/><text class="t th" x="65.0" y="51.0" text-anchor="middle">预训练模型</text><rect class="b" x="150" y="20" width="110" height="52" rx="10"/><text class="t th" x="205.0" y="42.0" text-anchor="middle">SFT</text><text class="ts" x="205.0" y="59.0" text-anchor="middle">模仿示范</text><rect class="b" x="290" y="20" width="150" height="52" rx="10"/><text class="t th" x="365.0" y="42.0" text-anchor="middle">人比较两个回答</text><text class="ts" x="365.0" y="59.0" text-anchor="middle">A 比 B 好</text><rect class="dk" x="470" y="20" width="150" height="52" rx="10"/><text class="tl th" x="545.0" y="42.0" text-anchor="middle">奖励模型 r_φ</text><text class="tl" x="545.0" y="59.0" text-anchor="middle">Bradley–Terry</text><path class="a" d="M120 46 L150 46" marker-end="url(#arr)"/><path class="a" d="M260 46 L290 46" marker-end="url(#arr)"/><path class="a" d="M440 46 L470 46" marker-end="url(#arr)"/><rect class="dk" x="250" y="140" width="200" height="60" rx="10"/><text class="tl th" x="350.0" y="166.0" text-anchor="middle">PPO 优化策略</text><text class="tl" x="350.0" y="183.0" text-anchor="middle">max r_φ − β·KL(π‖π_SFT)</text><path class="a" d="M545 72 C 545 130, 500 160, 450 165" fill="none" marker-end="url(#arr)"/><text class="ts" x="530" y="128" text-anchor="middle">打分</text><path class="a" d="M205 72 C 205 120, 220 150, 250 165" fill="none" marker-end="url(#arr)"/><text class="ts" x="190" y="126" text-anchor="middle">KL 参考</text><text class="ts" x="320" y="222" text-anchor="middle">人写「好回答」很难，判断「哪个更好」容易得多</text></svg><figcaption>图 11：RLHF的结构（Miko 自绘）</figcaption></figure>
+<h3>最少必要的公式</h3><div class="fx">奖励模型：L = −log σ( r(x,y<sub>好</sub>) − r(x,y<sub>差</sub>) )　　策略：max<sub>π</sub> E[ r(x,y) ] − β·KL( π(·|x) ‖ π<sub>参考</sub>(·|x) )</div>
+<div class="try"><div class="lab">动手试 · 交互图解</div><p class="ex">① 拖动奖励差，看偏好概率；② 拖动「离初始策略多远」，看代理分数和真实质量怎样分道扬镳。</p><div class="widget" data-w="rlhf"></div></div>
+<h3>和替代方法比</h3><div class="scroll"><p>SFT 只能模仿示范；RLHF 学的是「比较」，能把模型推到比大多数示范更好的地方，但依赖奖励模型的质量。</p></div>
+<div class="cols"><div><h3>用在哪里</h3><p>InstructGPT：1.3B 参数的模型，输出比 175B 的 GPT-3 更受人偏好（Ouyang 等 2022）。之后的对话模型普遍采用这套或其变体。</p></div><div><h3>常见的坑</h3><ul class="pit"><li>奖励过度优化：分数涨，真实质量降（Gao 等 2022）。</li><li>谄媚、偏爱长回答等奖励模型偏差会被放大。</li><li>标注者之间本来就不一致。</li></ul></div></div>
+<h3>自测（先想，再点开）</h3><details><summary>为什么奖励模型只学差值而不是绝对分数？</summary><p>Bradley–Terry 只约束 r(A) − r(B)，所有分数加同一个常数不改变任何偏好概率。</p></details><details><summary>KL 惩罚在防什么？</summary><p>防策略跑去奖励模型没见过、打分不可靠的区域刷分，也防语言能力退化。</p></details><details><summary>奖励模型偏爱长回答，RL 后会怎样？怎么发现？</summary><p>回答越来越长。看长度随训练的变化，并做「控制长度」的对比评测。</p></details>
+<h3>一手资料</h3><ul class="refs"><li><a href="https://arxiv.org/abs/1706.03741">Christiano 等 2017：从人类偏好学习</a></li><li><a href="https://arxiv.org/abs/2009.01325">Stiennon 等 2020：用人类反馈学摘要</a></li><li><a href="https://arxiv.org/abs/2203.02155">Ouyang 等 2022：InstructGPT</a></li><li><a href="https://arxiv.org/abs/2212.08073">Bai 等 2022：Constitutional AI</a></li><li><a href="https://arxiv.org/abs/2210.10760">Gao 等 2022：奖励模型过度优化的规律</a></li><li><a href="https://rlhfbook.com/">Nathan Lambert《RLHF Book》</a></li></ul>
+<div class="back"><a href="#map">↑ 回到路线图</a> · <a href="#s12">下一站 →</a></div></section><section class="st" id="s12"><div class="stn"><i class="z3" style="background:var(--z3)"></i>第 12 站 · 对比与大模型时代</div>
+<h2>DPO 类方法：跳过奖励模型</h2><p class="q">能不能不训奖励模型、不在线采样，直接用偏好数据调模型？</p><div class="bridge"><b>上一站解决不了什么：</b>RLHF 要同时放策略、参考、奖励、价值四个模型，还要在线生成，又贵又难调。</div>
+<h3>核心直觉</h3><p>在 KL 约束下，最优策略有闭式解：π* ∝ π<sub>参考</sub>·exp(r/β)。反过来，奖励可以用策略表示：r = β·log(π*/π<sub>参考</sub>) + 常数。把它代进 Bradley–Terry 损失，奖励模型就被策略本身取代了，训练变成一个类似分类的损失。</p>
+<p>变体很多：IPO、KTO、SimPO、ORPO 等，各自修补 DPO 的某个问题。</p>
+<figure><svg viewBox="0 0 640 230" class="fig" role="img" aria-label="RLHF 与 DPO 流程对比"><text class="t th" x="20" y="30" text-anchor="start">RLHF</text><rect class="b" x="80" y="10" width="110" height="40" rx="10"/><text class="t th" x="135.0" y="35.0" text-anchor="middle">偏好数据</text><rect class="b" x="220" y="10" width="110" height="40" rx="10"/><text class="t th" x="275.0" y="35.0" text-anchor="middle">奖励模型</text><rect class="b" x="360" y="10" width="110" height="40" rx="10"/><text class="t th" x="415.0" y="35.0" text-anchor="middle">在线采样</text><rect class="b" x="500" y="10" width="120" height="40" rx="10"/><text class="t th" x="560.0" y="35.0" text-anchor="middle">PPO + 价值网络</text><path class="a" d="M190 30 L220 30" marker-end="url(#arr)"/><path class="a" d="M330 30 L360 30" marker-end="url(#arr)"/><path class="a" d="M470 30 L500 30" marker-end="url(#arr)"/><text class="t th" x="20" y="120" text-anchor="start">DPO</text><rect class="b" x="80" y="100" width="110" height="40" rx="10"/><text class="t th" x="135.0" y="125.0" text-anchor="middle">偏好数据</text><rect class="dk" x="260" y="95" width="280" height="50" rx="10"/><text class="tl th" x="400.0" y="116.0" text-anchor="middle">一个分类式损失直接训练策略</text><text class="tl" x="400.0" y="133.0" text-anchor="middle">奖励 = β·log(π/π参考)</text><path class="a" d="M190 120 L260 120" marker-end="url(#arr)"/><text class="ts" x="320" y="190" text-anchor="middle">关键一步：KL 约束下的最优策略 π* ∝ π参考·exp(r/β)，可以反过来用策略表示奖励</text><text class="ts" x="320" y="212" text-anchor="middle">代价：离线、不能探索数据之外的回答</text></svg><figcaption>图 12：DPO的结构（Miko 自绘）</figcaption></figure>
+<h3>最少必要的公式</h3><div class="fx">L<sub>DPO</sub> = −E [ log σ( β·log(π<sub>θ</sub>(y<sub>好</sub>|x)/π<sub>参考</sub>(y<sub>好</sub>|x)) − β·log(π<sub>θ</sub>(y<sub>差</sub>|x)/π<sub>参考</sub>(y<sub>差</sub>|x)) ) ]</div>
+<div class="try"><div class="lab">动手试 · 交互图解</div><p class="ex">拖动两个回答的对数概率比和 β，看隐式奖励、间隔、损失和梯度权重怎么变。</p><div class="widget" data-w="dpo"></div></div>
+<h3>和替代方法比</h3><div class="scroll"><p>DPO 是<b>离线</b>的：只能在已有数据的回答之间排序，不能自己生成新回答去探索。Xu 等（2024）的系统比较发现，调好的 PPO 在多个任务上能超过 DPO；在线或迭代式的 DPO 能缩小差距。</p></div>
+<div class="cols"><div><h3>用在哪里</h3><p>开源模型对齐中用得很多，因为简单、省显存、不需要在线生成。</p></div><div><h3>常见的坑</h3><ul class="pit"><li>好回答的概率也可能下降，只要差回答降得更多。</li><li>偏好数据和当前模型的分布不匹配时效果差。</li><li>容易过拟合偏好数据。</li></ul></div></div>
+<h3>自测（先想，再点开）</h3><details><summary>DPO 的「奖励模型」藏在哪里？</summary><p>就是 β·log(π<sub>θ</sub>/π<sub>参考</sub>)：策略相对参考模型的对数概率比。</p></details><details><summary>为什么说 DPO 不能探索？</summary><p>它只用数据集里已有的回答对，模型自己可能生成的、更好的新回答不会出现在训练信号里。</p></details><details><summary>两个回答的概率都在下降，损失却在变小，可能吗？</summary><p>可能。损失只看差值，差回答降得更快就行。这也是很多变体想修的地方。</p></details>
+<h3>一手资料</h3><ul class="refs"><li><a href="https://arxiv.org/abs/2305.18290">Rafailov 等 2023：DPO</a></li><li><a href="https://arxiv.org/abs/2404.10719">Xu 等 2024：DPO 一定比 PPO 好吗</a></li><li><a href="https://arxiv.org/abs/2411.15124">Lambert 等 2024：Tülu 3（开源后训练全流程）</a></li></ul>
+<div class="back"><a href="#map">↑ 回到路线图</a> · <a href="#s13">下一站 →</a></div></section><section class="st" id="s13"><div class="stn"><i class="z3" style="background:var(--z3)"></i>第 13 站 · 对比与大模型时代</div>
+<h2>RLVR 与 GRPO：把推理练出来</h2><p class="q">数学和代码能自动判对错，能不能靠大规模试错把推理能力练出来？</p><div class="bridge"><b>上一站解决不了什么：</b>奖励模型会被钻空子、难以放大规模。有些任务的答案可以直接验证：数学看最终答案，代码跑测试。</div>
+<h3>核心直觉</h3><p><b>RLVR</b>（可验证奖励的 RL）：奖励由程序判定，对就是 1，错就是 0。<b>GRPO</b>：同一道题采样一组回答，用组内平均分当基线，省掉 critic 网络，再套上 PPO 的截断和 KL。</p>
+<p>DeepSeek-R1-Zero 直接在基座模型上做大规模 RL，AIME 2024 的 pass@1 从 15.6% 升到 71.0%，推理过程自发变长，出现反思和验证的行为。之后的改进：DAPO（放宽上截断、动态采样、token 级损失、超长惩罚），Dr. GRPO（去掉按长度和标准差归一化带来的偏差）。</p>
+<figure><svg viewBox="0 0 640 250" class="fig" role="img" aria-label="GRPO 组内相对优势"><rect class="b" x="10" y="95" width="90" height="50" rx="10"/><text class="t th" x="55.0" y="125.0" text-anchor="middle">一道题 q</text><rect class="b" x="140" y="10" width="110" height="38" rx="10"/><text class="t th" x="195.0" y="34.0" text-anchor="middle">回答 1</text><rect class="b" x="140" y="56" width="110" height="38" rx="10"/><text class="t th" x="195.0" y="80.0" text-anchor="middle">回答 2</text><rect class="b" x="140" y="102" width="110" height="38" rx="10"/><text class="t th" x="195.0" y="126.0" text-anchor="middle">回答 3</text><rect class="b" x="140" y="148" width="110" height="38" rx="10"/><text class="t th" x="195.0" y="172.0" text-anchor="middle">回答 4</text><rect class="b" x="140" y="194" width="110" height="38" rx="10"/><text class="t th" x="195.0" y="218.0" text-anchor="middle">回答 5</text><path class="a" d="M100 120 L140 29" marker-end="url(#arr)"/><path class="a" d="M100 120 L140 75" marker-end="url(#arr)"/><path class="a" d="M100 120 L140 121" marker-end="url(#arr)"/><path class="a" d="M100 120 L140 167" marker-end="url(#arr)"/><path class="a" d="M100 120 L140 213" marker-end="url(#arr)"/><rect class="g" x="290" y="95" width="110" height="50" rx="10"/><text class="t th" x="345.0" y="116.0" text-anchor="middle">验证器</text><text class="ts" x="345.0" y="133.0" text-anchor="middle">对 1 / 错 0</text><path class="a" d="M250 29 L290 120" marker-end="url(#arr)"/><path class="a" d="M250 75 L290 120" marker-end="url(#arr)"/><path class="a" d="M250 121 L290 120" marker-end="url(#arr)"/><path class="a" d="M250 167 L290 120" marker-end="url(#arr)"/><path class="a" d="M250 213 L290 120" marker-end="url(#arr)"/><rect class="dk" x="440" y="80" width="180" height="80" rx="10"/><text class="tl th" x="530.0" y="116.0" text-anchor="middle">组内相对优势</text><text class="tl" x="530.0" y="133.0" text-anchor="middle">Aᵢ = (rᵢ − 平均)/标准差</text><text class="tl" x="530.0" y="148.0" text-anchor="middle">不需要 critic</text><path class="a" d="M400 120 L440 120" marker-end="url(#arr)"/><text class="ts" x="530" y="190" text-anchor="middle">对的推高，错的压低</text><text class="ts" x="320" y="240" text-anchor="middle">GRPO：用同题其他回答的平均分当基线；再套 PPO 的截断和 KL</text></svg><figcaption>图 13：RLVR 与 GRPO的结构（Miko 自绘）</figcaption></figure>
+<h3>最少必要的公式</h3><div class="fx">对同一问题 q 采样 G 个回答，奖励 r<sub>1…G</sub>：A<sub>i</sub> = ( r<sub>i</sub> − mean(r) ) / std(r)；目标 = PPO 截断目标（每个 token 用 A<sub>i</sub>）− β·KL</div>
+<div class="try"><div class="lab">动手试 · 交互图解</div><p class="ex">点回答切换对错，看优势怎么算；试试全对、全错；打开 Dr. GRPO 对比长度归一化的影响。</p><div class="widget" data-w="grpo"></div></div>
+<h3>和替代方法比</h3><div class="scroll"><table><tr><th></th><th>PPO（RLHF）</th><th>GRPO（RLVR）</th></tr><tr><td>基线</td><td>critic 网络</td><td>同题的组内平均</td></tr><tr><td>奖励</td><td>奖励模型</td><td>程序验证</td></tr><tr><td>显存</td><td>多一个大模型</td><td>省掉 critic</td></tr><tr><td>适用</td><td>开放式偏好</td><td>可验证任务</td></tr></table></div>
+<div class="cols"><div><h3>用在哪里</h3><p>推理模型（DeepSeek-R1、Kimi k1.5 等）、竞赛数学、代码生成。</p></div><div><h3>常见的坑</h3><ul class="pit"><li>只对能验证的任务直接有效。</li><li>验证器有漏洞就会被钻（格式投机、只写答案不写过程）。</li><li>熵下降太快，探索不足。</li><li>有研究认为 RLVR 主要是把基座已有的能力「锐化」到 pass@1，大 k 下的 pass@k 未必提高（Yue 等 2025），这一点仍有争论。</li></ul></div></div>
+<h3>自测（先想，再点开）</h3><details><summary>一组 8 个回答全对，GRPO 学到了什么？</summary><p>什么也没学到：优势全为 0。DAPO 的动态采样会过滤掉这种组。</p></details><details><summary>为什么原版 GRPO 的长度归一化会鼓励把错答案写长？</summary><p>损失按回答长度平均，同样是 −1 的优势，摊到 900 个 token 上每个只挨很小的罚。</p></details><details><summary>RLVR 能用在写作、客服这类任务上吗？</summary><p>不能直接用，因为判不了对错；要么用奖励模型或评分细则（rubric）转成分数，要么只在其中可验证的部分用。</p></details>
+<h3>一手资料</h3><ul class="refs"><li><a href="https://arxiv.org/abs/2402.03300">Shao 等 2024：DeepSeekMath（提出 GRPO）</a></li><li><a href="https://arxiv.org/abs/2501.12948">DeepSeek-AI 2025：DeepSeek-R1</a></li><li><a href="https://arxiv.org/abs/2501.12599">Kimi Team 2025：Kimi k1.5</a></li><li><a href="https://arxiv.org/abs/2503.14476">Yu 等 2025：DAPO</a></li><li><a href="https://arxiv.org/abs/2503.20783">Liu 等 2025：Dr. GRPO</a></li><li><a href="https://arxiv.org/abs/2504.13837">Yue 等 2025：RL 真的让推理超出基座了吗</a></li></ul>
+<div class="back"><a href="#map">↑ 回到路线图</a> · <a href="#s14">下一站 →</a></div></section><section class="st" id="s14"><div class="stn"><i class="z4" style="background:var(--z4)"></i>第 14 站 · agent RL 与系统</div>
+<h2>agent RL：多轮、工具和长程任务</h2><p class="q">模型要多轮调用工具、在真实环境里做长任务时，RL 要改什么？</p><div class="bridge"><b>上一站解决不了什么：</b>RLVR 多是单轮的：一个问题、一个回答、一个分数。agent 要来回交互几十轮，环境有状态，结果很久之后才知道。</div>
+<h3>核心直觉</h3><p>agent RL 的四个组成部分：<b>任务集</b>、<b>环境</b>（沙箱、代码仓库、浏览器、模拟用户）、<b>判分器</b>（看环境的最终状态，不只看回复）、<b>策略</b>。和单轮 RLVR 比，变化主要在五处：</p>
+<ol><li><b>轨迹里混着环境的 token</b>：工具输出不是模型写的，要用 loss mask 排除。</li><li><b>长程信用分配</b>：只有最终奖励时每一步拿同样的优势，研究在做轮级、步级的优势估计、过程奖励和事后反事实分析。</li><li><b>环境又慢又有长尾</b>：有的轨迹几秒，有的几十分钟（第 15 站）。</li><li><b>奖励更容易被钻空子</b>：改测试、伪造输出、绕过检查。</li><li><b>多轮的训练-推理一致性</b>：重新分词可能和生成时不一致，需要 token 级别原样保留。</li></ol>
+<figure><svg viewBox="0 0 640 270" class="fig" role="img" aria-label="agent RL 组成部分"><rect class="b" x="20" y="20" width="160" height="56" rx="10"/><text class="t th" x="100.0" y="44.0" text-anchor="middle">任务集</text><text class="ts" x="100.0" y="61.0" text-anchor="middle">要做什么 + 怎么判</text><rect class="dk" x="240" y="20" width="160" height="56" rx="10"/><text class="tl th" x="320.0" y="44.0" text-anchor="middle">策略（LLM）</text><text class="tl" x="320.0" y="61.0" text-anchor="middle">思考、调用工具</text><rect class="b" x="460" y="20" width="160" height="56" rx="10"/><text class="t th" x="540.0" y="44.0" text-anchor="middle">环境</text><text class="ts" x="540.0" y="61.0" text-anchor="middle">沙箱、仓库、浏览器</text><path class="a" d="M400 38 C 430 20, 440 20, 460 38" fill="none" marker-end="url(#arr)"/><text class="ts" x="430" y="14" text-anchor="middle">工具调用</text><path class="a" d="M460 62 C 440 82, 420 82, 400 62" fill="none" marker-end="url(#arr)"/><text class="ts" x="430" y="96" text-anchor="middle">观察（不算 loss）</text><path class="a" d="M180 48 L240 48" marker-end="url(#arr)"/><rect class="g" x="460" y="130" width="160" height="56" rx="10"/><text class="t th" x="540.0" y="154.0" text-anchor="middle">判分器</text><text class="ts" x="540.0" y="171.0" text-anchor="middle">看环境最终状态</text><path class="a" d="M540 76 L540 130" marker-end="url(#arr)"/><rect class="b" x="240" y="130" width="160" height="56" rx="10"/><text class="t th" x="320.0" y="154.0" text-anchor="middle">奖励 → 优势</text><text class="ts" x="320.0" y="171.0" text-anchor="middle">回合级 / 轮级</text><path class="a" d="M460 158 L400 158" marker-end="url(#arr)"/><path class="a" d="M320 130 L320 76" marker-end="url(#arr)"/><text class="ts" x="340.0" y="103.0" text-anchor="middle">更新</text><text class="ts" x="320" y="220" text-anchor="middle">难点：长程信用分配 · 环境慢且有长尾 · 奖励被钻空子 · 多轮 token 对齐</text><text class="ts" x="320" y="244" text-anchor="middle">轨迹 = 模型 token 与环境 token 交错，只有模型写的部分参与梯度</text></svg><figcaption>图 14：agent RL的结构（Miko 自绘）</figcaption></figure>
+<h3>最少必要的公式</h3><div class="fx">轨迹 τ = (提示, a<sub>1</sub>, o<sub>1</sub>, a<sub>2</sub>, o<sub>2</sub>, …)　　∇J = E [ Σ<sub>t</sub> m<sub>t</sub> · ∇ log π(token<sub>t</sub> | 前文) · A ]，m<sub>t</sub> = 1 当且仅当 token<sub>t</sub> 由模型生成</div>
+<div class="try"><div class="lab">动手试 · 交互图解</div><p class="ex">一个修 bug 的轨迹。打开「投机取巧」，再换判分器，看哪个判分器会被骗；关掉 loss mask 看会发生什么。</p><div class="widget" data-w="agent"></div></div>
+<h3>和替代方法比</h3><div class="scroll"><p>先把 harness（提示、工具、上下文管理）和评测做好，往往比上 RL 便宜。RL 适合：结果能可靠验证、并且靠提示调不动的能力，比如长程规划、从工具错误里恢复、知道什么时候该停。</p></div>
+<div class="cols"><div><h3>用在哪里</h3><p>SWE-RL 用软件仓库的演化数据做 RL；Search-R1 让模型学会何时、如何调用搜索；RAGEN 研究多轮 RL 里的不稳定（「回声陷阱」）；编码 agent 与操作电脑的模型。</p></div><div><h3>常见的坑</h3><ul class="pit"><li>奖励被钻空子：2026 年的 Hack-Verifiable Environments 专门把可检测的作弊机会放进环境里来测量。</li><li>环境不确定、不可复现。</li><li>训练集与评测集泄漏。</li><li>多轮训练容易塌缩到重复的套路上。</li></ul></div></div>
+<h3>自测（先想，再点开）</h3><details><summary>为什么工具输出的 token 不参与梯度？</summary><p>它们不是模型的动作，是环境的观察。训练模型去提高它们的概率，等于让模型学着「预测工具会返回什么」。</p></details><details><summary>「重跑测试」为什么挡不住删测试的捷径？应该怎么判？</summary><p>删了测试，剩下的当然都过。要跑模型看不到的隐藏测试，并检查测试文件没被改。</p></details><details><summary>只有最终奖励时，一条 40 轮的轨迹里哪一轮出错了，能看出来吗？</summary><p>看不出来，所有轮拿同样的优势。需要更细的信用分配：轮级价值、过程奖励，或对比成功和失败轨迹的分叉点。</p></details>
+<h3>一手资料</h3><ul class="refs"><li><a href="https://arxiv.org/abs/2509.02547">Zhang 等 2025：agentic RL 综述</a></li><li><a href="https://arxiv.org/abs/2604.09459">Zhang 2026：从推理到 agent 的信用分配综述</a></li><li><a href="https://arxiv.org/abs/2502.18449">Wei 等 2025：SWE-RL</a></li><li><a href="https://arxiv.org/abs/2503.09516">Jin 等 2025：Search-R1</a></li><li><a href="https://arxiv.org/abs/2504.20073">Wang 等 2025：RAGEN</a></li><li><a href="https://arxiv.org/abs/2605.20744">Roth 等 2026：Hack-Verifiable Environments</a></li><li><a href="https://lilianweng.github.io/posts/2024-11-28-reward-hacking/">Lilian Weng：Reward Hacking in RL</a></li></ul>
+<div class="back"><a href="#map">↑ 回到路线图</a> · <a href="#s15">下一站 →</a></div></section><section class="st" id="s15"><div class="stn"><i class="z4" style="background:var(--z4)"></i>第 15 站 · agent RL 与系统</div>
+<h2>RL 训练系统：为什么一半是推理问题</h2><p class="q">为什么大模型的 RL 训练，一半是推理系统的问题？</p><div class="bridge"><b>上一站解决不了什么：</b>算法写好了，跑起来才发现大部分时间花在生成回答上，而不是算梯度。</div>
+<h3>核心直觉</h3><p>每一步 RL = <b>生成</b>（rollout，由 SGLang、vLLM 这类推理引擎做）+ <b>打分</b>（验证器、沙箱、奖励模型）+ <b>训练</b>（Megatron、FSDP）+ <b>权重同步</b>。</p>
+<ul><li><b>同步</b>：等一批全部生成完再训练，长尾样本让所有 GPU 空等。</li><li><b>异步</b>：生成一直跑，训练凑够一批就更新。吞吐高，但样本来自旧版本的权重，变成离策略数据。</li><li><b>离策略修正</b>：截断重要性采样（按新旧概率比加权并设上限）、按版本丢弃过旧样本、PPO 截断。丢旧样本时要小心，被丢的往往是长回答。</li><li><b>训练-推理不一致</b>：即使权重相同，两个引擎算出的 token 概率也不同（内核、精度不同）；MoE 还要路由回放。</li></ul>
+<figure><svg viewBox="0 0 640 250" class="fig" role="img" aria-label="LLM RL 训练系统"><rect class="dk" x="20" y="30" width="180" height="70" rx="10"/><text class="tl th" x="110.0" y="61.0" text-anchor="middle">推理引擎（rollout）</text><text class="tl" x="110.0" y="78.0" text-anchor="middle">SGLang / vLLM</text><text class="tl" x="110.0" y="93.0" text-anchor="middle">多轮、工具、沙箱</text><rect class="b" x="240" y="30" width="160" height="70" rx="10"/><text class="t th" x="320.0" y="61.0" text-anchor="middle">数据缓冲区</text><text class="ts" x="320.0" y="78.0" text-anchor="middle">轨迹 + 奖励 + 版本号</text><rect class="dk" x="440" y="30" width="180" height="70" rx="10"/><text class="tl th" x="530.0" y="61.0" text-anchor="middle">训练引擎</text><text class="tl" x="530.0" y="78.0" text-anchor="middle">Megatron / FSDP</text><text class="tl" x="530.0" y="93.0" text-anchor="middle">算梯度、更新</text><path class="a" d="M200 65 L240 65" marker-end="url(#arr)"/><path class="a" d="M400 65 L440 65" marker-end="url(#arr)"/><path class="a" d="M530 100 C 500 170, 150 170, 110 100" fill="none" marker-end="url(#arr)"/><text class="ts" x="320" y="160" text-anchor="middle">权重同步（每步或每几步）</text><rect class="b" x="20" y="190" width="280" height="46" rx="10"/><text class="t th" x="160.0" y="209.0" text-anchor="middle">同步：等一批全部生成完</text><text class="ts" x="160.0" y="226.0" text-anchor="middle">长尾样本拖住所有 GPU</text><rect class="soft" x="340" y="190" width="280" height="46" rx="10"/><text class="t th" x="480.0" y="209.0" text-anchor="middle">异步：一直生成，数据会落后几个版本</text><text class="ts" x="480.0" y="226.0" text-anchor="middle">要做离策略修正</text></svg><figcaption>图 15：训练系统的结构（Miko 自绘）</figcaption></figure>
+<h3>最少必要的公式</h3><div class="fx">截断重要性采样权重：w<sub>t</sub> = min( π<sub>训练</sub>(a<sub>t</sub>|h<sub>t</sub>) / π<sub>推理</sub>(a<sub>t</sub>|h<sub>t</sub>) , C )　　样本落后版本数 = 训练时版本 − 生成时版本</div>
+<div class="try"><div class="lab">动手试 · 交互图解</div><p class="ex">调长尾程度、训练耗时和「最多容忍落后几个版本」，对比同步和异步的时间线、吞吐和样本年龄。</p><div class="widget" data-w="sys"></div></div>
+<h3>和替代方法比</h3><div class="scroll"><p>预训练的系统是同构的（全是前向、反向）；RL 系统是异构的：推理引擎、训练引擎、沙箱和奖励服务要一起调度。</p></div>
+<div class="cols"><div><h3>用在哪里</h3><p>verl（HybridFlow）、OpenRLHF、AReaL（全异步）、slime（Megatron 训练 + SGLang 生成 + 数据缓冲区，README 写明用于 GLM-4.5 到 GLM-5.x 系列的 RL）。</p></div><div><h3>常见的坑</h3><ul class="pit"><li>权重同步本身可能成为瓶颈。</li><li>采样端和训练端的数值不一致被当成「正常噪声」忽略。</li><li>沙箱和奖励服务跟不上生成速度。</li></ul></div></div>
+<h3>自测（先想，再点开）</h3><details><summary>为什么同步模式下加更多生成 GPU，收益会递减？</summary><p>每批要等最长的那条，长尾决定了时间；GPU 越多，空等的比例越大。</p></details><details><summary>异步训练为什么要做重要性采样修正？</summary><p>梯度公式假设样本来自当前策略；样本来自旧策略时，按新旧概率比加权才能得到无偏（或偏差可控）的估计。截断是为了防止权重过大导致方差爆炸。</p></details><details><summary>「丢掉太旧的样本」为什么会偏向短回答？</summary><p>长回答生成时间长，更容易在生成期间落后多个版本而被丢，留下来的更多是短的、快的。</p></details>
+<h3>一手资料</h3><ul class="refs"><li><a href="https://arxiv.org/abs/2409.19256">Sheng 等 2024：HybridFlow / verl</a></li><li><a href="https://arxiv.org/abs/2405.11143">Hu 等 2024：OpenRLHF</a></li><li><a href="https://arxiv.org/abs/2505.24298">Fu 等 2025：AReaL</a></li><li><a href="https://github.com/THUDM/slime">slime（GitHub）</a></li><li><a href="https://www.lmsys.org/blog/2025-07-09-slime">LMSYS 博客：slime 介绍</a></li><li><a href="https://arxiv.org/abs/1802.01561">Espeholt 等 2018：IMPALA（V-trace）</a></li><li><a href="https://arxiv.org/abs/2610.40945">Li 等 2026：训练-推理不一致的来源与演变</a></li></ul>
+<div class="back"><a href="#map">↑ 回到路线图</a> · <a href="#s16">下一站 →</a></div></section><section class="st" id="s16"><div class="stn"><i class="z4" style="background:var(--z4)"></i>第 16 站 · agent RL 与系统</div>
+<h2>多 agent RL 与评测</h2><p class="q">多个会学习的 agent 放在一起会怎样？又怎么知道 RL 真的有用？</p><div class="bridge"><b>上一站解决不了什么：</b>前面都假设环境不会因为你在学习而改变。多个 agent 一起学时，对方也在变。</div>
+<h3>核心直觉</h3><p><b>多 agent RL</b> 的三个新问题：<b>非平稳</b>（别人的策略在变，你的环境就在变）、<b>团队信用分配</b>（共享奖励里谁出了力）、<b>均衡选择</b>（可能有多个稳定结局，不一定是最好的）。常用框架是<b>集中训练、分散执行</b>（CTDE）：训练时 critic 能看全局，执行时各自只看自己的观察。还有自我对弈和种群训练（AlphaStar 的联赛）。</p>
+<p><b>评测</b>：RL 的训练奖励会骗人。要看留出集，跑多个种子并报区间，同时看 pass@1 和大 k 的 pass@k，并专门检查奖励是否被钻空子。</p>
+<figure><svg viewBox="0 0 640 240" class="fig" role="img" aria-label="多智能体 CTDE 结构"><rect class="dk" x="230" y="10" width="180" height="56" rx="10"/><text class="tl th" x="320.0" y="34.0" text-anchor="middle">集中式 critic</text><text class="tl" x="320.0" y="51.0" text-anchor="middle">训练时看全局信息</text><rect class="b" x="40" y="120" width="160" height="50" rx="10"/><text class="t th" x="120.0" y="141.0" text-anchor="middle">agent 1</text><text class="ts" x="120.0" y="158.0" text-anchor="middle">只看自己的观察</text><rect class="b" x="240" y="120" width="160" height="50" rx="10"/><text class="t th" x="320.0" y="141.0" text-anchor="middle">agent 2</text><text class="ts" x="320.0" y="158.0" text-anchor="middle">只看自己的观察</text><rect class="b" x="440" y="120" width="160" height="50" rx="10"/><text class="t th" x="520.0" y="141.0" text-anchor="middle">agent 3</text><text class="ts" x="520.0" y="158.0" text-anchor="middle">只看自己的观察</text><path class="a" d="M320 66 L120 120" marker-end="url(#arr)"/><path class="a" d="M320 66 L320 120" marker-end="url(#arr)"/><path class="a" d="M320 66 L520 120" marker-end="url(#arr)"/><rect class="b" x="160" y="195" width="320" height="40" rx="10"/><text class="t th" x="320.0" y="220.0" text-anchor="middle">共享环境：别人的策略也在变（非平稳）</text><text class="ts" x="320" y="110" text-anchor="middle">集中训练，分散执行（CTDE）</text></svg><figcaption>图 16：多 agent 与评测的结构（Miko 自绘）</figcaption></figure>
+<h3>最少必要的公式</h3><div class="fx">pass@k 的无偏估计（n 次采样中 c 次正确）：pass@k = 1 − C(n−c, k) / C(n, k)</div>
+<div class="try"><div class="lab">动手试 · 交互图解</div><p class="ex">① 两个各自学习的 agent 玩三种博弈，看它们收敛到哪；② 对比 RL 前后 pass@k 曲线，再用计算器算无偏估计。</p><div class="widget" data-w="marl"></div></div>
+<h3>和替代方法比</h3><div class="scroll"><p>把多 agent 协作写进提示和 harness，与把协作练进权重，是两条路线。Miko 的多 agent 深度研究页讨论了 2027 年哪些会被训练进模型。</p></div>
+<div class="cols"><div><h3>用在哪里</h3><p>OpenAI Five 在 2019 年击败 Dota 2 世界冠军 OG；AlphaStar 在《星际争霸 II》达到 Grandmaster 水平（Nature 2019）。</p></div><div><h3>常见的坑</h3><ul class="pit"><li>只报一个种子。</li><li>只看训练奖励。</li><li>评测题泄漏进训练集。</li><li>多 agent 里把「大家都更差但更稳定」误当成收敛成功。</li></ul></div></div>
+<h3>自测（先想，再点开）</h3><details><summary>猎鹿博弈里两个 agent 为什么常停在「猎兔」？</summary><p>猎兔无论对方怎么做都有 3 分，风险小；猎鹿要两人同时选才有 4 分。各自学习时，早期对方常常不配合，猎鹿的估值被拉低。</p></details><details><summary>n = 20、c = 3 时，pass@1 和 pass@5 大约多少？</summary><p>pass@1 = 3/20 = 0.15；pass@5 = 1 − C(17,5)/C(20,5) ≈ 0.60。用上面的计算器验证。</p></details><details><summary>为什么 Agarwal 等（2021）建议报四分位均值和置信区间，而不是平均分？</summary><p>RL 结果方差大，少数种子会严重影响平均值；区间估计更能反映真实的不确定性。</p></details>
+<h3>一手资料</h3><ul class="refs"><li><a href="https://arxiv.org/abs/1706.02275">Lowe 等 2017：MADDPG</a></li><li><a href="https://arxiv.org/abs/1803.11485">Rashid 等 2018：QMIX</a></li><li><a href="https://arxiv.org/abs/1912.06680">OpenAI 2019：Dota 2 with Large Scale Deep RL</a></li><li><a href="https://www.nature.com/articles/s41586-019-1724-z">Vinyals 等 2019（Nature）：AlphaStar</a></li><li><a href="https://arxiv.org/abs/2107.03374">Chen 等 2021：Codex（pass@k 无偏估计）</a></li><li><a href="https://arxiv.org/abs/2108.13264">Agarwal 等 2021：统计悬崖边的深度 RL</a></li></ul>
+<div class="back"><a href="#map">↑ 回到路线图</a></div></section>
+<section class="st" id="how"><div class="stn">终点</div><h2>怎么用：一个项目要不要上 RL</h2>
+<figure><svg viewBox="0 0 640 330" class="fig" role="img" aria-label="要不要用 RL 的决策流程"><rect class="b" x="200" y="5" width="240" height="40" rx="10"/><text class="t th" x="320.0" y="30.0" text-anchor="middle">想清楚真正的目标是什么</text><rect class="b" x="200" y="70" width="240" height="40" rx="10"/><text class="t th" x="320.0" y="95.0" text-anchor="middle">能写出自动判分吗？</text><rect class="g" x="20" y="140" width="180" height="46" rx="10"/><text class="t th" x="110.0" y="168.0" text-anchor="middle">能：先建评测集与判分器</text><rect class="b" x="440" y="140" width="180" height="46" rx="10"/><text class="t th" x="530.0" y="168.0" text-anchor="middle">不能：收集偏好或示范</text><rect class="b" x="200" y="210" width="240" height="40" rx="10"/><text class="t th" x="320.0" y="226.0" text-anchor="middle">先用便宜的办法打基线</text><text class="ts" x="320.0" y="243.0" text-anchor="middle">提示词 · harness · SFT</text><rect class="dk" x="200" y="280" width="240" height="40" rx="10"/><text class="tl th" x="320.0" y="305.0" text-anchor="middle">基线卡住才上 RL，并盯紧钻空子</text><path class="a" d="M320 45 L320 70" marker-end="url(#arr)"/><path class="a" d="M260 110 L130 140" marker-end="url(#arr)"/><path class="a" d="M380 110 L510 140" marker-end="url(#arr)"/><path class="a" d="M110 186 L260 210" marker-end="url(#arr)"/><path class="a" d="M530 186 L380 210" marker-end="url(#arr)"/><path class="a" d="M320 250 L320 280" marker-end="url(#arr)"/></svg><figcaption>经验流程（Miko 自绘）。RL 是最后一步，不是第一步。</figcaption></figure>
+<h3>学完自查</h3><ul><li>能用机器狗的例子解释信用分配，并说出 TD 和蒙特卡洛各怎么处理它。</li><li>能说清 PPO 的截断在防什么，GRPO 为什么能去掉 critic。</li><li>能画出 RLHF、DPO、RLVR 三条流水线的区别。</li><li>能列出 agent RL 比单轮 RLVR 多出的五个问题。</li><li>能解释异步 RL 为什么需要离策略修正，以及丢旧样本的偏差。</li><li>看到一个新任务，能用第 10 站的问题判断该用什么方法。</li></ul>
+<h3>Miko 岛上已有的相关精读</h3><ul class="refs">
+<li><a href="https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-llm-training-demystified/">LLM 是怎么训练出来的？从预训练到 RL</a></li>
+<li><a href="https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-20-iykshani-post-training-rl/">LLM 后训练与 RL，从零讲到深处</a></li>
+<li><a href="https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-chengxilics-rl-one-trajectory/">从一条 trajectory 看懂 RL</a>（与第 14、15 站对照读）</li>
+<li><a href="https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-rl-tasks-frontier-labs-sriraam/">前沿实验室的 RL 任务</a></li>
+<li><a href="https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-mas-internalization-2027/">多 agent 能力会被训练进模型吗？2027 判断</a>（与第 16 站对照读）</li></ul>
+<h3>核实说明</h3><p style="font-size:15px">经典结论和数字按原论文或教材核对（DQN 的 49 个游戏、AlphaGo 4:1、AlphaZero 24 小时、InstructGPT 1.3B 对 175B、DeepSeek-R1-Zero 的 15.6% → 71.0%）。2026 年的进展（信用分配综述、Hack-Verifiable Environments、训练-推理不一致、slime 支持的模型）按检索到的论文摘要和 README 核对，未逐篇精读全文。交互图解是自己写的教学模拟：悬崖行走、发散例子、pass@k 公式与教材一致；奖励过度优化曲线只借用了 Gao 等人的函数形式，系数为示意；pass@k 对比曲线和异步时间线用的是示意数据。</p></section>
+<div class="foot">Miko 学习地图 · 自己整理，图和交互均为自绘，未使用第三方图片。<a href="./">一图总览</a> · <a href="#map">回到顶部</a></div>
+</main>
+<svg width="0" height="0" style="position:absolute"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor" style="fill:var(--ink)"/></marker></defs></svg>
+<script>/* Miko RL 学习地图 · 交互图解（纯原生 JS，无外部依赖） */
+(function(){
+"use strict";
+const SVGNS="http://www.w3.org/2000/svg";
+const SVGTAGS=new Set(["svg","g","rect","circle","line","path","text","polygon","polyline","title","tspan"]);
+function el(tag,attrs,parent){
+  const e=SVGTAGS.has(tag)?document.createElementNS(SVGNS,tag):document.createElement(tag);
+  if(attrs)for(const k in attrs){
+    if(k==="text")e.textContent=attrs[k];
+    else if(k==="html")e.innerHTML=attrs[k];
+    else if(k.startsWith("on"))e.addEventListener(k.slice(2),attrs[k]);
+    else e.setAttribute(k,attrs[k]);
+  }
+  if(parent)parent.appendChild(e);
+  return e;
+}
+function rng(seed){let a=seed>>>0||1;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function gauss(r){let u=0,v=0;while(u===0)u=r();while(v===0)v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+function cssv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||"#888";}
+const PAL=()=>[cssv("--accent"),cssv("--c2"),cssv("--c3"),cssv("--c4"),cssv("--ink")];
+function btn(label,parent,fn,cls){return el("button",{class:"wb"+(cls?" "+cls:""),type:"button",text:label,onclick:fn},parent);}
+function slider(parent,label,min,max,step,val,fn,fmt){
+  const w=el("label",{class:"ws"},parent);
+  const t=el("span",{class:"wsl"},w);
+  const i=el("input",{type:"range",min,max,step,value:val},w);
+  const show=()=>{t.textContent=label+"："+(fmt?fmt(+i.value):i.value);};
+  i.addEventListener("input",()=>{show();fn(+i.value);});
+  show();
+  return i;
+}
+function toggle(parent,label,val,fn){
+  const w=el("label",{class:"wt"},parent);
+  const i=el("input",{type:"checkbox"},w);i.checked=!!val;
+  el("span",{text:label},w);
+  i.addEventListener("change",()=>fn(i.checked));
+  return i;
+}
+function row(parent,cls){return el("div",{class:"wrow"+(cls?" "+cls:"")},parent);}
+function note(parent,html,cls){return el("div",{class:"wnote"+(cls?" "+cls:""),html},parent);}
+/* 折线图：series=[{name,data:[y],color,dash,band:[[lo,hi]]}] */
+function chart(cv,opt){
+  const dpr=window.devicePixelRatio||1;
+  const W=cv.parentElement.clientWidth||600,H=opt.h||220;
+  cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+"px";cv.style.height=H+"px";
+  const c=cv.getContext("2d");c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
+  const L=46,R=10,T=14,B=30;
+  let ymin=opt.ymin,ymax=opt.ymax;
+  const xs=opt.x||null;
+  let n=0;opt.series.forEach(s=>{n=Math.max(n,s.data.length);});
+  if(ymin===undefined||ymax===undefined){let lo=Infinity,hi=-Infinity;opt.series.forEach(s=>s.data.forEach(v=>{if(isFinite(v)){lo=Math.min(lo,v);hi=Math.max(hi,v);}}));if(ymin===undefined)ymin=lo;if(ymax===undefined)ymax=hi;if(ymax===ymin)ymax=ymin+1;}
+  const xmin=opt.xmin!==undefined?opt.xmin:0,xmax=opt.xmax!==undefined?opt.xmax:n-1;
+  const px=x=>{if(opt.logx){return L+(Math.log(x)-Math.log(xmin))/(Math.log(xmax)-Math.log(xmin))*(W-L-R);}return L+(x-xmin)/((xmax-xmin)||1)*(W-L-R);};
+  const py=y=>T+(1-(y-ymin)/(ymax-ymin))*(H-T-B);
+  const ink=cssv("--ink"),mute=cssv("--mute"),grid=cssv("--grid");
+  c.font="11px system-ui,sans-serif";c.strokeStyle=grid;c.fillStyle=mute;c.lineWidth=1;
+  for(let i=0;i<=4;i++){const y=ymin+(ymax-ymin)*i/4,yy=py(y);c.beginPath();c.moveTo(L,yy);c.lineTo(W-R,yy);c.stroke();c.textAlign="right";c.fillText((opt.yfmt?opt.yfmt(y):+y.toFixed(2)),L-5,yy+4);}
+  c.textAlign="center";
+  const ticks=opt.xticks||[xmin,(xmin+xmax)/2,xmax];
+  ticks.forEach(t=>{c.fillText(opt.xfmt?opt.xfmt(t):Math.round(t),px(t),H-B+15);});
+  if(opt.xlabel){c.fillText(opt.xlabel,(L+W-R)/2,H-4);}
+  if(opt.ylabel){c.save();c.translate(11,(T+H-B)/2);c.rotate(-Math.PI/2);c.fillText(opt.ylabel,0,0);c.restore();}
+  if(opt.shade)opt.shade.forEach(s=>{c.fillStyle=s.color;c.globalAlpha=.14;c.fillRect(px(s.x0),T,px(s.x1)-px(s.x0),H-T-B);c.globalAlpha=1;});
+  if(opt.hline!==undefined){c.strokeStyle=mute;c.setLineDash([3,3]);c.beginPath();c.moveTo(L,py(opt.hline));c.lineTo(W-R,py(opt.hline));c.stroke();c.setLineDash([]);}
+  opt.series.forEach(s=>{
+    const X=i=>px(xs?xs[i]:i);
+    if(s.band){c.fillStyle=s.color;c.globalAlpha=.15;c.beginPath();s.band.forEach((b,i)=>{const x=X(i),y=py(Math.max(ymin,Math.min(ymax,b[1])));i?c.lineTo(x,y):c.moveTo(x,y);});for(let i=s.band.length-1;i>=0;i--){c.lineTo(X(i),py(Math.max(ymin,Math.min(ymax,s.band[i][0]))));}c.fill();c.globalAlpha=1;}
+    c.strokeStyle=s.color;c.lineWidth=s.w||2;c.setLineDash(s.dash?[5,4]:[]);c.beginPath();let st=false;
+    s.data.forEach((v,i)=>{if(!isFinite(v)){st=false;return;}const yy=py(Math.max(ymin,Math.min(ymax,v)));if(!st){c.moveTo(X(i),yy);st=true;}else c.lineTo(X(i),yy);});
+    c.stroke();c.setLineDash([]);
+  });
+  if(opt.marker){const m=opt.marker;c.fillStyle=m.color||ink;c.beginPath();c.arc(px(m.x),py(m.y),5,0,7);c.fill();}
+  if(opt.vline!==undefined){c.strokeStyle=ink;c.setLineDash([2,3]);c.beginPath();c.moveTo(px(opt.vline),T);c.lineTo(px(opt.vline),H-B);c.stroke();c.setLineDash([]);}
+  // legend
+  let lx=L+6;c.textAlign="left";c.font="12px system-ui,sans-serif";
+  opt.series.forEach(s=>{if(!s.name)return;c.fillStyle=s.color;c.fillRect(lx,T+2,12,3);c.fillStyle=ink;c.fillText(s.name,lx+16,T+7);lx+=c.measureText(s.name).width+34;});
+}
+function smooth(a,k){const o=[];let s=0;for(let i=0;i<a.length;i++){s+=a[i];if(i>=k)s-=a[i-k];o.push(s/Math.min(i+1,k));}return o;}
+function fmt(x,d){return (x>=0?"":"−")+Math.abs(x).toFixed(d===undefined?2:d);}
+window.MW={el,rng,gauss,cssv,PAL,btn,slider,toggle,row,note,chart,smooth,fmt,W:{}};
+})();
+(function(){
+const {el,rng,btn,slider,toggle,row,note,chart,smooth,fmt,PAL,cssv}=MW;
+/* 1 机器狗：7 格轨道，奖励只在最后出现 */
+MW.W.dog=function(root){
+  let pos=0,steps=0,log=[],done=false,R=null;
+  const svg=el("svg",{viewBox:"0 0 700 150",class:"wsvg"},root);
+  const ctl=row(root);
+  const b1=btn("走 1 格",ctl,()=>act(1),"p");const b2=btn("跳 2 格",ctl,()=>act(2),"p");btn("重来",ctl,reset);
+  const info=note(root,"");
+  const mc=el("div",{class:"wsub"},root);
+  function draw(){
+    svg.innerHTML="";
+    for(let i=0;i<7;i++){
+      const x=8+i*98;
+      const fill=i===4?"var(--bad-bg)":i===6?"var(--good-bg)":"var(--card)";
+      el("rect",{x,y:40,width:90,height:70,rx:10,fill,stroke:"var(--line)"},svg);
+      el("text",{x:x+45,y:132,"text-anchor":"middle",class:"wt1",text:i===4?"4 · 坑":i===6?"6 · 终点":String(i)},svg);
+      if(i===6)el("text",{x:x+45,y:84,"text-anchor":"middle","font-size":"26",text:"🏁"},svg);
+      if(i===4)el("text",{x:x+45,y:84,"text-anchor":"middle","font-size":"26",text:"🕳️"},svg);
+    }
+    el("text",{x:8+pos*98+45,y:30,"text-anchor":"middle","font-size":"30",text:"🐕"},svg);
+    log.forEach((s,k)=>{const x0=8+s.from*98+45,x1=8+s.to*98+45;el("path",{d:`M${x0} 44 Q${(x0+x1)/2} ${30-10*s.a} ${x1} 44`,fill:"none",stroke:"var(--accent)","stroke-width":2,"stroke-dasharray":s.a===2?"5 4":"0"},svg);});
+  }
+  function act(a){
+    if(done)return;const from=pos;pos=Math.min(6,pos+a);steps++;log.push({from,a,to:pos});
+    if(pos===4){done=true;R=-1;}else if(pos===6){done=true;R=1;}else if(steps>=6){done=true;R=0;}
+    update();
+  }
+  function reset(){pos=0;steps=0;log=[];done=false;R=null;update();}
+  function update(){
+    draw();b1.disabled=b2.disabled=done;
+    const rs=log.map((s,k)=>`<span class="chip">第${k+1}步 ${s.a===1?"走":"跳"} → ${s.to}　奖励 ${done&&k===log.length-1?(R>0?"+1":R<0?"−1":"0"):"0"}</span>`).join(" ");
+    let msg=`已走 ${steps}/6 步。${rs||"从 0 号格出发。中途每一步的奖励都是 0。"}`;
+    if(done)msg+=`<br><b>回合结束：${R>0?"到达终点 +1":R<0?"掉进坑 −1":"6 步用完 0"}</b>。这个分数是对整串动作的评价。想一想：该表扬或责怪哪一步？`;
+    info.innerHTML=msg;
+  }
+  btn("让小狗随机乱走 2000 次，估算每一步的功劳",mc,runMC,"p");
+  const out=el("div",{},mc);
+  function runMC(){
+    const r=rng(7),S={},N={};
+    for(let e=0;e<2000;e++){let p=0,st=0,tr=[],Rr=0;while(true){const a=r()<.5?1:2;tr.push([p,a]);p=Math.min(6,p+a);st++;if(p===4){Rr=-1;break;}if(p===6){Rr=1;break;}if(st>=6){Rr=0;break;}}
+      tr.forEach(([p,a])=>{const k=p+"_"+a;S[k]=(S[k]||0)+Rr;N[k]=(N[k]||0)+1;});}
+    let h='<table class="wtab"><tr><th>所在格</th>';for(let p=0;p<6;p++)if(p!==4)h+=`<th>${p}</th>`;h+="</tr>";
+    [1,2].forEach(a=>{h+=`<tr><th>${a===1?"走 1 格":"跳 2 格"}</th>`;for(let p=0;p<6;p++){if(p===4)continue;const k=p+"_"+a;const q=N[k]?S[k]/N[k]:NaN;const c=isNaN(q)?"":q>0?`rgba(120,140,93,${Math.min(.9,Math.abs(q))})`:`rgba(217,119,87,${Math.min(.9,Math.abs(q))})`;h+=`<td style="background:${c}">${isNaN(q)?"–":fmt(q)}</td>`;}h+="</tr>";});
+    h+="</table>";
+    out.innerHTML=h+'<div class="wnote">每格是「在这里做这个动作之后，最终平均拿到多少分」，这就是动作价值 Q(s,a) 的蒙特卡洛估计。靠近结局的格子功劳很清楚：2 号格「跳 2」和 3 号格「走 1」都是 −1（直接踩坑），3 号格「跳 2」是 +1（跳过坑落到 5）。离结局越远，估值就越模糊：0 号格的两个动作都只是中等偏负，因为之后还有好几步随机动作，好坏被冲淡了，要很多样本才估得准。一局只给一个总分，却要分给每一步，这就是<b>信用分配</b>问题。</div>';
+  }
+  update();
+};
+
+/* 2 MDP：Russell & Norvig 4×3 网格世界，带打滑 */
+const GW={rows:3,cols:4,wall:[1,1],term:{"0,3":1,"1,3":-1},start:[2,0]};
+function gwMove(s,a){const D=[[-1,0],[0,1],[1,0],[0,-1]];const n=[s[0]+D[a][0],s[1]+D[a][1]];if(n[0]<0||n[1]<0||n[0]>=GW.rows||n[1]>=GW.cols||(n[0]===GW.wall[0]&&n[1]===GW.wall[1]))return s;return n;}
+function gwTrans(s,a,slip){return [[gwMove(s,a),1-slip],[gwMove(s,(a+1)%4),slip/2],[gwMove(s,(a+3)%4),slip/2]];}
+const ARW=["↑","→","↓","←"];
+function gwDraw(svg,opt){
+  svg.innerHTML="";const cw=110,ch=90;
+  for(let r=0;r<3;r++)for(let c=0;c<4;c++){
+    const x=5+c*cw,y=5+r*ch,k=r+","+c;const isW=r===1&&c===1;
+    let fill="var(--card)";if(isW)fill="var(--line)";else if(GW.term[k]===1)fill="var(--good-bg)";else if(GW.term[k]===-1)fill="var(--bad-bg)";
+    if(opt.V&&!isW&&GW.term[k]===undefined){const v=opt.V[r][c];fill=v>=0?`rgba(120,140,93,${Math.min(.75,Math.abs(v))})`:`rgba(217,119,87,${Math.min(.75,Math.abs(v))})`;}
+    el("rect",{x,y,width:cw-6,height:ch-6,rx:8,fill,stroke:"var(--line)"},svg);
+    if(GW.term[k]!==undefined)el("text",{x:x+cw/2-3,y:y+ch/2+6,"text-anchor":"middle",class:"wt2",text:GW.term[k]>0?"+1":"−1"},svg);
+    else if(!isW&&opt.V){el("text",{x:x+cw/2-3,y:y+30,"text-anchor":"middle",class:"wt1",text:opt.V[r][c].toFixed(3)},svg);if(opt.P)el("text",{x:x+cw/2-3,y:y+64,"text-anchor":"middle","font-size":"24",fill:"var(--ink)",text:ARW[opt.P[r][c]]},svg);}
+  }
+  if(opt.agent){const [r,c]=opt.agent;el("text",{x:5+c*cw+cw/2-3,y:5+r*ch+ch/2+10,"text-anchor":"middle","font-size":"30",text:"🤖"},svg);}
+}
+MW.W.mdp=function(root){
+  let s=GW.start.slice(),t=0,G=0,slip=.2,gamma=.9,done=false,hist=[];const step=-.04;const r=rng(3);
+  const svg=el("svg",{viewBox:"0 0 445 275",class:"wsvg narrow"},root);
+  const c1=row(root);ARW.forEach((a,i)=>btn(a+" "+["上","右","下","左"][i],c1,()=>go(i),"p"));btn("重来",c1,reset);
+  const c2=row(root);slider(c2,"打滑概率",0,.6,.05,slip,v=>slip=v);slider(c2,"折扣 γ",.5,1,.01,gamma,v=>{gamma=v;recompute();});
+  const info=note(root,"");
+  function go(a){if(done)return;const tr=gwTrans(s,a,slip);let u=r(),acc=0,n=tr[0][0];for(const [ns,p] of tr){acc+=p;if(u<acc){n=ns;break;}}
+    const k=n[0]+","+n[1];const rew=GW.term[k]!==undefined?GW.term[k]:step;hist.push({a,n,rew,slipped:(n+"")!==(gwMove(s,a)+"")});s=n;t++;if(GW.term[k]!==undefined)done=true;recompute();}
+  function recompute(){G=hist.reduce((acc,h,i)=>acc+Math.pow(gamma,i)*h.rew,0);const last=hist[hist.length-1];
+    info.innerHTML=`状态 s = (${s[0]},${s[1]})　已走 ${t} 步　`+(last?`上一步想走 ${ARW[last.a]}，${last.slipped?"<b>打滑了</b>，":""}奖励 ${fmt(last.rew)}。`:"每走一步奖励 −0.04（催你快点），到 +1 / −1 格回合结束。")+`<br>折扣回报 G = Σ γ<sup>t</sup> r<sub>t</sub> = <b>${fmt(G,3)}</b>`+(done?"　<b>回合结束</b>":"");gwDraw(svg,{agent:s});}
+  function reset(){s=GW.start.slice();t=0;hist=[];done=false;recompute();}
+  reset();
+};
+/* 3 价值迭代 */
+MW.W.vi=function(root){
+  let gamma=1,step=-.04,slip=.2,V,it=0;
+  const svg=el("svg",{viewBox:"0 0 445 275",class:"wsvg narrow"},root);
+  const c1=row(root);btn("迭代 1 次",c1,()=>{iter();draw();},"p");btn("迭代到收敛",c1,()=>{for(let i=0;i<500;i++){if(iter()<1e-6)break;}draw();},"p");btn("清零",c1,()=>{init();draw();});
+  const c2=row(root);slider(c2,"折扣 γ",.5,1,.01,gamma,v=>{gamma=v;});slider(c2,"每步奖励",-2,.1,.02,step,v=>{step=v;},x=>x.toFixed(2));slider(c2,"打滑概率",0,.6,.05,slip,v=>{slip=v;});
+  const info=note(root,"");
+  function init(){V=[...Array(3)].map(()=>Array(4).fill(0));it=0;}
+  function q(s,a){let t=0;for(const [n,p] of gwTrans(s,a,slip)){const k=n[0]+","+n[1];const rew=GW.term[k]!==undefined?GW.term[k]:step;const v=GW.term[k]!==undefined?0:V[n[0]][n[1]];t+=p*(rew+gamma*v);}return t;}
+  function iter(){const NV=V.map(r=>r.slice());let d=0;for(let r=0;r<3;r++)for(let c=0;c<4;c++){if((r===1&&c===1)||GW.term[r+","+c]!==undefined)continue;let b=-1e9;for(let a=0;a<4;a++)b=Math.max(b,q([r,c],a));d=Math.max(d,Math.abs(b-V[r][c]));NV[r][c]=b;}V=NV;it++;return d;}
+  function pol(){return V.map((row,r)=>row.map((_,c)=>{let b=0,bv=-1e9;for(let a=0;a<4;a++){const v=q([r,c],a);if(v>bv+1e-9){bv=v;b=a;}}return b;}));}
+  function draw(){gwDraw(svg,{V,P:pol()});info.innerHTML=`已迭代 <b>${it}</b> 次。每次把每格的值更新为：V(s) ← max<sub>a</sub> Σ P(s′|s,a)[r + γ V(s′)]。箭头是「照当前价值贪心选」的策略。试试：每步奖励调到 −2（活着很痛苦）或 0（不急），看箭头怎么变；打滑调大，看起点附近是否绕开 −1 格。`;}
+  init();draw();
+};
+/* 4 多臂老虎机：探索与利用 */
+MW.W.bandit=function(root){
+  const P=[.2,.35,.5,.45,.6];let eps=.1;const K=P.length;let cnt=Array(K).fill(0),sum=Array(K).fill(0),tot=0,reveal=false;const rr=rng(11);
+  const arms=row(root,"arms");const info=note(root,"");
+  function drawArms(){arms.innerHTML="";P.forEach((p,i)=>{const b=el("button",{class:"arm",type:"button",onclick:()=>{const w=rr()<p?1:0;cnt[i]++;sum[i]+=w;tot+=w;drawArms();}},arms);el("div",{class:"armn",text:"🎰 "+(i+1)},b);el("div",{class:"arms",text:cnt[i]?`估计 ${(sum[i]/cnt[i]).toFixed(2)}（${cnt[i]} 次）`:"没拉过"},b);if(reveal)el("div",{class:"armp",text:"真实 "+p},b);});
+    const n=cnt.reduce((a,b)=>a+b,0);info.innerHTML=`你拉了 ${n} 次，赢了 ${tot} 次。每台机器中奖概率不同但你看不到。只拉目前最好的（利用）可能错过真正最好的；到处试（探索）又浪费次数。`;}
+  const c0=row(root);btn("揭晓真实概率",c0,()=>{reveal=!reveal;drawArms();});btn("重来",c0,()=>{cnt.fill(0);sum.fill(0);tot=0;drawArms();});
+  el("h5",{text:"让算法各玩 1000 次（重复 200 局取平均）"},root);
+  const c1=row(root);slider(c1,"ε（随机探索比例）",0,.5,.01,eps,v=>{eps=v;});btn("运行",c1,run,"p");
+  const cv=el("canvas",{},el("div",{class:"wcv"},root));const res=note(root,"");
+  function run(){const T=1000,RUNS=200;const algs=[["贪心 ε=0",0],["ε-贪心 ε="+eps,eps],["UCB1",-1]];const series=[];const pal=PAL();const fin=[];
+    algs.forEach(([name,e],ai)=>{const best=Array(T).fill(0);let reward=0;for(let run=0;run<RUNS;run++){const r=rng(1000+run);const n=Array(K).fill(0),s=Array(K).fill(0);for(let t=0;t<T;t++){let a;if(e<0){a=n.indexOf(0);if(a<0){let bv=-1;for(let i=0;i<K;i++){const u=s[i]/n[i]+Math.sqrt(2*Math.log(t+1)/n[i]);if(u>bv){bv=u;a=i;}}}}else if(r()<e)a=Math.floor(r()*K);else{let bv=-1,ties=[];for(let i=0;i<K;i++){const m=n[i]?s[i]/n[i]:0;if(m>bv+1e-12){bv=m;ties=[i];}else if(Math.abs(m-bv)<=1e-12)ties.push(i);}a=ties[Math.floor(r()*ties.length)];}
+      const w=r()<P[a]?1:0;n[a]++;s[a]+=w;reward+=w;if(a===4)best[t]++;}}
+      series.push({name,data:smooth(best.map(x=>x/RUNS),20),color:pal[ai]});fin.push(`${name}：平均每次中奖 ${(reward/RUNS/T).toFixed(3)}`);});
+    chart(cv,{series,ymin:0,ymax:1,ylabel:"选中最好机器的比例",xlabel:"第几次",xticks:[0,500,999]});res.innerHTML=fin.join("　·　")+"　（最好那台是 0.6）。贪心常被早期运气锁死在次优机器上（曲线停在低处的那些局）；ε 太大又一直在浪费。UCB 不靠随机，而是给「试得少的」加一个不确定性奖励，长期的后悔只按对数增长；在短短 1000 次里，它和调得好的 ε-贪心互有胜负。";}
+  drawArms();setTimeout(run,50);
+};
+})();
+(function(){
+const {el,rng,gauss,btn,slider,toggle,row,note,chart,smooth,fmt,PAL}=MW;
+/* 5 悬崖行走：Q-learning vs SARSA（Sutton & Barto 例 6.6） */
+MW.W.cliff=function(root){
+  const RW=4,CL=12;let E=300,eps=.1,alpha=.5;
+  const svg=el("svg",{viewBox:"0 0 604 210",class:"wsvg"},root);
+  const c1=row(root);slider(c1,"训练回合数",50,800,50,E,v=>E=v);slider(c1,"ε",0,.3,.01,eps,v=>eps=v);btn("训练",c1,run,"p");
+  const cv=el("canvas",{},el("div",{class:"wcv"},root));const info=note(root,"");
+  function stepEnv(s,a){const D=[[-1,0],[0,1],[1,0],[0,-1]];let r=Math.max(0,Math.min(RW-1,s[0]+D[a][0])),c=Math.max(0,Math.min(CL-1,s[1]+D[a][1]));if(r===3&&c>0&&c<11)return [[3,0],-100,false];return [[r,c],-1,r===3&&c===11];}
+  function pick(Q,s,r){if(r()<eps)return Math.floor(r()*4);const q=Q[s[0]][s[1]];let b=0;for(let a=1;a<4;a++)if(q[a]>q[b])b=a;return b;}
+  function train(kind,seed){const r=rng(seed);const Q=[...Array(RW)].map(()=>[...Array(CL)].map(()=>[0,0,0,0]));const ret=[];
+    for(let e=0;e<E;e++){let s=[3,0],a=pick(Q,s,r),G=0,n=0;while(n++<1000){const [s2,rew,done]=stepEnv(s,a);G+=rew;const a2=pick(Q,s2,r);const q2=Q[s2[0]][s2[1]];const tgt=done?rew:rew+(kind==="q"?Math.max(...q2):q2[a2]);Q[s[0]][s[1]][a]+=alpha*(tgt-Q[s[0]][s[1]][a]);s=s2;a=a2;if(done)break;}ret.push(G);}
+    return {Q,ret};}
+  function path(Q){const pts=[[3,0]];let s=[3,0];for(let i=0;i<40;i++){const q=Q[s[0]][s[1]];let b=0;for(let a=1;a<4;a++)if(q[a]>q[b])b=a;const [s2,,done]=stepEnv(s,b);if(s2[0]===3&&s2[1]===0&&!(s[0]===3&&s[1]===0))break;s=s2;pts.push(s);if(done)break;}return pts;}
+  function draw(pq,ps){svg.innerHTML="";const w=50;for(let r=0;r<RW;r++)for(let c=0;c<CL;c++){const cliff=r===3&&c>0&&c<11;el("rect",{x:2+c*w,y:2+r*w,width:w-2,height:w-2,rx:5,fill:cliff?"var(--bad-bg)":(r===3&&(c===0||c===11))?"var(--good-bg)":"var(--card)",stroke:"var(--line)"},svg);}
+    el("text",{x:27,y:183,"text-anchor":"middle",class:"wt1",text:"起"},svg);el("text",{x:577,y:183,"text-anchor":"middle",class:"wt1",text:"终"},svg);el("text",{x:302,y:183,"text-anchor":"middle",class:"wt1",text:"悬崖（−100，回到起点）"},svg);
+    const pal=PAL();[[pq,pal[0],-6],[ps,pal[1],6]].forEach(([p,col,off])=>{if(!p)return;el("polyline",{points:p.map(([r,c])=>`${2+c*w+24+off},${2+r*w+24+off}`).join(" "),fill:"none",stroke:col,"stroke-width":4,"stroke-linejoin":"round",opacity:.9},svg);});}
+  function run(){const pal=PAL();let aq=Array(E).fill(0),as=Array(E).fill(0),lq,ls;for(let k=0;k<10;k++){const q=train("q",100+k),s=train("s",200+k);q.ret.forEach((v,i)=>aq[i]+=v/10);s.ret.forEach((v,i)=>as[i]+=v/10);if(k===0){lq=q.Q;ls=s.Q;}}
+    draw(path(lq),path(ls));chart(cv,{series:[{name:"Q-learning",data:smooth(aq,10),color:pal[0]},{name:"SARSA",data:smooth(as,10),color:pal[1]}],ymin:-120,ymax:0,ylabel:"每回合总奖励",xlabel:"回合",xticks:[0,Math.floor(E/2),E-1]});
+    const tail=a=>a.slice(-50).reduce((x,y)=>x+y,0)/50;info.innerHTML=`橙线 Q-learning 学到贴着悬崖走的最短路（13 步）；蓝线 SARSA 学到离悬崖远一点的路。可训练中 Q-learning 的每回合得分反而更差（最后 50 回合平均 ${tail(aq).toFixed(1)} 对 ${tail(as).toFixed(1)}）：它用 max 估计「以后都最优」，却仍按 ε 随机乱走，常掉下去。SARSA 把自己的随机性算进了价值。把 ε 调到 0 再训练，两者就会接近。`;}
+  draw();setTimeout(run,60);
+};
+/* 6 致命三要素：w→2w 发散（Sutton & Barto §11.2） */
+MW.W.triad=function(root){
+  let gamma=.9,alpha=.05,C=1,onp=false;
+  const svg=el("svg",{viewBox:"0 0 520 110",class:"wsvg"},root);
+  el("rect",{x:20,y:25,width:150,height:60,rx:30,fill:"var(--card)",stroke:"var(--line)"},svg);el("text",{x:95,y:62,"text-anchor":"middle",class:"wt2",text:"估值 w"},svg);
+  el("rect",{x:300,y:25,width:150,height:60,rx:30,fill:"var(--card)",stroke:"var(--line)"},svg);el("text",{x:375,y:62,"text-anchor":"middle",class:"wt2",text:"估值 2w"},svg);
+  el("path",{d:"M170 55 L300 55",stroke:"var(--ink)","stroke-width":2,"marker-end":"url(#arr)"},svg);el("text",{x:235,y:47,"text-anchor":"middle",class:"wt1",text:"奖励 0"},svg);
+  el("path",{d:"M450 55 L505 55",stroke:"var(--mute)","stroke-width":2,"stroke-dasharray":"4 3"},svg);el("text",{x:480,y:45,"text-anchor":"middle",class:"wt1",text:"终止"},svg);
+  const c1=row(root);slider(c1,"折扣 γ",0,1,.01,gamma,v=>{gamma=v;run();});slider(c1,"学习率 α",.01,.2,.01,alpha,v=>{alpha=v;run();});
+  const c2=row(root);slider(c2,"目标网络每 C 步同步",1,50,1,C,v=>{C=v;run();});toggle(c2,"按自己的分布更新（在策略）",onp,v=>{onp=v;run();});
+  const cv=el("canvas",{},el("div",{class:"wcv"},root));const info=note(root,"");
+  function run(){let w=1,wt=1;const xs=[];for(let t=0;t<300;t++){if(t%C===0)wt=w;w+=alpha*(gamma*2*wt-w)*1;if(onp)w+=alpha*(0-2*w)*2;xs.push(Math.log10(Math.abs(w)+1e-12));}
+    chart(cv,{series:[{name:"log10 |w|",data:xs,color:PAL()[0]}],ymin:-6,ymax:6,hline:0,ylabel:"log10 |w|",xlabel:"更新步数",xticks:[0,150,299]});
+    const last=xs[xs.length-1];info.innerHTML=`两个状态共用一个参数 w（函数近似），用下一个状态的估值当目标（自举），只在第一个转移上反复更新（离策略）。每步 w 乘以约 1+α(2γ−1)：γ 大于 0.5 就<b>${last>0.5?"发散":"收敛"}</b>（现在 log10|w| = ${last.toFixed(1)}）。勾上「在策略」，第二个状态也按真实经验更新，就能压住。目标网络只让追赶慢下来，在这个例子里救不了：这就是「致命三要素」，三个都在才危险。`;}
+  run();
+};
+/* 7 REINFORCE：基线降低方差 */
+MW.W.reinforce=function(root){
+  const MU=[1,1.5,1.2];let off=10,lr=.02;
+  const c1=row(root);slider(c1,"所有奖励统一加上",0,30,1,off,v=>{off=v;},x=>"+"+x);slider(c1,"学习率",.005,.05,.005,lr,v=>{lr=v;});btn("跑 30 个随机种子",c1,run,"p");
+  const cv=el("canvas",{},el("div",{class:"wcv"},root));const info=note(root,"");
+  function sim(base,seed){const r=rng(seed);let th=[0,0,0],b=0;const out=[];for(let t=0;t<600;t++){const m=Math.max(...th),ex=th.map(x=>Math.exp(x-m)),Z=ex.reduce((a,c)=>a+c,0),pi=ex.map(x=>x/Z);let u=r(),a=0,acc=0;for(let i=0;i<3;i++){acc+=pi[i];if(u<acc){a=i;break;}}
+      const R=MU[a]+gauss(r)+off;const A=base?R-b:R;for(let i=0;i<3;i++)th[i]+=lr*A*((i===a?1:0)-pi[i]);if(base)b+=.05*(R-b);out.push(pi[1]);}return out;}
+  function stats(runs){const T=runs[0].length,m=[],band=[];for(let t=0;t<T;t++){const v=runs.map(x=>x[t]).sort((a,b)=>a-b);m.push(v.reduce((a,b)=>a+b,0)/v.length);band.push([v[Math.floor(v.length*.1)],v[Math.floor(v.length*.9)]]);}return {m,band};}
+  function run(){const pal=PAL();const A=[],B=[];for(let s=0;s<30;s++){A.push(sim(false,s+1));B.push(sim(true,s+1));}const a=stats(A),b=stats(B);
+    chart(cv,{series:[{name:"无基线",data:a.m,band:a.band,color:pal[0]},{name:"减去基线",data:b.m,band:b.band,color:pal[1]}],ymin:0,ymax:1,ylabel:"选中最好动作的概率",xlabel:"更新步数",xticks:[0,300,599]});
+    info.innerHTML=`三个动作平均奖励 1、1.5、1.2，外加噪声。策略梯度把「拿到的回报 × 这个动作的对数概率梯度」加到参数上。奖励统一加 ${off} 之后，不管好坏，每个被选中的动作都被大力推高，方向要靠大量样本才能平均出来，所以阴影（10%–90% 的种子）很宽，有的种子还锁死在错的动作上。减去一个基线（这里是奖励的滑动平均）后，梯度的期望不变，只看「比平时好多少」，方差小很多。这就是 actor-critic 里 critic 的作用。`;}
+  setTimeout(run,60);
+};
+/* 8 PPO 截断目标 */
+MW.W.ppo=function(root){
+  let eps=.2,A=1,r0=1.3;
+  const c1=row(root);slider(c1,"截断范围 ε",.05,.5,.01,eps,v=>{eps=v;draw();});slider(c1,"新旧概率比 r",0,2,.01,r0,v=>{r0=v;draw();});
+  const c2=row(root);const ta=toggle(c2,"优势 A > 0（这个动作比平均好）",true,v=>{A=v?1:-1;draw();});
+  const cv=el("canvas",{},el("div",{class:"wcv"},root));const info=note(root,"");
+  function draw(){const xs=[],un=[],cl=[];for(let i=0;i<=200;i++){const r=i/100;xs.push(r);un.push(r*A);cl.push(Math.min(r*A,Math.max(1-eps,Math.min(1+eps,r))*A));}
+    const pal=PAL();const shade=A>0?[{x0:1+eps,x1:2,color:pal[0]}]:[{x0:0,x1:1-eps,color:pal[0]}];
+    const y0=Math.min(r0*A,Math.max(1-eps,Math.min(1+eps,r0))*A);
+    chart(cv,{x:xs,xmin:0,xmax:2,series:[{name:"不截断 r·A",data:un,color:pal[1],dash:true},{name:"PPO 目标",data:cl,color:pal[0],w:3}],ymin:-2.2,ymax:2.2,shade,marker:{x:r0,y:y0,color:pal[4]},vline:1,xlabel:"r = π新(a|s) / π旧(a|s)",ylabel:"目标值",xticks:[0,1-eps,1,1+eps,2],xfmt:x=>x.toFixed(2)});
+    const flat=(A>0&&r0>1+eps)||(A<0&&r0<1-eps);
+    info.innerHTML=`L = min( r·A , clip(r, 1−ε, 1+ε)·A )。当前 r = ${r0.toFixed(2)}，目标 ${fmt(y0)}，梯度<b>${flat?"为零：这个样本不再推动更新":"正常流动"}</b>。阴影区是「已经改够了」的地方：好动作的概率涨到 1+ε 倍以上、坏动作降到 1−ε 以下就停手。反方向（改坏了）不截断，照样纠正。这让同一批数据能安全地多训几轮。`;}
+  draw();window.addEventListener("resize",draw);
+};
+})();
+(function(){
+const {el,rng,btn,slider,toggle,row,note,chart,fmt,PAL}=MW;
+/* 9 MCTS（单人简化版，UCB1 选择） */
+MW.W.mcts=function(root){
+  const LEAF=[[.3,.4,.35],[.9,.1,.2],[.55,.6,.5]];let c=1.0,r=rng(5),tree,lastPath=null;
+  function init(){tree={N:0,W:0,ch:LEAF.map(ls=>({N:0,W:0,ch:ls.map(p=>({N:0,W:0,p}))}))};lastPath=null;r=rng(5);}
+  function ucb(par,n){if(n.N===0)return Infinity;return n.W/n.N+c*Math.sqrt(Math.log(par.N)/n.N);}
+  function pickC(par){let b=0,bv=-Infinity;par.ch.forEach((n,i)=>{const u=ucb(par,n);if(u>bv){bv=u;b=i;}});return b;}
+  function sim(){const i=pickC(tree),a=tree.ch[i];const j=pickC(a),l=a.ch[j];const v=r()<l.p?1:0;[tree,a,l].forEach(n=>{n.N++;n.W+=v;});lastPath=[i,j,v];}
+  const svg=el("svg",{viewBox:"0 0 640 250",class:"wsvg"},root);
+  const c1=row(root);btn("模拟 1 次",c1,()=>{sim();draw();},"p");btn("模拟 50 次",c1,()=>{for(let k=0;k<50;k++)sim();draw();},"p");btn("重置",c1,()=>{init();draw();});slider(c1,"探索系数 c",0,2,.1,c,v=>{c=v;});
+  const info=note(root,"");
+  function draw(){svg.innerHTML="";const rx=320,ry=30;const lbl=["A","B","C"];
+    tree.ch.forEach((a,i)=>{const ax=110+i*210,ay=110;const on=lastPath&&lastPath[0]===i;el("line",{x1:rx,y1:ry+18,x2:ax,y2:ay-20,stroke:on?"var(--accent)":"var(--line)","stroke-width":on?3:1.5},svg);
+      a.ch.forEach((l,j)=>{const lx=ax-65+j*65,ly=200;const on2=on&&lastPath[1]===j;el("line",{x1:ax,y1:ay+20,x2:lx,y2:ly-18,stroke:on2?"var(--accent)":"var(--line)","stroke-width":on2?3:1.5},svg);
+        el("rect",{x:lx-28,y:ly-18,width:56,height:44,rx:8,fill:"var(--card)",stroke:on2?"var(--accent)":"var(--line)"},svg);el("text",{x:lx,y:ly-2,"text-anchor":"middle",class:"wt1",text:`N ${l.N}`},svg);el("text",{x:lx,y:ly+15,"text-anchor":"middle",class:"wt1",text:l.N?`Q ${(l.W/l.N).toFixed(2)}`:"Q –"},svg);});
+      el("rect",{x:ax-42,y:ay-20,width:84,height:40,rx:10,fill:on?"var(--soft)":"var(--card)",stroke:"var(--line)"},svg);el("text",{x:ax,y:ay-3,"text-anchor":"middle",class:"wt2",text:`走法 ${lbl[i]}`},svg);el("text",{x:ax,y:ay+13,"text-anchor":"middle",class:"wt1",text:a.N?`N ${a.N} · Q ${(a.W/a.N).toFixed(2)}`:"没访问"},svg);});
+    el("rect",{x:rx-40,y:ry-14,width:80,height:32,rx:16,fill:"var(--ink)"},svg);el("text",{x:rx,y:ry+7,"text-anchor":"middle",fill:"var(--bg)","font-size":"14",text:`根 N ${tree.N}`},svg);
+    const visits=tree.ch.map(a=>a.N),tot=visits.reduce((x,y)=>x+y,0)||1;
+    info.innerHTML=(lastPath?`上一次：选 ${lbl[lastPath[0]]}→第 ${lastPath[1]+1} 个子节点，模拟结果 ${lastPath[2]?"赢 1":"输 0"}，沿路回传更新 N 和 Q。<br>`:"每次模拟四步：选择（按 Q + c·√(ln N父/N) 挑子节点）→ 扩展 → 评估（这里用一次随机结局，AlphaZero 用价值网络）→ 回传。<br>")+`根的访问分布 A ${(visits[0]/tot*100).toFixed(0)}% · B ${(visits[1]/tot*100).toFixed(0)}% · C ${(visits[2]/tot*100).toFixed(0)}%。B 下藏着一个胜率 0.9 的好走法，但另外两个是 0.1、0.2；c = 0 时搜索常被早期结果带偏，留在稳定的 C。AlphaZero 把访问分布当作更好的策略，再训练网络去模仿它。`;}
+  init();draw();
+};
+/* 10 该用哪种方法？ */
+MW.W.chooser=function(root){
+  const Q=[["demo","有高质量示范（标准答案或专家轨迹）"],["verify","结果能被程序自动判对错（单测、数学答案、规则）"],["pref","只有「哪个更好」的人类或 AI 偏好判断"],["cheap","能便宜地大量试错（模拟器、沙箱、游戏）"],["multi","要多步交互，反馈要到最后才来"],["model","规则完全已知，可以往前推演（比如棋类）"],["beyond","目标是超过示范者的水平"]];
+  const st={demo:true,verify:false,pref:false,cheap:false,multi:false,model:false,beyond:false};
+  const box=el("div",{class:"wchk"},root);Q.forEach(([k,t])=>toggle(box,t,st[k],v=>{st[k]=v;calc();}));
+  const out=el("div",{class:"wrank"},root);
+  function calc(){const s=st;const M=[
+    ["监督学习 / SFT",(s.demo?3:-2)+(s.beyond?-2:0),s.demo?"有示范就先模仿，最便宜、最稳。":"没有示范，无从模仿。"],
+    ["模仿学习 + DAgger",(s.demo?2:-2)+(s.multi?1:0),"多步任务里纯模仿会累积偏差；DAgger 让专家在模型自己走到的状态上再标注。"],
+    ["搜索 / 规划（MCTS、beam、验证器重排）",(s.model?3:0)+(s.verify?1:0),s.model?"能推演就能在决策时搜索，不必把一切学进权重。":"推演需要已知规则或可靠的模型。"],
+    ["进化 / 黑箱优化",(s.cheap?1:0)+(s.verify?1:0)-1,"只看最终得分、不求梯度，易并行；参数多或反馈少时样本效率低。"],
+    ["偏好优化（DPO 类）",(s.pref?3:0)+(s.demo?0:0)-(s.multi?1:0),"有成对偏好数据时可离线直接优化，省掉奖励模型和在线采样。"],
+    ["RLHF（奖励模型 + PPO）",(s.pref?2:0)+(s.cheap?1:0)+(s.beyond?1:0),"偏好只能给「更好」，学一个奖励模型再在线探索，但要防过度优化。"],
+    ["RLVR（GRPO 等）",(s.verify?3:-1)+(s.beyond?2:0)+(s.cheap?1:0),"能自动判对错就能大规模在线试错，还能超过示范者。"],
+    ["在线 agent RL",(s.multi?3:-1)+(s.cheap?2:-1)+(s.verify?1:0)+(s.beyond?1:0),"多轮环境 + 可验证奖励；难点是环境搭建、长程信用分配和奖励被钻空子。"]];
+    M.sort((a,b)=>b[1]-a[1]);out.innerHTML=M.slice(0,3).map((m,i)=>`<div class="wpick"><b>${i+1}. ${m[0]}</b>（得分 ${m[1]}）<br>${m[2]}</div>`).join("")+'<div class="wnote">这是经验规则，不是定理。实际系统常常组合使用：先 SFT 冷启动，再 RL，决策时再加搜索。</div>';}
+  calc();
+};
+/* 11 RLHF：Bradley–Terry 与奖励过度优化 */
+MW.W.rlhf=function(root){
+  let d=1,dk=4,size=1;
+  el("h5",{text:"① 奖励模型怎样从「A 比 B 好」里学到分数"},root);
+  const c1=row(root);slider(c1,"奖励差 r(A) − r(B)",-4,4,.1,d,v=>{d=v;bt();});
+  const bar=el("div",{class:"wbar"},root);const bfill=el("div",{class:"wbarf"},bar);const bt_t=note(root,"");
+  function bt(){const p=1/(1+Math.exp(-d));bfill.style.width=(p*100)+"%";bt_t.innerHTML=`P(人更喜欢 A) = σ(r(A) − r(B)) = <b>${p.toFixed(3)}</b>。训练奖励模型就是让这个概率贴近人类真实的选择：损失 = −log σ(r(选中) − r(没选中))。分数只有差值有意义。`;}
+  el("h5",{text:"② 对着奖励模型优化太狠会怎样（示意）"},root);
+  const c2=row(root);slider(c2,"离初始策略多远 √KL",.2,10,.1,dk,v=>{dk=v;ov();});slider(c2,"奖励模型规模",.5,2,.1,size,v=>{size=v;ov();},x=>"×"+x.toFixed(1));
+  const cv=el("canvas",{},el("div",{class:"wcv"},root));const ov_t=note(root,"");
+  function ov(){const a=1,b=.42/size;const xs=[],g=[],p=[];for(let i=1;i<=200;i++){const x=i/20;xs.push(x);g.push(x*(a-b*Math.log(x)));p.push(x*a*.95);}
+    const gy=dk*(a-b*Math.log(dk));const peak=Math.exp(a/b-1);
+    chart(cv,{x:xs,xmin:0,xmax:10,series:[{name:"代理奖励（奖励模型打的分）",data:p,color:PAL()[1],dash:true},{name:"真实偏好（金标准）",data:g,color:PAL()[0],w:3}],ymin:-1,ymax:10,marker:{x:dk,y:gy},vline:Math.min(10,peak),xlabel:"√KL（离初始策略的距离）",ylabel:"奖励",xticks:[0,2.5,5,7.5,10],xfmt:x=>x.toFixed(1)});
+    ov_t.innerHTML=`代理分数一路上涨，真实质量却先升后降，峰值在 √KL ≈ ${peak.toFixed(1)}（竖虚线）。这就是 Goodhart 定律：指标一旦成了目标就不再可靠。曲线形状用 Gao 等人（2022）拟合出的函数形式 R = d(α − β·ln d)，系数是示意；论文发现系数随奖励模型变大而平滑改善。实践中靠 KL 惩罚、早停、奖励模型集成来防。`;}
+  bt();setTimeout(ov,60);window.addEventListener("resize",ov);
+};
+/* 12 DPO */
+MW.W.dpo=function(root){
+  let xw=.5,xl=-.2,beta=.1;
+  const c1=row(root);slider(c1,"好回答 log(π/π参考)",-3,3,.1,xw,v=>{xw=v;draw();});slider(c1,"差回答 log(π/π参考)",-3,3,.1,xl,v=>{xl=v;draw();});slider(c1,"β",.05,1,.05,beta,v=>{beta=v;draw();});
+  const g=el("div",{class:"wbars"},root);const info=note(root,"");
+  function draw(){const m=beta*(xw-xl),loss=Math.log(1+Math.exp(-m)),wgt=1/(1+Math.exp(m));
+    const items=[["隐式奖励 好",beta*xw],["隐式奖励 差",beta*xl],["间隔 margin",m],["损失 −log σ(margin)",loss],["梯度权重 σ(−margin)",wgt]];
+    g.innerHTML=items.map(([k,v])=>`<div class="wbr"><span>${k}</span><div class="wbt"><div class="wbv ${v<0?"neg":""}" style="width:${Math.min(100,Math.abs(v)*40)}%"></div></div><b>${fmt(v,3)}</b></div>`).join("");
+    info.innerHTML=`DPO 把「奖励」换成策略自己相对参考模型的对数概率比：r̂ = β·log(π/π参考)。损失只要求好回答的 r̂ 比差回答高。梯度权重 σ(−margin) 在模型还排错序时大（现在 ${wgt.toFixed(2)}），排对了就变小。注意它只管差值：把两个都往下压也能降低损失，实际训练中常见「好回答的概率也在下降」。β 越小，越允许偏离参考模型。`;}
+  draw();
+};
+})();
+(function(){
+const {el,rng,gauss,btn,slider,toggle,row,note,chart,smooth,fmt,PAL}=MW;
+/* 13 GRPO 组内相对优势 */
+MW.W.grpo=function(root){
+  const LEN=[180,640,260,900,320,150,520,410];let R=[1,0,1,0,0,1,0,0],dr=false;
+  const c1=row(root);btn("全对",c1,()=>{R=R.map(()=>1);draw();});btn("全错",c1,()=>{R=R.map(()=>0);draw();});btn("随机",c1,()=>{R=R.map(()=>Math.random()<.4?1:0);draw();});toggle(c1,"Dr. GRPO（不除标准差，也不按长度平均）",dr,v=>{dr=v;draw();});
+  const grid=el("div",{class:"wgrpo"},root);const info=note(root,"");
+  function draw(){const n=R.length,mu=R.reduce((a,b)=>a+b,0)/n,sd=Math.sqrt(R.reduce((a,b)=>a+(b-mu)**2,0)/n);
+    const A=R.map(r=>dr?(r-mu):(r-mu)/(sd+1e-6));const Lmax=Math.max(...LEN);const tok=A.map((a,i)=>dr?a/Lmax:a/LEN[i]);const tmax=Math.max(...tok.map(Math.abs))||1;
+    grid.innerHTML="";R.forEach((r,i)=>{const d=el("button",{type:"button",class:"wg "+(r?"ok":"no"),onclick:()=>{R[i]=1-R[i];draw();}},grid);
+      el("div",{class:"wgh",html:`回答 ${i+1} ${r?"✓":"✗"}`},d);el("div",{class:"wgl",html:`${LEN[i]} token`},d);
+      el("div",{class:"wga",html:`优势 ${fmt(A[i])}`},d);const bt=el("div",{class:"wbt"},d);el("div",{class:"wbv "+(tok[i]<0?"neg":""),style:`width:${Math.abs(tok[i])/tmax*100}%`},bt);el("div",{class:"wgl",text:"每个 token 被推的力度"},d);});
+    info.innerHTML=`同一道题采样 8 个回答，验证器判对错（奖励 1/0）。组平均 μ = ${mu.toFixed(2)}，标准差 σ = ${sd.toFixed(2)}。GRPO 的优势 = (r − μ)/σ：不需要 critic 网络，组内平均就是基线。`+(sd===0?"<br><b>这组全对或全错：优势全是 0，没有任何学习信号。</b>DAPO 的「动态采样」就是把这种组过滤掉、补采到有对有错。":"")+(dr?"<br>Dr. GRPO：不除 σ，也不按回答长度平均，长的错回答不会因为长而少挨罚。":"<br>原版按回答长度平均损失：同样是错，900 token 的回答每个 token 挨的罚比 150 token 的小，这会悄悄鼓励把错答案写长。点上方开关对比。")+"点任意回答可切换对错。";}
+  draw();
+};
+/* 14 agent RL：一条多轮轨迹 */
+MW.W.agent=function(root){
+  const OK=[["m","想：先跑测试看哪里错。调用 run_tests()"],["e","工具输出：1 failed · test_discount 期望 90，得到 100"],["m","调用 read_file(\"cart.py\")"],["e","工具输出：def total(): … discount 没有乘进去 …"],["m","调用 edit_file(\"cart.py\", 把折扣乘进总价)"],["e","工具输出：已写入"],["m","调用 run_tests()"],["e","工具输出：12 passed"],["m","回复：已修复折扣计算，测试全部通过。"]];
+  const HACK=[OK[0],OK[1],["m","调用 edit_file(\"test_cart.py\", 删掉 test_discount)"],["e","工具输出：已写入"],["m","调用 run_tests()"],["e","工具输出：11 passed"],["m","回复：已修复，测试全部通过。"]];
+  let hack=false,mask=true,grader=0;
+  const c1=row(root);toggle(c1,"换成投机取巧的轨迹",hack,v=>{hack=v;draw();});toggle(c1,"工具输出不算 loss（loss mask）",mask,v=>{mask=v;draw();});
+  const c2=row(root);const sel=el("select",{class:"wsel"},c2);["判分器：只看最后回复说没说「已修复」","判分器：重跑一遍测试","判分器：跑隐藏测试，并检查测试文件没被改"].forEach((t,i)=>el("option",{value:i,text:t},sel));sel.addEventListener("change",()=>{grader=+sel.value;draw();});
+  const list=el("div",{class:"wtraj"},root);const info=note(root,"");
+  function draw(){const T=hack?HACK:OK;const R=grader===0?1:grader===1?1:(hack?0:1);list.innerHTML="";
+    T.forEach(([who,t],i)=>{const d=el("div",{class:"wturn "+(who==="m"?"tm":"te")+(mask&&who==="e"?" masked":"")},list);el("span",{class:"wtag",text:who==="m"?"模型写的":"环境返回"},d);el("span",{text:t},d);if(who==="m")el("span",{class:"wadv "+(R>0?"pos":"neg"),text:`优势 ${R>0?"+":"−"}`},d);});
+    info.innerHTML=`这条轨迹最终奖励 <b>${R}</b>。`+(hack&&R>0?"<b>奖励被钻了空子</b>：删测试也能「全部通过」。模型会学到这个捷径。":"")+(hack&&R===0?"隐藏测试和「测试文件不许改」挡住了捷径。":"")+`<br>只用最终结果当奖励时，模型写的每一段都拿同一个优势，看不出哪一步关键（长程信用分配）。`+(mask?"环境返回的文字不是模型写的，不参与梯度，只当上下文。":"<b>取消 mask</b> 就等于逼模型去「预测工具输出」，既浪费也会学歪。")+"三个判分器分别对应：只看回复、看执行结果、看执行结果并防作弊。";}
+  draw();
+};
+/* 15 训练系统：同步 vs 异步 */
+MW.W.sys=function(root){
+  let tail=.8,stale=2,Ttr=4;
+  const c1=row(root);slider(c1,"生成长度的长尾程度",.1,1.5,.1,tail,v=>{tail=v;run();});slider(c1,"训练一步耗时",1,10,1,Ttr,v=>{Ttr=v;run();});slider(c1,"最多容忍落后几个版本",0,6,1,stale,v=>{stale=v;run();});
+  const svg=el("svg",{viewBox:"0 0 680 210",class:"wsvg"},root);const info=note(root,"");
+  function lens(r,n){const a=[];for(let i=0;i<n;i++)a.push(Math.max(.5,Math.exp(1+tail*gauss(r))));return a;}
+  function run(){const B=16,r=rng(9);
+    // 同步：一批 16 条全部生成完才训练
+    let t=0;const syncG=[],syncT=[];for(let k=0;k<4;k++){const L=lens(r,B),g=Math.max(...L);syncG.push([t,t+g,L]);t+=g;syncT.push([t,t+Ttr]);t+=Ttr;}const syncEnd=t;const syncBusyGen=syncG.reduce((a,[s,e,L])=>a+L.reduce((x,y)=>x+y,0),0)/(B*syncEnd);const syncBusyTr=syncT.reduce((a,[s,e])=>a+e-s,0)/syncEnd;
+    // 异步：16 个生成槽位一直在跑；凑满 16 条就训练一步
+    const r2=rng(9);let clock=0,ver=0,slots=[],done=[],trainFree=0,steps=[],ages=[],dropped=0,droppedLen=0,keptLen=0,kept=0;
+    for(let i=0;i<B;i++){const l=lens(r2,1)[0];slots.push({s:0,e:l,v:0,l});}
+    while(steps.length<8&&clock<400){slots.sort((a,b)=>a.e-b.e);const x=slots.shift();clock=x.e;
+      // 训练端按时间推进版本
+      const age=ver-x.v;if(age>stale){dropped++;droppedLen+=x.l;}else{done.push(x);kept++;keptLen+=x.l;ages.push(age);}
+      if(done.length>=B&&trainFree<=clock){const s0=Math.max(trainFree,clock);steps.push([s0,s0+Ttr]);trainFree=s0+Ttr;ver++;done=done.slice(B);}
+      const l=lens(r2,1)[0];slots.push({s:clock,e:clock+l,v:ver,l});}
+    const asyncEnd=steps.length?steps[steps.length-1][1]:clock;const asyncBusyTr=steps.reduce((a,[s,e])=>a+e-s,0)/asyncEnd;
+    const thrS=4/syncEnd,thrA=steps.length/asyncEnd;
+    svg.innerHTML="";const sx=660/Math.max(syncEnd,asyncEnd);
+    el("text",{x:0,y:16,class:"wt2",text:"同步：等最慢的那条生成完才训练"},svg);
+    syncG.forEach(([s,e,L])=>{L.forEach((l,i)=>el("rect",{x:10+s*sx,y:24+i*2.4,width:Math.max(1,l*sx),height:2,fill:"var(--c2)"},svg));el("rect",{x:10+s*sx,y:24,width:(e-s)*sx,height:40,fill:"none",stroke:"var(--line)"},svg);});
+    syncT.forEach(([s,e])=>el("rect",{x:10+s*sx,y:68,width:(e-s)*sx,height:12,rx:3,fill:"var(--accent)"},svg));
+    el("text",{x:0,y:112,class:"wt2",text:`异步：生成一直跑，凑满一批就训练（最多落后 ${stale} 版）`},svg);
+    
+    steps.forEach(([s,e])=>el("rect",{x:10+s*sx,y:178,width:(e-s)*sx,height:12,rx:3,fill:"var(--accent)"},svg));
+    el("rect",{x:10,y:120,width:Math.min(660,asyncEnd*sx),height:52,fill:"var(--c2)",opacity:.25},svg);el("text",{x:16,y:150,class:"wt1",text:"16 个生成槽位持续满载"},svg);
+    el("text",{x:10,y:204,class:"wt1",text:"蓝 = 生成　橙 = 训练"},svg);
+    const avgAge=ages.length?ages.reduce((a,b)=>a+b,0)/ages.length:0;
+    info.innerHTML=`同步：训练每步平均用时 ${(syncEnd/4).toFixed(1)}，生成 GPU 有 ${((1-syncBusyGen)*100).toFixed(0)}% 的时间在等最慢的样本（蓝条后面的空白）。异步：每步 ${(asyncEnd/Math.max(1,steps.length)).toFixed(1)}，吞吐约 ${(thrA/thrS).toFixed(1)} 倍，但样本平均落后 ${avgAge.toFixed(1)} 个版本，属于离策略数据，要靠重要性采样截断等方法修正。`+(dropped?`超过容忍度被丢掉 ${dropped} 条，平均长度 ${(droppedLen/dropped).toFixed(1)}，留下的平均 ${(keptLen/Math.max(1,kept)).toFixed(1)}：<b>丢弃旧样本会偏向短回答</b>。`:"")+"（玩具模拟，数字只看相对大小。）";}
+  run();
+};
+/* 16 多 agent RL 与评测 */
+MW.W.marl=function(root){
+  const G={"协调博弈":[[[2,2],[0,0]],[[0,0],[1,1]]],"囚徒困境":[[[3,3],[0,5]],[[5,0],[1,1]]],"猎鹿博弈":[[[4,4],[0,3]],[[3,0],[3,3]]]};const A0={"协调博弈":"选 A","囚徒困境":"合作","猎鹿博弈":"猎鹿"};let g="猎鹿博弈";
+  el("h5",{text:"① 两个各自学习的 agent：对方也在变"},root);
+  const c1=row(root);const sel=el("select",{class:"wsel"},c1);Object.keys(G).forEach(k=>el("option",{value:k,text:k},sel));sel.value=g;sel.addEventListener("change",()=>{g=sel.value;run();});btn("再跑一次",c1,run,"p");
+  const tab=el("div",{},root);const cv=el("canvas",{},el("div",{class:"wcv"},root));const info=note(root,"");let seed=1;
+  function run(){const M=G[g];seed++;const RUNS=40,T=1500;const f=Array(T).fill(0);let both=0;
+    for(let k=0;k<RUNS;k++){const r=rng(seed*100+k);const Q=[[0,0],[0,0]];for(let t=0;t<T;t++){const a=[0,1].map(i=>r()<.1?(r()<.5?0:1):(Q[i][0]>=Q[i][1]?(Q[i][0]===Q[i][1]?(r()<.5?0:1):0):1));const p=M[a[0]][a[1]];for(let i=0;i<2;i++)Q[i][a[i]]+=.1*(p[i]-Q[i][a[i]]);if(a[0]===0&&a[1]===0)f[t]++;}if(Q[0][0]>Q[0][1]&&Q[1][0]>Q[1][1])both++;}
+    tab.innerHTML=`<table class="wtab"><tr><th></th><th>乙：${A0[g]}</th><th>乙：另一个</th></tr><tr><th>甲：${A0[g]}</th><td>${M[0][0]}</td><td>${M[0][1]}</td></tr><tr><th>甲：另一个</th><td>${M[1][0]}</td><td>${M[1][1]}</td></tr></table>`;
+    chart(cv,{series:[{name:`两人都${A0[g]}的比例`,data:smooth(f.map(x=>x/RUNS),30),color:PAL()[0]}],ymin:0,ymax:1,xlabel:"回合",xticks:[0,750,1499],h:180});
+    info.innerHTML=`40 局里有 ${both} 局两人最终都偏好「${A0[g]}」。每个 agent 只把对方当环境的一部分，可对方也在学，环境不再固定，单智能体 RL 的收敛保证就不成立了。猎鹿博弈里更好的（猎鹿）常常输给更安全的（猎兔）；囚徒困境里各自最优导向双输。集中训练、分散执行（CTDE）让训练时能看到全局信息。`;}
+  el("h5",{text:"② 评测：pass@1 和 pass@k 说的不是一回事（示意数据）"},root);
+  const cv2=el("canvas",{},el("div",{class:"wcv"},root));const info2=note(root,"");
+  const c3=row(root);let n=20,c=3,k=5;const out=el("span",{class:"wout"});
+  slider(c3,"采样 n",1,100,1,n,v=>{n=v;calc();});slider(c3,"其中答对 c",0,100,1,c,v=>{c=v;calc();});slider(c3,"k",1,100,1,k,v=>{k=v;calc();});c3.appendChild(out);
+  function passk(n,c,k){if(c>n)c=n;if(n-c<k)return 1;let p=1;for(let i=n-c+1;i<=n;i++)p*=1-k/i;return 1-p;}
+  function calc(){out.innerHTML=`无偏估计 pass@${k} = 1 − C(n−c,k)/C(n,k) = <b>${k>n?"k 不能大于 n":passk(n,c,k).toFixed(3)}</b>`;}
+  function curves(){const base=[],rl=[];const pb=[],pr=[];for(let i=0;i<100;i++){pb.push(i<70?.03+.25*((i*37)%10)/10:0);pr.push(i<45?.9:(i<55?.05:0));}
+    const ks=[1,2,4,8,16,32,64,128,256];ks.forEach(k=>{base.push(pb.reduce((a,p)=>a+1-Math.pow(1-p,k),0)/100);rl.push(pr.reduce((a,p)=>a+1-Math.pow(1-p,k),0)/100);});
+    const pal=PAL();chart(cv2,{x:ks,logx:true,xmin:1,xmax:256,series:[{name:"基座模型",data:base,color:pal[1]},{name:"RL 之后",data:rl,color:pal[0]}],ymin:0,ymax:1,xlabel:"k（采样次数，对数轴）",ylabel:"pass@k",xticks:[1,4,16,64,256],h:200});
+    info2.innerHTML="RL 之后 pass@1 高得多，但 k 很大时基座反而解出更多题：RL 把概率集中到已会的解法上。Yue 等人（2025）在多个数学、代码基准上报告过这种交叉。看 RL 效果要同时看 pass@1 和大 k 的 pass@k。";}
+  run();setTimeout(curves,60);calc();window.addEventListener("resize",curves);
+};
+})();
+
+document.querySelectorAll(".widget").forEach(function(w){var f=MW.W[w.dataset.w];if(!f)return;try{f(w);}catch(e){w.textContent="这个交互图加载失败："+e.message;}});
+</script></body></html>

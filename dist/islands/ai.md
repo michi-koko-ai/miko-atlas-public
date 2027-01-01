@@ -21,9 +21,16 @@
 - 企业落地慢，瓶颈在组织和人，还是在训练环境和任务？
 
 ## 标签
-AI 与经济（14）、大模型（12）、AI 预测与未来（7）、AI 安全与对齐（7）、评测（5）、推理服务（4）、RL 环境（4）、AI 产品与发布（3）、人与 AI 协作（3）、学习路线与综述（3）、人在回路（3）、自我改进（3）、多智能体（2）、注意力与打扰（2）、安全与权限（2）、编程智能体（2）、宏观经济（1）
+AI 与经济（14）、大模型（12）、AI 安全与对齐（8）、AI 预测与未来（7）、RL 环境（5）、评测（5）、学习路线与综述（4）、推理服务（4）、AI 产品与发布（3）、人与 AI 协作（3）、人在回路（3）、自我改进（3）、多智能体（2）、注意力与打扰（2）、安全与权限（2）、编程智能体（2）、宏观经济（1）
 
-## 条目（28）
+## 条目（29）
+- [从试错到 agent：RL 与 agent RL 学习地图](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-rl-agent-rl-learning-map/map.html) — 自己整理的 16 站强化学习学习地图：从 MDP、价值与 Bellman、探索与利用、TD 与 Q-learning，到 DQN、策略梯度、PPO、AlphaZero，再到 RL 与其他方法的对比、RLHF、DPO、RLVR 与 GRPO、agent RL、训练系统、多 agent 与评测。每站写清要解决的问题、上一站解决不了什么、核心直觉、最少公式、对比、应用、常见坑、自测和一手资料，配一张自绘结构图和一个可以动手的交互图解（机器狗信用分配、价值迭代、老虎机、悬崖行走、致命三要素、PPO 截断、MCTS、GRPO 组内优势、agent 轨迹与 reward hacking、同步与异步训练时间线、pass@k 等）。（笔记 · 2026-12-31）
+  - 收获：RL 和监督学习差在三处：反馈是评价不是指导、反馈会延迟、动作决定你能看到的数据；难点常在奖励怎么定，不在算法。；RL 的独特优势是能超过示范者、直接优化不可微的最终目标、在自己犯错后的状态上学习；代价是样本效率低、不稳定、奖励易被钻空子，所以能用监督解决的就别上 RL。；大模型上有三条路：RLHF（奖励模型 + PPO + KL）、DPO（用策略自身的对数概率比当奖励，离线）、RLVR / GRPO（程序判对错，组内平均当基线，省掉 critic）。；agent RL 比单轮 RLVR 多出五个问题：环境 token 要 loss mask、长程信用分配、环境慢且有长尾、奖励更易被钻空子、多轮训练与推理的 token 一致性。；LLM 的 RL 一半是推理系统问题：生成占大头，异步提高吞吐但带来离策略数据，要截断重要性采样修正；丢弃旧样本会偏向短回答。
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-rl-agent-rl-learning-map/
+  - 交互学习地图（16 站）：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-rl-agent-rl-learning-map/map.html
+  - 一图总览：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-rl-agent-rl-learning-map/
+  - 从一条 trajectory 看懂 RL：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-chengxilics-rl-one-trajectory/
+  - 多 agent 能力会被训练进模型吗：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-mas-internalization-2027/
 - [承保变异曲线：直线路线图已死](https://x.com/jayagup10/status/2138489970675397068) — 2027 投资论点：不承保固定技术领先，承保变异速度与复利资产（分发、决策上下文、权限/安全、物理产能）；五方模型竞赛、路由器租金、红眼推理、期限错配、并购洗牌。利益冲突未披露，预测多不可证伪。（X 帖子 · 2026-12-31）
   - 收获：自有路由器+评测层：80 倍价差下是资产。；用户拥有的可携带决策轨迹+即时授权+独立验证。；拒绝 TAM 框架与收敛极大主义。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-mutation-curve-jaya-gupta/
