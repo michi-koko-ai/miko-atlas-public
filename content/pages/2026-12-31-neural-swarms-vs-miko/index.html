@@ -152,7 +152,7 @@ footer a{color:var(--ink)}
 <tr><td>spawn</td><td>能用哪些模板生新 agent，最多几个、几代</td><td>孩子的权限和代数不超过父亲，预算从父亲那里扣</td></tr>
 </tbody></table></div>
 <p>一个坑：如果文件里<b>完全不写</b> policies，默认是人人能给人人发信、人人能写所有共享目录。</p>
-<div class="mine"><b>Miko 解读：</b>Miko 的项目模板（比如 michi-koko.yaml）已经是 YAML，每个角色有 harness、model 和说明，但“只写 media/、不动 inbox/ 原件”这类边界还写在说明文字里。把它们升级成像 send / write / spawn 这样的字段，并在启动时像检查 swarm-pipeline.yaml 一样校验，就是第 2 条借鉴。默认值要反过来：不写就什么都不给。</div>
+<div class="mine"><b>Miko 解读：</b>Miko 的项目模板（比如 michi-koko.yaml）已经是 YAML，每个角色有 harness、model 和说明，但“只写 media/、不动 inbox/ 原件”这类边界还写在说明文字里。把它们升级成像 send / write / spawn 这样的字段，并在启动时像检查 swarm-pipeline.yaml 一样校验，就是第 4 条借鉴。默认值要反过来：不写就什么都不给。</div>
   <a class="up" href="#top">↑ 回到图</a>
 </section>
 
