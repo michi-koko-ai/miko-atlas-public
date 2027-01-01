@@ -29,7 +29,7 @@
 ## 条目（47）
 - [内向者个人品牌：思想签名与写作优先](https://x.com/thedankoe/status/2138661934849540135) — 写作优先的个人品牌：思想签名、5-10 个大想法重复、主题树与 7 角度、自己 newsletter、早变现。核查：方向受 AI 内容不信任支持，但品牌=安全/收入未证，创作者 67% 年入 <1 万美元，文内含 Eden 销售漏斗。（X 帖子 · 2026-12-31）
   - 收获：思想签名→编辑宪章；大想法→每篇精读链回的耐久论点。；自己渠道可导出，平台只做发现。；拒绝 FOMO 与人造对立；数字看基数率。
-  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-personal-brand-introvert-dan-koe/
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-personal-brand-introvert-dan-koe/v2/
 - [做一段动作，先写镜头里发生什么](https://x.com/woodxbt/status/2132507125611893195) — 作者把镜头拆到时间、人物动作、画面和声音，建议把相机位置写成相对主角的距离，再录下来检查运动。（X 帖子 · 2026-12-30）
   - 收获：把「有电影感」换成一张镜头表。先写清角色何时停步、镜头何时追上，再挑工具。；演示里的成本与成片速度取决于工具、素材和人工加工。它与同作者另一篇动效工作室长帖是两条不同的来源。
 - [图文并茂怎么做：互动图解的工程 QA 检品表](https://x.com/samwho/status/2138314134546440269) — 24 帖串：用 AI agent 做交互式可视化文章的实现/QA 规则——动画用 CSS/Web Animation API 不用 rAF 循环、canvas 按 devicePixelRatio 防糊、离屏暂停、零布局跳动、控件放图下、不劫持滚动、色盲/低对比模拟检查、不用库手写原生 Web。已转译为轮播视觉 QA 并入发布 skill：每卡一状态变化、底部固定带、第一帧静止可读、2–3× 导出、不用颜色单独编码。（笔记 · 2026-12-30）
