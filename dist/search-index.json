@@ -168,6 +168,42 @@
    ]
   },
   {
+   "id": "entry:2026-12-31-multi-agent-model-vs-harness-2027",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-31-multi-agent-model-vs-harness-2027",
+   "island": "agents",
+   "date": "2026-12-31",
+   "title": "多智能体：模型内化还是脚手架？2027 深度研究",
+   "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-multi-agent-model-vs-harness-2027/",
+   "summary": "2027 年 agent communication、编排与协调会被训练进模型吗？解剖前沿实验室（Anthropic/OpenAI/Google/Meta/xAI/Microsoft）与学术证据（Kim 缩放、MAST、CooperBench、训练编排器、潜空间通信）：编排行为大概率内化，通信内容部分内化，协调权威（身份/权限/状态/审计）基本不会。脚手架不消失，而是迁移——向上进厂商托管运行时，向下沉成更薄更硬的控制平面。附 22 组件吸收矩阵与可证伪标记。",
+   "insights": [
+    "三种内化要分开：行为内化（权重学会分解/委派/路由）与产品内化（厂商把脚手架藏进 API）2027 大概率成真；表征内化（潜空间 neuralese）仍是研究阶段。",
+    "模型可以学会请求权限，不能合法地给自己授予权限——身份、同意、沙箱、预算、溯源审计结构上留在脚手架。",
+    "算力对齐后多智能体常输：集中式在可并行任务 +80.9%，顺序推理 −39%~−70%，编程组队平均 −30%（Kim/CooperBench）。",
+    "训练编排器（Conductor/Kimi PARL/Puppeteer）是内化最强证据；潜空间通信 2027 年底成商业默认概率 <10%（分析）。"
+   ],
+   "tags": [
+    "编排与长任务",
+    "智能体架构",
+    "评测",
+    "orchestration",
+    "agent-architecture",
+    "evaluation"
+   ],
+   "keywords": [
+    "multi-agent",
+    "model-vs-harness",
+    "internalization",
+    "agent-communication",
+    "2027",
+    "neuralese",
+    "Miko 的研究",
+    "Miko Research",
+    "专题研究",
+    "协作与验证"
+   ]
+  },
+  {
    "id": "entry:2026-12-31-memorch-memory-utilization",
    "kind": "entry",
    "anchor": "#entry-2026-12-31-memorch-memory-utilization",

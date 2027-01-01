@@ -43,9 +43,9 @@
 - 无人值守的软件工厂能不能成立？
 
 ## 标签
-Harness（41）、评测（35）、智能体架构（29）、多智能体（27）、编程智能体（26）、编排与长任务（24）、主动式智能体（24）、智能体记忆（17）、Agent 基础设施（15）、人在回路（13）、上下文工程（13）、安全与权限（11）、学习路线与综述（7）、自我改进（6）、成本（6）、可观测性（6）、MCP 与工具（5）、注意力与打扰（5）、提示词（4）、人与 AI 协作（4）、代码审查与验证（4）、企业智能体（4）、上下文压缩（3）、AI 与经济（3）、AI 产品与发布（3）、RL 环境（2）、推理服务（2）、模型路由（2）、提示缓存（2）、AI 预测与未来（1）、软件工程（1）、KV 缓存（1）、大模型（1）、可复现（1）
+Harness（41）、评测（36）、智能体架构（30）、多智能体（27）、编程智能体（26）、编排与长任务（25）、主动式智能体（24）、智能体记忆（17）、Agent 基础设施（15）、人在回路（13）、上下文工程（13）、安全与权限（11）、学习路线与综述（7）、自我改进（6）、成本（6）、可观测性（6）、MCP 与工具（5）、注意力与打扰（5）、提示词（4）、人与 AI 协作（4）、代码审查与验证（4）、企业智能体（4）、上下文压缩（3）、AI 与经济（3）、AI 产品与发布（3）、RL 环境（2）、推理服务（2）、模型路由（2）、提示缓存（2）、AI 预测与未来（1）、软件工程（1）、KV 缓存（1）、大模型（1）、可复现（1）
 
-## 条目（111）
+## 条目（112）
 - [为前沿实验室造 RL 任务：验证器、探针与 QC](https://x.com/27upon2/status/2138429742059598191) — 一线造 RL 任务经验：超级专家九性状、验证器质量=机械性×完整性、歧义须由世界+验证器消解、记忆/技能播种 harness、提示-验证器错配、质量-难度反比与读 rollouts、探针测评分器、QC 误报；2027 三方向：形式验证任务、非平稳多智能体世界、验证器科学。（X 帖子 · 2026-12-31）
   - 收获：读 rollouts、探针测每个评分器、版本归因 QC——可直接采纳。；歧义只有世界+验证器能消解时才合法；短提示+大世界是前沿形状。；厂商阈值（5% 丢弃等）是经验不是定律。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-rl-tasks-frontier-labs-sriraam/
@@ -59,6 +59,9 @@ Harness（41）、评测（35）、智能体架构（29）、多智能体（27�
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-neural-swarms-vs-miko/
   - 详细对比：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-neural-swarms-vs-miko/compare.html
   - 仓库（MIT）：https://github.com/avbiswas/neural-swarms
+- [多智能体：模型内化还是脚手架？2027 深度研究](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-multi-agent-model-vs-harness-2027/) — 2027 年 agent communication、编排与协调会被训练进模型吗？解剖前沿实验室（Anthropic/OpenAI/Google/Meta/xAI/Microsoft）与学术证据（Kim 缩放、MAST、CooperBench、训练编排器、潜空间通信）：编排行为大概率内化，通信内容部分内化，协调权威（身份/权限/状态/审计）基本不会。脚手架不消失，而是迁移——向上进厂商托管运行时，向下沉成更薄更硬的控制平面。附 22 组件吸收矩阵与可证伪标记。（笔记 · 2026-12-31）
+  - 收获：三种内化要分开：行为内化（权重学会分解/委派/路由）与产品内化（厂商把脚手架藏进 API）2027 大概率成真；表征内化（潜空间 neuralese）仍是研究阶段。；模型可以学会请求权限，不能合法地给自己授予权限——身份、同意、沙箱、预算、溯源审计结构上留在脚手架。；算力对齐后多智能体常输：集中式在可并行任务 +80.9%，顺序推理 −39%~−70%，编程组队平均 −30%（Kim/CooperBench）。；训练编排器（Conductor/Kimi PARL/Puppeteer）是内化最强证据；潜空间通信 2027 年底成商业默认概率 <10%（分析）。
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-multi-agent-model-vs-harness-2027/
 - [多 agent 能力会被训练进模型吗？2027 判断](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-mas-internalization-2027/) — 自己做的一次深度研究（166 个来源）：2025–2026 年前沿实验室与学术界在 multi-agent systems 上的进展，回答 2027 年 agent 通信、编排会不会被训练进模型。结论是部分会、已经开始，但进权重的是协作策略，基础设施留在 harness，实验室托管 runtime 成为第三位置；附能力迁移图、11 家实验室对比、学术六条研究线、算力对齐证据、J1–J8 判断与推翻条件、研究与工业的差距和架构建议。（笔记 · 2026-12-31）
   - 收获：进权重的是「怎么协作」：compaction 与跨窗口工作、是否并行与 spawn 几个已有 OpenAI、Moonshot 的一手训练声明；Anthropic 一手材料里没有训练声明，它的红队认为协作不会随个体智能自然涌现。；身份、凭据、授权与撤销、持久化、跨组织协议、审计结构上留在模型之外；IETF WIMSE AIMS 草案写明 LLM MUST NOT 接触凭据，MCP 反而废弃了依赖模型行为的 Sampling。；第三个位置正在成形：OpenAI Agents API、Claude Managed Agents、grok-4.20-multi-agent 把编排搬进厂商服务端，功能上像内化，但没进权重，还带来要原样回传的不透明子状态。；算力对齐后多 agent 常输：PACE 74% 的对比打平或输；4 倍预算下 MAS 的增益从 Qwen3-235B 的 +15.8 降到 Gemini 3.8 Flash 的 -0.3；剩下的优势在墙钟并行、上下文隔离、可验证搜索和干净上下文审查，写入保持单线程。；2027 最可能的内化形态是一个模型自己 fork 出短命子上下文，而不是一支会社交的团队；跨模型 latent 通信在 2026 下半年三项审计中为负，「何时停」仍没有学到的方法。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-mas-internalization-2027/
