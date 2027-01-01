@@ -148,6 +148,41 @@
    ]
   },
   {
+   "id": "entry:2026-12-31-cs329z-lecture8-multi-agent",
+   "kind": "entry",
+   "anchor": "#entry-2026-12-31-cs329z-lecture8-multi-agent",
+   "island": "agents",
+   "date": "2026-12-31",
+   "title": "CS329Z Lecture 8：多智能体系统，人多真的力量大吗？",
+   "url": "https://youtu.be/TlX_ft_PQIM",
+   "summary": "Lecture 8 多智能体系统：协作只有收益大于协调成本才划算且要测出来。Kim 等 260 配置缩放实验（GPT-5 最佳 MAS +12.3%、Gemini 2.5 Pro −4.6%、Claude Sonnet 4.5 −7.2%、单体成功率约45%拐点、错误放大独立17.2× vs 集中验证4.4×）；设计三问编排/通信/协调，四种拓扑、DyLAN 选队、AutoGen 对话、移交 vs 智能体作工具、A2A、任务账本与共享状态、失败图谱、C 编译器案例与决策清单。",
+   "insights": [
+    "先把单智能体做到强再加人：每个新成员都要付系统提示与重新探索成本。",
+    "没有万能队形：看任务也看模型，单体超过约45%后加人常转负收益。",
+    "有没有把关者差距近4倍：错误放大独立17.2×，集中验证4.4×。",
+    "协调大概最重要：任务归谁、共享状态放哪，比怎么聊天更决定成败。"
+   ],
+   "tags": [
+    "智能体架构",
+    "编排与长任务",
+    "评测",
+    "Harness",
+    "agent-architecture",
+    "orchestration",
+    "evaluation",
+    "agent-harness"
+   ],
+   "keywords": [
+    "cs329z",
+    "lecture8",
+    "multi-agent",
+    "orchestration",
+    "dylan",
+    "autogen",
+    "a2a"
+   ]
+  },
+  {
    "id": "entry:2026-12-30-zep-fact-time",
    "kind": "entry",
    "anchor": "#entry-2026-12-30-zep-fact-time",
