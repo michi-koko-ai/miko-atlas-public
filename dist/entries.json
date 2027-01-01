@@ -8594,6 +8594,37 @@
    "sharedAt": "2026-12-30"
   },
   {
+   "act": "read",
+   "channel": "reading",
+   "id": "2026-12-31-agent-verification-loop-ben-holmes",
+   "insights": [
+    "给每轮验证设延迟预算：检查越慢，智能体迭代越少、设计师越先放弃。",
+    "删测试按可解释的无用删，不按数量目标删；用变异测试验证删得对不对。",
+    "缓存+Rust 混合加速日常循环，合并前仍跑全量无缓存门禁。",
+    "属性测试与 TLA+ 只用在往返/顺序关键状态机，规律由人拥有、留出规则防自批作业。"
+   ],
+   "keywords": [
+    "verification-loop",
+    "ben-holmes",
+    "property-testing",
+    "tla-plus",
+    "qa-agent"
+   ],
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-agent-verification-loop-ben-holmes/",
+   "section": "agents",
+   "sharedAt": "2026-12-31",
+   "source": "Ben Holmes @BHolmesDev · Warp",
+   "summary": "验证是代码审查最大瓶颈。精简：删实现耦合快照/正则测试与假 mock，340→122 测试、CI 102s→17.5s；快速：缓存+Rust linter 混合，冷 lint 1m14s→50s、缓存 2s；稳健：QA 智能体录制、属性测试（5000 文档找 8 边界）、TLA+ 同步不变量（46,826 状态）。独立复现警告：深删测试会漏真实缺陷，删测试须变异测试把关；QA 智能体漏检约 27%，只能当第二双眼睛。",
+   "tags": [
+    "evaluation",
+    "agent-harness",
+    "coding-agents"
+   ],
+   "title": "修好智能体的验证循环：检查要精简、快速、稳健",
+   "type": "x",
+   "url": "https://x.com/bholmesdev/status/2138010573598032078"
+  },
+  {
    "id": "2026-12-31-cs329z-lecture8-multi-agent",
    "section": "agents",
    "act": "learn",
@@ -8622,26 +8653,11 @@
     "orchestration",
     "dylan",
     "autogen",
-    "a2a",
-    "cooperbench",
-    "mast",
-    "metagpt",
-    "magentic-one",
-    "g-memory",
-    "worktree",
-    "handoff"
+    "a2a"
    ],
    "sharedAt": "2026-12-31",
    "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-cs329z-lecture8-multi-agent/",
    "links": [
-    [
-     "一图精读长图版",
-     "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-cs329z-lecture8-multi-agent/one-image/"
-    ],
-    [
-     "分章详解",
-     "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-cs329z-lecture8-multi-agent/one-image/detail.html"
-    ],
     [
      "幻灯片",
      "https://web.stanford.edu/class/cs329z/slides/lecture08.pdf"
@@ -13024,6 +13040,13 @@
      "memory"
     ],
     "label": "论文"
+   },
+   "2026-12-31-agent-verification-loop-ben-holmes": {
+    "channel": "reading",
+    "subjects": [
+     "teams"
+    ],
+    "label": "X 帖子"
    },
    "2026-12-31-cs329z-lecture8-multi-agent": {
     "channel": "reading",
