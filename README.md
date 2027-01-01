@@ -6,9 +6,9 @@ Miko 的知识之海：一张由知识岛组成的个人航海图，也是一个
 
 [公开阅读目录](https://michi-koko-ai.github.io/miko-atlas-public/explore/?s=reading) · [公开导览](https://michi-koko-ai.github.io/miko-atlas-public/explore/)
 
-[Miko 的研究](https://michi-koko-ai.github.io/miko-atlas-public/research/) · [当 AI 开始改进下一代 AI](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-agent-rsi/) · [研究归档](research/README.md)
+[Miko 的研究](https://michi-koko-ai.github.io/miko-atlas-public/research/) · [当 AI 开始改进下一代 AI](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-agent-rsi/) · [研究索引](research/catalog.json)
 
-[年度选读 · 2026](https://michi-koko-ai.github.io/miko-atlas-public/2026/) · [单篇图解](https://michi-koko-ai.github.io/miko-atlas-public/2026/#q1) · [分类目录](https://michi-koko-ai.github.io/miko-atlas-public/2026/#all)
+[2026 日本阅读纪行](https://michi-koko-ai.github.io/miko-atlas-public/2026/) · [动漫角色书架](https://michi-koko-ai.github.io/miko-atlas-public/2026/anime.html) · [收录核对](2026/audit.md) · [全部读记 CSV](2026/catalog.csv) · [单篇图解](https://michi-koko-ai.github.io/miko-atlas-public/2026/#q1) · [分类目录](https://michi-koko-ai.github.io/miko-atlas-public/2026/#all)
 
 <!-- MAP:START -->
 ## 总览图

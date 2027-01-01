@@ -741,3 +741,7 @@ def classroom_guide(items):
 
 with open(os.path.join(HERE, "classroom", "README.md"), "w", encoding="utf-8") as guide:
     guide.write(classroom_guide(J("classroom", "episodes.json")))
+
+# Refresh both annual reading views and their downloadable indexes after dist.
+import runpy
+runpy.run_path(os.path.join(HERE, "2026", "build_catalog.py"))["build"]()

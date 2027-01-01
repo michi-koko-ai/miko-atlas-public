@@ -1,9 +1,11 @@
 """Check the staged public catalogue, generated files and interactive guides before publishing."""
+import csv
 import html
 from datetime import date
 import json
 from pathlib import Path
 import re
+import runpy
 from subprocess import check_output
 from urllib.parse import unquote, urlsplit
 
@@ -11,6 +13,32 @@ root = Path(__file__).resolve().parent
 
 def git(*args):
     return check_output(["git", "-C", str(root), *args])
+
+def check_annual_index():
+    """Both annual views and CSV downloads must continue to cover the same notes."""
+    year = root / "2026"
+    build = runpy.run_path(str(year / "build_catalog.py"))
+    source = build["groups_from_entries"]()
+    js = (year / "catalog.js").read_text(encoding="utf-8").strip()
+    data = json.loads(js.removeprefix("window.MikoYear = ").removesuffix(";"))
+    if data != {"groups": source, "areas": build["NAMES"], "motion": build["read"]("2026/motion.json")}:
+        raise ValueError("Annual index out of date. Run build.py")
+    for path, only_added in (("catalog.csv", False), ("missing.csv", True)):
+        expected = sorted((n["id"], g["id"], n["date"], n["link"]) for g in source
+                          for n in g["notes"] if not only_added or n["added"])
+        with (year / path).open(encoding="utf-8-sig", newline="") as stream:
+            actual = sorted((row["笔记 ID"], row["来源组 ID"], row["归档日"], row["读记"])
+                            for row in csv.DictReader(stream))
+        if actual != expected:
+            raise ValueError("Annual CSV out of date: " + path)
+    for page, edition in (("index.html", "japan"), ("anime.html", "anime")):
+        markup = (year / page).read_text(encoding="utf-8")
+        url = build["SITE"] + "2026/" + ("" if page == "index.html" else page)
+        if f'<body class="{edition}"' not in markup or f'rel="canonical" href="{url}"' not in markup:
+            raise ValueError(f"Expected the {edition} edition at {url}")
+        for asset in ("annual.css", "catalog.js", "annual.js"):
+            if f'"{asset}"' not in markup or not (year / asset).is_file():
+                raise ValueError(f"Missing {asset} on {page}")
 
 def check_reading_editions():
     # Regression fixtures for two public companions and one author-language source.
@@ -87,7 +115,7 @@ def check_classroom():
 def main():
     staged = git("diff", "--cached", "--name-only", "-z").decode().split("\0")[:-1]
     targets = {p for p in staged if p}
-    targets |= {str(f.relative_to(root)) for area in ("content/entries", "dist", "explore", "podcasts", "read", "classroom")
+    targets |= {str(f.relative_to(root)) for area in ("content/entries", "dist", "explore", "podcasts", "read", "classroom", "2026")
                 for f in (root / area).rglob("*") if f.is_file()}
     forbidden = re.compile(
         r"claude\.ai/(?:artifact|chat|project)|chatgpt\.com/|[\w.-]+\.chatgpt\.site|"
@@ -100,6 +128,7 @@ def main():
     bridge = (root / "read/index.html").read_text(encoding="utf-8")
     if 'href="../explore/?s=reading"' not in bridge or not (root / "explore/index.html").is_file():
         raise ValueError("Legacy /read/ must link to the current Explore reading view")
+    check_annual_index()
     check_reading_editions()
     nclassroom = check_classroom()
     ntext = 0

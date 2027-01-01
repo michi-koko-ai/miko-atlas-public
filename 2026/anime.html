@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#EEF8FA">
+  <title>2026 阅读图鉴 · 动漫篇 | Miko Atlas</title>
+  <meta name="description" content="从五条悟、炭治郎、芙莉莲的书架出发，查找 Miko 在 2026 年归档的文章、帖子、论文和研究。">
+  <link rel="canonical" href="https://michi-koko-ai.github.io/miko-atlas-public/2026/anime.html">
+  <meta property="og:image" content="https://michi-koko-ai.github.io/miko-atlas-public/2026/assets/sky.webp">
+  <link rel="icon" href="../dist/img/michi-face.webp">
+  <link rel="preload" href="assets/sky.webp" as="image">
+  <link rel="preload" href="assets/mashanzheng.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="annual.css">
+  <script src="catalog.js" defer></script>
+  <script src="annual.js" defer></script>
+</head>
+<body class="anime" id="top">
+  <a class="skip" href="#all">跳到阅读目录</a>
+  <header id="nav"></header>
+  <main>
+    <section class="cover" aria-labelledby="title">
+      <div class="wrap">
+        <div class="intro">
+          <h1 id="title"><span>2026</span> 阅读图鉴<svg aria-hidden="true" class="streak" viewBox="0 0 260 24" preserveAspectRatio="none"><path d="M4 19Q62 3 227 3L249 5L236 6L258 8Q127 6 3 23L12 20Z"/><path d="M10 15Q90 -2 212 2Q109 1 10 17Z"/></svg></h1>
+          <p>这一年，我整理了 <b data-total></b> 组资料，写下 <b data-notes></b> 篇笔记。</p>
+          <div class="actions">
+            <a class="primary" href="#all" data-list><i data-icon="book"></i>打开读单</a>
+            <button class="secondary" data-random><i data-icon="shuffle"></i>随机一篇</button>
+          </div>
+        </div>
+        <a href="#all" class="byline" data-topic="agents"><i data-icon="focus"></i>咒术回战 <b>五条悟</b></a>
+      </div>
+    </section>
+    <section class="wrap browse" id="topics">
+      <div class="heading">
+        <h2><i data-icon="panels"></i>角色书架</h2>
+        <a class="soft" href="#guides">年度精选<i data-icon="arrow"></i></a>
+      </div>
+      <div id="trail" aria-label="按动漫角色选择阅读主题"></div>
+    </section>
+    <section class="wrap library" id="all" tabindex="-1" aria-label="阅读目录"></section>
+    <section class="wrap" id="guides"></section>
+    <noscript>关闭了 JavaScript。可阅读<a href="catalog.md">文字目录</a>或下载<a href="catalog.csv">全部笔记</a>。</noscript>
+  </main>
+  <footer></footer>
+</body>
+</html>

@@ -6908,7 +6908,11 @@
     "hatchery",
     "hindsight",
     "longmemeval",
-    "forgetting"
+    "forgetting",
+    "Miko 的研究",
+    "Miko Research",
+    "专题研究",
+    "记忆与检索"
    ],
    "sharedAt": "2026-12-30",
    "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-agent-memory-trends/",
@@ -6921,7 +6925,11 @@
      "Hindsight 反方",
      "https://hindsight.ai/oss/blog/2026/12/07/bitter-lesson-of-the-bitter-lesson"
     ]
-   ]
+   ],
+   "research": {
+    "topic": "记忆与检索",
+    "kind": "专题研究"
+   }
   },
   {
    "id": "2026-12-30-ai-2027-ten-predictions-ashu-garg",
@@ -8345,7 +8353,11 @@
     "earendil",
     "context-management",
     "compaction",
-    "event-log"
+    "event-log",
+    "Miko 的研究",
+    "Miko Research",
+    "专题研究",
+    "记忆与检索"
    ],
    "sharedAt": "2026-12-30",
    "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-pi-agent-context-management/",
@@ -8358,7 +8370,11 @@
      "文档",
      "https://docs.earendil.com/pi/latest/how-pi-works"
     ]
-   ]
+   ],
+   "research": {
+    "topic": "记忆与检索",
+    "kind": "专题研究"
+   }
   },
   {
    "id": "2026-12-30-qwen-code-skills-path",
@@ -8827,7 +8843,11 @@
     "mcp",
     "a2a",
     "cs329z",
-    "2027"
+    "2027",
+    "Miko 的研究",
+    "Miko Research",
+    "专题研究",
+    "协作与验证"
    ],
    "sharedAt": "2026-12-31",
    "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-mas-internalization-2027/",
@@ -8840,7 +8860,11 @@
      "CS329Z 第 8 讲精读",
      "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-cs329z-lecture8-multi-agent/"
     ]
-   ]
+   ],
+   "research": {
+    "topic": "协作与验证",
+    "kind": "专题研究"
+   }
   },
   {
    "id": "2026-12-31-memorch-memory-utilization",
@@ -13036,10 +13060,9 @@
    "2026-12-30-agent-memory-trends": {
     "channel": "research",
     "subjects": [
-     "memory",
-     "teams"
+     "memory"
     ],
-    "label": "笔记"
+    "label": "专题研究"
    },
    "2026-12-30-ai-2027-ten-predictions-ashu-garg": {
     "channel": "reading",
@@ -13347,9 +13370,9 @@
    "2026-12-30-pi-agent-context-management": {
     "channel": "research",
     "subjects": [
-     "teams"
+     "memory"
     ],
-    "label": "笔记"
+    "label": "专题研究"
    },
    "2026-12-30-qwen-code-skills-path": {
     "channel": "reading",
@@ -13447,12 +13470,11 @@
     "poster": "img/one-pager.webp"
    },
    "2026-12-31-mas-internalization-2027": {
-    "channel": "reading",
+    "channel": "research",
     "subjects": [
-     "memory",
      "teams"
     ],
-    "label": "笔记",
+    "label": "专题研究",
     "poster": "img/one-pager.webp"
    },
    "2026-12-31-memorch-memory-utilization": {
