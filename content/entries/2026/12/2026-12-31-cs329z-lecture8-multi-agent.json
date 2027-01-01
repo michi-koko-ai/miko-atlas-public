@@ -15,10 +15,12 @@
     "协调大概最重要：任务归谁、共享状态放哪，比怎么聊天更决定成败。"
   ],
   "tags": ["agent-architecture", "orchestration", "evaluation", "agent-harness"],
-  "keywords": ["cs329z", "lecture8", "multi-agent", "orchestration", "dylan", "autogen", "a2a"],
+  "keywords": ["cs329z", "lecture8", "multi-agent", "orchestration", "dylan", "autogen", "a2a", "cooperbench", "mast", "metagpt", "magentic-one", "g-memory", "worktree", "handoff"],
   "sharedAt": "2026-12-31",
   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-cs329z-lecture8-multi-agent/",
   "links": [
+    ["一图精读长图版", "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-cs329z-lecture8-multi-agent/one-image/"],
+    ["分章详解", "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-cs329z-lecture8-multi-agent/one-image/detail.html"],
     ["幻灯片", "https://web.stanford.edu/class/cs329z/slides/lecture08.pdf"],
     ["课程", "https://cs329z.stanford.edu/"]
   ]

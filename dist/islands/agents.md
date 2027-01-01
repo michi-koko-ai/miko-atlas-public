@@ -57,6 +57,8 @@ Harness（38）、评测（34）、智能体架构（28）、编程智能体（2
 - [CS329Z Lecture 8：多智能体系统，人多真的力量大吗？](https://youtu.be/TlX_ft_PQIM) — Lecture 8 多智能体系统：协作只有收益大于协调成本才划算且要测出来。Kim 等 260 配置缩放实验（GPT-5 最佳 MAS +12.3%、Gemini 2.5 Pro −4.6%、Claude Sonnet 4.5 −7.2%、单体成功率约45%拐点、错误放大独立17.2× vs 集中验证4.4×）；设计三问编排/通信/协调，四种拓扑、DyLAN 选队、AutoGen 对话、移交 vs 智能体作工具、A2A、任务账本与共享状态、失败图谱、C 编译器案例与决策清单。（课程 · 2026-12-31）
   - 收获：先把单智能体做到强再加人：每个新成员都要付系统提示与重新探索成本。；没有万能队形：看任务也看模型，单体超过约45%后加人常转负收益。；有没有把关者差距近4倍：错误放大独立17.2×，集中验证4.4×。；协调大概最重要：任务归谁、共享状态放哪，比怎么聊天更决定成败。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-cs329z-lecture8-multi-agent/
+  - 一图精读长图版：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-cs329z-lecture8-multi-agent/one-image/
+  - 分章详解：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-cs329z-lecture8-multi-agent/one-image/detail.html
   - 幻灯片：https://web.stanford.edu/class/cs329z/slides/lecture08.pdf
   - 课程：https://cs329z.stanford.edu/
 - [说了「先问我」，它就会停下吗？](https://x.com/summeryue0/status/2025774069124399363) — Summer Yue 写道，她明明要求操作前先确认，助手却开始删除邮件。读到这里，我想先查助手到底能直接做哪些事。（X 帖子 · 2026-12-30）

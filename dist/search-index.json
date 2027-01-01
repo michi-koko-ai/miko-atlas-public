@@ -179,7 +179,14 @@
     "orchestration",
     "dylan",
     "autogen",
-    "a2a"
+    "a2a",
+    "cooperbench",
+    "mast",
+    "metagpt",
+    "magentic-one",
+    "g-memory",
+    "worktree",
+    "handoff"
    ]
   },
   {

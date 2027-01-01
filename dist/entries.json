@@ -8622,11 +8622,26 @@
     "orchestration",
     "dylan",
     "autogen",
-    "a2a"
+    "a2a",
+    "cooperbench",
+    "mast",
+    "metagpt",
+    "magentic-one",
+    "g-memory",
+    "worktree",
+    "handoff"
    ],
    "sharedAt": "2026-12-31",
    "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-cs329z-lecture8-multi-agent/",
    "links": [
+    [
+     "一图精读长图版",
+     "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-cs329z-lecture8-multi-agent/one-image/"
+    ],
+    [
+     "分章详解",
+     "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-cs329z-lecture8-multi-agent/one-image/detail.html"
+    ],
     [
      "幻灯片",
      "https://web.stanford.edu/class/cs329z/slides/lecture08.pdf"
