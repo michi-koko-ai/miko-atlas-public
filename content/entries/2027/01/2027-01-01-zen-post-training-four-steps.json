@@ -1,0 +1,56 @@
+{
+  "id": "2027-01-01-zen-post-training-four-steps",
+  "section": "ai",
+  "act": "read",
+  "type": "x",
+  "channel": "reading",
+  "title": "后训练四步走：SFT、RLHF、DPO、RLVR、GRPO 各管一段",
+  "url": "https://x.com/Zen_with_AI/status/2139173982998073471",
+  "source": "山景城小路（@Zen_with_AI）· X 长文（2027-01-02 UTC）",
+  "topic": "强化学习学习路线",
+  "summary": "一篇把后训练五种方法放进一条流水线的中文讲义：SFT 照示范学说话（只算助手 token 的损失，天花板是示范水平）；偏好数据记录「说得通」和「说得好」的差距；DPO 用策略的概率比代替奖励、一步离线训完，RLHF 先用 Bradley–Terry 训奖励模型再在线优化；RLVR 用程序判分，验证器写多严模型就学多扎实；GRPO 用组内均值当基准，8 答 3 对时优势 +1.29 / −0.77，全对全错就零信号。还给了五种翻车和按处境选方法的表。Miko 对照第 9 讲方法页：学了它的流水线图、数据样例、翻车表和自测，也指出「奖励 − β·KL」是 RLHF 的目标而非 PPO 的损失。",
+  "insights": [
+    "预训练给能力，后训练给分寸：示范教说话，比较教取舍，可验证的奖励教做对。",
+    "五种方法是接力：SFT 打底，DPO 或 RLHF 调品味，RLVR 加 GRPO 冲刺推理，评测把关。",
+    "RLVR 的天花板是验证器；GRPO 的题目要踮脚够得着，否则整组优势归零。",
+    "先诊断再下药，能用数据解决的不要上强化学习。"
+  ],
+  "tags": [
+    "reinforcement-learning",
+    "post-training",
+    "learning-path",
+    "reward-hacking"
+  ],
+  "keywords": [
+    "zen-with-ai",
+    "shanjingcheng-xiaolu",
+    "post-training",
+    "sft",
+    "loss-masking",
+    "lora",
+    "qlora",
+    "preference-data",
+    "dpo",
+    "rlhf",
+    "bradley-terry",
+    "ppo",
+    "kl",
+    "rlvr",
+    "verifier",
+    "grpo",
+    "group-advantage",
+    "zero-variance",
+    "reward-hacking",
+    "catastrophic-forgetting",
+    "cs329z",
+    "lecture9"
+  ],
+  "sharedAt": "2027-01-01",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2027-01-01-zen-post-training-four-steps/",
+  "links": [
+    [
+      "对照：CS329Z 第 9 讲精读",
+      "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-cs329z-lecture9-optimization/"
+    ]
+  ]
+}

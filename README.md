@@ -13,14 +13,14 @@ Miko 的知识之海：一张由知识岛组成的个人航海图，也是一个
 <!-- MAP:START -->
 ## 总览图
 
-281 条记录，6 座岛，更新于 2027-01-01。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
+282 条记录，6 座岛，更新于 2027-01-01。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
 **一图** 是一图读懂长图，**页面** 是精读页面，**记录** 是条目数据。标题链接到原文。
 
 > [打开 Miko Atlas](https://michi-koko-ai.github.io/miko-atlas-public/) · 页面为公开版，源文件为本仓库中的对应文档。原始文章请查阅各条目的来源链接。
 
 ```mermaid
 flowchart LR
-  ai["AI<br/>AI 星空岛 · 29 条"]
+  ai["AI<br/>AI 星空岛 · 30 条"]
   inference["AI 推理<br/>推理齿轮工坊 · 17 条"]
   agents["AI Agents<br/>智能体浮空岛 · 113 条"]
   memory["记忆与上下文<br/>记忆书林 · 34 条"]
@@ -39,10 +39,11 @@ flowchart LR
 岛屿：[AI](#ai-岛) · [AI 推理](#inference-岛) · [AI Agents](#agents-岛) · [记忆与上下文](#memory-岛) · [评测与安全](#eval-岛) · [人机交互](#hci-岛)
 
 <a id="ai-岛"></a>
-### AI · AI 星空岛（29 条）
+### AI · AI 星空岛（30 条）
 
 模型、训练和 AI 的基本问题。别的岛大多从这里出发。
 
+- 01-01 [后训练四步走：SFT、RLHF、DPO、RLVR、GRPO 各管一段](https://x.com/Zen_with_AI/status/2139173982998073471) · [一图](content/pages/2027-01-01-zen-post-training-four-steps/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2027-01-01-zen-post-training-four-steps/) · [源文件](content/pages/2027-01-01-zen-post-training-four-steps/index.html) · [记录](content/entries/2027/01/2027-01-01-zen-post-training-four-steps.json)
 - 12-31 [从试错到 agent：RL 与 agent RL 学习地图](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-rl-agent-rl-learning-map/map.html) · [一图](content/pages/2026-12-31-rl-agent-rl-learning-map/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-rl-agent-rl-learning-map/) · [源文件](content/pages/2026-12-31-rl-agent-rl-learning-map/index.html) · [记录](content/entries/2026/12/2026-12-31-rl-agent-rl-learning-map.json)
 - 12-31 [承保变异曲线：直线路线图已死](https://x.com/jayagup10/status/2138489970675397068) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-mutation-curve-jaya-gupta/) · [源文件](content/pages/2026-12-31-mutation-curve-jaya-gupta/index.html) · [记录](content/entries/2026/12/2026-12-31-mutation-curve-jaya-gupta.json)
 - 12-31 [应用 AI 笔记，2027：能力暴涨，扩散卡住](https://x.com/illscience/status/2138296236801183753) · [一图](content/pages/2026-12-31-acharya-notes-applied-ai-2027/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-acharya-notes-applied-ai-2027/) · [源文件](content/pages/2026-12-31-acharya-notes-applied-ai-2027/index.html) · [记录](content/entries/2026/12/2026-12-31-acharya-notes-applied-ai-2027.json)

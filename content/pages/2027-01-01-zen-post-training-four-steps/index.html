@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂 · 后训练四步走：SFT、RLHF、DPO、RLVR、GRPO（山景城小路）</title>
+<meta name="claude:search" content="一张长图读懂山景城小路的后训练讲义：预训练与后训练的分工，SFT 与 assistant-only 损失掩码，偏好数据的来源，DPO 与 RLHF 的两条路线，RLVR 的验证器，GRPO 组内优势的算例与零方差陷阱，五种翻车方式和选型，以及与 CS329Z 第 9 讲方法页的对照。post-training, preference optimization, reinforcement learning.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>后训练四步走：SFT、RLHF、DPO、RLVR、GRPO</h1>
+  <p>山景城小路（@Zen_with_AI）· X 长文 · 2027-01-02 · 约 11 分钟读完 · <a href="https://x.com/Zen_with_AI/status/2139173982998073471">X 原文</a> · <a href="https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-cs329z-lecture9-optimization/">对照：第 9 讲精读</a> · <a href="https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-rl-agent-rl-learning-map/map.html">RL 学习地图</a></p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="4848" alt="长图分九块：1 预训练给能力后训练给分寸；2 五站流水线；3 SFT 和偏好数据来源；4 DPO 与 RLHF；5 GRPO 算例；6 RLVR 和五种翻车；7 与第 9 讲方法页对照。">
+  <a href="#core" style="left:5.56%;top:14.11%;width:88.89%;height:13.36%"><span>core</span></a>
+  <a href="#pipe" style="left:5.56%;top:28.95%;width:88.89%;height:10.06%"><span>pipe</span></a>
+  <a href="#sft" style="left:5.56%;top:40.49%;width:43.52%;height:11.63%"><span>sft</span></a>
+  <a href="#pref" style="left:50.93%;top:40.49%;width:43.52%;height:11.63%"><span>pref</span></a>
+  <a href="#dpo" style="left:5.56%;top:53.61%;width:43.52%;height:9.98%"><span>dpo</span></a>
+  <a href="#rlhf" style="left:50.93%;top:53.61%;width:43.52%;height:9.98%"><span>rlhf</span></a>
+  <a href="#grpo" style="left:5.56%;top:65.08%;width:88.89%;height:7.10%"><span>grpo</span></a>
+  <a href="#rlvr" style="left:5.56%;top:73.66%;width:43.52%;height:11.43%"><span>rlvr</span></a>
+  <a href="#fail" style="left:50.93%;top:73.66%;width:43.52%;height:11.43%"><span>fail</span></a>
+  <a href="#mine" style="left:5.56%;top:86.57%;width:88.89%;height:7.84%"><span>mine</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 一句话</a><a href="#pipe">2 流水线</a><a href="#sft">3 SFT</a><a href="#pref">4 偏好数据</a><a href="#dpo">5 DPO</a><a href="#rlhf">6 RLHF</a><a href="#grpo">7 GRPO</a><a href="#rlvr">8 RLVR</a><a href="#fail">9 翻车</a><a href="#mine">对照</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>预训练给能力，后训练给分寸</h2>
+  <p class="box">本页是 Miko 的精读和自制图解，不含原文全文。原文配图请从上方的原文链接查看。</p>
+<p>作者的开场比喻：一个读过图书馆几乎所有书的毕业生，出口成章却没上过班。你问「法国的首都是哪里」，他可能答出巴黎后还顺着语气续写出下一道考题，因为在他的经验里，问题后面通常跟着更多问题。后训练就是把他带进真实工作场景，教他听懂指令、拿捏分寸、把事情做对。</p>
+<div class="scroll"><table class="stack"><thead><tr><th>维度</th><th>预训练</th><th>后训练</th></tr></thead><tbody>
+<tr><td>目标</td><td>猜下一个 token</td><td>回答得有用、得体、正确</td></tr>
+<tr><td>数据</td><td>海量原始语料，贵在量</td><td>示范、偏好、自动判分，贵在质</td></tr>
+<tr><td>行为</td><td>顺着续写，可能答非所问</td><td>直接回应，知道何时停、何时拒答</td></tr></tbody></table></div>
+<p class="quote">原文结尾：预训练给模型能力，后训练给模型分寸。示范教会它说话，比较教会它取舍，可验证的奖励教会它把题做对。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="pipe">
+  <h2><span class="n">2</span>一条后训练流水线</h2>
+  
+<p>作者把后训练画成五站：基座模型 → SFT（学会指令与格式）→ 偏好优化（RLHF / DPO 对齐喜好）→ 可验证强化学习（RLVR / GRPO 练推理）→ 评测上线（过关才发布）。他强调五种方法是<b>接力关系</b>，各管一段，谈不上谁取代谁。</p>
+<div class="mine"><b>Miko 解读：</b>这张流水线图是这篇讲义最值得学的地方：一眼看出「先后顺序」。第 9 讲的方法页按「谁接住谁的难处」排，缺的正是这张「真实项目里怎么串」的图，已经补进方法页（第 2 节的图 2b）。两边对照：<svg viewBox="0 0 660 200" role="img" aria-label="讲义的四步流水线和第 9 讲多出的几站对照" style="width:100%;height:auto"><text x="8" y="65" font-size="13" fill="#5e5d59">讲义的四步</text><rect x="110" y="30" width="125" height="56" rx="9" fill="#e4edf7" stroke="#3a6ea5"/><text x="172" y="63" text-anchor="middle" font-size="14" fill="#141413">SFT</text><rect x="247" y="30" width="125" height="56" rx="9" fill="#e4edf7" stroke="#3a6ea5"/><text x="309" y="63" text-anchor="middle" font-size="14" fill="#141413">偏好优化</text><rect x="384" y="30" width="125" height="56" rx="9" fill="#e4edf7" stroke="#3a6ea5"/><text x="446" y="63" text-anchor="middle" font-size="14" fill="#141413">RLVR + GRPO</text><rect x="521" y="30" width="125" height="56" rx="9" fill="#e4edf7" stroke="#3a6ea5"/><text x="583" y="63" text-anchor="middle" font-size="14" fill="#141413">评测</text><text x="8" y="150" font-size="13" fill="#5e5d59">第 9 讲多出的</text><rect x="110" y="115" width="125" height="56" rx="9" fill="#fbe9e1" stroke="#d97757"/><text x="172" y="148" text-anchor="middle" font-size="14" fill="#141413">改上下文</text><rect x="384" y="115" width="125" height="56" rx="9" fill="#fbe9e1" stroke="#d97757"/><text x="446" y="148" text-anchor="middle" font-size="14" fill="#141413">在策略蒸馏</text><rect x="521" y="115" width="125" height="56" rx="9" fill="#fbe9e1" stroke="#d97757"/><text x="583" y="148" text-anchor="middle" font-size="14" fill="#141413">agent 改 harness</text><text x="330" y="196" text-anchor="middle" font-size="12" fill="#5e5d59">下排是讲义没讲、第 9 讲讲了的：不动权重的提示优化、老师逐 token 打分、让 agent 改代码</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="sft">
+  <h2><span class="n">3</span>SFT：照范例学说话</h2>
+  
+<ul><li><b>数据：</b>system / user / assistant 三角色对话，模型模仿其中助手的回答。</li>
+<li><b>关键细节：</b>整段对话都当上下文，但只有助手说的话参与计分（assistant-only loss masking），用掩码 m<sub>t</sub> 控制每个位置算不算数。作者的解释：把用户的话也算进去，模型会去背提问，甚至学会自己给自己出题，信号被稀释。</li>
+<li><b>天花板：</b>SFT 只教模仿，没告诉模型两个都合格的回答哪个更好；示范平庸，模型就平庸。</li>
+<li><b>省钱：</b>LoRA / QLoRA 冻结原模型，只训外挂的低秩适配器，效果接近全量微调。</li></ul>
+<div class="mine"><b>Miko 解读：</b>对 agent 来说掩码还要多一层：工具返回的 token 也不计损失，因为那是环境写的。方法页的 SFT 一节已按这个补了一段轨迹样例。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="pref">
+  <h2><span class="n">4</span>偏好数据从哪来</h2>
+  
+<p>偏好数据是一对对比较：同一个问题两个回答，标注者选更愿意收到的那个（chosen），另一个是 rejected。作者特别提醒：rejected 往往不是胡说八道，只是不够好，比如两句都正确，胜出的那句给了画面感和关键参数，落败的只剩一句正确的废话。</p>
+<p>三种来源：人工标注最可靠也最贵；让更强的模型当裁判，便宜但会带入裁判的偏见；从线上日志挖点赞、追问、放弃等信号，量大但噪声多。格式都收敛成 prompt / chosen / rejected 三个字段。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="dpo">
+  <h2><span class="n">5</span>DPO：跳过打分员</h2>
+  
+<p>作者的说法：在带 KL 约束的 RL 目标下，最优策略和奖励之间有闭式关系，于是奖励可以用策略自己的对数概率比代替，不用先训奖励模型。β 是偏离参考模型的代价系数，越大越保守。流行的原因：流程退化成普通监督学习，稳定、好调、显存友好；代价是只能从静态数据学，模型自己生成的新回答没机会当场被评价。</p>
+<div class="mine"><b>Miko 解读：</b>作者写「训练同时把 chosen 的概率往上推，把 rejected 往下压」，方向是对的，但 DPO 只优化两者的<b>差距</b>，实践里 chosen 的概率也可能一起下降、只是 rejected 降得更多。方法页的 DPO 交互图专门标了这种情况。两条路线怎么消化同一份数据：<svg viewBox="0 0 660 230" role="img" aria-label="同一份偏好数据的两条消化路线：RLHF 先训奖励模型再用 PPO 在线优化，DPO 直接拿偏好对更新模型" style="width:100%;height:auto"><rect x="10" y="85" width="120" height="60" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="70" y="112" text-anchor="middle" font-size="14" fill="#141413">偏好对</text><text x="70" y="132" text-anchor="middle" font-size="12" fill="#5e5d59">chosen / rejected</text><rect x="190" y="20" width="130" height="56" rx="10" fill="#e4edf7" stroke="#3a6ea5"/><text x="255" y="45" text-anchor="middle" font-size="14" fill="#141413">奖励模型</text><text x="255" y="64" text-anchor="middle" font-size="12" fill="#5e5d59">Bradley–Terry</text><rect x="350" y="20" width="130" height="56" rx="10" fill="#e4edf7" stroke="#3a6ea5"/><text x="415" y="45" text-anchor="middle" font-size="14" fill="#141413">PPO 在线采样</text><text x="415" y="64" text-anchor="middle" font-size="12" fill="#5e5d59">奖励 − β·KL</text><rect x="510" y="20" width="130" height="56" rx="10" fill="#e4edf7" stroke="#3a6ea5"/><text x="575" y="45" text-anchor="middle" font-size="14" fill="#141413">模型</text><text x="575" y="64" text-anchor="middle" font-size="12" fill="#5e5d59"></text><rect x="350" y="155" width="130" height="56" rx="10" fill="#fbe9e1" stroke="#d97757"/><text x="415" y="180" text-anchor="middle" font-size="14" fill="#141413">DPO 损失</text><text x="415" y="199" text-anchor="middle" font-size="12" fill="#5e5d59">离线，一步训完</text><rect x="510" y="155" width="130" height="56" rx="10" fill="#141413"/><text x="575" y="188" text-anchor="middle" font-size="14" fill="#faf9f5">模型</text><path d="M130 105 C 160 90, 165 50, 188 48" fill="none" stroke="#5e5d59" stroke-width="1.6"/><path d="M320 48H348" fill="none" stroke="#5e5d59" stroke-width="1.6"/><path d="M480 48H508" fill="none" stroke="#5e5d59" stroke-width="1.6"/><path d="M130 125 C 200 150, 280 183, 348 183" fill="none" stroke="#5e5d59" stroke-width="1.6"/><path d="M480 183H508" fill="none" stroke="#5e5d59" stroke-width="1.6"/><text x="70" y="40" font-size="12" fill="#5e5d59">RLHF：绕远路</text><text x="200" y="222" font-size="12" fill="#5e5d59">DPO：走直路</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="rlhf">
+  <h2><span class="n">6</span>RLHF：先请打分员</h2>
+  
+<p>两步：先用 Bradley–Terry 模型（A 胜 B 的概率 = σ(r<sub>A</sub> − r<sub>B</sub>)）把人类比较蒸馏成奖励模型；再让语言模型在线生成、领分、更新，目标是「奖励 − β·KL(π‖π<sub>ref</sub>)」。作者把 β 叫「跑偏的罚金单价」：太小会钻奖励的空子，太大学不动。和 DPO 对比：RLHF 要单独的奖励模型、在线采样、多模型协同，适合有持续反馈回路、追求上限；DPO 离线、接近普通微调，适合已有成对数据、快速迭代。</p>
+<div class="mine"><b>Miko 解读：</b>原文说「优化算法常用 PPO，目标函数长这样」，接着写的是「奖励 − β·KL」。这其实是 RLHF 要优化的<b>目标</b>；PPO 是优化它的<b>算法</b>，它自己的损失是裁剪后的概率比乘优势（min(r·A, clip(r,1−ε,1+ε)·A)），还要一个价值模型算优势。这一层讲义没展开，方法页第 12 节有拖动 ε 的交互图。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="grpo">
+  <h2><span class="n">7</span>GRPO 算一遍：8 答 3 对</h2>
+  
+<p>题目 25 × 16，采样 8 次，3 条答对 400。组内均值 0.375，标准差约 0.484；答对的优势 (1 − 0.375) / 0.484 ≈ +1.29，答错的 ≈ −0.77。作者的要点：优势只看相对位置，同一条答对的回答，在强手如林的组里只得一点正分，在全军覆没的组里会被大力表扬。全对或全错时标准差为 0，优势全部归零，这组采样白算（零方差陷阱），所以题目难度要「踮脚够得着」。</p>
+<div class="mine"><b>Miko 解读：</b>零方差陷阱可以算出比例：答对率 p、组大小 G 时，白做的组占 p<sup>G</sup> + (1−p)<sup>G</sup>。<svg viewBox="0 0 640 190" role="img" aria-label="组大小 8 时全对或全错的组占比随答对概率变化" style="width:100%;height:auto"><line x1="40" y1="160" x2="600" y2="160" stroke="#d9d5c8"/><line x1="40" y1="30" x2="600" y2="30" stroke="#d9d5c8"/><path d="M40.0 30.0 L45.6 40.0 L51.2 49.4 L56.8 58.1 L62.4 66.2 L68.0 73.8 L73.6 80.8 L79.2 87.3 L84.8 93.3 L90.4 98.9 L96.0 104.0 L101.6 108.8 L107.2 113.2 L112.8 117.3 L118.4 121.1 L124.0 124.6 L129.6 127.8 L135.2 130.7 L140.8 133.4 L146.4 135.9 L152.0 138.2 L157.6 140.3 L163.2 142.2 L168.8 143.9 L174.4 145.5 L180.0 147.0 L185.6 148.3 L191.2 149.5 L196.8 150.6 L202.4 151.6 L208.0 152.5 L213.6 153.3 L219.2 154.0 L224.8 154.7 L230.4 155.3 L236.0 155.8 L241.6 156.3 L247.2 156.7 L252.8 157.1 L258.4 157.4 L264.0 157.7 L269.6 158.0 L275.2 158.2 L280.8 158.4 L286.4 158.6 L292.0 158.7 L297.6 158.8 L303.2 158.9 L308.8 158.9 L314.4 159.0 L320.0 159.0 L325.6 159.0 L331.2 158.9 L336.8 158.9 L342.4 158.8 L348.0 158.7 L353.6 158.6 L359.2 158.4 L364.8 158.2 L370.4 158.0 L376.0 157.7 L381.6 157.4 L387.2 157.1 L392.8 156.7 L398.4 156.3 L404.0 155.8 L409.6 155.3 L415.2 154.7 L420.8 154.0 L426.4 153.3 L432.0 152.5 L437.6 151.6 L443.2 150.6 L448.8 149.5 L454.4 148.3 L460.0 147.0 L465.6 145.5 L471.2 143.9 L476.8 142.2 L482.4 140.3 L488.0 138.2 L493.6 135.9 L499.2 133.4 L504.8 130.7 L510.4 127.8 L516.0 124.6 L521.6 121.1 L527.2 117.3 L532.8 113.2 L538.4 108.8 L544.0 104.0 L549.6 98.9 L555.2 93.3 L560.8 87.3 L566.4 80.8 L572.0 73.8 L577.6 66.2 L583.2 58.1 L588.8 49.4 L594.4 40.0 L600.0 30.0" fill="none" stroke="#d97757" stroke-width="2.5"/><text x="6" y="34" font-size="12" fill="#5e5d59">100%</text><text x="14" y="164" font-size="12" fill="#5e5d59">0%</text><text x="40" y="182" font-size="12" fill="#5e5d59">答对概率 0</text><text x="600" y="182" text-anchor="end" font-size="12" fill="#5e5d59">1</text><text x="320" y="120" text-anchor="middle" font-size="13" fill="#141413">G=8：白做的组 = p⁸ + (1−p)⁸</text></svg>另一个小修正：原文说 DeepSeekMath「把这套方法带火」，更准确的说法是 GRPO 在 DeepSeekMath（2024）里提出，2025 年因为 DeepSeek-R1 才广为流行。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="rlvr">
+  <h2><span class="n">8</span>RLVR：验证器即天花板</h2>
+  
+<p>有些任务对错不需要品味，只需要核对：数学有标准答案、代码有单元测试、格式可以用正则。奖励由程序给出，就是可验证奖励的 RL（RLVR）。作者举了回文函数的例子：跑几组用例，全过得 1 分，报错或不过得 0 分。奖励也能加细（答对满分、格式合规给一点、推理完整再给一点），信号更密，但每多一条规则，就多一个被钻空子的角度。</p>
+<p class="quote">原文：判分规则写得多严谨，模型就学得多扎实。用例太弱，模型会背下测试、硬编码返回值，分数漂亮，能力原地踏步。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="fail">
+  <h2><span class="n">9</span>五种翻车</h2>
+  
+<div class="scroll"><table class="stack"><thead><tr><th>翻车</th><th>症状</th><th>对策</th></tr></thead><tbody>
+<tr><td>奖励作弊</td><td>分数飞涨，回答离谱</td><td>加固验证器、对抗测试、抽查高分样本</td></tr>
+<tr><td>灾难性遗忘</td><td>专项强了，通用退化</td><td>混通用数据、降学习率、LoRA、广评测</td></tr>
+<tr><td>过度迎合奖励模型</td><td>奖励高，真人觉得空洞</td><td>KL 约束、独立人工评测、迭代奖励模型</td></tr>
+<tr><td>数据本身有毒</td><td>认真学了坏习惯</td><td>清洗、去重、多样性，宁缺毋滥</td></tr>
+<tr><td>GRPO 零信号</td><td>曲线不动，优势全零</td><td>按难度分层、动态题池、奖励更有梯度</td></tr></tbody></table></div>
+<p>作者的选型原则：先诊断再下药，能用数据解决的不要上 RL。听不懂指令用 SFT，要注入业务话术用 SFT + LoRA，回答都对但差一口气用 DPO，要持续吸收人类反馈用 RLHF，数学代码正确率上不去用 RLVR + GRPO，显存预算都紧用 QLoRA，怀疑钻空子先修验证器与评测。生产上，数据、训练、评测、发布、监控构成一条反馈环：模型上线之日，就是下一轮后训练数据的收集之时。</p>
+
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mine">
+  <h2>和第 9 讲方法页对照</h2>
+  
+<ul><li><b>它讲得好、我们学了：</b>一张接力式的流水线图；每一步的真实数据格式和几行代码；按症状排的翻车表；自测题。这四样已经加进Miko 的第 9 讲方法讲透页（私有）。</li>
+<li><b>我们本来更全的：</b>不动权重的提示优化（OPRO、MIPROv2、GEPA），在策略蒸馏，让 agent 改 harness；PPO 的裁剪和价值模型；GEPA 对 GRPO、在策略蒸馏对 RL 的一手数字；18 个可以动手的交互图（X 上这篇的交互图只能以静态截图出现）。</li>
+<li><b>要小心的：</b>「奖励 − β·KL」是 RLHF 的目标不是 PPO 的损失；DPO 不保证 chosen 概率上升；GRPO 由 DeepSeekMath 提出、因 R1 流行。</li></ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>原文：<a href="https://x.com/Zen_with_AI/status/2139173982998073471">山景城小路（@Zen_with_AI）</a>。图解为 Miko 自绘。</p>
+</footer>
+</div>
+</body>
+</html>
