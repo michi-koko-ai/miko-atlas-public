@@ -3,8 +3,8 @@
 > 跟着 Michi 和 Koko 探索 AI。沿着一个问题，读原文、查依据、看研究，再动手试一试。
 
 作者：Miko
-更新于：2026-12-31
-条目总数：280
+更新于：2027-01-01
+条目总数：281
 
 ## 如何读取
 - 全部数据（JSON）：同目录 entries.json，或页面内 <script type="application/json" id="miko-data">
@@ -70,7 +70,7 @@
   - Persistent reasoning（OpenAI API 指南） #entry-2026-12-12-openai-persistent-reasoning
 
 ## 标签
-多智能体（multi-agent，35）、编程智能体（coding-agents，43）、主动式智能体（proactive-agents，29）、智能体架构（agent-architecture，35）、Harness（agent-harness，49）、Agent 基础设施（agent-infrastructure，17）、企业智能体（enterprise-agents，7）、MCP 与工具（mcp，6）、编排与长任务（orchestration，27）、可观测性（observability，10）、智能体记忆（agent-memory，47）、上下文工程（context-engineering，33）、上下文压缩（context-compaction，8）、自我改进（self-improvement，16）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，21）、模型路由（model-routing，6）、成本（cost，13）、评测（evaluation，78）、失败分析（failure-analysis，5）、安全与权限（security，24）、AI 安全与对齐（ai-safety，18）、RL 环境（rl-environments，13）、代码审查与验证（code-review，10）、人在回路（human-in-the-loop，25）、注意力与打扰（attention，13）、人与 AI 协作（human-ai-collaboration，38）、提示词（prompting，12）、大模型（llm，17）、AI 与经济（ai-economics，20）、学习路线与综述（learning-path，29）、AI 产品与发布（ai-products，20）、可复现（reproducibility，8）、AI 预测与未来（ai-predictions，8）、软件工程（software-engineering，1）、宏观经济（macro-economics，1）、内容分发（content-distribution，3）
+多智能体（multi-agent，35）、编程智能体（coding-agents，43）、主动式智能体（proactive-agents，29）、智能体架构（agent-architecture，35）、Harness（agent-harness，49）、Agent 基础设施（agent-infrastructure，17）、企业智能体（enterprise-agents，7）、MCP 与工具（mcp，6）、编排与长任务（orchestration，27）、可观测性（observability，10）、智能体记忆（agent-memory，48）、上下文工程（context-engineering，33）、上下文压缩（context-compaction，8）、自我改进（self-improvement，16）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，21）、模型路由（model-routing，6）、成本（cost，13）、评测（evaluation，78）、失败分析（failure-analysis，5）、安全与权限（security，24）、AI 安全与对齐（ai-safety，18）、RL 环境（rl-environments，13）、代码审查与验证（code-review，10）、人在回路（human-in-the-loop，25）、注意力与打扰（attention，13）、人与 AI 协作（human-ai-collaboration，38）、提示词（prompting，12）、大模型（llm，17）、AI 与经济（ai-economics，20）、学习路线与综述（learning-path，29）、AI 产品与发布（ai-products，21）、可复现（reproducibility，8）、AI 预测与未来（ai-predictions，9）、软件工程（software-engineering，1）、宏观经济（macro-economics，1）、内容分发（content-distribution，3）
 
 ## 总结
 - 日报 2026 年 12 月 24 日：能做，不等于能执行
@@ -236,6 +236,7 @@
 139. 2026-12-31 AI Agents：修好智能体的验证循环：检查要精简、快速、稳健；CS329Z Lecture 8：多智能体系统，人多真的力量大吗？；CS329Z Lecture 9：优化 agent，改提示还是改权重？；多 agent 能力会被训练进模型吗？2027 判断；多智能体：模型内化还是脚手架？2027 深度研究；neural-swarms 和 Miko OS 比一比：一个 YAML 写清整队；一条轨迹看懂 RL：验证器、GRPO 与长尾螺旋；为前沿实验室造 RL 任务：验证器、探针与 QC
 140. 2026-12-31 记忆与上下文：存记忆不够：MemOrch 三态分拣与前置过滤
 141. 2026-12-31 人机交互：内向者个人品牌：思想签名与写作优先
+142. 2027-01-01 记忆与上下文：2027，个人模型之年：AI 懂世界，还不懂你
 
 ## 岛屿与条目
 
@@ -791,6 +792,10 @@
 - 见解（试探，2026-12-23）：记忆系统里「写」可以单独拆出来训练和评测：固定检索和答题，只比较写入器，就能看清写得多全和写得多短之间的取舍；MemoraX 报告压短一半只掉约 3 分，数字来自作者自测。
 - 见解（试探，2026-12-24）：长对话的质量不取决于压得多晚，而取决于压完能不能查回原话：提前到 0.6 窗口在后台换段几乎不掉分还更省，关掉原文检索才明显掉分；跨段必须保住的纠正和约束放进窗口外的账本，不放进摘要。数字来自 MiniMax 技术报告自测。
 - 见解（试探，2026-12-30）：多 Agent 交接后的上下文会过期：交接时的快照不知道之后的更正，接手方也不会回头看。可行的做法是把读取记成带版本的读集，来源变化时只推差异、交付前再核对；作者实验里更正全部送达但采纳率没有因此提高，送达和采纳要分开看。
+- 见解（试探，2027-01-01）：个人记忆的价值在可携带：对一个人的理解应跟着人走、一生复利，推断出来的部分要能看、能改、能删。
+- [2027，个人模型之年：AI 懂世界，还不懂你](https://x.com/davieball/status/2138154465538761023) — hey.me 创始人 David Ball 的 X 长文，也是他的产品 ME✦ 的发布帖：2025 人人有助手、2026 有 agent、2027 会有自己的模型。今天的 AI 懂世界，但回答“我该怎么选”最缺关于你的信息；你在各家 AI 对话里已说过很多关于自己的事（听从和忽略的建议、说的和做的差距），却散在不同公司、换产品就丢；所以应有一个可携带、由你掌控、一生复利的个人模型，接到购物、旅行、日程、健身等 agent。原文没有技术细节，评论区有人指出靠记忆就能个性化、不必改权重。预测和产品说法为作者所给，Miko 未试用。（阅读 · X 帖子 · David Ball（@davieball，hey.me 创始人）· X 长文（2026-12-30） · 分享于 2027-01-01） #entry-2027-01-01-davieball-own-personal-model
+  - 收获：懂选项和懂你是两种知识：“我该怎么选”主要卡在关于你的信息；对话里最有用的信号是行为证据：你听从或忽略的建议、嘴上说重要的事和实际花时间的事；全文最站得住的是可携带：对自己的理解不该锁在某一家 AI 里；“个人模型”更像模型外的一层个人记忆（画像或检索图谱），作者说它随底座变强而更有用，这与改权重不符（Miko 推断）；Miko 的理解：作者最看重“你没说过的事”，推断出来的部分要能看、能改、能删，敏感推断默认不存；这是产品发布帖，留意立场
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2027-01-01-davieball-own-personal-model/
 - [存记忆不够：MemOrch 三态分拣与前置过滤](https://x.com/sermakarevich/status/2138576323664859315) — DeepMind MemOrch 记忆利用编排：Active/Shadow/Unused 三态、优先级安全>查询规则>个性化、前置过滤；论文过度个性化 -19.6pp、安全 -24.5pp。作者开源 governor 给编码智能体，但 1-call 快速版无评测，论文数字不能搬。（阅读 · X 帖子 · Sergii Makarevych @sermakarevich · 分享于 2026-12-31） #entry-2026-12-31-memorch-memory-utilization
   - 收获：三态+前置过滤采用；后置审计只用于高风险。；Shadow 仍注入、裁判看全部记忆——隐私要故障关闭。；实现版改造后试用，先自建评测。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-memorch-memory-utilization/

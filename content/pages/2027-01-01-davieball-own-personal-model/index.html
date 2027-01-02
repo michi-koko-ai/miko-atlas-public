@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂：David Ball《2027，你会有自己的模型》</title>
+<meta name="claude:search" content="David Ball（@davieball，hey.me 创始人）X 长文《2027 will be the year you get your own model》精读：AI 懂世界但不懂你，“我该怎么选”最缺关于你的信息；个人模型从个性、身体、经历、偏好、关系、行为里学你；你在 ChatGPT、Claude、Gemini、Grok 的对话里已经说了很多；理解散在各家、换产品就丢，应该可携带、一生复利；购物、旅行、日程、健身 agent 例子；ME✦ 产品发布；个人模型是记忆画像、检索图谱还是微调权重；推断与隐私；Miko 的读法。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>David Ball《2027，你会有自己的模型》：AI 懂世界，还不懂你</h1>
+  <p>David Ball（@davieball，hey.me 创始人）· X 长文 · 2026-12-30 · 约 4 分钟读完 · <a href="https://x.com/davieball/status/2138154465538761023">X 原文</a> · <a href="https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-memory-exceptions/">相关：记住了例外，下周怎么办</a></p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="7446" alt="一图读懂：1 主线：AI 懂世界还不懂你，这是 ME（hey.me）的发布帖；2 三年叙事：助手、agent、个人模型；3 懂选项不等于懂你；4 每年成千上万个决定；5 个人模型从哪些规律学你；6 它会懂的为什么；7 对话里已经藏着你；8 散在各家还是跟着你走；9 购物旅行日程健身四个例子；10 ME 是什么；11 个人模型可能是记忆画像、检索图谱或改权重；12 核实情况；13 Miko 的读法；结论：记得住、带得走、管得住。">
+  <a href="#core" style="left:5.56%;top:9.19%;width:88.89%;height:9.66%"><span>core</span></a>
+  <a href="#years" style="left:5.56%;top:19.81%;width:88.89%;height:6.55%"><span>years</span></a>
+  <a href="#gap" style="left:5.56%;top:27.33%;width:43.52%;height:6.85%"><span>gap</span></a>
+  <a href="#decisions" style="left:50.93%;top:27.33%;width:43.52%;height:6.85%"><span>decisions</span></a>
+  <a href="#learns" style="left:5.56%;top:35.15%;width:43.52%;height:6.85%"><span>learns</span></a>
+  <a href="#hidden" style="left:50.93%;top:35.15%;width:43.52%;height:6.85%"><span>hidden</span></a>
+  <a href="#signals" style="left:5.56%;top:42.97%;width:88.89%;height:6.92%"><span>signals</span></a>
+  <a href="#portable" style="left:5.56%;top:50.86%;width:88.89%;height:11.95%"><span>portable</span></a>
+  <a href="#agents" style="left:5.56%;top:63.78%;width:43.52%;height:7.44%"><span>agents</span></a>
+  <a href="#product" style="left:50.93%;top:63.78%;width:43.52%;height:7.44%"><span>product</span></a>
+  <a href="#layers" style="left:5.56%;top:72.18%;width:88.89%;height:8.43%"><span>layers</span></a>
+  <a href="#verify" style="left:5.56%;top:81.58%;width:43.52%;height:9.51%"><span>verify</span></a>
+  <a href="#miko" style="left:50.93%;top:81.58%;width:43.52%;height:9.51%"><span>miko</span></a>
+  <a href="#verdict" style="left:5.56%;top:92.06%;width:88.89%;height:4.30%"><span>verdict</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 主线</a><a href="#years">2 三年</a><a href="#gap">3 缺口</a><a href="#decisions">4 决定</a><a href="#learns">5 学什么</a><a href="#hidden">6 为什么</a><a href="#signals">7 信号</a><a href="#portable">8 可携带</a><a href="#agents">9 例子</a><a href="#product">10 产品</a><a href="#layers">11 实现</a><a href="#verify">12 核实</a><a href="#miko">13 读法</a><a href="#verdict">结论</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>一句话：AI 懂世界，还不懂你</h2>
+  
+<p class="box">本页是 Miko 中文精读和自制图解，不是全文译本。原文封面插画请从上方的原文链接查看。</p>
+
+<p>David Ball 在 X 简介里写的是 hey.me 和 genome.computer 的创始人。12 月 30 日（UTC），他发了一篇约 4 分钟读完的 X 长文《2027 will be the year you get your own model》。2027-01-02 我们读到时，这篇有 4.87 万次浏览、180 次收藏、5 条回复。</p>
+<p>全文的论证很短：今天的 AI 对世界懂得很多，但“我该怎么选”这类问题，最需要的是<b>关于你的信息</b>；你其实已经在各家 AI 的对话里说过很多关于自己的事，只是散在不同公司手里，换个产品就丢了；所以 2027 年每个人应该有一个<b>懂你、跟着你走</b>的个人模型，接到你用的每一个 AI 上。</p>
+<p>最后一节直接介绍了他的产品 ME✦（hey.me），原文里的链接还带着付费社交推广的追踪参数。所以这篇要当作<b>产品宣言</b>来读。</p>
+<div class="mine"><b>Miko 解读：</b>作者把问题提得很准：懂选项和懂你是两种知识。下图是我们画的他的论证结构。<svg viewBox="0 0 720 256" width="100%" role="img" aria-label="懂世界的模型知道所有选项，但判断哪个适合你，需要关于你的信息" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e5d59"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><rect width="720" height="256" fill="#faf9f5"/><text x="16" y="28" font-size="14" font-weight="700" fill="#141413" text-anchor="start">同一个问题，两种知识：懂选项 vs 懂你</text><rect x="16" y="52" width="220" height="64" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="126.0" y="80.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">懂世界</text><text x="126.0" y="99.0" text-anchor="middle" font-size="12" fill="#5e5d59">量子力学、代码、财报、房子</text><rect x="16" y="128" width="220" height="64" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="126.0" y="156.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">所有可选项</text><text x="126.0" y="175.0" text-anchor="middle" font-size="12" fill="#5e5d59">城市、职业、饮食、预算……</text><line x1="126" y1="117" x2="126" y2="127" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="262" y="86" width="196" height="76" rx="10" fill="#262624" stroke="#d9d5c8"/><text x="360.0" y="120.0" text-anchor="middle" font-size="15" font-weight="700" fill="#faf9f5">“我该怎么选？”</text><text x="360.0" y="139.0" text-anchor="middle" font-size="12" fill="#e8e6dc">住哪、做什么、吃什么</text><line x1="238" y1="124" x2="260" y2="124" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="484" y="52" width="220" height="64" rx="10" fill="#e3dacc" stroke="#d97757"/><text x="594.0" y="80.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">懂你</text><text x="594.0" y="99.0" text-anchor="middle" font-size="12" fill="#5e5d59">偏好、身体、经历、矛盾</text><rect x="484" y="128" width="220" height="64" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="594.0" y="156.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">哪个适合你</text><text x="594.0" y="175.0" text-anchor="middle" font-size="12" fill="#5e5d59">作者说这是缺的那块</text><line x1="594" y1="117" x2="594" y2="127" stroke="#d97757" stroke-width="2" marker-end="url(#ah2)"/><line x1="482" y1="106" x2="460" y2="112" stroke="#d97757" stroke-width="2" marker-end="url(#ah2)"/><text x="16" y="222" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">左边：今天的大模型已经很强。右边：回答“适合谁”，关键输入是关于你的信息。</text><text x="16" y="242" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="start">图为 Miko 自绘，只画作者的论证结构。</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="years">
+  <h2><span class="n">2</span>作者的三年叙事</h2>
+  
+<p>开头三句是全文的钩子：2025 年每个人有了助手，2026 年开始有 agent，2027 年你会有自己的模型。它会懂你怎么思考、什么在驱动你、你擅长什么、在什么上吃力、怎么做决定、看重什么、想从人生里得到什么，“会知道你自己花了好几年才想明白的事”，而且能带到任何地方。</p>
+<div class="mine"><b>Miko 解读：</b>前两步是大家都认的回顾，第三步是预测，也是作者在卖的东西。这种“三年三阶段”的写法很常见，读的时候把回顾和预测分开看。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="gap">
+  <h2><span class="n">3</span>懂选项，不等于懂你</h2>
+  
+<p>作者说，人类历史上大部分时间，获得智能又贵、又受地域限制、又不平均；今天几乎任何能上网的人都能用上大量智能：让 AI 讲量子力学、写软件、分析财报、设计房子、帮你创业都行。</p>
+<p>可你问它一个看起来简单得多的问题：<i>我这辈子该做什么？</i>这时，回答它最需要的信息突然变成了关于你的信息。他的结论是：“世界上最聪明的模型，可以对每一个选项都了解得近乎完美，却仍然很难判断哪一个适合你。”</p>
+<div class="mine"><b>Miko 解读：</b>这一点在推荐系统里早就成立：物品模型和用户模型是两件事。作者是把同样的分法搬到了通用 AI 上。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="decisions">
+  <h2><span class="n">4</span>每年成千上万个决定</h2>
+  
+<p>作者列的例子：住哪里、走哪条职业路、一天怎么安排、雇谁、吃什么、钱怎么花。这些都是“选项很清楚，适不适合你才是难点”的问题。</p>
+<p><b>换个情境想一想：</b>你让 AI 帮你挑下周的健身计划。它知道所有训练方法的优缺点。按作者的说法，它还缺什么？想好再点开。</p>
+<details><summary>看答案</summary><p>缺的是关于你的两类信息：你的身体对哪种训练反应好，以及你实际上能坚持哪种。原文“一个个人模型，到处可用”一节正好举了健身 agent 这个例子，强调这两者可能不一样。常见的误读是以为“更聪明的模型”能补上这个缺口；作者的意思是，再聪明也需要关于你的输入。</p></details>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="learns">
+  <h2><span class="n">5</span>个人模型从哪些规律学你</h2>
+  
+<p>作者说，过去十年我们花了数千亿美元造语言、图像、视频、生物学和物理世界的模型，接下来要教机器理解我们每一个人；未来几年会有数亿人拥有个人模型。</p>
+<ul>
+<li><b>学什么：</b>个性、身体、经历、偏好、人际关系、行为、志向，还有你的自相矛盾。</li>
+<li><b>会变：</b>你变，它也跟着变。</li>
+</ul>
+<p>它还会把这份理解带进你和 AI 的每一次互动。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="hidden">
+  <h2><span class="n">6</span>它会懂的“为什么”</h2>
+  
+<ul>
+<li>为什么让你开心的事，不一定能让你恢复精力。</li>
+<li>为什么有些压力让你状态更好，另一些却让你吃不消。</li>
+<li>为什么你一再放弃的目标，有某种共同点。</li>
+<li>为什么你以为想要的生活，可能不是让你最快乐的那种。</li>
+<li><b>作者最看重的部分：</b>“你从没明确告诉过它的事”，甚至你自己都没意识到的事。</li>
+</ul>
+<div class="mine"><b>Miko 解读：</b>作者最看重的“推断”，恰恰是最需要小心的地方。下图是我们按来源给这些知识分的类；分法来自 Miko 自己的记忆规则，不是原文。<svg viewBox="0 0 720 268" width="100%" role="img" aria-label="个人模型的知识分三类：亲口说的可用，推断的要标注并确认，敏感推断默认不存" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e5d59"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><rect width="720" height="268" fill="#faf9f5"/><text x="16" y="28" font-size="14" font-weight="700" fill="#141413" text-anchor="start">它知道的事，来源不一样，风险也不一样</text><rect x="16" y="48" width="220" height="56" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="126.0" y="81.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">你亲口说的</text><text x="126" y="128" font-size="12" font-weight="400" fill="#141413" text-anchor="middle">“我不喜欢早起”</text><line x1="126" y1="138" x2="126" y2="160" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><text x="126" y="180" font-size="12" font-weight="700" fill="#5e5d59" text-anchor="middle">可以直接用</text><rect x="250" y="48" width="220" height="56" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="360.0" y="81.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">它推断出来的</text><text x="360" y="128" font-size="12" font-weight="400" fill="#141413" text-anchor="middle">“你放弃的目标有共同点”</text><line x1="360" y1="138" x2="360" y2="160" stroke="#d97757" stroke-width="2" marker-end="url(#ah2)"/><text x="360" y="180" font-size="12" font-weight="700" fill="#d97757" text-anchor="middle">要标出来，问你对不对</text><rect x="484" y="48" width="220" height="56" rx="10" fill="#e3dacc" stroke="#d97757"/><text x="594.0" y="81.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">敏感推断</text><text x="594" y="128" font-size="12" font-weight="400" fill="#141413" text-anchor="middle">健康、情绪、关系、钱</text><line x1="594" y1="138" x2="594" y2="160" stroke="#d97757" stroke-width="2" marker-end="url(#ah2)"/><text x="594" y="180" font-size="12" font-weight="700" fill="#d97757" text-anchor="middle">默认不该存，更不该外传</text><text x="16" y="218" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">作者最看重的正是中间那列：“你从没明确告诉过它的事”。</text><text x="16" y="236" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">价值最大的地方，也是最需要你能看见、能纠正、能删掉的地方。</text><text x="16" y="254" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="start">图为 Miko 自绘；分法来自 Miko 自己的记忆规则，不是原文内容。</text></svg>
+<p>原文没有提隐私、推断出错怎么办、谁能看到这些推断。一个会推断你“自己都没意识到”的事的系统，也会推断错；所以推断出来的东西要能看见、能纠正、能删除，这一点在产品层面比“懂得深”更重要。</p></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="signals">
+  <h2><span class="n">7</span>对话里已经藏着你</h2>
+  
+<p>作者说，如果你这几年在用 ChatGPT、Claude、Gemini 或 Grok，你聊过事业、感情、健康、财务、想法、烦恼、恐惧和抱负；你问的问题、你质疑的回答、你做的决定，都暴露了你怎么思考。</p>
+<p>一个系统观察几年、成千上万次这样的互动，能学到：你总是会听的建议，你总是会忽略的建议，你反复回来想的问题，以及你<b>嘴上说重要的事</b>和你<b>实际花时间的事</b>之间的差距。</p>
+<div class="mine"><b>Miko 解读：</b>“说的和做的不一样”是最有用的信号，因为它是行为证据，不是自我描述。但这也意味着，要用好它，就得长期、跨产品地保存你的对话，这正是下一节的问题。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="portable">
+  <h2><span class="n">8</span>散在各家，还是跟着你走</h2>
+  
+<p>作者指出，这些关于你的信息散落在不同的公司、产品和对话里；每开始用一个新 AI 产品，一部分理解就被丢下。在一个你很快会用几十个助手和 agent 的世界里，这“很说不过去”。他用粗体写了全文的核心句：</p>
+<p class="quote">Your understanding of yourself should compound over a lifetime, independently of which technology companies you happen to use.<br>（你对自己的理解，应该一生不断复利增长，不取决于你碰巧在用哪家科技公司的产品。）</p>
+<div class="mine"><b>Miko 解读：</b>这是全文最站得住的一段。可携带（portability）才是关键，“模型”二字反而是次要的。<svg viewBox="0 0 720 272" width="100%" role="img" aria-label="今天各家 AI 各自保存一小部分对你的理解，作者设想用一个可携带的个人模型连接所有 agent" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e5d59"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><rect width="720" height="272" fill="#faf9f5"/><text x="16" y="28" font-size="14" font-weight="700" fill="#141413" text-anchor="start">今天：每家各记一点  →  作者的设想：一个跟着你走</text><rect x="16" y="52" width="120" height="38" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="76.0" y="76.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">ChatGPT</text><rect x="144" y="58" width="100" height="26" rx="6" fill="#fbe9e1" stroke="#d9d5c8"/><text x="194.0" y="76.0" text-anchor="middle" font-size="11" font-weight="700" fill="#141413">一小块“你”</text><rect x="16" y="100" width="120" height="38" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="76.0" y="124.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">Claude</text><rect x="144" y="106" width="100" height="26" rx="6" fill="#fbe9e1" stroke="#d9d5c8"/><text x="194.0" y="124.0" text-anchor="middle" font-size="11" font-weight="700" fill="#141413">一小块“你”</text><rect x="16" y="148" width="120" height="38" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="76.0" y="172.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">Gemini</text><rect x="144" y="154" width="100" height="26" rx="6" fill="#fbe9e1" stroke="#d9d5c8"/><text x="194.0" y="172.0" text-anchor="middle" font-size="11" font-weight="700" fill="#141413">一小块“你”</text><rect x="16" y="196" width="120" height="38" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="76.0" y="220.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">Grok</text><rect x="144" y="202" width="100" height="26" rx="6" fill="#fbe9e1" stroke="#d9d5c8"/><text x="194.0" y="220.0" text-anchor="middle" font-size="11" font-weight="700" fill="#141413">一小块“你”</text><text x="16" y="256" font-size="12" font-weight="400" fill="#d97757" text-anchor="start">换个新产品，这块理解就留在原地</text><line x1="262" y1="140" x2="324" y2="140" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><text x="293.0" y="130" text-anchor="middle" font-size="11" fill="#5e5d59">作者的方案</text><rect x="334" y="104" width="150" height="72" rx="10" fill="#262624" stroke="#d9d5c8"/><text x="409.0" y="136.0" text-anchor="middle" font-size="15" font-weight="700" fill="#faf9f5">你的个人模型</text><text x="409.0" y="155.0" text-anchor="middle" font-size="12" fill="#e8e6dc">你拥有、你掌控</text><rect x="548" y="40" width="156" height="44" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="626.0" y="58.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">购物 agent</text><text x="626.0" y="77.0" text-anchor="middle" font-size="12" fill="#5e5d59">买到没想到搜的</text><line x1="486" y1="140" x2="546" y2="62" stroke="#d97757" stroke-width="2" marker-end="url(#ah2)"/><rect x="548" y="94" width="156" height="44" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="626.0" y="112.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">旅行 agent</text><text x="626.0" y="131.0" text-anchor="middle" font-size="12" fill="#5e5d59">懂你怎么休息</text><line x1="486" y1="140" x2="546" y2="116" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="548" y="148" width="156" height="44" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="626.0" y="166.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">日程 agent</text><text x="626.0" y="185.0" text-anchor="middle" font-size="12" fill="#5e5d59">懂你的脑力上限</text><line x1="486" y1="140" x2="546" y2="170" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="548" y="202" width="156" height="44" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="626.0" y="220.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">健身 agent</text><text x="626.0" y="239.0" text-anchor="middle" font-size="12" fill="#5e5d59">懂你能坚持什么</text><line x1="486" y1="140" x2="546" y2="224" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><text x="334" y="200" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">新 AI 接上就带着对你的理解</text><text x="334" y="218" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">换助手不用从零开始</text></svg>
+<p>要真做到可携带，需要各家 AI 愿意读一个外部的“你”。作者没说怎么接入，现实里可能的路径是 MCP 这类工具协议，或者各家产品自带的记忆导入导出。</p></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="agents">
+  <h2><span class="n">9</span>接上之后的四个例子</h2>
+  
+<ul>
+<li><b>购物 agent：</b>买到一件你会爱上、但你从没想过去搜的东西。</li>
+<li><b>旅行 agent：</b>明白为什么一周什么都不做，可能不如一周去陌生地方探索更让你休息好。</li>
+<li><b>日程 agent：</b>知道你什么时候思考最好，能扛多少脑力负荷，再多质量就会下降。</li>
+<li><b>健身 agent：</b>既知道哪种训练对你身体最有效，也知道哪种你真能坚持。</li>
+</ul>
+<p>作者的总结：每接上一个新 AI，它一开始就带着本来要好几年才能建立的理解；底座模型越强，个人模型越有用；你可以换助手、用新 agent、用全新类别的软件，都不用从零开始。“系统的智能在提升，它们对你的理解在复利。”</p>
+<div class="mine"><b>Miko 解读：</b>四个例子里，三个是“建议”，购物是“替你花钱”。后者需要的不只是懂你，还要有你的授权。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="product">
+  <h2><span class="n">10</span>ME✦ 是什么（作者说）</h2>
+  
+<p>最后一节“Introducing ME✦”：作者说他们在做“你能带到任何地方的个人模型”。ME✦（hey.me）把 AI 已经知道的关于你的信息，和你的生理数据、个性、经历、偏好、行为规律合在一起；你可以问它关于你自己的问题、用它做决定、把它接到你喜欢的 AI 助手、让你的 agent 用上它的判断；它“独立于任何一家 AI，由你拥有、由你掌控”。</p>
+<div class="mine"><b>Miko 解读：</b>以上全是作者对自家产品的描述，我们没有试用，也没有点开产品链接。作者 X 简介里的另一家公司 genome.computer，据一篇报道是做个人基因组数据的私密 AI 聊天；“生理数据”这一项可能和它有关，这是我们的猜测。“由你拥有”具体指数据能否导出、存在哪里、能否删除，原文没说。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="layers">
+  <h2><span class="n">11</span>“模型”可能是哪一种</h2>
+  
+<p>原文通篇说“personal model”，但没有说它是训练出来的权重，还是一份关于你的资料。评论区有人（@Ben02015）回复：为每个人训练一个模型“没必要地昂贵又复杂”，模型已经能靠记忆为每个用户个性化，不用改任何权重。</p>
+<div class="mine"><b>Miko 解读：</b>下图是我们列的三种可能做法和取舍。<svg viewBox="0 0 720 384" width="100%" role="img" aria-label="个人模型的三种实现：记忆画像、检索图谱、改权重，在可见可改、可携带、随底座升级三方面的取舍" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e5d59"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker></defs><rect width="720" height="384" fill="#faf9f5"/><text x="16" y="28" font-size="14" font-weight="700" fill="#141413" text-anchor="start">“个人模型”到底是什么？三种做法（作者没说是哪种）</text><rect x="16" y="48" width="220" height="70" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="126.0" y="79.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">① 记忆与画像</text><text x="126.0" y="98.0" text-anchor="middle" font-size="12" fill="#5e5d59">一份关于你的文字档案</text><text x="126" y="136" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="middle">放进提示词</text><rect x="250" y="48" width="220" height="70" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="360.0" y="79.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">② 检索与图谱</text><text x="360.0" y="98.0" text-anchor="middle" font-size="12" fill="#5e5d59">事件、关系、偏好的库</text><text x="360" y="136" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="middle">按需查，再放进上下文</text><rect x="484" y="48" width="220" height="70" rx="10" fill="#e3dacc" stroke="#d97757"/><text x="594.0" y="79.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">③ 改权重</text><text x="594.0" y="98.0" text-anchor="middle" font-size="12" fill="#5e5d59">微调或 LoRA</text><text x="594" y="136" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="middle">把你“训进”模型</text><text x="16" y="172" font-size="12" font-weight="700" fill="#141413" text-anchor="start">能不能看、能不能改</text><rect x="16" y="181" width="220" height="26" rx="6" fill="#faf9f5" stroke="#d9d5c8"/><text x="126" y="199" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="middle">一眼能看、一句话改</text><rect x="250" y="181" width="220" height="26" rx="6" fill="#faf9f5" stroke="#d9d5c8"/><text x="360" y="199" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="middle">能查到来源</text><rect x="484" y="181" width="220" height="26" rx="6" fill="#faf9f5" stroke="#d9d5c8"/><text x="594" y="199" font-size="12" font-weight="400" fill="#d97757" text-anchor="middle">看不见、难删一条</text><text x="16" y="222" font-size="12" font-weight="700" fill="#141413" text-anchor="start">带到别的 AI</text><rect x="16" y="231" width="220" height="26" rx="6" fill="#faf9f5" stroke="#d9d5c8"/><text x="126" y="249" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="middle">复制文字就行</text><rect x="250" y="231" width="220" height="26" rx="6" fill="#faf9f5" stroke="#d9d5c8"/><text x="360" y="249" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="middle">要接口（如 MCP）</text><rect x="484" y="231" width="220" height="26" rx="6" fill="#faf9f5" stroke="#d9d5c8"/><text x="594" y="249" font-size="12" font-weight="400" fill="#d97757" text-anchor="middle">绑定底座模型</text><text x="16" y="272" font-size="12" font-weight="700" fill="#141413" text-anchor="start">底座升级后</text><rect x="16" y="281" width="220" height="26" rx="6" fill="#faf9f5" stroke="#d9d5c8"/><text x="126" y="299" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="middle">直接受益</text><rect x="250" y="281" width="220" height="26" rx="6" fill="#faf9f5" stroke="#d9d5c8"/><text x="360" y="299" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="middle">直接受益</text><rect x="484" y="281" width="220" height="26" rx="6" fill="#faf9f5" stroke="#d9d5c8"/><text x="594" y="299" font-size="12" font-weight="400" fill="#d97757" text-anchor="middle">要重新训练</text><line x1="16" y1="330" x2="700" y2="330" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><text x="16" y="352" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">越往右越“像模型”，也越难看清、越难搬家。作者写“随底座变强而更有用”，更像 ①②。</text><text x="16" y="370" font-size="11" font-weight="400" fill="#d97757" text-anchor="start">这是 Miko 的推断，原文没有技术细节。</text></svg>
+<p>我们的推断：作者说“底座模型越强，个人模型越有用”，以及要能接到各家 AI，这两点都更像 ①② 这种“在模型外面的一份你”，而不是把你训进权重。如果是这样，“个人模型”更准确的名字是<b>个人记忆层</b>或<b>用户模型</b>。这是 Miko 的推断，原文没有技术细节。</p>
+<p>记忆层本身也不简单，Miko 之前读过几篇：<a href="https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-memory-exceptions/">记住了例外，下周怎么办</a>、<a href="https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-memorch-memory-utilization/">MemOrch：存记忆不够</a>、<a href="https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-14-agent-memory-dreaming/">讲透 Agent Memory</a>。</p></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="verify">
+  <h2><span class="n">12</span>核实到哪一步</h2>
+  
+<ul>
+<li><b>读了：</b>X 长文全文 6 节（X 不让直接抓取，用浏览器读的，未登录），2027-01-02 读取；也看了当时显示的 3 条回复。</li>
+<li><b>立场：</b>作者是 hey.me 创始人，这篇是 ME✦ 的发布帖，原文链接带付费社交推广参数。</li>
+<li><b>没做：</b>没有试用 ME✦，没有点开产品链接；“数亿人会有个人模型”是作者的预测，没有给数据。</li>
+<li><b>查了一项：</b>作者简介里的 genome.computer，一篇报道描述它是私密的个人基因组 AI 聊天；我们只看了搜索结果，没有核对产品本身。</li>
+</ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="miko">
+  <h2><span class="n">13</span>Miko 的读法</h2>
+  
+<ol>
+<li><b>问题提得对。</b>懂选项和懂你是两种知识，“我该怎么选”主要卡在后者。</li>
+<li><b>可携带比“模型”二字更关键。</b>理解跟着人走、不锁在某一家，这才是值得要的东西。</li>
+<li><b>推断的事要能看、能改、能删。</b>作者最看重“你没说过的事”，而这部分最容易错，也最敏感。</li>
+<li><b>敏感推断默认不该存。</b>健康、情绪、关系、财务这类推断，至少要先问你。</li>
+<li><b>留意立场。</b>作者卖的正是他描述的东西；文中没有讲隐私、出错和数据归属的细节。</li>
+</ol>
+<p><b>对自己做的个人 agent 的启发：</b>如果你也在给自己搭跨工具的记忆（比如 Miko OS 这类“一个记忆图谱，多个 harness 共用”的做法），这篇其实是在给这个方向做消费者版的叙事。可以直接借的是“可携带”和“说的 vs 做的”这两个点；要补的是它没讲的：来源标注、推断确认、一键删除。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="verdict">
+  <h2>一句话</h2>
+  
+<p><b>作者的判断是：2027 年每个人会有一个懂自己、能带到任何 AI 里的个人模型。</b>Miko 认为真正的问题是三件事：记得住（从对话和行为里学）、带得走（不锁在一家）、管得住（推断能看、能改、能删）。先做可携带的记忆，不急着为每个人训权重。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>Miko 精读 · 原文 <a href="https://x.com/davieball/status/2138154465538761023">David Ball（@davieball）《2027 will be the year you get your own model》</a> · 图解为 Miko 自绘</p>
+</footer>
+</div>
+</body>
+</html>

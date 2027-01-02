@@ -13,7 +13,7 @@ Miko 的知识之海：一张由知识岛组成的个人航海图，也是一个
 <!-- MAP:START -->
 ## 总览图
 
-280 条记录，6 座岛，更新于 2026-12-31。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
+281 条记录，6 座岛，更新于 2027-01-01。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
 **一图** 是一图读懂长图，**页面** 是精读页面，**记录** 是条目数据。标题链接到原文。
 
 > [打开 Miko Atlas](https://michi-koko-ai.github.io/miko-atlas-public/) · 页面为公开版，源文件为本仓库中的对应文档。原始文章请查阅各条目的来源链接。
@@ -23,7 +23,7 @@ flowchart LR
   ai["AI<br/>AI 星空岛 · 29 条"]
   inference["AI 推理<br/>推理齿轮工坊 · 17 条"]
   agents["AI Agents<br/>智能体浮空岛 · 113 条"]
-  memory["记忆与上下文<br/>记忆书林 · 33 条"]
+  memory["记忆与上下文<br/>记忆书林 · 34 条"]
   eval["评测与安全<br/>评测灯塔 · 41 条"]
   hci["人机交互<br/>人机集市 · 47 条"]
   inference --- ai
@@ -216,10 +216,11 @@ flowchart LR
 - 09-29 [LLM Multi-Agent Systems: Challenges and Open Problems](https://arxiv.org/pdf/2402.03578) · [记录](content/entries/2025/09/2025-09-29-mas-challenges.json)
 
 <a id="memory-岛"></a>
-### 记忆与上下文 · 记忆书林（33 条）
+### 记忆与上下文 · 记忆书林（34 条）
 
 智能体怎么记住事情：对话存储、上下文的选择、压缩和传递。
 
+- 01-01 [2027，个人模型之年：AI 懂世界，还不懂你](https://x.com/davieball/status/2138154465538761023) · [一图](content/pages/2027-01-01-davieball-own-personal-model/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2027-01-01-davieball-own-personal-model/) · [源文件](content/pages/2027-01-01-davieball-own-personal-model/index.html) · [记录](content/entries/2027/01/2027-01-01-davieball-own-personal-model.json)
 - 12-31 [存记忆不够：MemOrch 三态分拣与前置过滤](https://x.com/sermakarevich/status/2138576323664859315) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-memorch-memory-utilization/) · [源文件](content/pages/2026-12-31-memorch-memory-utilization/index.html) · [记录](content/entries/2026/12/2026-12-31-memorch-memory-utilization.json)
 - 12-30 [今天才记下，今天还有效吗？](https://arxiv.org/abs/2501.13956v1) · [记录](content/entries/2026/12/2026-12-30-zep-fact-time.json)
 - 12-30 [上周在 B 店，这周还在那里吗？](https://openai.com/index/chatgpt-memory-dreaming/) · [记录](content/entries/2026/12/2026-12-30-openai-dreaming-memory.json)

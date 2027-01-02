@@ -90,5 +90,15 @@
     "evidence": [
       "2026-12-27-proactive-context-engineering"
     ]
+  },
+  {
+    "date": "2027-01-01",
+    "text": "个人记忆的价值在可携带：对一个人的理解应跟着人走、一生复利，推断出来的部分要能看、能改、能删。",
+    "confidence": "试探",
+    "status": "新提出",
+    "evidence": [
+      "2027-01-01-davieball-own-personal-model",
+      "2026-12-26-memory-exceptions"
+    ]
   }
 ]
