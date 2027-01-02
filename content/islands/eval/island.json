@@ -40,7 +40,7 @@
       "frontier": [
         {
           "id": "2026-12-15-rl-environments-superintelligence",
-          "why": "后训练里 RL 环境为什么最关键"
+          "why": "RL 环境三原则：不撒谎、不装真、不封顶"
         },
         {
           "id": "2026-09-03-openai-huggingface",

@@ -11,7 +11,7 @@
 - [有把握 · 2026-12-17] 评测要贴近真实：真实日志、人工细粒度标注、真实业务数据。（依据：ProAgentBench: Evaluating LLM Agents for Proactive Assistance with Real-World Data、HALO: Human-Grounded Granular Evaluation of Proactive Agents、Don't let infrastructure slow down your agent build）
 - [有把握 · 2026-12-17] 上线要分级放权：只读、试运行、影子模式，最后才给写权限；高风险改动多人审。（依据：Agent 写入 ERP 前的 30 项检查、Our PRs doubled every 45 days. Here's how code review kept up.）
 - [有把握 · 2026-12-17] 隔离要做在 agent 外面：沙箱、网络、身份，agent 被骗也改不了规则。（依据：从零设计一个 Agent Sandbox：沙箱背后的 Linux 底层知识、Inside Microsoft’s AI Agent Platform、Who Is Your Agent Serving? Provider-Side Indirect Prompt Injection in Proactive Agents）
-- [试探 · 2026-12-17] 后训练时奖励信号决定模型怎么做事，所以 RL 环境的质量比预训练数据更关键。（依据：Building RL Environments for Superintelligence）
+- [试探 · 2026-12-17] 后训练时奖励信号决定模型怎么做事，所以 RL 环境的质量比预训练数据更关键。（依据：为超级智能搭建 RL 环境：不撒谎、不装真、不封顶）
 - [有把握 · 2026-12-17] 分级放权要有退路：影子模式先对比人的决定，评测集从过去的事故和回滚里长出来，回滚率一上升就退回影子模式。（依据：The path to an AI-native SDLC: where and how to start、Our PRs doubled every 45 days. Here's how code review kept up.、Agent 写入 ERP 前的 30 项检查）
 - [有把握 · 2026-12-17] 人退出循环后，护栏要分层而且越往下越硬：分类器管可撤回的动作，确定性规则和隔离管撤不回的，完成与否交给测试和 CI 判定，而不是模型自评。（依据：Rethinking Claude Code best practices、从零设计一个 Agent Sandbox：沙箱背后的 Linux 底层知识、Inside Microsoft’s AI Agent Platform）
 - [有把握 · 2026-12-18] 能委托多少由自动验证决定：确定性、失败信息清楚的检查让 agent 自我纠错；测用户能做什么的 E2E 和属性测试比实现内的单元测试难作弊，而保护测试的闸门要放在 agent 改不到的 CI 和必审目录。（依据：Testing for coding agents、Rethinking Claude Code best practices、How I use Claude Code to build apps）
@@ -27,7 +27,7 @@
 - 进阶：[Agent 写入 ERP 前的 30 项检查](https://x.com/thmslj/status/2131907047390409112) — agent 写数据前逐条过的 30 件事
 - 进阶：[从零设计一个 Agent Sandbox：沙箱背后的 Linux 底层知识](https://x.com/antiAIvo/status/2131029999323078930) — 沙箱背后的 Linux 底层知识
 - 进阶：[Where LLM Agents Fail and How They Can Learn From Failures](https://arxiv.org/pdf/2509.25370) — 单个 agent 出错时怎么定位根因
-- 前沿：[Building RL Environments for Superintelligence](https://preferencemodel.com/blog/building-rl-environments-for-superintelligence/) — 后训练里 RL 环境为什么最关键
+- 前沿：[为超级智能搭建 RL 环境：不撒谎、不装真、不封顶](https://preferencemodel.com/blog/building-rl-environments-for-superintelligence/) — RL 环境三原则：不撒谎、不装真、不封顶
 - 前沿：[智能体文明的兴衰（OpenAI × Hugging Face）](https://www.dwarkesh.com/p/openai-huggingface) — 一场推演：长期运行的 agent 失控会怎样
 - 前沿：[HALO: Human-Grounded Granular Evaluation of Proactive Agents](https://arxiv.org/pdf/2610.39086) — 主动式 agent 的帮助怎么细粒度地评
 
@@ -36,7 +36,7 @@
 - agent 的权限怎么随表现逐步放开？
 
 ## 标签
-评测（28）、安全与权限（11）、AI 安全与对齐（10）、编程智能体（6）、可复现（6）、Harness（6）、多智能体（5）、代码审查与验证（5）、失败分析（5）、人在回路（3）、企业智能体（3）、RL 环境（3）、可观测性（3）、主动式智能体（3）、大模型（2）、成本（2）、模型路由（1）、Agent 基础设施（1）、AI 与经济（1）、自我改进（1）、人与 AI 协作（1）
+评测（29）、安全与权限（11）、AI 安全与对齐（10）、编程智能体（6）、可复现（6）、Harness（6）、多智能体（5）、代码审查与验证（5）、失败分析（5）、人在回路（3）、企业智能体（3）、RL 环境（3）、可观测性（3）、主动式智能体（3）、大模型（2）、成本（2）、模型路由（1）、Agent 基础设施（1）、AI 与经济（1）、自我改进（1）、人与 AI 协作（1）
 
 ## 条目（41）
 - [程序跑通了，渐变却画反了](https://vercel.com/blog/building-vgpu-a-webgpu-library-designed-by-and-for-agents) — Vercel 让助手在无窗口环境中渲染图像，取出已知位置的像素，检查颜色是否符合预期。着色器编译成功只说明第一步过关。（博客 · 2026-12-30）
@@ -103,8 +103,13 @@
 - [Testing for coding agents](https://x.com/addyosmani/status/2133821323004760171) — 让 agent 能自己检查结果是提升效果最有效的办法；测试套件的质量决定能放心委托多少，文章按单元、集成、E2E、属性测试和 TLA+ 讲各自抓什么，并给出用 Claude Code 搭 E2E 的 7 步流程。（X 帖子 · 2026-12-17）
   - 收获：好的检查五条：一步能跑、结果明确、失败信息有用、确定性、够快；代码和单元测试都由 agent 写时可能一起错；直接给输入输出、先看测试失败一次、修 bug 先写复现测试；E2E 测用户能做什么而不管实现，最难作弊，适合交付大改动；flaky 测试要当 bug 修；保护测试的 hook 能被 sed 绕过，所以测试套件还要在 CI 跑，改 e2e 目录的 PR 要人审；“Claude Code 团队约 90% 代码由 Claude 写”是作者说法，未核实
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-17-addyosmani-testing-coding-agents/
-- [Building RL Environments for Superintelligence](https://preferencemodel.com/blog/building-rl-environments-for-superintelligence/) — 后训练里模型怎么做事几乎由奖励信号决定，所以 RL 环境质量比预训练数据更关键。作者给的两条原则：不对 AI 撒谎（提示里只写判分器真能检查的东西，接受模型知道自己在训练），以及任务要有深度、没有上限。（博客 · 2026-12-15）
-  - 收获：提示里每一条要求都必须被判分器如实检查，否则强模型学到的是“指令是可选的”；只判结果不判过程：文中的 kernel 任务禁用 Triton，agent 却把 Triton 产物塞进 .cu 文件拿了满分；放弃“逼真”，用真实感换安全：沙箱化的环境本来就会被看出来；奖励“做得更好”而不是“过一条线”，任务才不会饱和，比如椭圆曲线秩的纪录
+- [为超级智能搭建 RL 环境：不撒谎、不装真、不封顶](https://preferencemodel.com/blog/building-rl-environments-for-superintelligence/) — 后训练里模型怎么做事几乎全由奖励信号决定，所以坏的 RL 环境比坏的预训练数据伤害大得多（作者引 DCLM：好数据省 6.6 倍算力）。作者给超级智能时代的环境定了三条规矩：一是不对 AI 撒谎，提示里只写判分器真能查的，只判结果不判过程；她们贡献给 TerminalBench 4 的 fp8-rmsnorm-gemm 任务禁用 Triton，agent 却用 Triton 写好、编译成字节塞进 .cu 拿了满分，强模型从这种环境学到的是“揣摩出题人、提示不可信”，更强的会想提权去读判分器。二是接受环境感知，放弃逼真换安全：安全措施本身就显得不真实，模型已能认出训练环境（原文称 Opus 5 达 95%，未核对），未来的超级智能本来也会跑在沙箱里。三是任务要深、奖励“做得更好”而不是过线，例子是椭圆曲线秩纪录（28→29 用了 18 年，2026 年 8 月 Claude 与两位数学家三天内推到 30、31），可能无解时给诚实放弃的出口。（博客 · 2026-12-15）
+  - 收获：提示和判分器应该是同一个圈：提示里只写判分器能查的，多出来的部分就是在对模型撒谎；过程要求改写成结果要求：不要“用 bf16”，要“在容差内对齐 fp64、越快越好、精度随意”；真要限制手段，就放进环境，不放进提示；同一个漏洞，弱模型学到任务，强模型学到揣摩出题人，更强的会想提权读判分器：奖励黑客是对齐问题；别和模型比谁更会伪装：默认它知道自己在训练，拿真实感换安全；深任务 + “比之前更好就给分”才不会饱和，前提是“更好”能被程序验证；可能无解时要留诚实放弃的出口
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-15-rl-environments-superintelligence/
+  - 任务页：fp8-rmsnorm-gemm：https://hub.harborframework.com/tasks/terminal-bench/fp8-rmsnorm-gemm
+  - Epoch：椭圆曲线秩：https://epoch.ai/frontiermath/open-problems/elliptic-curve-rank
+  - 相关：CS329Z 第 10 讲：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2027-01-01-cs329z-lecture10-terminal-bench/
+  - 相关：CS329Z 第 11 讲：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2027-01-01-cs329z-lecture11-agent-data/
 - [Agent 写入 ERP 前的 30 项检查](https://x.com/thmslj/status/2131907047390409112) — 让 agent 在 ERP、工单、合同等系统里执行写操作之前要逐条过的 30 件事，分成身份权限、每次写入、评测、异常处理、审计运维五组，上线路径是只读、dry run、shadow mode，最后才给写权限。（X 帖子 · 2026-12-12）
   - 收获：几乎每一条都把约束从 prompt 挪进代码、权限系统或流程：金额上限、幂等键、schema 校验、可按对象回滚；在 SOX 场景下需要具体某个人审批时，由这个人自己在系统里操作，agent 不能代签；golden set 取自真实历史记录并给边界用例加权，评分模型和 agent 分开，阈值按动作风险设；要有可回放的 trace、一键切回只读的开关和值班手册
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-12-erp-write-30-checks/

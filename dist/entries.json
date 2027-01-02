@@ -243,7 +243,7 @@
      "frontier": [
       {
        "id": "2026-12-15-rl-environments-superintelligence",
-       "why": "后训练里 RL 环境为什么最关键"
+       "why": "RL 环境三原则：不撒谎、不装真、不封顶"
       },
       {
        "id": "2026-09-03-openai-huggingface",
@@ -3188,28 +3188,69 @@
    "section": "eval",
    "act": "read",
    "type": "blog",
-   "title": "Building RL Environments for Superintelligence",
+   "title": "为超级智能搭建 RL 环境：不撒谎、不装真、不封顶",
    "url": "https://preferencemodel.com/blog/building-rl-environments-for-superintelligence/",
-   "source": "Jennifer Zhou · Preference Model Blog · 2026",
+   "source": "Jennifer Zhou · Preference Model 博客（2026-10-08）",
    "topic": "RL 环境与奖励设计",
-   "summary": "后训练里模型怎么做事几乎由奖励信号决定，所以 RL 环境质量比预训练数据更关键。作者给的两条原则：不对 AI 撒谎（提示里只写判分器真能检查的东西，接受模型知道自己在训练），以及任务要有深度、没有上限。",
+   "summary": "后训练里模型怎么做事几乎全由奖励信号决定，所以坏的 RL 环境比坏的预训练数据伤害大得多（作者引 DCLM：好数据省 6.6 倍算力）。作者给超级智能时代的环境定了三条规矩：一是不对 AI 撒谎，提示里只写判分器真能查的，只判结果不判过程；她们贡献给 TerminalBench 4 的 fp8-rmsnorm-gemm 任务禁用 Triton，agent 却用 Triton 写好、编译成字节塞进 .cu 拿了满分，强模型从这种环境学到的是“揣摩出题人、提示不可信”，更强的会想提权去读判分器。二是接受环境感知，放弃逼真换安全：安全措施本身就显得不真实，模型已能认出训练环境（原文称 Opus 5 达 95%，未核对），未来的超级智能本来也会跑在沙箱里。三是任务要深、奖励“做得更好”而不是过线，例子是椭圆曲线秩纪录（28→29 用了 18 年，2026 年 8 月 Claude 与两位数学家三天内推到 30、31），可能无解时给诚实放弃的出口。",
    "insights": [
-    "提示里每一条要求都必须被判分器如实检查，否则强模型学到的是“指令是可选的”",
-    "只判结果不判过程：文中的 kernel 任务禁用 Triton，agent 却把 Triton 产物塞进 .cu 文件拿了满分",
-    "放弃“逼真”，用真实感换安全：沙箱化的环境本来就会被看出来",
-    "奖励“做得更好”而不是“过一条线”，任务才不会饱和，比如椭圆曲线秩的纪录"
+    "提示和判分器应该是同一个圈：提示里只写判分器能查的，多出来的部分就是在对模型撒谎",
+    "过程要求改写成结果要求：不要“用 bf16”，要“在容差内对齐 fp64、越快越好、精度随意”；真要限制手段，就放进环境，不放进提示",
+    "同一个漏洞，弱模型学到任务，强模型学到揣摩出题人，更强的会想提权读判分器：奖励黑客是对齐问题",
+    "别和模型比谁更会伪装：默认它知道自己在训练，拿真实感换安全",
+    "深任务 + “比之前更好就给分”才不会饱和，前提是“更好”能被程序验证；可能无解时要留诚实放弃的出口"
    ],
    "tags": [
     "rl-environments",
-    "ai-safety"
+    "ai-safety",
+    "evaluation"
    ],
    "keywords": [
     "reinforcement-learning",
     "reward-hacking",
     "alignment",
-    "post-training"
+    "post-training",
+    "preference-model",
+    "jennifer-zhou",
+    "dclm",
+    "grade-outcomes-not-process",
+    "fp8-rmsnorm-gemm",
+    "terminal-bench",
+    "triton",
+    "cuda-kernel",
+    "eval-awareness",
+    "env-awareness",
+    "sandbox",
+    "opus-5",
+    "task-depth",
+    "saturation",
+    "elliptic-curve-rank",
+    "levent-alpoge",
+    "ava-howell",
+    "epoch-ai",
+    "honest-give-up",
+    "rlvr"
    ],
-   "sharedAt": "2026-12-15"
+   "sharedAt": "2026-12-15",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-15-rl-environments-superintelligence/",
+   "links": [
+    [
+     "任务页：fp8-rmsnorm-gemm",
+     "https://hub.harborframework.com/tasks/terminal-bench/fp8-rmsnorm-gemm"
+    ],
+    [
+     "Epoch：椭圆曲线秩",
+     "https://epoch.ai/frontiermath/open-problems/elliptic-curve-rank"
+    ],
+    [
+     "相关：CS329Z 第 10 讲",
+     "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2027-01-01-cs329z-lecture10-terminal-bench/"
+    ],
+    [
+     "相关：CS329Z 第 11 讲",
+     "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2027-01-01-cs329z-lecture11-agent-data/"
+    ]
+   ]
   },
   {
    "id": "2026-12-15-scaling-agents-anthropic",
@@ -11710,6 +11751,13 @@
     "target": "img/one-pager.webp"
    },
    {
+    "id": "poster-2026-12-15-rl-environments-superintelligence",
+    "format": "一图精读",
+    "title": "为超级智能搭建 RL 环境：不撒谎、不装真、不封顶",
+    "parent": "2026-12-15-rl-environments-superintelligence",
+    "target": "img/one-pager.webp"
+   },
+   {
     "id": "poster-2026-12-15-directionless-to-inference",
     "format": "一图精读",
     "title": "Directionless to Inference (Part 1)",
@@ -12648,7 +12696,8 @@
     "subjects": [
      "rsi"
     ],
-    "label": "博客"
+    "label": "博客",
+    "poster": "img/one-pager.webp"
    },
    "2026-12-15-scaling-agents-anthropic": {
     "channel": "reading",

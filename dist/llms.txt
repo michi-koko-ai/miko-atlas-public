@@ -70,7 +70,7 @@
   - Persistent reasoning（OpenAI API 指南） #entry-2026-12-12-openai-persistent-reasoning
 
 ## 标签
-多智能体（multi-agent，36）、编程智能体（coding-agents，44）、主动式智能体（proactive-agents，29）、智能体架构（agent-architecture，36）、Harness（agent-harness，49）、Agent 基础设施（agent-infrastructure，18）、企业智能体（enterprise-agents，8）、MCP 与工具（mcp，6）、编排与长任务（orchestration，27）、可观测性（observability，10）、智能体记忆（agent-memory，49）、上下文工程（context-engineering，34）、上下文压缩（context-compaction，8）、自我改进（self-improvement，16）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，21）、模型路由（model-routing，6）、成本（cost，13）、评测（evaluation，80）、失败分析（failure-analysis，5）、安全与权限（security，25）、AI 安全与对齐（ai-safety，21）、RL 环境（rl-environments，16）、代码审查与验证（code-review，10）、人在回路（human-in-the-loop，25）、注意力与打扰（attention，13）、人与 AI 协作（human-ai-collaboration，38）、提示词（prompting，12）、大模型（llm，18）、AI 与经济（ai-economics，20）、学习路线与综述（learning-path，30）、AI 产品与发布（ai-products，21）、可复现（reproducibility，9）、AI 预测与未来（ai-predictions，9）、软件工程（software-engineering，1）、宏观经济（macro-economics，1）、内容分发（content-distribution，3）
+多智能体（multi-agent，36）、编程智能体（coding-agents，44）、主动式智能体（proactive-agents，29）、智能体架构（agent-architecture，36）、Harness（agent-harness，49）、Agent 基础设施（agent-infrastructure，18）、企业智能体（enterprise-agents，8）、MCP 与工具（mcp，6）、编排与长任务（orchestration，27）、可观测性（observability，10）、智能体记忆（agent-memory，49）、上下文工程（context-engineering，34）、上下文压缩（context-compaction，8）、自我改进（self-improvement，16）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，21）、模型路由（model-routing，6）、成本（cost，13）、评测（evaluation，81）、失败分析（failure-analysis，5）、安全与权限（security，25）、AI 安全与对齐（ai-safety，21）、RL 环境（rl-environments，16）、代码审查与验证（code-review，10）、人在回路（human-in-the-loop，25）、注意力与打扰（attention，13）、人与 AI 协作（human-ai-collaboration，38）、提示词（prompting，12）、大模型（llm，18）、AI 与经济（ai-economics，20）、学习路线与综述（learning-path，30）、AI 产品与发布（ai-products，21）、可复现（reproducibility，9）、AI 预测与未来（ai-predictions，9）、软件工程（software-engineering，1）、宏观经济（macro-economics，1）、内容分发（content-distribution，3）
 
 ## 总结
 - 日报 2026 年 12 月 24 日：能做，不等于能执行
@@ -177,7 +177,7 @@
 80. 2026-12-14 AI Agents：The future is proactive；Why Your Multi-Agent System Loses to a Single Agent?；多智能体 vs 单 Agent：评论、业界观点与研究趋势；别急着换模型，先查 Agent 的三层分工
 81. 2026-12-15 AI Agents：How I use Claude Code to build apps；从提示词到团队治理，Anthropic 怎样搭建 Agent？；Collaboration beats routing；Evidence from scaling agents at Anthropic
 82. 2026-12-15 AI 推理：Introducing a model router for Claude Enterprise；Directionless to Inference (Part 1)
-83. 2026-12-15 评测与安全：Building RL Environments for Superintelligence
+83. 2026-12-15 评测与安全：为超级智能搭建 RL 环境：不撒谎、不装真、不封顶
 84. 2026-12-16 AI Agents：Don't let infrastructure slow down your agent build；Swarm Harnesses；Inside Microsoft’s AI Agent Platform；实时桌面助手怎样避免点到旧画面？
 85. 2026-12-16 记忆与上下文：Agent 记忆 5 篇好文清单；ok,这是我关于上下文压缩所知道的一切
 86. 2026-12-16 人机交互：Tech Credit：把活留给下一代模型；从第一性原理出发，先拆掉哪条假设？
@@ -995,8 +995,13 @@
 - [Testing for coding agents](https://x.com/addyosmani/status/2133821323004760171) — 让 agent 能自己检查结果是提升效果最有效的办法；测试套件的质量决定能放心委托多少，文章按单元、集成、E2E、属性测试和 TLA+ 讲各自抓什么，并给出用 Claude Code 搭 E2E 的 7 步流程。（阅读 · X 帖子 · @addyosmani on X · 分享于 2026-12-17） #entry-2026-12-17-addyosmani-testing-coding-agents
   - 收获：好的检查五条：一步能跑、结果明确、失败信息有用、确定性、够快；代码和单元测试都由 agent 写时可能一起错；直接给输入输出、先看测试失败一次、修 bug 先写复现测试；E2E 测用户能做什么而不管实现，最难作弊，适合交付大改动；flaky 测试要当 bug 修；保护测试的 hook 能被 sed 绕过，所以测试套件还要在 CI 跑，改 e2e 目录的 PR 要人审；“Claude Code 团队约 90% 代码由 Claude 写”是作者说法，未核实
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-17-addyosmani-testing-coding-agents/
-- [Building RL Environments for Superintelligence](https://preferencemodel.com/blog/building-rl-environments-for-superintelligence/) — 后训练里模型怎么做事几乎由奖励信号决定，所以 RL 环境质量比预训练数据更关键。作者给的两条原则：不对 AI 撒谎（提示里只写判分器真能检查的东西，接受模型知道自己在训练），以及任务要有深度、没有上限。（阅读 · 博客 · Jennifer Zhou · Preference Model Blog · 2026 · 分享于 2026-12-15） #entry-2026-12-15-rl-environments-superintelligence
-  - 收获：提示里每一条要求都必须被判分器如实检查，否则强模型学到的是“指令是可选的”；只判结果不判过程：文中的 kernel 任务禁用 Triton，agent 却把 Triton 产物塞进 .cu 文件拿了满分；放弃“逼真”，用真实感换安全：沙箱化的环境本来就会被看出来；奖励“做得更好”而不是“过一条线”，任务才不会饱和，比如椭圆曲线秩的纪录
+- [为超级智能搭建 RL 环境：不撒谎、不装真、不封顶](https://preferencemodel.com/blog/building-rl-environments-for-superintelligence/) — 后训练里模型怎么做事几乎全由奖励信号决定，所以坏的 RL 环境比坏的预训练数据伤害大得多（作者引 DCLM：好数据省 6.6 倍算力）。作者给超级智能时代的环境定了三条规矩：一是不对 AI 撒谎，提示里只写判分器真能查的，只判结果不判过程；她们贡献给 TerminalBench 4 的 fp8-rmsnorm-gemm 任务禁用 Triton，agent 却用 Triton 写好、编译成字节塞进 .cu 拿了满分，强模型从这种环境学到的是“揣摩出题人、提示不可信”，更强的会想提权去读判分器。二是接受环境感知，放弃逼真换安全：安全措施本身就显得不真实，模型已能认出训练环境（原文称 Opus 5 达 95%，未核对），未来的超级智能本来也会跑在沙箱里。三是任务要深、奖励“做得更好”而不是过线，例子是椭圆曲线秩纪录（28→29 用了 18 年，2026 年 8 月 Claude 与两位数学家三天内推到 30、31），可能无解时给诚实放弃的出口。（阅读 · 博客 · Jennifer Zhou · Preference Model 博客（2026-10-08） · 分享于 2026-12-15） #entry-2026-12-15-rl-environments-superintelligence
+  - 收获：提示和判分器应该是同一个圈：提示里只写判分器能查的，多出来的部分就是在对模型撒谎；过程要求改写成结果要求：不要“用 bf16”，要“在容差内对齐 fp64、越快越好、精度随意”；真要限制手段，就放进环境，不放进提示；同一个漏洞，弱模型学到任务，强模型学到揣摩出题人，更强的会想提权读判分器：奖励黑客是对齐问题；别和模型比谁更会伪装：默认它知道自己在训练，拿真实感换安全；深任务 + “比之前更好就给分”才不会饱和，前提是“更好”能被程序验证；可能无解时要留诚实放弃的出口
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-15-rl-environments-superintelligence/
+  - 任务页：fp8-rmsnorm-gemm：https://hub.harborframework.com/tasks/terminal-bench/fp8-rmsnorm-gemm
+  - Epoch：椭圆曲线秩：https://epoch.ai/frontiermath/open-problems/elliptic-curve-rank
+  - 相关：CS329Z 第 10 讲：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2027-01-01-cs329z-lecture10-terminal-bench/
+  - 相关：CS329Z 第 11 讲：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2027-01-01-cs329z-lecture11-agent-data/
 - [Agent 写入 ERP 前的 30 项检查](https://x.com/thmslj/status/2131907047390409112) — 让 agent 在 ERP、工单、合同等系统里执行写操作之前要逐条过的 30 件事，分成身份权限、每次写入、评测、异常处理、审计运维五组，上线路径是只读、dry run、shadow mode，最后才给写权限。（阅读 · X 帖子 · Thomas LJ (@thmslj) · X · 分享于 2026-12-12） #entry-2026-12-12-erp-write-30-checks
   - 收获：几乎每一条都把约束从 prompt 挪进代码、权限系统或流程：金额上限、幂等键、schema 校验、可按对象回滚；在 SOX 场景下需要具体某个人审批时，由这个人自己在系统里操作，agent 不能代签；golden set 取自真实历史记录并给边界用例加权，评分模型和 agent 分开，阈值按动作风险设；要有可回放的 trace、一键切回只读的开关和值班手册
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-12-erp-write-30-checks/
