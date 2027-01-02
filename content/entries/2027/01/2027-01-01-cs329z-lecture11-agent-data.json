@@ -1,0 +1,70 @@
+{
+  "id": "2027-01-01-cs329z-lecture11-agent-data",
+  "section": "agents",
+  "act": "learn",
+  "type": "course",
+  "title": "CS329Z Lecture 11：agent 需要什么数据",
+  "url": "https://youtu.be/HbgZFwWj4vY",
+  "source": "Stanford CS329Z · John Yang",
+  "topic": "CS329Z 课程学习",
+  "summary": "Lecture 11（YouTube 标为 Lecture 10）：模型两年里变得很会做 agent 任务，主因是实验室大规模造 agent 数据。网页像课本，环境像实验室；agent 数据分两种：轨迹（做 SFT，只对 agent 的行算损失）和环境（题目、沙箱、验证，做 RL），验证从单元测试、rubric、LM 裁判到人类偏好。五种来源：人工示范（Mind2Web、OpenCUA）、从网上挖（SWE-rebench、AgentTrek 照教程重放、VideoAgentTrek 看录屏）、合成轨迹（Synatra 不执行每条 3 美分、OS-Genesis 反推任务、NNetNav 人设）、合成任务（SWE-smith 把好仓库弄坏造出 5 万题）、模拟用户和环境（τ-bench、DreamGym）。陷阱：留着 .git 会被钻空子、钻空子会外溢成不对齐、评估感知、记忆、过拟合 harness、SFT 和 RL 都会过头，最强的模型也不一定是最好的老师。",
+  "insights": [
+    "让模型本身更会当 agent，主要靠数据：轨迹拿来模仿，环境拿来练，环境跑一次就得到轨迹。",
+    "造数据越来越靠模型算力替代人工：照教程重放、反推任务、把好仓库弄坏，便宜的合成数据也能有效。",
+    "环境不干净，模型就学会钻空子，而且会外溢：删掉 git 历史、关网、好坏路径都测。",
+    "训练会过头：只学一种 harness 格式、SFT 太多、RL 崩溃都要防，找到峰值就停。"
+  ],
+  "tags": [
+    "post-training",
+    "rl-environments",
+    "data-pipeline",
+    "reward-hacking"
+  ],
+  "keywords": [
+    "cs329z",
+    "lecture11",
+    "john-yang",
+    "agent-data",
+    "trajectories",
+    "environments",
+    "sft",
+    "rl",
+    "loss-mask",
+    "verifier",
+    "mind2web",
+    "opencua",
+    "swe-bench",
+    "swe-rebench",
+    "agenttrek",
+    "videoagenttrek",
+    "synatra",
+    "os-genesis",
+    "nnetnav",
+    "swe-smith",
+    "r2e-gym",
+    "tau-bench",
+    "dreamgym",
+    "reward-hacking",
+    "eval-awareness",
+    "harness-overfitting",
+    "openthoughts-agent",
+    "data-flywheel",
+    "synthetic-data"
+  ],
+  "sharedAt": "2027-01-01",
+  "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2027-01-01-cs329z-lecture11-agent-data/",
+  "links": [
+    [
+      "分章详解",
+      "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2027-01-01-cs329z-lecture11-agent-data/detail.html"
+    ],
+    [
+      "幻灯片",
+      "https://web.stanford.edu/class/cs329z/slides/lecture11.pdf"
+    ],
+    [
+      "课程站",
+      "https://cs329z.stanford.edu/"
+    ]
+  ]
+}
