@@ -9600,6 +9600,64 @@
      "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-cs329z-lecture9-optimization/"
     ]
    ]
+  },
+  {
+   "id": "2027-01-02-addyosmani-take-life-back-weekend",
+   "section": "hci",
+   "act": "read",
+   "type": "x",
+   "title": "用一个周末拿回你的生活",
+   "url": "https://x.com/addyosmani/status/2139272807393689985",
+   "source": "@addyosmani on X（Addy Osmani，2027-01-02）",
+   "topic": "有意地用时间",
+   "summary": "Addy Osmani 这篇不讲 agent，讲人自己的时间：一周里的每样东西都是你放进来的，会待到你叫它走；先定什么重要，时间才会空出来。他用逆权侵占比喻“占屋者的时间”（从“就这一次”的客人到“我不行，我有事”的房主），说忙碌是怕自己普通的人最好的藏身处；把问题从“这一小时有没有用”换成“你有没有对它说要”，浪费时间没关系，只要是你选的。空闲会流向最近的东西，AI 省下的时间也多半回到工作（引用调查的 95%，Miko 核对发现原文的“约 3/4”把两层条件比例合成了一句）。办法是一个周末、纸和笔：周六上午圈出最耗最少给的三件，周六晚上选两件（一件事、一个人），周日上午退一件、约两件，睡前先做十分钟；配三个 AI 提示词：追问答案、练习说不、拆穿计划。",
+   "insights": [
+    "判断一小时不看有没有用，看你有没有对它说“要”：选了的游戏算有意，没选的满日程不算",
+    "听自己怎么说它：“就这一次”是客人，“我不行，我有事”说明它已经成了房主",
+    "忙碌同时生产一个借口：整周都是没选的事，没做成的就都“不怪你”",
+    "空闲要先指定用途：清空日历只会被最近的东西接走；先定两件事，再退出一件",
+    "第一步要最差状态也做得到，并让一个人在另一头等；只向自己承诺的小时最先被让出去",
+    "Miko 的理解：这套和 Addy 交活给 Claude Code 的做法是同一副骨架：先被采访、只说结果、找人反驳、先问最难撤销的"
+   ],
+   "tags": [
+    "attention",
+    "human-ai-collaboration",
+    "ai-economics",
+    "prompting"
+   ],
+   "keywords": [
+    "addy-osmani",
+    "intentional-time",
+    "take-your-life-back",
+    "adverse-possession",
+    "squatters-hours",
+    "busyness",
+    "guilt",
+    "free-time",
+    "ai-productivity",
+    "chip50",
+    "weekend-reset",
+    "saying-no",
+    "ai-prompts",
+    "habits",
+    "journaling"
+   ],
+   "sharedAt": "2027-01-02",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2027-01-02-addyosmani-take-life-back-weekend/",
+   "links": [
+    [
+     "调查原页：CHIP50 AI@Work",
+     "https://techandsociety.ai/work/03-ai-productivity.html"
+    ],
+    [
+     "相关：Dan Koe 反愿景",
+     "https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-12-30-dan-koe-anti-vision"
+    ],
+    [
+     "相关：Addy 怎么把更大的活交给 Claude Code",
+     "https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-12-26-addyosmani-bigger-work"
+    ]
+   ]
   }
  ],
  "tags": [
@@ -11112,6 +11170,13 @@
     "title": "一人创业机会图谱与收益试算",
     "parent": "2026-12-27-solo-agents-2027",
     "target": "index.html"
+   },
+   {
+    "id": "poster-2027-01-02-addyosmani-take-life-back-weekend",
+    "format": "一图精读",
+    "title": "用一个周末拿回你的生活",
+    "parent": "2027-01-02-addyosmani-take-life-back-weekend",
+    "target": "img/one-pager.webp"
    },
    {
     "id": "poster-2027-01-01-zen-post-training-four-steps",
@@ -14035,6 +14100,15 @@
    "2027-01-01-zen-post-training-four-steps": {
     "channel": "reading",
     "subjects": [],
+    "label": "X 帖子",
+    "poster": "img/one-pager.webp"
+   },
+   "2027-01-02-addyosmani-take-life-back-weekend": {
+    "channel": "reading",
+    "subjects": [
+     "inference",
+     "people"
+    ],
     "label": "X 帖子",
     "poster": "img/one-pager.webp"
    }

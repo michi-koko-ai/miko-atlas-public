@@ -4,7 +4,7 @@
 
 作者：Miko
 更新于：2027-01-01
-条目总数：286
+条目总数：287
 
 ## 如何读取
 - 全部数据（JSON）：同目录 entries.json，或页面内 <script type="application/json" id="miko-data">
@@ -70,7 +70,7 @@
   - Persistent reasoning（OpenAI API 指南） #entry-2026-12-12-openai-persistent-reasoning
 
 ## 标签
-多智能体（multi-agent，36）、编程智能体（coding-agents，44）、主动式智能体（proactive-agents，29）、智能体架构（agent-architecture，36）、Harness（agent-harness，49）、Agent 基础设施（agent-infrastructure，18）、企业智能体（enterprise-agents，8）、MCP 与工具（mcp，6）、编排与长任务（orchestration，27）、可观测性（observability，10）、智能体记忆（agent-memory，49）、上下文工程（context-engineering，34）、上下文压缩（context-compaction，8）、自我改进（self-improvement，16）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，21）、模型路由（model-routing，6）、成本（cost，13）、评测（evaluation，81）、失败分析（failure-analysis，5）、安全与权限（security，25）、AI 安全与对齐（ai-safety，21）、RL 环境（rl-environments，16）、代码审查与验证（code-review，10）、人在回路（human-in-the-loop，25）、注意力与打扰（attention，13）、人与 AI 协作（human-ai-collaboration，38）、提示词（prompting，12）、大模型（llm，18）、AI 与经济（ai-economics，20）、学习路线与综述（learning-path，30）、AI 产品与发布（ai-products，21）、可复现（reproducibility，9）、AI 预测与未来（ai-predictions，9）、软件工程（software-engineering，1）、宏观经济（macro-economics，1）、内容分发（content-distribution，3）
+多智能体（multi-agent，36）、编程智能体（coding-agents，44）、主动式智能体（proactive-agents，29）、智能体架构（agent-architecture，36）、Harness（agent-harness，49）、Agent 基础设施（agent-infrastructure，18）、企业智能体（enterprise-agents，8）、MCP 与工具（mcp，6）、编排与长任务（orchestration，27）、可观测性（observability，10）、智能体记忆（agent-memory，49）、上下文工程（context-engineering，34）、上下文压缩（context-compaction，8）、自我改进（self-improvement，16）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，21）、模型路由（model-routing，6）、成本（cost，13）、评测（evaluation，81）、失败分析（failure-analysis，5）、安全与权限（security，25）、AI 安全与对齐（ai-safety，21）、RL 环境（rl-environments，16）、代码审查与验证（code-review，10）、人在回路（human-in-the-loop，25）、注意力与打扰（attention，14）、人与 AI 协作（human-ai-collaboration，39）、提示词（prompting，13）、大模型（llm，18）、AI 与经济（ai-economics，21）、学习路线与综述（learning-path，30）、AI 产品与发布（ai-products，21）、可复现（reproducibility，9）、AI 预测与未来（ai-predictions，9）、软件工程（software-engineering，1）、宏观经济（macro-economics，1）、内容分发（content-distribution，3）
 
 ## 总结
 - 日报 2026 年 12 月 24 日：能做，不等于能执行
@@ -239,6 +239,7 @@
 142. 2027-01-01 AI Agents：CS329Z Lecture 10：Terminal-Bench，怎样评估 AI agent；CS329Z Lecture 11：agent 需要什么数据
 143. 2027-01-01 记忆与上下文：2027，个人模型之年：AI 懂世界，还不懂你
 144. 2027-01-01 AI：2026 in LLMs：工具在循环里跑的一年；后训练四步走：SFT、RLHF、DPO、RLVR、GRPO 各管一段
+145. 2027-01-02 人机交互：用一个周末拿回你的生活
 
 ## 岛屿与条目
 
@@ -1062,6 +1063,12 @@
 - 见解（试探，2026-12-17）：提示词语气会影响结果，但效果小、不稳定，不值得当成技巧。
 - 见解（试探，2026-12-23）：人和 agent 协作时，能交出去的品味只有说得出理由的那部分：把好例子、规则和检查写下来并带上为什么，交付后再把奏效的回写，过时的定期清掉，否则 agent 只会重复上次满意时的判断。
 - 见解（试探，2026-12-25）：让 agent 做出有品味的视觉，靠的不是更好的形容词，而是把品味写成可检查的数字和关卡：一处集中的参数表、先审静帧再动画、只读审查者按固定几张图挑错。动效、页面设计和 taste 系统三篇是同一个思路，目前都是作者自述的流程，没有对照数据。
+- [用一个周末拿回你的生活](https://x.com/addyosmani/status/2139272807393689985) — Addy Osmani 这篇不讲 agent，讲人自己的时间：一周里的每样东西都是你放进来的，会待到你叫它走；先定什么重要，时间才会空出来。他用逆权侵占比喻“占屋者的时间”（从“就这一次”的客人到“我不行，我有事”的房主），说忙碌是怕自己普通的人最好的藏身处；把问题从“这一小时有没有用”换成“你有没有对它说要”，浪费时间没关系，只要是你选的。空闲会流向最近的东西，AI 省下的时间也多半回到工作（引用调查的 95%，Miko 核对发现原文的“约 3/4”把两层条件比例合成了一句）。办法是一个周末、纸和笔：周六上午圈出最耗最少给的三件，周六晚上选两件（一件事、一个人），周日上午退一件、约两件，睡前先做十分钟；配三个 AI 提示词：追问答案、练习说不、拆穿计划。（阅读 · X 帖子 · @addyosmani on X（Addy Osmani，2027-01-02） · 分享于 2027-01-02） #entry-2027-01-02-addyosmani-take-life-back-weekend
+  - 收获：判断一小时不看有没有用，看你有没有对它说“要”：选了的游戏算有意，没选的满日程不算；听自己怎么说它：“就这一次”是客人，“我不行，我有事”说明它已经成了房主；忙碌同时生产一个借口：整周都是没选的事，没做成的就都“不怪你”；空闲要先指定用途：清空日历只会被最近的东西接走；先定两件事，再退出一件；第一步要最差状态也做得到，并让一个人在另一头等；只向自己承诺的小时最先被让出去；Miko 的理解：这套和 Addy 交活给 Claude Code 的做法是同一副骨架：先被采访、只说结果、找人反驳、先问最难撤销的
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2027-01-02-addyosmani-take-life-back-weekend/
+  - 调查原页：CHIP50 AI@Work：https://techandsociety.ai/work/03-ai-productivity.html
+  - 相关：Dan Koe 反愿景：https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-12-30-dan-koe-anti-vision
+  - 相关：Addy 怎么把更大的活交给 Claude Code：https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-12-26-addyosmani-bigger-work
 - [内向者个人品牌：思想签名与写作优先](https://x.com/thedankoe/status/2138661934849540135) — 写作优先的个人品牌：思想签名、5-10 个大想法重复、主题树与 7 角度、自己 newsletter、早变现。核查：方向受 AI 内容不信任支持，但品牌=安全/收入未证，创作者 67% 年入 <1 万美元，文内含 Eden 销售漏斗。（阅读 · X 帖子 · Dan Koe @thedankoe · 分享于 2026-12-31） #entry-2026-12-31-personal-brand-introvert-dan-koe
   - 收获：思想签名→编辑宪章；大想法→每篇精读链回的耐久论点。；自己渠道可导出，平台只做发现。；拒绝 FOMO 与人造对立；数字看基数率。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-personal-brand-introvert-dan-koe/v2/

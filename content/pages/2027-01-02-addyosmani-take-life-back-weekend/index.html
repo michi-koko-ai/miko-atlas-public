@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂：用一个周末拿回你的生活（Addy Osmani）</title>
+<meta name="claude:search" content="Addy Osmani《How to take your life back in 1 weekend》精读：有意地用时间，先定什么重要时间才会空出来；时间不是被抢走的，小小不适与随口答应，两张支票（没人生气、完美借口）；逆权侵占与占屋者的时间，访客、牙刷、钥匙、房主；你在练习什么；忙碌是最好的藏身处，空闲周六两分钟的刺痛；同一个小时被偷走还是被给出，浪费时间没关系只要是你的选择，罪疚感；空闲流向最近的东西，AI 省下的时间 95% 拿去多干活（CHIP50 调查三层条件比例核对）；一个周末的流程：周六上午圈出三件、周六晚上选两件、周日上午退一件约两件、睡前十分钟；三个 AI 提示词：追问答案、练习说不、拆穿计划；与 Addy 的 Claude Code 文章和 Dan Koe 反愿景的对照。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>Addy Osmani《用一个周末拿回你的生活》</h1>
+  <p>Addy Osmani · X 长文 · 2027-01-02 · 原文约 17 分钟读完 · <a href="https://x.com/addyosmani/status/2139272807393689985">原文</a> · <a href="https://techandsociety.ai/work/03-ai-productivity.html">调查原页</a> · <a href="https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-12-30-dan-koe-anti-vision">相关：Dan Koe 反愿景</a></p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="8578" alt="一图读懂：1 时间不是被偷的是你放进来的，四步；2 数字：不适 1 分钟、逆权侵占 20 年、95% 拿空闲多干活、睡前 10 分钟；3 一个好怎么一直跑下去；4 占屋者的时间四层：访客、牙刷、钥匙、房主；5 你在练习什么；6 忙碌替你挡掉什么；7 空出一个周六的循环；8 同一晚给出还是被偷；9 别和休息开战；10 空闲流向最近的东西；11 一个周末的流程；12 周六上午的问题；13 周日上午的规矩；14 三个 AI 提示词；15 怎么知道成了；16 和 Addy 的 agent 文章对照；17 Miko 的读法；结论：先定、说要、有人等。">
+  <a href="#core" style="left:5.56%;top:7.97%;width:88.89%;height:7.55%"><span>core</span></a>
+  <a href="#nums" style="left:5.56%;top:16.36%;width:88.89%;height:4.01%"><span>nums</span></a>
+  <a href="#robbed" style="left:5.56%;top:21.21%;width:88.89%;height:6.22%"><span>robbed</span></a>
+  <a href="#squat" style="left:5.56%;top:28.27%;width:88.89%;height:8.72%"><span>squat</span></a>
+  <a href="#practice" style="left:5.56%;top:37.83%;width:43.52%;height:6.57%"><span>practice</span></a>
+  <a href="#busy" style="left:50.93%;top:37.83%;width:43.52%;height:6.57%"><span>busy</span></a>
+  <a href="#hide" style="left:5.56%;top:45.24%;width:88.89%;height:6.00%"><span>hide</span></a>
+  <a href="#given" style="left:5.56%;top:52.09%;width:43.52%;height:5.95%"><span>given</span></a>
+  <a href="#guilt" style="left:50.93%;top:52.09%;width:43.52%;height:5.95%"><span>guilt</span></a>
+  <a href="#closest" style="left:5.56%;top:58.88%;width:88.89%;height:5.68%"><span>closest</span></a>
+  <a href="#weekend" style="left:5.56%;top:65.40%;width:88.89%;height:5.68%"><span>weekend</span></a>
+  <a href="#saturday" style="left:5.56%;top:71.92%;width:43.52%;height:6.46%"><span>saturday</span></a>
+  <a href="#sunday" style="left:50.93%;top:71.92%;width:43.52%;height:6.46%"><span>sunday</span></a>
+  <a href="#prompts" style="left:5.56%;top:79.22%;width:43.52%;height:6.57%"><span>prompts</span></a>
+  <a href="#done" style="left:50.93%;top:79.22%;width:43.52%;height:6.57%"><span>done</span></a>
+  <a href="#mirror" style="left:5.56%;top:86.63%;width:43.52%;height:5.64%"><span>mirror</span></a>
+  <a href="#miko" style="left:50.93%;top:86.63%;width:43.52%;height:5.64%"><span>miko</span></a>
+  <a href="#verdict" style="left:5.56%;top:93.12%;width:88.89%;height:3.73%"><span>verdict</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 主线</a><a href="#nums">2 数字</a><a href="#robbed">3 不是被抢</a><a href="#squat">4 占屋者</a><a href="#practice">5 在练习</a><a href="#busy">6 挡掉什么</a><a href="#hide">7 藏身处</a><a href="#given">8 给出还是偷</a><a href="#guilt">9 罪疚感</a><a href="#closest">10 空闲去哪</a><a href="#weekend">11 周末流程</a><a href="#saturday">12 周六上午</a><a href="#sunday">13 周日上午</a><a href="#prompts">14 提示词</a><a href="#done">15 成了的样子</a><a href="#mirror">16 对照</a><a href="#miko">17 读法</a><a href="#verdict">结论</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>一句话：时间不是被偷的，是你放进来的</h2>
+  
+<p class="box">本页是 Miko 的中文精读和自绘图解，不是全文译本。原文的封面、三张提示词卡和文末检测图版权归作者，本页用文字转述提示词的内容；原图请到上方的原文链接查看。</p>
+<p>这是 Addy Osmani（现在在 Anthropic 做 Claude Code）2027 年 1 月 2 日发在 X 上的长文，约 17 分钟读完。和他之前那些讲 coding agent 的文章不同，这篇讲的是人自己的时间。</p>
+<p>开头是一个熟悉的画面：你很累，本该睡了，家里终于安静，手机只剩 9%，你在看一段自动播放的视频，感觉像自由。作者的判断是：</p>
+<p class="quote">“If you stay up late when you’re exhausted, it’s probably because that’s the only hour of the day that feels like yours.”<br>如果你明明筋疲力尽还熬夜，多半是因为那是一天里唯一感觉属于你的一个小时。</p>
+<p>剩下的时间被工作、孩子这些正当的事占着，可它们解释不了那门“考虑了三年”的生意、那段想去别国过的一年。作者说每周里还有“别的东西”，而且你知道是什么。</p>
+<p>全文的主张一句话：<b>先确定什么重要，时间才会为你空出来</b>；反过来等时间先空出来，“可以一直等到六十岁”。作者承诺给一个办法：一支笔、一个周末，哪个周末都行。</p>
+
+<div class="mine"><b>Miko 解读：</b>顺序是这篇的骨架：先定用途，再分配时间。后面每一节都在拆“先等时间空出来”为什么不行：时间是你自己放出去的（第 3 节），放久了就被占了（第 4 节），忙碌还在替你挡问题（第 6、7 节），清空也没用，空闲会被最近的东西接走（第 10 节）。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="nums">
+  <h2><span class="n">2</span>几个数字</h2>
+  
+<ul>
+<li><b>1 分钟：</b>作者说，让你随口答应的那份不适“大概只会持续一分钟”，答应下来的事却一直在运行（第 3 节）。这是作者的修辞，不是测量。</li>
+<li><b>20 年：</b>作者说美国逆权侵占的常见期限是二十年，有些州更短。Miko 查了原文链接的 Cornell 法律词条：典型法条是“有产权凭据 7 年、无凭据 20 年”，加州 5 年、纽约 10 年（第 4 节）。</li>
+<li><b>95%：</b>作者引用 2026 年夏天一项 23,000 多人的调查：在因 AI 多出空闲的人里，95% 说把空闲拿去干了更多活。原文写“约 3/4 说 AI 让他们效率更高、也有了更多空闲”，Miko 核对后发现这是两层条件比例合成的一句（第 10 节）。</li>
+<li><b>10 分钟：</b>周日的最后一步：睡前从选定的两件事里挑一件，先做十分钟（第 11 节）。</li>
+</ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="robbed">
+  <h2><span class="n">3</span>你的时间不是被抢走的</h2>
+  
+<p>人们常说“这周一晃就过去了”“这一年去哪了”，好像时间被抢了。作者说：你知道它去了哪，你当时在场。你答应做一件不在乎的事，是因为受不了那阵沉默；你解锁手机只想看一样东西，结果买了个域名，从此年年续费。没人逼你。</p>
+<p>这些甚至算不上人生选择，只是<b>逃离小小不适的出口</b>：一阵尴尬的沉默，或者想开始一件事却没开始的别扭。</p>
+<p class="quote">“The discomfort would’ve lasted about a minute. The yes has been running ever since.”<br>那份不适大概只会持续一分钟。那个“好”却一直运行到现在。</p>
+<p>作者接着算账：人不做没回报的事，所以你领了两张支票。</p>
+<ul>
+<li><b>第一张：没人生你的气。</b>叫它“人好”。可代价是周六早上，在你说要留给自己在乎的事的时间里，你在帮一个你没那么喜欢的人。“每一句‘好啊，没问题’，都由一个没被问过的你来买单。”</li>
+<li><b>第二张更大：完美的借口。</b>如果整周都是你没真正选的事，那你没做的一切就“不怪你”：你本来会开公司、搬去里斯本。作者说：我不是说你选择了忙，但如果有人要设计一个饭桌上没人会怀疑的借口，它会很像你排得满满的生活。</li>
+</ul>
+<div class="mine"><b>Miko 解读：</b>第二张支票是整篇最锋利的地方。忙碌不只是花掉时间，它还<b>生产</b>一样东西：一个永远不用检验的“本来我会”。这就解释了为什么光靠效率工具挤时间没用：挤出来的时间会威胁到这个借口。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="squat">
+  <h2><span class="n">4</span>占屋者的时间</h2>
+  
+<p>作者借了一条听起来像编的、其实是真的财产法：<a href="https://www.law.cornell.edu/wex/adverse_possession">逆权侵占</a>。有人未经允许、公开地住在你的地上，你足够久什么都不做，他就可能取得所有权。关键是他必须<b>公开</b>，躲着你反而不行；房主有好几年可以走过去说“那是我的”。不说，那个每天都在的人就能得到它。“一个人每天都在那儿，另一个人只有一张纸。”</p>
+<p>你也有一张纸，写着这是你的生活。作者把那些纸面上属于你、却每晚被占着的时间叫作<b>占屋者的时间</b>（squatter’s hours）。从你怎么说它，就听得出它住到了第几层：</p>
+<div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 720 320" width="100%" role="img" aria-label="一段时间从访客到房主的四个阶段" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e5d59"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f8a5b"/></marker></defs><rect width="720" height="320" fill="#faf9f5"/><text x="20" y="28" font-size="14" font-weight="700" fill="#141413" text-anchor="start">同一段时间，怎么从客人变成房主（听你怎么说它）</text><rect x="20" y="150" width="150" height="62" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="95.0" y="177.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">访客</text><text x="95.0" y="196.0" text-anchor="middle" font-size="12" fill="#5e5d59">“就这一次”</text><text x="95" y="234" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="middle">随时能请走</text><line x1="170" y1="178" x2="192" y2="148" stroke="#d97757" stroke-width="2" marker-end="url(#ah2)"/><rect x="192" y="120" width="150" height="62" rx="10" fill="#fff" stroke="#d9d5c8"/><text x="267.0" y="147.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">留了牙刷</text><text x="267.0" y="166.0" text-anchor="middle" font-size="12" fill="#5e5d59">“我最近一直在……”</text><text x="267" y="204" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="middle">开始常住</text><line x1="342" y1="148" x2="364" y2="118" stroke="#d97757" stroke-width="2" marker-end="url(#ah2)"/><rect x="364" y="90" width="150" height="62" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="439.0" y="117.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">有了钥匙</text><text x="439.0" y="136.0" text-anchor="middle" font-size="12" fill="#5e5d59">“那算是我的周日”</text><text x="439" y="174" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="middle">别的事绕着它排</text><line x1="514" y1="118" x2="536" y2="88" stroke="#d97757" stroke-width="2" marker-end="url(#ah2)"/><rect x="536" y="60" width="150" height="62" rx="10" fill="#262624" stroke="#d97757"/><text x="611.0" y="87.0" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">成了房主</text><text x="611.0" y="106.0" text-anchor="middle" font-size="12" fill="#e8e6dc">“我不行，我有事”</text><text x="611" y="144" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="middle">你反过来求它批准</text><line x1="40" y1="262" x2="690" y2="262" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><text x="365" y="282" text-anchor="middle" font-size="11" fill="#5e5d59">你一直没出声的时间越长 →</text><text x="20" y="306" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">类比来自“逆权侵占”：公开、持续、未经许可地占用够久，占用者可能取得所有权；房主说一句“可以”，就不算侵占。</text></svg></div>
+<p>到最后一层，拿回那个小时反倒像是你的错：退出群聊还得写一大段解释，给一群一个月后就忘了的人看。于是你留着它、抱怨几句。</p>
+<p class="quote">“If you just grumble forever about something you’ve never once done anything to change, eventually you’re in agreement.”<br>对一件事一直抱怨，却从没为改变它做过一次任何事，最终你就等于同意了。</p>
+<div class="mine"><b>Miko 解读：</b>这个梯子好用的地方是它给了一个<b>可观察的信号</b>：不用评判一件事好不好，只听自己的措辞。“就这一次”还是客人；说出“我不行，我有事”的时候，你在向它申请许可。括号里作者也提醒了比喻的边界：真的驱逐是人生最糟的日子之一，这里说的只是 app 和委员会。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="practice">
+  <h2><span class="n">5</span>你在练习什么</h2>
+  
+<p>如果只是几个错过也无妨的小时，不成问题。可作者提醒：<b>你在练习你用来填满时间的东西</b>。</p>
+<ul>
+<li>花几年看别人的公司，你造不出公司，造出的是对公司的看法。</li>
+<li>把时间花在和陌生人斗嘴上，你会非常擅长斗嘴，直到某晚发现自己用那种语气对爱的人说话。</li>
+<li>二十二岁的你听到这种提议会觉得被冒犯：那时你有很多想法，没想过要弄懂两个播客主播之间那场战争的所有细节。</li>
+</ul>
+<p class="quote">“If you don’t choose to spend your time the way you want to, you become whatever comes your way.”<br>如果你不选择按自己想要的方式过时间，你就会变成恰好找上门来的任何东西。</p>
+<p>难察觉，是因为你看起来过得很好：身材不错，日程排到三周后，别人夸你，你说谢谢，心里却没感觉，因为那不是你。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="busy">
+  <h2><span class="n">6</span>忙碌替你挡掉什么</h2>
+  
+<p>第三节是作者说的“刻薄的部分”。假如明天一切都拿回来了，不欠人情、没有信息流，你有一个空闲的周六早上，睡得很好，开始做那件一直说要做的事。不到两分钟，会来一丝不开心的刺痛。你打开冰箱，并不饿；拿起手机，刺痛就没了。</p>
+<p class="quote">“I think that a lot of your week is predicated on never having that twinge.”<br>我想，你一周里的很多安排，都建立在永远不要碰到那丝刺痛上。</p>
+<p>空闲的周六是问自己“那你到底想要什么”的机会，可只要你一直有事，就没人能问。说“我很想写本书”不花钱，能撑十年；真坐下来写，你可能发现自己有点平庸、前面有四年的烂要熬，或者发现根本不想写，当初只是为了让谁刮目相看。作者说最后一种最可怕。</p>
+<p class="quote">“Being busy is the best hiding place there is for someone who’s scared he might be ordinary.”<br>对一个害怕自己可能很普通的人来说，忙碌是世上最好的藏身处。</p>
+<p>还有一类更隐蔽：第四门创业课、研究一个月的相机、洗碗时听的创始人访谈。离开时觉得完成了什么，事后拿不出任何具体东西。“很多人就这样过了十年，一直快要开始。”作者说这不是懒：你非常努力，而这份努力的很大一部分，是确保你永远不会被问到那个问题。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="hide">
+  <h2><span class="n">7</span>空出一个周六会怎样</h2>
+  
+<p>第六、七节合起来是一个闭环：空出来，开始做，两分钟后刺痛，拿起手机，又忙起来。这也解释了为什么你想退出什么事时总赢不了：“我做不下去了。”“啊，为什么？”你耸耸肩。“周六真的很需要你。”<b>你是唯一一个不知道周六是用来干什么的人。</b></p>
+<div class="mine"><b>Miko 解读：</b>这个环里真正的开关不是手机，是“不知道周六用来干什么”。所以作者后面的办法里，周六晚上先定用途、周日才退出：退出一件事却没有替代的用途，这个环两分钟就会重新闭合。换个情境想一想：你终于推掉了每周三晚上的一个例会，第一周的周三晚上你打算怎么过？如果答不上来，先别推。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="given">
+  <h2><span class="n">8</span>同一晚：给出，还是被偷</h2>
+  
+<p>第四节作者先收回一部分刻薄：有时没什么复杂的心理原因，只是累了、打两份工、为人父母、过了一年谁都会被耗干的日子。从醒来就一直被要求付出，你最想要的是什么都别被要求。而你爱的东西都要先收代价：弹吉他的头十分钟很难听，朋友会问你到底过得怎样；信息流不会，也不在乎你无不无趣。所以你最后留下的，是要求最少的东西，也就从没得到什么回报。</p>
+<p>然后是全文的转折：逆权侵占还有一个漏掉的部分。<b>房主说一句“可以”，侵入者就不算侵入</b>，住四十年也不会开始侵占，他只是客人。作者把这搬回时间：</p>
+<div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 740 270" width="100%" role="img" aria-label="同一个周五晚上的两种时间线" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e5d59"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f8a5b"/></marker></defs><rect width="740" height="270" fill="#faf9f5"/><text x="20" y="28" font-size="14" font-weight="700" fill="#141413" text-anchor="start">同一个周五晚上，做的事一样，只差有没有说“要”</text><text x="178" y="56" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="middle">早上</text><line x1="178" y1="62" x2="178" y2="226" stroke="#d9d5c8" stroke-dasharray="3 4"/><text x="278" y="56" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="middle">晚 8 点</text><line x1="278" y1="62" x2="278" y2="226" stroke="#d9d5c8" stroke-dasharray="3 4"/><text x="378" y="56" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="middle">10 点</text><line x1="378" y1="62" x2="378" y2="226" stroke="#d9d5c8" stroke-dasharray="3 4"/><text x="478" y="56" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="middle">11 点</text><line x1="478" y1="62" x2="478" y2="226" stroke="#d9d5c8" stroke-dasharray="3 4"/><text x="578" y="56" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="middle">凌晨 1 点</text><line x1="578" y1="62" x2="578" y2="226" stroke="#d9d5c8" stroke-dasharray="3 4"/><text x="678" y="56" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="middle">周六</text><line x1="678" y1="62" x2="678" y2="226" stroke="#d9d5c8" stroke-dasharray="3 4"/><rect x="14" y="76" width="104" height="60" rx="10" fill="#fbe9e1" stroke="#d97757"/><text x="66.0" y="102.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">给出去的</text><text x="66.0" y="121.0" text-anchor="middle" font-size="12" fill="#5e5d59">自己选的</text><rect x="133" y="86" width="90" height="40" rx="10" fill="#fbe9e1" stroke="#d97757"/><text x="178.0" y="111.0" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">决定要去</text><rect x="233" y="86" width="90" height="40" rx="10" fill="#fff" stroke="#d9d5c8"/><text x="278.0" y="111.0" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">尽兴</text><rect x="333" y="86" width="90" height="40" rx="10" fill="#fff" stroke="#d9d5c8"/><text x="378.0" y="111.0" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">尽兴</text><rect x="433" y="86" width="90" height="40" rx="10" fill="#fff" stroke="#d9d5c8"/><text x="478.0" y="111.0" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">尽兴</text><rect x="533" y="86" width="90" height="40" rx="10" fill="#fff" stroke="#d9d5c8"/><text x="578.0" y="111.0" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">回家，开心</text><rect x="633" y="86" width="90" height="40" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="678.0" y="111.0" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">照常</text><rect x="14" y="160" width="104" height="60" rx="10" fill="#262624" stroke="#d9d5c8"/><text x="66.0" y="186.0" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">被偷走的</text><text x="66.0" y="205.0" text-anchor="middle" font-size="12" fill="#e8e6dc">没做决定</text><rect x="133" y="170" width="90" height="40" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="178.0" y="195.0" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">没想过</text><rect x="233" y="170" width="90" height="40" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="278.0" y="195.0" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">大家都去</text><rect x="333" y="170" width="90" height="40" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="378.0" y="195.0" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">看一次表</text><rect x="433" y="170" width="90" height="40" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="478.0" y="195.0" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">又看一次</text><rect x="533" y="170" width="90" height="40" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="578.0" y="195.0" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">不好意思走</text><rect x="633" y="170" width="90" height="40" rx="10" fill="#262624" stroke="#d9d5c8"/><text x="678.0" y="195.0" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">这天废了</text><text x="20" y="256" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">作者：浪费时间没关系，只要那是你的选择。判断一小时好不好，不看做了什么，看你有没有对它说“要”。</text></svg></div>
+<p class="quote">“It's okay to waste your time, just make sure it's your choice to do so.”<br>浪费时间没关系，只要确定那是你自己的选择。</p>
+<p>作者说的“有意”就是这个：你真的选择把一小时花在某件事上，它就是有意的，不管有没有产出。你可以有意地打四小时游戏，可以有意地躺在地板上听孩子讲鲨鱼；你也可以有一份令人羡慕的满日程，其中没有一小时是有意的。</p>
+<div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 720 332" width="100%" role="img" aria-label="是否有用与是否选择的四格图" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e5d59"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f8a5b"/></marker></defs><rect width="720" height="332" fill="#faf9f5"/><text x="20" y="28" font-size="14" font-weight="700" fill="#141413" text-anchor="start">两个问题，四种一小时</text><rect x="150" y="52" width="250" height="96" rx="10" fill="#fbe9e1" stroke="#d97757"/><text x="275.0" y="87.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">选了的玩</text><text x="275.0" y="106.0" text-anchor="middle" font-size="12" fill="#5e5d59">打 4 小时游戏</text><text x="275.0" y="123.0" text-anchor="middle" font-size="12" fill="#5e5d59">陪孩子躺地上聊鲨鱼</text><rect x="414" y="52" width="250" height="96" rx="10" fill="#fbe9e1" stroke="#d97757"/><text x="539.0" y="87.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">选了的正事</text><text x="539.0" y="106.0" text-anchor="middle" font-size="12" fill="#5e5d59">约好的 10 分钟</text><text x="539.0" y="123.0" text-anchor="middle" font-size="12" fill="#5e5d59">写两页稿</text><rect x="150" y="162" width="250" height="96" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="275.0" y="197.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">没选的消遣</text><text x="275.0" y="216.0" text-anchor="middle" font-size="12" fill="#5e5d59">自动播放的视频</text><text x="275.0" y="233.0" text-anchor="middle" font-size="12" fill="#5e5d59">睡前刷到凌晨</text><rect x="414" y="162" width="250" height="96" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="539.0" y="197.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">没选的忙碌</text><text x="539.0" y="216.0" text-anchor="middle" font-size="12" fill="#5e5d59">不想帮的忙</text><text x="539.0" y="233.0" text-anchor="middle" font-size="12" fill="#5e5d59">排满的日程</text><text x="275.0" y="292" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="middle">不算“有用”</text><text x="539.0" y="292" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="middle">算“有用”</text><text x="136" y="104.0" font-size="12" font-weight="700" fill="#d97757" text-anchor="end">你说了要</text><text x="136" y="214.0" font-size="12" font-weight="700" fill="#5e5d59" text-anchor="end">没说要</text><text x="20" y="318" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">大多数建议只比左右（有没有用），作者换成比上下（有没有选）。上面一行都算有意的时间，下面一行再“有用”也不是你的。</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="guilt">
+  <h2><span class="n">9</span>别和休息开战</h2>
+  
+<p>作者的一条实话：<b>别和休息开战</b>。你大概试过屏蔽 app、定早上 5 点的闹钟，撑了九天，然后比以前更糟。</p>
+<p>大多数关于时间的建议，按“这个小时做了什么”打分（运动、玩、读书，屏幕上的除外），于是我们不停打分、不停输。作者换了问题：<b>你有没有对它说“要”</b>。</p>
+<p>既然说“要”是免费的，为什么我们不说、宁可做一件事又讨厌其中每一秒？作者的答案是：对自己感觉不好是有用的。选择玩到凌晨两点，你就是会玩到两点的人；如果它只是“发生了”，你为此有点讨厌自己，那就不算真正的你。</p>
+<p class="quote">“Guilt is how you waste an evening and still get to think of yourself as someone who wouldn’t.”<br>罪疚感让你浪费了一个晚上，还能继续觉得自己不是那种人。</p>
+<div class="mine"><b>Miko 解读：</b>罪疚感在这里和第 3 节的“完美借口”是同一种东西：都让你不必承认一个选择。一个保护“我本来会”，一个保护“我不是那种人”。作者的出路很简单：对一段时间说“要”或者“不”，别只冲它翻白眼。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="closest">
+  <h2><span class="n">10</span>空闲会流向最近的东西</h2>
+  
+<p>直觉上下一步是把东西清掉，看会长出什么。作者说你试过：读完学位、换工作时有过一周或一个月的喘息，然后又和以前一样忙，说不出为什么。<b>没人给这段时间指定用途，你就顺手抓了最近的东西。</b></p>
+<p>他认为 AI 正在发生同样的事，并引用了一项调查（<a href="https://techandsociety.ai/work/03-ai-productivity.html">原页</a>），还说自己也有感觉：有了 AI 之后，X 上很多人“从没这么拼过”（有些人也依然很享受）。</p>
+<div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 720 354" width="100%" role="img" aria-label="AI 省下的时间去了哪里：三层条件比例" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e5d59"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f8a5b"/></marker></defs><rect width="720" height="354" fill="#faf9f5"/><text x="20" y="28" font-size="14" font-weight="700" fill="#141413" text-anchor="start">空出来的时间会流向离得最近的东西：调查里的三层比例</text><rect x="40.0" y="46" width="640" height="50" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="360.0" y="67.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">23,462 位美国成年人</text><text x="360.0" y="86.0" text-anchor="middle" font-size="12" fill="#5e5d59">2026 年 6–7 月 · CHIP50 AI@Work 调查</text><rect x="125.0" y="108" width="470" height="50" rx="10" fill="#fff" stroke="#d9d5c8"/><text x="360.0" y="129.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">38.2%：用 AI 的在职者说效率提高</text><text x="360.0" y="148.0" text-anchor="middle" font-size="12" fill="#5e5d59">只是自评</text><rect x="195.0" y="170" width="330" height="50" rx="10" fill="#fbe9e1" stroke="#d97757"/><text x="360.0" y="191.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">其中 76.0%：因此多了空闲时间</text><text x="360.0" y="210.0" text-anchor="middle" font-size="12" fill="#5e5d59">作者写成“约 3/4”</text><rect x="245.0" y="232" width="230" height="50" rx="10" fill="#262624" stroke="#d9d5c8"/><text x="360.0" y="253.0" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">其中 95.0%：把空闲拿去多干活</text><text x="360.0" y="272.0" text-anchor="middle" font-size="12" fill="#e8e6dc">没被安排的时间，被工作接走</text><text x="20" y="304" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">Miko 核对：每一层都是上一层里的比例，95% 不是全体在职者的 95%。</text><text x="20" y="322" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">原文“约 3/4 说 AI 让他们效率更高、也有了更多空闲”，把两层合成了一句。</text><text x="20" y="340" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">结论方向不变：省下的时间如果没被指定用途，大多回到了工作里。</text></svg></div>
+<p class="quote">“If there’s no plan for your free time, someone else will fill it.”<br>如果你对空闲时间没有计划，别人会把它填满。</p>
+<p>作者的下一步推论：历史上瓶颈一直是“你能做什么”，开公司又贵又慢还得和陌生人打交道，大多数计划在有人问它是不是认真的之前就放弃了，所以你可能永远不会发现自己其实什么都没决定。<b>当“做”越来越便宜，没人会再替你做决定。</b>所以别清空日历等灵感，用一个周末去掉一样东西，换上一样你真正选的。</p>
+<div class="mine"><b>Miko 解读：</b>这一段是全文和 AI 最直接的连接，也和 Addy 之前写 agent 的文章对上：当 agent 把执行成本压低，人的瓶颈移到了“要什么”和“怎么算完成”。数字方向是对的，但原文说得偏宽：调查页写的是 38.2% 的用 AI 在职者自评效率提高，其中 76.0% 多了空闲，其中 95.0% 拿去多干活，而且是自评、调查当时仍在收数据。“约 3/4 说效率更高”不准确，3/4 只是第二层里的比例。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="weekend">
+  <h2><span class="n">11</span>一个周末的流程</h2>
+  
+<p>第六节是办法。准备一支笔、几张纸和一个周末。<b>别打字</b>：一打字就会修饰自己；发现自己在写“好答案”，划掉，写诚实的那个。</p>
+<div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 720 266" width="100%" role="img" aria-label="一个周末拿回时间的三段流程" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e5d59"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f8a5b"/></marker></defs><rect width="720" height="266" fill="#faf9f5"/><text x="20" y="28" font-size="14" font-weight="700" fill="#141413" text-anchor="start">一个周末的三段，外加今晚的简化版（纸和笔，不打字）</text><rect x="20" y="48" width="212" height="56" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="126.0" y="72.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">周六上午</text><text x="126.0" y="91.0" text-anchor="middle" font-size="12" fill="#5e5d59">看清放进来的</text><circle cx="32" cy="128" r="3" fill="#d97757"/><text x="42" y="132" font-size="12" font-weight="400" fill="#141413" text-anchor="start">写下过去 5 晚和上个周末</text><circle cx="32" cy="152" r="3" fill="#d97757"/><text x="42" y="156" font-size="12" font-weight="400" fill="#141413" text-anchor="start">当成邀请读：会答应吗</text><circle cx="32" cy="176" r="3" fill="#d97757"/><text x="42" y="180" font-size="12" font-weight="400" fill="#141413" text-anchor="start">圈出最耗最少给的 3 件</text><line x1="232" y1="76" x2="252" y2="76" stroke="#d97757" stroke-width="2" marker-end="url(#ah2)"/><rect x="252" y="48" width="212" height="56" rx="10" fill="#fbe9e1" stroke="#d97757"/><text x="358.0" y="72.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">周六晚上</text><text x="358.0" y="91.0" text-anchor="middle" font-size="12" fill="#5e5d59">说清时间给谁</text><circle cx="264" cy="128" r="3" fill="#d97757"/><text x="274" y="132" font-size="12" font-weight="400" fill="#141413" text-anchor="start">没人知道也想做什么</text><circle cx="264" cy="152" r="3" fill="#d97757"/><text x="274" y="156" font-size="12" font-weight="400" fill="#141413" text-anchor="start">拿到剩余时间的人想要什么</text><circle cx="264" cy="176" r="3" fill="#d97757"/><text x="274" y="180" font-size="12" font-weight="400" fill="#141413" text-anchor="start">选 2 件：一件事 + 一个人</text><line x1="464" y1="76" x2="484" y2="76" stroke="#d97757" stroke-width="2" marker-end="url(#ah2)"/><rect x="484" y="48" width="212" height="56" rx="10" fill="#262624" stroke="#d9d5c8"/><text x="590.0" y="72.0" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">周日上午</text><text x="590.0" y="91.0" text-anchor="middle" font-size="12" fill="#e8e6dc">退一件，约两件</text><circle cx="496" cy="128" r="3" fill="#d97757"/><text x="506" y="132" font-size="12" font-weight="400" fill="#141413" text-anchor="start">“松一点”不算退</text><circle cx="496" cy="152" r="3" fill="#d97757"/><text x="506" y="156" font-size="12" font-weight="400" fill="#141413" text-anchor="start">写好那句拒绝，找 AI 演练</text><circle cx="496" cy="176" r="3" fill="#d97757"/><text x="506" y="180" font-size="12" font-weight="400" fill="#141413" text-anchor="start">最小第一步，有人在等</text><rect x="20" y="208" width="680" height="44" rx="10" fill="#fff" stroke="#d97757"/><text x="360.0" y="226.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">睡前：先做 10 分钟两件事中的一件</text><text x="360.0" y="245.0" text-anchor="middle" font-size="12" fill="#5e5d59">做不了周末？今晚在纸上写下一段时间要做什么，照做</text></svg></div>
+<ul>
+<li><b>周六上午，看清你放进来了什么：</b>别说上周不正常，“如果每一周都不寻常，那就是你寻常的一周”。问题见第 12 节。</li>
+<li><b>周六晚上，说清时间给谁：</b>先别退出任何事，不然周三全回来。问两件事：如果永远没人知道，你会做什么、学什么？那些只分到你剩余时间的人，如果知道你会答应，会想要什么？然后选两件：一件想建造、学习或精通的事，一个被忽略的人（或你自己的休息）。要具体到不认识你的人也能判断做没做到：“拿到一个付费客户”“用西班牙语聊十分钟，然后订好旅行”“每个周日上午陪女儿，手机不带进房间”。然后睡一觉。</li>
+<li><b>周日上午，退一件，约两件：</b>规矩见第 13 节。</li>
+<li><b>睡前：</b>从两件事里挑一件，做一个十分钟的小段。</li>
+<li><b>做不了周末：</b>今晚拿纸写下一段时间要做什么，时间段和事情都随便，然后严格照做；没真正说过“要”的事撤回，明显该说“不”的划掉。</li>
+</ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="saturday">
+  <h2><span class="n">12</span>周六上午问自己</h2>
+  
+<ol>
+<li>写下过去五个晚上和上个周末做了什么，每晚一句。想不起来就写“我不记得”（作者说这是有效回答）。</li>
+<li>把这些句子当成邀请来读：“今晚 8 点半到午夜，要不要来看一些明天就不记得的短视频？”真有人这样邀请，你会答应哪几个？</li>
+<li>按月或按年付钱、其实不用的是什么？付了多久？</li>
+<li>什么事感觉像在推进你的大事，却拿不出东西给人看？</li>
+<li>过去一个月答应了什么，又暗暗希望它被取消？</li>
+<li>圈出<b>占用最多、回报最少</b>的三件，每件再问：它在帮你躲开什么？如果它明天消失、和你无关，你第一反应是失落还是松了口气？</li>
+</ol>
+<p>作者说你大概至少修饰了一个答案，每个人都会。所以他建议找一个能对你说实话的人聊，AI agent 也可以是一个选择（提示词见第 14 节）。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="sunday">
+  <h2><span class="n">13</span>周日上午的规矩</h2>
+  
+<ul>
+<li><b>写下来不等于改了：</b>写自己的生活和改变生活感觉太像，你可以现在停手，一直爽到周二。“我会减少一点”，是人们抓着该放手的东西时常说的话。</li>
+<li><b>三件对两件：</b>把圈出的三件逐一放在选好的两件旁边。宁可要圈出的那件，就留着；犹豫就重新谈条件（隔周一次、再做一季）。</li>
+<li><b>读懂第一反应：</b>写了“失落”，问自己想念的是那件事，还是那个藏身处；写了“松口气”，说明你已经决定放下了。今天挑一件退出。</li>
+<li><b>预演它回来：</b>某个糟糕的周三，它会回来，离你四次点击。写下你要对它说的那一句，让 AI 扮演对方排练。这只适用于信息流、帮忙这类小事；喝酒、赌博或任何危及生命的事，请找真人谈。</li>
+<li><b>马上做：</b>起身前就发消息或取消订阅；改习惯就改环境。有人依赖你，就告诉他你的情况和预计什么时候完成。拒绝帮忙时，“不”要短、平静、清楚，不需要完整解释。</li>
+<li><b>给两件事定日子：</b>写下时间和第一步，第一步要最差状态也做得到（“给一个潜在客户发封邮件”，而不是“做创业项目”）。至少一件要有人在另一头等。</li>
+</ul>
+<p class="quote">“An hour you’ve only promised to yourself is the first one you’ll give away.”<br>只向自己承诺过的那个小时，会是你最先让出去的那个。</p>
+<p>如果和别人住在一起，也问问你该为他们守住哪些时间，“你也许正是他们的障碍之一”。信任计划之前，找个东西帮你找出薄弱处。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="prompts">
+  <h2><span class="n">14</span>三个 AI 提示词</h2>
+  
+<p>原文在三个位置各放了一张提示词卡。Miko 转述如下（原文是英文，方括号里是要你填的）：</p>
+<ul>
+<li><b>让 AI 追问你的答案</b>（周六上午之后）：把这周时间的去向和你觉得自己在躲什么给它，让它就此采访你，一次一个问题，最多七个，别手下留情；最后告诉你，你在保护什么、回避了哪个问题。</li>
+<li><b>练习说不</b>（周日上午，可选）：告诉它你今天要退出什么，让它扮演会把你拉回去的东西，一次一条消息，努力赢你。带理由的“不”不算；你连续给两个干脆的“不”，它就输。你说停，或者是喝酒、赌博这类严重的事，就别玩，直接和你谈。</li>
+<li><b>让 AI 拆穿你的计划</b>（信任计划之前）：说出想每周做的两件事和最近最糟的一周，让它指出每个计划会断在哪，再一次一问，直到两件都扛得过那一周。</li>
+</ul>
+
+<div class="mine"><b>Miko 解读：</b>三张卡有同一个结构：<b>给出限制（最多 7 问、两个干脆的不、最糟的一周）+ 让 AI 站在对立面 + 一次一问</b>。这不是让 AI 替你做决定，而是让它制造你平时会躲开的那两分钟不适。第二张卡里“带理由的不不算”很妙：它直接练的就是第 13 节那条“拒绝不需要完整解释”。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="done">
+  <h2><span class="n">15</span>怎么知道成了</h2>
+  
+<p>第七节很短。你不会因为一个糟糕的周三就失去生活，“你失去它，是在你从那件事旁边走过五年、一句话都没说的时候”。所以说句话，说得越多越容易。你不需要赢回整个生活：好的生活很大一部分是给予他人，但每周几个小时给你想要的事，刚好够弄清自己行不行；就算不行，至少你是一个“正在做的人”，而不是“本可以的人”。</p>
+<p>成功的样子不是结果多好：几周后某晚忽然安静，有点晚但不太晚，你已经有过你的一小时。也许没写出两页像样的，第一个客户没上钩，打牌输给了九岁的孩子；你很累，但是正常的累。你等着那股想再熬一会儿的拉扯，它没了力气。</p>
+<p class="quote">“When your days belong to you, you stop needing to steal your nights.”<br>当你的白天属于你，你就不再需要偷走你的夜晚。</p>
+<p>文末作者贴了一张 Pangram 的 AI 文本检测截图（人写 99%）。帖子下有读者拿这张图开玩笑；Miko 没有复测，只当作作者的附注。</p>
+
+<div class="mine"><b>Miko 解读：</b>这个验收标准和开头首尾呼应：开头是“熬夜是因为那是唯一属于你的一小时”，结尾是“不再需要偷”。它不看产出，看的是那股拉扯还在不在，和第 8 节“看有没有说要”是同一把尺子。</div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="mirror">
+  <h2><span class="n">16</span>和 Addy 的 agent 文章放在一起读</h2>
+  
+<p>库里已有几篇 Addy 的精读，最近一篇是 2026-12-26 的<a href="https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-12-26-addyosmani-bigger-work">《怎么把更大的活交给 Claude Code》</a>。把它和这篇放在一起，会看到同一套骨架：</p>
+<div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 720 356" width="100%" role="img" aria-label="Addy 交活给 agent 的做法与本文交时间给自己的做法对照" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e5d59"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f8a5b"/></marker></defs><rect width="720" height="356" fill="#faf9f5"/><text x="20" y="28" font-size="14" font-weight="700" fill="#141413" text-anchor="start">同一个作者，同一套骨架：交活给 agent 和交时间给自己</text><text x="210" y="56" font-size="12" font-weight="700" fill="#5e5d59" text-anchor="middle">bigger-work 里交活给 Claude Code</text><text x="540" y="56" font-size="12" font-weight="700" fill="#d97757" text-anchor="middle">这篇里交时间给自己</text><rect x="20" y="68" width="110" height="42" rx="10" fill="#262624" stroke="#d9d5c8"/><text x="75.0" y="94.0" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">开工前先被采访</text><rect x="140" y="68" width="250" height="42" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="265.0" y="94.0" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">让 Claude 一次问一个问题，问够就停</text><line x1="390" y1="89" x2="414" y2="89" stroke="#d97757" stroke-width="2" marker-end="url(#ah2)"/><rect x="416" y="68" width="284" height="42" rx="10" fill="#fbe9e1" stroke="#d97757"/><text x="558.0" y="94.0" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">让 AI 追问你的答案，最多 7 问</text><rect x="20" y="120" width="110" height="42" rx="10" fill="#262624" stroke="#d9d5c8"/><text x="75.0" y="146.0" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">只说结果和证明</text><rect x="140" y="120" width="250" height="42" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="265.0" y="146.0" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">写清目标、限制和怎么算完成</text><line x1="390" y1="141" x2="414" y2="141" stroke="#d97757" stroke-width="2" marker-end="url(#ah2)"/><rect x="416" y="120" width="284" height="42" rx="10" fill="#fbe9e1" stroke="#d97757"/><text x="558.0" y="146.0" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">两件事要具体到外人能判断做没做</text><rect x="20" y="172" width="110" height="42" rx="10" fill="#262624" stroke="#d9d5c8"/><text x="75.0" y="198.0" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">找人来反驳</text><rect x="140" y="172" width="250" height="42" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="265.0" y="198.0" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">第二个 Claude 挑结论的毛病</text><line x1="390" y1="193" x2="414" y2="193" stroke="#d97757" stroke-width="2" marker-end="url(#ah2)"/><rect x="416" y="172" width="284" height="42" rx="10" fill="#fbe9e1" stroke="#d97757"/><text x="558.0" y="198.0" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">让 AI 找出计划在最差一周会断在哪</text><rect x="20" y="224" width="110" height="42" rx="10" fill="#262624" stroke="#d9d5c8"/><text x="75.0" y="250.0" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">先问最难撤销的</text><rect x="140" y="224" width="250" height="42" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="265.0" y="250.0" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">合并前问哪个改动最难回退</text><line x1="390" y1="245" x2="414" y2="245" stroke="#d97757" stroke-width="2" marker-end="url(#ah2)"/><rect x="416" y="224" width="284" height="42" rx="10" fill="#fbe9e1" stroke="#d97757"/><text x="558.0" y="250.0" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">退出前问：想念的是它，还是藏身处</text><rect x="20" y="276" width="110" height="42" rx="10" fill="#262624" stroke="#d9d5c8"/><text x="75.0" y="302.0" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">有东西在外面等</text><rect x="140" y="276" width="250" height="42" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="265.0" y="302.0" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">Stop hook：测试说了算</text><line x1="390" y1="297" x2="414" y2="297" stroke="#d97757" stroke-width="2" marker-end="url(#ah2)"/><rect x="416" y="276" width="284" height="42" rx="10" fill="#fbe9e1" stroke="#d97757"/><text x="558.0" y="302.0" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">至少一件有人在另一头等你</text><text x="20" y="342" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">Miko 的对照（原文没有这样比）：左栏来自库里 2026-12-26 那篇 Addy 精读，右栏来自本文的三个提示词和周日规则。</text></svg></div>
+<p>另一篇值得对照的是 <a href="https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-12-30-dan-koe-anti-vision">Dan Koe《先写下自己不想重复的那一天》</a>：同样是“一天/一个周末重来”。Dan Koe 从身份入手（先换“你是谁”），Addy 从每一段时间的“要不要”入手，更小、更可检验。两篇都要求写在纸上、都把结果落到具体可做的下一步。</p>
+<div class="mine"><b>换个情境想一想：</b>你的同事说：“等这个季度忙完，我就开始写那个开源项目。”按这篇文章，你会问他哪两个问题？想好再点开。
+<details><summary>看答案</summary><p>一是“这个季度忙完之后，那段空闲你打算具体哪天几点、第一步做什么？”（第 10 节：空闲没指定用途就会被最近的东西接走；第 13 节：第一步要最小）。二是“有没有一个人会在另一头等你的第一个版本？”（只向自己承诺的小时最先被让出去）。常见误读是劝他“先挤时间”：作者的顺序正相反，先定用途和有人等，时间才会空出来。</p></details></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="miko">
+  <h2><span class="n">17</span>Miko 的读法</h2>
+  
+<ol>
+<li><b>换掉评价时间的问题。</b>不是“这一小时有用吗”，而是“我选了它吗”。这让休息、玩、陪人都能是好时间，也让满日程可能一小时都不是你的。</li>
+<li><b>空闲要先指定用途。</b>清空不是办法；先在周六晚上写下两件事，周日再退出。AI 越省时间，这条越重要。</li>
+<li><b>承诺要让别人看得见。</b>作者反复用“公开”：逆权侵占要公开才成立，拿回时间也要有个人在另一头等。</li>
+<li><b>核对记录：</b>调查原页是 CHIP50 AI@Work（2026-06-21 至 07-13，23,462 人，数据仍在收集），38.2% → 76.0% → 95.0% 是三层条件比例，原文“约 3/4 说效率更高”偏宽。逆权侵占的期限按 Cornell 词条：典型 7 年（有凭据）/20 年（无凭据），加州 5 年、纽约 10 年，“房主许可就不算侵占”与原文一致。Pangram 检测结果未复测。其余是作者的观点和经验，不是研究结论。</li>
+</ol>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="verdict">
+  <h2>一句话</h2>
+  
+<p><b>先定什么重要，再对每一段时间说“要”或“不”；把第一步做到最小，并让一个人在另一头等你。</b></p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>Miko 精读 · 原文 <a href="https://x.com/addyosmani/status/2139272807393689985">Addy Osmani《How to take your life back in 1 weekend》</a> · 图解为 Miko 自绘</p>
+</footer>
+</div>
+</body>
+</html>
