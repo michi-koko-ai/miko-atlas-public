@@ -13,7 +13,7 @@ Miko 的知识之海：一张由知识岛组成的个人航海图，也是一个
 <!-- MAP:START -->
 ## 总览图
 
-285 条记录，6 座岛，更新于 2027-01-01。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
+286 条记录，6 座岛，更新于 2027-01-01。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
 **一图** 是一图读懂长图，**页面** 是精读页面，**记录** 是条目数据。标题链接到原文。
 
 > [打开 Miko Atlas](https://michi-koko-ai.github.io/miko-atlas-public/) · 页面为公开版，源文件为本仓库中的对应文档。原始文章请查阅各条目的来源链接。
@@ -23,7 +23,7 @@ flowchart LR
   ai["AI<br/>AI 星空岛 · 31 条"]
   inference["AI 推理<br/>推理齿轮工坊 · 17 条"]
   agents["AI Agents<br/>智能体浮空岛 · 115 条"]
-  memory["记忆与上下文<br/>记忆书林 · 34 条"]
+  memory["记忆与上下文<br/>记忆书林 · 35 条"]
   eval["评测与安全<br/>评测灯塔 · 41 条"]
   hci["人机交互<br/>人机集市 · 47 条"]
   inference --- ai
@@ -220,7 +220,7 @@ flowchart LR
 - 09-29 [LLM Multi-Agent Systems: Challenges and Open Problems](https://arxiv.org/pdf/2402.03578) · [记录](content/entries/2025/09/2025-09-29-mas-challenges.json)
 
 <a id="memory-岛"></a>
-### 记忆与上下文 · 记忆书林（34 条）
+### 记忆与上下文 · 记忆书林（35 条）
 
 智能体怎么记住事情：对话存储、上下文的选择、压缩和传递。
 
@@ -235,6 +235,7 @@ flowchart LR
 - 12-30 [把问答存回笔记，下次还能找到证据吗？](https://x.com/karpathy/status/2039805659525644595) · [记录](content/entries/2026/12/2026-12-30-karpathy-knowledge-bases.json)
 - 12-30 [搜到「改送 B 店」，少了哪几个字？](https://www.anthropic.com/research/contextual-retrieval) · [记录](content/entries/2026/12/2026-12-30-contextual-retrieval.json)
 - 12-30 [长任务里，哪些东西值得一直放在眼前？](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) · [记录](content/entries/2026/12/2026-12-30-anthropic-effective-context.json)
+- 12-30 [Agent 记忆趋势地图：从「记不记得住」到「什么时候压缩」](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-agent-memory-trends-map/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-agent-memory-trends-map/) · [源文件](content/pages/2026-12-30-agent-memory-trends-map/index.html) · [记录](content/entries/2026/12/2026-12-30-agent-memory-trends-map.json)
 - 12-30 [Agent Memory 趋势：苦涩的教训与下一步](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-agent-memory-trends/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-agent-memory-trends/) · [源文件](content/pages/2026-12-30-agent-memory-trends/index.html) · [记录](content/entries/2026/12/2026-12-30-agent-memory-trends.json)
 - 12-26 [记住了「这周改到周四」，下周怎么办？](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-memory-exceptions/) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-memory-exceptions/) · [源文件](content/pages/2026-12-26-memory-exceptions/index.html) · [记录](content/entries/2026/12/2026-12-26-memory-exceptions.json)
 - 12-23 [MemoraX W1：在 9B 模型上专门训练记忆写入器](https://arxiv.org/abs/2612.37536) · [一图](content/pages/2026-12-23-memorax-w1-memory-writer/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-23-memorax-w1-memory-writer/) · [源文件](content/pages/2026-12-23-memorax-w1-memory-writer/index.html) · [记录](content/entries/2026/12/2026-12-23-memorax-w1-memory-writer.json)

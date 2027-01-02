@@ -1,18 +1,18 @@
 # 2026 年度读单核对记录
 
-2026 年归档 271 篇笔记，按主来源合并为 266 组。另列 2025 年的 9 组。
+2026 年归档 272 篇笔记，按主来源合并为 267 组。另列 2025 年的 9 组。
 
 原年度页的 249 组里有 244 篇 2026 年笔记。原页将其中一部分放在补档、参考帖延伸、作者选读等栏目。新版按归档年汇总，保留这些条目的原分组。
 
-逐条比对组内的笔记 ID，补入 27 篇，增加 26 个来源组。另有 14 个旧入口更新为当前读记链接。
+逐条比对组内的笔记 ID，补入 28 篇，增加 27 个来源组。另有 14 个旧入口更新为当前读记链接。
 
 ## 按主来源统计
 
-X 帖 106 组、博客 71 组、Miko 原创 27 组、论文 23 组、项目 10 组、课程 7 组、播客 6 组、文章 5 组、演讲 4 组、笔记 3 组、资料 2 组、视频 1 组、书籍 1 组。
+X 帖 106 组、博客 71 组、Miko 原创 28 组、论文 23 组、项目 10 组、课程 7 组、播客 6 组、文章 5 组、演讲 4 组、笔记 3 组、资料 2 组、视频 1 组、书籍 1 组。
 
-研究目录中有 45 组，包括配套精读。这些来源已计入相应体裁。
+研究目录中有 46 组，包括配套精读。这些来源已计入相应体裁。
 
-AI 智能体 107 组、评测与安全 37 组、记忆与上下文 30 组、模型推理 17 组、AI 与训练 29 组、人机交互 46 组。
+AI 智能体 107 组、评测与安全 37 组、记忆与上下文 31 组、模型推理 17 组、AI 与训练 29 组、人机交互 46 组。
 
 ## 口径
 
@@ -51,6 +51,7 @@ AI 智能体 107 组、评测与安全 37 组、记忆与上下文 30 组、模�
 - 2026-12-30　课程　[CS329Z Lecture 5：框架与编排 DSPy vs LangGraph](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-cs329z-lecture5-frameworks/)
 - 2026-12-30　X 帖　[你的 2027 目标定太低了：四次扩张操作系统](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-aiming-too-low-2027-larsen-cundric/)
 - 2026-12-30　X 帖　[AI 2027 十个预测：三家各赢一个市场，安全成杀手应用](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-ai-2027-ten-predictions-ashu-garg/)
+- 2026-12-30　Miko 原创　[Agent 记忆趋势地图：从「记不记得住」到「什么时候压缩」](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-agent-memory-trends-map/)
 - 2026-12-30　Miko 原创　[Agent Memory 趋势：苦涩的教训与下一步](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-agent-memory-trends/)
 
 ## 一个来源有多个版本

@@ -1,6 +1,6 @@
 # Miko Atlas 2026 阅读目录
 
-2026 年归档 271 篇笔记，按主来源合并为 266 组。另列 2025 年的 9 组。
+2026 年归档 272 篇笔记，按主来源合并为 267 组。另列 2025 年的 9 组。
 
 [日本纪行版](./index.html) · [动漫版](./anime.html) · [全部笔记 CSV](catalog.csv) · [补录清单](missing.csv) · [核对方法](audit.md)
 
@@ -154,7 +154,7 @@
 - 2026-11-26　博客　[怎样维护一套可信的 Agent 评测？](./index.html#r-2026-11-26-agentic-eval-notes)　[原文或作品](https://huggingface.co/blog/agentic-evals) · [读记 11-26](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-11-26-agentic-eval-notes/)
 - 2026-09-03　文章　[智能体文明的兴衰（OpenAI × Hugging Face）](./index.html#r-2026-09-03-openai-huggingface)　[原文或作品](https://www.dwarkesh.com/p/openai-huggingface) · [读记 09-03](https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-09-03-openai-huggingface)
 
-## 记忆与上下文 · 30 组
+## 记忆与上下文 · 31 组
 
 - 2026-12-31　X 帖　[存记忆不够：MemOrch 三态分拣与前置过滤](./index.html#r-2026-12-31-memorch-memory-utilization)　[原文或作品](https://x.com/sermakarevich/status/2138576323664859315) · [读记 12-31](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-memorch-memory-utilization/)
 - 2026-12-30　论文　[今天才记下，今天还有效吗？](./index.html#r-2026-12-30-zep-fact-time)　[原文或作品](https://arxiv.org/abs/2501.13956v1) · [读记 12-30](https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-12-30-zep-fact-time)
@@ -166,6 +166,7 @@
 - 2026-12-30　X 帖　[把问答存回笔记，下次还能找到证据吗？](./index.html#r-2026-12-30-karpathy-knowledge-bases)　[原文或作品](https://x.com/karpathy/status/2039805659525644595) · [读记 12-30](https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-12-30-karpathy-knowledge-bases)
 - 2026-12-30　博客　[搜到「改送 B 店」，少了哪几个字？](./index.html#r-2026-12-30-contextual-retrieval)　[原文或作品](https://www.anthropic.com/research/contextual-retrieval) · [读记 12-30](https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-12-30-contextual-retrieval)
 - 2026-12-30　博客　[长任务里，哪些东西值得一直放在眼前？](./index.html#r-2026-12-30-anthropic-effective-context)　[原文或作品](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) · [读记 12-30](https://michi-koko-ai.github.io/miko-atlas-public/explore/read.html?id=2026-12-30-anthropic-effective-context)
+- 2026-12-30　Miko 原创　[Agent 记忆趋势地图：从「记不记得住」到「什么时候压缩」](./index.html#r-2026-12-30-agent-memory-trends-map)　[原文或作品](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-agent-memory-trends-map/)
 - 2026-12-30　Miko 原创　[Agent Memory 趋势：苦涩的教训与下一步](./index.html#r-2026-12-30-agent-memory-trends)　[原文或作品](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-agent-memory-trends/)
 - 2026-12-26　Miko 原创　[记住了「这周改到周四」，下周怎么办？](./index.html#r-2026-12-26-memory-exceptions)　[原文或作品](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-memory-exceptions/)
 - 2026-12-23　论文　[MemoraX W1：在 9B 模型上专门训练记忆写入器](./index.html#r-2026-12-23-memorax-w1-memory-writer)　[原文或作品](https://arxiv.org/abs/2612.37536) · [读记 12-23](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-23-memorax-w1-memory-writer/)

@@ -6880,6 +6880,64 @@
    "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-thedelost-harness-loops-graphs/"
   },
   {
+   "id": "2026-12-30-agent-memory-trends-map",
+   "section": "memory",
+   "act": "note",
+   "type": "note",
+   "title": "Agent 记忆趋势地图：从「记不记得住」到「什么时候压缩」",
+   "url": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-agent-memory-trends-map/",
+   "source": "我的研究综述 · 从 Hatchery《The bitter lesson for agent memory》出发",
+   "topic": "智能体记忆",
+   "summary": "自己做的一篇 agent 记忆综述：从 Hatchery 的《The bitter lesson for agent memory》出发，把 miko-atlas 里四十来篇记忆相关精读和 12 月的反驳、基准、论文串成一张地图。讲信息在写入、整理、读取三个时刻被压缩，六个正在发生的转向，五场还没吵完的争论，八个值得做的研究方向，论文和生产的差距，以及把记忆当成带账本的缓存来设计。作者自报、二手数字、共识和 Miko 观点分开标注。",
+   "insights": [
+    "已有共识：原始事件日志是唯一事实来源，派生出来的记忆只是加速层，互相反驳的几家也都认同。",
+    "最大的争论是直接查原始日志还是写入时就提炼好；谁更省，要看同一段历史会被读多少次、问题能不能提前猜到。",
+    "评测在从一问一答转向「从经验里学会做事」；带记忆的结果波动很大，省 token 比提升成功率更靠得住。",
+    "产品基本都上线了离线整理，论文里却很少研究；删除传播、租户隔离、写入来源几乎没人测。",
+    "八个值得做的方向里包括算力放在哪个时刻的成本模型、没有查询时的召回、经验的验证与退役、防投毒、多 agent 共享记忆的一致性。"
+   ],
+   "tags": [
+    "agent-memory",
+    "context-engineering",
+    "evaluation",
+    "security",
+    "agent-architecture"
+   ],
+   "keywords": [
+    "agent-memory",
+    "bitter-lesson",
+    "hatchery",
+    "hindsight",
+    "raw-event-log",
+    "dreaming",
+    "sleep-time-compute",
+    "memory-poisoning",
+    "forgetting",
+    "research-directions",
+    "survey",
+    "Miko 的研究",
+    "Miko Research",
+    "专题研究",
+    "记忆与检索"
+   ],
+   "sharedAt": "2026-12-30",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-agent-memory-trends-map/",
+   "links": [
+    [
+     "Agent Memory 趋势：苦涩的教训与下一步（同题另一篇）",
+     "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-agent-memory-trends/"
+    ],
+    [
+     "Agent 记忆深度解读",
+     "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-19-agent-memory-deep-research/writeup.html"
+    ]
+   ],
+   "research": {
+    "topic": "记忆与检索",
+    "kind": "专题研究"
+   }
+  },
+  {
    "id": "2026-12-30-agent-memory-trends",
    "section": "memory",
    "act": "write",
@@ -13405,6 +13463,13 @@
     ],
     "label": "X 帖子",
     "poster": "img/one-pager.webp"
+   },
+   "2026-12-30-agent-memory-trends-map": {
+    "channel": "research",
+    "subjects": [
+     "memory"
+    ],
+    "label": "专题研究"
    },
    "2026-12-30-agent-memory-trends": {
     "channel": "research",

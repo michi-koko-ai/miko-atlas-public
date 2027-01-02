@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent 记忆趋势地图</title>
+<meta name="claude:search" content="一页关于 agent 记忆在 2026 年末的趋势梳理：从 Hatchery 的《The bitter lesson for agent memory》出发，串起原始日志、离线整理（dreaming）、评测、记忆安全等讨论。页面像一篇研究博客，米白底色配陶土色强调，含一图读懂、散点图、条形图和多张流程图。也可叫作 agent memory 综述、研究方向地图、研究与工业差距分析。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#faf9f5,#1c1b18);--ink:light-dark(#141413,#f0eee6);--mute:light-dark(#5e5d59,#b3b0a5);
+--oat:light-dark(#efece3,#2a2924);--line:light-dark(#dedad0,#3a3833);--card:light-dark(#ffffff,#24231f);
+--clay:#d97757;--clayd:light-dark(#b8532f,#e8916f);--olive:light-dark(#5f7444,#9db27d);--sky:light-dark(#3f78ad,#86b3dd);
+--claybg:light-dark(#f6e3d9,#3b2a22);--olivebg:light-dark(#e5ead9,#2b3222);--skybg:light-dark(#dfe9f3,#1f2c38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.1}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:12px}
+h3{font-size:20px;margin:0 0 6px}
+p{margin:0 0 14px}
+a{color:var(--clayd)}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.text{max-width:760px}
+.oat{background:var(--oat)}
+.kicker{color:var(--clayd);font-weight:700;font-size:15px;margin-bottom:10px}
+.lede{font-size:19px;color:var(--mute);max-width:760px;margin-top:16px}
+.meta{font-size:14px;color:var(--mute);margin-top:14px}
+.scroll{overflow-x:auto;display:flex;gap:6px;flex-wrap:nowrap;padding:10px 0}
+.scroll a{flex:none;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+nav.toc{position:static;background:var(--bg);border-bottom:1px solid var(--line)}
+@media(min-width:900px){nav.toc{position:sticky;top:0;z-index:5}}
+.tag{display:inline-block;font-size:12.5px;line-height:1.4;padding:1px 8px;border-radius:6px;margin:0 2px;vertical-align:2px;font-weight:500;white-space:nowrap}
+.t-auth{background:var(--skybg);color:var(--sky)}
+.t-own{background:var(--claybg);color:var(--clayd)}
+.t-2nd{background:var(--oat);color:var(--mute);border:1px dashed var(--line)}
+.t-agree{background:var(--olivebg);color:var(--olive)}
+figure{margin:24px 0}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px;max-width:760px}
+.svgw{overflow-x:auto}
+.svgw svg{display:block;width:100%;height:auto}
+.min7 svg{min-width:700px}
+svg text{fill:currentColor;font-family:"Noto Sans SC","PingFang SC",sans-serif}
+/* one image */
+.oi{display:grid;gap:10px;margin-top:28px}
+.oi .row{display:grid;gap:10px}
+.oi .l0{background:var(--card);border:1.5px solid var(--clay);border-radius:12px;padding:14px 18px}
+.oi .cols{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.oi .cols{grid-template-columns:minmax(0,1fr)}}
+.oi .col{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;position:relative}
+.oi .col h3{font-size:19px}
+.oi .col .when{font-size:13.5px;color:var(--mute);margin-bottom:8px}
+.oi .col ul{margin:0;padding-left:18px;font-size:14.5px;line-height:1.65}
+.oi .col .who{font-size:13.5px;margin-top:10px;color:var(--mute)}
+.oi .up{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;color:var(--mute);font-size:13.5px}
+@media(max-width:760px){.oi .up{display:none}}
+.oi .log{background:var(--ink);color:var(--bg);border-radius:12px;padding:14px 18px}
+.oi .log b{color:var(--clay)}
+.oi .gov{border:2px dashed var(--clay);border-radius:12px;padding:14px 18px;background:var(--claybg)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips span{background:var(--card);border-radius:999px;padding:2px 12px;font-size:14px}
+.verdict{margin-top:30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.verdict div{border-top:3px solid var(--ink);padding-top:10px;font-size:15.5px}
+.verdict b{display:block;font-family:"Noto Serif SC",serif;font-size:18px;margin-bottom:4px}
+/* bars */
+.bars{display:grid;gap:8px;margin-top:12px}
+.br{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;align-items:center;font-size:14.5px}
+.track{position:relative;height:24px;background:var(--oat);border-radius:4px}
+.track .z{position:absolute;left:50%;top:-4px;bottom:-4px;border-left:1.5px solid var(--ink)}
+.track .f{position:absolute;top:3px;bottom:3px;border-radius:3px}
+.track .v{position:absolute;top:0;font-size:13px;line-height:24px;white-space:nowrap}
+.dumb{display:grid;gap:10px;margin-top:14px}
+.dr{display:grid;grid-template-columns:9em minmax(0,1fr) 7.5em;gap:10px;align-items:center;font-size:14.5px}
+.dr .tr{position:relative;height:22px;background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat}
+.dr .a,.dr .b{position:absolute;top:5px;width:12px;height:12px;border-radius:50%;margin-left:-6px}
+.dr .a{background:var(--bg);border:2px solid var(--mute)}
+.dr .b{background:var(--clay)}
+.dr .ln{position:absolute;top:10px;height:2px;background:var(--clay);opacity:.5}
+.dr .n{font-size:13.5px;color:var(--mute);text-align:right}
+@media(max-width:560px){.dr{grid-template-columns:6.5em minmax(0,1fr) 6em}.br{grid-template-columns:6.5em minmax(0,1fr)}}
+/* cards grid */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.card p:last-child{margin-bottom:0}
+.card .q{border-left:3px solid var(--clay);padding:4px 0 4px 12px;margin-top:12px;font-size:15px}
+.card .q b{color:var(--clayd)}
+.card .why{font-size:14.5px;color:var(--mute)}
+.trend{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.trend .num{font-family:"Noto Serif SC",serif;font-size:34px;color:var(--clay);line-height:1}
+.debate{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-top:20px}
+.sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin:12px 0}
+.side{border-radius:10px;padding:12px 14px;font-size:15px}
+.side.a{background:var(--skybg)}.side.b{background:var(--olivebg)}.side.c{background:var(--claybg)}
+.side h4{margin:0 0 6px;font-size:15.5px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:700;background:var(--oat)}
+td:first-child{font-weight:500;white-space:nowrap}
+.src li{margin-bottom:6px;font-size:14.5px}
+.src{padding-left:20px}
+.callout{background:var(--claybg);border-radius:14px;padding:18px 22px;margin-top:18px}
+.own{border:1.5px solid var(--clay);border-radius:14px;padding:20px 22px;background:var(--card);margin-top:18px}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute);font-weight:500}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+<div class="kicker">Miko Research · 2026 年 12 月 30 日</div>
+<h1>Agent 记忆的争论，已经从「记不记得住」变成「什么时候压缩、算力花在哪」</h1>
+<p class="lede">从 Hatchery 的《The bitter lesson for agent memory》出发，把 miko-atlas 里四十来篇记忆相关的精读，和 12 月最新的反驳、基准与论文串成一张地图：现在的趋势、各方在吵什么、哪些方向值得做研究，以及论文和生产之间到底差在哪。</p>
+<p class="meta">标注约定：<span class="tag t-auth">作者自报</span> 数字来自作者或厂商自己的实验；<span class="tag t-2nd">二手</span> 第三方转述、本页没回到原论文核对；<span class="tag t-agree">共识</span> 对立双方都认同；<span class="tag t-own">Miko 观点</span> 我的推断，不是事实。</p>
+
+<div class="oi" aria-label="一图读懂：信息在三个时刻被压缩，底下是共同的原始日志，外面是不会因模型变强而消失的治理层">
+ <div class="l0"><b>L0 常驻层：不提问也在眼前</b> · MEMORY.md 索引、技能描述、确认过的偏好。没有它，agent 根本不知道该去查什么。<span class="tag t-agree">共识</span></div>
+ <div class="row cols">
+  <div class="col"><h3>写入时压缩</h3><div class="when">信息进来的那一刻就抽取成事实</div>
+   <ul><li>读时快、成本平，读得越多越划算</li><li>代价：要提前猜未来的问题，猜错的细节永远找不回</li></ul>
+   <div class="who">Mem0、Supermemory、Hindsight、Zep 图谱、MemoraX 训练出的写入器</div></div>
+  <div class="col"><h3>空闲时压缩（做梦）</h3><div class="when">会话之间回看多次经历，提炼成 wiki、技能、规则</div>
+   <ul><li>能看到「反复出现」的东西，能对照原文纠错</li><li>代价：弱模型做出「坏梦」，wiki 会和原文悄悄脱节</li></ul>
+   <div class="who">Anthropic Dreaming、OpenAI Dreaming V3、Letta sleep-time、Mem0 Dream</div></div>
+  <div class="col"><h3>查询时压缩</h3><div class="when">问题来了，再让模型现写检索去翻原文</div>
+   <ul><li>不丢信息，随模型变强自动变好</li><li>代价：每次读都付钱和延迟；没有问题就没法搜</li></ul>
+   <div class="who">Hatchery 原始日志 + SQL/FTS、RLM 现写检索程序、Letta 轨迹搜索</div></div>
+ </div>
+ <div class="up"><span>↑ 抽取</span><span>↑ 重放 + 整理</span><span>↑ 搜索 + 回读</span></div>
+ <div class="log"><b>L2 原始事件日志</b> · 只追加、可检索、每条派生记忆都能指回来。2026 年 12 月，连站在对立面的 Hatchery、Hindsight、Maximem 都同意：这一层必须有。<span class="tag t-agree">共识</span></div>
+ <div class="gov"><b>治理层：模型变强也不会自己消失</b>
+  <div class="chips"><span>来源与可信度</span><span>事实何时成立 vs 何时写下</span><span>删除传播到 wiki 和技能</span><span>租户隔离</span><span>写入路径投毒</span><span>多 agent 并发写</span></div></div>
+</div>
+
+<div class="verdict">
+ <div><b>地基定了</b>原始日志当唯一事实来源，派生记忆只是加速层。争论在上面三格。</div>
+ <div><b>真正的变量是算力放哪</b>查询时每读一次付一次，写入时付一次反复用。谁更省，取决于读多少次、问题好不好猜。</div>
+ <div><b>评测在换题</b>从「问一句答一句」转向「从经验里学会做事」，并开始要求报告延迟、token 和方差。</div>
+ <div><b>研究和产品错位</b>产品全在发 dreaming，论文里离线整理占比不到 1%；删除、隔离、来源几乎没人测。</div>
+</div>
+</div>
+</header>
+
+<nav class="toc band" style="padding-block:6px" aria-label="章节">
+<div class="wrap scroll">
+<a href="#origin">起点：苦涩的教训</a><a href="#trends">六个趋势</a><a href="#debates">五场争论</a><a href="#research">值得做的研究</a><a href="#gap">研究 vs 工业</a><a href="#miko">Miko 的看法</a><a href="#sources">来源</a>
+</div>
+</nav>
+
+<!-- ORIGIN -->
+<section class="band" id="origin">
+<div class="wrap">
+<div class="text">
+<div class="kicker">起点</div>
+<h2>Hatchery 说：别猜未来的问题，把原文留着让模型自己查</h2>
+<p>2026 年 12 月 2 日，Hatchery 的 Arjun Kumar 发表《The bitter lesson for agent memory》。他把记忆定义成「能降低未来不确定性的过去信息」，并把现有方案分成开环（按固定管线抽取、总结）和闭环（让 agent 用工具自己读写）。实验的做法很朴素：每一轮对话原样追加进日志，agent 只拿到 SQL 和全文检索工具，自己去翻。<span class="tag t-auth">作者自报</span></p>
+<p>他的核心论点是：写入时的抽取和整理，是在不知道未来问题的情况下提前压缩，一定会丢掉某些后来才重要的细节；把压缩推迟到查询时，就能吃到模型变强的红利。这正是 Sutton「苦涩的教训」在记忆上的版本。</p>
+</div>
+
+<div class="grid2">
+<figure class="card" style="margin:0">
+<h3>在 DolphinBench 上，原始日志又准又便宜</h3>
+<div class="svgw">
+<svg viewBox="0 0 640 360" role="img" aria-label="DolphinBench 600 题，准确率对每次完整评测成本：原始日志 85.7%、4.73 美元，位于左上角；其他记忆系统成本高出数倍到数十倍">
+<g stroke="var(--line)" stroke-width="1">
+<line x1="60" y1="40" x2="610" y2="40"/><line x1="60" y1="126.7" x2="610" y2="126.7"/><line x1="60" y1="213.3" x2="610" y2="213.3"/><line x1="60" y1="300" x2="610" y2="300" stroke="currentColor"/>
+</g>
+<g font-size="13" text-anchor="end"><text x="52" y="44">90%</text><text x="52" y="131">80%</text><text x="52" y="217">70%</text><text x="52" y="304">60%</text></g>
+<g font-size="13" text-anchor="middle"><text x="126.9" y="322">$5</text><text x="217.7" y="322">$10</text><text x="337.7" y="322">$25</text><text x="428.4" y="322">$50</text><text x="519.2" y="322">$100</text><text x="335" y="348">跑完 600 题的成本（对数刻度）</text></g>
+<g fill="var(--mute)"><circle cx="239.7" cy="92" r="7"/><circle cx="474.6" cy="100.7" r="7"/><circle cx="514.1" cy="207.3" r="7"/><circle cx="497.5" cy="217.7" r="7"/><circle cx="565.9" cy="226.3" r="7"/><circle cx="455.6" cy="250.6" r="7"/></g>
+<circle cx="119.7" cy="77.3" r="9" fill="var(--clay)"/>
+<g font-size="13">
+<text x="133" y="72" font-weight="700" fill="var(--clayd)">原始日志 85.7%</text>
+<text x="252" y="96">Graphon 84.0%（自报）</text>
+<text x="474.6" y="86" text-anchor="middle">Supermemory 83.0%（自报）</text>
+<text x="526" y="202">Mem0 70.7%</text>
+<text x="486" y="222" text-anchor="end">Hindsight 69.5%</text>
+<text x="565.9" y="250" text-anchor="middle">Honcho 68.5%</text>
+<text x="443" y="270" text-anchor="end">内置记忆 65.7%</text>
+</g>
+</svg></div>
+<figcaption>数据来自 Hatchery 原文。各系统数字来源不一：两家为自报，其余来自排行榜，并非同一配置下复跑。Hindsight 在 12 月 7 日的回应里说排行榜上它的分数是错的。</figcaption>
+</figure>
+
+<figure class="card" style="margin:0">
+<h3>Wiki 只帮了弱模型，最强的模型略微变差</h3>
+<p class="why" style="margin-bottom:4px">CL-Bench 数据库探索任务，给原始日志再加一份「做梦」写出的 wiki 后，平均奖励的变化</p>
+<div class="bars" id="wikibars"></div>
+<figcaption>Hatchery 原文，40 个 SQL episode，3 到 5 次平均；GPT-6.1 Sol 和 Opus 的差值在运行波动范围内。作者据此说 wiki 是「弱模型的脚手架」。<span class="tag t-auth">作者自报</span></figcaption>
+</figure>
+</div>
+
+<div class="text" style="margin-top:26px">
+<p>文章还给了一个没实现、没评测的设计：L0 热缓存（零跳）、L1 索引（一跳）、L2 不可变日志（无损）。这张三层图后来几乎被所有回应者接了过去，包括反对它的人。12 月 23 日的续篇更进一步，让模型在 REPL 里现写检索程序、并行调用小模型处理结果，在 Letta 的 FrontierMemory 上把 Opus 5.5 从 55.6% 提到 71.1%，成本持平。<span class="tag t-auth">作者自报，15 题 × 3 次</span></p>
+<p><b>需要带着读的地方：</b>作者公司在推自家的日志库；提示词在 BEAM 的 20 道题上调过；延迟只定性讨论；LongMemEval V2 输给了一个用 grep 读文件的方案。这些都写在原文里，不是挑刺。</p>
+</div>
+</div>
+</section>
+
+<!-- TRENDS -->
+<section class="band oat" id="trends">
+<div class="wrap">
+<div class="text">
+<div class="kicker">趋势</div>
+<h2>六个正在发生的转向</h2>
+<p>趋势按「证据有多硬」排序，越往下越是正在冒头、还没定型的。</p>
+</div>
+
+<div class="trend"><div class="num">1</div><div>
+<h3>原始日志从「备份」升级成地基</h3>
+<p>Anthropic 的四层记忆把会话记录放在最底层，当作事实的最终来源；Karpathy 的个人知识库把原始材料和模型笔记分开存、用反向链接连起来；Hatchery 直接只用日志。反对 Hatchery 的 Hindsight 和 Maximem 也明确说「保留原始日志是对的」，分歧只在上面要不要再加一层。<span class="tag t-agree">共识</span></p>
+<p>它带来的变化是：派生记忆的地位从「真相」降成「缓存」。缓存就要有出处、有效期、能失效。</p>
+</div></div>
+
+<div class="trend"><div class="num">2</div><div>
+<h3>复杂度从写入管线搬到了夜里</h3>
+<p>2024 到 2025 年的记忆层是一条精巧的写入管线：抽取、判定增删改、写进向量库和图库。2026 年这些脚手架在被拆：Mem0 v2 改成只追加，Letta 换成 git 文件。复杂度没消失，挪进了离线整理。Anthropic（5 月）、OpenAI Dreaming V3（6 月，免费用户服务成本降约 5 倍）、Letta、Mem0 都已上线后台整理。OpenAI 的例子很说明问题：「七月要去新加坡」在旅行结束后要自己变成「去过新加坡」。</p>
+</div></div>
+
+<div class="trend"><div class="num">3</div><div>
+<h3>评测从「记住了没有」换成「学会了没有」</h3>
+<p>LoCoMo 正在饱和、同一个系统在不同人手里能差二三十分。新一批基准换了问题：CL-Bench 和 FrontierMemory 测从经验里学会做事；DejaVuBench（NVIDIA 与 EPFL，12 月）让 agent 在 600 万到 3500 万 token 的任务流里跑，中途改政策、插干扰；Hindsight 自建的 TriageBench 测后台工单。新基准一个共同发现是：记忆<b>省 token 比提成功率更可靠</b>。DejaVuBench 里带记忆的种子间标准差高达 41 分，不带记忆最多 5 分。<span class="tag t-auth">作者自报</span></p>
+</div></div>
+
+<div class="trend"><div class="num">4</div><div>
+<h3>检索变成模型现写的程序</h3>
+<p>「agent 记忆 = 向量库」是 2023 年的直觉。现在向量、BM25、图遍历、SQL、读文件都只是工具箱里的一件，由模型按问题组合；Hatchery 的续篇把这件事推到头，让模型现场写检索算法。Anthropic 的 Contextual Retrieval、Cursor 的按需发现上下文、工具搜索，是同一方向在不同层的落地。</p>
+</div></div>
+
+<div class="trend"><div class="num">5</div><div>
+<h3>时间和失效成了一等公民</h3>
+<p>Zep 把「事实何时成立」和「系统何时写下」分开记；MemCtrl（12 月）把记忆控制拆成三种：别写、彻底删、这次先别用；chael 的主动上下文工程（12 月 21 日）给每个 agent 记下带版本的读集，源头改了只把差异推给受影响的人，还发现「送到了」和「采纳了」要分开测。我们自己的札记也撞上过：把「这周改到周四」记成「每周四」，当天问答对，下周问才露馅。</p>
+</div></div>
+
+<div class="trend"><div class="num">6</div><div>
+<h3>记忆变成攻击面，写入路径开始被治理</h3>
+<p>记忆让一次提示注入变成永久的。华为加拿大的 MPBench（6 月）在两个开源 agent 上测出：恶意指令被写进记忆的成功率 34% 和 67%，之后真正影响新会话的比例 17% 和 65%；最好的现成防御只抓到约 68%，弱信号攻击只抓到 42.5%。写入越积极、自动注入越多的系统越容易中招。<span class="tag t-auth">作者自报，单一模型</span></p>
+</div></div>
+
+<figure>
+<h3 style="margin-top:20px">论文在往哪儿跑：2026 年各主题占记忆论文的比例</h3>
+<div class="dumb" id="dumb"></div>
+<figcaption>空心点是起始年份、实心点是 2026 年（数据到 10 月 21 日）。来源：OpenChamber《State of AI agent memory 2026》，用 Claude Haiku 5.5 读 15,603 篇摘要分类出 3,283 篇核心论文。作者是做记忆工具的厂商，分类靠模型和关键词，2023、2024 年样本很小，只看方向。<span class="tag t-2nd">二手</span></figcaption>
+</figure>
+</div>
+</section>
+
+<!-- DEBATES -->
+<section class="band" id="debates">
+<div class="wrap">
+<div class="text">
+<div class="kicker">热议点</div>
+<h2>五场还没吵完的争论</h2>
+<p>每场列出各方立场。多数争论吵到最后，都会落回同一个问题：信息在什么时候被压缩，代价由谁付。</p>
+</div>
+
+<div class="debate">
+<h3>① 原始日志 + 搜索，还是写入时就学好的记忆？</h3>
+<div class="sides">
+ <div class="side a"><h4>Hatchery：推迟压缩</h4>写入时的压缩是在猜未来问题，猜错就丢。原始日志随模型变强自动变强，在五个基准上追平或超过专门系统。</div>
+ <div class="side b"><h4>Hindsight（12 月 7 日）：算力放哪才是问题</h4>搜索每次读都在主模型上花钱；写入时学习只在小模型上花一次。Haiku 5.5 下：DolphinBench 打平（71.3% 对 70.3%），中位响应 15.2 秒对 22.9 秒；CL-Bench 0.515 对 0.333；工单越多，日志的单张成本涨到 2.3 倍。<span class="tag t-auth">作者自报</span></div>
+ <div class="side c"><h4>Maximem（12 月 4 日，28 日重写）：日志是地板</h4>日志该留，但基准没报每个答案的 token 和等待时间；BEAM 10M 上一次检索中位读 10.5 万 token、例题要等 37 到 221 秒。日志还管不了租户隔离、删除和主动提醒。<span class="tag t-auth">作者自报</span></div>
+</div>
+<figure style="margin:8px 0 0">
+<div class="svgw min7">
+<svg viewBox="0 0 760 300" role="img" aria-label="示意图：累计成本随读取次数增长。查询时搜索没有前期成本但每次读都付费且随历史变长而变贵，写入时学习有前期成本但之后几乎平；两条线在某个读取次数交叉">
+<line x1="70" y1="250" x2="720" y2="250" stroke="currentColor"/><line x1="70" y1="30" x2="70" y2="250" stroke="currentColor"/>
+<text x="395" y="285" text-anchor="middle" font-size="14">同一段历史被读取的次数 →</text>
+<text x="24" y="140" font-size="14" transform="rotate(-90 24 140)" text-anchor="middle">累计成本 →</text>
+<path d="M70 250 C 250 225, 420 160, 710 45" fill="none" stroke="var(--sky)" stroke-width="3"/>
+<path d="M70 175 L 140 168 C 300 160, 500 150, 710 140" fill="none" stroke="var(--olive)" stroke-width="3"/>
+<circle cx="372" cy="156" r="7" fill="var(--clay)"/>
+<text x="384" y="186" font-size="14" fill="var(--clayd)" font-weight="700">盈亏点</text>
+<text x="384" y="204" font-size="13">取决于读多少次、问题能不能预测</text>
+<text x="600" y="58" font-size="14" fill="var(--sky)" font-weight="700">查询时搜索</text>
+<text x="600" y="76" font-size="13">历史越长，每次越贵</text>
+<text x="560" y="128" font-size="14" fill="var(--olive)" font-weight="700">写入时学习</text>
+<text x="90" y="166" font-size="13">先付一次整理费</text>
+</svg></div>
+<figcaption>示意图，不是测量数据。Letta 的 sleep-time compute 论文给过同一个结论：问题可预测时预先算划算，不可预测时留给查询时。</figcaption>
+</figure>
+</div>
+
+<div class="debate">
+<h3>② 做梦到底帮谁？</h3>
+<div class="sides">
+ <div class="side a"><h4>Hatchery：强模型不需要 wiki</h4>CL-Bench 上 wiki 让 Sonnet 5.5 涨 0.227、Haiku 涨 0.134，Opus 5.5 反而跌 0.011。</div>
+ <div class="side b"><h4>Letta（12 月 4 日）：前沿模型做的梦更强</h4>FrontierMemory 上，用前沿模型做梦比只搜轨迹最多强 1.4 倍、便宜 1.5 倍；低推理强度时搜索几乎等于没有记忆，因为 agent 不知道该搜。弱模型的「坏梦不如不做」。<span class="tag t-auth">作者自报</span></div>
+</div>
+<figure style="margin:8px 0 0">
+<div class="svgw min7">
+<svg viewBox="0 0 760 330" role="img" aria-label="二乘二示意：横轴是做梦的模型强弱，纵轴是干活的模型强弱。两篇文章的结果落在不同格子里，并不矛盾">
+<rect x="160" y="30" width="270" height="130" fill="var(--olivebg)" rx="10"/>
+<rect x="440" y="30" width="270" height="130" fill="var(--oat)" rx="10"/>
+<rect x="160" y="170" width="270" height="130" fill="var(--claybg)" rx="10"/>
+<rect x="440" y="170" width="270" height="130" fill="var(--skybg)" rx="10"/>
+<text x="295" y="20" text-anchor="middle" font-size="14" font-weight="700">做梦的是强模型</text>
+<text x="575" y="20" text-anchor="middle" font-size="14" font-weight="700">做梦的是弱模型</text>
+<text x="140" y="95" text-anchor="end" font-size="14" font-weight="700">干活的是强模型</text>
+<text x="140" y="240" text-anchor="end" font-size="14" font-weight="700">干活的是弱模型</text>
+<g font-size="13.5">
+<text x="176" y="62">Letta：梦出的记忆最多强 1.4 倍</text>
+<text x="176" y="84">Hatchery：wiki 对 Opus 几乎无效</text>
+<text x="176" y="112">→ 价值在「学会做法」，不在复述事实</text>
+<text x="456" y="62">风险最高：坏梦覆盖了强模型</text>
+<text x="456" y="84">本可以自己从原文重建的东西</text>
+<text x="456" y="112">→ 保留原文入口，wiki 只当线索</text>
+<text x="176" y="202">收益最大：Sonnet +0.227</text>
+<text x="176" y="224">相当于把强模型的理解蒸馏给弱模型</text>
+<text x="176" y="252">→ 企业里最常见、最该测的组合</text>
+<text x="456" y="202">Letta：坏梦不如直接搜索</text>
+<text x="456" y="230">→ 宁可只留日志 + 索引</text>
+</g>
+</svg></div>
+<figcaption><span class="tag t-own">Miko 观点</span> 两篇文章不矛盾，测的是不同格子：Hatchery 的 wiki 由同一个模型写同一个模型读，测的是复述；Letta 测的是从多次经历里学会做法，而且做梦的模型更强。值得问的不是「要不要做梦」，而是「谁梦、梦给谁、梦出来的东西能否回到原文」。</figcaption>
+</figure>
+</div>
+
+<div class="debate">
+<h3>③ 没有问题时，搜什么？</h3>
+<div class="sides">
+ <div class="side a"><h4>搜索派的盲点</h4>Maximem 举例：用户说过不走收费路，agent 规划路线时根本想不到去搜，得分为零。Letta 也看到：低推理强度下 agent 不知道何时该搜。</div>
+ <div class="side b"><h4>注入派的代价</h4>常驻层每多一个 token 都在消耗注意力，Claude Code 建议索引控制在 200 行内；注入错的规则会扩散到每次会话。</div>
+</div>
+<p style="margin:0">这场争论的实质是：<b>常驻层装什么</b>。双方都同意要有一个不用提问就在眼前的小层，分歧在它由谁维护、多大、多久刷新。</p>
+</div>
+
+<div class="debate">
+<h3>④ 记忆放在 token 里，还是放进权重？</h3>
+<div class="sides">
+ <div class="side a"><h4>权重派</h4>Titans、Nested Learning 把不同更新频率的记忆做进模型。论文《Memory-Centric Continual Learning》（10 月）也承认，记忆和参数学习怎么结合是开放问题。</div>
+ <div class="side b"><h4>token 派（目前占上风）</h4>token 里的记忆可读、可改、可删、可审计、可跨模型迁移。FrontierMemory 发现 Opus 5.5 写的记忆交给 GPT-6 Sol 一样有效。论文里权重记忆的占比从 14.0% 降到 7.4%。<span class="tag t-2nd">二手</span></div>
+</div>
+</div>
+
+<div class="debate">
+<h3>⑤ 谁决定记什么：模型自己、训练出的策略，还是规则？</h3>
+<div class="sides">
+ <div class="side a"><h4>交给模型</h4>Anthropic 发现给强模型加「只记失败」这类固定规则反而掉分；宝可梦实验里强模型只写 9 份文件拿 4 枚徽章，弱模型写 413 份拿 1 枚。</div>
+ <div class="side b"><h4>训练专门的写入器</h4>MemoraX 在 9B 模型上用两段 RL 专训「写」，压短一半只掉约 3 分；Letta 也主张训练 memory model。论文里「训练出的策略」占比从 13.5% 升到 19.4%。<span class="tag t-auth">作者自报</span></div>
+ <div class="side c"><h4>但谁来验收？</h4>DejaVuBench：agent 会把一次性的、甚至错误的规则存下来，之后不检查就反复套用，早期错误沿任务流扩散。换存储后端解决不了。</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- RESEARCH -->
+<section class="band oat" id="research">
+<div class="wrap">
+<div class="text">
+<div class="kicker">研究方向</div>
+<h2>八个值得花时间的方向</h2>
+<p>筛选标准有两条：模型变强不会自动解决它；现在做正是时候，因为有了新的基准、新的失败案例或产品压力。每个方向都附一个具体、能做实验的开放问题。<span class="tag t-own">Miko 观点</span></p>
+</div>
+<div class="grid2" id="rdirs"></div>
+</div>
+</section>
+
+<!-- GAP -->
+<section class="band" id="gap">
+<div class="wrap">
+<div class="text">
+<div class="kicker">研究 vs 工业</div>
+<h2>论文在测「能不能找到」，生产在乎「找到之后会不会出事」</h2>
+<p>《Memory-Centric Continual Learning》给了一个很好用的框架：记忆要连过四道门才算有用。用它来对照，论文和生产的落点差得很清楚。</p>
+</div>
+
+<figure>
+<div class="svgw min7">
+<svg viewBox="0 0 960 250" role="img" aria-label="四道门：保存、可达、被用、生效。多数基准测前两道，生产关心后两道，以及四道门之外的治理问题">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g font-size="15" font-weight="700" text-anchor="middle">
+<rect x="20" y="70" width="180" height="80" rx="12" fill="var(--skybg)"/><text x="110" y="104">保存</text>
+<rect x="250" y="70" width="180" height="80" rx="12" fill="var(--skybg)"/><text x="340" y="104">可达</text>
+<rect x="480" y="70" width="180" height="80" rx="12" fill="var(--claybg)"/><text x="570" y="104">被用</text>
+<rect x="710" y="70" width="180" height="80" rx="12" fill="var(--claybg)"/><text x="800" y="104">生效</text>
+</g>
+<g font-size="13" text-anchor="middle">
+<text x="110" y="128">该记的写下来了吗</text><text x="340" y="128">需要时找得回来吗</text><text x="570" y="128">找回后真的用了吗</text><text x="800" y="128">用了以后结果变好吗</text>
+</g>
+<g stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"><line x1="202" y1="110" x2="246" y2="110"/><line x1="432" y1="110" x2="476" y2="110"/><line x1="662" y1="110" x2="706" y2="110"/></g>
+<path d="M20 40 H430" stroke="var(--sky)" stroke-width="4"/><text x="225" y="30" text-anchor="middle" font-size="14" fill="var(--sky)" font-weight="700">LoCoMo、LongMemEval 等多数基准测到这里</text>
+<path d="M480 180 H890" stroke="var(--clay)" stroke-width="4"/><text x="685" y="204" text-anchor="middle" font-size="14" fill="var(--clayd)" font-weight="700">生产真正关心这里（chael：送达 ≠ 采纳）</text>
+<text x="480" y="236" text-anchor="middle" font-size="13">门外还有：每个答案的成本和延迟 · 删除 · 隔离 · 来源 · 方差</text>
+</svg></div>
+<figcaption>四道门的说法来自 arXiv 2610.29357（2026-10-21）。基准落点是我的归纳；CL-Bench、FrontierMemory、DejaVuBench 已经开始测「生效」。</figcaption>
+</figure>
+
+<div class="scroll" style="display:block">
+<table class="stack">
+<thead><tr><th>维度</th><th>论文通常优化</th><th>生产真正需要</th><th>值得讨论的点</th></tr></thead>
+<tbody id="gaptable"></tbody>
+</table>
+</div>
+
+<figure style="margin-top:34px">
+<h3>产品都在做的事，论文几乎没人研究</h3>
+<p class="why">2026 年各主题占记忆核心论文的比例。陶土色是 2026 年主流产品已经上线、正在承担风险的能力。</p>
+<div class="bars" id="attnbars"></div>
+<figcaption>比例来自 OpenChamber 的论文统计 <span class="tag t-2nd">二手</span>；「产品已上线」是我的判断，依据是 Anthropic、OpenAI、Letta、Mem0 的公开发布。关键词分类可能漏掉不用 sleep、consolidation 这些词的论文，所以 0.9% 只能看数量级。</figcaption>
+</figure>
+
+<div class="callout">
+<b>最值得拿出来讨论的三处错位</b>
+<p style="margin:8px 0 0"><b>一、离线整理。</b>四家主流厂商都在发 dreaming，论文里只占 0.9%。厂商有数据、有日志、有用户，学界没有，所以这块的知识几乎全在厂商博客里，而且全是自报。</p>
+<p style="margin:8px 0 0"><b>二、删除和隔离。</b>有研究转述称六个系统里没有一个能端到端完成 1.5% 以上的遗忘请求 <span class="tag t-2nd">二手</span>；一项对线上多租户服务的研究发现了子租户越权。实验室基准不会暴露这类问题。</p>
+<p style="margin:8px 0 0"><b>三、记忆和 harness 是耦合的。</b>论文把记忆当独立模块测，生产里它和压缩、KV 缓存、工具定义、子 agent 交接绑在一起。转述的一项研究称 Claude Code 的压缩在五轮后只保住 10% 的安全规则，按类型压缩能保住 96% <span class="tag t-2nd">二手</span>；MiniMax 的做法是把跨段必须保住的纠正放进窗口外的账本，不放进摘要。</p>
+</div>
+</div>
+</section>
+
+<!-- MIKO -->
+<section class="band oat" id="miko">
+<div class="wrap">
+<div class="text">
+<div class="kicker">Miko 的看法</div>
+<h2>把记忆当成一个带账本的缓存系统来设计</h2>
+<p>以下都是 <span class="tag t-own">Miko 观点</span>。</p>
+</div>
+
+<div class="own">
+<h3>一、争论该改写成一个调度问题</h3>
+<p>与其问「日志还是记忆系统」，不如问：<b>这一类信息该在哪个时刻被压缩</b>。决定它的是三个量：会被读多少次、问题能不能提前猜到、事实变得多快。</p>
+<figure style="margin:10px 0 0">
+<div class="svgw min7">
+<svg viewBox="0 0 900 270" role="img" aria-label="决策流：一类信息先问是否经常被读，再问问题是否可预测、事实是否稳定，分别路由到写入时、空闲时、查询时压缩">
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect x="10" y="105" width="140" height="60" rx="10" fill="var(--card)" stroke="currentColor"/>
+<text x="80" y="132" text-anchor="middle" font-size="14" font-weight="700">一类信息</text><text x="80" y="152" text-anchor="middle" font-size="12.5">偏好 / 做法 / 细节</text>
+<rect x="210" y="105" width="150" height="60" rx="30" fill="var(--oat)" stroke="currentColor"/>
+<text x="285" y="140" text-anchor="middle" font-size="14">会被经常读？</text>
+<rect x="430" y="35" width="170" height="60" rx="30" fill="var(--oat)" stroke="currentColor"/>
+<text x="515" y="70" text-anchor="middle" font-size="14">问题可预测、事实稳定？</text>
+<rect x="680" y="10" width="210" height="56" rx="10" fill="var(--olivebg)"/>
+<text x="785" y="34" text-anchor="middle" font-size="14" font-weight="700">写入时 · L0 常驻</text><text x="785" y="54" text-anchor="middle" font-size="12.5">确认过的偏好、身份、硬约束</text>
+<rect x="680" y="85" width="210" height="56" rx="10" fill="var(--claybg)"/>
+<text x="785" y="109" text-anchor="middle" font-size="14" font-weight="700">空闲时 · 做梦</text><text x="785" y="129" text-anchor="middle" font-size="12.5">做法、技能、索引和线索</text>
+<rect x="680" y="190" width="210" height="56" rx="10" fill="var(--skybg)"/>
+<text x="785" y="214" text-anchor="middle" font-size="14" font-weight="700">查询时 · 回原文</text><text x="785" y="234" text-anchor="middle" font-size="12.5">罕见细节、变化快的事实</text>
+<g stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#ar2)">
+<line x1="150" y1="135" x2="206" y2="135"/>
+<path d="M360 125 C 390 110, 400 80, 426 70"/>
+<path d="M360 148 C 450 190, 560 215, 676 218"/>
+<path d="M600 58 C 630 48, 650 40, 676 38"/>
+<path d="M600 75 C 630 95, 650 108, 676 112"/>
+</g>
+<g font-size="12.5"><text x="370" y="96">是</text><text x="470" y="198">否</text><text x="622" y="38">是</text><text x="618" y="104">否：提炼成线索</text></g>
+</svg></div>
+<figcaption>任何一格产出的派生记忆，都带着指回 L2 原文的出处。</figcaption>
+</figure>
+</div>
+
+<div class="grid2">
+<div class="own" style="margin:0">
+<h3>二、记忆的难题正在变回数据库的老问题</h3>
+<p>一旦承认派生记忆是日志上的缓存，剩下的难题就很熟悉了：过时是<b>缓存失效</b>，删除是<b>血缘级联</b>，投毒是<b>不可信来源分级</b>，多 agent 互相覆盖是<b>一致性模型</b>，「这周改到周四」是<b>双时间轴</b>。每条派生记忆至少该带：来源事件 id、事实成立时间、写入时间、适用范围、写入者、可信度、是否经人确认。</p>
+<p style="margin:0">这对做基础设施的人是好消息：模型变强解决的是「理解和判断」，这些「责任和约束」类问题会留给系统，而且记忆越多越重要。</p>
+</div>
+<div class="own" style="margin:0">
+<h3>三、对企业级多 agent 平台的具体建议</h3>
+<p>会话存储就是 L2，把血缘和租户隔离做在存储层，而不是写进提示词。做梦当作批处理任务，只产出 diff，过了评测门才合入，能回滚。常驻层按 agent 角色裁剪，设字数预算。评测看「生效」门：同一批重复任务的成功率、每个正确答案的成本、p95 延迟和种子方差一起报。交接时记下读集，源头变了推差异，并单独统计采纳率。</p>
+</div>
+</div>
+
+<div class="own">
+<h3>四、2027 年会看到什么</h3>
+<p style="margin-bottom:6px"><b>把握高：</b>「日志 + 小常驻层 + 做梦」的混合成为默认架构，纯日志派和纯抽取派都会往中间靠。Hatchery 的三层图和 Hindsight 的「日志之上加学习」已经是同一张图。</p>
+<p style="margin-bottom:6px"><b>把握高：</b>记忆基准如果不报每答案 token、延迟和方差，会越来越没人信。</p>
+<p style="margin-bottom:6px"><b>把握中：</b>专门训练的小型写入和做梦模型进入生产，因为做梦正在变成一大块推理负载，而用前沿模型做梦太贵。</p>
+<p style="margin-bottom:6px"><b>把握中：</b>至少一起有影响的记忆投毒事件，推动「写入路径来源标记 + 写入审查」成为企业采购的硬门槛。</p>
+<p style="margin:0"><b>把握中低：</b>权重内记忆在窄场景落地，但不会取代 token 里的记忆，因为删不掉、审计不了。</p>
+</div>
+
+<div class="own">
+<h3>五、可以拿去和团队讨论的问题</h3>
+<ul style="margin:0;padding-left:20px">
+<li>我们的记忆每条能指回原始会话吗？删掉一段会话，哪些摘要、技能、画像会跟着失效？</li>
+<li>做梦用的模型和干活的模型是同一个吗？如果做梦的更弱，wiki 会不会盖住干活模型本来能从原文看到的东西？</li>
+<li>我们测过「没有问题可搜」的召回吗？哪些约束必须常驻，预算多少？</li>
+<li>同一段历史平均被读几次？按这个数算，查询时搜索和写入时整理哪个更省？</li>
+<li>工具结果、网页、邮件里的文字能直接写进长期记忆吗？写入前谁来过滤？</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- SOURCES -->
+<section class="band" id="sources">
+<div class="wrap text">
+<div class="kicker">来源</div>
+<h2>读了什么，信到什么程度</h2>
+<h3 style="margin-top:16px">12 月这轮讨论</h3>
+<ul class="src">
+<li>Hatchery · Arjun Kumar，<a href="https://hatchery.build/blog/the-bitter-lesson-for-agent-memory">The bitter lesson for agent memory</a>，2026-12-02（作者推自家日志库，数字自报）</li>
+<li>Hatchery，<a href="https://hatchery.build/blog/generating-retrieval-algorithms-at-test-time">Generating retrieval algorithms at test time</a>，2026-12-23（15 题、3 次）</li>
+<li>Hindsight · Nicolò Boschi，<a href="https://hindsight.ai/oss/blog/2026/12/07/bitter-lesson-of-the-bitter-lesson">The bitter lesson of the bitter lesson for agent memory</a>，2026-12-07（被比较方之一，自己声明）</li>
+<li>Maximem · Gaurav Dadhich，<a href="https://www.maximem.ai/blog/raw-event-log-vs-agent-memory">Do you need agent memory, or are raw logs enough?</a>，2026-12-04，12-28 重写（做记忆产品，自己声明）</li>
+<li>Letta，<a href="https://www.letta.com/blog/is-search-all-you-need/">Is trajectory search all you need for agent memory?</a>，2026-12-04</li>
+<li>Fan 等（NVIDIA、EPFL），<a href="https://arxiv.org/pdf/2612.10884v1">DejaVuBench</a>，arXiv 2612.10884，2026 年 12 月</li>
+<li>MemoraX，<a href="https://arxiv.org/abs/2612.37536">W1 记忆写入器</a>，arXiv 2612.37536；Tong 等，<a href="https://arxiv.org/abs/2612.16892v1">MemCtrl</a>，arXiv 2612.16892；Chenyu Zhu，<a href="https://chael-chael.github.io/blog/proactive-context-engineering/">Proactive context engineering</a>，2026-12-21</li>
+</ul>
+<h3>更早的基础</h3>
+<ul class="src">
+<li>Anthropic，<a href="https://www.anthropic.com/research/components-of-agent-memory">The components of agent memory</a>，2026-11-06</li>
+<li>OpenAI，<a href="https://openai.com/index/chatgpt-memory-dreaming/">Dreaming: better memory for ChatGPT</a>，2026-06-04</li>
+<li>Dash 等（华为加拿大），<a href="https://arxiv.org/html/2606.04329">Memory poisoning attacks in LLM agents（MPBench）</a>，arXiv 2606.04329，2026-06</li>
+<li><a href="https://arxiv.org/html/2610.29357">Memory-Centric Continual Learning for AI Agents</a>，arXiv 2610.29357，2026-10-21</li>
+<li>OpenChamber，<a href="https://openchamber.dev/blog/agent-memory-research/">State of AI agent memory 2026</a>，2026-10-25（厂商、模型分类，二手）</li>
+<li>Zep，<a href="https://arxiv.org/abs/2501.13956v1">时序知识图谱</a>，2025-01；Letta 等，<a href="https://arxiv.org/abs/2504.13171">Sleep-time compute</a>，2025-04</li>
+</ul>
+<h3>miko-atlas 里的相关精读</h3>
+<ul class="src">
+<li><a href="https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-19-agent-memory-deep-research/writeup.html">Agent 记忆深度解读：从对话缓冲到「做梦」</a>（12 月 19 日，发展史和各家方案在那页）</li>
+<li><a href="https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-18-agent-memory-field-guide/">Agent Memory：从记住，到学会</a>、<a href="https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-26-memory-exceptions/">记住了「这周改到周四」，下周怎么办？</a>、<a href="https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-23-memorax-w1-memory-writer/">MemoraX W1</a>、<a href="https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-16-context-compaction/">上下文压缩</a>，以及 chasen_liao 两篇、Databricks、MiniMax Bunny、Letta 集群等</li>
+</ul>
+<h3>没核实的</h3>
+<p style="font-size:14.5px;color:var(--mute)">标了「二手」的数字都没回到原论文：OpenChamber 的各主题占比、遗忘请求 1.5%、压缩保留安全规则 10% 对 96%、多租户越权案例、权重记忆占比。厂商之间互相引用的排行榜分数也没有第三方复跑。本页没有复跑任何实验。</p>
+</div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const wiki=[["Opus 5.5",-0.011],["GPT-6.1 Terra",-0.004],["GPT-6.1 Sol",0.039],["GPT-6 Luna",0.118],["Haiku 5.5",0.134],["Sonnet 5.5",0.227]];
+$('wikibars').innerHTML=wiki.map(([m,v])=>{const w=Math.abs(v)/0.25*50;const pos=v>=0;
+return `<div class="br"><span>${esc(m)}</span><div class="track"><div class="z"></div><div class="f" style="${pos?'left:50%':'right:50%'};width:${w}%;background:${pos?'var(--olive)':'var(--clay)'}"></div><span class="v" style="${pos?`left:calc(50% + ${w}% + 6px)`:`right:calc(50% + ${w}% + 6px)`}">${v>0?'+':''}${v.toFixed(3)}</span></div></div>`}).join('');
+
+const dumb=[["检索",35.2,54.2,"2023"],["长程任务",5.6,22.5,"2024"],["遗忘与修剪",12.6,18.6,"2024"],["写入准入与治理",1.9,10.2,"2024"],["自我进化",2.3,9.8,"2024"],["程序记忆与技能",2.3,8.4,"2024"],["记忆投毒",1.4,6.1,"2024"],["权重内记忆",14.0,7.4,"2024"],["工作记忆",11.0,4.4,"2023"]];
+const mx=60;
+$('dumb').innerHTML=dumb.map(([n,a,b,y])=>{const pa=a/mx*100,pb=b/mx*100,l=Math.min(pa,pb),w=Math.abs(pb-pa);
+return `<div class="dr"><span>${esc(n)}</span><div class="tr"><div class="ln" style="left:${l}%;width:${w}%"></div><div class="a" style="left:${pa}%"></div><div class="b" style="left:${pb}%"></div></div><span class="n">${a}% → <b style="color:var(--ink)">${b}%</b></span></div>`}).join('')+`<div class="dr"><span></span><span style="font-size:13px;color:var(--mute)">空心：${esc('2023 或 2024')}　实心：2026</span><span></span></div>`;
+
+const attn=[["检索",54.2,0],["长程任务",22.5,1],["遗忘与修剪",18.6,1],["服务层与成本",13.0,1],["写入准入与治理",10.2,1],["记忆投毒",6.1,0],["多模态记忆",2.9,0],["记忆自检",1.1,0],["离线整理（做梦）",0.9,1],["删除 / 被遗忘权",0.6,1]];
+$('attnbars').innerHTML=attn.map(([n,v,p])=>`<div class="br"><span>${esc(n)}</span><div class="track"><div class="f" style="left:0;width:${Math.max(v/60*100,0.8)}%;background:${p?'var(--clay)':'var(--mute)'}"></div><span class="v" style="left:calc(${Math.max(v/60*100,0.8)}% + 6px)">${v}%${p?' · 产品已上线':''}</span></div></div>`).join('');
+
+const rd=[
+["记忆的成本模型与算力调度","Hindsight 和 Hatchery 的数字只在各自的读取频率下成立，两边都没报盈亏点。做梦正在变成一大块推理负载。","给定读取频率、问题可预测性和事实变化速度，能否提前算出一类信息该在写入、空闲还是查询时压缩？用 TriageBench 类工单流改变这三个量，画出真实的盈亏曲线。"],
+["没有问题可搜时的召回","搜索派最明显的盲点；Letta 和 Maximem 各自撞到。常驻层的大小和内容至今靠经验。","造一组「答案依赖从未被问起的约束」的任务（如不走收费路），比较固定常驻层、按任务动态注入和纯搜索，在同样 token 预算下谁漏得最少？"],
+["经验的验证与退役","DejaVuBench 显示错误规则会沿任务流扩散；skill 库只增不合并、不做回归测试。","每条程序记忆能否自带一个可执行的检查（适用条件 + 反例），并在检查失败时自动降级？在中途改政策的任务流里测退役延迟和误退役率。"],
+["时间语义","「这周改到周四」类错误当天测不出来；OpenAI 的旅行例子说明做梦要懂时态。","在同一段历史上换两个提问日期出题，量化把一次性例外写成长期习惯的比例；双时间轴存储能否把它降到接近零？"],
+["删除传播与可证明的遗忘","被转述的研究称端到端遗忘成功率不到 1.5%；做梦、wiki、技能让一条事实散到很多派生物里。GDPR 第 17 条不等人。","从原始事件到每个派生物建血缘图，删除一段会话后，能否在有限时间内找全并重建所有受影响的笔记、wiki 和技能？额外存储和重算成本是多少？"],
+["写入路径的安全","MPBench 里最好的现成防御只抓到约 68%，弱信号攻击只抓到 42.5%；写得越积极越危险。","按来源可信度分层的写入和检索（用户亲口说 > 工具结果 > 网页），能把投毒条目在新会话里生效的比例降多少，同时正常记忆的效用掉多少？"],
+["多 agent 共享记忆的一致性","Anthropic 的合同表从 72% 到 100%，Letta 用 git 合并，chael 发现送达不等于采纳。","agent 记忆该提供什么一致性保证（读到自己的写、因果一致、最终一致）？不同保证下，交接任务的正确率、延迟和成本怎么变？"],
+["小模型做梦与跨模型迁移","前沿模型做梦太贵，弱模型做坏梦；FrontierMemory 显示记忆能跨模型迁移。","最小多大的做梦模型不会产生「坏梦」？用前沿模型的梦去蒸馏小模型的做梦能力，能否在成本降一个数量级时保住大部分收益？"]
+];
+$('rdirs').innerHTML=rd.map(([t,w,q])=>`<div class="card"><h3>${esc(t)}</h3><p class="why"><b>为什么是现在：</b>${esc(w)}</p><div class="q"><b>开放问题：</b>${esc(q)}</div></div>`).join('');
+
+const gap=[
+["成功指标","单题问答准确率","重复任务的成功率、每个正确答案的成本、p95 延迟","Hatchery 报了准确率和总价，没报延迟；Hindsight 报了延迟，但只测了 Haiku 一个模型"],
+["方差","一次运行或三次平均","上线后的稳定性","DejaVuBench 里带记忆的种子间标准差可达 41 分，不报方差的结论很难用"],
+["历史形态","静态对话、事实不变","事实会变、有例外、有撤回","知识更新类题目上日志反而强（BEAM 92.5 对 75.0），多会话推理上记忆系统强"],
+["用户","单用户","多租户，必须在代码层隔离","隔离写在提示词里不算隔离；实验室基准测不出越权"],
+["存储","只追加、永远留着","保留期、删除请求、跨派生物清理","只追加日志和被遗忘权天然冲突，论文里这方面占 0.6%"],
+["写入来源","干净的对话","工具结果、网页、邮件混进来","写入路径投毒，论文刚起步"],
+["模型","GPT-4o 等旧模型最常见","当季前沿模型","2026 年论文里最常用的基座仍是 GPT-4o；结论会随模型强度翻转（wiki 对弱模型有用、对强模型无用）"],
+["系统边界","记忆是独立模块","和压缩、KV 缓存、工具、交接耦合","压缩策略会吞掉安全规则；记忆收益不能单独归功"],
+["数字来源","作者自测、自建基准","可复现、第三方复跑","托管平台的分数用开源 SDK 复现不出来，LoCoMo 准确率各家定义不同"]
+];
+$('gaptable').innerHTML=gap.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+}
+</script>
+</body>
+</html>
