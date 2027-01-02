@@ -2237,24 +2237,56 @@
    "anchor": "#entry-2026-12-30-anthropic-demystifying-evals",
    "island": "eval",
    "date": "2026-12-30",
-   "title": "跑五次，有一次过就够了吗？",
-   "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
-   "summary": "文章把任务、试跑、评分器、执行记录和实际结果拆开。pass@k 看至少一次成功，pass^k 看每一次都成功。",
+   "title": "揭开 AI agent 评测：早开始、查结果、读记录",
+   "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+   "summary": "Anthropic 把给 Claude Code 和客户做 agent 评测的经验整理成一套词汇和一张路线图。词汇：任务、试验、评分器、记录（agent 说了什么）、结果（环境真的变成什么样，比如数据库里有没有这条预订），以及评测 harness 和 agent harness。评分器分代码、模型、人工三种，能用代码就用代码，模型裁判要和人校准；能力评测从低通过率起步，通过率高了毕业成回归评测。编程、对话、研究、电脑操作四类 agent 各有做法。不确定性用两把尺子：pass@k 看至少一次成功，pass^k 看每次都成功，单次 75% 的 agent 三次全过只有 42%。从零到一九步：20–50 道真实故障题就能起步，题要无歧义并配参考解，正反都测，环境隔离，判结果不判路径，读记录，盯饱和，让产品和销售也能提题。前沿模型 pass@100 为 0 多半是题坏了：Opus 4.5 在 CORE-Bench 上从 42% 到 95%，变化全在评测一侧。最后，评测只是瑞士奶酪里的一层，还要配生产监控、A/B、用户反馈和人读记录。",
    "insights": [
-    "找一个可用的创意，试五次选一条也许够了。处理退款时，另外四次发生了什么同样重要。",
-    "两个指标服务于不同决策，还要检查评分器本身会不会放过错误。"
+    "评分器先查世界的状态（结果），agent 自己说的话只当线索",
+    "分数是 0% 还是 100% 都不是结论，而是该去读记录的信号：前者多半题坏了，后者说明饱和了",
+    "面向用户的 agent 上线标准应看 pass^k（每次都行），pass@k 只适合“多试几次挑一个”的场景",
+    "判产出不判路径，多步任务给部分分，LLM 裁判要能回答“不知道”、一个维度一个裁判",
+    "评测是写下来的规格：先写低通过率的能力评测，新模型一来跑一遍就知道押注有没有兑现"
    ],
    "tags": [
     "评测",
     "Harness",
+    "AI 安全与对齐",
     "evaluation",
-    "agent-harness"
+    "agent-harness",
+    "ai-safety"
    ],
    "keywords": [
-    "延伸阅读",
-    "2026 年度选读",
     "anthropic-demystifying-evals",
-    "Demystifying evals for AI agents"
+    "Demystifying evals for AI agents",
+    "agent-evals",
+    "task",
+    "trial",
+    "grader",
+    "transcript",
+    "outcome",
+    "eval-harness",
+    "agent-harness",
+    "llm-as-judge",
+    "capability-evals",
+    "regression-evals",
+    "swe-bench-verified",
+    "terminal-bench",
+    "tau-bench",
+    "browsecomp",
+    "webarena",
+    "osworld",
+    "pass@k",
+    "pass^k",
+    "core-bench",
+    "metr",
+    "saturation",
+    "eval-driven-development",
+    "swiss-cheese-model",
+    "harbor",
+    "braintrust",
+    "langsmith",
+    "langfuse",
+    "arize"
    ]
   },
   {
@@ -9462,6 +9494,21 @@
    "evidence": [
     "2026-12-24-jayagup10-cyber-new-compute",
     "2026-12-10-new-problems-for-engineers"
+   ]
+  },
+  {
+   "id": "insight:eval:13",
+   "kind": "insight",
+   "anchor": "#sec-eval",
+   "island": "eval",
+   "date": "2027-01-02",
+   "title": "评测与安全 · 见解",
+   "summary": "评测分数在有人读过记录之前都不算数：前沿模型 pass@100 为 0 多半是题坏了（评分器查的东西题里没写、规格含糊、评分太死板），100% 则说明饱和、看不出进步；评分器要先查环境的最终状态，而不是 agent 自己说完成了。",
+   "confidence": "有把握",
+   "evidence": [
+    "2026-12-30-anthropic-demystifying-evals",
+    "2027-01-01-cs329z-lecture10-terminal-bench",
+    "2026-12-15-rl-environments-superintelligence"
    ]
   },
   {

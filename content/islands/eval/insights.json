@@ -131,5 +131,16 @@
       "2026-12-24-jayagup10-cyber-new-compute",
       "2026-12-10-new-problems-for-engineers"
     ]
+  },
+  {
+    "date": "2027-01-02",
+    "text": "评测分数在有人读过记录之前都不算数：前沿模型 pass@100 为 0 多半是题坏了（评分器查的东西题里没写、规格含糊、评分太死板），100% 则说明饱和、看不出进步；评分器要先查环境的最终状态，而不是 agent 自己说完成了。",
+    "confidence": "有把握",
+    "status": "新提出",
+    "evidence": [
+      "2026-12-30-anthropic-demystifying-evals",
+      "2027-01-01-cs329z-lecture10-terminal-bench",
+      "2026-12-15-rl-environments-superintelligence"
+    ]
   }
 ]

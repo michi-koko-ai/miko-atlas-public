@@ -70,7 +70,7 @@
   - Persistent reasoning（OpenAI API 指南） #entry-2026-12-12-openai-persistent-reasoning
 
 ## 标签
-多智能体（multi-agent，36）、编程智能体（coding-agents，44）、主动式智能体（proactive-agents，29）、智能体架构（agent-architecture，36）、Harness（agent-harness，49）、Agent 基础设施（agent-infrastructure，18）、企业智能体（enterprise-agents，8）、MCP 与工具（mcp，6）、编排与长任务（orchestration，27）、可观测性（observability，10）、智能体记忆（agent-memory，49）、上下文工程（context-engineering，34）、上下文压缩（context-compaction，8）、自我改进（self-improvement，16）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，21）、模型路由（model-routing，6）、成本（cost，13）、评测（evaluation，81）、失败分析（failure-analysis，5）、安全与权限（security，25）、AI 安全与对齐（ai-safety，21）、RL 环境（rl-environments，16）、代码审查与验证（code-review，10）、人在回路（human-in-the-loop，25）、注意力与打扰（attention，14）、人与 AI 协作（human-ai-collaboration，39）、提示词（prompting，13）、大模型（llm，18）、AI 与经济（ai-economics，21）、学习路线与综述（learning-path，30）、AI 产品与发布（ai-products，21）、可复现（reproducibility，9）、AI 预测与未来（ai-predictions，9）、软件工程（software-engineering，1）、宏观经济（macro-economics，1）、内容分发（content-distribution，3）
+多智能体（multi-agent，36）、编程智能体（coding-agents，44）、主动式智能体（proactive-agents，29）、智能体架构（agent-architecture，36）、Harness（agent-harness，49）、Agent 基础设施（agent-infrastructure，18）、企业智能体（enterprise-agents，8）、MCP 与工具（mcp，6）、编排与长任务（orchestration，27）、可观测性（observability，10）、智能体记忆（agent-memory，49）、上下文工程（context-engineering，34）、上下文压缩（context-compaction，8）、自我改进（self-improvement，16）、提示缓存（prompt-caching，6）、KV 缓存（kv-cache，6）、推理服务（inference，21）、模型路由（model-routing，6）、成本（cost，13）、评测（evaluation，81）、失败分析（failure-analysis，5）、安全与权限（security，25）、AI 安全与对齐（ai-safety，22）、RL 环境（rl-environments，16）、代码审查与验证（code-review，10）、人在回路（human-in-the-loop，25）、注意力与打扰（attention，14）、人与 AI 协作（human-ai-collaboration，39）、提示词（prompting，13）、大模型（llm，18）、AI 与经济（ai-economics，21）、学习路线与综述（learning-path，30）、AI 产品与发布（ai-products，21）、可复现（reproducibility，9）、AI 预测与未来（ai-predictions，9）、软件工程（software-engineering，1）、宏观经济（macro-economics，1）、内容分发（content-distribution，3）
 
 ## 总结
 - 日报 2026 年 12 月 24 日：能做，不等于能执行
@@ -229,7 +229,7 @@
 132. 2026-12-30 记忆与上下文：Agent 记忆趋势地图：从「记不记得住」到「什么时候压缩」；Agent Memory 趋势：苦涩的教训与下一步；长任务里，哪些东西值得一直放在眼前？；搜到「改送 B 店」，少了哪几个字？；把问答存回笔记，下次还能找到证据吗？；长期记忆测什么？旧答案变了怎么办？；删掉一页上下文，还能回到原记录吗？；别存、忘掉、这次别用，有什么区别？；存下来的，眼前就能看到吗？；上周在 B 店，这周还在那里吗？；今天才记下，今天还有效吗？
 133. 2026-12-30 AI：AI 2027 十个预测：三家各赢一个市场，安全成杀手应用；如果 AI 大获成功，消费反而变弱呢？；大再平衡：AI 建设在吸收谁的过剩储蓄？；LLM 是怎么工作的：从 bigram 查表到现场算一张概率表；教模型拼名字，谁教它停下来？；程序员的体感，能代表所有职业吗？
 134. 2026-12-30 人机交互：你的 2027 目标定太低了：四次扩张操作系统；你每天其实在练习什么？；面对一个巨大的金额，先问它加了什么；先写下自己不想重复的那一天；写下事实，再写你给它的解释；别跟 AI 许愿，给它 8 个动效参考；算法如何决定什么会火：收藏和私信比点赞重要；让 AI 一次只问一题；不写代码的人，能借走哪些编程习惯？；假如让 AI 抢最后一张车票｜我的 2026 AI 读单；这句话，你会当面说给同事听吗？；关掉助手，我能解释它修了什么吗？；一条年度长帖，怎样让人愿意点开原文？；请 AI 当专家之前，把标准说清楚；图文并茂怎么做：互动图解的工程 QA 检品表；做一段动作，先写镜头里发生什么
-135. 2026-12-30 评测与安全：跑五次，有一次过就够了吗？；编译器能替你证明到哪一步？；零数据留存，谁还在保管日志？；工程任务怎样变成了创作活动？；读一份安全通报，先画出事件边界；同一份答案，评分器会给两次同分吗？；偶尔成功和每次都成功，差多远？；程序跑通了，渐变却画反了
+135. 2026-12-30 评测与安全：揭开 AI agent 评测：早开始、查结果、读记录；编译器能替你证明到哪一步？；零数据留存，谁还在保管日志？；工程任务怎样变成了创作活动？；读一份安全通报，先画出事件边界；同一份答案，评分器会给两次同分吗？；偶尔成功和每次都成功，差多远？；程序跑通了，渐变却画反了
 136. 2026-12-30 AI 推理：第一个字迟迟没出来，时间花在哪？；让小模型起草，为什么仍能保留大模型的分布？；在另一台机器上帮模型读长提示
 137. 2026-12-30 AI Agents：CS329Z Lecture 5：框架与编排 DSPy vs LangGraph；CS329Z Lecture 6：Agent 设计模式与脚手架；CS329Z Lecture 7：智能体记忆架构；实时桌面助手看到的是哪一帧？；同样叫公平比较，预算按钱还是按次数？；把一个项目交代清楚，先写哪三件事？；让 Muse 每天自己刷 X 进化：100 分筛选的养成回路；Pi Agent 源码与上下文管理：日志与投影分离；技能换了运行目录，什么会先坏？；说了「先问我」，它就会停下吗？
 138. 2026-12-31 AI：应用 AI 笔记，2027：能力暴涨，扩散卡住；承保变异曲线：直线路线图已死；从试错到 agent：RL 与 agent RL 学习地图
@@ -932,6 +932,7 @@
 - 见解（有把握，2026-12-21）：评测分数是单向证据：分数差可以当作出问题的证据，分数好不足以证明没问题，因为模型常能认出自己在被测，失败也可能挪到评测没覆盖的地方；要用真实部署里的标记率去校准分数。
 - 见解（试探，2026-12-22）：安全不只靠测，也可以靠节奏：在「新模型帮着造下一代」这个环上插一个固定的等待期，给人留出审查时间；它的效果目前只有实验室自己的算力自估，缺外部核验。
 - 见解（试探，2026-12-24）：agent 能放出去做多少事，取决于验证成本而不只是能力：按单步动作即时发凭证、实时核查、做完收回，把业务、财务和安全规则合到执行边界上一起查；这是投资人的论点，数字多为举例。
+- 见解（有把握，2027-01-02）：评测分数在有人读过记录之前都不算数：前沿模型 pass@100 为 0 多半是题坏了（评分器查的东西题里没写、规格含糊、评分太死板），100% 则说明饱和、看不出进步；评分器要先查环境的最终状态，而不是 agent 自己说完成了。
 - [程序跑通了，渐变却画反了](https://vercel.com/blog/building-vgpu-a-webgpu-library-designed-by-and-for-agents) — Vercel 让助手在无窗口环境中渲染图像，取出已知位置的像素，检查颜色是否符合预期。着色器编译成功只说明第一步过关。（整理 · 博客 · Vercel · vgpu · 分享于 2026-12-30） #entry-2026-12-30-vercel-vgpu-visual-checks
   - 收获：选两个本应一亮一暗的点，反过来渲染一次。检查能抓到这次颠倒，才有理由把它留下。；像素测试只能核对写出来的性质。画面是否自然仍要看整体。
 - [偶尔成功和每次都成功，差多远？](https://arxiv.org/abs/2406.12045) — τ-bench 让助手与模拟用户交谈、调用工具、遵守领域规则，最后把数据库状态和目标状态对照。pass^k 关注连续抽出的 k 次能否全部成功。（整理 · 论文 · Shunyu Yao 等 · τ-bench · 分享于 2026-12-30） #entry-2026-12-30-tau-bench
@@ -948,8 +949,13 @@
 - [编译器能替你证明到哪一步？](https://x.com/dotey/status/2133981150892728435) — 宝玉用函数约定解释研究语言 Rattle，再列出验证链条里仍受信任的部分。读证明时，先找被承诺的性质。（整理 · X 帖子 · 宝玉 · @dotey · 分享于 2026-12-30） #entry-2026-12-30-dotey-rattle-notes
   - 收获：若合同只说金额非负，证明通过也不能说明折扣算对了。把业务要求和可证明的条件一项项对上。；这篇是中文导读。范围随项目版本变化，保留仓库入口核对。
   - 项目仓库：https://github.com/anthropics/rattle
-- [跑五次，有一次过就够了吗？](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) — 文章把任务、试跑、评分器、执行记录和实际结果拆开。pass@k 看至少一次成功，pass^k 看每一次都成功。（整理 · 博客 · Anthropic Engineering · 分享于 2026-12-30） #entry-2026-12-30-anthropic-demystifying-evals
-  - 收获：找一个可用的创意，试五次选一条也许够了。处理退款时，另外四次发生了什么同样重要。；两个指标服务于不同决策，还要检查评分器本身会不会放过错误。
+- [揭开 AI agent 评测：早开始、查结果、读记录](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) — Anthropic 把给 Claude Code 和客户做 agent 评测的经验整理成一套词汇和一张路线图。词汇：任务、试验、评分器、记录（agent 说了什么）、结果（环境真的变成什么样，比如数据库里有没有这条预订），以及评测 harness 和 agent harness。评分器分代码、模型、人工三种，能用代码就用代码，模型裁判要和人校准；能力评测从低通过率起步，通过率高了毕业成回归评测。编程、对话、研究、电脑操作四类 agent 各有做法。不确定性用两把尺子：pass@k 看至少一次成功，pass^k 看每次都成功，单次 75% 的 agent 三次全过只有 42%。从零到一九步：20–50 道真实故障题就能起步，题要无歧义并配参考解，正反都测，环境隔离，判结果不判路径，读记录，盯饱和，让产品和销售也能提题。前沿模型 pass@100 为 0 多半是题坏了：Opus 4.5 在 CORE-Bench 上从 42% 到 95%，变化全在评测一侧。最后，评测只是瑞士奶酪里的一层，还要配生产监控、A/B、用户反馈和人读记录。（阅读 · 博客 · Mikaela Grace 等 · Anthropic 工程（2026-01-09） · 分享于 2026-12-30） #entry-2026-12-30-anthropic-demystifying-evals
+  - 收获：评分器先查世界的状态（结果），agent 自己说的话只当线索；分数是 0% 还是 100% 都不是结论，而是该去读记录的信号：前者多半题坏了，后者说明饱和了；面向用户的 agent 上线标准应看 pass^k（每次都行），pass@k 只适合“多试几次挑一个”的场景；判产出不判路径，多步任务给部分分，LLM 裁判要能回答“不知道”、一个维度一个裁判；评测是写下来的规格：先写低通过率的能力评测，新模型一来跑一遍就知道押注有没有兑现
+  - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-anthropic-demystifying-evals/
+  - 相关：CS329Z 第 10 讲：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2027-01-01-cs329z-lecture10-terminal-bench/
+  - 相关：RL 环境三原则：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-15-rl-environments-superintelligence/
+  - 相关：CS329Z 第 11 讲：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2027-01-01-cs329z-lecture11-agent-data/
+  - 相关：Harbor 沙箱评测：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-harbor-agent-evaluation/
 - [给模型打一个总分，为什么什么都看不出来？](https://manus.im/blog/how-manus-evaluates-models-across-tasks) — Manus 把七类真实交付拆成独立的单维度指标，用 Agent 法官、程序化检查和必过门槛分别测，再拿离线分数对匿名生产数据验证。核心不是给模型排名，而是知道哪个模型适合哪个阶段、短板该由 harness 怎么补。（阅读 · 博客 · Manus Blog · 2026-12-29 · 分享于 2026-12-29） #entry-2026-12-29-manus-model-evaluation
   - 收获：一次只测一个维度：窄问题让 Agent 法官的判定稳定可复现，也让每个指标能单独和真实交付结果对照；1–10 总分只会藏住短板。；评测能诊断 harness 而不只是模型：信息密度低的根源曾是中间研究笔记过度压缩来源，改笔记记录方式后密度立刻上升。；只查标题、摘要和结论远远不够：469 份研究报告里 117 份正文有事实错误，而前三处检查一个都没抓到。；数字对不等于交付对：224 份计算型工作簿数据准确性满分，149 份却因公式写死、改输入不联动被扣公式完整性。；离线指标要对生产行为负责：视频 Elo 1,676.5 对应 48 小时下载率 76.3%，Elo 1,599.5 对应 66.8%。
   - 一图读懂：https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-29-manus-model-evaluation/

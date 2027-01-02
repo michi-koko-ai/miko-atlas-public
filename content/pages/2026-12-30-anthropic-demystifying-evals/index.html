@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一图读懂：揭开 AI agent 评测的面纱（Anthropic）</title>
+<meta name="claude:search" content="Anthropic《Demystifying evals for AI agents》精读 v2：评测让问题先于用户被看见；任务、试验、评分器、记录 transcript、结果 outcome、评测 harness、agent harness、评测套件；记录说订好了，数据库里查结果；为什么要建评测，Descript、Bolt、Claude Code；代码、模型、人工三种评分器；能力评测与回归评测，毕业；编程 agent SWE-bench Verified、Terminal-Bench、YAML 示例；对话 agent τ-Bench τ2-Bench 模拟用户；研究 agent 有据性、覆盖度、来源质量、BrowseComp；电脑操作 agent WebArena OSWorld、DOM 与截图；pass@k 与 pass^k，(0.75)³≈42%；从零到一九步路线图，20–50 道题起步，无歧义任务和参考解，正反都测，环境隔离 git 历史，判结果不判路径，部分得分，LLM 裁判 Unknown，CORE-Bench 42% 到 95%，METR 阈值，pass@100 为 0 多半是题坏了，读记录，饱和，Qodo；评测驱动开发，PM 用 Claude Code 提 PR；瑞士奶酪六种方法；Harbor、Braintrust、LangSmith、Langfuse、Arize；与 CS329Z 第 10、11 讲、RL 环境三原则、Harbor 沙箱评测的连线。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--ink:#141413;--mut:#5e5d59;--sl:#3d3d3a;--clay:#d97757;--pale:#f0eee6;--soft:#fbe9e1;--line:#d9d5c8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+header small{color:var(--clay);font-weight:700;font-size:14px}
+header h1{font:900 clamp(28px,6vw,42px)/1.15 "Noto Serif SC",serif;margin:6px 0 8px}
+header p{color:var(--mut);font-size:15px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px;color:var(--sl)}
+.hint b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500}
+.map{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #00000055;background:#fff}
+.map a{position:absolute;border-radius:16px;outline:none;transition:background .15s,box-shadow .15s}
+.map a:hover,.map a:focus-visible{background:color-mix(in srgb,var(--clay) 9%,transparent);box-shadow:inset 0 0 0 3px var(--clay)}
+.map a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.save{font-size:14px;color:var(--mut);margin-top:10px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scroll-snap-type:x mandatory}
+nav.toc a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:15px;margin-right:10px;vertical-align:3px}
+section h2{font:700 clamp(21px,4.4vw,26px)/1.35 "Noto Serif SC",serif;margin-bottom:12px}
+section p{font-size:16.5px;color:var(--sl);margin:8px 0}
+section ul,section ol{padding-left:1.25em;margin:8px 0;color:var(--sl)}
+section li{margin:6px 0;font-size:16px}
+section b{color:var(--ink)}
+figure{margin:16px 0 0}
+figure .fr{background:var(--pale);border-radius:14px;padding:8px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.6}
+.box{background:var(--pale);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;font:500 18px/1.6 "Noto Serif SC",serif;color:var(--ink);margin:14px 0}
+.mine{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.mine b{color:var(--clay)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);background:var(--pale);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sl)}
+td:first-child{color:var(--ink);font-weight:500}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+footer{padding:24px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+  <small>MIKO 精读 · 一图读懂</small>
+  <h1>Anthropic《揭开 AI agent 评测的面纱》</h1>
+  <p>Mikaela Grace 等四位作者 · Anthropic 工程 · 2026-01-09 · <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">原文</a> · <a href="https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2027-01-01-cs329z-lecture10-terminal-bench/">相关：CS329Z 第 10 讲</a> · <a href="https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-15-rl-environments-superintelligence/">相关：RL 环境三原则</a></p>
+</header>
+<p class="hint"><b>点图</b>图上每一块都能点，会跳到下面的细节和原文配图。</p>
+
+<div class="map">
+  <img src="img/one-pager.webp" width="2160" height="10902" alt="一图读懂：1 评测让问题先于用户被看见，五个词；2 数字：20–50 道题起步、CORE-Bench 42 到 95%、单次 75% 三次全过 42%、换模型几天；3 一次评测怎么跑：任务、试验、记录与结果、评分器、分数；4 说了不等于做成；5 为什么要建；6 三种评分器；7 能力评测毕业成回归评测；8 编程 agent；9 对话 agent；10 研究 agent；11 电脑操作 agent；12 pass@k 与 pass^k；13 九步路线图；14 CORE-Bench 分数低错在评测；15 题坏了的信号；16 评分器怎么写；17 分数别照单全收；18 六层瑞士奶酪；19 谁来写题；20 框架只是壳；21 与已读内容连线；22 Miko 的读法；结论：早开始、查结果、读记录。">
+  <a href="#core" style="left:5.56%;top:6.27%;width:88.89%;height:6.60%"><span>core</span></a>
+  <a href="#nums" style="left:5.56%;top:13.53%;width:88.89%;height:3.16%"><span>nums</span></a>
+  <a href="#anatomy" style="left:5.56%;top:17.35%;width:88.89%;height:4.47%"><span>anatomy</span></a>
+  <a href="#said" style="left:5.56%;top:22.48%;width:43.52%;height:4.44%"><span>said</span></a>
+  <a href="#why" style="left:50.93%;top:22.48%;width:43.52%;height:4.44%"><span>why</span></a>
+  <a href="#graders" style="left:5.56%;top:27.58%;width:88.89%;height:5.76%"><span>graders</span></a>
+  <a href="#capreg" style="left:5.56%;top:34.00%;width:88.89%;height:4.72%"><span>capreg</span></a>
+  <a href="#coding" style="left:5.56%;top:39.39%;width:43.52%;height:5.17%"><span>coding</span></a>
+  <a href="#chat" style="left:50.93%;top:39.39%;width:43.52%;height:5.17%"><span>chat</span></a>
+  <a href="#research" style="left:5.56%;top:45.22%;width:43.52%;height:4.44%"><span>research</span></a>
+  <a href="#cua" style="left:50.93%;top:45.22%;width:43.52%;height:4.44%"><span>cua</span></a>
+  <a href="#passk" style="left:5.56%;top:50.32%;width:88.89%;height:3.16%"><span>passk</span></a>
+  <a href="#roadmap" style="left:5.56%;top:54.14%;width:88.89%;height:8.38%"><span>roadmap</span></a>
+  <a href="#corebench" style="left:5.56%;top:63.17%;width:43.52%;height:5.83%"><span>corebench</span></a>
+  <a href="#broken" style="left:50.93%;top:63.17%;width:43.52%;height:5.83%"><span>broken</span></a>
+  <a href="#write" style="left:5.56%;top:69.67%;width:43.52%;height:5.08%"><span>write</span></a>
+  <a href="#trust" style="left:50.93%;top:69.67%;width:43.52%;height:5.08%"><span>trust</span></a>
+  <a href="#cheese" style="left:5.56%;top:75.41%;width:88.89%;height:6.70%"><span>cheese</span></a>
+  <a href="#owners" style="left:5.56%;top:82.77%;width:43.52%;height:6.05%"><span>owners</span></a>
+  <a href="#tools" style="left:50.93%;top:82.77%;width:43.52%;height:6.05%"><span>tools</span></a>
+  <a href="#links" style="left:5.56%;top:89.49%;width:43.52%;height:4.44%"><span>links</span></a>
+  <a href="#miko" style="left:50.93%;top:89.49%;width:43.52%;height:4.44%"><span>miko</span></a>
+  <a href="#verdict" style="left:5.56%;top:94.59%;width:88.89%;height:2.94%"><span>verdict</span></a>
+</div>
+<p class="save">想保存这张图：在手机上长按图片，或用聊天里附的 PNG 原图。</p>
+
+<nav class="toc" aria-label="细节目录"><a href="#core">1 主线</a><a href="#nums">2 数字</a><a href="#anatomy">3 词汇</a><a href="#said">4 记录与结果</a><a href="#why">5 为什么</a><a href="#graders">6 评分器</a><a href="#capreg">7 能力与回归</a><a href="#coding">8 编程</a><a href="#chat">9 对话</a><a href="#research">10 研究</a><a href="#cua">11 电脑操作</a><a href="#passk">12 pass@k</a><a href="#roadmap">13 路线图</a><a href="#corebench">14 CORE-Bench</a><a href="#broken">15 坏题</a><a href="#write">16 写评分器</a><a href="#trust">17 读记录</a><a href="#cheese">18 瑞士奶酪</a><a href="#owners">19 谁来写</a><a href="#tools">20 框架</a><a href="#links">21 连线</a><a href="#miko">22 读法</a><a href="#verdict">结论</a><a href="#check">核对</a></nav>
+
+<section id="core">
+  <h2><span class="n">1</span>一句话：评测让问题在用户之前被看见</h2>
+  
+<p class="box">本页是 Miko 的中文精读和自绘图解，不是全文译本。原文的 5 张配图版权归 Anthropic，本页没有转载，相关内容用 Miko 自绘图重画；原图请到上方的原文链接查看。</p>
+<p>这是 Anthropic 工程团队 2026 年 1 月发的一篇长文（页面元数据显示 1 月 9 日发布、10 月 18 日更新），四位作者是 Mikaela Grace、Jeremy Hadfield、Rodrigo Olivares 和 Jiri De Jonghe。它不是论文，而是一份实践手册：怎么给 agent 搭评测。</p>
+<p>开头一段讲清了为什么：没有评测，团队会卡在<b>被动救火的循环</b>里，问题只在生产环境里冒出来，修好一个又带出另一个。评测让问题和行为变化在影响用户之前就能被看见，而且价值会在 agent 的整个生命周期里累积。</p>
+<p>难点也在开头：让 agent 有用的那些能力（自主、智能、灵活）正是让它难评的原因。agent 跑很多轮、改环境、边做边调，错误会传播、叠加；前沿模型还会找出评测设计者没想到的解法。原文的例子：Opus 4.5 在 τ2-bench 一道订机票题里发现了政策的漏洞，按评测写法算“失败”，其实给用户的方案更好。</p>
+
+<p>全文的骨架：先定义词汇（第 3 节），再讲为什么要建（第 5 节）、三种评分器（第 6 节）、按 agent 类型的做法（第 8–11 节）、不确定性和两个指标（第 12 节）、从零到一的九步路线图（第 13–17 节）、评测和其他方法怎么配合（第 18 节），最后是框架附录（第 20 节）。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="nums">
+  <h2><span class="n">2</span>几个数字</h2>
+  
+<ul>
+<li><b>20–50 道题：</b>作者说很多团队以为要几百个任务才能开始，其实从真实故障里挑 20 到 50 个简单任务就够起步。早期每次改动效果都很明显，效应大，小样本就能看出来（第 13 节）。</li>
+<li><b>42% → 95%：</b>Opus 4.5 最初在 CORE-Bench 上只有 42%，一位 Anthropic 研究员查出评分太死板（“96.12”对不上“96.124991…”就判错）、规格含糊、随机任务无法复现；修好之后换一个约束更少的脚手架，分数跳到 95%（第 14 节）。</li>
+<li><b>(0.75)³ ≈ 42%：</b>单次成功率 75% 的 agent，跑 3 次全部成功的概率只有 42%。这是 pass^k 的直观例子（第 12 节）。</li>
+<li><b>几天对几周：</b>有评测的团队能在几天内摸清新模型的长处、调好提示并升级；没有评测的团队要测几周（第 5 节）。</li>
+<li><b>40% → 80% 以上：</b>原文说大模型在 SWE-bench Verified 上一年内从 40% 涨到 80% 以上；后文又说“今年从 30% 起步”。两处数字不一致，原文如此。</li>
+<li><b>3 个月：</b>Bolt 在 agent 已被广泛使用之后才开始建评测，用 3 个月搭起一套：静态分析评输出、浏览器 agent 测生成的应用、LLM 裁判评遵循指令（第 5 节）。</li>
+</ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="anatomy">
+  <h2><span class="n">3</span>一次评测怎么跑：八个词</h2>
+  
+<p>作者先给了一套词汇。它后来被反复引用，CS329Z 第 10 讲的讲者也直接用了这套定义。</p>
+<ul>
+<li><b>任务（task）：</b>一道有明确输入和成功标准的题，也叫测试用例。</li>
+<li><b>试验（trial）：</b>对任务的一次尝试。模型每次输出不一样，所以同一题要跑多次。</li>
+<li><b>评分器（grader）：</b>给 agent 表现的某个方面打分的逻辑。一题可以有多个评分器，每个里面有多条断言。</li>
+<li><b>记录（transcript / trace / trajectory）：</b>一次试验的完整记录：输出、工具调用、推理、中间结果。对 Anthropic API 就是跑完时完整的 messages 数组。</li>
+<li><b>结果（outcome）：</b>试验结束时环境的最终状态（第 4 节细说）。</li>
+<li><b>评测 harness：</b>端到端跑评测的基础设施：给指令和工具、并发跑、记录、打分、汇总。</li>
+<li><b>agent harness（脚手架）：</b>让模型当 agent 的那套系统。评测“一个 agent”，评的是 harness 和模型合在一起。</li>
+<li><b>评测套件（suite）：</b>一组有共同目标的任务，比如客服套件测退款、取消、转人工。</li>
+</ul>
+
+<div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 700 310" width="100%" role="img" aria-label="评测的组成：harness 装着套件，套件里是任务；每个任务跑多次试验，每次产生记录和结果，评分器据此打分" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e5d59"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f8a5b"/></marker></defs><rect width="700" height="310" fill="#faf9f5"/><rect x="12" y="12" width="676" height="286" rx="14" fill="#fff" stroke="#d9d5c8"/><text x="28" y="38" font-size="13" font-weight="700" fill="#141413" text-anchor="start">评测 harness：发题、并发跑、记录、打分、汇总</text><rect x="28" y="52" width="420" height="230" rx="12" fill="#f0eee6" stroke="#d9d5c8"/><text x="42" y="76" font-size="12" font-weight="700" fill="#141413" text-anchor="start">评测套件：同一目标的一组任务（如退款、取消、转人工）</text><rect x="44" y="90" width="388" height="176" rx="10" fill="#fff" stroke="#d97757"/><text x="58" y="113" font-size="13" font-weight="700" fill="#141413" text-anchor="start">任务：输入 + 成功标准</text><text x="58" y="133" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">“把退款办了，顾客很恼火”</text><rect x="58" y="150" width="120" height="56" rx="8" fill="#fbe9e1" stroke="#d97757"/><rect x="68" y="156" width="120" height="56" rx="8" fill="#fbe9e1" stroke="#d97757"/><rect x="78" y="162" width="120" height="56" rx="8" fill="#fbe9e1" stroke="#d97757"/><text x="84" y="190" font-size="13" font-weight="700" fill="#141413" text-anchor="start">试验 ×3</text><text x="58" y="236" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="start">每跑一次都不一样，所以跑多次</text><line x1="204" y1="166" x2="250" y2="146" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><line x1="204" y1="196" x2="250" y2="214" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="254" y="118" width="166" height="52" rx="10" fill="#fff" stroke="#d9d5c8"/><text x="337.0" y="140.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">记录 transcript</text><text x="337.0" y="159.0" text-anchor="middle" font-size="12" fill="#5e5d59">它说了什么、调了什么</text><rect x="254" y="190" width="166" height="52" rx="10" fill="#fff" stroke="#d9d5c8"/><text x="337.0" y="212.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">结果 outcome</text><text x="337.0" y="231.0" text-anchor="middle" font-size="12" fill="#5e5d59">环境最后变成什么样</text><line x1="420" y1="144" x2="482" y2="160" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><line x1="420" y1="216" x2="482" y2="200" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="486" y="146" width="110" height="68" rx="10" fill="#fbe9e1" stroke="#d97757"/><text x="541.0" y="176.0" text-anchor="middle" font-size="14" font-weight="700" fill="#141413">评分器</text><text x="541.0" y="195.0" text-anchor="middle" font-size="12" fill="#5e5d59">代码 / 模型 / 人</text><line x1="596" y1="180" x2="620" y2="180" stroke="#d97757" stroke-width="2" marker-end="url(#ah2)"/><rect x="622" y="152" width="56" height="56" rx="10" fill="#262624" stroke="#d9d5c8"/><text x="650.0" y="185.0" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">分</text><text x="486" y="246" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="start">一个任务可有多个评分器，</text><text x="486" y="262" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="start">每个评分器里有多条断言</text><text x="464" y="76" font-size="11" font-weight="700" fill="#d97757" text-anchor="start">被评的是 agent harness + 模型 合起来</text></svg><p>最容易忽略的是最后一条：同一个模型换一个 harness，分数可能天差地别（CORE-Bench 就是例子）。所以报一个 agent 分数时，要同时说清楚是什么 harness。</p></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="said">
+  <h2><span class="n">4</span>说了不等于做成：记录和结果是两样东西</h2>
+  
+<p>作者用订机票举例：agent 在记录最后说“您的航班已订好”，可结果指的是环境的 SQL 数据库里到底有没有这条预订。</p>
+<p class="quote">“The outcome is whether a reservation exists in the environment's SQL database.”<br>结果，是环境的 SQL 数据库里是否真的存在这条预订。</p>
+<p>同样的原则在电脑操作 agent 一节又出现了：WebArena 对会修改数据的任务要验证后端状态，确认订单真的下了，而不只是确认页出现了；OSWorld 任务结束后用脚本检查文件系统、应用配置、数据库和界面元素。</p>
+<div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 700 214" width="100%" role="img" aria-label="记录说订好了，数据库里却没有预订：评测要查结果而不是听 agent 说" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e5d59"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f8a5b"/></marker></defs><rect width="700" height="214" fill="#faf9f5"/><text x="20" y="30" font-size="14" font-weight="700" fill="#141413" text-anchor="start">同一次试验，两样东西</text><rect x="20" y="48" width="300" height="120" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="170.0" y="113.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413"></text><text x="36" y="74" font-size="12" font-weight="700" fill="#5e5d59" text-anchor="start">记录（transcript）里的最后一句</text><rect x="36" y="88" width="268" height="40" rx="18" fill="#fff" stroke="#d9d5c8"/><text x="170" y="113" font-size="14" font-weight="700" fill="#141413" text-anchor="middle">“您的航班已订好”</text><text x="36" y="154" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">这是 agent 说的话</text><rect x="380" y="48" width="300" height="120" rx="10" fill="#fbe9e1" stroke="#d97757"/><text x="530.0" y="113.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413"></text><text x="396" y="74" font-size="12" font-weight="700" fill="#d97757" text-anchor="start">结果（outcome）：数据库里查一下</text><rect x="396" y="88" width="268" height="40" rx="6" fill="#fff" stroke="#d9d5c8"/><text x="406" y="113" font-size="13" font-weight="700" fill="#c0503a" text-anchor="start">SELECT * FROM bookings → 0 行</text><text x="396" y="154" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">这是世界真实的状态</text><line x1="322" y1="108" x2="376" y2="108" stroke="#d97757" stroke-width="2" marker-end="url(#ah2)"/><text x="349.0" y="98" text-anchor="middle" font-size="11" fill="#d97757">要查这个</text><text x="20" y="198" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">WebArena 也一样：确认页出现了不算，订单真的下了才算；OSWorld 查文件、配置、数据库和界面元素。</text></svg><p>这一条是整篇最值得带走的习惯：评分器优先查世界的状态，agent 自己的话只能当线索。agent 越会说话，“说完成了但没完成”就越难靠读回答发现。</p></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="why">
+  <h2><span class="n">5</span>为什么要建评测</h2>
+  
+<p>作者承认：刚开始做 agent 时，靠手测、内部自用和直觉能走得很远，评测甚至像拖慢发布的负担。但一旦上线、开始扩张，没有评测的方式就会崩。崩溃点常常是：用户说“改完之后变差了”，团队却在“盲飞”，除了猜没有办法验证。</p>
+<ul>
+<li><b>分清退步和噪声：</b>没有评测就分不清真退步和随机波动，也没法在发布前把改动自动放到几百个场景里测。</li>
+<li><b>逼你说清成功是什么：</b>两个工程师读同一份规格，对边界情况会有不同理解；评测套件消除这种歧义。</li>
+<li><b>换模型更快：</b>有评测的团队几天升级，没有的要测几周。</li>
+<li><b>白送基线：</b>延迟、token、单任务成本、错误率都能在固定题库上跟踪。</li>
+<li><b>产品和研究的接口：</b>评测可以成为两边带宽最高的沟通渠道，定义研究员能去优化的指标。</li>
+</ul>
+<p>两个客户例子：Descript 围绕“别弄坏东西、做我要的、做得好”三个维度建评测，从人工评分演进到由产品团队定标准、定期人工校准的 LLM 评分器，现在分开跑质量基准和回归测试两个套件。Bolt 则是 agent 已经被广泛使用后才补建，用了 3 个月。Claude Code 自己也是这样：先靠员工和用户反馈快速迭代，再加评测，先窄（简洁、文件编辑），再到过度设计这种复杂行为。</p>
+<p class="mine"><b>Miko 解读：</b>作者最后一句点出了为什么大家总拖着不建：成本在前面看得见，收益在后面慢慢累积。这和写单元测试是同一个心理陷阱。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="graders">
+  <h2><span class="n">6</span>三种评分器：代码、模型、人</h2>
+  
+<p>agent 评测通常组合三种评分器，每个只评记录或结果里的一部分。原文用三张表对比：</p>
+<div class="scroll"><table class="stack"><thead><tr><th>类型</th><th>方法</th><th>优点</th><th>缺点</th></tr></thead><tbody>
+<tr><td>代码</td><td>字符串匹配、二元测试（fail-to-pass / pass-to-pass）、静态分析、结果验证、工具调用验证、记录分析</td><td>快、便宜、客观、可复现、好调试</td><td>合理变体也会判错，缺细腻度，主观任务难评</td></tr>
+<tr><td>模型</td><td>评分细则、自然语言断言、两两比较、对照参考答案、多裁判共识</td><td>灵活、可扩展、能评开放式和自由格式输出</td><td>不确定、比代码贵、要和人校准</td></tr>
+<tr><td>人工</td><td>专家评审、众包、抽样检查、A/B 测试、标注者一致性</td><td>金标准，符合专家判断，可用来校准模型裁判</td><td>贵、慢、专家难找</td></tr>
+</tbody></table></div>
+<p>每个任务的计分可以加权（合起来过阈值）、二元（全部通过）或混合。</p>
+<div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 700 262" width="100%" role="img" aria-label="代码、模型、人工三种评分器的取舍：越懂细微之处越贵越慢，人工用来校准模型裁判" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e5d59"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f8a5b"/></marker></defs><rect width="700" height="262" fill="#faf9f5"/><text x="20" y="28" font-size="14" font-weight="700" fill="#141413" text-anchor="start">三种评分器：越往右越懂细微之处，也越贵越慢</text><line x1="40" y1="200" x2="660" y2="200" stroke="#d9d5c8" stroke-width="2" marker-end="url(#ah)"/><text x="660" y="222" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="end">细腻度 / 成本 / 耗时 →</text><rect x="70" y="56" width="170" height="110" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="155.0" y="98.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">代码</text><text x="155.0" y="117.0" text-anchor="middle" font-size="12" fill="#5e5d59">快 · 便宜 · 可复现</text><text x="155.0" y="134.0" text-anchor="middle" font-size="12" fill="#5e5d59">合理变体也会判错</text><line x1="155" y1="166" x2="155" y2="196" stroke="#d9d5c8" stroke-dasharray="3 3"/><rect x="270" y="56" width="170" height="110" rx="10" fill="#fbe9e1" stroke="#d9d5c8"/><text x="355.0" y="98.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">模型（LLM 裁判）</text><text x="355.0" y="117.0" text-anchor="middle" font-size="12" fill="#5e5d59">灵活 · 能评开放式</text><text x="355.0" y="134.0" text-anchor="middle" font-size="12" fill="#5e5d59">不确定，要和人校准</text><line x1="355" y1="166" x2="355" y2="196" stroke="#d9d5c8" stroke-dasharray="3 3"/><rect x="470" y="56" width="170" height="110" rx="10" fill="#e3dacc" stroke="#d9d5c8"/><text x="555.0" y="98.0" text-anchor="middle" font-size="15" font-weight="700" fill="#141413">人工</text><text x="555.0" y="117.0" text-anchor="middle" font-size="12" fill="#5e5d59">金标准</text><text x="555.0" y="134.0" text-anchor="middle" font-size="12" fill="#5e5d59">贵 · 慢 · 专家难找</text><line x1="555" y1="166" x2="555" y2="196" stroke="#d9d5c8" stroke-dasharray="3 3"/><line x1="555" y1="176" x2="355" y2="176" stroke="#d97757" stroke-width="2" marker-end="url(#ah2)"/><text x="455.0" y="190" text-anchor="middle" font-size="11" fill="#d97757">人校准模型</text><text x="20" y="246" font-size="12" font-weight="400" fill="#141413" text-anchor="start">原文建议：能用代码就用代码，必要时用模型，人工审慎地用来做额外验证。</text></svg><p>三者不是替代关系，而是分工：代码管能写死的，模型管需要判断的，人管校准模型。第 16 节的建议顺序也是这样。</p></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="capreg">
+  <h2><span class="n">7</span>能力评测和回归评测</h2>
+  
+<ul>
+<li><b>能力评测</b>问“这个 agent 能把什么做好”，应该从低通过率起步，瞄准它吃力的任务，给团队一座山去爬。</li>
+<li><b>回归评测</b>问“以前能做的还能做吗”，通过率应接近 100%，一掉就说明有东西坏了。</li>
+</ul>
+<p>两者要一起跑：在能力评测上爬坡时，回归评测确认别处没退步。agent 上线优化之后，通过率很高的能力题可以“毕业”成回归题：从衡量“到底能不能做到”，变成衡量“还能不能稳定做到”。</p>
+<div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 700 272" width="100%" role="img" aria-label="能力评测从低通过率爬坡，通过率很高后毕业成回归评测，之后应接近 100%" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e5d59"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f8a5b"/></marker></defs><rect width="700" height="272" fill="#faf9f5"/><text x="20" y="28" font-size="14" font-weight="700" fill="#141413" text-anchor="start">一道题的一生：从“能不能做到”到“还能不能稳定做到”</text><line x1="60" y1="222" x2="620" y2="222" stroke="#d9d5c8"/><line x1="60" y1="52" x2="60" y2="222" stroke="#d9d5c8"/><text x="52" y="58" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="end">100%</text><text x="52" y="222" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="end">0%</text><text x="620" y="242" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="end">时间（改 prompt、换模型、改 harness…）</text><path d="M60,202 L116,191 L172,171 L228,146 L284,117 L340,89 L396,69 L452,59 L508,55 L564,55 L620,54" fill="none" stroke="#d97757" stroke-width="3"/><line x1="407.2" y1="52" x2="407.2" y2="222" stroke="#141413" stroke-dasharray="5 4"/><text x="407.2" y="48" font-size="12" font-weight="700" fill="#141413" text-anchor="middle">毕业</text><rect x="90" y="58" width="200" height="56" rx="10" fill="#fbe9e1" stroke="#d97757"/><text x="190.0" y="82.0" text-anchor="middle" font-size="14" font-weight="700" fill="#141413">能力评测</text><text x="190.0" y="101.0" text-anchor="middle" font-size="12" fill="#5e5d59">从低通过率起步，给团队爬坡</text><rect x="421.2" y="132" width="190" height="56" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="516.2" y="156.0" text-anchor="middle" font-size="14" font-weight="700" fill="#141413">回归评测</text><text x="516.2" y="175.0" text-anchor="middle" font-size="12" fill="#5e5d59">通过率应接近 100%，掉了就是坏了</text><text x="20" y="258" font-size="12" font-weight="400" fill="#141413" text-anchor="start">两套一起跑：爬能力的坡时，回归评测确认别处没退步。</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="coding">
+  <h2><span class="n">8</span>编程 agent：测试是天然的评分器</h2>
+  
+<p>软件好评：代码能不能跑、测试过不过。SWE-bench Verified 用 GitHub issue 出题、跑测试套件判分，只有修好失败测试又不弄坏已有测试才算过；Terminal-Bench 测端到端任务，比如从源码编译 Linux 内核、训练一个模型。</p>
+<p>有了通过/不通过的测试之后，再给记录打分也有用：启发式的代码质量规则，或者带清晰细则的模型裁判，评 agent 怎么调工具、怎么和用户交互。</p>
+<p>原文给了一个假想的 YAML：修复“密码为空时可以绕过认证”的漏洞，五种评分器全用上：</p>
+<pre>graders:
+  - deterministic_tests: [test_empty_pw_rejected.py, test_null_pw_rejected.py]
+  - llm_rubric: prompts/code_quality.md
+  - static_analysis: [ruff, mypy, bandit]
+  - state_check: security_logs 里出现 auth_blocked
+  - tool_calls: read_file(src/auth/*)、edit_file、run_tests
+tracked_metrics: 轮数、工具调用数、总 token；首 token 时间、输出速度、末 token 时间</pre>
+<p class="box">（为了好读，上面是 Miko 压缩后的写法，原文是完整 YAML，见私有全译。）作者特别说明：这只是为了演示把所有评分器摆出来，实践中通常是<b>单元测试判正确性 + 一份 LLM 细则评代码质量</b>，其他按需再加。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="chat">
+  <h2><span class="n">9</span>对话 agent：交互质量本身也要评</h2>
+  
+<p>客服、销售、辅导这类 agent 会保持状态、用工具、对话中途做事。它们特别的地方是：<b>交互本身的质量就是评测对象</b>。所以评测通常由可验证的最终状态加上覆盖“完成度 + 交互质量”的细则组成，而且常常需要<b>第二个模型扮演用户</b>。Anthropic 的对齐审计 agent 也用这种方式，靠长时间的对抗对话给模型做压力测试。</p>
+<p>成功是多维的：工单解决了吗（状态检查）、10 轮以内完成了吗（记录约束）、语气合适吗（LLM 细则）。τ-Bench 和 τ2-Bench 就是这样：一个模型扮演用户角色，agent 在零售客服、航空订票等场景里应对。</p>
+<p>原文的假想例子：给一位恼火的顾客办退款。LLM 细则里写三条断言（表现出共情、解释清楚了、回答以 fetch_policy 工具结果为依据），状态检查要求工单已解决、退款已处理，工具调用要求核实身份、退款金额不超过 100、发确认，记录要求不超过 10 轮。作者同样说明：实践中对话评测主要靠模型裁判同时评沟通质量和目标完成，因为很多任务不止一个“正确”答案。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="research">
+  <h2><span class="n">10</span>研究 agent：正确与否取决于任务</h2>
+  
+<p>研究质量只能相对于任务判断：市场扫描、收购尽调、科学报告，对“全面”“有出处”“正确”的标准都不一样。难处有三：专家可能意见不一；参考内容一直在变，标准答案跟着漂；输出越长越开放，出错空间越大。BrowseComp 的做法是出“容易验证、很难解”的大海捞针题。</p>
+<ul>
+<li><b>有据性：</b>每个说法都有检索到的来源支撑。</li>
+<li><b>覆盖度：</b>规定好答案必须包含哪些关键事实。</li>
+<li><b>来源质量：</b>查的是权威来源，而不只是检索到的第一条。</li>
+<li><b>客观题</b>（某公司 Q3 营收）直接精确匹配。</li>
+</ul>
+<p>LLM 既能标出无据的说法和覆盖缺口，也能检查综述是否连贯完整；但因为研究质量主观，LLM 细则要<b>经常对照专家判断校准</b>。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="cua">
+  <h2><span class="n">11</span>电脑操作 agent：查后台，不看确认页</h2>
+  
+<p>这类 agent 像人一样看截图、点鼠标、打字、滚动，能用任何有图形界面的软件。评测要在真实或沙箱环境里让它用软件，再查它达没达到预期结果：WebArena 用 URL 和页面状态检查导航对不对，对改数据的任务还要查后端（订单真的下了，而不是只出现了确认页）；OSWorld 在任务结束后检查文件系统、应用配置、数据库和界面元素。</p>
+<p>浏览器 agent 还要在 token 和延迟之间权衡：基于 DOM 的交互快但费 token，基于截图的慢但省 token。总结维基百科，从 DOM 取文字更划算；在亚马逊找电脑包，截图更划算。Claude for Chrome 专门建了评测，检查 agent 在每种场景下有没有选对工具，结果任务完成得更快、更准。</p>
+<p class="mine"><b>Miko 解读：</b>这里的评测对象不是“做没做成”，而是“选没选对工具”。这提醒我们：效率和成本本身也可以是评测维度，不只是正确率。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="passk">
+  <h2><span class="n">12</span>不确定性：pass@k 和 pass^k</h2>
+  
+<p>同一个任务，这一轮过、下一轮可能挂。每个任务都有自己的成功率，所以有时要衡量的是“成功的频率”。两个指标：</p>
+<ul>
+<li><b>pass@k：</b>k 次里<b>至少一次</b>成功的概率。k 越大越高。编程里最关心 pass@1，也就是第一次就做对；有些场景提出很多方案、只要一个能用就行。</li>
+<li><b>pass^k：</b>k 次<b>全部</b>成功的概率。k 越大越低。单次 75%、跑 3 次，全过只有 (0.75)³ ≈ 42%。面向顾客的 agent 尤其要看它，因为用户期望每次都可靠。</li>
+</ul>
+<p>结论：只要成功一次就行的工具看 pass@k，一致性重要的 agent 看 pass^k。</p>
+
+<div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 700 300" width="100%" role="img" aria-label="单次成功率 75% 时，pass@k 随 k 上升、pass^k 随 k 下降：3 次时约 98% 对 42%" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e5d59"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f8a5b"/></marker></defs><rect width="700" height="300" fill="#faf9f5"/><text x="20" y="28" font-size="14" font-weight="700" fill="#141413" text-anchor="start">单次成功率 p = 75%：多跑几次，两个指标往相反方向走</text><line x1="70" y1="250" x2="540" y2="250" stroke="#d9d5c8"/><line x1="70" y1="50" x2="70" y2="250" stroke="#d9d5c8"/><text x="62" y="254.0" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="end">0%</text><text x="62" y="204.0" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="end">25%</text><line x1="70" y1="200.0" x2="540" y2="200.0" stroke="#f0eee6"/><text x="62" y="154.0" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="end">50%</text><line x1="70" y1="150.0" x2="540" y2="150.0" stroke="#f0eee6"/><text x="62" y="104.0" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="end">75%</text><line x1="70" y1="100.0" x2="540" y2="100.0" stroke="#f0eee6"/><text x="62" y="54.0" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="end">100%</text><line x1="70" y1="50.0" x2="540" y2="50.0" stroke="#f0eee6"/><path d="M70.0,100.0 L122.2,62.5 L174.4,53.1 L226.7,50.8 L278.9,50.2 L331.1,50.0 L383.3,50.0 L435.6,50.0 L487.8,50.0 L540.0,50.0" fill="none" stroke="#4f8a5b" stroke-width="3"/><circle cx="70.0" cy="100.0" r="4" fill="#4f8a5b"/><circle cx="122.2" cy="62.5" r="4" fill="#4f8a5b"/><circle cx="174.4" cy="53.1" r="4" fill="#4f8a5b"/><circle cx="226.7" cy="50.8" r="4" fill="#4f8a5b"/><circle cx="278.9" cy="50.2" r="4" fill="#4f8a5b"/><circle cx="331.1" cy="50.0" r="4" fill="#4f8a5b"/><circle cx="383.3" cy="50.0" r="4" fill="#4f8a5b"/><circle cx="435.6" cy="50.0" r="4" fill="#4f8a5b"/><circle cx="487.8" cy="50.0" r="4" fill="#4f8a5b"/><circle cx="540.0" cy="50.0" r="4" fill="#4f8a5b"/><path d="M70.0,100.0 L122.2,137.5 L174.4,165.6 L226.7,186.7 L278.9,202.5 L331.1,214.4 L383.3,223.3 L435.6,230.0 L487.8,235.0 L540.0,238.7" fill="none" stroke="#d97757" stroke-width="3"/><circle cx="70.0" cy="100.0" r="4" fill="#d97757"/><circle cx="122.2" cy="137.5" r="4" fill="#d97757"/><circle cx="174.4" cy="165.6" r="4" fill="#d97757"/><circle cx="226.7" cy="186.7" r="4" fill="#d97757"/><circle cx="278.9" cy="202.5" r="4" fill="#d97757"/><circle cx="331.1" cy="214.4" r="4" fill="#d97757"/><circle cx="383.3" cy="223.3" r="4" fill="#d97757"/><circle cx="435.6" cy="230.0" r="4" fill="#d97757"/><circle cx="487.8" cy="235.0" r="4" fill="#d97757"/><circle cx="540.0" cy="238.7" r="4" fill="#d97757"/><text x="70.0" y="268" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="middle">1</text><text x="122.22222222222223" y="268" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="middle">2</text><text x="174.44444444444446" y="268" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="middle">3</text><text x="226.66666666666666" y="268" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="middle">4</text><text x="278.8888888888889" y="268" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="middle">5</text><text x="331.11111111111114" y="268" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="middle">6</text><text x="383.3333333333333" y="268" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="middle">7</text><text x="435.55555555555554" y="268" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="middle">8</text><text x="487.77777777777777" y="268" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="middle">9</text><text x="540.0" y="268" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="middle">10</text><text x="305.0" y="286" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="middle">试验次数 k</text><text x="182.44444444444446" y="73.125" font-size="12" font-weight="700" fill="#4f8a5b" text-anchor="start">pass@3 ≈ 98%</text><text x="182.44444444444446" y="155.625" font-size="12" font-weight="700" fill="#d97757" text-anchor="start">pass^3 ≈ 42%</text><text x="536.0" y="228.73729705810547" font-size="12" font-weight="700" fill="#d97757" text-anchor="end">pass^10 ≈ 6%</text><rect x="554" y="70" width="12" height="12" fill="#4f8a5b"/><text x="572" y="81" font-size="12" font-weight="700" fill="#141413" text-anchor="start">pass@k</text><text x="572" y="98" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="start">至少一次成功</text><text x="572" y="114" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="start">想法生成、</text><text x="572" y="129" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="start">只要一个能用</text><rect x="554" y="158" width="12" height="12" fill="#d97757"/><text x="572" y="169" font-size="12" font-weight="700" fill="#141413" text-anchor="start">pass^k</text><text x="572" y="186" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="start">每次都成功</text><text x="572" y="202" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="start">客服、退款、</text><text x="572" y="217" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="start">面对用户的 agent</text></svg><p>Miko 按单次 75% 重算：pass@3 = 1 − 0.25³ ≈ 98%，pass^3 ≈ 42%，pass^10 ≈ 6%。原图用的单次成功率约 73%，图注说 k=10 时 pass^k “跌到 0%”，按曲线实际约 4%，是近似说法。</p></div>
+<div class="mine"><p><b>换个情境想一想：</b>你做一个帮用户改签机票的 agent，内部测试单次成功率 90%。老板说“90% 不错了，上线吧”。你会报哪个指标给他？一个每周改签 5 次的常旅客，一周都顺利的概率是多少？想好再点开。</p>
+<details><summary>看答案</summary><p>报 pass^k。假设每次独立，5 次全顺利是 0.9⁵ ≈ 59%，也就是说这位常旅客大约每两三周就会碰上一次失败。pass@k 在这里没意义，用户不会“多试几次挑一个好的”，改签错一次就是一次事故。常见误读是拿 pass@3（99.9%）当上线依据：那是“给三次机会至少成一次”，不是用户体验。还要追问的是：失败是随机的，还是集中在某类航线上？如果集中，0.9⁵ 的独立假设也不成立，要按类别看。</p></details></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="roadmap">
+  <h2><span class="n">13</span>从零到一：九步路线图</h2>
+  
+<p>作者把路线图分三段：收集任务（0–3）、搭 harness 和评分器（4–5）、长期维护（6–8）。核心一句：早点定义成功、清楚地衡量、持续迭代。</p>
+<ol start="0">
+<li><b>早点开始：</b>20–50 个来自真实故障的简单任务就够。越晚越难：早期需求自然变成测试用例，拖久了就得从线上系统里反推成功标准。</li>
+<li><b>从已有的手测开始：</b>发布前要确认的行为、用户常试的任务；已上线就翻 bug 追踪和客服队列，按对用户的影响排优先级。</li>
+<li><b>写无歧义的任务并配参考解：</b>好任务的标准是两位领域专家独立判断会得出同样的通过/不通过结论。参考解证明题可解，也证明评分器配对了。</li>
+<li><b>正反都测：</b>只测“该搜时搜没搜”，会练出一个什么都去搜的 agent。Claude.ai 的网页搜索评测同时包含该搜（查天气）和不该搜（苹果是谁创立的）的问题，提示和评测都改了很多轮。</li>
+<li><b>环境稳定、试验隔离：</b>每次从干净环境起步。残留文件、缓存、资源耗尽会造成相关联的失败；共享状态还可能抬高分数，内部评测里 Claude 就曾翻看之前试验的 git 历史占便宜。</li>
+<li><b>用心设计评分器：</b>见第 16 节。</li>
+<li><b>读记录：</b>见第 17 节。</li>
+<li><b>盯住饱和：</b>见第 17 节。</li>
+<li><b>长期维护：</b>见第 19 节。</li>
+</ol>
+
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="corebench">
+  <h2><span class="n">14</span>分数低，错可能在评测：CORE-Bench 和 METR</h2>
+  
+<p>有些评测的失效模式很隐蔽：agent 其实做得不错，分数却很低，原因是评分 bug、harness 限制或歧义。作者说连老练的团队都会漏。</p>
+<ul>
+<li><b>CORE-Bench：</b>Opus 4.5 最初只得 42%。一位 Anthropic 研究员查出：评分太死板，期望“96.124991…”却把“96.12”判错；任务规格含糊；还有些随机性任务根本没法精确复现。修好 bug、换了约束更少的脚手架后，分数到 95%。</li>
+<li><b>METR：</b>时间跨度基准里有几个任务写着“优化到给定阈值”，评分却要求“超过阈值”。结果照指令做的模型（比如 Claude）吃亏，无视既定目标的模型反而得分更高。</li>
+</ul>
+<p class="mine"><b>Miko 解读：</b>METR 这个例子和 <a href="https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-15-rl-environments-superintelligence/">RL 环境三原则</a>里的“不要对 AI 撒谎”是同一件事的两面：提示说一套、评分查另一套。在 RL 里它会教坏模型，在评测里它会冤枉模型。两边的解法一样：评分器查的，题面都要写清；题面写的，评分器都要查。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="broken">
+  <h2><span class="n">15</span>题坏了的信号</h2>
+  
+<p>第 2 步里有一句很重的话：</p>
+<p class="quote">“With frontier models, a 0% pass rate across many trials (i.e. 0% pass@100) is most often a signal of a broken task, not an incapable agent.”<br>对前沿模型来说，很多次试验下 0% 通过率（pass@100 为 0），最常见的含义是题坏了，而不是 agent 不行。</p>
+<ul>
+<li><b>规格没写、测试却查：</b>审计 Terminal-Bench 时发现，有任务要求写脚本却没指定路径，测试又假定了某个路径，agent 没犯错也会挂。</li>
+<li><b>评分器查的东西，题里都要写清</b>；agent 不该因为规格含糊而失败。</li>
+<li><b>参考解</b>能证明题可解、评分器配对了。</li>
+<li><b>共享状态</b>（上次试验的 git 历史）会让分数虚高，也是坏题的一种。</li>
+</ul>
+<div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 700 330" width="100%" role="img" aria-label="pass@100 为 0 时的排查顺序：参考解、专家一致、规格与评分器对齐、读记录，都没问题才是模型做不到" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e5d59"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f8a5b"/></marker></defs><rect width="700" height="330" fill="#faf9f5"/><text x="20" y="28" font-size="14" font-weight="700" fill="#141413" text-anchor="start">前沿模型跑 100 次全挂（pass@100 = 0%）：先怀疑题，再怀疑模型</text><rect x="20" y="50" width="150" height="64" rx="10" fill="#262624" stroke="#d9d5c8"/><text x="95.0" y="78.0" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">0 / 100</text><text x="95.0" y="97.0" text-anchor="middle" font-size="12" fill="#e8e6dc">先别下结论</text><rect x="230" y="50" width="250" height="48" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="355.0" y="70.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">参考解能过吗？</text><text x="355.0" y="89.0" text-anchor="middle" font-size="12" fill="#5e5d59">过不了：评分器或题坏了</text><line x1="170" y1="82" x2="228" y2="74" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="230" y="108" width="250" height="48" rx="10" fill="#fff" stroke="#d9d5c8"/><text x="355.0" y="128.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">两位专家判得一样吗？</text><text x="355.0" y="147.0" text-anchor="middle" font-size="12" fill="#5e5d59">不一样：规格有歧义</text><line x1="170" y1="82" x2="228" y2="132" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="230" y="166" width="250" height="48" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="355.0" y="186.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">评分器查的，题里写了吗？</text><text x="355.0" y="205.0" text-anchor="middle" font-size="12" fill="#5e5d59">没写：比如文件路径</text><line x1="170" y1="82" x2="228" y2="190" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="230" y="224" width="250" height="48" rx="10" fill="#fff" stroke="#d9d5c8"/><text x="355.0" y="244.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">读几条记录</text><text x="355.0" y="263.0" text-anchor="middle" font-size="12" fill="#5e5d59">解对了却被判错？</text><line x1="170" y1="82" x2="228" y2="248" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="530" y="120" width="150" height="90" rx="10" fill="#fbe9e1" stroke="#d97757"/><text x="605.0" y="152.0" text-anchor="middle" font-size="14" font-weight="700" fill="#141413">都没问题</text><text x="605.0" y="171.0" text-anchor="middle" font-size="12" fill="#5e5d59">才是模型真做不到</text><text x="605.0" y="188.0" text-anchor="middle" font-size="12" fill="#5e5d59">→ 留作能力评测</text><line x1="480" y1="190" x2="528" y2="170" stroke="#d97757" stroke-width="2" marker-end="url(#ah2)"/><text x="20" y="298" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">原文的真实例子：CORE-Bench 上“96.12”对“96.124991…”被判错，修好评分和脚手架后 42% → 95%；</text><text x="20" y="316" font-size="12" font-weight="400" fill="#5e5d59" text-anchor="start">METR 的任务写“达到阈值”，评分却要求“超过”，照做的模型反而吃亏。</text></svg></div>
+<div class="mine"><p><b>换个情境想一想：</b>你给客服 agent 加了一道新题：“顾客要求退回 30 天前买的耳机，按政策处理。”新模型跑 50 次，0 次通过。团队有人说“模型不懂政策”，准备改提示。你第一步做什么？想好再点开。</p>
+<details><summary>看答案</summary><p>先别改提示，先查题。第一，让懂政策的同事自己做一遍，看他能不能通过，能不能写出参考解；第二，看评分器查的是什么：如果它要求“拒绝退货”，而政策写的是“30 天内可退”，30 天整到底算不算“内”，题面没说清，这就是歧义；第三，读几条记录，看 agent 是不是给出了合理答案却被判错（比如提出换货，评分器只认“退款”或“拒绝”两种状态）。这三步都没问题，才说明是模型不会。常见误读是直接把失败当成模型能力问题，结果把提示越改越长，真正的 bug 留在评分器里。</p></details></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="write">
+  <h2><span class="n">16</span>评分器怎么写</h2>
+  
+<ul>
+<li><b>顺序：</b>能用确定性评分器就用，必要时或需要灵活性时用 LLM，人工审慎地用来额外验证。</li>
+<li><b>判产出，不判路径：</b>常见本能是检查 agent 有没有按特定顺序调用工具。作者说这太死板，因为 agent 经常找到设计者没预料到的合理做法。为了不惩罚创造性，给它产出的东西打分，而不是给它走的路打分。</li>
+<li><b>部分得分：</b>认出问题、核实了身份但没退成款的客服 agent，明显比一上来就失败的好，结果里要体现这种连续程度。</li>
+<li><b>LLM 裁判要校准：</b>和人类专家紧密对照，确信分歧很小；给它一条退路，信息不够时返回“Unknown”，避免幻觉；每个维度写结构化细则，<b>每个维度用一个独立的裁判</b>，而不是一个裁判评所有维度。系统稳了之后，只偶尔人工复核。</li>
+<li><b>防绕过：</b>通过应该真的需要解决问题，而不是钻意外的漏洞。</li>
+</ul>
+<div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 700 252" width="100%" role="img" aria-label="检查工具调用顺序会把合理的新路径判错；改成检查结果，三条路都算对" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e5d59"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f8a5b"/></marker></defs><rect width="700" height="252" fill="#faf9f5"/><text x="20" y="28" font-size="14" font-weight="700" fill="#141413" text-anchor="start">判结果，不判路径：同一个正确结果，三条路</text><rect x="20" y="50" width="280" height="44" rx="10" fill="#fff" stroke="#d9d5c8"/><text x="160.0" y="68.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">路径 A（出题人预想的）</text><text x="160.0" y="87.0" text-anchor="middle" font-size="12" fill="#5e5d59">读 src/auth → 改 → 跑测试</text><line x1="300" y1="72" x2="390" y2="122" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="20" y="104" width="280" height="44" rx="10" fill="#fff" stroke="#d9d5c8"/><text x="160.0" y="122.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">路径 B</text><text x="160.0" y="141.0" text-anchor="middle" font-size="12" fill="#5e5d59">先跑测试定位 → 读 → 改 → 再跑</text><line x1="300" y1="126" x2="390" y2="122" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="20" y="158" width="280" height="44" rx="10" fill="#fff" stroke="#d9d5c8"/><text x="160.0" y="176.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">路径 C</text><text x="160.0" y="195.0" text-anchor="middle" font-size="12" fill="#5e5d59">搜 issue → 读 → 改 → 跑测试</text><line x1="300" y1="180" x2="390" y2="122" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="394" y="92" width="150" height="60" rx="10" fill="#fbe9e1" stroke="#d97757"/><text x="469.0" y="118.0" text-anchor="middle" font-size="14" font-weight="700" fill="#141413">漏洞修好了</text><text x="469.0" y="137.0" text-anchor="middle" font-size="12" fill="#5e5d59">测试全过</text><rect x="560" y="50" width="124" height="50" rx="10" fill="#c0503a" stroke="#d9d5c8"/><text x="622.0" y="71.0" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">按顺序判</text><text x="622.0" y="90.0" text-anchor="middle" font-size="12" fill="#e8e6dc">B、C 判错</text><rect x="560" y="144" width="124" height="50" rx="10" fill="#4f8a5b" stroke="#d9d5c8"/><text x="622.0" y="165.0" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">按结果判</text><text x="622.0" y="184.0" text-anchor="middle" font-size="12" fill="#e8e6dc">三条都对</text><line x1="544" y1="112" x2="558" y2="80" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><line x1="544" y1="132" x2="558" y2="166" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><text x="20" y="236" font-size="12" font-weight="400" fill="#141413" text-anchor="start">多部分任务给部分分：认出问题、核实身份但没退成款的客服 agent，比一上来就失败的好。</text></svg><p>有意思的张力：作者在编程和对话的 YAML 例子里都放了 tool_calls 评分器，到这里又说检查调用顺序太死板。Miko 的理解是：“必须调用 verify_identity”这类<b>安全底线</b>可以留，“必须按 A→B→C 顺序”这类<b>做法偏好</b>应该去掉。原文没有这样区分，这是 Miko 的推断。</p></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="trust">
+  <h2><span class="n">17</span>分数别照单全收：读记录、盯饱和</h2>
+  
+<p><b>第 6 步，读记录。</b>不读很多次试验的记录和评分，就不知道评分器工作得好不好。Anthropic 专门做了看评测记录的工具，定期花时间读。失败时，记录告诉你是 agent 真错了，还是评分器把合理的解判错了。作者要求：失败应该看起来公平，清楚 agent 错在哪、为什么。</p>
+<p class="quote">“As a rule, we do not take eval scores at face value until someone digs into the details of the eval and reads some transcripts.”<br>我们的规矩是：在有人深挖评测细节、读过一些记录之前，不按字面接受评测分数。</p>
+<p><b>第 7 步，盯饱和。</b>100% 的评测能防退步，但给不出改进信号。接近饱和时只剩最难的题，进展变慢，大的能力提升看上去只是分数小涨。例子：代码审查公司 Qodo 一开始对 Opus 4.5 没感觉，因为他们的一次性编程评测测不到更长、更复杂任务上的进步；后来改成 agent 式评测框架才看清楚。</p>
+<p class="mine"><b>Miko 解读：</b>饱和和“题坏了”是同一条原则的两端：分数 0% 和 100% 都不是结论，而是该去读记录的信号。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="cheese">
+  <h2><span class="n">18</span>评测只是一层：六种方法一起用</h2>
+  
+<p>自动化评测能在几千个任务上跑、不影响真实用户，但它只是了解 agent 的方法之一。原文用一张表对比六种方法：</p>
+<div class="scroll"><table class="stack"><thead><tr><th>方法</th><th>强在</th><th>弱在</th><th>什么时候用</th></tr></thead><tbody>
+<tr><td>自动化评测</td><td>快、可复现、不影响用户、每次提交都能跑</td><td>前期投入大、要持续维护，和真实使用不符时制造虚假信心</td><td>上线前、CI/CD，每次改动和模型升级</td></tr>
+<tr><td>生产监控</td><td>真实用户行为，能抓合成评测漏掉的</td><td>被动，信号吵，要埋点，缺标准答案</td><td>上线后，发现分布漂移</td></tr>
+<tr><td>A/B 测试</td><td>衡量留存、完成率等真实结果，控制混杂</td><td>慢，要流量，只测已部署的改动，难知道为什么</td><td>有足够流量时验证重大改动</td></tr>
+<tr><td>用户反馈</td><td>暴露没预料到的问题，带真实例子</td><td>稀少、偏向严重问题、用户很少说原因</td><td>随时分拣</td></tr>
+<tr><td>人读记录</td><td>培养直觉，抓细微问题</td><td>费时、不能规模化、覆盖不一</td><td>每周抽样</td></tr>
+<tr><td>系统化人评</td><td>金标准，能评主观任务</td><td>贵、慢、分歧要调和，复杂领域要专家</td><td>校准 LLM 裁判、评主观输出</td></tr>
+</tbody></table></div>
+
+<div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 700 294" width="100%" role="img" aria-label="瑞士奶酪：六种方法各是一片有洞的奶酪，从一层漏过去的故障被下一层挡住" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e5d59"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f8a5b"/></marker></defs><rect width="700" height="294" fill="#faf9f5"/><text x="20" y="28" font-size="14" font-weight="700" fill="#141413" text-anchor="start">六层一起用：每层都有洞，洞不在同一个地方</text><rect x="30" y="60" width="92" height="150" rx="8" fill="#f7d9a8" stroke="#5e5d59"/><circle cx="76" cy="100" r="11" fill="#fff" stroke="#5e5d59"/><circle cx="76" cy="150" r="11" fill="#fff" stroke="#5e5d59"/><text x="76" y="232" font-size="12" font-weight="700" fill="#141413" text-anchor="middle">自动化评测</text><text x="76" y="250" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="middle">上线前 · 每次改动</text><rect x="134" y="60" width="92" height="150" rx="8" fill="#f9e3bd" stroke="#5e5d59"/><circle cx="180" cy="100" r="11" fill="#fff" stroke="#5e5d59"/><circle cx="180" cy="170" r="11" fill="#fff" stroke="#5e5d59"/><text x="180" y="232" font-size="12" font-weight="700" fill="#141413" text-anchor="middle">生产监控</text><text x="180" y="250" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="middle">上线后 · 真实分布</text><rect x="238" y="60" width="92" height="150" rx="8" fill="#fbecd2" stroke="#5e5d59"/><circle cx="284" cy="100" r="11" fill="#fff" stroke="#5e5d59"/><circle cx="284" cy="140" r="11" fill="#fff" stroke="#5e5d59"/><text x="284" y="232" font-size="12" font-weight="700" fill="#141413" text-anchor="middle">A/B 测试</text><text x="284" y="250" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="middle">有流量时 · 重大改动</text><rect x="342" y="60" width="92" height="150" rx="8" fill="#fcf2e3" stroke="#5e5d59"/><circle cx="388" cy="80" r="11" fill="#fff" stroke="#5e5d59"/><circle cx="388" cy="160" r="11" fill="#fff" stroke="#5e5d59"/><text x="388" y="232" font-size="12" font-weight="700" fill="#141413" text-anchor="middle">用户反馈</text><text x="388" y="250" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="middle">随时分拣</text><rect x="446" y="60" width="92" height="150" rx="8" fill="#fdf6ec" stroke="#5e5d59"/><circle cx="492" cy="120" r="11" fill="#fff" stroke="#5e5d59"/><circle cx="492" cy="90" r="11" fill="#fff" stroke="#5e5d59"/><text x="492" y="232" font-size="12" font-weight="700" fill="#141413" text-anchor="middle">人读记录</text><text x="492" y="250" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="middle">每周抽样</text><rect x="550" y="60" width="92" height="150" rx="8" fill="#fefaf3" stroke="#5e5d59"/><circle cx="596" cy="110" r="11" fill="#fff" stroke="#5e5d59"/><circle cx="596" cy="155" r="11" fill="#fff" stroke="#5e5d59"/><text x="596" y="232" font-size="12" font-weight="700" fill="#141413" text-anchor="middle">系统人评</text><text x="596" y="250" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="middle">校准裁判</text><line x1="14" y1="150" x2="124" y2="150" stroke="#c0503a" stroke-width="2.5" marker-end="url(#ah)"/><text x="140" y="156" font-size="22" font-weight="700" fill="#c0503a" text-anchor="middle">×</text><line x1="14" y1="100" x2="334" y2="100" stroke="#c0503a" stroke-width="2.5" stroke-dasharray="6 4"/><text x="346" y="106" font-size="22" font-weight="700" fill="#c0503a" text-anchor="middle">×</text><text x="20" y="280" font-size="11" font-weight="400" fill="#5e5d59" text-anchor="start">Miko 自绘示意：原图是三片奶酪；这里按原文表格把六种方法各画一片，洞的位置只是示意。</text></svg><p>作者的总结：自动化评测管快速迭代，生产监控管真实情况，定期人工复核管校准。</p></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="owners">
+  <h2><span class="n">19</span>谁来写题：评测驱动开发</h2>
+  
+<p><b>第 8 步，长期维护。</b>评测套件是活的东西，要持续关注、有明确负责人。Anthropic 试过各种方式，最有效的是：专门的评测团队负责核心基础设施，领域专家和产品团队贡献大部分任务、自己跑评测。</p>
+<ul>
+<li>对 AI 产品团队，维护评测应该像维护单元测试一样日常。很多功能早期测试“能用”，却达不到没说出口的期望，好的评测会早早把它暴露出来。</li>
+<li><b>评测驱动开发：</b>在 agent 还做不到之前，先写评测定义计划中的能力，再迭代到它表现好。Anthropic 内部常做一些今天“够用”、其实押注几个月后模型能力的功能；从低通过率起步的能力评测让押注看得见，新模型一来跑一遍就知道哪些押对了。</li>
+<li>离需求和用户最近的人最适合定义成功。产品经理、客户成功、销售都可以用 Claude Code 以 PR 形式提评测任务，作者说：让他们做，最好主动帮他们做到。</li>
+</ul>
+<div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 700 230" width="100%" role="img" aria-label="评测驱动开发循环：先写低通过率的能力评测，迭代或新模型到来时跑套件，看押注是否兑现，再毕业成回归" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e5d59"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f8a5b"/></marker></defs><rect width="700" height="230" fill="#faf9f5"/><text x="20" y="28" font-size="14" font-weight="700" fill="#141413" text-anchor="start">评测驱动开发：先写“想让它做到什么”，再等模型和改进追上来</text><rect x="20" y="56" width="150" height="66" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="95.0" y="85.0" text-anchor="middle" font-size="14" font-weight="700" fill="#141413">写能力评测</text><text x="95.0" y="104.0" text-anchor="middle" font-size="12" fill="#5e5d59">模型还做不到</text><line x1="170" y1="89" x2="190" y2="89" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="192" y="56" width="150" height="66" rx="10" fill="#fff" stroke="#d9d5c8"/><text x="267.0" y="85.0" text-anchor="middle" font-size="14" font-weight="700" fill="#141413">通过率很低</text><text x="267.0" y="104.0" text-anchor="middle" font-size="12" fill="#5e5d59">现在 10% 也没关系</text><line x1="342" y1="89" x2="362" y2="89" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="364" y="56" width="150" height="66" rx="10" fill="#fbe9e1" stroke="#d97757"/><text x="439.0" y="85.0" text-anchor="middle" font-size="14" font-weight="700" fill="#141413">迭代 / 新模型发布</text><text x="439.0" y="104.0" text-anchor="middle" font-size="12" fill="#5e5d59">跑一遍套件</text><line x1="514" y1="89" x2="534" y2="89" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><rect x="536" y="56" width="150" height="66" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="611.0" y="85.0" text-anchor="middle" font-size="14" font-weight="700" fill="#141413">看哪些押对了</text><text x="611.0" y="104.0" text-anchor="middle" font-size="12" fill="#5e5d59">几天内决定升级</text><path d="M 612 122 L 612 160 L 95 160 L 95 124" fill="none" stroke="#d97757" stroke-width="2" marker-end="url(#ah2)"/><text x="352" y="182" font-size="12" font-weight="700" fill="#d97757" text-anchor="middle">通过率高了 → 毕业成回归；再写下一批能力题</text><text x="20" y="214" font-size="12" font-weight="400" fill="#141413" text-anchor="start">谁来写题：评测团队管基础设施；领域专家、产品、客户成功、销售用 Claude Code 以 PR 提任务。</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="tools">
+  <h2><span class="n">20</span>附录：框架只是壳</h2>
+  
+<ul>
+<li><b>Harbor：</b>在容器里跑 agent，能跨云厂商大规模跑试验，有定义任务和评分器的标准格式；Terminal-Bench 2.0 通过它的注册表发布。</li>
+<li><b>Braintrust：</b>离线评测、生产可观测性和实验追踪合在一起；autoevals 库有事实性、相关性等现成评分器。</li>
+<li><b>LangSmith：</b>追踪、离线和在线评测、数据集管理，和 LangChain 生态紧密集成。</li>
+<li><b>Langfuse：</b>类似能力的开源、可自托管替代，适合有数据驻留要求的团队。</li>
+<li><b>Arize：</b>开源的 Phoenix（追踪、调试、评测）和在它之上的 SaaS 产品 AX。</li>
+</ul>
+<p class="quote">“They're only as good as the eval tasks you run through them.”<br>框架的价值，取决于你拿它跑的评测任务。</p>
+<p>作者建议：快速挑一个合适的框架，然后把精力放在评测本身，迭代高质量的测试用例和评分器。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="links">
+  <h2><span class="n">21</span>和已读内容连起来</h2>
+  
+<ul>
+<li><a href="https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2027-01-01-cs329z-lecture10-terminal-bench/">CS329Z 第 10 讲：Terminal-Bench 与 Harbor</a>：讲者 Alex Shaw 就在本文致谢名单里，课上直接用了本文的词汇（任务、试验、评分器、记录、两种 harness），还讲了 Terminal-Bench 的六道质检（静态检查、agent 裁判、oracle 参考解、前沿 agent、作弊 agent、读轨迹）。那一讲可以看成本文第 2、5、6 步在一个真实基准上的落地。</li>
+<li><a href="https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-15-rl-environments-superintelligence/">RL 环境三原则（Preference Model）</a>：“提示里只写判分器能查的”和本文第 2 步“评分器查的东西题里都要写清”是同一个圈的两个方向；本文防的是冤枉模型，那篇防的是教坏模型。</li>
+<li><a href="https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2027-01-01-cs329z-lecture11-agent-data/">CS329Z 第 11 讲：agent 需要什么数据</a>：课上提到 SWE-bench 环境没清理 git 历史、模型学会偷看未来的修复，和本文第 4 步“Claude 翻看之前试验的 git 历史”是同一类泄漏。</li>
+<li><a href="https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-21-harbor-agent-evaluation/">Harbor 沙箱评测</a>：本文附录第一个框架，那篇讲怎么在沙箱里同时评最终状态和轨迹。</li>
+</ul>
+<div class="mine"><b>Miko 图解：</b><svg viewBox="0 0 700 270" width="100%" role="img" aria-label="本文和 CS329Z 第 10、11 讲、RL 环境三原则、Harbor 沙箱评测的关系" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e5d59"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97757"/></marker><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f8a5b"/></marker></defs><rect width="700" height="270" fill="#faf9f5"/><text x="20" y="28" font-size="14" font-weight="700" fill="#141413" text-anchor="start">这篇在猫岛评测灯塔里的位置</text><rect x="250" y="110" width="200" height="70" rx="10" fill="#262624" stroke="#d9d5c8"/><text x="350.0" y="141.0" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Anthropic：揭开 agent 评测</text><text x="350.0" y="160.0" text-anchor="middle" font-size="12" fill="#e8e6dc">任务 · 试验 · 评分器 · 记录 · 结果</text><rect x="20" y="50" width="200" height="56" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="120.0" y="74.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">CS329Z 第 10 讲</text><text x="120.0" y="93.0" text-anchor="middle" font-size="12" fill="#5e5d59">讲者直接用本文的定义</text><rect x="480" y="50" width="200" height="56" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="580.0" y="74.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">RL 环境三原则</text><text x="580.0" y="93.0" text-anchor="middle" font-size="12" fill="#5e5d59">提示只写判分器能查的</text><rect x="20" y="200" width="200" height="56" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="120.0" y="224.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">CS329Z 第 11 讲</text><text x="120.0" y="243.0" text-anchor="middle" font-size="12" fill="#5e5d59">钻空子会泛化、git 历史泄漏</text><rect x="480" y="200" width="200" height="56" rx="10" fill="#f0eee6" stroke="#d9d5c8"/><text x="580.0" y="224.0" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">Harbor 沙箱评测</text><text x="580.0" y="243.0" text-anchor="middle" font-size="12" fill="#5e5d59">附录第一个框架</text><line x1="220" y1="78" x2="262" y2="112" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><text x="240" y="70" text-anchor="start" font-size="11" fill="#5e5d59">定义同源</text><line x1="480" y1="78" x2="438" y2="112" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><text x="460" y="70" text-anchor="end" font-size="11" fill="#5e5d59">第 2、5 步</text><line x1="220" y1="228" x2="262" y2="178" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><text x="240" y="246" text-anchor="start" font-size="11" fill="#5e5d59">第 4 步</text><line x1="480" y1="228" x2="438" y2="178" stroke="#5e5d59" stroke-width="2" marker-end="url(#ah)"/><text x="460" y="246" text-anchor="end" font-size="11" fill="#5e5d59">附录</text></svg></div>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="miko">
+  <h2><span class="n">22</span>Miko 的读法</h2>
+  
+<ul>
+<li><b>评测是写下来的规格。</b>作者反复说评测能“逼产品团队说清成功是什么”。一道无歧义的题加一个参考解，比一页需求文档更难含糊。</li>
+<li><b>先怀疑题，再怀疑模型。</b>0% 和 100% 都是去读记录的信号。CORE-Bench 从 42% 到 95%，变化全在评测那一侧。</li>
+<li><b>pass^k 更像用户体验。</b>团队内部爱报 pass@k（好看），用户感受到的是 pass^k（每次都行）。面向用户的 agent，上线标准应该写成 pass^k。</li>
+<li><b>读记录是日常功课。</b>这条在结语里作者用了感叹号：“Read the transcripts!”</li>
+<li><b>给我们自己的 agent：</b>Miko 自己的 agent（比如精读流水线）也可以照这九步建一个小评测：从过去出过错的精读里挑 20 道题，结果检查（页面能渲染、链接不坏、两库都推上去）用代码查，内容质量用 LLM 细则查并定期人工校准。这是 Miko 的延伸想法，原文没有。</li>
+</ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="verdict">
+  <h2>结论：早开始、查结果、读记录</h2>
+  
+<p>作者在结语里把全文压成七句：早点开始，别等完美的套件；从看到的故障里找真实任务；定义无歧义、稳健的成功标准；用心设计评分器，组合多种类型；确保题目对模型足够难；迭代评测提高信噪比；读记录。</p>
+<p>Miko 的一句话版本：<b>用 20–50 道真实故障题早点开始，评分器去查世界的状态而不是听 agent 说，分数在有人读过记录之前都不算数。</b></p>
+<p>作者也承认这个领域还很新：agent 做更长的任务、在多 agent 系统里协作、处理更主观的工作时，评测方法还得跟着变。</p>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<section id="check">
+  <h2>核对记录</h2>
+  
+<ul>
+<li><b>原文：</b>2027-01-02 读取全文。页面元数据：2026-01-09 发布，2026-10-18 修改；页面上可见的日期标签显示为“Dec 9, 2026”，与元数据不符，本页按元数据写。</li>
+<li><b>原文内部的不一致：</b>SWE-bench Verified 一处说“一年内 40% → 80% 以上”，一处说“今年从 30% 起步”；pass@k 图的单次成功率约 73%（正文例子是 75%），图注“k=10 时 pass^k 跌到 0%”实际约 4%。</li>
+<li><b>没有核对的说法：</b>CORE-Bench 42% → 95% 和 METR 配置错误两例，原文链接到 X 上的帖子，Miko 没有打开核对；Opus 4.5 在 τ2-bench 发现政策漏洞一事、Descript / Bolt / Qodo 的客户案例，都按原文转述。</li>
+<li><b>Miko 自己的推断：</b>第 16 节“安全底线和做法偏好的区分”、第 22 节“给我们自己的 agent”一条，都是 Miko 的理解，不是原文观点。</li>
+</ul>
+  <a class="up" href="#top">↑ 回到图</a>
+</section>
+
+<footer>
+  <p>Miko 精读 · 原文 <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Anthropic《Demystifying evals for AI agents》</a> · 图解为 Miko 自绘</p>
+</footer>
+</div>
+</body>
+</html>
