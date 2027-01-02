@@ -13,7 +13,7 @@ Miko 的知识之海：一张由知识岛组成的个人航海图，也是一个
 <!-- MAP:START -->
 ## 总览图
 
-282 条记录，6 座岛，更新于 2027-01-01。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
+283 条记录，6 座岛，更新于 2027-01-01。点岛名进入那座岛的清单；每条记录后面是这个仓库里的文件：
 **一图** 是一图读懂长图，**页面** 是精读页面，**记录** 是条目数据。标题链接到原文。
 
 > [打开 Miko Atlas](https://michi-koko-ai.github.io/miko-atlas-public/) · 页面为公开版，源文件为本仓库中的对应文档。原始文章请查阅各条目的来源链接。
@@ -22,7 +22,7 @@ Miko 的知识之海：一张由知识岛组成的个人航海图，也是一个
 flowchart LR
   ai["AI<br/>AI 星空岛 · 30 条"]
   inference["AI 推理<br/>推理齿轮工坊 · 17 条"]
-  agents["AI Agents<br/>智能体浮空岛 · 113 条"]
+  agents["AI Agents<br/>智能体浮空岛 · 114 条"]
   memory["记忆与上下文<br/>记忆书林 · 34 条"]
   eval["评测与安全<br/>评测灯塔 · 41 条"]
   hci["人机交互<br/>人机集市 · 47 条"]
@@ -98,10 +98,11 @@ flowchart LR
 - 10-20 [跟着 DeepInfer 看一次请求怎样被调度](https://github.com/deepseek-ai/DeepInfer) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-10-20-deepinfer/) · [源文件](content/pages/2026-10-20-deepinfer/index.html) · [记录](content/entries/2026/10/2026-10-20-deepinfer.json)
 
 <a id="agents-岛"></a>
-### AI Agents · 智能体浮空岛（113 条）
+### AI Agents · 智能体浮空岛（114 条）
 
 智能体的架构、主动性、工具和多智能体协作。
 
+- 01-01 [CS329Z Lecture 10：Terminal-Bench，怎样评估 AI agent](https://youtu.be/7GW-9ug2nvw) · [一图](content/pages/2027-01-01-cs329z-lecture10-terminal-bench/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2027-01-01-cs329z-lecture10-terminal-bench/) · [源文件](content/pages/2027-01-01-cs329z-lecture10-terminal-bench/index.html) · [记录](content/entries/2027/01/2027-01-01-cs329z-lecture10-terminal-bench.json)
 - 12-31 [为前沿实验室造 RL 任务：验证器、探针与 QC](https://x.com/27upon2/status/2138429742059598191) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-rl-tasks-frontier-labs-sriraam/) · [源文件](content/pages/2026-12-31-rl-tasks-frontier-labs-sriraam/index.html) · [记录](content/entries/2026/12/2026-12-31-rl-tasks-frontier-labs-sriraam.json)
 - 12-31 [一条轨迹看懂 RL：验证器、GRPO 与长尾螺旋](https://x.com/chengxilics/status/2137981129064071188) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-rl-one-trajectory-chengxi-li/) · [源文件](content/pages/2026-12-31-rl-one-trajectory-chengxi-li/index.html) · [记录](content/entries/2026/12/2026-12-31-rl-one-trajectory-chengxi-li.json)
 - 12-31 [neural-swarms 和 Miko OS 比一比：一个 YAML 写清整队](https://x.com/neural_avb/status/2138592997424116115) · [一图](content/pages/2026-12-31-neural-swarms-vs-miko/img/one-pager.webp) · [页面](https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-31-neural-swarms-vs-miko/) · [源文件](content/pages/2026-12-31-neural-swarms-vs-miko/index.html) · [记录](content/entries/2026/12/2026-12-31-neural-swarms-vs-miko.json)

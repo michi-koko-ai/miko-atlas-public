@@ -9199,6 +9199,77 @@
    ]
   },
   {
+   "id": "2027-01-01-cs329z-lecture10-terminal-bench",
+   "section": "agents",
+   "act": "learn",
+   "type": "course",
+   "title": "CS329Z Lecture 10：Terminal-Bench，怎样评估 AI agent",
+   "url": "https://youtu.be/7GW-9ug2nvw",
+   "source": "Stanford CS329Z · Alex Shaw & Ryan Marten（客座）",
+   "topic": "CS329Z 课程学习",
+   "summary": "Lecture 10 客座课（Laude Institute 的 Terminal-Bench 作者）：软件正从演绎式变成归纳式，模型、agent 和 agent 写的代码都只能靠评估来认识，输出成了新的真相来源。Terminal-Bench 的洞见是 bash 一个工具管一切（64 份模型卡报告、171 位贡献者）；Harbor 把任务写成指令、task.toml、环境、参考解、测试五件套。出题三难：指令与验证器对齐、防奖励黑客、真实公平有意思；验证器当分类器调，分离验证容器防骗分，参考解不硬编码；评估基础设施与训练、生产共用同一 rollout 引擎；上线前六道检查、任务语义化版本（重跑/重判/复用）、公开完整轨迹；人的精力最该花在验证器的决策边界上。",
+   "insights": [
+    "agent 和它写的代码读不懂规则，只能看输出：评估成了新的真相来源，评估者是新角色。",
+    "指令要完整、简短、像人说话，环境里能查到的别写；每条要求都要在验证器里有一条检查。",
+    "验证器是最难也最值钱的部分：像调分类器一样看假阳性和假阴性，干活和判分放在不同容器。",
+    "只改验证器就拿旧轨迹重判，改了 agent 看得到的才重跑；把一点人工花在验证器上，成千上万次试验都受益。"
+   ],
+   "tags": [
+    "evaluation",
+    "rl-environments",
+    "agent-infrastructure",
+    "reproducibility"
+   ],
+   "keywords": [
+    "cs329z",
+    "lecture10",
+    "terminal-bench",
+    "tbench",
+    "harbor",
+    "laude-institute",
+    "alex-shaw",
+    "ryan-marten",
+    "agent-evaluation",
+    "verifier",
+    "reward-hacking",
+    "benchmark",
+    "task-design",
+    "k-prize",
+    "swe-bench",
+    "demystifying-evals",
+    "eval-driven-development",
+    "rollout",
+    "task-qa",
+    "semantic-versioning",
+    "oracle",
+    "inductive-software"
+   ],
+   "sharedAt": "2027-01-01",
+   "onepage": "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2027-01-01-cs329z-lecture10-terminal-bench/",
+   "links": [
+    [
+     "分章详解",
+     "https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2027-01-01-cs329z-lecture10-terminal-bench/detail.html"
+    ],
+    [
+     "幻灯片",
+     "https://web.stanford.edu/class/cs329z/slides/lecture10.pdf"
+    ],
+    [
+     "tbench.ai",
+     "https://www.tbench.ai/"
+    ],
+    [
+     "Harbor",
+     "https://github.com/harbor-framework/harbor"
+    ],
+    [
+     "课程站",
+     "https://cs329z.stanford.edu/"
+    ]
+   ]
+  },
+  {
    "id": "2027-01-01-davieball-own-personal-model",
    "section": "memory",
    "act": "read",
@@ -10817,6 +10888,13 @@
     "format": "一图精读",
     "title": "2027，个人模型之年：AI 懂世界，还不懂你",
     "parent": "2027-01-01-davieball-own-personal-model",
+    "target": "img/one-pager.webp"
+   },
+   {
+    "id": "poster-2027-01-01-cs329z-lecture10-terminal-bench",
+    "format": "一图精读",
+    "title": "CS329Z Lecture 10：Terminal-Bench，怎样评估 AI agent",
+    "parent": "2027-01-01-cs329z-lecture10-terminal-bench",
     "target": "img/one-pager.webp"
    },
    {
@@ -13655,6 +13733,15 @@
      "teams"
     ],
     "label": "X 帖子"
+   },
+   "2027-01-01-cs329z-lecture10-terminal-bench": {
+    "channel": "reading",
+    "subjects": [
+     "systems",
+     "teams"
+    ],
+    "label": "课程",
+    "poster": "img/one-pager.webp"
    },
    "2027-01-01-davieball-own-personal-model": {
     "channel": "reading",
